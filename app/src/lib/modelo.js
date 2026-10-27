@@ -28,6 +28,7 @@ export const linkWhatsapp = (numero, mensagem) => `https://wa.me/${numeroInterna
 
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
 export const configPrincipal = () => JSON.parse(ler('principal/config.json'));
+export const dadosFiscais = () => JSON.parse(ler('fiscal.json'));
 
 export const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
@@ -194,6 +195,8 @@ export function paginaPrincipal(pagina) {
   const config = configPrincipal();
   const valores = {
     ...config,
+    // "99" passa a "8,25": o valor anual dividido pelos meses, para comparar com uma mensalidade
+    anuidadePorMes: new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(config.anuidade) / 12),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
     ano: new Date().getFullYear(),
   };

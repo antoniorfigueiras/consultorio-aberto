@@ -467,6 +467,9 @@ export default function AssistentePedido() {
                     />
                     <span aria-hidden="true">€</span>
                   </div>
+                  <a className="passo__ligacao" href="/quanto-cobrar" target="_blank" rel="noopener">
+                    Não sabes quanto cobrar? Calcula aqui
+                  </a>
                 </div>
               </div>
             </>

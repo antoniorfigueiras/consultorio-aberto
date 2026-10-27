@@ -20,7 +20,10 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | Negócio | Kit de arranque (sites) para psicólogos |
 | Nome | Consultório Aberto · consultorioaberto.pt |
 | Marca | Versão A, o «ó» (ver `marca/LEIA-ME.md`) |
-| Preço a testar | 149–199€ de entrada + 9€ por mês |
+| Preço a testar | 149–199€ de entrada + 99€ por ano (decidido a 27/10/2026; antes era 9€ por mês) |
+| Pagamento | A entrada só se paga depois de o cliente aprovar o site |
+| Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |
+| Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal |
 | Produto seguinte | PsicoMétrica, na versão tranquila |
 
 ## O que está em cada ficheiro

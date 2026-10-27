@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consultório Aberto · O teu consultório online, para psicólogos</title>
-<meta name="description" content="O teu consultório online, pronto a funcionar. Site, marcação por WhatsApp e tudo o que a lei pede, feito para as regras da tua profissão.">
+<meta name="description" content="O teu consultório online, pronto a funcionar. Site, marcação por WhatsApp, aviso de privacidade e Livro de Reclamações, feito para as regras da tua profissão.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Consultório Aberto">
 <meta property="og:description" content="O teu consultório online, pronto a funcionar. Para psicólogos.">
@@ -28,8 +28,9 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#inclui">O que inclui</a>
       <a href="#preco">Preço</a>
+      <a href="/quanto-cobrar">Quanto cobrar</a>
     </nav>
-    <a class="botao botao--luz topo__botao" href="/comecar">Quero o meu site</a>
+    <a class="botao botao--luz topo__botao" href="/comecar">Experimentar grátis</a>
   </div>
 </header>
 
@@ -39,11 +40,12 @@
       <div>
         <p class="etiqueta">Para psicólogos</p>
         <h1>O teu consultório online, pronto a funcionar.</h1>
-        <p class="heroi__sub">Site, marcação por WhatsApp e tudo o que a lei pede. Feito para as regras da tua profissão, pronto em 48 horas.</p>
+        <p class="heroi__sub">Site, marcação por WhatsApp, aviso de privacidade e Livro de Reclamações. Feito para as regras da tua profissão, pronto em 48 horas.</p>
         <div class="botoes">
-          <a class="botao botao--luz" href="/comecar">Quero o meu site</a>
+          <a class="botao botao--luz" href="/comecar">Vê o teu site em 3 minutos</a>
           <a class="botao botao--contorno" href="/exemplo">Ver um exemplo</a>
         </div>
+        <p class="heroi__nota">Grátis e sem compromisso. Só pagas se aprovares o site.</p>
       </div>
       <a class="previa" href="/exemplo" aria-label="Ver o site de exemplo">
         <span class="previa__foto" aria-hidden="true">IE</span>
@@ -72,8 +74,8 @@
         </li>
         <li class="passo">
           <span class="passo__numero" aria-hidden="true">3</span>
-          <h3>Apareces no Google</h3>
-          <p>Configuramos o teu perfil no Google Maps e o botão de marcação por WhatsApp.</p>
+          <h3>Tratamos do Google Maps</h3>
+          <p>Se tens consultório, configuramos o teu perfil no Google Maps. Também ligamos o botão de marcação ao teu WhatsApp.</p>
         </li>
       </ol>
     </div>
@@ -96,7 +98,7 @@
         <article class="item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
           <h3>Perfil no Google Maps</h3>
-          <p>Configuramos o teu perfil para apareceres quando procuram um psicólogo na tua zona.</p>
+          <p>Se tens consultório, configuramos o teu perfil para apareceres quando procuram um psicólogo na tua zona.</p>
         </article>
         <article class="item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"></circle><circle cx="16.5" cy="9" r="3"></circle><path d="M3 19c.8-2.8 2.8-4.3 5-4.3s4.2 1.5 5 4.3M12.5 15.4c1-.5 2.2-.7 4-.7 2.2 0 4.2 1.5 4.5 4.3"></path></svg>
@@ -105,8 +107,8 @@
         </article>
         <article class="item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
-          <h3>Cumpre a lei, com privacidade</h3>
-          <p>Aviso de privacidade, Livro de Reclamações e informação sobre litígios. Sem cookies e sem dados enviados a terceiros.</p>
+          <h3>Avisos legais e privacidade</h3>
+          <p>Aviso de privacidade, Livro de Reclamações e informação sobre litígios de consumo. Sem cookies e sem dados enviados a terceiros.</p>
         </article>
         <article class="item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
@@ -121,19 +123,19 @@
     <div class="contentor preco">
       <div>
         <h2 id="t-preco">Um preço simples</h2>
-        <p class="preco__texto">Pagas a entrada uma vez. Depois, uma mensalidade pequena para o site continuar no ar.</p>
+        <p class="preco__texto">Só pagas a entrada depois de aprovares o site. Depois, pagas uma vez por ano para o manter no ar.</p>
       </div>
       <div class="preco__cartao">
         <p class="preco__etiqueta">Preço de lançamento</p>
         <p class="preco__valor"><strong>{{preco}} €</strong><span>de entrada</span></p>
-        <p class="preco__mensal">E depois {{mensalidade}} € por mês</p>
+        <p class="preco__mensal">E depois {{anuidade}} € por ano, o que dá {{anuidadePorMes}} € por mês</p>
         <ul class="lista-certos">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Site pronto em 48 horas</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Alojamento incluído</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Duas alterações por ano</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Perfil no Google Maps configurado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Perfil no Google Maps, se tiveres consultório</li>
         </ul>
-        <a class="botao botao--luz botao--largo" href="/comecar">Quero o meu site</a>
+        <a class="botao botao--luz botao--largo" href="/comecar">Vê o teu site em 3 minutos</a>
         <p class="preco__nota">O domínio (por exemplo, oteunome.pt) fica em teu nome e paga-se à parte, cerca de 15 a 25 € por ano.</p>
       </div>
     </div>
@@ -142,14 +144,8 @@
   <section class="seccao" id="em-breve" aria-labelledby="t-em-breve">
     <div class="contentor">
       <h2 id="t-em-breve">A caminho</h2>
-      <p class="seccao__intro">Estamos a preparar mais duas coisas para o teu consultório.</p>
+      <p class="seccao__intro">Estamos a preparar uma ferramenta nova para o teu consultório.</p>
       <div class="itens">
-        <article class="item">
-          <span class="etiqueta-breve">Em breve</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
-          <h3>Agenda online com lembretes</h3>
-          <p>Os pacientes escolhem a hora no teu site e recebem um lembrete antes da consulta. Menos faltas.</p>
-        </article>
         <article class="item">
           <span class="etiqueta-breve">Em breve</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"></path><path d="M6 15l4-4 3 3 5-6"></path></svg>
@@ -177,6 +173,10 @@
         <details>
           <summary>Posso ver o site antes de pagar?</summary>
           <p>Sim. Vês o site a ganhar forma enquanto respondes às perguntas. Em 48 horas enviamos-te a versão final, e só pagas depois de a aprovares.</p>
+        </details>
+        <details>
+          <summary>Não sei quanto cobrar por consulta.</summary>
+          <p>Usa a nossa <a href="/quanto-cobrar">calculadora</a>. Dizes quanto queres ganhar por mês e quantas consultas dás, e ela calcula o preço mínimo, já com a Segurança Social, o IRS e o IRS Jovem.</p>
         </details>
         <details>
           <summary>Ainda não tenho consultório. Faz sentido?</summary>
@@ -214,7 +214,7 @@
   <section class="chamada" aria-labelledby="t-chamada">
     <div class="contentor chamada__linha">
       <h2 id="t-chamada">Abre o teu consultório esta semana.</h2>
-      <a class="botao botao--luz" href="/comecar">Quero o meu site</a>
+      <a class="botao botao--luz" href="/comecar">Vê o teu site em 3 minutos</a>
     </div>
   </section>
 </main>
@@ -231,7 +231,7 @@
 </footer>
 
 <div class="barra-movel">
-  <a class="botao botao--luz" href="/comecar">Quero o meu site</a>
+  <a class="botao botao--luz" href="/comecar">Vê o teu site em 3 minutos</a>
 </div>
 </body>
 </html>

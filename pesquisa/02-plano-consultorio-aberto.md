@@ -23,7 +23,8 @@
 ## Preço a testar
 
 - 149–199€ de entrada.
-- 9€ por mês de alojamento, com 2 alterações por ano incluídas.
+- 99€ por ano de alojamento, com 2 alterações por ano incluídas. Era 9€ por mês, mas o Multibanco não serve para mensalidades (ver `04-legal-fiscal-e-tecnico.md`).
+- A entrada só se paga depois de o cliente aprovar o site.
 
 ## Números
 

@@ -567,6 +567,11 @@ a {
   margin-top: 14px;
 }
 
+.passo__ligacao {
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .passo__subtitulo {
   margin: 32px 0 8px;
   font-size: 22px;
@@ -710,6 +715,85 @@ a {
 
 .meu__dica {
   margin-top: 16px;
+}
+
+/* ---------- Quanto cobrar (/quanto-cobrar) ---------- */
+.calculadora__campos {
+  display: grid;
+  gap: 22px;
+}
+
+@media (min-width: 720px) {
+  .calculadora__campos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calculadora__primeiro-ano {
+    grid-column: 1 / -1;
+  }
+}
+
+.resultado {
+  margin-bottom: 20px;
+  padding: 26px 24px;
+  border-radius: 24px;
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.resultado h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.resultado__preco {
+  margin: 6px 0 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(44px, 12vw, 60px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--luz);
+}
+
+.resultado__preco span {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--areia);
+}
+
+.resultado__nota {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.contas {
+  display: grid;
+  margin: 0;
+}
+
+.contas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.contas dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.contas .contas__total {
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+.contas__nota {
+  margin-top: 14px;
 }
 
 /* ---------- Painel no telemóvel (/painel) ---------- */

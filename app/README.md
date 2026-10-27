@@ -20,6 +20,7 @@ Abre http://localhost:3000.
 | `/` | Página principal |
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
+| `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local` |
 | `/meu/` | App do psicólogo (PWA instalável): muda as vagas e a rede. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
@@ -77,6 +78,7 @@ A fotografia de um cliente só fica pública depois de o site ser publicado. Qua
 | Modelo dos sites dos clientes | `modelos/site/index.html` e `modelos/site/estilos.css` |
 | Cores, nomes e perguntas frequentes das profissões | `modelos/site/profissoes.json` |
 | Perguntas do questionário | `src/lib/campos.js` |
+| Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json` (volta a ser lido sempre que o servidor arranca) |
 
 As mudanças nos modelos aparecem logo, sem reiniciar.

@@ -1,0 +1,36 @@
+{
+  "ano": 2026,
+  "fontes": "IRS: Lei n.º 73-A/2025 (Orçamento do Estado para 2026). IAS: Portaria n.º 480-A/2025/1. Atualizar todos os anos.",
+  "irs": {
+    "coeficiente": 0.75,
+    "escaloes": [
+      { "ate": 8342, "taxa": 0.125 },
+      { "ate": 12587, "taxa": 0.157 },
+      { "ate": 17838, "taxa": 0.212 },
+      { "ate": 23089, "taxa": 0.241 },
+      { "ate": 29397, "taxa": 0.311 },
+      { "ate": 43090, "taxa": 0.349 },
+      { "ate": 46566, "taxa": 0.431 },
+      { "ate": 86634, "taxa": 0.446 },
+      { "ate": null, "taxa": 0.48 }
+    ]
+  },
+  "irsJovem": {
+    "limite": 29542.15,
+    "isencao": [
+      { "valor": "1", "nome": "1.º ano (isenção de 100 %)", "percentagem": 1 },
+      { "valor": "2-4", "nome": "2.º ao 4.º ano (75 %)", "percentagem": 0.75 },
+      { "valor": "5-7", "nome": "5.º ao 7.º ano (50 %)", "percentagem": 0.5 },
+      { "valor": "8-10", "nome": "8.º ao 10.º ano (25 %)", "percentagem": 0.25 }
+    ]
+  },
+  "segurancaSocial": {
+    "taxa": 0.214,
+    "base": 0.7,
+    "minimoMensal": 20
+  },
+  "precoMedio": {
+    "valor": 55,
+    "ano": 2022
+  }
+}
