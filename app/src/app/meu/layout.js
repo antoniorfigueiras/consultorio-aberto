@@ -5,7 +5,7 @@ export const metadata = {
   robots: { index: false },
 };
 
-export const viewport = { themeColor: '#1F2A44' };
+export const viewport = { themeColor: '#14352D' };
 
 export default function LayoutMeu({ children }) {
   return children;

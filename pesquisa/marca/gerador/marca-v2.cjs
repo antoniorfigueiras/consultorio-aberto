@@ -1,0 +1,200 @@
+// Identidade 2: símbolo "o aberto" e logótipo com o nome em Instrument Serif (letras convertidas em formas).
+// Uso: node marca-v2.cjs <pasta da app> <pasta das letras TTF> <pasta de saída> [previsao]
+const fs = require('node:fs');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const opentype = require('opentype.js');
+
+const [APP, LETRAS, SAIDA, MODO] = process.argv.slice(2);
+const sharp = createRequire(path.join(APP, 'package.json'))('sharp');
+fs.mkdirSync(SAIDA, { recursive: true });
+
+const COR = { pinho: '#14352D', papel: '#FAF7F2', alperce: '#F2A65A' };
+const regular = opentype.loadSync(path.join(LETRAS, 'InstrumentSerif-Regular.ttf'));
+const italico = opentype.loadSync(path.join(LETRAS, 'InstrumentSerif-Italic.ttf'));
+
+const rad = (g) => (g * Math.PI) / 180;
+const f = (n) => Number(n.toFixed(2));
+
+// ---------- Símbolo: um anel aberto em cima, à direita, e o acento a sair da abertura ----------
+// Coordenadas numa grelha de 100. O acento é um traço inclinado como um acento agudo, à direita do meio da abertura.
+const G = { cx: 44, cy: 60, r: 27, traco: 12, abertura: [-104, -42], acento: { angulo: -57, de: 1.22, ate: 2.3 } };
+
+function pecasDoSimbolo(g = G) {
+  const p = (r, a) => [g.cx + r * Math.cos(rad(a)), g.cy + r * Math.sin(rad(a))];
+  const [x1, y1] = p(g.r, g.abertura[1]);
+  const [x2, y2] = p(g.r, g.abertura[0] + 360);
+  const anel = `M${f(x1)} ${f(y1)}A${g.r} ${g.r} 0 1 1 ${f(x2)} ${f(y2)}`;
+  const [a1x, a1y] = p(g.r + g.traco * g.acento.de, g.acento.angulo);
+  const [a2x, a2y] = p(g.r + g.traco * g.acento.ate, g.acento.angulo);
+  const acento = `M${f(a1x)} ${f(a1y)}L${f(a2x)} ${f(a2y)}`;
+  // Caixa à volta de tudo (o anel e as pontas redondas do acento)
+  const meio = g.traco / 2;
+  const minX = g.cx - g.r - meio;
+  const maxX = Math.max(g.cx + g.r + meio, a2x + meio);
+  const minY = Math.min(a2y - meio, g.cy - g.r - meio);
+  const maxY = g.cy + g.r + meio;
+  return { anel, acento, caixa: { minX, minY, maxX, maxY } };
+}
+
+const simboloSvg = ({ anelCor, acentoCor, margem = 0, rotulo = true }) => {
+  const { anel, acento, caixa } = pecasDoSimbolo();
+  const vb = [caixa.minX - margem, caixa.minY - margem, caixa.maxX - caixa.minX + margem * 2, caixa.maxY - caixa.minY + margem * 2].map(f);
+  const aria = rotulo ? ' role="img" aria-label="Consultório Aberto"' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"${aria}><path d="${anel}" fill="none" stroke="${anelCor}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${acentoCor}" stroke-width="${G.traco}" stroke-linecap="round"/></svg>`;
+};
+
+// Ícone da app: o símbolo claro em fundo pinho, dentro da zona segura dos ícones adaptáveis (80 % ao centro)
+const iconeSvg = ({ tamanho, raio = 0 }) => {
+  const { anel, acento, caixa } = pecasDoSimbolo();
+  const largura = caixa.maxX - caixa.minX;
+  const altura = caixa.maxY - caixa.minY;
+  const escala = (100 * 0.56) / Math.max(largura, altura);
+  const tx = 50 - (caixa.minX + largura / 2) * escala;
+  const ty = 50 - (caixa.minY + altura / 2) * escala;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${tamanho}" height="${tamanho}"><rect width="100" height="100" rx="${raio}" fill="${COR.pinho}"/><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})"><path d="${anel}" fill="none" stroke="${COR.papel}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${COR.alperce}" stroke-width="${G.traco}" stroke-linecap="round"/></g></svg>`;
+};
+
+// ---------- Logótipo: símbolo + nome ----------
+function nomeEmFormas(tamanho, comItalico) {
+  const partes = comItalico ? [['Consultório ', regular], ['Aberto', italico]] : [['Consultório Aberto', regular]];
+  let x = 0;
+  const caminhos = [];
+  for (const [texto, letra] of partes) {
+    caminhos.push(letra.getPath(texto, x, 0, tamanho));
+    x += letra.getAdvanceWidth(texto, tamanho);
+  }
+  const d = caminhos.map((c) => c.toPathData(2)).join('');
+  const caixas = caminhos.map((c) => c.getBoundingBox());
+  return {
+    d,
+    largura: x,
+    minY: Math.min(...caixas.map((c) => c.y1)),
+    maxY: Math.max(...caixas.map((c) => c.y2)),
+  };
+}
+
+function logotipoSvg({ corNome, anelCor, acentoCor, comItalico }) {
+  const tamanho = 100;
+  const nome = nomeEmFormas(tamanho, comItalico);
+  const alturaMaiusculas = 0.72 * tamanho;
+  const { anel, acento, caixa } = pecasDoSimbolo();
+  // O anel (sem o acento) fica com a altura das maiúsculas mais um pouco, assente na linha de base
+  const diametro = 2 * (G.r + G.traco / 2);
+  const escala = (alturaMaiusculas * 1.08) / diametro;
+  const baseAnel = G.cy + G.r + G.traco / 2; // fundo do anel, na grelha do símbolo
+  const tx = -caixa.minX * escala;
+  const ty = -baseAnel * escala + alturaMaiusculas * 0.02; // um nadinha abaixo da linha de base, como as letras redondas
+  const larguraSimbolo = (caixa.maxX - caixa.minX) * escala;
+  const espaco = tamanho * 0.22;
+  const xNome = larguraSimbolo + espaco;
+  const topo = Math.min(caixa.minY * escala + ty, nome.minY);
+  const fundo = Math.max(nome.maxY, ty + baseAnel * escala);
+  const margem = 4;
+  const vb = [-margem, topo - margem, xNome + nome.largura + margem * 2, fundo - topo + margem * 2].map(f);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" role="img" aria-label="Consultório Aberto"><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})"><path d="${anel}" fill="none" stroke="${anelCor}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${acentoCor}" stroke-width="${G.traco}" stroke-linecap="round"/></g><path transform="translate(${f(xNome)} 0)" fill="${corNome}" d="${nome.d}"/></svg>`;
+}
+
+// ICO com imagens PNG lá dentro (formato aceite por todos os browsers desde o Windows Vista)
+function ico(pngs) {
+  const cabecalho = Buffer.alloc(6);
+  cabecalho.writeUInt16LE(0, 0);
+  cabecalho.writeUInt16LE(1, 2);
+  cabecalho.writeUInt16LE(pngs.length, 4);
+  let deslocamento = 6 + 16 * pngs.length;
+  const entradas = pngs.map(({ tamanho, dados }) => {
+    const e = Buffer.alloc(16);
+    e.writeUInt8(tamanho >= 256 ? 0 : tamanho, 0);
+    e.writeUInt8(tamanho >= 256 ? 0 : tamanho, 1);
+    e.writeUInt16LE(1, 4);
+    e.writeUInt16LE(32, 6);
+    e.writeUInt32LE(dados.length, 8);
+    e.writeUInt32LE(deslocamento, 12);
+    deslocamento += dados.length;
+    return e;
+  });
+  return Buffer.concat([cabecalho, ...entradas, ...pngs.map((p) => p.dados)]);
+}
+
+const png = (svg, largura) => sharp(Buffer.from(svg), { density: 300 }).resize({ width: largura }).png().toBuffer();
+
+(async () => {
+  const logos = {
+    'logotipo-claro': logotipoSvg({ corNome: COR.pinho, anelCor: COR.pinho, acentoCor: COR.alperce, comItalico: true }),
+    'logotipo-escuro': logotipoSvg({ corNome: COR.papel, anelCor: COR.papel, acentoCor: COR.alperce, comItalico: true }),
+    'logotipo-claro-regular': logotipoSvg({ corNome: COR.pinho, anelCor: COR.pinho, acentoCor: COR.alperce, comItalico: false }),
+    simbolo: simboloSvg({ anelCor: COR.pinho, acentoCor: COR.alperce }),
+    'simbolo-escuro': simboloSvg({ anelCor: COR.papel, acentoCor: COR.alperce }),
+  };
+
+  if (MODO === 'previsao') {
+    // Folha de comparação: logótipos com e sem itálico, em tamanhos de cabeçalho, e os ícones
+    const linhas = [
+      [logos['logotipo-claro-regular'], 360, COR.papel],
+      [logos['logotipo-claro'], 360, COR.papel],
+      [logos['logotipo-claro'], 172, COR.papel],
+      [logos['logotipo-escuro'], 360, COR.pinho],
+    ];
+    const camadas = [];
+    let topo = 0;
+    for (const [svg, largura, fundo] of linhas) {
+      const imagem = await png(svg, largura);
+      const { height } = await sharp(imagem).metadata();
+      const caixa = await sharp({ create: { width: 900, height: height + 50, channels: 3, background: fundo } }).png().toBuffer();
+      camadas.push({ input: caixa, top: topo, left: 0 }, { input: imagem, top: topo + 25, left: 40 });
+      topo += height + 50;
+    }
+    let esquerda = 40;
+    for (const tamanho of [180, 64, 32, 16]) {
+      const imagem = await png(iconeSvg({ tamanho, raio: 22 }), tamanho);
+      camadas.push({ input: imagem, top: topo + 20, left: esquerda });
+      esquerda += tamanho + 40;
+    }
+    await sharp({ create: { width: 900, height: topo + 220, channels: 3, background: COR.papel } }).composite(camadas).png().toFile(path.join(SAIDA, 'previsao.png'));
+    console.log('previsão: regular, itálico, itálico a 172 px (cabeçalho), escuro, ícones 180/64/32/16');
+    return;
+  }
+
+  // Ficheiros finais
+  for (const nome of ['logotipo-claro', 'logotipo-escuro', 'simbolo', 'simbolo-escuro']) fs.writeFileSync(path.join(SAIDA, `${nome}.svg`), logos[nome]);
+  fs.writeFileSync(path.join(SAIDA, 'icone.svg'), iconeSvg({ tamanho: 512, raio: 0 }));
+  const icones = { 'icone-app-1024.png': [1024, 0], 'icon-512.png': [512, 0], 'icon-192.png': [192, 0], 'apple-touch-icon.png': [180, 0], 'favicon-48.png': [48, 22], 'favicon-32.png': [32, 22], 'favicon-16.png': [16, 22] };
+  for (const [nome, [tamanho, raio]] of Object.entries(icones)) fs.writeFileSync(path.join(SAIDA, nome), await png(iconeSvg({ tamanho, raio }), tamanho));
+  fs.writeFileSync(
+    path.join(SAIDA, 'favicon.ico'),
+    ico(await Promise.all([16, 32, 48].map(async (tamanho) => ({ tamanho, dados: await png(iconeSvg({ tamanho, raio: 22 }), tamanho) })))),
+  );
+  // PNG para o kit da marca
+  for (const nome of ['logotipo-claro', 'logotipo-escuro', 'simbolo', 'simbolo-escuro']) fs.writeFileSync(path.join(SAIDA, `${nome}.png`), await png(logos[nome], nome.startsWith('logotipo') ? 1600 : 600));
+
+  // O nome sozinho, para quando o símbolo já aparece ao lado
+  for (const [ficheiro, cor] of [['nome-claro', COR.pinho], ['nome-escuro', COR.papel]]) {
+    const nome = nomeEmFormas(100, true);
+    const vb = [-4, nome.minY - 4, nome.largura + 8, nome.maxY - nome.minY + 8].map(f);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" role="img" aria-label="Consultório Aberto"><path fill="${cor}" d="${nome.d}"/></svg>`;
+    fs.writeFileSync(path.join(SAIDA, `${ficheiro}.svg`), svg);
+    fs.writeFileSync(path.join(SAIDA, `${ficheiro}.png`), await png(svg, 1400));
+  }
+
+  // O símbolo de cada profissão: o acento na cor da profissão (as mesmas de modelos/site/profissoes.json)
+  const profissoes = { psicologia: '#6E5BA8', nutricao: '#557229', fisioterapia: '#2C6E9E', 'terapia-da-fala': '#B2456E' };
+  for (const [profissao, cor] of Object.entries(profissoes)) {
+    fs.writeFileSync(path.join(SAIDA, `simbolo-${profissao}.png`), await png(simboloSvg({ anelCor: COR.pinho, acentoCor: cor }), 600));
+  }
+
+  // A paleta
+  const paleta = [
+    ['Pinho', '#14352D', COR.papel],
+    ['Papel', '#FAF7F2', COR.pinho],
+    ['Linho', '#F1ECE3', COR.pinho],
+    ['Alperce', '#F2A65A', COR.pinho],
+    ['Salva', '#DCE6D5', COR.pinho],
+    ['Grafite', '#4D5A54', COR.papel],
+  ];
+  const amostras = paleta
+    .map(([nome, hex, texto], i) => `<g transform="translate(${i * 200} 0)"><rect width="200" height="260" fill="${hex}" stroke="#E5DFD4"/><text x="20" y="200" font-family="Georgia, serif" font-size="26" fill="${texto}">${nome}</text><text x="20" y="232" font-family="Arial, sans-serif" font-size="18" fill="${texto}">${hex}</text></g>`)
+    .join('');
+  fs.writeFileSync(path.join(SAIDA, 'paleta.png'), await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260">${amostras}</svg>`)).png().toBuffer());
+
+  console.log(fs.readdirSync(SAIDA).join('\n'));
+})();

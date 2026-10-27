@@ -1,60 +1,82 @@
 # Consultório Aberto · Guia da marca
 
-## Onde fica cada coisa
-
-- `consultorio-aberto/pesquisa/marca/` é esta pasta, com a marca.
-- `consultorio-aberto/app/` é o código da aplicação. Está vazia e pronta para criar a PWA, por exemplo com `npm create vite@latest .` dentro de `app/`.
-- Depois de criado o projeto, copia o conteúdo de `marca/icones/` para `app/public/` (ver "Na PWA", mais abaixo).
+Identidade 2, de 27 de outubro de 2026. Substitui a primeira versão (o «ó» com a Fraunces, em azul-marinho e areia).
 
 ## A ideia
 
-Em português, «ó» é um o aberto. O símbolo é o ó de Consultório, com o acento na cor Luz. Em cada profissão, o acento muda de cor. O resto fica igual.
+Em português, «ó» é um o aberto. O símbolo é um anel aberto em cima, à direita, com o acento a sair da abertura: lê-se «ó» e diz «aberto». O anel é verde-pinho e o acento é alperce. Nas profissões, o acento muda de cor.
 
-## O que está em cada pasta
+O resto da identidade quer passar calma e confiança, como uma sala de consultas bem cuidada:
+
+- verde-pinho, a cor das marcas de saúde mental em que as pessoas confiam;
+- um fundo cor de papel;
+- uma letra editorial, com o itálico para dar ênfase.
+
+## Onde fica cada coisa
 
 | Pasta | Conteúdo |
 |---|---|
-| `logotipo/png` | Símbolo, logótipo (símbolo e nome) e só o nome. Fundo transparente. Versões claras (para fundos claros) e escuras (para fundos escuros). Símbolo nas cores das 4 profissões |
-| `logotipo/svg` | Os mesmos em vetor. As letras já estão desenhadas como formas, por isso não precisam das fontes instaladas |
+| `logotipo/svg` | Logótipo (símbolo e nome), só o nome e só o símbolo, em versões clara (para fundos claros) e escura (para fundos escuros). As letras já estão convertidas em formas: não precisam das fontes instaladas |
+| `logotipo/png` | Os mesmos em PNG, com fundo transparente, e o símbolo nas cores das 4 profissões |
 | `icones` | Ícone da app (1024), ícones da PWA (192 e 512), ícone para iPhone (180), favicons (16, 32, 48 e `favicon.ico`) e o `site.webmanifest` |
-| `cores` | `paleta.png` e `cores.css` com as variáveis de cor e de letra |
-| `letras` | Fraunces e Inter nos pesos usados |
-| `aplicacoes` | Publicação para o Instagram, cartão de visita (frente e verso), a marca em uso e a apresentação do símbolo |
-| `gerador` | Os scripts que desenharam os logótipos e os ícones. Para voltar a gerar tudo (por exemplo, depois de mudar uma cor em `lib.ps1`), corre `gerador\export.ps1` no PowerShell |
+| `cores` | `paleta.png` e `cores.css`, com as cores e as letras |
+| `letras` | Instrument Serif (normal e itálico) e Instrument Sans, para programas de desenho. Ficam também a Fraunces e a Inter, que os sites dos clientes ainda usam |
+| `gerador` | `marca-v2.cjs` gera o símbolo, os logótipos, os ícones e a paleta. Os `.ps1` são da primeira versão |
+| `aplicacoes` | Exemplos da primeira versão (cartão, publicação para o Instagram). **Por refazer** com a identidade 2 |
+
+A app usa estes ficheiros a partir de `app/modelos/partilhado/marca/` e `app/public/`.
 
 ## Logótipo
 
-- **Fundo claro:** usa as versões `-claro`. **Fundo escuro (Tinta):** usa as versões `-escuro`.
-- **Espaço livre:** deixa à volta do logótipo pelo menos a altura do acento do ó.
-- **Tamanho mínimo:** o logótipo com o nome não deve ter menos de 120 px de largura. Abaixo disso, usa só o símbolo.
-- **Não fazer:** esticar, rodar, mudar a cor do o, trocar a letra, pôr sombras ou contornos.
-- O acento só muda de cor nas versões das profissões.
+- **Fundo claro:** usa as versões `-claro`. **Fundo escuro (pinho):** usa as versões `-escuro`.
+- **Espaço livre:** deixa à volta do logótipo pelo menos a altura do anel.
+- **Tamanho mínimo:** o logótipo com o nome não deve ter menos de 160 px de largura (23 px de altura). Abaixo disso, usa só o símbolo.
+- **No cabeçalho das páginas:** 30 a 32 px de altura.
+- **Não fazer:** esticar, rodar, mudar as cores, fechar o anel, pôr sombras ou contornos.
 
 ## Cores
 
-| Nome | Hex | RGB | Uso |
-|---|---|---|---|
-| Tinta | #1F2A44 | 31 42 68 | Texto, títulos e fundos escuros |
-| Areia | #F7F2EA | 247 242 234 | Fundo principal |
-| Luz | #F2A65A | 242 166 90 | Botões e o acento do ó. Nunca como texto em fundo claro |
-| Grafite | #5E6270 | 94 98 112 | Texto secundário |
-| Branco | #FFFFFF | 255 255 255 | Cartões |
-
-| Profissão | Hex | RGB |
+| Nome | Hex | Uso |
 |---|---|---|
-| Psicologia | #6E5BA8 | 110 91 168 |
-| Nutrição | #557229 | 85 114 41 |
-| Fisioterapia | #2C6E9E | 44 110 158 |
-| Terapia da fala | #B2456E | 178 69 110 |
+| Pinho | #14352D | Texto, títulos, botões principais e fundos escuros |
+| Papel | #FAF7F2 | Fundo principal |
+| Linho | #F1ECE3 | Fundos alternados e cartões |
+| Salva | #DCE6D5 | Superfícies suaves e vistos |
+| Alperce | #F2A65A | O acento do símbolo, sublinhados, destaques e botões em fundo pinho |
+| Grafite | #4D5A54 | Texto secundário |
 
-As cores das profissões só aparecem no acento e em pequenos destaques. Todas têm contraste suficiente para texto em fundo Areia e branco.
+**Contrastes** (o mínimo para texto é 4,5:1):
+
+| Combinação | Contraste |
+|---|---|
+| Pinho em papel | 12,5:1 |
+| Grafite em papel | 6,8:1 |
+| Alperce em pinho, e pinho em alperce | 6,6:1 |
+| **Alperce em papel** | **1,9:1. Nunca para texto** |
+
+Em fundo claro, o alperce só aparece em formas: o acento, sublinhados, pontos e botões com texto pinho.
+
+As cores das profissões só aparecem no acento do símbolo e nos sites dos clientes:
+
+| Profissão | Hex |
+|---|---|
+| Psicologia | #6E5BA8 |
+| Nutrição | #557229 |
+| Fisioterapia | #2C6E9E |
+| Terapia da fala | #B2456E |
 
 ## Letras
 
-- **Fraunces** (pesos 500 e 600) para títulos e para o nome.
-- **Inter** (pesos 400 e 600) para texto, botões e formulários.
-- As duas são grátis e permitem uso comercial (licença SIL Open Font License).
-- Na web, carrega-as do Google Fonts (a ligação está no início do `cores.css`). Os ficheiros em `letras/` servem para programas de desenho.
+- **Instrument Serif:** para títulos e para o nome. Só tem um peso, por isso nunca se põe em negrito. O itálico serve para a palavra que importa: «O teu consultório, *aberto* na internet.»
+- **Instrument Sans:** para texto, botões e formulários. Peso 400 no texto e 600 nos botões e rótulos.
+- As duas são grátis e permitem uso comercial (licença SIL Open Font License, em `app/modelos/partilhado/letras/LICENCA-instrument.txt`).
+- Na web, carregam-se de `/recursos/partilhado/letras/`, e não do Google Fonts.
+
+## Formas
+
+- **Botões em pílula:** cantos totalmente redondos. O principal é pinho com texto papel. Em fundo pinho, alperce com texto pinho.
+- **Cartões:** cantos de 24 a 32 px, cartões brancos sobre papel, e um ou outro em linho, salva ou pinho para dar ritmo.
+- **O arco:** a forma de uma porta, com o topo redondo, por trás de imagens. Diz «consultório aberto» sem palavras.
 
 ## Tom de voz
 
@@ -64,28 +86,16 @@ As cores das profissões só aparecem no acento e em pequenos destaques. Todas t
 - **Assinatura:** "O teu consultório, aberto na internet."
 - **Oferta:** "Site profissional, pronto em 48 horas."
 
-## Na PWA
+## Voltar a gerar os ficheiros
 
-1. Copia o conteúdo de `marca/icones/` para `app/public/`.
-2. Põe isto no `<head>` do `index.html`:
-
-```html
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#1F2A44">
+```
+cd pesquisa/marca/gerador
+npm install opentype.js@1.3.4
+node marca-v2.cjs ../../../app ../letras <pasta de saída>
 ```
 
-3. Copia as variáveis de `marca/cores/cores.css` para o CSS principal da app.
-4. Para o logótipo no cabeçalho, copia `marca/logotipo/svg/logotipo-claro.svg` para a app.
+O script precisa do `sharp` da app e das letras TTF desta pasta. A geometria do símbolo está no início do ficheiro (`const G`).
 
-## Cartão de visita
+## Registo da marca
 
-Os PNG em `aplicacoes/` servem para ver o resultado. Para imprimir, pede à gráfica um ficheiro com 3 mm de margem de corte (sangria), ou envia-lhes os SVG e as cores desta página.
-
-## Próximos passos
-
-1. Registar o consultorioaberto.pt e, se possível, o .com.
-2. Reservar @consultorioaberto no Instagram e no LinkedIn.
-3. Quando houver clientes, registar a marca no INPI.
+O nome «Consultório Aberto» é descritivo, por isso é difícil de registar sozinho. Regista no INPI uma marca mista (nome e símbolo): a proteção vem sobretudo do símbolo. Confirma com quem fizer o registo.

@@ -4,7 +4,7 @@ export const metadata = {
   appleWebApp: { capable: true, title: 'Painel', statusBarStyle: 'default' },
 };
 
-export const viewport = { themeColor: '#1F2A44' };
+export const viewport = { themeColor: '#14352D' };
 
 export default function LayoutPainel({ children }) {
   return children;

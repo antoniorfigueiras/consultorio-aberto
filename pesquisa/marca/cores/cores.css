@@ -1,18 +1,22 @@
-/* Consultorio Aberto: cores e letras */
-/* Letras: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&display=swap"> */
+/* Consultório Aberto: cores e letras da identidade 2 (outubro de 2026) */
+/* Letras: servir os ficheiros de app/modelos/partilhado/letras/ (instrument-serif, instrument-serif-italico, instrument-sans).
+   Não as carregar do Google Fonts: os sites prometem não carregar nada de outros servidores. */
 :root {
-  --tinta: #1F2A44;
-  --areia: #F7F2EA;
-  --luz: #F2A65A;
-  --grafite: #5E6270;
+  --pinho: #14352D;   /* texto, títulos, botões principais, fundos escuros */
+  --papel: #FAF7F2;   /* fundo principal */
+  --linho: #F1ECE3;   /* fundos alternados e cartões */
+  --salva: #DCE6D5;   /* superfícies suaves, vistos */
+  --alperce: #F2A65A; /* o acento do símbolo e destaques. Nunca como texto em fundo claro */
+  --grafite: #4D5A54; /* texto secundário */
   --branco: #FFFFFF;
-  --borda: #E8E0D2;
+  --borda: #E5DFD4;
 
+  /* O acento do símbolo em cada profissão (os sites dos clientes usam estas cores) */
   --psicologia: #6E5BA8;
   --nutricao: #557229;
   --fisioterapia: #2C6E9E;
   --terapia-da-fala: #B2456E;
 
-  --letra-titulos: 'Fraunces', Georgia, serif;
-  --letra-texto: 'Inter', system-ui, sans-serif;
+  --letra-titulos: 'Instrument Serif', Georgia, serif;
+  --letra-texto: 'Instrument Sans', system-ui, sans-serif;
 }

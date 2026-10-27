@@ -19,7 +19,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 |---|---|
 | Negócio | Kit de arranque (sites) para psicólogos |
 | Nome | Consultório Aberto · consultorioaberto.pt |
-| Marca | Versão A, o «ó» (ver `marca/LEIA-ME.md`) |
+| Marca | Identidade 2, de 27/10/2026: verde-pinho, Instrument Serif e Sans, símbolo «o aberto» (ver `marca/LEIA-ME.md`). O nome fica; registar como marca mista |
 | Preço a testar | 149–199€ de entrada + 99€ por ano (decidido a 27/10/2026; antes era 9€ por mês) |
 | Pagamento | A entrada só se paga depois de o cliente aprovar o site |
 | Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |

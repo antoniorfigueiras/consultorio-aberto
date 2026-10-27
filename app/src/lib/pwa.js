@@ -21,8 +21,8 @@ export function respostaManifesto({ nome, nomeCurto, descricao, pasta }) {
       start_url: pasta,
       scope: pasta,
       display: 'standalone',
-      background_color: '#F7F2EA',
-      theme_color: '#1F2A44',
+      background_color: '#FAF7F2',
+      theme_color: '#14352D',
       icons: ICONES,
     },
     { headers: { 'content-type': 'application/manifest+json; charset=utf-8' } },
@@ -96,10 +96,10 @@ export function respostaSemLigacao({ app, texto, voltar }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sem ligação · ${app}</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #F7F2EA; color: #1F2A44; font-family: system-ui, sans-serif; text-align: center; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #FAF7F2; color: #14352D; font-family: system-ui, sans-serif; text-align: center; }
   h1 { font-family: Georgia, serif; font-size: 28px; margin: 0 0 10px; }
-  p { margin: 0 0 24px; color: #5E6270; font-size: 17px; }
-  a { display: inline-block; padding: 14px 22px; border-radius: 14px; background: #1F2A44; color: #F7F2EA; font-weight: 600; text-decoration: none; }
+  p { margin: 0 0 24px; color: #4D5A54; font-size: 17px; }
+  a { display: inline-block; padding: 14px 22px; border-radius: 999px; background: #14352D; color: #FAF7F2; font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
