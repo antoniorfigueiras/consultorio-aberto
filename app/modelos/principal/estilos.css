@@ -1,29 +1,5 @@
 /* Página principal de consultorioaberto.pt e a página de privacidade, com a identidade 2 (verde-pinho, papel e alperce).
-   As cores e as letras são redefinidas aqui, por cima do base.css: os sites dos clientes usam o base.css e ficam iguais. */
-
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('../partilhado/letras/instrument-serif.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('../partilhado/letras/instrument-serif-italico.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('../partilhado/letras/instrument-sans.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
+   As letras vêm do base.css; as cores são redefinidas aqui para as da marca (os sites dos clientes ficam com as do base.css). */
 
 :root {
   --tinta: #14352D; /* pinho */
@@ -41,18 +17,6 @@
   --letra-titulos: 'Instrument Serif', Georgia, serif;
   --letra-texto: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --largura: 1200px;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
-  /* A Instrument Serif só tem um peso: sem isto, o browser inventava negritos */
-  font-synthesis: none;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: 400;
 }
 
 h1 em,

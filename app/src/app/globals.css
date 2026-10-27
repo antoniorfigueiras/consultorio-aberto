@@ -24,21 +24,6 @@
   font-display: swap;
 }
 
-/* As letras dos sites dos clientes: a imagem para partilhar (ImagemParaPartilhar.js) desenha-se com elas */
-@font-face {
-  font-family: 'Fraunces';
-  src: url('/recursos/partilhado/letras/fraunces.woff2') format('woff2');
-  font-weight: 500 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/recursos/partilhado/letras/inter.woff2') format('woff2');
-  font-weight: 400 600;
-  font-display: swap;
-}
-
 :root {
   --tinta: #14352D; /* pinho */
   --areia: #FAF7F2; /* papel */

@@ -120,8 +120,8 @@ body.peca {
 .documento h1 {
   margin: 0;
   font-family: var(--letra-titulos);
-  font-size: 22pt;
-  font-weight: 600;
+  font-size: 28pt;
+  font-weight: 400;
 }
 
 .documento__sub {
@@ -133,8 +133,8 @@ body.peca {
 .documento h2 {
   margin: 6mm 0 1.5mm;
   font-family: var(--letra-titulos);
-  font-size: 13pt;
-  font-weight: 600;
+  font-size: 16pt;
+  font-weight: 400;
   break-after: avoid;
 }
 
@@ -233,8 +233,8 @@ body.peca {
 
 .cartao__nome {
   font-family: var(--letra-titulos);
-  font-size: 14pt;
-  font-weight: 600;
+  font-size: 17pt;
+  font-weight: 400;
   line-height: 1.1;
 }
 
@@ -279,8 +279,8 @@ body.peca {
 .cartao__chamada {
   margin-bottom: 1.5mm;
   font-family: var(--letra-titulos);
-  font-size: 12pt;
-  font-weight: 600;
+  font-size: 14pt;
+  font-weight: 400;
   line-height: 1.15;
 }
 
@@ -346,8 +346,8 @@ body.peca {
 .cartaz__nome {
   margin-top: 8mm;
   font-family: var(--letra-titulos);
-  font-size: 26pt;
-  font-weight: 600;
+  font-size: 32pt;
+  font-weight: 400;
 }
 
 .cartaz__titulo {
@@ -360,8 +360,8 @@ body.peca {
 .cartaz__chamada {
   margin: 16mm 0 10mm;
   font-family: var(--letra-titulos);
-  font-size: 40pt;
-  font-weight: 600;
+  font-size: 52pt;
+  font-weight: 400;
   line-height: 1.05;
 }
 

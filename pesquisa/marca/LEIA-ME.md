@@ -20,7 +20,7 @@ O resto da identidade quer passar calma e confiança, como uma sala de consultas
 | `logotipo/png` | Os mesmos em PNG, com fundo transparente, e o símbolo nas cores das 4 profissões |
 | `icones` | Ícone da app (1024), ícones da PWA (192 e 512), ícone para iPhone (180), favicons (16, 32, 48 e `favicon.ico`) e o `site.webmanifest` |
 | `cores` | `paleta.png` e `cores.css`, com as cores e as letras |
-| `letras` | Instrument Serif (normal e itálico) e Instrument Sans, para programas de desenho. Ficam também a Fraunces e a Inter, que os sites dos clientes ainda usam |
+| `letras` | Instrument Serif (normal e itálico) e Instrument Sans, para programas de desenho. A Fraunces e a Inter são da primeira versão e já não se usam |
 | `gerador` | `marca-v2.cjs` gera o símbolo, os logótipos, os ícones e a paleta. Os `.ps1` são da primeira versão |
 | `aplicacoes` | Exemplos da primeira versão (cartão, publicação para o Instagram). **Por refazer** com a identidade 2 |
 
@@ -55,6 +55,8 @@ A app usa estes ficheiros a partir de `app/modelos/partilhado/marca/` e `app/pub
 | **Alperce em papel** | **1,9:1. Nunca para texto** |
 
 Em fundo claro, o alperce só aparece em formas: o acento, sublinhados, pontos e botões com texto pinho.
+
+**Os sites dos clientes** não usam o verde-pinho: são a marca de cada profissional. Têm as mesmas letras, o fundo papel e as mesmas formas (botões em pílula, fotografia em arco), com o texto em azul-tinta (#1F2A44) e a cor da profissão nos destaques. O mesmo vale para os documentos, os cartões, o cartaz e a imagem das vagas.
 
 As cores das profissões só aparecem no acento do símbolo e nos sites dos clientes:
 

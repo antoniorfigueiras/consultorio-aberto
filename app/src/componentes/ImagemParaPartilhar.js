@@ -13,7 +13,8 @@ const MENSAGENS = {
   nao: 'Agenda cheia. A lista de espera está aberta.',
 };
 
-const CORES = { tinta: '#1F2A44', areia: '#F7F2EA', grafite: '#5E6270' };
+// As cores e as letras dos sites dos clientes (modelos/partilhado/base.css)
+const CORES = { tinta: '#1F2A44', areia: '#FAF7F2', grafite: '#5B6170' };
 
 // Parte o texto em linhas que caibam na largura
 function linhas(contexto, texto, largura) {
@@ -49,7 +50,12 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   const margem = 80;
   const util = largura - margem * 2;
 
-  await Promise.all([document.fonts.load('600 80px Fraunces'), document.fonts.load('400 34px Inter'), document.fonts.load('600 34px Inter')]);
+  await Promise.all([
+    document.fonts.load('400 80px "Instrument Serif"'),
+    document.fonts.load('italic 400 80px "Instrument Serif"'),
+    document.fonts.load('400 34px "Instrument Sans"'),
+    document.fonts.load('600 34px "Instrument Sans"'),
+  ]);
 
   const tela = document.createElement('canvas');
   tela.width = largura;
@@ -58,8 +64,8 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   c.fillStyle = CORES.areia;
   c.fillRect(0, 0, largura, altura);
 
-  // Fotografia, ou as iniciais na cor clara da profissão
-  retanguloRedondo(c, margem, margem, util, fotoAltura, 48);
+  // Fotografia, ou as iniciais na cor clara da profissão, num arco (como no site)
+  retanguloRedondo(c, margem, margem, util, fotoAltura, [util / 2, util / 2, 48, 48]);
   c.save();
   c.clip();
   if (fotografia) {
@@ -72,7 +78,7 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
     c.fillStyle = corClara;
     c.fillRect(margem, margem, util, fotoAltura);
     c.fillStyle = corTexto;
-    c.font = '600 220px Fraunces';
+    c.font = 'italic 400 260px "Instrument Serif"';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText((partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase(), largura / 2, margem + fotoAltura / 2);
@@ -85,7 +91,7 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   c.fillStyle = cor;
   c.fillRect(margem, y - 50, 90, 10);
   c.fillStyle = CORES.tinta;
-  c.font = '600 80px Fraunces';
+  c.font = '400 92px "Instrument Serif"';
   c.textBaseline = 'alphabetic';
   for (const linha of linhas(c, MENSAGENS[vagas] ?? MENSAGENS.sim, util)) {
     y += 92;
@@ -93,18 +99,18 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   }
 
   // Nome e título
-  y += 90;
+  y += 92;
   c.fillStyle = corTexto;
-  c.font = '600 50px Fraunces';
+  c.font = '400 60px "Instrument Serif"';
   c.fillText(nome, margem, y);
   y += 54;
   c.fillStyle = CORES.grafite;
-  c.font = '400 34px Inter';
+  c.font = '400 34px "Instrument Sans"';
   c.fillText(titulo, margem, y);
 
   // Endereço do site, no fundo
   c.fillStyle = CORES.tinta;
-  c.font = '600 34px Inter';
+  c.font = '600 34px "Instrument Sans"';
   c.fillText(endereco, margem, altura - margem);
 
   return new Promise((resolver) => tela.toBlob(resolver, 'image/png'));
