@@ -1,4 +1,5 @@
 import { listarClientes } from './bd';
+import { urlPublico } from './caminhos';
 
 const normal = (texto) =>
   String(texto ?? '')
@@ -9,6 +10,14 @@ const normal = (texto) =>
 
 // Endereço público do site de um cliente: o domínio dele ou, enquanto não houver, a cópia servida por este servidor
 export const urlDoSite = (cliente) => (cliente.dados.dominio ? `https://${cliente.dados.dominio}` : `/sites/${cliente.slug}/`);
+
+// Endereço completo, para os códigos QR e para a pré-visualização dos links partilhados.
+// Sem domínio do cliente, usa o endereço público da app (URL_PUBLICO) ou, em desenvolvimento, o endereço onde a app está a correr.
+export const enderecoCompleto = (cliente, origem = '') =>
+  cliente.dados.dominio ? `https://${cliente.dados.dominio}/` : `${urlPublico() || origem}/sites/${cliente.slug}/`;
+
+// Endereço para mostrar em texto (cartão, cartaz, imagens): sem https:// nem a barra do fim
+export const enderecoCurto = (endereco) => endereco.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const comVagas = (cliente) => ['sim', 'poucas'].includes(cliente.dados.vagas ?? 'sim');
 

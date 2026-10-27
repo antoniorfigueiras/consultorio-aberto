@@ -49,7 +49,16 @@ export const CAMPOS = {
     ],
     ajuda: 'Só com o acordo do cliente.',
   },
-  cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona.' },
+  diretorio: {
+    rotulo: 'Diretório',
+    obrigatorio: true,
+    opcoes: [
+      { valor: 'sim', nome: 'Aparece no diretório' },
+      { valor: 'nao', nome: 'Não aparece' },
+    ],
+    ajuda: 'A página /psicologos, onde os pacientes procuram por cidade e por área. Só aparecem sites publicados. O cliente também muda isto na app.',
+  },
+  cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona e para o diretório.' },
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
   notaContacto: { rotulo: 'Nota junto aos contactos', max: 160 },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
@@ -63,7 +72,7 @@ export const GRUPOS_PEDIDO = [
 
 export const GRUPOS_EDITOR = [
   ...GRUPOS_PEDIDO,
-  { titulo: 'Vagas e rede', campos: ['vagas', 'rede', 'cidade'] },
+  { titulo: 'Vagas, rede e diretório', campos: ['vagas', 'rede', 'diretorio', 'cidade'] },
   { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos'] },
 ];
 

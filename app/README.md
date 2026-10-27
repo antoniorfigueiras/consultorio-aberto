@@ -24,6 +24,8 @@ Abre http://localhost:3000.
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local` |
 | `/meu/` | App do psicólogo (PWA instalável): muda as vagas e a rede e, em `/meu/site`, os textos, os contactos, o preço, o horário e a fotografia. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
+| `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`) e por área. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
+| `/meu/imprimir/<peça>` | Consentimento informado, contrato terapêutico, aviso de privacidade para os pacientes, registo de tratamentos, cartões de visita e cartaz com QR, já preenchidos. O cliente abre-os na app; tu, no painel, em cada cliente |
 
 ## Vagas e rede de colegas
 
@@ -34,6 +36,11 @@ Abre http://localhost:3000.
 - No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior.
 
 O aviso "ExperimentalWarning: SQLite" no terminal é normal: a base de dados usa o SQLite que vem com o Node.
+
+## Imagens para partilhar e pré-visualização dos links
+
+- Na app, com o site publicado, o psicólogo cria uma imagem com as vagas (publicação 4:5 ou story) e partilha-a no Instagram ou no WhatsApp. A imagem é desenhada no próprio telemóvel.
+- Quando alguém partilha o link do site, aparece a fotografia do psicólogo. Isto só funciona no site publicado com domínio próprio ou com o `URL_PUBLICO` definido, porque precisa do endereço completo.
 
 ## O painel no telemóvel
 
@@ -84,6 +91,8 @@ A fotografia de um cliente só fica pública depois de o site ser publicado. Qua
 | Modelo dos sites dos clientes | `modelos/site/index.html` e `modelos/site/estilos.css` |
 | Cores, nomes e perguntas frequentes das profissões | `modelos/site/profissoes.json` |
 | Perguntas do questionário | `src/lib/campos.js` |
+| Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |
+| Tirar o aviso "Modelo por rever" dos documentos, depois de um jurista os rever | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
 | Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json` (volta a ser lido sempre que o servidor arranca) |
 

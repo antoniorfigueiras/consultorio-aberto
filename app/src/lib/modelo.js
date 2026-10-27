@@ -4,7 +4,16 @@ import { MODELOS } from './caminhos';
 import { PREDEFINICOES } from './campos';
 
 // Os modelos são lidos a cada pedido, para que uma mudança num .html apareça logo
-const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf8');
+export const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf8');
+
+// Campos deixados em branco ficam com o texto predefinido
+export function comPredefinicoes(dadosCliente) {
+  const dados = { ...PREDEFINICOES };
+  for (const [chave, valor] of Object.entries(dadosCliente)) {
+    if (valor !== '' && valor != null) dados[chave] = valor;
+  }
+  return dados;
+}
 
 export const escapar = (valor) =>
   String(valor).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -34,7 +43,7 @@ export const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 
 // O símbolo vai ao lado de um texto: fica escondido dos leitores de ecrã e o tamanho vem do CSS
-const simboloDecorativo = () =>
+export const simboloDecorativo = () =>
   ler('partilhado/marca/simbolo.svg').replace(/<svg([^>]*)>/, (_, atributos) =>
     `<svg${atributos.replace(/\s(width|height|role|aria-label)="[^"]*"/g, '')} aria-hidden="true" focusable="false">`);
 
@@ -65,11 +74,7 @@ const PASSOS_ONLINE =`<p class="seccao__intro">As consultas online são feitas p
  *   { raizPartilhado, raizModelo, raizFotografia, linkInicio, linkPrivacidade, urlRede }
  */
 export function paginasCliente(cliente, ligacoes) {
-  // Campos deixados em branco ficam com o texto predefinido
-  const dados = { ...PREDEFINICOES };
-  for (const [chave, valor] of Object.entries(cliente.dados)) {
-    if (valor !== '' && valor != null) dados[chave] = valor;
-  }
+  const dados = comPredefinicoes(cliente.dados);
   const profissao = profissoes()[dados.profissao];
   if (!profissao) throw new Error(`Profissão desconhecida: "${dados.profissao}"`);
 
@@ -142,6 +147,17 @@ export function paginasCliente(cliente, ligacoes) {
       )
     : '';
 
+  // Pré-visualização quando alguém partilha o link (WhatsApp, Instagram, Facebook): com a fotografia, se houver.
+  // Só existe no site publicado, que é o único com endereço completo.
+  const partilhaHtml = ligacoes.urlSite
+    ? [
+        `<meta property="og:url" content="${escapar(ligacoes.urlSite)}">`,
+        dados.fotografia ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + dados.fotografia)}">` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '';
+
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -183,6 +199,7 @@ export function paginasCliente(cliente, ligacoes) {
     ano: new Date().getFullYear(),
     simboloSvg: simboloDecorativo(),
     jsonLd,
+    partilhaHtml,
   };
 
   return {

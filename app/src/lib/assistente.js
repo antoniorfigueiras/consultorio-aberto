@@ -186,6 +186,7 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     cidade: presencial ? cidade : '',
     vagas: VAGAS.some((opcao) => opcao.valor === r.vagas) ? r.vagas : 'sim',
     rede: r.rede === 'sim' ? 'sim' : 'nao',
+    diretorio: 'sim',
     vagasAtualizadoEm: rascunho ? '' : new Date().toISOString(),
     mapa: '',
     horario: [],

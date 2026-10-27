@@ -3,6 +3,7 @@ import path from 'node:path';
 import { marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, urlPublico } from './caminhos';
 import { paginasCliente } from './modelo';
+import { enderecoCompleto } from './rede';
 
 // Escreve o site do cliente como ficheiros estáticos, prontos a pôr no alojamento.
 // Os sites não dependem deste servidor: se ele parar, continuam no ar.
@@ -19,6 +20,8 @@ export async function publicarCliente(cliente) {
     linkPrivacidade: 'privacidade.html',
     // Em produção o site vive noutro domínio: a página da rede fica no endereço público da app
     urlRede: `${urlPublico()}/rede/`,
+    // A pré-visualização dos links partilhados precisa do endereço completo: sem domínio nem URL_PUBLICO, fica de fora
+    urlSite: cliente.dados.dominio || urlPublico() ? enderecoCompleto(cliente) : '',
   });
 
   await writeFile(path.join(destino, 'index.html'), index);

@@ -586,6 +586,9 @@ export default function AssistentePedido() {
               <p className="passo__ajuda">
                 Revê as tuas respostas. Depois de enviares, preparamos o teu site e mostramos-te o resultado em 48 horas. O percurso, a abordagem e o horário juntam-se depois.
               </p>
+              <p className="passo__ajuda">
+                Quando o site for publicado, apareces também no <a href="/psicologos" target="_blank" rel="noopener">diretório de psicólogos</a>. Podes sair quando quiseres, na tua app.
+              </p>
               <dl className="resumo">
                 {resumo.map((linha) => (
                   <div key={linha.passo}>

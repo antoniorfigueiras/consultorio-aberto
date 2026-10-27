@@ -3,11 +3,12 @@ import path from 'node:path';
 import { MODELOS, TIPOS, dentroDe } from '@/lib/caminhos';
 import { naoEncontrado } from '@/lib/vistas';
 
-// Ficheiros dos modelos que o browser pode pedir: tudo em partilhado/ e só o CSS de site/ e principal/
+// Ficheiros dos modelos que o browser pode pedir: tudo em partilhado/ e só o CSS de site/, principal/ e imprimir/
 const PERMITIDOS = {
   partilhado: null,
   site: ['estilos.css'],
   principal: ['estilos.css'],
+  imprimir: ['imprimir.css'],
 };
 
 export async function GET(_pedido, { params }) {

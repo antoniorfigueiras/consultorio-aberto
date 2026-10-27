@@ -24,6 +24,10 @@ export async function PATCH(pedido) {
     if (!REDE.includes(corpo.rede)) return Response.json({ ok: false, erro: 'Opção de rede inválida.' }, { status: 400 });
     dados.rede = corpo.rede;
   }
+  if (corpo.diretorio !== undefined) {
+    if (!REDE.includes(corpo.diretorio)) return Response.json({ ok: false, erro: 'Opção de diretório inválida.' }, { status: 400 });
+    dados.diretorio = corpo.diretorio;
+  }
 
   let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados });
 
@@ -37,6 +41,7 @@ export async function PATCH(pedido) {
     ok: true,
     vagas: atualizado.dados.vagas,
     rede: atualizado.dados.rede,
+    diretorio: atualizado.dados.diretorio ?? 'sim',
     vagasAtualizadoEm: atualizado.dados.vagasAtualizadoEm ?? '',
   });
 }

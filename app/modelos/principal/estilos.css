@@ -270,6 +270,28 @@
   margin-bottom: 14px;
 }
 
+/* Rede de colegas: a única secção escura, para se destacar */
+.seccao--tinta {
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.seccao--tinta .seccao__intro,
+.rede__nota {
+  color: var(--areia);
+  opacity: 0.85;
+}
+
+.seccao--tinta .item {
+  border-color: transparent;
+  color: var(--tinta);
+}
+
+.rede__nota {
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
 /* Preço */
 .preco {
   display: grid;

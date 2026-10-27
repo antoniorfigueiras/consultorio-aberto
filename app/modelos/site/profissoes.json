@@ -7,20 +7,28 @@
     "corTexto": "#4F3F8C",
     "perguntas": [
       {
-        "pergunta": "Preciso de encaminhamento do médico?",
-        "resposta": "Não. Pode marcar diretamente, por mensagem ou por telefone."
+        "pergunta": "Como sei se preciso de um psicólogo?",
+        "resposta": "Não precisa de estar em crise para marcar. Se alguma coisa o preocupa há algum tempo, ou se sente que já não consegue resolvê-la sozinho, vale a pena conversar. Na primeira consulta percebemos juntos se faz sentido continuar."
       },
       {
-        "pergunta": "O que conto nas consultas é confidencial?",
-        "resposta": "Sim. Tudo o que partilhar está protegido pelo sigilo profissional."
+        "pergunta": "Preciso de encaminhamento do médico?",
+        "resposta": "Não. Pode marcar diretamente, por mensagem ou por telefone, sem passar pelo médico de família."
+      },
+      {
+        "pergunta": "O que conto nas consultas fica entre nós?",
+        "resposta": "Sim. Os psicólogos estão obrigados ao sigilo profissional. As exceções são raras e estão previstas na lei, como um perigo sério para a sua vida ou a de outra pessoa."
       },
       {
         "pergunta": "Quantas consultas vou precisar?",
-        "resposta": "Depende de cada pessoa e do que a traz cá. Na primeira consulta falamos sobre isso e combinamos um plano."
+        "resposta": "Depende do que o traz cá. Algumas pessoas vêm durante umas semanas, outras durante mais tempo. Falamos sobre isso na primeira consulta, e pode parar quando quiser."
       },
       {
-        "pergunta": "As consultas têm fatura?",
-        "resposta": "Sim. Todas as consultas têm fatura com o seu número de contribuinte."
+        "pergunta": "E se não me sentir à vontade?",
+        "resposta": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-me: falar sobre isso também faz parte. E se sentir que não sou a pessoa certa para si, posso sugerir-lhe outros colegas."
+      },
+      {
+        "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
+        "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de psicologia, pode usá-la para pedir o reembolso."
       }
     ]
   },

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import ImagemParaPartilhar from './ImagemParaPartilhar';
 
 const OPCOES_VAGAS = [
   { valor: 'sim', nome: 'Aceito novos pacientes', ajuda: 'O teu site mostra que tens vagas.' },
@@ -11,8 +12,9 @@ const OPCOES_VAGAS = [
 const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-// A app do profissional no telemóvel (PWA): mudar as vagas e a rede num toque
-export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda }) {
+// A app do profissional no telemóvel (PWA): mudar as vagas e a rede num toque.
+// pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js)
+export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda, partilha, pecas }) {
   const [estado, setEstado] = useState(inicial);
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
@@ -44,7 +46,13 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
       if (resposta.status === 401) {
         setMensagem({ tipo: 'erro', texto: 'A tua sessão terminou. Abre outra vez o link que te enviámos.' });
       } else if (resultado.ok) {
-        setEstado((atual) => ({ ...atual, vagas: resultado.vagas, rede: resultado.rede, vagasAtualizadoEm: resultado.vagasAtualizadoEm }));
+        setEstado((atual) => ({
+          ...atual,
+          vagas: resultado.vagas,
+          rede: resultado.rede,
+          diretorio: resultado.diretorio,
+          vagasAtualizadoEm: resultado.vagasAtualizadoEm,
+        }));
         setMensagem({ tipo: 'ok', texto: publicado ? 'Guardado. O teu site já mostra isto.' : 'Guardado. Vai aparecer quando o teu site for publicado.' });
       } else {
         setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
@@ -110,6 +118,41 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
             <span className="interruptor__trilho" aria-hidden="true" />
             <span>Fazer parte da rede</span>
           </label>
+        </section>
+
+        <section className="grupo" aria-labelledby="t-diretorio">
+          <h2 id="t-diretorio">Diretório</h2>
+          <p className="campo__ajuda">
+            No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as
+            vagas, com a ligação para o teu site.
+          </p>
+          <label className="interruptor">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={estado.diretorio !== 'nao'}
+              disabled={ocupado}
+              onChange={(evento) => guardar({ diretorio: evento.target.checked ? 'sim' : 'nao' })}
+            />
+            <span className="interruptor__trilho" aria-hidden="true" />
+            <span>Aparecer no diretório</span>
+          </label>
+        </section>
+
+        {partilha && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
+
+        <section className="grupo" aria-labelledby="t-imprimir">
+          <h2 id="t-imprimir">Imprimir</h2>
+          <p className="campo__ajuda">Já preenchidos com os teus dados. Abre, revê e imprime, ou guarda em PDF.</p>
+          <ul className="lista-imprimir">
+            {pecas.map(({ peca, titulo }) => (
+              <li key={peca}>
+                <a href={`/meu/imprimir/${peca}`} target="_blank" rel="noopener">
+                  {titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {mensagem && (

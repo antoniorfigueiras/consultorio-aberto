@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{tituloPeca}} · {{nome}}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/recursos/partilhado/base.css">
+<link rel="stylesheet" href="/recursos/imprimir/imprimir.css">
+<style>@page { {{paginaCss}} }</style>
+</head>
+<body class="peca peca--{{tipo}}">
+<div class="barra nao-imprimir">
+  <a class="barra__voltar" href="{{voltar}}">← Voltar</a>
+  <p class="barra__instrucoes">{{instrucoes}}</p>
+  <button class="barra__botao" type="button" onclick="window.print()">Imprimir ou guardar em PDF</button>
+</div>
+{{{avisoHtml}}}
+<main class="folhas"{{{editavel}}}>
+{{{corpo}}}
+</main>
+</body>
+</html>

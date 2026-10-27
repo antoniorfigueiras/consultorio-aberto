@@ -1,8 +1,10 @@
 import EntrarComLink from '@/componentes/EntrarComLink';
 import MeuConsultorio from '@/componentes/MeuConsultorio';
-import { configPrincipal, linkWhatsapp } from '@/lib/modelo';
-import { urlDoSite } from '@/lib/rede';
+import { listaDePecas } from '@/lib/imprimir';
+import { configPrincipal, linkWhatsapp, profissoes } from '@/lib/modelo';
+import { enderecoCompleto, enderecoCurto, urlDoSite } from '@/lib/rede';
 import { clienteDaSessao } from '@/lib/sessao';
+import { origemDoPedido } from '@/lib/vistas';
 
 export const metadata = { title: 'O meu consultório' };
 
@@ -26,14 +28,18 @@ export default async function Meu({ searchParams }) {
   }
 
   const config = configPrincipal();
-  const { nome, vagas = 'sim', rede = 'nao', vagasAtualizadoEm = '' } = cliente.dados;
+  const { nome, titulo, fotografia = '', vagas = 'sim', rede = 'nao', diretorio = 'sim', vagasAtualizadoEm = '' } = cliente.dados;
+  const publicado = cliente.estado === 'publicado';
+  const { cor, corClara, corTexto } = profissoes()[cliente.dados.profissao] ?? profissoes().psicologia;
 
   return (
     <MeuConsultorio
-      inicial={{ nome, vagas, rede, vagasAtualizadoEm }}
-      publicado={cliente.estado === 'publicado'}
-      linkSite={cliente.estado === 'publicado' ? urlDoSite(cliente) : null}
+      inicial={{ nome, vagas, rede, diretorio, vagasAtualizadoEm }}
+      publicado={publicado}
+      linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `)}
+      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, endereco: enderecoCurto(enderecoCompleto(cliente, await origemDoPedido())) } : null}
+      pecas={listaDePecas()}
     />
   );
 }
