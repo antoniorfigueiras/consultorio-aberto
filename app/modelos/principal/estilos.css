@@ -21,9 +21,10 @@
   margin-right: auto;
 }
 
+/* 40 px de altura: abaixo disto, o nome no logótipo fica difícil de ler e o acento do ó quase desaparece */
 .topo__logo img {
   width: auto;
-  height: 30px;
+  height: 40px;
 }
 
 .topo__nav,
@@ -497,9 +498,10 @@
   gap: 12px 24px;
 }
 
+/* O guia da marca pede pelo menos 120 px de largura para o logótipo com o nome: 36 px de altura dão 155 px */
 .rodape__linha img {
   width: auto;
-  height: 24px;
+  height: 36px;
 }
 
 .rodape__links {

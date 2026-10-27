@@ -116,8 +116,10 @@ a {
   font-weight: 600;
   font-size: 16px;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  /* O texto só parte quando o botão não cabe no ecrã: numa fila de botões, o seguinte passa antes para baixo */
+  max-width: 100%;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
