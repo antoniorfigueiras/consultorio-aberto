@@ -7,6 +7,11 @@ export const MODELOS = path.join(RAIZ, 'modelos');
 export const DADOS = process.env.CONSULTORIO_DADOS || path.join(RAIZ, 'dados');
 export const FOTOGRAFIAS = path.join(DADOS, 'fotografias');
 export const PUBLICAR = process.env.CONSULTORIO_PUBLICAR || path.join(RAIZ, 'publicar', 'clientes');
+// Uma cópia de cada site com domínio próprio, numa pasta com o nome do domínio: o Caddy serve-a sem passar pela app
+// (ver producao/Caddyfile). Fica ao lado da pasta dos clientes.
+export const PUBLICAR_DOMINIOS = process.env.CONSULTORIO_DOMINIOS || path.join(path.dirname(PUBLICAR), 'dominios');
+// Cópias de segurança feitas por producao/copia-de-seguranca.mjs
+export const COPIAS = process.env.CONSULTORIO_COPIAS || path.join(RAIZ, 'copias');
 
 // Endereço público da app em produção (por exemplo, https://consultorioaberto.pt), definido no .env do servidor.
 // Sem ele, as ligações ficam relativas ou usam o endereço onde a app está a correr.

@@ -2,12 +2,17 @@ import { after } from 'next/server';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
 import { atualizarCliente, criarCliente } from '@/lib/bd';
 import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
+import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { notificarAdmin } from '@/lib/notificacoes';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
 // Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever"
 export async function POST(pedido) {
+  // Quem pede um site manda um pedido, ou poucos: 20 por hora, em cada IP, chegam e sobram
+  const espera = excedeLimite('pedidos', pedido, 20, 60 * 60);
+  if (espera) return demasiadosPedidos(espera);
+
   let formulario;
   try {
     formulario = await pedido.formData();

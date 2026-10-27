@@ -2,7 +2,7 @@
 
 Servidor Next.js com base de dados. Tem a página principal, o questionário para os psicólogos, o teu painel e a publicação dos sites.
 
-Os sites dos clientes são publicados como **ficheiros estáticos**. Se este servidor parar, os sites continuam no ar.
+Os sites dos clientes são publicados como **ficheiros estáticos**. Em produção, os que têm domínio próprio são servidos diretamente pelo Caddy: se a app parar, continuam no ar. Para pôr tudo no ar, segue o guia em [`producao/LEIA-ME.md`](producao/LEIA-ME.md).
 
 ## Arrancar no teu computador
 
@@ -78,7 +78,7 @@ Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no te
 1. **O psicólogo preenche `/comecar`.** Os dados e a fotografia ficam guardados como "Por rever".
 2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço.
 3. **Pré-visualizar** mostra o site com a última versão guardada.
-4. **Publicar** gera o site em `publicar/clientes/<endereço>/`, pronto a pôr no alojamento. Vês o resultado em `/sites/<endereço>/`.
+4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Vês o resultado em `/sites/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/sites/<endereço>/` passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
 
 A fotografia de um cliente só fica pública depois de o site ser publicado. Quando chega, é endireitada, reduzida a 1200 px e gravada em JPG sem metadados, incluindo as coordenadas GPS que os telemóveis juntam às fotografias. O original não fica guardado.
 
@@ -107,21 +107,17 @@ As mudanças nos modelos aparecem logo, sem reiniciar.
 | `src/componentes/` | Formulários do questionário e do painel |
 | `src/lib/` | Base de dados, modelos, publicação, sessão e validação |
 | `public/` | Favicons e ícones da app |
-| `dados/` | Base de dados (`consultorio.db`) e fotografias. **Faz cópias de segurança desta pasta** |
-| `publicar/` | Sites gerados. Pode ser apagada: volta a ser gerada ao publicar |
+| `producao/` | Configuração do servidor (Caddy, serviços, cópias de segurança) e o guia para pôr no ar |
+| `dados/` | Base de dados (`consultorio.db`) e fotografias. No servidor, é copiada todos os dias para `copias/` |
+| `publicar/` | Sites gerados: `clientes/` e, para os domínios próprios, `dominios/`. Pode ser apagada: volta a ser gerada com "Voltar a publicar todos os sites", no painel |
 
 Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
 - [ ] Trocar o WhatsApp (`+351 900 000 000`) e o responsável (`[O teu nome]`) em `modelos/principal/config.json`.
-- [ ] No servidor, criar um `.env.local` novo, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e as chaves VAPID (ver `.env.exemplo`). Se mudares as chaves VAPID, tens de voltar a ativar as notificações em cada aparelho.
 - [ ] Rever os avisos de privacidade com um jurista.
-- [ ] Escolher o alojamento:
-  - Um servidor Node pequeno para esta app.
-  - Um alojamento estático para os sites dos clientes.
-- [ ] Ligar o botão "Publicar" ao envio para o alojamento. Hoje grava em `publicar/`.
-- [ ] Cópias de segurança automáticas da pasta `dados/`.
+- [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Quando houver mais movimento, passar do SQLite para PostgreSQL. Só muda `src/lib/bd.js`.
 
 ## Ainda não existe

@@ -1,0 +1,13 @@
+# Faz a cópia de segurança todos os dias às 03:30 (hora do servidor).
+# Se o servidor estiver desligado a essa hora, a cópia é feita quando voltar a ligar.
+# Vai para /etc/systemd/system/. Ver producao/LEIA-ME.md.
+
+[Unit]
+Description=Cópia de segurança diária do Consultório Aberto
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

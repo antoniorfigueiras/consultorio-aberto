@@ -1,8 +1,13 @@
 import { dadosDoAssistente } from '@/lib/assistente';
+import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { paginasCliente, respostaHtml } from '@/lib/modelo';
 
 // Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada.
 export async function POST(pedido) {
+  // O assistente pede uma por cada pausa a escrever: 600 em 10 minutos dão para escrever à vontade
+  const espera = excedeLimite('pre-visualizar', pedido, 600, 10 * 60);
+  if (espera) return demasiadosPedidos(espera);
+
   const bruto = await pedido.text();
   if (bruto.length > 20000) return new Response('Pedido demasiado grande', { status: 413 });
 

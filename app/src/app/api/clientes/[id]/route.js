@@ -1,5 +1,5 @@
 import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
-import { atualizarCliente, obterCliente, slugDisponivel } from '@/lib/bd';
+import { atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
 import { profissoes } from '@/lib/modelo';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
@@ -23,6 +23,11 @@ export async function PUT(pedido, { params }) {
   }
 
   if (!Object.hasOwn(profissoes(), corpo.profissao)) erros.profissao = 'Escolhe uma profissão.';
+
+  // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
+  if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {
+    erros.dominio = 'Já existe outro cliente com este domínio.';
+  }
 
   if (Object.keys(erros).length) {
     return Response.json({ ok: false, erro: 'Há campos por corrigir.', erros }, { status: 400 });

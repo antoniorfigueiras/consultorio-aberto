@@ -1,0 +1,14 @@
+# Cópia de segurança da base de dados e das fotografias, em app/copias/. Quem a corre é o consultorio-copia.timer.
+# Vai para /etc/systemd/system/. Ver producao/LEIA-ME.md.
+
+[Unit]
+Description=Cópia de segurança do Consultório Aberto
+
+[Service]
+Type=oneshot
+User=consultorio
+Group=consultorio
+WorkingDirectory=/srv/consultorio-aberto/app
+# As cópias só podem ser lidas pelo utilizador consultorio
+UMask=0077
+ExecStart=/usr/bin/node producao/copia-de-seguranca.mjs

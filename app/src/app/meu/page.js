@@ -8,6 +8,12 @@ import { origemDoPedido } from '@/lib/vistas';
 
 export const metadata = { title: 'O meu consultório' };
 
+// O que /meu/entrar responde quando não deixa entrar
+const ERROS = {
+  link: 'Este link já não é válido. Pede-nos um novo por mensagem.',
+  limite: 'Houve muitas tentativas seguidas. Espera um quarto de hora e abre o link outra vez.',
+};
+
 export default async function Meu({ searchParams }) {
   const { erro } = await searchParams;
   const cliente = await clienteDaSessao();
@@ -17,11 +23,7 @@ export default async function Meu({ searchParams }) {
       <main className="contentor contentor--estreito meu-entrada">
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
         <h1 className="titulo-pagina">O meu consultório</h1>
-        <p className="intro">
-          {erro === 'link'
-            ? 'Este link já não é válido. Pede-nos um novo por mensagem.'
-            : 'Para entrares, abre o link que te enviámos por mensagem.'}
-        </p>
+        <p className="intro">{ERROS[erro] ?? 'Para entrares, abre o link que te enviámos por mensagem.'}</p>
         <EntrarComLink />
       </main>
     );

@@ -1,8 +1,13 @@
 import { NextResponse } from 'next/server';
+import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { COOKIE_SESSAO, DURACAO_SESSAO, criarToken, palavraPasseCerta } from '@/lib/sessao';
 
 // Entrar no painel
 export async function POST(pedido) {
+  // 10 tentativas por quarto de hora, em cada IP
+  const espera = excedeLimite('painel', pedido, 10, 15 * 60);
+  if (espera) return demasiadosPedidos(espera);
+
   const { palavraPasse } = await pedido.json().catch(() => ({}));
 
   let certa;

@@ -1,0 +1,75 @@
+# Caddy para o Consultório Aberto: a app em consultorioaberto.pt e os sites dos clientes nos domínios deles.
+# O Caddy pede e renova sozinho os certificados HTTPS (Let's Encrypt), também os dos domínios dos clientes.
+# Vai para /etc/caddy/Caddyfile. Ver producao/LEIA-ME.md.
+
+{
+	# O email da conta com que o Caddy pede os certificados
+	email ola@consultorioaberto.pt
+
+	# Antes de pedir o certificado de um domínio que não está escrito aqui, o Caddy pergunta à app
+	# se é de um cliente com o site publicado
+	on_demand_tls {
+		ask http://127.0.0.1:3000/api/dominio-permitido
+	}
+
+	servers {
+		# O domínio pedido tem de ser o mesmo do certificado
+		strict_sni_host on
+	}
+}
+
+# Cabeçalhos de segurança, iguais em todos os sites
+(seguranca) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# A app: página principal, assistente, painel, app dos clientes e sites sem domínio próprio (/sites/<endereço>/)
+consultorioaberto.pt {
+	import seguranca
+	encode zstd gzip
+
+	# As fotografias chegam a ter 10 MB, mais as respostas do assistente
+	request_body {
+		max_size 12MB
+	}
+
+	reverse_proxy 127.0.0.1:3000
+}
+
+www.consultorioaberto.pt {
+	redir https://consultorioaberto.pt{uri} permanent
+}
+
+# Os sites dos clientes com domínio próprio: ficheiros estáticos, sem passar pela app.
+# Cada domínio tem a sua pasta em publicar/dominios/, criada quando o site é publicado no painel.
+https:// {
+	tls {
+		on_demand
+	}
+	import seguranca
+	encode zstd gzip
+
+	# www.joanasilva.pt leva a joanasilva.pt
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} permanent
+
+	# O nome da pasta vem do domínio pedido: recusa o que não for um domínio
+	@estranho not header_regexp Host ^[a-z0-9-]+(\.[a-z0-9-]+)+(:[0-9]+)?$
+	respond @estranho 404
+
+	# As letras nunca mudam. O resto confirma-se a cada visita: o browser só descarrega outra vez o que mudou.
+	@letras path /letras/*
+	header @letras Cache-Control "public, max-age=31536000, immutable"
+	header ?Cache-Control "no-cache"
+
+	root * /srv/consultorio-aberto/app/publicar/dominios/{host}
+	file_server {
+		hide .cliente
+	}
+}

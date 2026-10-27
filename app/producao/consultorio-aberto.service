@@ -1,0 +1,26 @@
+# A app do Consultório Aberto (Next.js). Só o Caddy lhe chega: escuta em 127.0.0.1:3000.
+# Vai para /etc/systemd/system/. Ver producao/LEIA-ME.md.
+
+[Unit]
+Description=Consultório Aberto
+After=network.target
+
+[Service]
+User=consultorio
+Group=consultorio
+WorkingDirectory=/srv/consultorio-aberto/app
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+# O que a app cria (base de dados, fotografias, sites) só pode ser lido pelo grupo consultorio, onde também está o Caddy
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

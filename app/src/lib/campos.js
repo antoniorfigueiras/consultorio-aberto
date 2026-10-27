@@ -104,6 +104,9 @@ export const paraTexto = (nome, valor) => {
   return valor ?? '';
 };
 
+// O domínio guarda-se sem https://, sem www. e sem barra no fim. O www. leva ao mesmo site (ver producao/Caddyfile).
+const limparDominio = (texto) => texto.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+
 // Valida e normaliza os campos de texto. Devolve { dados, erros }.
 export function normalizar(entrada, nomes) {
   const dados = {};
@@ -138,7 +141,7 @@ export function normalizar(entrada, nomes) {
       continue;
     }
 
-    const valor = campo.tipo === 'dominio' ? bruto.toLowerCase() : campo.multilinha ? bruto : bruto.replace(/\s+/g, ' ');
+    const valor = campo.tipo === 'dominio' ? limparDominio(bruto) : campo.multilinha ? bruto : bruto.replace(/\s+/g, ' ');
     dados[nome] = valor;
     if (!valor) {
       if (campo.obrigatorio) erros[nome] = 'Preenche este campo.';
