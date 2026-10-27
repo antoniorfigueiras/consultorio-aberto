@@ -1,5 +1,6 @@
-/* Página principal de consultorioaberto.pt */
+/* Página principal de consultorioaberto.pt (e a página de privacidade, que usa o cabeçalho, o texto legal e o rodapé) */
 
+/* ---------- Cabeçalho ---------- */
 .topo {
   position: sticky;
   top: 0;
@@ -53,22 +54,94 @@
   }
 }
 
+/* Na página de privacidade o botão Voltar aparece sempre */
+.topo .botao--contorno {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* ---------- Botões ---------- */
 .botao--luz {
   background: var(--luz);
   color: var(--tinta);
+  box-shadow: 0 10px 24px -12px rgba(242, 166, 90, 0.9);
 }
 
 .botao--luz:hover {
   filter: brightness(1.06);
 }
 
+.botao--grande {
+  min-height: 56px;
+  padding: 0 26px;
+  font-size: 17px;
+}
+
 .botao--largo {
   width: 100%;
 }
 
-/* Abertura */
+/* Para leitores de ecrã */
+.escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Títulos das secções ---------- */
+.sobretitulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+.sobretitulo::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--luz);
+}
+
+.seccao {
+  padding: 72px 0;
+}
+
+.seccao--branca {
+  background: var(--branco);
+}
+
+.seccao h2 {
+  max-width: 18em;
+  margin-bottom: 40px;
+  font-size: clamp(32px, 5.5vw, 52px);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 860px) {
+  .seccao {
+    padding: 112px 0;
+  }
+}
+
+/* ---------- Abertura ---------- */
 .heroi {
-  padding: 48px 0 64px;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 56px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(242, 166, 90, 0.28), transparent 42%),
+    radial-gradient(circle at 70% 95%, rgba(110, 91, 168, 0.12), transparent 40%);
 }
 
 .heroi__grelha {
@@ -78,222 +151,1009 @@
 }
 
 .etiqueta {
-  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--branco);
   font-size: 14px;
   font-weight: 600;
-  color: var(--grafite);
+  box-shadow: 0 6px 18px -12px rgba(31, 42, 68, 0.5);
+}
+
+.etiqueta__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3F8F45;
+  box-shadow: 0 0 0 4px #E3F0E3;
 }
 
 .heroi h1 {
-  margin-bottom: 20px;
-  font-size: clamp(38px, 8.5vw, 72px);
-  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  font-size: clamp(40px, 9vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* O ó de "consultório" com o acento da marca, em laranja (como no logótipo).
+   A palavra não parte: sem isto, o browser muda de linha à volta do ó, que é um bloco à parte. */
+.palavra {
+  white-space: nowrap;
+}
+
+.o-aberto {
+  position: relative;
+  display: inline-block;
+}
+
+.o-aberto__acento {
+  position: absolute;
+  top: -0.06em;
+  left: 0.26em;
+  width: 0.3em;
+  color: var(--luz);
 }
 
 .heroi__sub {
-  max-width: 32em;
-  margin-bottom: 28px;
+  max-width: 31em;
+  margin-bottom: 30px;
   font-size: 19px;
   color: var(--grafite);
 }
 
 .heroi__nota {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: 15px;
   color: var(--grafite);
 }
 
 @media (min-width: 860px) {
   .heroi {
-    padding: 80px 0 96px;
+    padding: 72px 0 96px;
   }
 
   .heroi__grelha {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 64px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
   }
 }
 
-/* Pré-visualização de um site de cliente */
-.previa {
+/* ---------- O site no telemóvel, com as vagas a mudar ---------- */
+.vitrine {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 0;
+}
+
+.telemovel {
+  position: relative;
+  width: min(290px, 76vw);
+  margin: 0 auto;
+  aspect-ratio: 9 / 18.5;
+  overflow: hidden;
+  border: 10px solid var(--tinta);
+  border-radius: 44px;
+  background: var(--areia);
+  box-shadow: 0 50px 80px -40px rgba(31, 42, 68, 0.55);
+}
+
+.telemovel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 2;
+  width: 76px;
+  height: 22px;
+  border-radius: 20px;
+  background: var(--tinta);
+  transform: translateX(-50%);
+}
+
+/* Um site de cliente em miniatura, nas cores da psicologia */
+.mini {
+  --acento: #6E5BA8;
+  --acento-claro: #ECE7F5;
+  --acento-texto: #4F3F8C;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 400px;
-  justify-self: center;
-  padding: 18px;
-  border-radius: 28px;
-  background: var(--branco);
-  box-shadow: 0 30px 60px -30px rgba(31, 42, 68, 0.35);
-  text-decoration: none;
-  transition: transform 0.2s ease;
+  height: 100%;
+  font-size: 11px;
+  line-height: 1.4;
 }
 
-.previa:hover {
-  transform: translateY(-4px);
-}
-
-.previa__foto {
+.mini__topo {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 180px;
-  margin-bottom: 18px;
-  border-radius: 18px;
-  background: #ECE7F5;
-  color: #4F3F8C;
-  font-family: var(--letra-titulos);
-  font-weight: 500;
-  font-size: 64px;
+  flex-direction: column;
+  padding: 40px 16px 10px;
+  border-bottom: 1px solid var(--borda);
 }
 
-.previa__nome {
+.mini__nome {
   font-family: var(--letra-titulos);
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.2;
-}
-
-.previa__titulo {
-  margin: 4px 0 12px;
   font-size: 14px;
+  font-weight: 600;
+}
+
+.mini__cargo,
+.mini__selos {
   color: var(--grafite);
 }
 
-.previa__areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+.mini__cargo {
+  font-size: 9.5px;
 }
 
-.previa__areas span {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #F1EDF9;
-  color: #4F3F8C;
-  font-size: 13px;
+.mini__corpo {
+  flex: 1;
+  overflow: hidden;
+  padding: 16px;
 }
 
-.previa__botao {
-  display: flex;
+.mini__etiqueta {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--acento-texto);
+}
+
+.mini__titulo {
+  margin: 6px 0 12px;
+  font-family: var(--letra-titulos);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.mini__vagas {
+  display: grid;
+  margin-bottom: 12px;
+}
+
+.mini__estado {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  justify-self: start;
   align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  border-radius: 14px;
-  background: #6E5BA8;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  animation: vagas 12s infinite;
+}
+
+.mini__ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.mini__estado--sim {
+  background: #E3F0E3;
+  color: #2F5D31;
+}
+
+.mini__estado--sim .mini__ponto {
+  background: #3F8F45;
+}
+
+.mini__estado--poucas {
+  background: #FCE9D2;
+  color: #7A4A12;
+  animation-delay: -8s;
+}
+
+.mini__estado--poucas .mini__ponto {
+  background: #D9822B;
+}
+
+.mini__estado--nao {
+  background: #ECEAE6;
+  color: #4A4E59;
+  animation-delay: -4s;
+}
+
+.mini__estado--nao .mini__ponto {
+  background: #8A8F9C;
+}
+
+/* Cada estado aparece durante 4 dos 12 segundos: tem vagas, poucas vagas, sem vagas */
+@keyframes vagas {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  33.4%,
+  96.6% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.mini__botao {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: var(--acento);
   color: var(--branco);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.mini__selos {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 9.5px;
+}
+
+.mini__selos li::before {
+  content: '✓  ';
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.mini__subtitulo {
+  margin: 16px 0 8px;
+  font-family: var(--letra-titulos);
   font-size: 15px;
   font-weight: 600;
 }
 
-.previa__assinatura {
-  margin-top: 12px;
-  text-align: center;
+.mini__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mini__areas span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+  font-size: 9.5px;
+}
+
+.mini__barra {
+  padding: 8px 12px 14px;
+  border-top: 1px solid var(--borda);
+}
+
+.mini__barra span {
+  display: flex;
+  justify-content: center;
+  padding: 9px;
+  border-radius: 10px;
+  background: var(--acento);
+  color: var(--branco);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Cartões que flutuam à volta do telemóvel */
+.flutuante {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 220px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: 0 22px 40px -20px rgba(31, 42, 68, 0.5);
+  font-size: 13px;
+  line-height: 1.35;
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+.flutuante strong {
+  display: block;
   font-size: 12px;
   color: var(--grafite);
 }
 
-/* Secções */
-.seccao {
-  padding: 64px 0;
+/* A notificação da app aparece no topo do ecrã do telemóvel, como uma notificação a sério */
+.flutuante--app {
+  top: 30px;
+  left: 50%;
+  width: min(260px, 88%);
+  max-width: none;
+  translate: -50% 0;
 }
 
-.seccao--branca {
-  background: var(--branco);
+.flutuante--mensagem {
+  right: 0;
+  bottom: 72px;
+  background: #DCF8C6;
+  animation-delay: -3s;
 }
 
-.seccao h2 {
-  margin-bottom: 32px;
-  font-size: clamp(30px, 5.5vw, 48px);
+.flutuante__icone img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
-@media (min-width: 860px) {
-  .seccao {
-    padding: 96px 0;
+.flutuante__whatsapp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #25D366;
+  color: var(--branco);
+}
+
+.flutuante__whatsapp svg {
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
   }
 }
 
+/* Nos telemóveis estreitos os cartões encolhem; abaixo de 360 px ficam só o telemóvel e o site */
+@media (max-width: 520px) {
+  .flutuante {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .flutuante--mensagem {
+    max-width: 170px;
+  }
+
+  .flutuante__icone img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 359px) {
+  .flutuante {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini__estado,
+  .flutuante {
+    animation: none;
+  }
+
+  .mini__estado--poucas,
+  .mini__estado--nao {
+    opacity: 0;
+  }
+}
+
+/* ---------- Porquê agora ---------- */
+.numeros {
+  padding: 48px 0 36px;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  background: var(--branco);
+}
+
+.numeros__grelha {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 760px) {
+  .numeros__grelha {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+.numero {
+  padding-top: 18px;
+  border-top: 3px solid var(--luz);
+}
+
+.numero__valor {
+  margin-bottom: 8px;
+  font-family: var(--letra-titulos);
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.numero__texto {
+  color: var(--grafite);
+}
+
+.numeros__fontes {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+/* ---------- Como funciona ---------- */
 .passos {
+  position: relative;
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 860px) {
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* Uma linha a ligar os três passos */
+  .passos::before {
+    content: '';
+    position: absolute;
+    top: 58px;
+    left: 12%;
+    right: 12%;
+    border-top: 2px dashed #D9CFBF;
+  }
+}
+
 .passo {
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--areia);
+  position: relative;
+  padding: 32px 28px;
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  background: var(--branco);
 }
 
 .passo__numero {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 16px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
   border-radius: 999px;
   background: var(--luz);
+  font-family: var(--letra-titulos);
+  font-size: 24px;
   font-weight: 600;
 }
 
-.passo h3,
-.item h3 {
-  margin-bottom: 8px;
-  font-size: 23px;
+.passo h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
 }
 
-.passo p,
-.item p {
+.passo p {
   color: var(--grafite);
 }
 
-.itens {
+/* ---------- O que inclui: o produto mostrado ---------- */
+.destaque {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 72px;
 }
 
-.item {
+.destaque__texto h3 {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.02em;
+}
+
+/* Só os parágrafos de texto: o sobretítulo e a nota da rede têm estilo próprio */
+.destaque__texto > p:not([class]) {
+  max-width: 30em;
+  font-size: 18px;
+  color: var(--grafite);
+}
+
+.destaque__texto > p:not([class]) + p:not([class]) {
+  margin-top: 12px;
+}
+
+@media (min-width: 860px) {
+  .destaque {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    margin-bottom: 104px;
+  }
+
+  .destaque--inverso .destaque__texto {
+    order: 2;
+  }
+}
+
+.mock {
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
   padding: 28px;
-  border: 1px solid var(--borda);
-  border-radius: 24px;
+  border-radius: 32px;
+  background: var(--areia);
+}
+
+/* As vagas na app */
+.mock__ola {
+  margin-bottom: 4px;
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.mock__rotulo {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.mock__opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1.5px solid #D9CFBF;
+  border-radius: 16px;
+  background: var(--branco);
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.mock__opcao strong {
+  display: block;
+  font-size: 15px;
+  color: var(--tinta);
+}
+
+.mock__opcao--ativa {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+.mock__ponto {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 999px;
+}
+
+.mock__ponto--sim {
+  background: #3F8F45;
+}
+
+.mock__ponto--poucas {
+  background: #D9822B;
+}
+
+.mock__ponto--nao {
+  background: #8A8F9C;
+}
+
+.mock__guardado {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #E3F0E3;
+  color: #2F5D31;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Os documentos e o cartão de visita */
+.mock--papeis {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.mock__folha {
+  width: 64%;
+  padding: 20px 18px;
+  border-radius: 6px;
+  background: var(--branco);
+  box-shadow: 0 18px 36px -22px rgba(31, 42, 68, 0.5);
+  transform: rotate(-3deg);
+}
+
+.mock__folha-titulo {
+  font-family: var(--letra-titulos);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mock__folha-sub {
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4F3F8C;
+}
+
+.mock__folha-h {
+  margin: 10px 0 6px;
+  font-family: var(--letra-titulos);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mock__linha {
+  display: block;
+  height: 5px;
+  margin-bottom: 5px;
+  border-radius: 3px;
+  background: #ECE6DB;
+}
+
+.mock__linha--curta {
+  width: 60%;
+}
+
+.mock__assinatura {
+  display: block;
+  width: 70%;
+  margin-top: 18px;
+  border-bottom: 1.5px solid var(--tinta);
+}
+
+.mock__cartao {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 62%;
+  aspect-ratio: 85 / 55;
+  padding: 14px 14px 14px 18px;
+  border-left: 6px solid #6E5BA8;
+  border-radius: 6px;
+  background: var(--branco);
+  box-shadow: 0 22px 40px -20px rgba(31, 42, 68, 0.55);
+  transform: rotate(4deg);
+}
+
+.mock__cartao-texto {
+  display: grid;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--grafite);
+}
+
+.mock__cartao-texto strong {
+  font-family: var(--letra-titulos);
+  font-size: 14px;
+  color: var(--tinta);
+}
+
+.mock__cartao-chamada {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.mock__qr {
+  flex: none;
+  width: 30%;
+}
+
+/* A conversa no WhatsApp */
+.mock--conversa {
+  display: grid;
+  gap: 10px;
+  background: #ECE5DD;
+}
+
+.mock__conversa-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -28px -28px 6px;
+  padding: 16px 20px;
+  border-radius: 32px 32px 0 0;
+  background: #075E54;
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.mock__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #ECE7F5;
+  color: #4F3F8C;
+  font-family: var(--letra-titulos);
+  font-size: 14px;
+}
+
+.mock__bolha {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.mock__bolha--paciente {
+  justify-self: end;
+  border-top-right-radius: 4px;
+  background: #DCF8C6;
+}
+
+.mock__bolha--psicologa {
+  justify-self: start;
+  border-top-left-radius: 4px;
   background: var(--branco);
 }
 
-.item svg {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 14px;
+/* E ainda */
+.e-ainda__titulo {
+  margin-bottom: 18px;
+  font-size: 24px;
 }
 
-/* Rede de colegas: a única secção escura, para se destacar */
+.e-ainda {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O visto fica à parte, para o texto e as ligações correrem na mesma linha */
+.e-ainda li {
+  position: relative;
+  padding: 16px 18px 16px 52px;
+  border-radius: 18px;
+  background: var(--areia);
+}
+
+.e-ainda li::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--luz) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A44' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* ---------- Rede de colegas: a secção escura ---------- */
 .seccao--tinta {
   background: var(--tinta);
   color: var(--areia);
 }
 
-.seccao--tinta .seccao__intro,
-.rede__nota {
-  color: var(--areia);
-  opacity: 0.85;
+.seccao--tinta .sobretitulo {
+  color: rgba(247, 242, 234, 0.75);
 }
 
-.seccao--tinta .item {
-  border-color: transparent;
+.seccao--tinta h2 {
+  margin-bottom: 20px;
+  color: var(--areia);
+}
+
+.destaque--rede {
+  margin-bottom: 0;
+}
+
+.destaque--rede .destaque__texto > p:not([class]),
+.rede__lados {
+  color: rgba(247, 242, 234, 0.85);
+}
+
+.rede__lados {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  padding-left: 20px;
+  font-size: 17px;
+}
+
+.rede__lados strong {
+  color: var(--areia);
+}
+
+.rede__nota {
+  font-size: 15px;
+  color: rgba(247, 242, 234, 0.75);
+}
+
+.mock--rede {
+  background: var(--areia);
   color: var(--tinta);
 }
 
-.rede__nota {
-  margin: 20px 0 0;
+.mock__rede-titulo {
+  font-family: var(--letra-titulos);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.mock__rede-sub {
+  margin: 6px 0 16px;
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.mock__colega {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.mock__colega p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.mock__colega strong {
+  font-family: var(--letra-titulos);
+  font-size: 17px;
+  color: var(--tinta);
+}
+
+.mock__selo {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mock__selo--sim {
+  background: #E3F0E3;
+  color: #2F5D31;
+}
+
+.mock__selo--poucas {
+  background: #FCE9D2;
+  color: #7A4A12;
+}
+
+.mock__areas {
+  font-size: 12px;
+}
+
+/* ---------- Comparar ---------- */
+.comparar {
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  background: var(--branco);
+}
+
+.comparar table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 15px;
 }
 
-/* Preço */
+.comparar th,
+.comparar td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparar thead th {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.comparar tbody th {
+  font-weight: 600;
+}
+
+.comparar td {
+  color: var(--grafite);
+}
+
+.comparar tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.comparar .comparar__nos {
+  background: #FDF1E3;
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* No telemóvel, quatro colunas não cabem: cada linha passa a cartão, com as três respostas umas por baixo das outras */
+@media (max-width: 600px) {
+  .comparar {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .comparar thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .comparar table,
+  .comparar tbody,
+  .comparar tr {
+    display: block;
+  }
+
+  .comparar tr {
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: var(--branco);
+  }
+
+  .comparar tbody th {
+    display: block;
+    padding: 16px 16px 8px;
+    border: 0;
+    font-size: 16px;
+  }
+
+  .comparar td {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 10px;
+    padding: 6px 16px;
+    border: 0;
+  }
+
+  .comparar td::before {
+    content: attr(data-coluna);
+    color: var(--grafite);
+    font-weight: 400;
+  }
+
+  .comparar td.comparar__nos {
+    margin-top: 6px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+}
+
+/* ---------- Preço ---------- */
 .preco {
   display: grid;
   gap: 32px;
@@ -307,6 +1167,10 @@
   }
 }
 
+.preco h2 {
+  margin-bottom: 20px;
+}
+
 .preco__texto {
   max-width: 28em;
   font-size: 19px;
@@ -317,8 +1181,15 @@
   width: 100%;
   max-width: 520px;
   padding: 32px;
-  border-radius: 28px;
+  border-radius: 32px;
   background: var(--areia);
+  box-shadow: inset 0 0 0 2px var(--luz);
+}
+
+@media (max-width: 400px) {
+  .preco__cartao {
+    padding: 26px 20px;
+  }
 }
 
 .preco__etiqueta {
@@ -379,7 +1250,7 @@
   color: var(--grafite);
 }
 
-/* Perguntas */
+/* ---------- Perguntas ---------- */
 .perguntas {
   display: grid;
   gap: 12px;
@@ -422,23 +1293,6 @@
   color: var(--grafite);
 }
 
-.seccao__intro {
-  max-width: 36em;
-  margin: -16px 0 28px;
-  font-size: 18px;
-  color: var(--grafite);
-}
-
-.etiqueta-breve {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--areia);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .perguntas__mais {
   margin-top: 20px;
   color: var(--grafite);
@@ -449,9 +1303,31 @@
   font-weight: 600;
 }
 
-/* Chamada final */
+.em-breve {
+  max-width: 760px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border: 1px dashed #D9CFBF;
+  border-radius: 18px;
+  color: var(--grafite);
+}
+
+.em-breve__etiqueta {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--branco);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+/* ---------- Chamada final ---------- */
 .chamada {
-  background: var(--tinta);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(242, 166, 90, 0.25), transparent 40%),
+    var(--tinta);
   color: var(--areia);
 }
 
@@ -461,16 +1337,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
 .chamada h2 {
-  font-size: clamp(28px, 5vw, 44px);
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -0.02em;
   color: var(--areia);
 }
 
-/* Rodapé */
+.chamada__nota {
+  margin-top: 10px;
+  color: rgba(247, 242, 234, 0.8);
+}
+
+/* ---------- Rodapé ---------- */
 .rodape {
   padding: 32px 0 110px;
   font-size: 14px;
@@ -517,11 +1399,4 @@
 
 .rodape a {
   color: var(--grafite);
-}
-
-/* Na página de privacidade o botão Voltar aparece sempre */
-.topo .botao--contorno {
-  min-height: 42px;
-  padding: 0 16px;
-  font-size: 15px;
 }

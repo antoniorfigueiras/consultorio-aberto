@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consultório Aberto · O teu consultório online, para psicólogos</title>
-<meta name="description" content="O teu consultório online, pronto a funcionar. Site, marcação por WhatsApp, aviso de privacidade e Livro de Reclamações, feito para as regras da tua profissão.">
+<title>Consultório Aberto · Sites para psicólogos, prontos em 48 horas</title>
+<meta name="description" content="O teu consultório, aberto na internet. Um site feito para psicólogos, pronto em 48 horas, com as vagas sempre certas e uma rede de colegas que se recomendam quando têm a agenda cheia.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Consultório Aberto">
-<meta property="og:description" content="O teu consultório online, pronto a funcionar. Para psicólogos.">
+<meta property="og:title" content="Consultório Aberto · O teu consultório, aberto na internet">
+<meta property="og:description" content="Um site feito para psicólogos, pronto em 48 horas. Experimenta grátis: vês o teu site a nascer enquanto respondes.">
 <meta property="og:url" content="{{url}}">
 <meta property="og:image" content="{{url}}/icone-app-1024.png">
 <meta name="theme-color" content="#1F2A44">
@@ -35,104 +35,232 @@
 </header>
 
 <main id="conteudo">
+  <!-- Abertura: a assinatura da marca e o produto a funcionar -->
   <section class="heroi" id="inicio">
     <div class="contentor heroi__grelha">
-      <div>
-        <p class="etiqueta">Para psicólogos</p>
-        <h1>O teu consultório online, pronto a funcionar.</h1>
-        <p class="heroi__sub">Site, marcação por WhatsApp e uma rede de colegas que se recomendam quando têm a agenda cheia. Feito para as regras da tua profissão, pronto em 48 horas.</p>
+      <div class="heroi__texto">
+        <p class="etiqueta"><span class="etiqueta__ponto" aria-hidden="true"></span>Sites para psicólogos</p>
+        <!-- O acento do ó de consultório é o da marca, em laranja. O aria-label dá o texto certo aos leitores de ecrã. -->
+        <h1 aria-label="O teu consultório, aberto na internet.">O teu <span class="palavra">consult<span class="o-aberto" aria-hidden="true">o<svg class="o-aberto__acento" viewBox="330 36 200 240"><path fill="currentColor" d="M394.39 114.43C403.17 90.72 413.82 72.39 426.33 59.43C438.85 46.48 453.45 40 470.14 40C489.46 40 503.73 45.71 512.95 57.13C522.17 68.54 526.79 80.18 526.79 92.04C526.79 110.48 521.19 126.51 509.99 140.12C498.79 153.74 485.51 166.03 470.14 177.01L342.35 270.55C341.03 271.43 339.71 271.98 338.4 272.19C337.08 272.41 335.98 272.09 335.1 271.21C333.78 269.89 333.34 268.68 333.78 267.58C334.22 266.49 334.66 265.06 335.1 263.3Z"/></svg></span>rio,</span> aberto na internet.</h1>
+        <p class="heroi__sub">Um site feito para psicólogos, pronto em 48 horas. Com a tua cédula à vista, as vagas sempre certas e uma rede de colegas que se recomendam quando têm a agenda cheia.</p>
         <div class="botoes">
-          <a class="botao botao--luz" href="/comecar">Vê o teu site em 3 minutos</a>
-          <a class="botao botao--contorno" href="/exemplo">Ver um exemplo</a>
+          <a class="botao botao--luz botao--grande" href="/comecar">Vê o teu site em 3 minutos</a>
+          <a class="botao botao--contorno botao--grande" href="/exemplo">Ver um exemplo</a>
         </div>
         <p class="heroi__nota">Grátis e sem compromisso. Só pagas se aprovares o site.</p>
       </div>
-      <a class="previa" href="/exemplo" aria-label="Ver o site de exemplo">
-        <span class="previa__foto" aria-hidden="true">IE</span>
-        <span class="previa__nome">Inês Exemplo</span>
-        <span class="previa__titulo">Psicóloga clínica · Braga e online</span>
-        <span class="previa__areas" aria-hidden="true"><span>Ansiedade</span><span>Stress</span><span>Luto</span></span>
-        <span class="previa__botao">Marcar consulta</span>
-        <span class="previa__assinatura">Site feito por Consultório Aberto</span>
-      </a>
+
+      <div class="vitrine" aria-hidden="true">
+        <div class="telemovel">
+          <div class="mini">
+            <div class="mini__topo">
+              <span class="mini__nome">Inês Exemplo</span>
+              <span class="mini__cargo">Psicóloga clínica</span>
+            </div>
+            <div class="mini__corpo">
+              <span class="mini__etiqueta">Psicóloga clínica</span>
+              <p class="mini__titulo">Psicologia clínica para adultos, em Braga e online.</p>
+              <p class="mini__vagas">
+                <span class="mini__estado mini__estado--sim"><span class="mini__ponto"></span>Aceito novos pacientes</span>
+                <span class="mini__estado mini__estado--poucas"><span class="mini__ponto"></span>Poucas vagas</span>
+                <span class="mini__estado mini__estado--nao"><span class="mini__ponto"></span>Sem vagas de momento</span>
+              </p>
+              <span class="mini__botao">Marcar consulta</span>
+              <ul class="mini__selos">
+                <li>Cédula profissional n.º 00000</li>
+                <li>Consultas online</li>
+                <li>Consultas de 50 minutos</li>
+              </ul>
+              <p class="mini__subtitulo">Como posso ajudar</p>
+              <div class="mini__areas"><span>Ansiedade</span><span>Stress e burnout</span><span>Luto</span><span>Autoestima</span><span>Relações</span></div>
+            </div>
+            <div class="mini__barra"><span>Marcar consulta</span></div>
+          </div>
+        </div>
+
+        <div class="flutuante flutuante--app">
+          <span class="flutuante__icone"><img src="/icon-192.png" alt=""></span>
+          <span><strong>O meu consultório</strong>Vagas mudadas. O teu site já mostra isto.</span>
+        </div>
+        <div class="flutuante flutuante--mensagem">
+          <span class="flutuante__whatsapp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
+          <span>Olá, gostaria de marcar uma consulta.</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="seccao seccao--branca" id="como-funciona" aria-labelledby="t-como">
+  <!-- Porquê agora: os números da pesquisa -->
+  <section class="numeros" aria-label="Porquê agora">
+    <div class="contentor numeros__grelha">
+      <div class="numero">
+        <p class="numero__valor">1530</p>
+        <p class="numero__texto">psicólogos começaram o estágio profissional em 2025. Os pacientes escolhem quem encontram.</p>
+      </div>
+      <div class="numero">
+        <p class="numero__valor">2,3 milhões</p>
+        <p class="numero__texto">de portugueses precisam de apoio psicológico, segundo a Ordem dos Psicólogos.</p>
+      </div>
+      <div class="numero">
+        <p class="numero__valor">48 horas</p>
+        <p class="numero__texto">até o teu site estar no ar. Respondes a umas perguntas e nós tratamos do resto.</p>
+      </div>
+    </div>
+    <p class="contentor numeros__fontes">Fontes: <a href="https://rr.pt/especial/pais/2026/06/12/precisam-de-psicologos-mas-nao-tem-verba-jovens-denunciam-falta-de-estagios-governo-admite-constrangimentos/474079/" rel="noopener">Renascença</a> e <a href="https://www.sabado.pt/ultima-hora/detalhe/em-portugal-23-milhoes-de-pessoas-precisam-de-apoio-psicologico" rel="noopener">Sábado</a>.</p>
+  </section>
+
+  <section class="seccao" id="como-funciona" aria-labelledby="t-como">
     <div class="contentor">
-      <h2 id="t-como">Como funciona</h2>
+      <p class="sobretitulo">Como funciona</p>
+      <h2 id="t-como">Do questionário ao site no ar, em três passos</h2>
       <ol class="passos">
         <li class="passo">
           <span class="passo__numero" aria-hidden="true">1</span>
           <h3>Respondes a umas perguntas</h3>
-          <p>Leva cerca de 3 minutos e vês o teu site a nascer enquanto respondes.</p>
+          <p>Leva cerca de 3 minutos, e vês o teu site a nascer ao lado enquanto respondes.</p>
         </li>
         <li class="passo">
           <span class="passo__numero" aria-hidden="true">2</span>
           <h3>Fazemos o teu site</h3>
-          <p>Em 48 horas fica pronto, com o teu nome, a tua fotografia e a tua cédula.</p>
+          <p>Em 48 horas enviamos-te o site, com o teu nome, a tua fotografia e a tua cédula. Só pagas se o aprovares.</p>
         </li>
         <li class="passo">
           <span class="passo__numero" aria-hidden="true">3</span>
-          <h3>Tratamos do Google Maps</h3>
-          <p>Se tens consultório, configuramos o teu perfil no Google Maps. Também ligamos o botão de marcação ao teu WhatsApp.</p>
+          <h3>O consultório abre</h3>
+          <p>O site vai para o ar, com o botão de marcação ligado ao teu WhatsApp. Se tens consultório, tratamos também do Google Maps.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="seccao seccao--tinta" id="rede" aria-labelledby="t-rede">
+  <!-- O que inclui: o produto mostrado, não descrito -->
+  <section class="seccao seccao--branca" id="inclui" aria-labelledby="t-inclui">
     <div class="contentor">
-      <h2 id="t-rede">Uma rede de colegas que se recomendam</h2>
-      <p class="seccao__intro">Quando um psicólogo da rede tem a agenda cheia, o site dele mostra colegas com vagas. O paciente não fica sem resposta, e quem tem vagas é encontrado.</p>
-      <div class="itens">
-        <article class="item">
-          <h3>Quando estás a começar</h3>
-          <p>O teu site aparece aos pacientes de colegas com a agenda cheia, se fores da mesma cidade ou deres consultas online. Primeiro aparecem os que trabalham as mesmas áreas.</p>
-        </article>
-        <article class="item">
-          <h3>Quando tens a agenda cheia</h3>
-          <p>Mudas as vagas num toque, na tua app. O teu site passa a oferecer a lista de espera e mostra colegas com vagas, em vez de deixar o paciente sem resposta.</p>
-        </article>
+      <p class="sobretitulo">O que inclui</p>
+      <h2 id="t-inclui">Mais do que um site</h2>
+
+      <div class="destaque">
+        <div class="destaque__texto">
+          <h3>As tuas vagas, sempre certas</h3>
+          <p>Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Quando estás sem vagas, o site oferece a lista de espera em vez de deixar o paciente sem resposta.</p>
+          <p>Na mesma app mudas o preço, o horário, os textos e a fotografia, quando quiseres.</p>
+        </div>
+        <div class="mock mock--app" aria-hidden="true">
+          <p class="mock__ola">Olá, Inês</p>
+          <p class="mock__rotulo">As tuas vagas</p>
+          <div class="mock__opcao"><span class="mock__ponto mock__ponto--sim"></span><span><strong>Aceito novos pacientes</strong>O teu site mostra que tens vagas.</span></div>
+          <div class="mock__opcao mock__opcao--ativa"><span class="mock__ponto mock__ponto--poucas"></span><span><strong>Poucas vagas</strong>O teu site mostra que tens poucas vagas.</span></div>
+          <div class="mock__opcao"><span class="mock__ponto mock__ponto--nao"></span><span><strong>Sem vagas</strong>O site oferece a lista de espera.</span></div>
+          <p class="mock__guardado">Guardado. O teu site já mostra isto.</p>
+        </div>
       </div>
-      <p class="rede__nota">Entrar na rede é opcional. Ninguém paga nem recebe por isso.</p>
+
+      <div class="destaque destaque--inverso">
+        <div class="destaque__texto">
+          <h3>Os papéis do consultório, prontos</h3>
+          <p>Consentimento informado, contrato terapêutico, aviso de privacidade para os pacientes e registo de tratamentos, já com o teu nome e a tua cédula.</p>
+          <p>E cartões de visita e um cartaz com código QR para a porta, prontos a imprimir.</p>
+        </div>
+        <div class="mock mock--papeis" aria-hidden="true">
+          <div class="mock__folha">
+            <p class="mock__folha-titulo">Consentimento informado</p>
+            <p class="mock__folha-sub">Acompanhamento psicológico</p>
+            <span class="mock__linha"></span><span class="mock__linha"></span><span class="mock__linha mock__linha--curta"></span>
+            <p class="mock__folha-h">Confidencialidade</p>
+            <span class="mock__linha"></span><span class="mock__linha"></span><span class="mock__linha mock__linha--curta"></span>
+            <p class="mock__folha-h">Declaração</p>
+            <span class="mock__assinatura"></span>
+          </div>
+          <div class="mock__cartao">
+            <div class="mock__cartao-texto">
+              <strong>Inês Exemplo</strong>
+              <span>Psicóloga clínica</span>
+              <span class="mock__cartao-chamada">Marque a sua consulta</span>
+            </div>
+            <svg class="mock__qr" viewBox="0 0 25 25" shape-rendering="crispEdges"><path stroke="#1F2A44" d="M0 0.5h7m1 0h2m3 0h1m2 0h1m1 0h7M0 1.5h1m5 0h1m7 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m2 0h6m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m1 0h6m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m1 0h4m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m4 0h1m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h1m1 0h2m2 0h2M0 8.5h4m2 0h1m1 0h1m3 0h1m1 0h4m2 0h3m1 0h1M1 9.5h4m4 0h1m1 0h1m4 0h1m2 0h1m3 0h1M0 10.5h2m1 0h1m2 0h1m4 0h1m2 0h1m3 0h2M2 11.5h2m1 0h1m7 0h2m2 0h3m1 0h2M2 12.5h1m1 0h6m3 0h6m1 0h1m1 0h3M1 13.5h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h7m3 0h1M1 14.5h2m1 0h1m1 0h2m1 0h1m6 0h3m1 0h1m1 0h2M0 15.5h1m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m2 0h2m3 0h1M2 16.5h3m1 0h2m2 0h1m2 0h1m1 0h10M8 17.5h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1M0 18.5h7m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M0 19.5h1m5 0h1m5 0h1m2 0h2m3 0h1m2 0h1M0 20.5h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h6m1 0h2M0 21.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h5M0 22.5h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h1m1 0h2M0 23.5h1m5 0h1m1 0h1m3 0h2m1 0h1m4 0h1m1 0h1M0 24.5h7m1 0h2m3 0h2m2 0h1m1 0h6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="destaque">
+        <div class="destaque__texto">
+          <h3>Marcação num toque</h3>
+          <p>O botão abre o WhatsApp com a mensagem pronta e, no telemóvel, fica sempre à vista. A conversa fica entre ti e o paciente.</p>
+          <p>Sem formulários e sem cookies: o site não guarda dados dos teus pacientes, por isso também não precisa do aviso de cookies.</p>
+        </div>
+        <div class="mock mock--conversa" aria-hidden="true">
+          <p class="mock__conversa-topo"><span class="mock__avatar">IE</span>Inês Exemplo</p>
+          <p class="mock__bolha mock__bolha--paciente">Olá, gostaria de marcar uma consulta.</p>
+          <p class="mock__bolha mock__bolha--psicologa">Olá! Tenho vaga na quinta-feira às 18h. Pode ser?</p>
+          <p class="mock__bolha mock__bolha--paciente">Perfeito, obrigado!</p>
+        </div>
+      </div>
+
+      <h3 class="e-ainda__titulo">E ainda</h3>
+      <ul class="e-ainda">
+        <li>Perfil no Google Maps, se tiveres consultório</li>
+        <li>Imagem com as tuas vagas, para o Instagram e o WhatsApp</li>
+        <li>Lugar no <a href="/psicologos">diretório de psicólogos</a>, por cidade e por área</li>
+        <li>Aviso de privacidade e Livro de Reclamações</li>
+        <li>Domínio em teu nome, como oteunome.pt</li>
+        <li><a href="/quanto-cobrar">Calculadora</a> do preço da consulta</li>
+      </ul>
     </div>
   </section>
 
-  <section class="seccao" id="inclui" aria-labelledby="t-inclui">
+  <section class="seccao seccao--tinta" id="rede" aria-labelledby="t-rede">
+    <div class="contentor destaque destaque--rede">
+      <div class="destaque__texto">
+        <p class="sobretitulo">A diferença</p>
+        <h2 id="t-rede">Uma rede de colegas que se recomendam</h2>
+        <p>Quando um psicólogo da rede tem a agenda cheia, o site dele mostra colegas com vagas. O paciente não fica sem resposta, e quem tem vagas é encontrado.</p>
+        <ul class="rede__lados">
+          <li><strong>Quando estás a começar,</strong> o teu site aparece aos pacientes de colegas cheios, da tua cidade ou com consultas online.</li>
+          <li><strong>Quando tens a agenda cheia,</strong> não deixas ninguém sem resposta.</li>
+        </ul>
+        <p class="rede__nota">Entrar na rede é opcional. Ninguém paga nem recebe por isso.</p>
+      </div>
+      <div class="mock mock--rede" aria-hidden="true">
+        <p class="mock__rede-titulo">Colegas com vagas</p>
+        <p class="mock__rede-sub">Inês Exemplo não tem vagas de momento. Estes colegas da rede têm, em Braga ou online.</p>
+        <div class="mock__colega">
+          <p><strong>Rita Almeida</strong><span class="mock__selo mock__selo--sim">Aceita novos pacientes</span></p>
+          <span>Psicóloga clínica · Braga e online</span>
+          <span class="mock__areas">Ansiedade · Luto · Autoestima</span>
+        </div>
+        <div class="mock__colega">
+          <p><strong>João Pires</strong><span class="mock__selo mock__selo--poucas">Poucas vagas</span></p>
+          <span>Psicólogo · Online</span>
+          <span class="mock__areas">Ansiedade · Sono</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao" aria-labelledby="t-comparar">
     <div class="contentor">
-      <h2 id="t-inclui">O que inclui</h2>
-      <div class="itens">
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"></path></svg>
-          <h3>Feito para psicólogos</h3>
-          <p>Para quem são as consultas, como trabalhas, consultas online, perguntas dos pacientes e a tua cédula. O que um paciente procura antes de marcar.</p>
-        </article>
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
-          <h3>Marcação num toque</h3>
-          <p>Um botão abre o WhatsApp com a mensagem pronta. No telemóvel, fica sempre à vista.</p>
-        </article>
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-          <h3>Perfil no Google Maps</h3>
-          <p>Se tens consultório, configuramos o teu perfil para apareceres quando procuram um psicólogo na tua zona.</p>
-        </article>
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"></circle><circle cx="16.5" cy="9" r="3"></circle><path d="M3 19c.8-2.8 2.8-4.3 5-4.3s4.2 1.5 5 4.3M12.5 15.4c1-.5 2.2-.7 4-.7 2.2 0 4.2 1.5 4.5 4.3"></path></svg>
-          <h3>Vagas à vista e rede de colegas</h3>
-          <p>Mudas as tuas vagas num toque, na tua app. Quando estás cheio, o teu site sugere colegas da rede com vagas. Quando tens vagas, recebes pacientes de colegas cheios.</p>
-        </article>
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
-          <h3>Avisos legais e privacidade</h3>
-          <p>Aviso de privacidade, Livro de Reclamações e informação sobre litígios de consumo. Sem cookies e sem dados enviados a terceiros.</p>
-        </article>
-        <article class="item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-          <h3>Pronto em 48 horas</h3>
-          <p>Respondes a umas perguntas e nós tratamos do resto. Depois, mudas o que quiseres na tua app.</p>
-        </article>
+      <p class="sobretitulo">Comparar</p>
+      <h2 id="t-comparar">Porque não fazer sozinho?</h2>
+      <div class="comparar">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="escondido">O que conta</span></th>
+              <th scope="col">Fazer sozinho</th>
+              <th scope="col">Contratar um designer</th>
+              <th scope="col" class="comparar__nos">Consultório Aberto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- data-coluna: no telemóvel, cada linha passa a cartão e mostra o nome da coluna antes da resposta -->
+            <tr><th scope="row">Pronto em</th><td data-coluna="Fazer sozinho">Semanas, nas horas vagas</td><td data-coluna="Designer">Semanas</td><td data-coluna="Consultório Aberto" class="comparar__nos">48 horas</td></tr>
+            <tr><th scope="row">Feito para as regras da profissão</th><td data-coluna="Fazer sozinho">Fazes tu</td><td data-coluna="Designer">Depende</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
+            <tr><th scope="row">Mudas o que quiseres, quando quiseres</th><td data-coluna="Fazer sozinho">Sim</td><td data-coluna="Designer">Pedes e esperas</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim, no telemóvel</td></tr>
+            <tr><th scope="row">Vagas e rede de colegas</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Designer">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
+            <tr><th scope="row">Documentos do consultório</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Designer">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
+            <tr><th scope="row">Quanto custa</th><td data-coluna="Fazer sozinho">Mensalidade e o teu tempo</td><td data-coluna="Designer">Centenas de euros</td><td data-coluna="Consultório Aberto" class="comparar__nos">{{preco}} € e {{anuidade}} € por ano</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -140,6 +268,7 @@
   <section class="seccao seccao--branca" id="preco" aria-labelledby="t-preco">
     <div class="contentor preco">
       <div>
+        <p class="sobretitulo">Preço</p>
         <h2 id="t-preco">Um preço simples</h2>
         <p class="preco__texto">Só pagas a entrada depois de aprovares o site. Depois, pagas uma vez por ano para o manter no ar.</p>
       </div>
@@ -150,7 +279,8 @@
         <ul class="lista-certos">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Site pronto em 48 horas</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Alojamento incluído</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Mudas o site quando quiseres, na tua app</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>A tua app, para mudares o site quando quiseres</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Documentos, cartões de visita e cartaz com QR</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Perfil no Google Maps, se tiveres consultório</li>
         </ul>
         <a class="botao botao--luz botao--largo" href="/comecar">Vê o teu site em 3 minutos</a>
@@ -159,23 +289,9 @@
     </div>
   </section>
 
-  <section class="seccao" id="em-breve" aria-labelledby="t-em-breve">
+  <section class="seccao" aria-labelledby="t-perguntas">
     <div class="contentor">
-      <h2 id="t-em-breve">A caminho</h2>
-      <p class="seccao__intro">Estamos a preparar uma ferramenta nova para o teu consultório.</p>
-      <div class="itens">
-        <article class="item">
-          <span class="etiqueta-breve">Em breve</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"></path><path d="M6 15l4-4 3 3 5-6"></path></svg>
-          <h3>Escalas e evolução</h3>
-          <p>Envias escalas aos pacientes por link e vês a evolução ao longo das consultas, num gráfico simples.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccao seccao--branca" aria-labelledby="t-perguntas">
-    <div class="contentor">
+      <p class="sobretitulo">Perguntas</p>
       <h2 id="t-perguntas">Perguntas frequentes</h2>
       <div class="perguntas">
         <details>
@@ -231,13 +347,17 @@
         </details>
       </div>
       <p class="perguntas__mais">Tens outra pergunta? <a href="{{whatsappLink}}">Envia-nos mensagem</a>.</p>
+      <p class="em-breve"><span class="em-breve__etiqueta">Em breve</span>Escalas e evolução: envias escalas aos pacientes por link e vês a evolução ao longo das consultas, num gráfico simples.</p>
     </div>
   </section>
 
   <section class="chamada" aria-labelledby="t-chamada">
     <div class="contentor chamada__linha">
-      <h2 id="t-chamada">Abre o teu consultório esta semana.</h2>
-      <a class="botao botao--luz" href="/comecar">Vê o teu site em 3 minutos</a>
+      <div>
+        <h2 id="t-chamada">Abre o teu consultório esta semana.</h2>
+        <p class="chamada__nota">Grátis e sem compromisso. Só pagas se aprovares o site.</p>
+      </div>
+      <a class="botao botao--luz botao--grande" href="/comecar">Vê o teu site em 3 minutos</a>
     </div>
   </section>
 </main>
