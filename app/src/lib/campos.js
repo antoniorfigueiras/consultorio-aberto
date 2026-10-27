@@ -1,0 +1,136 @@
+// Campos do questionário e do editor do painel. Este ficheiro também corre no browser: não pode importar módulos do Node.
+
+export const CAMPOS = {
+  nome: { rotulo: 'Nome profissional', obrigatorio: true, max: 80, ajuda: 'Como queres aparecer no site. Por exemplo, Joana Silva.', autocomplete: 'name' },
+  titulo: { rotulo: 'Título', obrigatorio: true, max: 80, ajuda: 'Por exemplo, Psicóloga clínica.' },
+  cedula: { rotulo: 'Número da cédula profissional', obrigatorio: true, max: 20 },
+  email: { rotulo: 'Email', obrigatorio: true, max: 120, tipo: 'email', autocomplete: 'email' },
+  telefone: { rotulo: 'Telefone', obrigatorio: true, max: 30, tipo: 'tel', autocomplete: 'tel' },
+  whatsapp: { rotulo: 'WhatsApp', max: 30, tipo: 'tel', ajuda: 'Deixa em branco se for o mesmo número do telefone.' },
+  consultasOnde: { rotulo: 'Onde dás consultas', obrigatorio: true, max: 160, ajuda: 'Por exemplo, Presenciais em Braga e online por videochamada.' },
+  online: {
+    rotulo: 'Dás consultas online?',
+    obrigatorio: true,
+    opcoes: [
+      { valor: 'sim', nome: 'Sim' },
+      { valor: 'nao', nome: 'Não' },
+    ],
+    ajuda: 'Se sim, o site explica aos pacientes como funcionam.',
+  },
+  horario: { rotulo: 'Horário', lista: true, ajuda: 'Uma linha por período. Por exemplo, Segunda a sexta, das 9h às 20h.' },
+  desmarcacao: { rotulo: 'Regra para desmarcar', max: 160, ajuda: 'Aparece nas perguntas frequentes. Por exemplo, Avise com pelo menos 24 horas de antecedência.' },
+  morada: { rotulo: 'Morada do consultório', max: 200, ajuda: 'Deixa em branco se só dás consultas online.' },
+  mapa: { rotulo: 'Link do Google Maps', max: 500, tipo: 'url', ajuda: 'Opcional. No Google Maps, carrega em Partilhar e copia o link.' },
+  duracao: { rotulo: 'Duração da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 50 minutos.' },
+  preco: { rotulo: 'Preço da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 55 €.' },
+  frase: { rotulo: 'Frase de abertura', obrigatorio: true, max: 120, ajuda: 'O que fazes, para quem e onde. Por exemplo, Psicologia clínica para adultos, em Braga e online.' },
+  apresentacao: { rotulo: 'Apresentação curta', obrigatorio: true, max: 300, multilinha: true, ajuda: 'Duas frases que aparecem logo no início do site.' },
+  paraQuem: { rotulo: 'Para quem são as consultas', lista: true, ajuda: 'Um grupo por linha. Por exemplo, Adultos a partir dos 18 anos.' },
+  areas: { rotulo: 'Áreas de intervenção', obrigatorio: true, lista: true, ajuda: 'Uma por linha. Por exemplo, Ansiedade.' },
+  comoTrabalho: { rotulo: 'Como trabalhas', paragrafos: true, ajuda: 'A tua abordagem, em palavras simples. Separa os parágrafos com uma linha em branco.' },
+  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, ajuda: 'Se deixares em branco, usamos um texto simples.' },
+  sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, ajuda: 'Formação, abordagem e como são as consultas. Separa os parágrafos com uma linha em branco.' },
+  vagas: {
+    rotulo: 'Vagas',
+    obrigatorio: true,
+    opcoes: [
+      { valor: 'sim', nome: 'Aceito novos pacientes' },
+      { valor: 'poucas', nome: 'Poucas vagas' },
+      { valor: 'nao', nome: 'Sem vagas' },
+    ],
+    ajuda: 'O cliente também muda isto na app O meu consultório.',
+  },
+  rede: {
+    rotulo: 'Rede de colegas',
+    obrigatorio: true,
+    opcoes: [
+      { valor: 'nao', nome: 'Não faz parte' },
+      { valor: 'sim', nome: 'Faz parte' },
+    ],
+    ajuda: 'Só com o acordo do cliente.',
+  },
+  cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona.' },
+  dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
+  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160 },
+  prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
+};
+
+export const GRUPOS_PEDIDO = [
+  { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'email', 'telefone', 'whatsapp'] },
+  { titulo: 'As tuas consultas', campos: ['consultasOnde', 'online', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'desmarcacao'] },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre'] },
+];
+
+export const GRUPOS_EDITOR = [
+  ...GRUPOS_PEDIDO,
+  { titulo: 'Vagas e rede', campos: ['vagas', 'rede', 'cidade'] },
+  { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos'] },
+];
+
+export const PREDEFINICOES = {
+  profissao: 'psicologia',
+  online: 'sim',
+  vagas: 'sim',
+  rede: 'nao',
+  desmarcacao: 'Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.',
+  primeiraConsulta: 'Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.',
+  notaContacto: 'Respondo às mensagens no próprio dia útil.',
+  prazoContactos: '6 meses',
+};
+
+// Listas e parágrafos chegam como texto (uma área por linha, parágrafos separados por linha em branco)
+export const paraTexto = (nome, valor) => {
+  if (CAMPOS[nome]?.lista) return (valor ?? []).join('\n');
+  if (CAMPOS[nome]?.paragrafos) return (valor ?? []).join('\n\n');
+  return valor ?? '';
+};
+
+// Valida e normaliza os campos de texto. Devolve { dados, erros }.
+export function normalizar(entrada, nomes) {
+  const dados = {};
+  const erros = {};
+
+  for (const nome of nomes) {
+    const campo = CAMPOS[nome];
+    const bruto = String(entrada[nome] ?? '').replace(/\r\n/g, '\n').trim();
+
+    if (campo.opcoes) {
+      const valor = campo.opcoes.some((opcao) => opcao.valor === bruto) ? bruto : '';
+      if (campo.obrigatorio && !valor) erros[nome] = 'Escolhe uma opção.';
+      dados[nome] = valor;
+      continue;
+    }
+
+    if (campo.lista) {
+      const itens = bruto.split('\n').map((s) => s.trim()).filter(Boolean);
+      if (campo.obrigatorio && !itens.length) erros[nome] = 'Escreve pelo menos uma.';
+      else if (itens.length > 12) erros[nome] = 'No máximo 12.';
+      else if (itens.some((s) => s.length > 40)) erros[nome] = 'Cada uma pode ter até 40 caracteres.';
+      dados[nome] = itens;
+      continue;
+    }
+
+    if (campo.paragrafos) {
+      const paragrafos = bruto.split(/\n\s*\n/).map((s) => s.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+      if (campo.obrigatorio && !paragrafos.length) erros[nome] = 'Preenche este campo.';
+      else if (paragrafos.length > 6) erros[nome] = 'No máximo 6 parágrafos.';
+      else if (paragrafos.some((s) => s.length > 800)) erros[nome] = 'Cada parágrafo pode ter até 800 caracteres.';
+      dados[nome] = paragrafos;
+      continue;
+    }
+
+    const valor = campo.tipo === 'dominio' ? bruto.toLowerCase() : campo.multilinha ? bruto : bruto.replace(/\s+/g, ' ');
+    dados[nome] = valor;
+    if (!valor) {
+      if (campo.obrigatorio) erros[nome] = 'Preenche este campo.';
+      continue;
+    }
+    if (campo.max && valor.length > campo.max) erros[nome] = `No máximo ${campo.max} caracteres.`;
+    else if (campo.tipo === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) erros[nome] = 'O email não parece válido.';
+    else if (campo.tipo === 'tel' && valor.replace(/\D/g, '').length < 9) erros[nome] = 'Escreve pelo menos 9 algarismos.';
+    else if (campo.tipo === 'url' && !/^https:\/\/\S+$/.test(valor)) erros[nome] = 'O link tem de começar por https://.';
+    else if (campo.tipo === 'dominio' && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(valor)) erros[nome] = 'Escreve só o domínio, sem https:// nem barras.';
+  }
+
+  return { dados, erros };
+}

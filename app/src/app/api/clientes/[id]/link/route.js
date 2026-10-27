@@ -1,0 +1,18 @@
+import { randomBytes } from 'node:crypto';
+import { definirToken, obterCliente } from '@/lib/bd';
+import { urlPublico } from '@/lib/caminhos';
+import { eAdmin, hashToken, naoAutorizado } from '@/lib/sessao';
+
+// Cria o link de acesso do cliente à app "O meu consultório". Um link novo desativa o anterior.
+export async function POST(pedido, { params }) {
+  if (!(await eAdmin())) return naoAutorizado();
+  const { id } = await params;
+  const cliente = obterCliente(id);
+  if (!cliente) return Response.json({ ok: false, erro: 'Cliente não encontrado.' }, { status: 404 });
+
+  const token = randomBytes(24).toString('base64url');
+  definirToken(cliente.id, hashToken(token));
+
+  const origem = urlPublico() || new URL(pedido.url).origin;
+  return Response.json({ ok: true, link: `${origem}/meu/entrar?t=${token}` });
+}

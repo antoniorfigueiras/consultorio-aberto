@@ -1,0 +1,59 @@
+import { after } from 'next/server';
+import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
+import { atualizarCliente, criarCliente } from '@/lib/bd';
+import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
+import { notificarAdmin } from '@/lib/notificacoes';
+
+const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
+
+// Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever"
+export async function POST(pedido) {
+  let formulario;
+  try {
+    formulario = await pedido.formData();
+  } catch {
+    return pedidoInvalido();
+  }
+
+  // Campo escondido: só os robôs o preenchem. Responde como se corresse bem, sem guardar nada.
+  if (formulario.get('empresa')) return Response.json({ ok: true });
+
+  let respostas;
+  try {
+    respostas = JSON.parse(String(formulario.get('respostas') ?? ''));
+  } catch {
+    return pedidoInvalido();
+  }
+  if (!respostas || typeof respostas !== 'object' || Array.isArray(respostas)) return pedidoInvalido();
+
+  const erros = errosDasRespostas(respostas);
+  if (formulario.get('consentimento') !== 'sim') erros.enviar = 'Para continuar, aceita o aviso de privacidade.';
+
+  const ficheiro = formulario.get('fotografia');
+  let fotografia = null;
+  if (temFicheiro(ficheiro)) {
+    fotografia = await lerFotografia(ficheiro);
+    if (fotografia.erro) erros.fotografia = fotografia.erro;
+  }
+
+  if (Object.keys(erros).length) {
+    return Response.json({ ok: false, erro: 'Há respostas por corrigir.', erros }, { status: 400 });
+  }
+
+  const cliente = criarCliente(dadosDoAssistente(respostas));
+  if (fotografia) {
+    const nome = await guardarFotografia(cliente.slug, fotografia);
+    atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, fotografia: nome } });
+  }
+
+  // Avisa-te no telemóvel depois de responder, para o psicólogo não ficar à espera
+  after(() =>
+    notificarAdmin({
+      titulo: 'Pedido novo',
+      texto: `${cliente.dados.nome} · ${cliente.dados.titulo}`,
+      url: `/painel/${cliente.id}`,
+      tag: `pedido-${cliente.id}`,
+    }),
+  );
+  return Response.json({ ok: true });
+}

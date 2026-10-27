@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de privacidade · {{nome}}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{raizPartilhado}}base.css">
+<link rel="stylesheet" href="{{raizModelo}}estilos.css">
+</head>
+<body>
+<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="topo__nome" href="{{linkInicio}}">
+      <span class="topo__nome-principal">{{nome}}</span>
+      <span class="topo__titulo">{{titulo}}</span>
+    </a>
+    <a class="botao botao--contorno" href="{{linkInicio}}">Voltar</a>
+  </div>
+</header>
+
+<main class="seccao">
+  <div class="contentor estreito legal">
+    <h1>Aviso de privacidade</h1>
+    <p class="legal__data">Última atualização: {{atualizado}}</p>
+
+    <h2>Quem trata os seus dados</h2>
+    <p>{{nome}}, {{titulo}}, com cédula profissional n.º {{cedula}} ({{ordem}}). Contacto: <a href="mailto:{{email}}">{{email}}</a>.</p>
+
+    <h2>Que dados recolho</h2>
+    <p>Os dados que me envia por mensagem, telefone ou email para marcar uma consulta: o nome, o contacto e o que decidir contar.</p>
+
+    <h2>Para quê</h2>
+    <p>Para responder ao seu contacto e marcar consultas. Os dados de saúde só são tratados no âmbito do acompanhamento, com sigilo profissional.</p>
+
+    <h2>Com que fundamento</h2>
+    <p>O seu pedido de marcação (artigo 6.º, n.º 1, alínea b) do RGPD). Os dados de saúde são tratados para a prestação de cuidados de saúde, por profissional sujeito a sigilo (artigo 9.º, n.º 2, alínea h) do RGPD).</p>
+
+    <h2>Durante quanto tempo</h2>
+    <p>Os contactos sem consulta marcada são apagados ao fim de {{prazoContactos}}. Os registos das consultas são guardados pelo prazo exigido pela lei e pelas regras da profissão.</p>
+
+    <h2>Com quem são partilhados</h2>
+    <p>Com ninguém, salvo obrigação legal. As mensagens enviadas por WhatsApp passam pelos servidores desse serviço, segundo as regras dele.</p>
+
+    <h2>Este site</h2>
+    <p>Este site não usa cookies nem ferramentas de análise e não carrega conteúdos de outros sites. As ligações para o WhatsApp e para o mapa só abrem esses serviços se carregar nelas.</p>
+
+    <h2>Os seus direitos</h2>
+    <p>Pode pedir o acesso, a correção ou a eliminação dos seus dados, ou opor-se ao seu tratamento, através de <a href="mailto:{{email}}">{{email}}</a>.</p>
+    <p>Pode também apresentar queixa à Comissão Nacional de Proteção de Dados, em <a href="https://www.cnpd.pt" rel="noopener">cnpd.pt</a>.</p>
+  </div>
+</main>
+
+<footer class="rodape rodape--simples">
+  <div class="contentor rodape__linha">
+    <p>© {{ano}} {{nome}}</p>
+    <a class="assinatura" href="https://consultorioaberto.pt" rel="noopener">{{{simboloSvg}}}<span>Site feito por Consultório Aberto</span></a>
+  </div>
+</footer>
+</body>
+</html>

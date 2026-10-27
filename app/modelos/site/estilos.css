@@ -1,0 +1,535 @@
+/* Modelo do site de um profissional de saúde.
+   A cor da profissão chega pelas variáveis --acento, --acento-claro e --acento-texto, postas no <html> pelo construtor. */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 242, 234, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo__linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.topo__nome {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.topo__nome-principal {
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.topo__titulo {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--grafite);
+}
+
+.topo__nav,
+.topo__marcar {
+  display: none;
+}
+
+.topo__nav {
+  gap: 24px;
+}
+
+.topo__nav a {
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.topo__nav a:hover {
+  color: var(--acento-texto);
+}
+
+@media (min-width: 760px) {
+  .topo__nav {
+    display: flex;
+  }
+
+  .topo__marcar {
+    display: inline-flex;
+  }
+}
+
+.botao--acento {
+  background: var(--acento);
+  color: var(--branco);
+}
+
+.botao--acento:hover {
+  filter: brightness(1.08);
+}
+
+.botao--claro {
+  background: var(--areia);
+  color: var(--tinta);
+}
+
+/* Abertura */
+.heroi {
+  padding: 40px 0 56px;
+}
+
+.heroi__grelha {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.etiqueta {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--acento-texto);
+}
+
+.heroi h1 {
+  margin-bottom: 18px;
+  font-size: clamp(34px, 8vw, 58px);
+}
+
+.heroi__sub {
+  max-width: 34em;
+  margin-bottom: 26px;
+  font-size: 18px;
+  color: var(--grafite);
+}
+
+/* height: auto anula o height="1000" do <img>: sem isto, o browser ignora o aspect-ratio e a fotografia fica com 1000 px de altura.
+   Num retrato, a cara está no terço de cima: o recorte puxa para cima, em vez de cortar ao meio. */
+.heroi__foto img,
+.heroi__foto .iniciais {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.iniciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-weight: 500;
+  font-size: clamp(56px, 16vw, 120px);
+}
+
+@media (min-width: 860px) {
+  .heroi {
+    padding: 72px 0 88px;
+  }
+
+  .heroi__grelha {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+  }
+
+  .heroi__foto img,
+  .heroi__foto .iniciais {
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+  }
+}
+
+/* Secções */
+.seccao {
+  padding: 56px 0;
+}
+
+.seccao--branca {
+  background: var(--branco);
+}
+
+.seccao h2 {
+  margin-bottom: 24px;
+  font-size: clamp(28px, 5vw, 40px);
+}
+
+@media (min-width: 860px) {
+  .seccao {
+    padding: 80px 0;
+  }
+}
+
+.texto-corrido p + p {
+  margin-top: 14px;
+}
+
+.cartoes {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.cartao {
+  padding: 22px 24px;
+  border-radius: var(--raio);
+}
+
+.cartao h3 {
+  margin-bottom: 6px;
+  font-family: var(--letra-texto);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--grafite);
+}
+
+.cartao p {
+  overflow-wrap: anywhere;
+}
+
+/* As secções alternam entre areia e branco; os cartões ficam sempre do tom contrário ao da secção */
+.seccoes > .seccao:nth-child(odd) {
+  background: var(--branco);
+}
+
+.cartao,
+.para-quem li,
+.passo-online,
+.perguntas details {
+  background: var(--branco);
+}
+
+.seccoes > .seccao:nth-child(odd) :is(.cartao, .para-quem li, .passo-online, .perguntas details) {
+  background: var(--areia);
+}
+
+.seccao__intro {
+  max-width: 40em;
+  margin-top: -8px;
+  margin-bottom: 24px;
+  color: var(--grafite);
+}
+
+/* Vagas: o profissional muda na app "O meu consultório" */
+.vagas {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vagas__ponto {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.vagas--sim {
+  background: #E3F0E3;
+  color: #2F5D31;
+}
+
+.vagas--poucas {
+  background: #FCE9D2;
+  color: #7A4A12;
+}
+
+.vagas--nao {
+  background: #ECE7DE;
+  color: #4A4E5A;
+}
+
+/* Selos de confiança na abertura */
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.selos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.selos svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--acento-texto);
+}
+
+/* Para quem */
+.para-quem {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.para-quem li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--raio);
+  font-weight: 500;
+}
+
+.para-quem svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+}
+
+/* Consultas online */
+.passos-online {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo-online {
+  padding: 22px 24px;
+  border-radius: var(--raio);
+}
+
+.passo-online__numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.passo-online h3 {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+
+.passo-online p {
+  color: var(--grafite);
+}
+
+/* Perguntas frequentes */
+.perguntas {
+  display: grid;
+  gap: 10px;
+}
+
+.perguntas details {
+  padding: 16px 20px;
+  border-radius: 16px;
+}
+
+.perguntas summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.perguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.perguntas summary::after {
+  content: '+';
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--acento-texto);
+}
+
+.perguntas details[open] summary::after {
+  content: '−';
+}
+
+.perguntas details p {
+  margin-top: 8px;
+  color: var(--grafite);
+}
+
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.areas li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Contactos */
+.contactos {
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.contactos h2 {
+  color: var(--areia);
+}
+
+.contactos__grelha {
+  display: grid;
+  gap: 36px;
+}
+
+@media (min-width: 860px) {
+  .contactos__grelha {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+.contactos__sub {
+  margin-bottom: 24px;
+  color: #E3DBCD;
+}
+
+.contactos__lista {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.contactos__lista dt {
+  font-size: 13px;
+  color: #C9C1B3;
+}
+
+.contactos__lista dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contactos__lista a {
+  color: var(--areia);
+}
+
+.contactos__lista .ligacao-mapa {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--luz);
+}
+
+/* Rodapé */
+.rodape {
+  padding: 28px 0 110px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.rodape--simples {
+  padding-bottom: 36px;
+}
+
+@media (min-width: 760px) {
+  .rodape {
+    padding-bottom: 36px;
+  }
+
+  .barra-movel {
+    display: none;
+  }
+}
+
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-right: auto;
+}
+
+.rodape--simples .rodape__linha p {
+  margin-right: auto;
+}
+
+.rodape__links a {
+  color: var(--grafite);
+}
+
+.rodape__ral {
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+
+.rodape__ral a {
+  color: var(--grafite);
+}
+
+.assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--tinta);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.assinatura svg {
+  width: 13px;
+  height: auto;
+}

@@ -1,0 +1,42 @@
+import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
+import { atualizarCliente, obterCliente, slugDisponivel } from '@/lib/bd';
+import { profissoes } from '@/lib/modelo';
+import { eAdmin, naoAutorizado } from '@/lib/sessao';
+
+const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
+
+// Guardar as alterações feitas no painel
+export async function PUT(pedido, { params }) {
+  if (!(await eAdmin())) return naoAutorizado();
+  const { id } = await params;
+  const cliente = obterCliente(id);
+  if (!cliente) return Response.json({ ok: false, erro: 'Cliente não encontrado.' }, { status: 404 });
+
+  const corpo = await pedido.json().catch(() => ({}));
+  const { dados, erros } = normalizar(corpo, NOMES);
+
+  const slug = String(corpo.slug ?? '').trim();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {
+    erros.slug = 'Usa só letras minúsculas sem acentos, algarismos e hífenes.';
+  } else if (!slugDisponivel(slug, cliente.id)) {
+    erros.slug = 'Já existe outro cliente com este endereço.';
+  }
+
+  if (!Object.hasOwn(profissoes(), corpo.profissao)) erros.profissao = 'Escolhe uma profissão.';
+
+  if (Object.keys(erros).length) {
+    return Response.json({ ok: false, erro: 'Há campos por corrigir.', erros }, { status: 400 });
+  }
+
+  const vagasMudaram = dados.vagas !== (cliente.dados.vagas ?? 'sim');
+  const atualizado = atualizarCliente(cliente.id, {
+    slug,
+    dados: {
+      ...dados,
+      profissao: corpo.profissao,
+      fotografia: cliente.dados.fotografia ?? '',
+      vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
+    },
+  });
+  return Response.json({ ok: true, cliente: atualizado });
+}

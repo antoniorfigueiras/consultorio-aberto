@@ -1,0 +1,49 @@
+import { listarClientes } from './bd';
+
+const normal = (texto) =>
+  String(texto ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim();
+
+// Endereço público do site de um cliente: o domínio dele ou, enquanto não houver, a cópia servida por este servidor
+export const urlDoSite = (cliente) => (cliente.dados.dominio ? `https://${cliente.dados.dominio}` : `/sites/${cliente.slug}/`);
+
+const comVagas = (cliente) => ['sim', 'poucas'].includes(cliente.dados.vagas ?? 'sim');
+
+/**
+ * Colegas da rede com vagas que podem receber os pacientes de quem está cheio.
+ * Só entram sites publicados, da mesma profissão, que aceitaram a rede, com vagas,
+ * e que estão na mesma cidade ou dão consultas online. Ficam primeiro os mais parecidos.
+ */
+export function colegasComVagas(origem, maximo = 6) {
+  const base = origem.dados;
+  const cidade = normal(base.cidade);
+
+  return listarClientes()
+    .filter(
+      (cliente) =>
+        cliente.id !== origem.id &&
+        cliente.estado === 'publicado' &&
+        cliente.dados.rede === 'sim' &&
+        cliente.dados.profissao === base.profissao &&
+        comVagas(cliente),
+    )
+    .map((cliente) => {
+      const dados = cliente.dados;
+      const mesmaCidade = Boolean(cidade) && normal(dados.cidade) === cidade;
+      const online = dados.online !== 'nao';
+      if (!mesmaCidade && !online) return null;
+
+      let pontos = mesmaCidade ? 3 : 0;
+      if (online && base.online !== 'nao') pontos += 1;
+      pontos += (dados.paraQuem ?? []).filter((grupo) => (base.paraQuem ?? []).includes(grupo)).length;
+      pontos += (dados.areas ?? []).filter((area) => (base.areas ?? []).includes(area)).length;
+      if ((dados.vagas ?? 'sim') === 'sim') pontos += 1;
+      return { cliente, pontos, mesmaCidade };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.pontos - a.pontos)
+    .slice(0, maximo);
+}

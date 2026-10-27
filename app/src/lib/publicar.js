@@ -1,0 +1,32 @@
+import { mkdir, writeFile, cp, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { MODELOS, FOTOGRAFIAS, PUBLICAR, urlPublico } from './caminhos';
+import { paginasCliente } from './modelo';
+
+// Escreve o site do cliente como ficheiros estáticos, prontos a pôr no alojamento.
+// Os sites não dependem deste servidor: se ele parar, continuam no ar.
+export async function publicarCliente(cliente) {
+  const destino = path.join(PUBLICAR, cliente.slug);
+  await rm(destino, { recursive: true, force: true });
+  await mkdir(destino, { recursive: true });
+
+  const { index, privacidade } = paginasCliente(cliente, {
+    raizPartilhado: '',
+    raizModelo: '',
+    raizFotografia: '',
+    linkInicio: 'index.html',
+    linkPrivacidade: 'privacidade.html',
+    // Em produção o site vive noutro domínio: a página da rede fica no endereço público da app
+    urlRede: `${urlPublico()}/rede/`,
+  });
+
+  await writeFile(path.join(destino, 'index.html'), index);
+  await writeFile(path.join(destino, 'privacidade.html'), privacidade);
+  await cp(path.join(MODELOS, 'partilhado', 'base.css'), path.join(destino, 'base.css'));
+  await cp(path.join(MODELOS, 'partilhado', 'letras'), path.join(destino, 'letras'), { recursive: true });
+  await cp(path.join(MODELOS, 'site', 'estilos.css'), path.join(destino, 'estilos.css'));
+  if (cliente.dados.fotografia) {
+    await cp(path.join(FOTOGRAFIAS, cliente.dados.fotografia), path.join(destino, cliente.dados.fotografia));
+  }
+  return destino;
+}

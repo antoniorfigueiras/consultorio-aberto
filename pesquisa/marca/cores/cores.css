@@ -1,0 +1,18 @@
+/* Consultorio Aberto: cores e letras */
+/* Letras: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&display=swap"> */
+:root {
+  --tinta: #1F2A44;
+  --areia: #F7F2EA;
+  --luz: #F2A65A;
+  --grafite: #5E6270;
+  --branco: #FFFFFF;
+  --borda: #E8E0D2;
+
+  --psicologia: #6E5BA8;
+  --nutricao: #557229;
+  --fisioterapia: #2C6E9E;
+  --terapia-da-fala: #B2456E;
+
+  --letra-titulos: 'Fraunces', Georgia, serif;
+  --letra-texto: 'Inter', system-ui, sans-serif;
+}

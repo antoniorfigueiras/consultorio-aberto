@@ -1,0 +1,37 @@
+{
+  "slug": "ines-exemplo",
+  "profissao": "psicologia",
+  "nome": "Inês Exemplo",
+  "titulo": "Psicóloga clínica",
+  "cedula": "00000",
+  "frase": "Psicologia clínica para adultos, em Braga e online.",
+  "apresentacao": "Acompanho pessoas em momentos de ansiedade, stress e mudança. Consultas presenciais e por videochamada.",
+  "consultasOnde": "Presenciais em Braga e online por videochamada.",
+  "online": "sim",
+  "cidade": "Braga",
+  "vagas": "sim",
+  "rede": "sim",
+  "horario": ["Segunda a sexta, das 9h às 20h", "Sábado de manhã, só online"],
+  "duracao": "50 minutos",
+  "preco": "55 €",
+  "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+  "paraQuem": ["Adultos a partir dos 18 anos", "Estudantes do ensino superior", "Pessoas em fases de mudança"],
+  "areas": ["Ansiedade", "Depressão", "Stress e burnout", "Luto", "Autoestima", "Relações"],
+  "comoTrabalho": [
+    "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
+    "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."
+  ],
+  "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.",
+  "sobre": [
+    "Sou psicóloga clínica e trabalho com adultos em momentos de ansiedade, stress e mudança.",
+    "As consultas são um espaço seguro e sem julgamentos. Trabalhamos ao seu ritmo, com objetivos que definimos juntos."
+  ],
+  "notaContacto": "Respondo às mensagens no próprio dia útil.",
+  "morada": "Rua do Exemplo, 10, 4700-000 Braga",
+  "mapa": "",
+  "telefone": "+351 900 000 000",
+  "whatsapp": "+351 900 000 000",
+  "email": "ines@example.com",
+  "fotografia": "",
+  "prazoContactos": "6 meses"
+}

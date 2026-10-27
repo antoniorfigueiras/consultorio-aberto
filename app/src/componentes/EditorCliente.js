@@ -1,0 +1,264 @@
+'use client';
+
+import { useState } from 'react';
+import Campo from './Campo';
+import { GRUPOS_EDITOR, paraTexto } from '@/lib/campos';
+
+const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
+const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
+
+const dataCurta = (iso) =>
+  new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+
+export default function EditorCliente({ cliente: inicial, profissoes }) {
+  const [cliente, setCliente] = useState(inicial);
+  const [erros, setErros] = useState({});
+  const [mensagem, setMensagem] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+
+  async function pedir(url, opcoes) {
+    try {
+      const resposta = await fetch(url, opcoes);
+      if (resposta.status === 401) {
+        window.location.href = '/painel/entrar';
+        return null;
+      }
+      return await resposta.json();
+    } catch {
+      return { ok: false, erro: 'Sem ligação ao servidor.' };
+    }
+  }
+
+  async function guardar() {
+    const formulario = document.getElementById('editor-cliente');
+    const dados = new FormData(formulario);
+    const corpo = Object.fromEntries([...NOMES, 'slug', 'profissao'].map((nome) => [nome, dados.get(nome) ?? '']));
+    const resultado = await pedir(`/api/clientes/${cliente.id}`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo),
+    });
+    if (!resultado) return null;
+    if (!resultado.ok) {
+      setErros(resultado.erros ?? {});
+      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
+      const primeiro = Object.keys(resultado.erros ?? {})[0];
+      if (primeiro) formulario.querySelector(`[name="${primeiro}"]`)?.focus();
+      return null;
+    }
+    setErros({});
+    setCliente(resultado.cliente);
+    return resultado.cliente;
+  }
+
+  async function aoGuardar(evento) {
+    evento.preventDefault();
+    setOcupado(true);
+    if (await guardar()) setMensagem({ tipo: 'ok', texto: 'Guardado.' });
+    setOcupado(false);
+  }
+
+  async function aoPublicar() {
+    setOcupado(true);
+    const guardado = await guardar();
+    if (guardado) {
+      const resultado = await pedir(`/api/clientes/${guardado.id}/publicar`, { method: 'POST' });
+      if (resultado?.ok) {
+        setCliente(resultado.cliente);
+        setMensagem({ tipo: 'ok', texto: `Publicado em publicar/clientes/${resultado.cliente.slug}.`, ligacao: resultado.endereco });
+      } else if (resultado) {
+        setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível publicar.' });
+      }
+    }
+    setOcupado(false);
+  }
+
+  async function mudarFotografia(evento) {
+    const ficheiro = evento.target.files?.[0];
+    if (!ficheiro) return;
+    const corpo = new FormData();
+    corpo.append('fotografia', ficheiro);
+    setOcupado(true);
+    const resultado = await pedir(`/api/clientes/${cliente.id}/fotografia`, { method: 'POST', body: corpo });
+    if (resultado?.ok) {
+      setCliente(resultado.cliente);
+      setMensagem({ tipo: 'ok', texto: 'Fotografia atualizada.' });
+    } else if (resultado) {
+      setMensagem({ tipo: 'erro', texto: resultado.erro });
+    }
+    evento.target.value = '';
+    setOcupado(false);
+  }
+
+  const [linkAcesso, setLinkAcesso] = useState('');
+
+  async function criarLink() {
+    setOcupado(true);
+    const resultado = await pedir(`/api/clientes/${cliente.id}/link`, { method: 'POST' });
+    if (resultado?.ok) {
+      setLinkAcesso(resultado.link);
+      setMensagem({ tipo: 'ok', texto: 'Link criado. Envia-o ao cliente. O link anterior deixou de funcionar.' });
+    } else if (resultado) {
+      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível criar o link.' });
+    }
+    setOcupado(false);
+  }
+
+  async function copiarLink() {
+    try {
+      await navigator.clipboard.writeText(linkAcesso);
+      setMensagem({ tipo: 'ok', texto: 'Link copiado.' });
+    } catch {
+      setMensagem({ tipo: 'erro', texto: 'Não foi possível copiar. Seleciona o link e copia à mão.' });
+    }
+  }
+
+  const contactoCliente = String(cliente.dados.whatsapp || cliente.dados.telefone || '').replace(/\D/g, '');
+  const whatsappCliente = linkAcesso
+    ? `https://wa.me/${contactoCliente.length === 9 ? `351${contactoCliente}` : contactoCliente}?text=${encodeURIComponent(
+        `Olá ${cliente.dados.nome.split(/\s+/)[0]}! Este é o teu acesso à app O meu consultório, onde mudas as tuas vagas: ${linkAcesso}\n\nSe a app te pedir para entrares, cola lá este link.`,
+      )}`
+    : '';
+
+  async function tirarFotografia() {
+    setOcupado(true);
+    const resultado = await pedir(`/api/clientes/${cliente.id}/fotografia`, { method: 'DELETE' });
+    if (resultado?.ok) {
+      setCliente(resultado.cliente);
+      setMensagem({ tipo: 'ok', texto: 'Fotografia retirada. O site mostra as iniciais.' });
+    }
+    setOcupado(false);
+  }
+
+  return (
+    <form id="editor-cliente" onSubmit={aoGuardar} noValidate>
+      <p className="linha-estado">
+        <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
+        <span>Guardado a {dataCurta(cliente.atualizadoEm)}</span>
+        {cliente.publicadoEm && <span>Publicado a {dataCurta(cliente.publicadoEm)}</span>}
+      </p>
+
+      <section className="grupo" aria-labelledby="grupo-site">
+        <h2 id="grupo-site">Site</h2>
+        <div className="grupo__campos">
+          <div className="campo">
+            <label htmlFor="campo-profissao">Profissão</label>
+            <select id="campo-profissao" name="profissao" defaultValue={cliente.dados.profissao} aria-invalid={erros.profissao ? true : undefined}>
+              {profissoes.map((profissao) => (
+                <option key={profissao.valor} value={profissao.valor}>
+                  {profissao.nome}
+                </option>
+              ))}
+            </select>
+            {erros.profissao && <p className="campo__erro">{erros.profissao}</p>}
+          </div>
+          <div className="campo">
+            <label htmlFor="campo-slug">Endereço</label>
+            <p className="campo__ajuda" id="campo-slug-ajuda">
+              Nome da pasta publicada. Só letras minúsculas sem acentos, algarismos e hífenes.
+            </p>
+            <input
+              id="campo-slug"
+              name="slug"
+              type="text"
+              key={`slug-${cliente.atualizadoEm}`}
+              defaultValue={cliente.slug}
+              aria-describedby={erros.slug ? 'campo-slug-ajuda campo-slug-erro' : 'campo-slug-ajuda'}
+              aria-invalid={erros.slug ? true : undefined}
+            />
+            {erros.slug && (
+              <p className="campo__erro" id="campo-slug-erro">
+                {erros.slug}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {GRUPOS_EDITOR.map((grupo) => (
+        <section className="grupo" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`}>
+          <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
+          <div className="grupo__campos">
+            {grupo.campos.map((nome) => (
+              <Campo key={`${nome}-${cliente.atualizadoEm}`} nome={nome} valorInicial={paraTexto(nome, cliente.dados[nome])} erro={erros[nome]} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className="grupo" aria-labelledby="grupo-fotografia">
+        <h2 id="grupo-fotografia">Fotografia</h2>
+        <div className="grupo__campos">
+          {cliente.dados.fotografia ? (
+            <img className="fotografia-atual" src={`/api/fotografias/${cliente.dados.fotografia}`} alt={`Fotografia de ${cliente.dados.nome}`} />
+          ) : (
+            <p className="campo__ajuda">Sem fotografia. O site mostra as iniciais.</p>
+          )}
+          <div className="campo">
+            <label htmlFor="campo-nova-fotografia">{cliente.dados.fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
+            <input id="campo-nova-fotografia" type="file" accept="image/jpeg,image/png,image/webp" onChange={mudarFotografia} disabled={ocupado} />
+          </div>
+          {cliente.dados.fotografia && (
+            <div>
+              <button className="botao botao--contorno botao--pequeno" type="button" onClick={tirarFotografia} disabled={ocupado}>
+                Tirar fotografia
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="grupo" aria-labelledby="grupo-acesso">
+        <h2 id="grupo-acesso">Acesso do cliente</h2>
+        <p className="campo__ajuda">
+          Na app O meu consultório, o cliente muda as vagas e a rede no telemóvel. Entra com um link, sem palavra-passe. Criar um link novo desativa o anterior.
+        </p>
+        {linkAcesso && (
+          <div className="campo">
+            <label htmlFor="campo-link-acesso">Link de acesso</label>
+            <input id="campo-link-acesso" type="text" readOnly value={linkAcesso} onFocus={(evento) => evento.target.select()} />
+          </div>
+        )}
+        <div className="acoes">
+          <button className="botao botao--contorno botao--pequeno" type="button" onClick={criarLink} disabled={ocupado}>
+            {linkAcesso ? 'Criar outro link' : 'Criar link de acesso'}
+          </button>
+          {linkAcesso && (
+            <>
+              <button className="botao botao--contorno botao--pequeno" type="button" onClick={copiarLink}>
+                Copiar
+              </button>
+              <a className="botao botao--luz botao--pequeno" href={whatsappCliente} target="_blank" rel="noopener">
+                Enviar por WhatsApp
+              </a>
+            </>
+          )}
+        </div>
+      </section>
+
+      <div className="barra-acoes">
+        {mensagem && (
+          <p className={`aviso aviso--${mensagem.tipo}`} role="status">
+            {mensagem.texto}
+            {mensagem.ligacao && (
+              <a href={mensagem.ligacao} target="_blank" rel="noopener">
+                Ver o site
+              </a>
+            )}
+          </p>
+        )}
+        <div className="acoes">
+          <button className="botao botao--tinta" type="submit" disabled={ocupado}>
+            Guardar
+          </button>
+          <a className="botao botao--contorno" href={`/pre-visualizar/${cliente.id}`} target="_blank" rel="noopener">
+            Pré-visualizar
+          </a>
+          <button className="botao botao--luz" type="button" onClick={aoPublicar} disabled={ocupado}>
+            Publicar
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}

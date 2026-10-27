@@ -1,0 +1,48 @@
+{
+  "psicologia": {
+    "nome": "Psicologia",
+    "ordem": "Ordem dos Psicólogos Portugueses",
+    "cor": "#6E5BA8",
+    "corClara": "#ECE7F5",
+    "corTexto": "#4F3F8C",
+    "perguntas": [
+      {
+        "pergunta": "Preciso de encaminhamento do médico?",
+        "resposta": "Não. Pode marcar diretamente, por mensagem ou por telefone."
+      },
+      {
+        "pergunta": "O que conto nas consultas é confidencial?",
+        "resposta": "Sim. Tudo o que partilhar está protegido pelo sigilo profissional."
+      },
+      {
+        "pergunta": "Quantas consultas vou precisar?",
+        "resposta": "Depende de cada pessoa e do que a traz cá. Na primeira consulta falamos sobre isso e combinamos um plano."
+      },
+      {
+        "pergunta": "As consultas têm fatura?",
+        "resposta": "Sim. Todas as consultas têm fatura com o seu número de contribuinte."
+      }
+    ]
+  },
+  "nutricao": {
+    "nome": "Nutrição",
+    "ordem": "Ordem dos Nutricionistas",
+    "cor": "#557229",
+    "corClara": "#E7EEDC",
+    "corTexto": "#3F5520"
+  },
+  "fisioterapia": {
+    "nome": "Fisioterapia",
+    "ordem": "Ordem dos Fisioterapeutas",
+    "cor": "#2C6E9E",
+    "corClara": "#E0ECF5",
+    "corTexto": "#20557C"
+  },
+  "terapia-da-fala": {
+    "nome": "Terapia da fala",
+    "ordem": "ACSS",
+    "cor": "#B2456E",
+    "corClara": "#F5E3EA",
+    "corTexto": "#8C3355"
+  }
+}

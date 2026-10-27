@@ -1,0 +1,32 @@
+import { dadosDoAssistente } from '@/lib/assistente';
+import { paginasCliente, respostaHtml } from '@/lib/modelo';
+
+// Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada.
+export async function POST(pedido) {
+  const bruto = await pedido.text();
+  if (bruto.length > 20000) return new Response('Pedido demasiado grande', { status: 413 });
+
+  let corpo;
+  try {
+    corpo = JSON.parse(bruto);
+  } catch {
+    return new Response('Pedido inválido', { status: 400 });
+  }
+
+  const dados = dadosDoAssistente(corpo?.respostas ?? {}, { rascunho: true });
+  // A fotografia escolhida ainda só existe no browser: chega como endereço blob: e só serve para ver
+  if (/^blob:https?:\/\/[^\s"'<>]+$/.test(String(corpo?.fotografiaPrevia ?? ''))) dados.fotografia = corpo.fotografiaPrevia;
+
+  let html;
+  try {
+    html = paginasCliente(
+      { dados, atualizadoEm: new Date().toISOString() },
+      { raizPartilhado: '/recursos/partilhado/', raizModelo: '/recursos/site/', raizFotografia: '', linkInicio: '#', linkPrivacidade: '#', urlRede: '/rede/' },
+    ).index;
+  } catch {
+    return new Response('Não foi possível gerar a pré-visualização', { status: 400 });
+  }
+
+  // Dentro do quadro de pré-visualização, as ligações não levam a lado nenhum
+  return respostaHtml(html.replace('<head>', '<head>\n<base target="_blank">'));
+}

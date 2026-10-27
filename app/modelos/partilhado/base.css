@@ -1,0 +1,173 @@
+/* Base comum à página principal e aos sites dos clientes: letras, cores e regras gerais */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('letras/fraunces.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('letras/inter.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tinta: #1F2A44;
+  --areia: #F7F2EA;
+  --luz: #F2A65A;
+  --grafite: #5E6270;
+  --branco: #FFFFFF;
+  --borda: #E8E0D2;
+
+  --letra-titulos: 'Fraunces', Georgia, serif;
+  --letra-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --raio: 20px;
+  --largura: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--letra-texto);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--areia);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: 3px;
+}
+
+.contentor {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.estreito {
+  max-width: 760px;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 30;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.saltar:focus {
+  left: 8px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--contorno {
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botão fixo no fundo do ecrã, só no telemóvel */
+.barra-movel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(247, 242, 234, 0.96);
+  border-top: 1px solid var(--borda);
+}
+
+.barra-movel .botao {
+  width: 100%;
+}
+
+/* Páginas de texto legal */
+.legal h1 {
+  font-size: clamp(32px, 6vw, 44px);
+  margin-bottom: 8px;
+}
+
+.legal h2 {
+  font-size: 22px;
+  margin: 32px 0 8px;
+}
+
+.legal p + p {
+  margin-top: 10px;
+}
+
+.legal__data {
+  color: var(--grafite);
+  font-size: 15px;
+}

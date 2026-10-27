@@ -1,0 +1,46 @@
+# Consultório Aberto · Pesquisa e decisões
+
+Pesquisa feita em outubro de 2026. Os números são estimativas com base nas fontes de `05-fontes.md`. Antes de decisões com dinheiro, confirma os pontos legais e fiscais com um contabilista ou um advogado.
+
+## O que é
+
+Um kit de arranque para profissionais de saúde que abrem consultório:
+
+- Site profissional, pronto em 48 horas.
+- Perfil no Google Maps.
+- Documentos: consentimento informado, aviso de privacidade e contrato terapêutico.
+- Checklist para abrir consultório.
+
+Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e os terapeutas da fala. Mais tarde entra a PsicoMétrica, como ferramenta extra para os psicólogos que já são clientes.
+
+## Decisões tomadas
+
+| Tema | Decisão |
+|---|---|
+| Negócio | Kit de arranque (sites) para psicólogos |
+| Nome | Consultório Aberto · consultorioaberto.pt |
+| Marca | Versão A, o «ó» (ver `marca/LEIA-ME.md`) |
+| Preço a testar | 149–199€ de entrada + 9€ por mês |
+| Produto seguinte | PsicoMétrica, na versão tranquila |
+
+## O que está em cada ficheiro
+
+| Ficheiro | Conteúdo |
+|---|---|
+| `01-ideias-avaliadas.md` | Todas as ideias que analisámos e porque ficaram de fora |
+| `02-plano-consultorio-aberto.md` | O plano do negócio escolhido e o que a aplicação deve fazer |
+| `03-psicometrica.md` | O plano original da PsicoMétrica, os problemas e a versão tranquila |
+| `04-legal-fiscal-e-tecnico.md` | IVA, Segurança Social, IRS, RGPD, dispositivos médicos, licenças, alojamento e pagamentos |
+| `05-fontes.md` | Todas as ligações usadas na pesquisa |
+| `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca |
+
+O código da aplicação fica na pasta `../app`.
+
+## Próximos passos
+
+1. Registar o consultorioaberto.pt e, se possível, o .com.
+2. Reservar @consultorioaberto no Instagram e no LinkedIn.
+3. Fazer o modelo do site num fim de semana.
+4. Oferecer o site a 3 psicólogos, em troca de opinião e de um testemunho.
+5. Divulgar nos grupos de psicólogos e de recém-formados, no LinkedIn e no Instagram.
+6. **Sinal para avançar:** 5 clientes pagantes no primeiro mês.

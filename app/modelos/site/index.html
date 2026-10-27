@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} · {{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{nome}} · {{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="stylesheet" href="{{raizPartilhado}}base.css">
+<link rel="stylesheet" href="{{raizModelo}}estilos.css">
+<script type="application/ld+json">{{{jsonLd}}}</script>
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="topo__nome" href="#inicio">
+      <span class="topo__nome-principal">{{nome}}</span>
+      <span class="topo__titulo">{{titulo}}</span>
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#ajuda">Como posso ajudar</a>
+      <a href="#consultas">Consultas</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+    <a class="botao botao--acento topo__marcar" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" id="inicio">
+    <div class="contentor heroi__grelha">
+      <div>
+        <p class="etiqueta">{{titulo}}</p>
+        <h1>{{frase}}</h1>
+        <p class="heroi__sub">{{apresentacao}}</p>
+        {{{vagasHtml}}}
+        <div class="botoes">
+          <a class="botao botao--acento" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+          {{{botaoSecundarioHtml}}}
+        </div>
+        {{{selosHtml}}}
+      </div>
+      <div class="heroi__foto">{{{fotografiaHtml}}}</div>
+    </div>
+  </section>
+
+  <!-- As secções alternam de fundo sozinhas (estilos.css), mesmo quando alguma não aparece -->
+  <div class="seccoes">
+    {{{paraQuemHtml}}}
+
+    <section class="seccao" id="ajuda" aria-labelledby="t-ajuda">
+      <div class="contentor">
+        <h2 id="t-ajuda">Como posso ajudar</h2>
+        <ul class="areas">{{{areasHtml}}}</ul>
+      </div>
+    </section>
+
+    <section class="seccao" id="consultas" aria-labelledby="t-consultas">
+      <div class="contentor">
+        <h2 id="t-consultas">Consultas</h2>
+        <div class="cartoes">
+          {{{cartoesHtml}}}
+        </div>
+      </div>
+    </section>
+
+    {{{comoTrabalhoHtml}}}
+
+    <section class="seccao" id="primeira-consulta" aria-labelledby="t-primeira">
+      <div class="contentor estreito">
+        <h2 id="t-primeira">A primeira consulta</h2>
+        <p>{{primeiraConsulta}}</p>
+      </div>
+    </section>
+
+    {{{onlineHtml}}}
+
+    <section class="seccao" id="sobre" aria-labelledby="t-sobre">
+      <div class="contentor estreito texto-corrido">
+        <h2 id="t-sobre">Sobre mim</h2>
+        {{{sobreHtml}}}
+      </div>
+    </section>
+
+    {{{perguntasHtml}}}
+  </div>
+
+  <section class="seccao contactos" id="contactos" aria-labelledby="t-contactos">
+    <div class="contentor contactos__grelha">
+      <div>
+        <h2 id="t-contactos">{{tituloContactos}}</h2>
+        <p class="contactos__sub">{{notaContactos}}</p>
+        <div class="botoes">
+          {{{botoesContactosHtml}}}
+        </div>
+      </div>
+      <dl class="contactos__lista">
+        {{{moradaHtml}}}
+        <div>
+          <dt>Telefone</dt>
+          <dd><a href="{{telLink}}">{{telefone}}</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:{{email}}">{{email}}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contentor rodape__linha">
+    <p>© {{ano}} {{nome}}</p>
+    <nav class="rodape__links" aria-label="Informação legal">
+      <a href="{{linkPrivacidade}}">Aviso de privacidade</a>
+      <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a>
+    </nav>
+    <a class="assinatura" href="https://consultorioaberto.pt" rel="noopener">{{{simboloSvg}}}<span>Site feito por Consultório Aberto</span></a>
+  </div>
+  <p class="contentor rodape__ral">Em caso de litígio, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios de consumo. Mais informação em <a href="https://www.consumidor.gov.pt" rel="noopener">consumidor.gov.pt</a>.</p>
+</footer>
+
+<div class="barra-movel">
+  <a class="botao botao--acento" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+</div>
+</body>
+</html>
