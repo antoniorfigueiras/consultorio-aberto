@@ -1,5 +1,6 @@
 import { mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, urlPublico } from './caminhos';
 import { paginasCliente } from './modelo';
 
@@ -29,4 +30,12 @@ export async function publicarCliente(cliente) {
     await cp(path.join(FOTOGRAFIAS, cliente.dados.fotografia), path.join(destino, cliente.dados.fotografia));
   }
   return destino;
+}
+
+// Depois de uma mudança feita pelo cliente na app: o site publicado é estático e volta a ser gerado.
+// Um site ainda por rever fica como está: a mudança aparece quando o publicares.
+export async function republicarSePublicado(cliente) {
+  if (cliente.estado !== 'publicado') return cliente;
+  await publicarCliente(cliente);
+  return marcarPublicado(cliente.id);
 }

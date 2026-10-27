@@ -67,6 +67,16 @@ export const GRUPOS_EDITOR = [
   { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos'] },
 ];
 
+// O que o cliente muda sozinho na app "O meu consultório" (/meu/site). Ficam de fora o nome, o título e a cédula,
+// que identificam o profissional e passam sempre por ti, e o domínio e o prazo do aviso de privacidade.
+export const GRUPOS_CLIENTE = [
+  { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
+  { titulo: 'As tuas consultas', campos: ['consultasOnde', 'online', 'cidade', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'desmarcacao'] },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
+];
+
+export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);
+
 export const PREDEFINICOES = {
   profissao: 'psicologia',
   online: 'sim',

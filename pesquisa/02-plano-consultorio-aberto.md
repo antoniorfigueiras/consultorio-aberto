@@ -23,7 +23,8 @@
 ## Preço a testar
 
 - 149–199€ de entrada.
-- 99€ por ano de alojamento, com 2 alterações por ano incluídas. Era 9€ por mês, mas o Multibanco não serve para mensalidades (ver `04-legal-fiscal-e-tecnico.md`).
+- 99€ por ano de alojamento. Era 9€ por mês, mas o Multibanco não serve para mensalidades (ver `04-legal-fiscal-e-tecnico.md`).
+- O cliente muda o site sozinho na app (textos, contactos, preço, horário, fotografia). O nome, o título e a cédula passam por nós. Quem preferir não mexer tem 2 alterações por ano feitas por nós.
 - A entrada só se paga depois de o cliente aprovar o site.
 
 ## Números

@@ -23,6 +23,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | Preço a testar | 149–199€ de entrada + 99€ por ano (decidido a 27/10/2026; antes era 9€ por mês) |
 | Pagamento | A entrada só se paga depois de o cliente aprovar o site |
 | Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |
+| Alterações | O cliente muda o site sozinho na app. O nome, o título e a cédula passam por nós. 2 alterações por ano feitas por nós, para quem preferir |
 | Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal |
 | Produto seguinte | PsicoMétrica, na versão tranquila |
 

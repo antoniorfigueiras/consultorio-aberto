@@ -17,6 +17,15 @@ function configurado() {
   }
 }
 
+// O cliente mudou o site na app: avisa-te, para poderes ver o que mudou
+export const avisarAlteracao = (cliente, oQueMudou) =>
+  notificarAdmin({
+    titulo: `${cliente.dados.nome} mudou o site`,
+    texto: oQueMudou,
+    url: `/painel/${cliente.id}`,
+    tag: `alterado-${cliente.id}`,
+  });
+
 /**
  * Envia uma notificação para todos os aparelhos onde ativaste as notificações. Devolve quantas chegaram.
  * Nunca lança erros: uma notificação perdida não pode estragar um pedido.

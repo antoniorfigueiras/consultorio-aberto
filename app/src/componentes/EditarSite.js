@@ -1,0 +1,124 @@
+'use client';
+
+import { useState } from 'react';
+import Campo from './Campo';
+import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto } from '@/lib/campos';
+
+// O cliente muda o site na app "O meu consultório" (/meu/site)
+export default function EditarSite({ dados: iniciais, fotografia: fotografiaInicial, publicado }) {
+  const [dados, setDados] = useState(iniciais);
+  const [fotografia, setFotografia] = useState(fotografiaInicial);
+  const [erros, setErros] = useState({});
+  const [mensagem, setMensagem] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+  // Muda a cada gravação, para os campos mostrarem o que ficou guardado (listas limpas, espaços tirados)
+  const [versao, setVersao] = useState(0);
+
+  const textoGuardado = publicado ? 'Guardado. O teu site já mostra isto.' : 'Guardado. Vai aparecer quando o teu site for publicado.';
+
+  async function pedir(url, opcoes) {
+    try {
+      const resposta = await fetch(url, opcoes);
+      if (resposta.status === 401) return { ok: false, erro: 'A tua sessão terminou. Abre outra vez o link que te enviámos.' };
+      return await resposta.json();
+    } catch {
+      return { ok: false, erro: 'Sem ligação. Tenta outra vez.' };
+    }
+  }
+
+  async function guardar(evento) {
+    evento.preventDefault();
+    const formulario = evento.currentTarget;
+    const valores = new FormData(formulario);
+    setOcupado(true);
+    setMensagem(null);
+    const resultado = await pedir('/api/meu/site', {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(NOMES_CLIENTE.map((nome) => [nome, valores.get(nome) ?? '']))),
+    });
+    if (resultado.ok) {
+      setErros({});
+      setDados(resultado.dados);
+      setVersao((atual) => atual + 1);
+      setMensagem({ tipo: 'ok', texto: textoGuardado });
+    } else {
+      setErros(resultado.erros ?? {});
+      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
+      const primeiro = Object.keys(resultado.erros ?? {})[0];
+      if (primeiro) formulario.querySelector(`[name="${primeiro}"]`)?.focus();
+    }
+    setOcupado(false);
+  }
+
+  async function mudarFotografia(evento) {
+    const ficheiro = evento.target.files?.[0];
+    evento.target.value = '';
+    if (!ficheiro) return;
+    const corpo = new FormData();
+    corpo.append('fotografia', ficheiro);
+    setOcupado(true);
+    setMensagem(null);
+    const resultado = await pedir('/api/meu/fotografia', { method: 'POST', body: corpo });
+    if (resultado.ok) {
+      setFotografia(resultado.fotografia);
+      setMensagem({ tipo: 'ok', texto: textoGuardado });
+    } else {
+      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível trocar a fotografia.' });
+    }
+    setOcupado(false);
+  }
+
+  return (
+    <form onSubmit={guardar} noValidate>
+      <section className="grupo" aria-labelledby="grupo-fotografia">
+        <h2 id="grupo-fotografia">Fotografia</h2>
+        <div className="grupo__campos">
+          {fotografia ? (
+            <img className="fotografia-atual" src={`/api/fotografias/${fotografia}`} alt="A tua fotografia" />
+          ) : (
+            <p className="campo__ajuda">Sem fotografia. O teu site mostra as tuas iniciais.</p>
+          )}
+          <div className="campo">
+            <label htmlFor="meu-fotografia">{fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
+            <p className="campo__ajuda" id="meu-fotografia-ajuda">
+              Vertical, com boa luz. Em JPG, PNG ou WEBP, até 10 MB. Muda logo, sem precisares de guardar.
+            </p>
+            <input
+              id="meu-fotografia"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="meu-fotografia-ajuda"
+              onChange={mudarFotografia}
+              disabled={ocupado}
+            />
+          </div>
+        </div>
+      </section>
+
+      {GRUPOS_CLIENTE.map((grupo) => (
+        <section className="grupo" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`}>
+          <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
+          <div className="grupo__campos">
+            {grupo.campos.map((nome) => (
+              <Campo key={`${nome}-${versao}`} nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <div className="barra-acoes">
+        {mensagem && (
+          <p className={`aviso aviso--${mensagem.tipo}`} role="status">
+            {mensagem.texto}
+          </p>
+        )}
+        <div className="acoes">
+          <button className="botao botao--tinta" type="submit" disabled={ocupado}>
+            {ocupado ? 'A guardar…' : 'Guardar'}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}

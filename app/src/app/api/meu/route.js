@@ -1,5 +1,5 @@
-import { atualizarCliente, marcarPublicado } from '@/lib/bd';
-import { publicarCliente } from '@/lib/publicar';
+import { atualizarCliente } from '@/lib/bd';
+import { republicarSePublicado } from '@/lib/publicar';
 import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
 
 const VAGAS = ['sim', 'poucas', 'nao'];
@@ -27,14 +27,10 @@ export async function PATCH(pedido) {
 
   let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados });
 
-  // O site publicado é estático: volta a ser gerado para mostrar a mudança
-  if (atualizado.estado === 'publicado') {
-    try {
-      await publicarCliente(atualizado);
-      atualizado = marcarPublicado(atualizado.id);
-    } catch {
-      return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
-    }
+  try {
+    atualizado = await republicarSePublicado(atualizado);
+  } catch {
+    return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
 
   return Response.json({

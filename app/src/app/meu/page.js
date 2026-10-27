@@ -4,14 +4,7 @@ import { configPrincipal, linkWhatsapp } from '@/lib/modelo';
 import { urlDoSite } from '@/lib/rede';
 import { clienteDaSessao } from '@/lib/sessao';
 
-export const metadata = {
-  title: 'O meu consultório',
-  manifest: '/meu/manifest.webmanifest',
-  appleWebApp: { capable: true, title: 'O meu consultório', statusBarStyle: 'default' },
-  robots: { index: false },
-};
-
-export const viewport = { themeColor: '#1F2A44' };
+export const metadata = { title: 'O meu consultório' };
 
 export default async function Meu({ searchParams }) {
   const { erro } = await searchParams;

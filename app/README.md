@@ -22,7 +22,7 @@ Abre http://localhost:3000.
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local` |
-| `/meu/` | App do psicólogo (PWA instalável): muda as vagas e a rede. Entra com o link criado no painel, aberto ou colado na própria app |
+| `/meu/` | App do psicólogo (PWA instalável): muda as vagas e a rede e, em `/meu/site`, os textos, os contactos, o preço, o horário e a fotografia. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
 
 ## Vagas e rede de colegas
@@ -51,12 +51,18 @@ As notificações precisam das chaves VAPID no `.env.local` (ver `.env.exemplo`)
 
 ## Testar no telemóvel antes do alojamento
 
-A instalação e as notificações só funcionam com HTTPS. No `localhost` do computador funcionam, mas no telemóvel não. Para testar no telemóvel, abre um túnel:
+Para ver só o aspeto no telemóvel, chega abrir o endereço "Network" que o `npm run dev` mostra (`http://192.168.…`), com o telemóvel na mesma rede Wi-Fi.
+
+A instalação e as notificações só funcionam com HTTPS. No `localhost` do computador funcionam, mas no telemóvel não. Para as testar no telemóvel, abre um túnel para a **versão de produção** da app. Com o `npm run dev`, as páginas abertas pelo túnel recarregam sem parar (ver `next.config.mjs`).
 
 ```
 winget install Cloudflare.cloudflared     (só da primeira vez)
-cloudflared tunnel --url http://localhost:3000
+npm run build
+npx next start -p 3002
+cloudflared tunnel --url http://localhost:3002     (noutro terminal)
 ```
+
+A porta 3002 evita as que já estão ocupadas: o `npm run dev` costuma estar na 3001.
 
 Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no terminal. Enquanto o túnel estiver aberto, a app fica pública na internet: fecha-o quando acabares (Ctrl+C). O endereço muda de cada vez, por isso as apps instaladas e as notificações ativadas num túnel deixam de funcionar quando o fechas.
 
@@ -112,5 +118,4 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 ## Ainda não existe
 
 - Aviso por email quando chega um pedido novo (há notificações no telemóvel, ver acima).
-- Entrada do cliente para editar o próprio site.
 - Pagamentos.

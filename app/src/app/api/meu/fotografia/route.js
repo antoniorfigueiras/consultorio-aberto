@@ -1,0 +1,30 @@
+import { after } from 'next/server';
+import { atualizarCliente } from '@/lib/bd';
+import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
+import { avisarAlteracao } from '@/lib/notificacoes';
+import { republicarSePublicado } from '@/lib/publicar';
+import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+
+// O cliente troca a fotografia na app "O meu consultório"
+export async function POST(pedido) {
+  const cliente = await clienteDaSessao();
+  if (!cliente) return naoAutorizado();
+
+  const formulario = await pedido.formData().catch(() => null);
+  const ficheiro = formulario?.get('fotografia');
+  if (!temFicheiro(ficheiro)) return Response.json({ ok: false, erro: 'Escolhe uma fotografia.' }, { status: 400 });
+
+  const fotografia = await lerFotografia(ficheiro);
+  if (fotografia.erro) return Response.json({ ok: false, erro: fotografia.erro }, { status: 400 });
+
+  const nome = await guardarFotografia(cliente.slug, fotografia);
+  let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, fotografia: nome } });
+  after(() => avisarAlteracao(atualizado, 'Trocou a fotografia.'));
+
+  try {
+    atualizado = await republicarSePublicado(atualizado);
+  } catch {
+    return Response.json({ ok: false, erro: 'Ficou guardada, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
+  }
+  return Response.json({ ok: true, fotografia: nome });
+}

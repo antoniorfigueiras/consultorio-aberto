@@ -717,6 +717,10 @@ a {
   margin-top: 16px;
 }
 
+.meu-site__nota {
+  margin-bottom: 24px;
+}
+
 /* ---------- Quanto cobrar (/quanto-cobrar) ---------- */
 .calculadora__campos {
   display: grid;

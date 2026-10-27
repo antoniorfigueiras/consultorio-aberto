@@ -68,7 +68,7 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
       </header>
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Olá, {primeiroNome}</h1>
-        <p className="intro">Muda aqui as tuas vagas. O teu site atualiza-se sozinho.</p>
+        <p className="intro">Muda aqui as tuas vagas e o teu site. Atualiza-se sozinho.</p>
 
         <section className="grupo" aria-labelledby="t-vagas">
           <h2 id="t-vagas">As tuas vagas</h2>
@@ -119,13 +119,16 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
         )}
 
         <div className="acoes">
+          <a className="botao botao--tinta" href="/meu/site">
+            Editar o meu site
+          </a>
           {linkSite && (
-            <a className="botao botao--tinta" href={linkSite} target="_blank" rel="noopener">
+            <a className="botao botao--contorno" href={linkSite} target="_blank" rel="noopener">
               Ver o meu site
             </a>
           )}
           <a className="botao botao--contorno" href={linkAjuda}>
-            Pedir uma alteração
+            Pedir ajuda
           </a>
           {instalar && (
             <button type="button" className="botao botao--luz" onClick={instalarApp}>
