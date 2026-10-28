@@ -48,3 +48,11 @@ export const areas = (lista) => [...new Set(lista.flatMap((cliente) => cliente.d
 export const linguas = (lista) =>
   [...new Set(lista.flatMap((cliente) => cliente.dados.linguas ?? []))].filter((nome) => nome !== 'Português').sort((a, b) => a.localeCompare(b, 'pt'));
 export const comLingua = (lista, lingua) => (lingua ? lista.filter((cliente) => (cliente.dados.linguas ?? []).includes(lingua)) : lista);
+
+// "12 psicólogos, 8 com vagas agora. ", para a descrição que o Google mostra nos resultados ('' com a lista vazia)
+export function resumoParaOGoogle(lista) {
+  if (!lista.length) return '';
+  const comVagas = lista.filter((cliente) => (cliente.dados.vagas ?? 'sim') !== 'nao').length;
+  const total = lista.length === 1 ? '1 psicólogo' : `${lista.length} psicólogos`;
+  return comVagas && comVagas < lista.length ? `${total}, ${comVagas} com vagas agora. ` : `${total}. `;
+}

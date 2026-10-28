@@ -235,6 +235,7 @@ a {
 .campo input[type='password'],
 .campo input[type='date'],
 .campo input[type='time'],
+.campo input[type='search'],
 .campo textarea,
 .campo select {
   width: 100%;
@@ -1701,4 +1702,25 @@ a {
 .botao--perigo {
   background: var(--erro);
   color: var(--branco);
+}
+
+/* ---------- Pesquisa no painel ---------- */
+.painel-procura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.painel-procura .campo {
+  flex: 1 1 240px;
+}
+
+.painel-procura .botao {
+  min-height: 48px;
+}
+
+.painel-vazio {
+  margin-bottom: 32px;
 }

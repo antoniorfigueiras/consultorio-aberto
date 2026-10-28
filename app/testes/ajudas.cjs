@@ -59,7 +59,16 @@ function executar(teste) {
     })
     .finally(() => {
       if (process.env.MANTER_DADOS_TESTES) console.log(`\nOs dados ficaram em: ${pastasCriadas.join(', ')}`);
-      else for (const pasta of pastasCriadas) fs.rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      else {
+        for (const pasta of pastasCriadas) {
+          try {
+            fs.rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+          } catch (erro) {
+            // Uma pasta que não se apaga não é uma falha do teste
+            console.log(`\n(Não consegui apagar ${pasta}: ${erro.code}.)`);
+          }
+        }
+      }
       console.log(falhas ? `\n${falhas} de ${total} verificações falharam` : `\nTodas as ${total} verificações passaram`);
       process.exitCode = falhas ? 1 : 0;
     });

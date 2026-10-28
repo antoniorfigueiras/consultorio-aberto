@@ -110,7 +110,7 @@ executar(async () => {
   try {
     const { admin, cliente, maria, slugTexto } = await prepararDados(app);
     const PAGINAS = [
-      '/', '/privacidade', '/comecar', '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade', '/exemplo/textos/ansiedade-quando-pedir-ajuda.html',
+      '/', '/privacidade', '/termos', '/acordo-dados', '/comecar', '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade', '/exemplo/textos/ansiedade-quando-pedir-ajuda.html',
       `/sites/${maria.slug}/`, `/sites/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos', '/psicologos/vila-nova-de-gaia',
       '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/painel/', `/painel/${maria.id}`,
     ];
@@ -170,7 +170,13 @@ executar(async () => {
   } finally {
     navegador?.kill();
     await app.parar();
-    await esperar(500);
-    fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    // O browser deixa processos filhos a segurar o perfil durante uns segundos depois de fechar
+    for (let tentativa = 0; fs.existsSync(perfil) && tentativa < 20; tentativa++) {
+      await esperar(500);
+      try {
+        fs.rmSync(perfil, { recursive: true, force: true });
+      } catch {}
+    }
+    if (fs.existsSync(perfil)) console.log(`\n(Não consegui apagar o perfil do browser em ${perfil}.)`);
   }
 });

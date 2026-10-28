@@ -1,5 +1,6 @@
 import { listarClientes } from './bd';
 import { urlPublico } from './caminhos';
+import { configPrincipal } from './modelo';
 
 const normal = (texto) =>
   String(texto ?? '')
@@ -7,6 +8,9 @@ const normal = (texto) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .trim();
+
+// O endereço da app para o Google (sitemap, robots, endereços canónicos): o URL_PUBLICO ou, sem ele, o de config.json
+export const enderecoDaApp = () => urlPublico() || configPrincipal().url.replace(/\/+$/, '');
 
 // Endereço público do site de um cliente: o domínio dele ou, enquanto não houver, a cópia servida por este servidor
 export const urlDoSite = (cliente) => (cliente.dados.dominio ? `https://${cliente.dados.dominio}` : `/sites/${cliente.slug}/`);

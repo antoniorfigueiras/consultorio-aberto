@@ -3,8 +3,12 @@
 //
 // Uso, na pasta app:   node producao/copia-de-seguranca.mjs
 //
+// Com COPIAS_FORA (um destino do rclone, por exemplo "copias-fora:"), a pasta das cópias é depois espelhada para fora
+// do servidor: se o servidor se perder, as cópias não vão com ele. Ver producao/LEIA-ME.md.
+//
 // Os sites publicados não entram: voltam a ser gerados com "Voltar a publicar todos os sites", no painel.
 // O .env.local também não: guarda-o à parte, num gestor de palavras-passe.
+import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { cp, mkdir, readdir, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -15,6 +19,8 @@ const APP = path.resolve(import.meta.dirname, '..');
 const DADOS = process.env.CONSULTORIO_DADOS || path.join(APP, 'dados');
 const COPIAS = process.env.CONSULTORIO_COPIAS || path.join(APP, 'copias');
 const A_GUARDAR = Number(process.env.COPIAS_A_GUARDAR) || 14;
+const FORA = process.env.COPIAS_FORA || '';
+const RCLONE = process.env.RCLONE || 'rclone';
 
 // Os nomes das pastas ordenam-se como as datas. A app lê-os para mostrar a última cópia no painel (src/lib/copias.js).
 const NOME = /^\d{4}-\d{2}-\d{2}_\d{6}$/;
@@ -76,11 +82,24 @@ async function arrumar() {
   return aApagar.length;
 }
 
+// Espelha a pasta das cópias para fora do servidor (o rclone apaga lá as que saíram daqui).
+// No Windows, o rclone dos testes é um .cmd, que precisa da linha de comandos para correr.
+function enviarParaFora() {
+  const resultado = spawnSync(RCLONE, ['sync', COPIAS, FORA], { encoding: 'utf8', shell: process.platform === 'win32' });
+  if (resultado.error || resultado.status !== 0) {
+    throw new Error(`A cópia local está feita, mas o envio para ${FORA} falhou: ${(resultado.error?.message ?? resultado.stderr ?? '').trim()}`);
+  }
+}
+
 try {
   const { destino, clientes, totalFotografias } = await copiar();
   const apagadas = await arrumar();
   console.log(`Cópia feita em ${destino}: ${contar(clientes, 'cliente', 'clientes')} e ${contar(totalFotografias, 'fotografia', 'fotografias')}.`);
   if (apagadas) console.log(`${contar(apagadas, 'cópia antiga apagada', 'cópias antigas apagadas')}. Ficam as ${A_GUARDAR} mais recentes.`);
+  if (FORA) {
+    enviarParaFora();
+    console.log(`Cópias enviadas para ${FORA}.`);
+  }
 } catch (erro) {
   console.error(`A cópia de segurança falhou: ${erro.message}`);
   // Os restos ficam para trás: a próxima cópia apaga-os

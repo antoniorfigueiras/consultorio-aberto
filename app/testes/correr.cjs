@@ -9,7 +9,7 @@ const net = require('node:net');
 const path = require('node:path');
 const { APP, PASTA_COMPILADA, PORTA } = require('./ajudas.cjs');
 
-const TESTES = ['pwa', 'fotografias', 'editar', 'funcionalidades', 'producao', 'novidades', 'clientes', 'pagamentos'];
+const TESTES = ['pwa', 'fotografias', 'editar', 'funcionalidades', 'producao', 'novidades', 'clientes', 'pagamentos', 'saude', 'google', 'painel'];
 
 const argumentos = process.argv.slice(2);
 const escolhidos = argumentos.filter((argumento) => !argumento.startsWith('--'));

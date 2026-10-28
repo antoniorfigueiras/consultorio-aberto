@@ -4,7 +4,7 @@ import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 3;
+const ESQUEMA = 4;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -61,6 +61,8 @@ function bd() {
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
   const colunas = ligacao.prepare('PRAGMA table_info(clientes)').all().map((coluna) => coluna.name);
   if (!colunas.includes('token_hash')) ligacao.exec('ALTER TABLE clientes ADD COLUMN token_hash TEXT');
+  // As tuas notas sobre cada cliente: só aparecem no painel, por isso ficam fora dos dados do site
+  if (!colunas.includes('notas')) ligacao.exec("ALTER TABLE clientes ADD COLUMN notas TEXT NOT NULL DEFAULT ''");
   semearExemplo(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
@@ -93,6 +95,9 @@ function paraCliente(linha) {
     publicadoEm: linha.publicado_em,
   };
 }
+
+// Para o endereço de saúde (/api/saude): a base de dados abre e responde
+export const baseDeDadosResponde = () => bd().prepare('SELECT 1 AS um').get().um === 1;
 
 export function listarClientes() {
   return bd().prepare('SELECT * FROM clientes ORDER BY criado_em DESC').all().map(paraCliente);
@@ -224,6 +229,17 @@ export function marcarTarefa(nome) {
   const resultado = bd().prepare('INSERT INTO tarefas (nome, feita_em) VALUES (?, ?) ON CONFLICT (nome) DO NOTHING').run(nome, new Date().toISOString());
   return resultado.changes > 0;
 }
+
+// ---------- As tuas notas sobre cada cliente (só no painel) ----------
+
+export const notasDoCliente = (id) => bd().prepare('SELECT notas FROM clientes WHERE id = ?').get(Number(id))?.notas ?? '';
+
+export function guardarNotas(id, notas) {
+  bd().prepare('UPDATE clientes SET notas = ? WHERE id = ?').run(notas, Number(id));
+}
+
+// Todas as notas (Map id → texto), para a pesquisa do painel
+export const notasPorCliente = () => new Map(bd().prepare('SELECT id, notas FROM clientes').all().map((linha) => [Number(linha.id), linha.notas]));
 
 // ---------- Pagamentos ----------
 

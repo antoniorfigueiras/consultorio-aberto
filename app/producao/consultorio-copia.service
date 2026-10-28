@@ -12,3 +12,5 @@ WorkingDirectory=/srv/consultorio-aberto/app
 # As cópias só podem ser lidas pelo utilizador consultorio
 UMask=0077
 ExecStart=/usr/bin/node producao/copia-de-seguranca.mjs
+# Para enviar também as cópias para fora do servidor (ver "Cópias fora do servidor" no LEIA-ME), não mudes aqui:
+#   systemctl edit consultorio-copia   e escreve   [Service]   e   Environment=COPIAS_FORA=copias-fora:

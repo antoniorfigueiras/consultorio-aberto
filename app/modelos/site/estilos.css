@@ -164,6 +164,12 @@
   isolation: isolate;
 }
 
+/* A fotografia pode vir dentro de um <picture> (WebP no site publicado): fica um bloco, como a própria imagem */
+.heroi__foto picture,
+.autor__foto picture {
+  display: block;
+}
+
 .heroi__foto::before {
   content: '';
   position: absolute;

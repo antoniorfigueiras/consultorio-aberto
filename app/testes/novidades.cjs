@@ -211,7 +211,8 @@ executar(async () => {
     verificar('o diretório tem o filtro das línguas', pagina.includes('aria-label="Língua das consultas"') && pagina.includes('lingua=Ingl%C3%AAs'));
     verificar('o cartão mostra as línguas e o próximo horário', pagina.includes('Também em inglês') && pagina.includes('Próximo horário livre:'));
     pagina = await texto(`/psicologos?lingua=${encodeURIComponent('Inglês')}`);
-    verificar('o filtro mostra só quem dá consultas em inglês', pagina.includes('Joana Silva') && !pagina.includes('Rui Costa'));
+    // Pelos títulos dos cartões: os dados para o Google listam todos, como a página sem filtros (a canónica)
+    verificar('o filtro mostra só quem dá consultas em inglês', pagina.includes('<h3>Joana Silva</h3>') && !pagina.includes('<h3>Rui Costa</h3>'));
     pagina = await texto(`/psicologos?lingua=${encodeURIComponent('Italiano')}`);
     verificar('uma língua sem ninguém explica e leva de volta', pagina.includes('Ainda não há psicólogos com consultas em italiano aqui.') && pagina.includes('Ver todas as línguas'));
 

@@ -1,0 +1,25 @@
+import { listarClientes } from '@/lib/bd';
+import { cidades, noDiretorio, online } from '@/lib/diretorio';
+import { enderecoDaApp } from '@/lib/rede';
+
+// Gerado a cada pedido: os sites e as cidades novas entram logo
+export const dynamic = 'force-dynamic';
+
+// O mapa do site para o Google (consultorioaberto.pt/sitemap.xml): a página principal, o diretório (por cidade)
+// e os sites dos clientes que ainda não têm domínio próprio. Os que têm, têm o seu sitemap.xml no domínio deles.
+export default function sitemap() {
+  const base = enderecoDaApp();
+  const diretorio = noDiretorio();
+  const paginas = [
+    { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/psicologos`, changeFrequency: 'daily', priority: 0.9 },
+    ...cidades(diretorio).map((cidade) => ({ url: `${base}/psicologos/${cidade.slug}`, changeFrequency: 'daily', priority: 0.8 })),
+    ...(online(diretorio).length ? [{ url: `${base}/psicologos/online`, changeFrequency: 'daily', priority: 0.8 }] : []),
+    { url: `${base}/quanto-cobrar`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${base}/termos`, changeFrequency: 'yearly', priority: 0.2 },
+  ];
+  const sites = listarClientes()
+    .filter((cliente) => cliente.estado === 'publicado' && !cliente.dados.dominio)
+    .map((cliente) => ({ url: `${base}/sites/${cliente.slug}/`, lastModified: cliente.publicadoEm ?? cliente.atualizadoEm, changeFrequency: 'weekly', priority: 0.7 }));
+  return [...paginas, ...sites];
+}

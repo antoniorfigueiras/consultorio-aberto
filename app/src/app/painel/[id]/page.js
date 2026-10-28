@@ -4,8 +4,9 @@ import Cabecalho from '@/componentes/Cabecalho';
 import CancelarCliente from '@/componentes/CancelarCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
+import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
-import { obterCliente, pagamentosDoCliente } from '@/lib/bd';
+import { notasDoCliente, obterCliente, pagamentosDoCliente } from '@/lib/bd';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
@@ -54,6 +55,7 @@ export default async function PaginaCliente({ params }) {
         </section>
         {!exemplo && (
           <>
+            <NotasCliente clienteId={cliente.id} inicial={notasDoCliente(cliente.id)} />
             <PagamentosCliente
               clienteId={cliente.id}
               primeiroNome={cliente.dados.nome.split(/s+/)[0]}

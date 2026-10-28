@@ -49,6 +49,19 @@ export async function fotografiaParaContacto(nome) {
   }
 }
 
+// As larguras das versões WebP do site publicado. O browser escolhe a que precisa (srcset, em modelo.js).
+export const LARGURAS_WEBP = [480, 860];
+
+// "joana-silva-123.jpg" com 480 de largura passa a "joana-silva-123-480.webp"
+export const nomeWebp = (nome, largura) => `${nome.replace(/\.\w+$/, '')}-${largura}.webp`;
+
+// Grava as versões WebP da fotografia numa pasta (a do site publicado)
+export async function gravarVersoesWebp(nome, pasta) {
+  for (const largura of LARGURAS_WEBP) {
+    await sharp(path.join(FOTOGRAFIAS, nome)).resize({ width: largura, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(pasta, nomeWebp(nome, largura)));
+  }
+}
+
 // Apaga as fotografias de um cliente: a atual e as antigas, guardadas com o endereço dele no nome (joana-silva-<data>.jpg).
 // As de "joana-silva-2-<data>.jpg" são de outro cliente e ficam.
 export async function apagarFotografias(cliente) {

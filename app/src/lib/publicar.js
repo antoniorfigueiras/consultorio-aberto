@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
+import { gravarVersoesWebp } from './fotografias';
 import { paginaTexto, paginasCliente } from './modelo';
 import { enderecoCompleto } from './rede';
 import { textosOrdenados } from './textos';
@@ -17,7 +18,8 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
   await rm(destino, { recursive: true, force: true });
   await mkdir(destino, { recursive: true });
 
-  const comuns = { urlSite, urlRede, urlEstatisticas };
+  // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
+  const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true };
   const { index, privacidade } = paginasCliente(cliente, {
     ...comuns,
     raizPartilhado: '',
@@ -37,6 +39,7 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
   await cp(path.join(MODELOS, 'site', 'estilos.css'), path.join(destino, 'estilos.css'));
   if (cliente.dados.fotografia) {
     await cp(path.join(FOTOGRAFIAS, cliente.dados.fotografia), path.join(destino, cliente.dados.fotografia));
+    await gravarVersoesWebp(cliente.dados.fotografia, destino);
   }
 
   // Cada texto na sua página, dentro da pasta textos/

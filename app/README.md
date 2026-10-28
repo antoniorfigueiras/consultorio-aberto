@@ -25,6 +25,9 @@ Abre http://localhost:3000.
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
 | `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`), por área e pela língua das consultas. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
+| `/termos` e `/acordo-dados` | Termos do serviço e acordo de tratamento de dados (artigo 28.º do RGPD). Rascunhos: mostram um aviso até o jurista os rever |
+| `/sitemap.xml` e `/robots.txt` | Para o Google: a página principal, o diretório por cidade e os sites sem domínio próprio. O painel, a app e as rotas internas ficam de fora |
+| `/api/saude` | Para um serviço de alertas (ver `producao/LEIA-ME.md`): 200 se a app, a base de dados e o disco estão bem, 503 se não |
 | `/meu/imprimir/<peça>` | Consentimento informado, contrato terapêutico, aviso de privacidade para os pacientes, registo de tratamentos, cartões de visita e cartaz com QR, já preenchidos. O cliente abre-os na app; tu, no painel, em cada cliente |
 
 ## Vagas e rede de colegas
@@ -56,6 +59,7 @@ O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js`
 
 - **Pagamentos.** Em cada cliente, registas a entrada e as anuidades (dia, valor e uma nota, por exemplo "MB Way, fatura FT 2026/14"). A entrada inclui o primeiro ano e cada anuidade acrescenta outro, a contar do fim do anterior ou do dia em que foi paga, o que for mais tarde. A fatura continua a fazer-se num programa de faturação certificado: aqui fica só o registo.
 - **Renovações.** A lista do painel mostra até quando cada site está pago, e o topo diz quantas renovações há nos próximos 30 dias e quantos pagamentos estão em atraso. No telemóvel, recebes uma notificação quando faltam 30 dias e outra se o pagamento passar a estar em atraso (a partir das 9h, uma vez cada). Na página do cliente, "Lembrar por WhatsApp" abre a mensagem já escrita.
+- **Pesquisa e notas.** A lista procura pelo nome, cidade, email, telefone, endereço, domínio e pelas tuas notas, sem ligar a acentos nem maiúsculas, e filtra por "Por rever", "Publicados" e "A cobrar". Cada cliente tem notas que só tu vês: não entram nos dados do site nem na app dele.
 - **Cancelar.** Quando um cliente sai, "Descarregar o site (zip)" dá-te os ficheiros todos para lhe enviares, como a página principal promete: sem a contagem de visitas, sem a rede e com um LEIA-ME. Depois, "Apagar o cliente" tira o site do ar e apaga os dados, as fotografias, as estatísticas e os pagamentos. As cópias de segurança ainda os guardam durante 14 dias.
 
 ## Imagens para partilhar e pré-visualização dos links
@@ -129,6 +133,8 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 | Cores, nomes e perguntas frequentes das profissões | `modelos/site/profissoes.json` |
 | Perguntas do questionário | `src/lib/campos.js` |
 | Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |
+| Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html`. O que está entre parênteses retos é para decidires |
+| Tirar o aviso "Rascunho" dos termos e do acordo, depois de um jurista os rever | `modelos/principal/config.json` (`"termosRevistos": true`) |
 | Tirar o aviso "Modelo por rever" dos documentos, depois de um jurista os rever | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
 | Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json` (volta a ser lido sempre que o servidor arranca) |
@@ -154,8 +160,8 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 ## Antes de ir para produção
 
 - [ ] Trocar o WhatsApp (`+351 900 000 000`) e o responsável (`[O teu nome]`) em `modelos/principal/config.json`.
-- [ ] Rever os avisos de privacidade com um jurista.
-- [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
+- [ ] Rever com um jurista os avisos de privacidade, os termos do serviço, o acordo de tratamento de dados e os documentos para imprimir. Decidir o que está entre parênteses retos nos termos (IVA, prazo para pagar a anuidade, devolução, tribunal) e o fornecedor do servidor no acordo.
+- [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`, incluindo os alertas (passo 8) e as cópias fora do servidor. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Quando houver mais movimento, passar do SQLite para PostgreSQL. Só muda `src/lib/bd.js`.
 
 ## Ainda não existe

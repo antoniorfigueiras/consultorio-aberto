@@ -2027,3 +2027,19 @@ h2 em {
 .ui-texto i:last-child {
   width: 70%;
 }
+
+/* Termos e acordo de dados, enquanto um jurista não os revê */
+.aviso-rascunho {
+  margin: 18px 0 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FCE9D2;
+  color: #7A4A12;
+}
+
+/* Nas páginas de texto legal (privacidade, termos, acordo), os subtítulos são subtítulos, não títulos de secção */
+.seccao .legal h2 {
+  max-width: none;
+  margin: 40px 0 10px;
+  font-size: clamp(26px, 3.2vw, 32px);
+}

@@ -3,7 +3,7 @@ import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
 import PublicarTodos from '@/componentes/PublicarTodos';
-import { listarClientes, pagamentosPorCliente } from '@/lib/bd';
+import { listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
 import { dataPorExtenso, profissoes } from '@/lib/modelo';
@@ -29,8 +29,30 @@ const PAGAMENTO_CURTO = {
 
 const contar = (numero, um, varios) => `${numero} ${numero === 1 ? um : varios}`;
 
-export default async function Painel() {
+// Sem acentos nem maiúsculas, para a pesquisa: "Conceição" encontra-se com "conceicao"
+const normal = (texto) =>
+  String(texto ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+
+// Os filtros da lista. "A cobrar": publicados sem pagamentos, a renovar nos próximos 30 dias ou em atraso.
+const FILTROS = [
+  { valor: '', nome: 'Todos', passa: () => true },
+  { valor: 'por_rever', nome: 'Por rever', passa: (cliente) => cliente.estado === 'por_rever' },
+  { valor: 'publicados', nome: 'Publicados', passa: (cliente) => cliente.estado === 'publicado' },
+  { valor: 'a_cobrar', nome: 'A cobrar', passa: (_cliente, pagamento) => ['sem', 'renova', 'atraso'].includes(pagamento?.estado) },
+];
+
+const comFiltros = (filtros) => {
+  const pesquisa = new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor)).toString();
+  return pesquisa ? `/painel/?${pesquisa}` : '/painel/';
+};
+
+export default async function Painel({ searchParams }) {
   if (!(await eAdmin())) redirect('/painel/entrar');
+  const { q = '', ver = '' } = await searchParams;
+  const filtro = FILTROS.find((opcao) => opcao.valor === ver) ?? FILTROS[0];
   const clientes = listarClientes();
   const lista = profissoes();
   const porRever = clientes.filter((cliente) => cliente.estado === 'por_rever').length;
@@ -44,6 +66,14 @@ export default async function Painel() {
   // As cópias de segurança só existem no servidor (URL_PUBLICO definido)
   const copias = urlPublico() ? estadoDasCopias(await horasDesdeAUltimaCopia()) : null;
 
+  // Pesquisa pelo nome, cidade, email, telefone, endereço, domínio ou pelas tuas notas
+  const notas = notasPorCliente();
+  const procura = normal(q).trim();
+  const encontrado = (cliente) =>
+    !procura ||
+    normal([cliente.dados.nome, cliente.dados.cidade, cliente.dados.email, cliente.dados.telefone, cliente.slug, cliente.dados.dominio, notas.get(cliente.id)].join(' ')).includes(procura);
+  const visiveis = clientes.filter((cliente) => filtro.passa(cliente, estados.get(cliente.id)) && encontrado(cliente));
+
   return (
     <>
       <Cabecalho ligacao="/painel/">
@@ -55,11 +85,41 @@ export default async function Painel() {
           {porRever === 0 ? 'Não há pedidos por rever.' : porRever === 1 ? 'Há 1 pedido por rever.' : `Há ${porRever} pedidos por rever.`}
           {avisoPagamentos && ` ${avisoPagamentos.charAt(0).toUpperCase()}${avisoPagamentos.slice(1)}.`}
         </p>
+        {clientes.length > 0 && (
+          <>
+            <form className="painel-procura" action="/painel/" role="search">
+              <div className="campo">
+                <label htmlFor="procurar-cliente">Procurar</label>
+                <input id="procurar-cliente" name="q" type="search" defaultValue={q} placeholder="Nome, cidade, email, telefone ou nota" />
+              </div>
+              {filtro.valor && <input type="hidden" name="ver" value={filtro.valor} />}
+              <button className="botao botao--contorno botao--pequeno" type="submit">
+                Procurar
+              </button>
+            </form>
+            <nav className="diretorio__filtro" aria-label="Mostrar">
+              {FILTROS.map((opcao) => (
+                <a
+                  key={opcao.valor}
+                  className="ficha ficha--pequena"
+                  href={comFiltros({ q, ver: opcao.valor })}
+                  aria-current={filtro.valor === opcao.valor ? 'page' : undefined}
+                >
+                  {opcao.nome} ({clientes.filter((cliente) => opcao.passa(cliente, estados.get(cliente.id))).length})
+                </a>
+              ))}
+            </nav>
+          </>
+        )}
         {clientes.length === 0 ? (
           <p>Ainda não há clientes.</p>
+        ) : visiveis.length === 0 ? (
+          <p className="nota-app painel-vazio">
+            Nenhum cliente encontrado. <a href="/painel/">Ver todos</a>
+          </p>
         ) : (
           <ul className="lista-clientes">
-            {clientes.map((cliente) => (
+            {visiveis.map((cliente) => (
               <li key={cliente.id}>
                 <a className="cartao-cliente" href={`/painel/${cliente.id}`}>
                   <span className="cartao-cliente__nome">{cliente.dados.nome}</span>

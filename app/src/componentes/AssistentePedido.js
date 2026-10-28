@@ -607,7 +607,11 @@ export default function AssistentePedido() {
                   <a href="/privacidade" target="_blank" rel="noopener">
                     aviso de privacidade
                   </a>{' '}
-                  e aceito que guardem estes dados para fazer o meu site.
+                  e os{' '}
+                  <a href="/termos" target="_blank" rel="noopener">
+                    termos do serviço
+                  </a>
+                  , e aceito que guardem estes dados para fazer o meu site.
                 </label>
               </div>
             </>

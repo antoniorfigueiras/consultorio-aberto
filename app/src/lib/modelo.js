@@ -3,6 +3,7 @@ import path from 'node:path';
 import { MODELOS } from './caminhos';
 import { PREDEFINICOES } from './campos';
 import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from './disponibilidade';
+import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { blocos, resumo, textosOrdenados } from './textos';
 
 // Os modelos são lidos a cada pedido, para que uma mudança num .html apareça logo
@@ -130,12 +131,23 @@ function valoresDoSite(cliente, ligacoes) {
   const iniciais = (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase();
   const whatsapp = dados.whatsapp || dados.telefone;
 
+  // No site publicado (comWebp), a fotografia vai também em WebP, em duas larguras: o browser escolhe a mais leve que chegue.
+  // A JPG fica para os browsers antigos e para a pré-visualização dos links partilhados.
+  const fotografia = (img, tamanhos) => {
+    if (!ligacoes.comWebp) return img;
+    const srcset = LARGURAS_WEBP.map((largura) => `${escapar(ligacoes.raizFotografia + nomeWebp(dados.fotografia, largura))} ${largura}w`).join(', ');
+    return `<picture><source type="image/webp" srcset="${srcset}" sizes="${tamanhos}">${img}</picture>`;
+  };
+  const iniciaisHtml = `<div class="iniciais" aria-hidden="true">${escapar(iniciais)}</div>`;
   const fotografiaHtml = dados.fotografia
-    ? `<img src="${escapar(ligacoes.raizFotografia + dados.fotografia)}" alt="Fotografia de ${escapar(dados.nome)}" width="800" height="1000">`
-    : `<div class="iniciais" aria-hidden="true">${escapar(iniciais)}</div>`;
+    ? fotografia(
+        `<img src="${escapar(ligacoes.raizFotografia + dados.fotografia)}" alt="Fotografia de ${escapar(dados.nome)}" width="800" height="1000" fetchpriority="high">`,
+        '(min-width: 860px) 430px, calc(100vw - 40px)',
+      )
+    : iniciaisHtml;
   const fotografiaPequenaHtml = dados.fotografia
-    ? `<img src="${escapar(ligacoes.raizFotografia + dados.fotografia)}" alt="" width="160" height="200">`
-    : `<div class="iniciais" aria-hidden="true">${escapar(iniciais)}</div>`;
+    ? fotografia(`<img src="${escapar(ligacoes.raizFotografia + dados.fotografia)}" alt="" width="160" height="200" loading="lazy">`, '120px')
+    : iniciaisHtml;
 
   const mapaHtml = dados.mapa ? `<br><a class="ligacao-mapa" href="${escapar(dados.mapa)}" rel="noopener">Ver no mapa</a>` : '';
   const moradaHtml = dados.morada ? `<div>\n          <dt>Morada</dt>\n          <dd>${escapar(dados.morada)}${mapaHtml}</dd>\n        </div>` : '';
@@ -410,6 +422,10 @@ export function paginaPrincipal(pagina) {
     anuidadePorMes: new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(config.anuidade) / 12),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
     ano: new Date().getFullYear(),
+    // Os termos e o acordo de dados são rascunhos até um jurista os rever (termosRevistos em config.json)
+    avisoRascunho: config.termosRevistos
+      ? ''
+      : '<p class="aviso-rascunho"><strong>Rascunho.</strong> Este texto ainda vai ser revisto por um jurista e pode mudar.</p>',
   };
   return preencher(ler(`principal/${pagina}.html`), valores, `modelos/principal/${pagina}.html`);
 }

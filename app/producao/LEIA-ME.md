@@ -180,7 +180,7 @@ Abre https://consultorioaberto.pt. A primeira visita demora uns segundos, enquan
 ## 7. Confirmar que está tudo bem
 
 1. Entra no painel, em https://consultorioaberto.pt/painel/, instala-o no telemóvel e ativa as notificações (as do teu computador não passam para aqui).
-2. Carrega em "Enviar um teste". A notificação tem de chegar ao telemóvel. Não faças um pedido de teste em `/comecar`: o painel ainda não apaga clientes, e o pedido ficava na lista.
+2. Carrega em "Enviar um teste". A notificação tem de chegar ao telemóvel. Podes também fazer um pedido de teste em `/comecar`: chega outra notificação, e depois apagas o cliente no painel (em "Cancelar o serviço").
 3. Faz uma cópia de segurança agora, para ver se funciona:
 
    ```
@@ -189,6 +189,17 @@ Abre https://consultorioaberto.pt. A primeira visita demora uns segundos, enquan
    ```
 
    Tem de aparecer "Cópia feita em …". No painel, em "Cópias de segurança", aparece quando foi a última.
+
+## 8. Ser avisado quando alguma coisa falha
+
+O endereço `https://consultorioaberto.pt/api/saude` responde `"ok":true` quando a app, a base de dados e o disco estão bem, e dá erro (503) quando não. Um serviço de alertas grátis consulta-o de 5 em 5 minutos e avisa-te se falhar:
+
+1. Cria uma conta no [UptimeRobot](https://uptimerobot.com) (ou noutro serviço igual, como o Better Stack).
+2. Cria um monitor do tipo **Keyword**, com o endereço `https://consultorioaberto.pt/api/saude` e a palavra `"ok":true`, para avisar quando a palavra **não** aparecer.
+3. Cria outro, do tipo **HTTP(s)**, para o site de um cliente com domínio próprio. Os sites com domínio são servidos pelo Caddy sem passar pela app, por isso convém vigiá-los à parte.
+4. Instala a app do serviço no telemóvel, ou escolhe o email, para receberes os alertas.
+
+As cópias de segurança não fazem parte do alerta: a idade da última aparece em `/api/saude` e no painel, que fica a vermelho se passarem 36 horas.
 
 ## Quando um cliente tem domínio próprio
 
@@ -225,6 +236,47 @@ Se mudaste os modelos dos sites (`modelos/site/` ou `modelos/partilhado/`), carr
   ```
   scp -r root@IP_DO_SERVIDOR:/srv/consultorio-aberto/app/copias .\copias-consultorio
   ```
+
+### Cópias fora do servidor (recomendado)
+
+As cópias em `copias/` ficam no mesmo disco. As do fornecedor salvam o servidor inteiro, mas também estão no mesmo sítio. Para teres uma cópia noutro lado, sem te lembrares de nada, a cópia diária pode ser espelhada todas as noites para um armazenamento na União Europeia, por exemplo uma Storage Box da Hetzner (SFTP), cifrada com o [rclone](https://rclone.org):
+
+```
+apt install -y rclone
+sudo -u consultorio rclone config
+```
+
+No `rclone config`:
+1. Cria um destino (`n`) chamado `caixa`, do tipo do teu armazenamento (por exemplo `sftp`), com os dados que o fornecedor te deu.
+2. Cria outro chamado `copias-fora`, do tipo `crypt`, que guarda dentro do primeiro: em "remote" escreve `caixa:consultorio-copias`. Deixa o rclone gerar as palavras-passe da cifra e **guarda-as no gestor de palavras-passe**: sem elas, as cópias de fora não se abrem.
+
+Depois, liga o envio e experimenta:
+
+```
+systemctl edit consultorio-copia
+```
+
+No editor que abre, escreve estas duas linhas e grava:
+
+```
+[Service]
+Environment=COPIAS_FORA=copias-fora:
+```
+
+```
+systemctl start consultorio-copia
+journalctl -u consultorio-copia -n 5
+```
+
+Tem de aparecer "Cópias enviadas para copias-fora:". Lá fora ficam as mesmas 14 cópias que no servidor. Se o envio falhar, a cópia local fica feita e o registo diz porquê.
+
+Para trazer uma cópia de fora (por exemplo, num servidor novo, depois de configurares o rclone com as mesmas palavras-passe):
+
+```
+sudo -u consultorio rclone copy copias-fora:2026-10-27_033000 /srv/consultorio-aberto/app/copias/2026-10-27_033000
+```
+
+Depois, restaura-a como abaixo.
 
 ### Restaurar uma cópia
 
