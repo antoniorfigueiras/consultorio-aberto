@@ -184,9 +184,57 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
-- [ ] Em `modelos/principal/config.json`: trocar o WhatsApp (`+351 900 000 000`) e preencher o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). A lei do comércio eletrónico manda mostrá-los. Confirmar que o `emailGoogle` é o de uma conta Google tua e que o `fornecedorServidor` é o que escolheste.
-- [ ] Os textos legais foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Antes de tirar os avisos "Rascunho" e "Modelo por rever", decide se os mostras assim ou se pedes primeiro a revisão a um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais a justificam.
-- [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`, incluindo os alertas (passo 8) e as cópias fora do servidor. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
+Tudo o que ficou por fazer, para tratar de uma vez quando chegar a altura, pela ordem em que convém. Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
+
+### Finanças (antes do primeiro pagamento)
+
+- [ ] Abrir atividade no Portal das Finanças (é grátis), no regime simplificado e com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
+- [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
+- [ ] Confirmar os preços:
+  - 149 € de entrada e 99 € por ano, finais (com o IVA incluído, se um dia for devido);
+  - fundadores a 99 € e 79 € por ano (combina-se no painel, em cada cliente);
+  - 20 € de desconto por convite (`descontoConvite`).
+
+### Domínio e email
+
+- [ ] Registar `consultorioaberto.pt` num registador `.pt`.
+- [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, e o Caddy usa-o para os certificados.
+- [ ] Escolher o serviço de envio de emails da app, na União Europeia (passo 9 do guia), e pôr no DNS os registos SPF e DKIM que ele indicar.
+
+### Os teus dados (`modelos/principal/config.json`)
+
+- [ ] O WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). A lei do comércio eletrónico manda mostrá-los, e aparecem nos termos e no aviso de privacidade. A lista do que é obrigatório foi feita de memória: confirma-a no Decreto-Lei 7/2004, artigo 10.º.
+- [ ] O `emailGoogle`: o email de uma conta Google tua. É esse que os clientes juntam como gestor do perfil no Google Maps.
+- [ ] O `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
+
+### Servidor (`producao/LEIA-ME.md`)
+
+- [ ] Passos 1 a 7: o servidor na União Europeia, o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
+- [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.
+- [ ] Passo 8: os alertas (UptimeRobot), para a app e para um site com domínio próprio.
+- [ ] As cópias fora do servidor (rclone, cifradas). Guarda as palavras-passe da cifra no gestor de palavras-passe: sem elas, as cópias não se abrem.
+- [ ] Passo 9: o envio de emails, com os dados SMTP no `.env.local`. Sem isto, o "Não tens o link?" não aparece na app.
+- [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
+
+### Textos legais
+
+- [ ] Decidir se tiras os avisos "Rascunho" e "Modelo por rever":
+  - termos e acordo de dados: `termosRevistos` em `modelos/principal/config.json`;
+  - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
+
+  Foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais justificam um.
+- [ ] O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo. Um jurista ou a Ordem podem confirmá-lo.
+
+### No primeiro perfil do Google Maps
+
+- [ ] Confirmar que a categoria se chama mesmo "Psicólogo" e que o menu para juntar gestores é "Pessoas e acesso". Se não for, corrige em `modelos/site/profissoes.json` e em `src/componentes/GoogleMapsMeu.js`.
+
+### Todos os anos
+
+- [ ] Atualizar `modelos/fiscal.json` com o Orçamento do Estado: os escalões de IRS, o IAS e a Segurança Social da calculadora.
+
+### Mais tarde
+
 - [ ] Quando houver mais movimento, passar do SQLite para PostgreSQL. Só muda `src/lib/bd.js`.
 
 ## Ainda não existe
