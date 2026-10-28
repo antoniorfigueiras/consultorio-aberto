@@ -1,6 +1,8 @@
 import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
-import { atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
+import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
+import { apagarFotografias } from '@/lib/fotografias';
 import { profissoes } from '@/lib/modelo';
+import { retirarSite } from '@/lib/publicar';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
@@ -46,4 +48,19 @@ export async function PUT(pedido, { params }) {
     },
   });
   return Response.json({ ok: true, cliente: atualizado });
+}
+
+// Apagar o cliente: o site sai do ar e saem os dados, as fotografias, as estatísticas e os pagamentos.
+// Nas cópias de segurança, os dados ainda ficam os dias que elas guardam (14).
+export async function DELETE(_pedido, { params }) {
+  if (!(await eAdmin())) return naoAutorizado();
+  const { id } = await params;
+  const cliente = obterCliente(id);
+  if (!cliente) return Response.json({ ok: false, erro: 'Cliente não encontrado.' }, { status: 404 });
+  if (cliente.estado === 'exemplo') return Response.json({ ok: false, erro: 'O site de exemplo não se apaga: muda-se em modelos/exemplo.json.' }, { status: 400 });
+
+  await retirarSite(cliente);
+  await apagarFotografias(cliente);
+  apagarCliente(cliente.id);
+  return Response.json({ ok: true });
 }

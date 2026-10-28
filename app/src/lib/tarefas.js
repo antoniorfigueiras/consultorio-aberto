@@ -1,10 +1,12 @@
-import { apagarEstatisticasAntes, clientesComNotificacoes, marcarTarefa, obterCliente } from './bd';
+import { apagarEstatisticasAntes, clientesComNotificacoes, listarClientes, marcarTarefa, obterCliente, pagamentosPorCliente } from './bd';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, horariosFuturos, somarDias } from './disponibilidade';
 import { resumoEstatisticas } from './estatisticas';
-import { notificarCliente } from './notificacoes';
+import { notificarAdmin, notificarCliente } from './notificacoes';
+import { estadoDoPagamento } from './pagamentos';
 
-// Tarefas periódicas da app: o resumo semanal nas notificações dos clientes e a limpeza das estatísticas antigas.
+// Tarefas periódicas da app: o resumo semanal nas notificações dos clientes, os avisos de renovação para ti
+// e a limpeza das estatísticas antigas.
 // Correm dentro do servidor, de hora a hora. A tabela "tarefas" garante que cada uma só se faz uma vez.
 
 const DIAS_PARA_CONFIRMAR_VAGAS = 30;
@@ -49,6 +51,25 @@ export async function enviarResumosDaSemana() {
   return enviadas;
 }
 
+// Avisa-te das renovações: quando faltam 30 dias e quando o pagamento passa a estar em atraso. Cada aviso só sai uma vez.
+export async function avisarRenovacoes(hoje = agoraEmLisboa().dia) {
+  const pagamentos = pagamentosPorCliente();
+  let avisos = 0;
+  for (const cliente of listarClientes()) {
+    const estado = estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [], hoje);
+    if (!estado || !['renova', 'atraso'].includes(estado.estado)) continue;
+    if (!marcarTarefa(`renovacao-${cliente.id}-${estado.ate}-${estado.estado}`)) continue;
+    await notificarAdmin({
+      titulo: estado.estado === 'atraso' ? 'Pagamento em atraso' : 'Renovação a chegar',
+      texto: `${cliente.dados.nome}: ${estado.texto}.`,
+      url: `/painel/${cliente.id}`,
+      tag: `renovacao-${cliente.id}`,
+    });
+    avisos++;
+  }
+  return avisos;
+}
+
 export async function correrTarefas(agora = agoraEmLisboa()) {
   // Uma vez por dia: as estatísticas guardam pouco mais de um ano
   if (marcarTarefa(`limpar-estatisticas-${agora.dia}`)) apagarEstatisticasAntes(somarDias(agora.dia, -DIAS_DE_ESTATISTICAS));
@@ -56,6 +77,9 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
   // O resumo sai à segunda-feira a partir das 9h. Se o servidor estiver parado nessa altura, sai quando voltar, na mesma semana.
   const semana = segundaFeira(agora.dia);
   if ((agora.dia > semana || agora.hora >= '09:00') && marcarTarefa(`resumo-${semana}`)) await enviarResumosDaSemana();
+
+  // As renovações também só a partir das 9h, para não te acordarem
+  if (agora.hora >= '09:00') await avisarRenovacoes(agora.dia);
 }
 
 // Liga o relógio quando o servidor arranca (src/instrumentation.js). Só em produção, com o URL_PUBLICO definido.
@@ -64,5 +88,6 @@ export function agendarTarefas() {
   const correr = () => correrTarefas().catch((erro) => console.error(`As tarefas periódicas falharam: ${erro.message}`));
   globalThis.__tarefasConsultorio = setInterval(correr, 60 * 60 * 1000);
   globalThis.__tarefasConsultorio.unref?.();
-  setTimeout(correr, 60 * 1000).unref?.();
+  // A primeira volta é um minuto depois de arrancar. Os testes encurtam esta espera (CONSULTORIO_TAREFAS_INICIO, em segundos).
+  setTimeout(correr, Number(process.env.CONSULTORIO_TAREFAS_INICIO ?? 60) * 1000).unref?.();
 }

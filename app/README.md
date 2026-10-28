@@ -52,6 +52,12 @@ Na app, o psicólogo pode ativar as notificações (precisam das mesmas chaves V
 
 O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js` e `src/lib/tarefas.js`), só com o `URL_PUBLICO` definido. A tabela `tarefas` da base de dados garante que cada resumo só sai uma vez.
 
+## Pagamentos e cancelamentos (painel)
+
+- **Pagamentos.** Em cada cliente, registas a entrada e as anuidades (dia, valor e uma nota, por exemplo "MB Way, fatura FT 2026/14"). A entrada inclui o primeiro ano e cada anuidade acrescenta outro, a contar do fim do anterior ou do dia em que foi paga, o que for mais tarde. A fatura continua a fazer-se num programa de faturação certificado: aqui fica só o registo.
+- **Renovações.** A lista do painel mostra até quando cada site está pago, e o topo diz quantas renovações há nos próximos 30 dias e quantos pagamentos estão em atraso. No telemóvel, recebes uma notificação quando faltam 30 dias e outra se o pagamento passar a estar em atraso (a partir das 9h, uma vez cada). Na página do cliente, "Lembrar por WhatsApp" abre a mensagem já escrita.
+- **Cancelar.** Quando um cliente sai, "Descarregar o site (zip)" dá-te os ficheiros todos para lhe enviares, como a página principal promete: sem a contagem de visitas, sem a rede e com um LEIA-ME. Depois, "Apagar o cliente" tira o site do ar e apaga os dados, as fotografias, as estatísticas e os pagamentos. As cópias de segurança ainda os guardam durante 14 dias.
+
 ## Imagens para partilhar e pré-visualização dos links
 
 - Na app, com o site publicado, o psicólogo cria uma imagem com as vagas (publicação 4:5 ou story) e partilha-a no Instagram ou no WhatsApp. A imagem é desenhada no próprio telemóvel.
@@ -97,6 +103,20 @@ Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no te
 
 A fotografia de um cliente só fica pública depois de o site ser publicado. Quando chega, é endireitada, reduzida a 1200 px e gravada em JPG sem metadados, incluindo as coordenadas GPS que os telemóveis juntam às fotografias. O original não fica guardado.
 
+## Testes
+
+```
+npm test
+```
+
+Compila a app para a pasta `.next-testes` e corre os testes, um de cada vez (demora um ou dois minutos). Cada teste arranca a app com dados numa pasta temporária, apagada no fim, e com segredos só seus: nunca toca na pasta `dados`, no `.env.local` nem na `.next`. Por isso, podes corrê-los com o `npm run dev` ligado.
+
+- `npm test -- novidades pagamentos` corre só esses (os nomes são os ficheiros de `testes/`).
+- `npm test -- --sem-compilar` usa a última compilação, se não mudaste o código.
+- `npm run test:larguras` abre cada página em 8 larguras de ecrã, do telemóvel ao computador, e diz se alguma fica mais larga do que o ecrã. Precisa do Edge ou do Chrome e da compilação do `npm test`. Com `-- --capturas <pasta>` guarda também capturas de página inteira.
+
+O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês o resultado no separador Actions do repositório, e o GitHub avisa-te por email se falharem.
+
 ## Onde mudar o quê
 
 | Quero mudar | Ficheiro |
@@ -124,6 +144,7 @@ As mudanças nos modelos aparecem logo, sem reiniciar.
 | `src/componentes/` | Formulários do questionário e do painel |
 | `src/lib/` | Base de dados, modelos, publicação, sessão e validação |
 | `public/` | Favicons e ícones da app |
+| `testes/` | Os testes (`npm test`) |
 | `producao/` | Configuração do servidor (Caddy, serviços, cópias de segurança) e o guia para pôr no ar |
 | `dados/` | Base de dados (`consultorio.db`) e fotografias. No servidor, é copiada todos os dias para `copias/` |
 | `publicar/` | Sites gerados: `clientes/` e, para os domínios próprios, `dominios/`. Pode ser apagada: volta a ser gerada com "Voltar a publicar todos os sites", no painel |
@@ -140,4 +161,4 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 ## Ainda não existe
 
 - Aviso por email quando chega um pedido novo (há notificações no telemóvel, ver acima).
-- Pagamentos.
+- Pagamentos online. Os pagamentos registam-se à mão no painel (ver acima).

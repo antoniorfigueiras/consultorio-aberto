@@ -4,7 +4,7 @@ import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 2;
+const ESQUEMA = 3;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -46,6 +46,16 @@ function bd() {
     CREATE TABLE IF NOT EXISTS tarefas (
       nome TEXT PRIMARY KEY,
       feita_em TEXT NOT NULL
+    );
+    -- Pagamentos de cada cliente: a entrada e as anuidades. As faturas ficam no programa de faturação.
+    CREATE TABLE IF NOT EXISTS pagamentos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cliente_id INTEGER NOT NULL,
+      dia TEXT NOT NULL,
+      tipo TEXT NOT NULL,
+      valor_centimos INTEGER NOT NULL,
+      nota TEXT NOT NULL DEFAULT '',
+      criado_em TEXT NOT NULL
     );
   `);
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
@@ -213,6 +223,59 @@ export function apagarEstatisticasAntes(dia) {
 export function marcarTarefa(nome) {
   const resultado = bd().prepare('INSERT INTO tarefas (nome, feita_em) VALUES (?, ?) ON CONFLICT (nome) DO NOTHING').run(nome, new Date().toISOString());
   return resultado.changes > 0;
+}
+
+// ---------- Pagamentos ----------
+
+const paraPagamento = (linha) => ({
+  id: Number(linha.id),
+  clienteId: Number(linha.cliente_id),
+  dia: linha.dia,
+  tipo: linha.tipo,
+  valorCentimos: Number(linha.valor_centimos),
+  nota: linha.nota,
+});
+
+export function registarPagamento(clienteId, { dia, tipo, valorCentimos, nota }) {
+  bd()
+    .prepare('INSERT INTO pagamentos (cliente_id, dia, tipo, valor_centimos, nota, criado_em) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(Number(clienteId), dia, tipo, valorCentimos, nota, new Date().toISOString());
+}
+
+export function apagarPagamento(clienteId, pagamentoId) {
+  return bd().prepare('DELETE FROM pagamentos WHERE id = ? AND cliente_id = ?').run(Number(pagamentoId), Number(clienteId)).changes > 0;
+}
+
+export function pagamentosDoCliente(clienteId) {
+  return bd().prepare('SELECT * FROM pagamentos WHERE cliente_id = ? ORDER BY dia, id').all(Number(clienteId)).map(paraPagamento);
+}
+
+// Todos os pagamentos, por cliente (Map id → lista), para a lista do painel
+export function pagamentosPorCliente() {
+  const porCliente = new Map();
+  for (const pagamento of bd().prepare('SELECT * FROM pagamentos ORDER BY dia, id').all().map(paraPagamento)) {
+    porCliente.set(pagamento.clienteId, [...(porCliente.get(pagamento.clienteId) ?? []), pagamento]);
+  }
+  return porCliente;
+}
+
+// ---------- Apagar um cliente ----------
+
+// Apaga o cliente e tudo o que é dele na base de dados: notificações, estatísticas e pagamentos.
+// Os ficheiros (site publicado, fotografias) apagam-se à parte (api/clientes/[id], DELETE).
+export function apagarCliente(id) {
+  const ligacao = bd();
+  ligacao.exec('BEGIN');
+  try {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos']) {
+      ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
+    }
+    ligacao.prepare('DELETE FROM clientes WHERE id = ?').run(Number(id));
+    ligacao.exec('COMMIT');
+  } catch (erro) {
+    ligacao.exec('ROLLBACK');
+    throw erro;
+  }
 }
 
 export function marcarPublicado(id) {

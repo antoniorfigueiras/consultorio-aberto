@@ -1,0 +1,112 @@
+// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, republicação, fotografia e o aviso que recebes
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, fotografia, json, obter, publicar,
+  servicoDeNotificacoes, subscreverAdmin, verificar,
+} = require('./ajudas.cjs');
+
+const RESPOSTAS = { titulo: 'Psicóloga clínica', cedula: '24680', onde: 'ambos', cidade: 'Porto', areas: ['Ansiedade', 'Luto'], email: 'marta@example.com' };
+
+executar(async () => {
+  const push = await servicoDeNotificacoes();
+  const app = await arrancarApp();
+  try {
+    // Dois pedidos: a Marta (vai ser publicada) e a Rita (fica por rever)
+    const foto = await fotografia();
+    for (const nome of ['Marta Edita', 'Rita Por Rever']) await fazerPedido({ ...RESPOSTAS, nome }, { foto });
+    const admin = await entrarNoPainel();
+    const base = abrirBaseDeDados(app);
+    const marta = base.cliente('Marta Edita');
+    const rita = base.cliente('Rita Por Rever');
+    await publicar(admin, marta.id);
+    subscreverAdmin(base, push.subscricao('/admin'));
+    const avisos = () => push.recebidas('/admin');
+
+    const sessaoMarta = await entrarComoCliente(admin, marta.id);
+    const sessaoRita = await entrarComoCliente(admin, rita.id);
+    const comoMarta = (corpo) => ({ method: 'PUT', ...json(corpo, sessaoMarta) });
+
+    // Páginas
+    let r = await obter('/meu/site');
+    verificar('/meu/site sem sessão volta à entrada', r.status === 307 && r.headers.get('location')?.endsWith('/meu/'), `${r.status} ${r.headers.get('location')}`);
+    r = await obter('/meu/site', { headers: { cookie: sessaoMarta } });
+    const html = await r.text();
+    verificar('/meu/site mostra os campos do cliente', r.status === 200 && html.includes('name="preco"') && html.includes('name="sobre"'));
+    verificar('/meu/site não mostra nome, título nem cédula', !/name="(nome|titulo|cedula)"/.test(html));
+    verificar('/meu/site liga ao manifesto da app', html.includes('href="/meu/manifest.webmanifest"'));
+    r = await obter('/meu/', { headers: { cookie: sessaoMarta } });
+    verificar('/meu/ tem o botão "Editar o meu site"', (await r.text()).includes('Editar o meu site'));
+
+    // Mudar o preço e o horário, e tentar mudar o nome e a cédula pelo pedido
+    const atual = base.cliente('Marta Edita').dados;
+    const corpo = {
+      telefone: atual.telefone, whatsapp: '', email: atual.email, consultasOnde: atual.consultasOnde, online: atual.online, cidade: atual.cidade,
+      morada: atual.morada, mapa: '', horario: 'Segunda a sexta, das 9h às 19h', duracao: atual.duracao, preco: '60 €', desmarcacao: '',
+      frase: atual.frase, apresentacao: atual.apresentacao, paraQuem: atual.paraQuem.join('\n'), areas: atual.areas.join('\n'),
+      comoTrabalho: '', primeiraConsulta: '', sobre: atual.sobre.join('\n\n'), notaContacto: '',
+      nome: 'Nome Trocado', cedula: '99999', titulo: 'Outro título',
+    };
+    const antes = avisos().length;
+    r = await obter('/api/meu/site', comoMarta(corpo));
+    let resposta = await r.json();
+    verificar('guardar alterações do cliente', r.status === 200 && resposta.ok, JSON.stringify(resposta).slice(0, 120));
+    const depois = base.cliente('Marta Edita').dados;
+    verificar('preço e horário mudaram', depois.preco === '60 €' && depois.horario[0] === 'Segunda a sexta, das 9h às 19h');
+    verificar('nome, título e cédula ficaram como estavam', depois.nome === 'Marta Edita' && depois.cedula === '24680' && depois.titulo === 'Psicóloga clínica');
+    verificar('vagas, rede e fotografia não se perderam', depois.vagas === atual.vagas && depois.rede === atual.rede && depois.fotografia === atual.fotografia);
+    const site = () => fs.readFileSync(path.join(app.publicar, marta.slug, 'index.html'), 'utf8');
+    verificar('o site publicado já mostra o preço e o horário novos', site().includes('60 €') && site().includes('das 9h às 19h') && !site().includes('Nome Trocado'));
+
+    await esperarPor(() => avisos().length > antes);
+    const aviso = avisos().at(-1);
+    // Os campos vêm pela ordem do formulário
+    verificar(
+      'notificação diz quem mudou e o quê',
+      aviso?.titulo === 'Marta Edita mudou o site' && aviso?.texto === 'Mudou: Horário, Preço da consulta.' && aviso?.url === `/painel/${marta.id}`,
+      JSON.stringify(aviso),
+    );
+
+    // Guardar sem mudar nada não volta a avisar
+    const n = avisos().length;
+    r = await obter('/api/meu/site', comoMarta(corpo));
+    await esperar(1500);
+    verificar('guardar sem mudanças: sem notificação', r.status === 200 && avisos().length === n);
+
+    // Erros de validação
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, email: 'nao-e-email', preco: '' }));
+    resposta = await r.json();
+    verificar('email inválido e preço vazio são recusados', r.status === 400 && resposta.erros?.email && resposta.erros?.preco, JSON.stringify(resposta.erros));
+    verificar('sem sessão é recusado', (await obter('/api/meu/site', { method: 'PUT', ...json(corpo) })).status === 401);
+    r = await obter('/api/meu/site', { method: 'PUT', headers: { 'content-type': 'application/json', cookie: sessaoMarta }, body: '[1,2]' });
+    verificar('pedido que não é um objeto é recusado', r.status === 400);
+
+    // Trocar a fotografia
+    const formulario = new FormData();
+    formulario.append('fotografia', new Blob([await fotografia({ largura: 800, altura: 1000, cor: '#4A6B8A' })], { type: 'image/jpeg' }), 'nova.jpg');
+    r = await obter('/api/meu/fotografia', { method: 'POST', headers: { cookie: sessaoMarta }, body: formulario });
+    resposta = await r.json();
+    verificar('trocar a fotografia', r.status === 200 && resposta.ok && resposta.fotografia !== atual.fotografia, resposta.fotografia);
+    verificar('o site publicado usa a fotografia nova', fs.existsSync(path.join(app.publicar, marta.slug, resposta.fotografia)) && site().includes(resposta.fotografia));
+    await esperarPor(() => avisos().length > n);
+    verificar('notificação da fotografia', avisos().at(-1)?.texto === 'Trocou a fotografia.');
+
+    // A Rita (por rever) vê a própria fotografia na app; sem sessão, ou com a sessão de outra pessoa, não
+    const fotoRita = base.cliente('Rita Por Rever').dados.fotografia;
+    verificar('cliente por rever vê a própria fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoRita } })).status === 200);
+    verificar('sem sessão, a fotografia de quem está por rever não abre', (await obter(`/api/fotografias/${fotoRita}`)).status === 404);
+    verificar('outro cliente não vê essa fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoMarta } })).status === 404);
+
+    // A Rita muda o site: fica guardado mas não é publicado
+    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...corpo, preco: '45 €' }, sessaoRita) });
+    verificar('cliente por rever guarda sem publicar', r.status === 200 && !fs.existsSync(path.join(app.publicar, rita.slug)));
+
+    // As vagas continuam a funcionar
+    r = await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessaoMarta) });
+    verificar('mudar as vagas volta a publicar', r.status === 200 && site().includes('Sem vagas de momento'));
+    base.fechar();
+  } finally {
+    await app.parar();
+    await push.fechar();
+  }
+});

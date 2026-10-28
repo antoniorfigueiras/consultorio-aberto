@@ -1,0 +1,176 @@
+// npm run test:larguras: abre cada página em 8 larguras (do telemóvel ao computador) num browser sem janela
+// e diz se alguma fica mais larga do que o ecrã, e porquê. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>).
+//
+//   npm run test:larguras                       usa a última compilação de npm test (corre antes npm test, ou npm test -- pwa)
+//   npm run test:larguras -- --capturas <pasta>  guarda também capturas de página inteira (375, 768 e 1280 px)
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {
+  BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, esperar, executar, fazerPedido, fotografia, json, obter, publicar,
+  verificar,
+} = require('./ajudas.cjs');
+
+const LARGURAS = [280, 320, 375, 414, 768, 1024, 1280, 1440];
+const PORTA_DEPURACAO = 9334;
+
+const NAVEGADOR = [
+  process.env.NAVEGADOR,
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+]
+  .filter(Boolean)
+  .find((caminho) => fs.existsSync(caminho));
+
+const indiceCapturas = process.argv.indexOf('--capturas');
+const CAPTURAS = indiceCapturas > -1 ? path.resolve(process.argv[indiceCapturas + 1]) : '';
+
+// Os elementos mais de fora que passam da margem direita (os de dentro vêm com eles)
+const DETETAR = `(() => {
+  const largura = document.documentElement.clientWidth;
+  const total = document.documentElement.scrollWidth;
+  if (total <= largura) return { total, culpados: [] };
+  const passa = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.right > largura + 0.5; };
+  const culpados = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!passa(el) || (el.parentElement && el.parentElement !== document.body && passa(el.parentElement))) continue;
+    const r = el.getBoundingClientRect();
+    const classe = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '';
+    culpados.push(el.tagName.toLowerCase() + classe + ' (até ' + Math.round(r.right) + 'px) "' + (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30) + '"');
+  }
+  return { total, culpados: culpados.slice(0, 5) };
+})()`;
+
+// Dados com textos compridos de propósito, e todas as funcionalidades ligadas: é aí que as páginas costumam transbordar
+async function prepararDados(app) {
+  const foto = await fotografia();
+  const comuns = { cedula: '24680', morada: 'Avenida da República, 1234, 4430-000 Vila Nova de Gaia', paraQuem: ['Adultos', 'Adolescentes'], telefone: '+351 912 345 678', rede: 'sim' };
+  await fazerPedido(
+    { ...comuns, nome: 'Maria Albertina Conceição Vasconcelos', titulo: 'Psicóloga clínica e da saúde', onde: 'ambos', cidade: 'Vila Nova de Gaia', areas: ['Ansiedade', 'Perturbações alimentares', 'Dificuldades de aprendizagem'], email: 'maria.albertina.vasconcelos@consultorio-exemplo.pt' },
+    { foto },
+  );
+  await fazerPedido({ ...comuns, nome: 'Bruno Porto', titulo: 'Psicólogo clínico', onde: 'consultorio', cidade: 'Porto', vagas: 'nao', areas: ['Depressão'] });
+  await fazerPedido({ ...comuns, nome: 'Carla Online', titulo: 'Psicóloga', onde: 'online', cidade: '', vagas: 'poucas', areas: ['Ansiedade', 'Sono'] });
+
+  const admin = await entrarNoPainel();
+  const base = abrirBaseDeDados(app);
+  const maria = base.cliente('Maria Albertina Conceição Vasconcelos');
+  for (const nome of ['Maria Albertina Conceição Vasconcelos', 'Bruno Porto', 'Carla Online']) await publicar(admin, base.cliente(nome).id);
+  const cliente = await entrarComoCliente(admin, maria.id);
+
+  await obter('/api/meu', {
+    method: 'PATCH',
+    ...json(
+      {
+        horariosLivres: [1, 2, 3, 6].map((dias, i) => ({ dia: diaLisboa(dias), hora: ['18:30', '09:00', '14:15', '10:00'][i], onde: i % 2 ? 'consultorio' : 'online' })),
+        aviso: { texto: 'Estou de férias até 3 de novembro. Respondo às mensagens a partir de 4 de novembro, por ordem de chegada. Obrigada pela compreensão!', ate: diaLisboa(5) },
+      },
+      cliente,
+    ),
+  });
+  const texto = await (
+    await obter('/api/meu/textos', {
+      method: 'POST',
+      ...json(
+        {
+          titulo: 'Perturbações alimentares na adolescência: sinais a que os pais devem estar atentos',
+          corpo: 'Muitas famílias só percebem que alguma coisa não está bem quando o problema já se instalou.\n\n## Sinais de alerta\n\n- Saltar refeições com frequência\n- Preocupação constante com o peso e com a forma do corpo, mesmo quando os outros não veem motivo\n\nSe reconhece alguns destes sinais, procure ajuda.',
+        },
+        cliente,
+      ),
+    })
+  ).json();
+  base.bd
+    .prepare("UPDATE clientes SET dados = json_set(dados, '$.linguas', json(?), '$.marcacaoOnline', ?) WHERE id = ?")
+    .run(JSON.stringify(['Português', 'Inglês', 'Língua Gestual Portuguesa']), 'https://calendly.com/maria-vasconcelos', maria.id);
+  const inserir = base.bd.prepare('INSERT INTO estatisticas (cliente_id, dia, tipo, total) VALUES (?, ?, ?, ?)');
+  for (let n = 0; n < 30; n++) inserir.run(maria.id, diaLisboa(-n), 'visita', 4 + ((n * 7) % 11));
+  for (const [tipo, total] of [['whatsapp', 9], ['marcacao', 5], ['de:google', 120], ['de:diretorio', 22]]) inserir.run(maria.id, diaLisboa(0), tipo, total);
+  await obter(`/api/clientes/${maria.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(-350), tipo: 'entrada', valor: '149', nota: 'MB Way, fatura FT 2026/14' }, admin) });
+  await publicar(admin, maria.id);
+  base.fechar();
+  return { admin, cliente, maria, slugTexto: texto.texto.slug };
+}
+
+executar(async () => {
+  if (!NAVEGADOR) {
+    console.log('Não encontrei o Edge nem o Chrome. Indica o caminho com NAVEGADOR=<caminho do executável>.');
+    process.exitCode = 1;
+    return;
+  }
+  const app = await arrancarApp();
+  const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-navegador-'));
+  let navegador;
+  try {
+    const { admin, cliente, maria, slugTexto } = await prepararDados(app);
+    const PAGINAS = [
+      '/', '/privacidade', '/comecar', '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade', '/exemplo/textos/ansiedade-quando-pedir-ajuda.html',
+      `/sites/${maria.slug}/`, `/sites/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos', '/psicologos/vila-nova-de-gaia',
+      '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/painel/', `/painel/${maria.id}`,
+    ];
+
+    navegador = spawn(NAVEGADOR, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${PORTA_DEPURACAO}`, `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
+    let separadores;
+    for (let i = 0; i < 100 && !separadores; i++) {
+      await esperar(200);
+      separadores = await fetch(`http://127.0.0.1:${PORTA_DEPURACAO}/json/list`).then((r) => r.json()).catch(() => null);
+    }
+    const ws = new WebSocket(separadores.find((separador) => separador.type === 'page').webSocketDebuggerUrl);
+    await new Promise((resolver) => ws.addEventListener('open', resolver, { once: true }));
+    let n = 0;
+    const pedir = (method, params = {}) =>
+      new Promise((resolver) => {
+        const id = ++n;
+        const ouvir = (evento) => {
+          const mensagem = JSON.parse(evento.data);
+          if (mensagem.id !== id) return;
+          ws.removeEventListener('message', ouvir);
+          resolver(mensagem.result);
+        };
+        ws.addEventListener('message', ouvir);
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    const avaliar = async (expressao) => (await pedir('Runtime.evaluate', { expression: expressao, awaitPromise: true, returnByValue: true })).result?.value;
+
+    await pedir('Network.enable');
+    for (const cookie of [admin, cliente]) {
+      const [nome, valor] = cookie.split('=');
+      await pedir('Network.setCookie', { name: nome, value: valor, domain: '127.0.0.1', path: '/' });
+    }
+    if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
+
+    for (const pagina of PAGINAS) {
+      let cabe = true;
+      for (const largura of LARGURAS) {
+        await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
+        await pedir('Page.navigate', { url: BASE + pagina });
+        for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
+        await avaliar('document.fonts.ready.then(() => true)');
+        await esperar(300);
+        const resultado = await avaliar(DETETAR);
+        const culpados = resultado?.culpados ?? [];
+        if (culpados.length) {
+          cabe = false;
+          verificar(`${pagina} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
+        }
+        if (CAPTURAS && [375, 768, 1280].includes(largura)) {
+          const altura = await avaliar('document.documentElement.scrollHeight');
+          const { data } = await pedir('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: largura, height: altura, scale: 1 } });
+          fs.writeFileSync(path.join(CAPTURAS, `${pagina.replace(/[^a-z0-9]+/gi, '_').slice(0, 60)}-${largura}.png`), Buffer.from(data, 'base64'));
+        }
+      }
+      if (cabe) verificar(`${pagina}: cabe no ecrã nas ${LARGURAS.length} larguras`, true);
+    }
+  } finally {
+    navegador?.kill();
+    await app.parar();
+    await esperar(500);
+    fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+  }
+});

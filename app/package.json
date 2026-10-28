@@ -4,7 +4,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --no-warnings testes/correr.cjs",
+    "test:larguras": "node --no-warnings testes/larguras.cjs"
   },
   "dependencies": {
     "next": "^16.4.3",

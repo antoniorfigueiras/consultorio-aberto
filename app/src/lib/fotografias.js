@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { FOTOGRAFIAS } from './caminhos';
@@ -46,6 +46,15 @@ export async function fotografiaParaContacto(nome) {
     return pequena.toString('base64');
   } catch {
     return '';
+  }
+}
+
+// Apaga as fotografias de um cliente: a atual e as antigas, guardadas com o endereço dele no nome (joana-silva-<data>.jpg).
+// As de "joana-silva-2-<data>.jpg" são de outro cliente e ficam.
+export async function apagarFotografias(cliente) {
+  const doCliente = new RegExp(`^${cliente.slug}-\\d+\\.(jpg|png|webp)$`);
+  for (const nome of await readdir(FOTOGRAFIAS).catch(() => [])) {
+    if (nome === cliente.dados.fotografia || doCliente.test(nome)) await rm(path.join(FOTOGRAFIAS, nome), { force: true });
   }
 }
 

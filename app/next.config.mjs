@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Os testes (npm test) compilam para outra pasta, para não estragarem a .next do npm run dev que esteja a correr
+  distDir: process.env.CONSULTORIO_DIST || '.next',
   poweredByHeader: false,
   // Os sites publicados usam caminhos relativos e precisam da barra no fim (/sites/joana-silva/)
   skipTrailingSlashRedirect: true,

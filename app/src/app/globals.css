@@ -1629,3 +1629,76 @@ a {
   font-size: 14px;
   font-weight: 600;
 }
+
+/* ---------- Pagamentos e cancelamento (painel) ---------- */
+.estado-pagamento {
+  justify-self: start;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.estado-pagamento--pago {
+  background: #E3F0E3;
+  color: #2F5D31;
+}
+
+.estado-pagamento--renova {
+  background: #FCE9D2;
+  color: #7A4A12;
+}
+
+.estado-pagamento--atraso {
+  background: #FBE9E7;
+  color: #8C1D18;
+}
+
+.estado-pagamento--sem {
+  background: var(--linho);
+  color: var(--grafite);
+}
+
+/* Numa linha só sua, por baixo da informação do cliente (que já ocupa a linha toda) */
+.cartao-cliente__pagamento {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.lista-pagamentos {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-pagamentos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 6px 10px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.lista-pagamentos li > span {
+  display: grid;
+  min-width: 0;
+}
+
+.lista-pagamentos li > span span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.zona-perigo {
+  border-color: #E8C3BF;
+}
+
+.botao--perigo {
+  background: var(--erro);
+  color: var(--branco);
+}

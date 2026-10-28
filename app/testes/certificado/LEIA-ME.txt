@@ -1,0 +1,2 @@
+Certificado só para os testes: o serviço de notificações falso, em 127.0.0.1, precisa de HTTPS.
+Não serve para mais nada e não protege nada. Válido até 2126.

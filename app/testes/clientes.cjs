@@ -1,0 +1,116 @@
+// Quando um cliente sai: descarregar o site (zip) e apagar tudo o que é dele, sem tocar nos outros
+const fs = require('node:fs');
+const path = require('node:path');
+const { crc32, inflateRawSync } = require('node:zlib');
+const {
+  BASE, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, fotografia, json, obter, publicar,
+  servicoDeNotificacoes, texto, verificar,
+} = require('./ajudas.cjs');
+
+// Lê um zip (pelo índice do fim) e confirma o CRC de cada ficheiro. Devolve Map nome → { dados, crcCerto }.
+function lerZip(zip) {
+  const fim = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  const total = zip.readUInt16LE(fim + 10);
+  let posicao = zip.readUInt32LE(fim + 16);
+  const ficheiros = new Map();
+  for (let i = 0; i < total; i++) {
+    const metodo = zip.readUInt16LE(posicao + 10);
+    const crc = zip.readUInt32LE(posicao + 16);
+    const comprimido = zip.readUInt32LE(posicao + 20);
+    const tamanhoNome = zip.readUInt16LE(posicao + 28);
+    const extra = zip.readUInt16LE(posicao + 30);
+    const comentario = zip.readUInt16LE(posicao + 32);
+    const local = zip.readUInt32LE(posicao + 42);
+    const nome = zip.subarray(posicao + 46, posicao + 46 + tamanhoNome).toString('utf8');
+    const inicio = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    const bruto = zip.subarray(inicio, inicio + comprimido);
+    const dados = metodo === 8 ? inflateRawSync(bruto) : bruto;
+    ficheiros.set(nome, { dados, crcCerto: crc32(dados) === crc });
+    posicao += 46 + tamanhoNome + extra + comentario;
+  }
+  return ficheiros;
+}
+
+executar(async () => {
+  const push = await servicoDeNotificacoes();
+  const app = await arrancarApp({ env: { URL_PUBLICO: BASE } });
+  try {
+    // Duas Joanas (a segunda fica joana-silva-2) e o Rui, todos publicados; a primeira Joana com domínio
+    for (const [nome, cor] of [['Joana Silva', '#B08D74'], ['Joana Silva', '#4A6B8A'], ['Rui Costa', '#6E5BA8']]) {
+      await fazerPedido({ nome }, { foto: await fotografia({ cor }) });
+    }
+    const admin = await entrarNoPainel();
+    const base = abrirBaseDeDados(app);
+    const [joana, joana2] = base.bd.prepare("SELECT id, slug FROM clientes WHERE json_extract(dados, '$.nome') = 'Joana Silva' ORDER BY id").all().map((linha) => ({ id: Number(linha.id), slug: linha.slug }));
+    const rui = base.cliente('Rui Costa');
+    verificar('as duas Joanas têm endereços diferentes', joana.slug === 'joana-silva' && joana2.slug === 'joana-silva-2');
+    const guardarJoana = (mudancas) => {
+      const atual = base.bd.prepare('SELECT slug, dados FROM clientes WHERE id = ?').get(joana.id);
+      const dados = JSON.parse(atual.dados);
+      const corpo = { slug: atual.slug };
+      for (const [campo, valor] of Object.entries(dados)) corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' ? valor.join('\n\n') : valor;
+      return obter(`/api/clientes/${joana.id}`, { method: 'PUT', ...json({ ...corpo, ...mudancas }, admin) });
+    };
+    await guardarJoana({ dominio: 'joana.test', rede: 'sim' });
+    for (const cliente of [joana, joana2, rui]) await publicar(admin, cliente.id);
+
+    // A Joana usa a app: um texto, notificações; e há visitas e um pagamento
+    const sessao = await entrarComoCliente(admin, joana.id);
+    await obter('/api/meu/textos', { method: 'POST', ...json({ titulo: 'Ansiedade nos exames', corpo: 'Um parágrafo.' }, sessao) });
+    await obter('/api/meu/notificacoes', { method: 'POST', ...json(push.subscricao('/joana'), sessao) });
+    await obter('/api/estatisticas', { method: 'POST', headers: { 'content-type': 'text/plain', 'x-forwarded-for': '198.51.100.1', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: joana.slug, tipo: 'visita' }) });
+    await obter(`/api/clientes/${joana.id}/pagamentos`, { method: 'POST', ...json({ dia: '2026-01-15', tipo: 'entrada', valor: '149' }, admin) });
+    // Sem vagas e na rede: no site publicado aparece "Colegas com vagas"; no site para levar, não
+    await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessao) });
+    const publicado = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
+    verificar('o site publicado tem a rede e conta as visitas', publicado.includes('Colegas com vagas') && publicado.includes('/api/estatisticas'));
+
+    // ---------- Descarregar o site (zip) ----------
+    verificar('descarregar sem sessão é recusado', (await obter(`/api/clientes/${joana.id}/zip`)).status === 401);
+    let r = await obter(`/api/clientes/${joana.id}/zip`, { headers: { cookie: admin } });
+    verificar('o zip descarrega-se', r.status === 200 && r.headers.get('content-type') === 'application/zip' && r.headers.get('content-disposition') === 'attachment; filename="site-joana-silva.zip"');
+    const zip = lerZip(Buffer.from(await r.arrayBuffer()));
+    const nomes = [...zip.keys()];
+    verificar('com o site todo', ['index.html', 'privacidade.html', 'contacto.vcf', 'base.css', 'estilos.css', 'letras/instrument-serif.woff2', 'textos/ansiedade-nos-exames.html', 'sitemap.xml', 'robots.txt', 'LEIA-ME.txt'].every((nome) => nomes.includes(nome)), nomes.join(', '));
+    verificar('com a fotografia', nomes.some((nome) => /^joana-silva-\d+\.jpg$/.test(nome)));
+    verificar('todos os ficheiros com o CRC certo', [...zip.values()].every((ficheiro) => ficheiro.crcCerto));
+    const indice = zip.get('index.html').dados.toString('utf8');
+    verificar('o site levado não conta visitas nem leva à rede', !indice.includes('/api/estatisticas') && !indice.includes('Colegas com vagas') && indice.includes('Lista de espera'));
+    verificar('e continua a apontar para o domínio', indice.includes('<link rel="canonical" href="https://joana.test/">'));
+    verificar('o LEIA-ME explica o que fazer, com o domínio', zip.get('LEIA-ME.txt').dados.toString('utf8').includes('aponta o domínio joana.test para lá'));
+    verificar('descarregar não muda o site publicado', fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8') === publicado);
+
+    // ---------- O painel mostra as secções ----------
+    let pagina = await texto(`/painel/${rui.id}`, admin);
+    verificar('o painel de um cliente tem "Cancelar o serviço" e "Pagamentos"', pagina.includes('Cancelar o serviço') && pagina.includes('Descarregar o site (zip)') && pagina.includes('Registar pagamento'));
+    const exemplo = base.bd.prepare("SELECT id FROM clientes WHERE estado = 'exemplo'").get();
+    pagina = await texto(`/painel/${exemplo.id}`, admin);
+    verificar('o exemplo não se cancela nem paga', !pagina.includes('Cancelar o serviço') && !pagina.includes('Registar pagamento'));
+
+    // ---------- Apagar ----------
+    verificar('apagar sem sessão é recusado', (await obter(`/api/clientes/${joana.id}`, { method: 'DELETE' })).status === 401);
+    r = await obter(`/api/clientes/${exemplo.id}`, { method: 'DELETE', headers: { cookie: admin } });
+    verificar('o exemplo não se apaga', r.status === 400);
+    const fotografias = () => fs.readdirSync(path.join(app.dados, 'fotografias'));
+    verificar('antes de apagar: uma fotografia de cada Joana', fotografias().filter((nome) => nome.startsWith('joana-silva-')).length === 2);
+    r = await obter(`/api/clientes/${joana.id}`, { method: 'DELETE', headers: { cookie: admin } });
+    verificar('apagar a Joana', r.status === 200 && (await r.json()).ok);
+    const conta = (tabela) => base.bd.prepare(`SELECT COUNT(*) AS n FROM ${tabela} WHERE ${tabela === 'clientes' ? 'id' : 'cliente_id'} = ?`).get(joana.id).n;
+    verificar('saiu da base de dados, com as notificações, as estatísticas e os pagamentos', ['clientes', 'subscricoes_clientes', 'estatisticas', 'pagamentos'].every((tabela) => conta(tabela) === 0));
+    verificar('a fotografia dela foi apagada e a da outra Joana ficou', !fotografias().some((nome) => /^joana-silva-\d+\.jpg$/.test(nome)) && fotografias().some((nome) => /^joana-silva-2-\d+\.jpg$/.test(nome)));
+    verificar('o site saiu do ar', !fs.existsSync(path.join(app.publicar, joana.slug)) && !fs.existsSync(path.join(app.dominios, 'joana.test')));
+    verificar('o domínio deixa de ter certificado', (await obter('/api/dominio-permitido?domain=joana.test')).status === 404);
+    verificar('/sites/ e a rede dão 404', (await obter(`/sites/${joana.slug}/`)).status === 404 && (await obter(`/rede/${joana.slug}`)).status === 404);
+    verificar('a página dela no painel dá 404', (await obter(`/painel/${joana.id}`, { headers: { cookie: admin } })).status === 404);
+    verificar('a sessão dela na app deixa de servir', !(await texto('/meu/', sessao)).includes('Olá, Joana'));
+    verificar('a outra Joana e o Rui continuam publicados', fs.existsSync(path.join(app.publicar, joana2.slug, 'index.html')) && fs.existsSync(path.join(app.publicar, rui.slug, 'index.html')));
+    pagina = await texto('/psicologos');
+    // Conta os títulos dos cartões: o nome também vai nos dados do React, dentro da página
+    verificar('o diretório já não a mostra', pagina.split('<h3>Joana Silva</h3>').length === 2 && pagina.includes('<h3>Rui Costa</h3>'));
+    verificar('apagar outra vez dá 404', (await obter(`/api/clientes/${joana.id}`, { method: 'DELETE', headers: { cookie: admin } })).status === 404);
+    base.fechar();
+  } finally {
+    await app.parar();
+    await push.fechar();
+  }
+});

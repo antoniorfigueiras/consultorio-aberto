@@ -205,7 +205,7 @@ Para mudar de domínio, muda-o no painel e publica outra vez: o servidor apaga a
 
 ## Atualizar a app
 
-Depois de fazeres `git push` no teu computador, no servidor:
+Antes de atualizar, confirma que os testes passam: corre `npm test` no teu computador, ou vê o separador Actions do repositório no GitHub, que os corre a cada `git push`. Depois, no servidor:
 
 ```
 sh /srv/consultorio-aberto/app/producao/atualizar.sh

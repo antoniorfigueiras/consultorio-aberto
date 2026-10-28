@@ -1,0 +1,108 @@
+// O diretório, as peças para imprimir, a pré-visualização dos links partilhados e o que a app mostra
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  BASE, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, exigir, fazerPedido, fotografia, json, obter, publicar, texto, verificar,
+} = require('./ajudas.cjs');
+
+const QRCode = exigir('qrcode');
+const antesDe = (html, a, b) => html.indexOf(a) > -1 && html.indexOf(b) > -1 && html.indexOf(a) < html.indexOf(b);
+
+const PESSOAS = [
+  { nome: 'Ana Braga', onde: 'ambos', cidade: 'Braga', vagas: 'sim', areas: ['Ansiedade', 'Luto'], foto: true },
+  { nome: 'Bruno Porto', onde: 'consultorio', cidade: 'Porto', vagas: 'nao', areas: ['Depressão'], titulo: 'Psicólogo clínico' },
+  { nome: 'Carla Online', onde: 'online', cidade: '', vagas: 'poucas', areas: ['Ansiedade'] },
+  { nome: 'Dora Fora', onde: 'consultorio', cidade: 'Braga', vagas: 'sim', areas: ['Ansiedade'] },
+  { nome: 'Eva Revisao', onde: 'consultorio', cidade: 'Braga', vagas: 'sim', areas: ['Ansiedade'] },
+];
+
+executar(async () => {
+  const app = await arrancarApp({ env: { URL_PUBLICO: BASE } });
+  try {
+    const foto = await fotografia();
+    for (const { foto: comFoto, ...pessoa } of PESSOAS) await fazerPedido(pessoa, { foto: comFoto ? foto : null });
+    const admin = await entrarNoPainel();
+    const base = abrirBaseDeDados(app);
+    const id = (nome) => base.cliente(nome);
+    for (const nome of ['Ana Braga', 'Bruno Porto', 'Carla Online', 'Dora Fora']) await publicar(admin, id(nome).id);
+    const ana = await entrarComoCliente(admin, id('Ana Braga').id);
+    const bruno = await entrarComoCliente(admin, id('Bruno Porto').id);
+    const dora = await entrarComoCliente(admin, id('Dora Fora').id);
+    const eva = await entrarComoCliente(admin, id('Eva Revisao').id);
+
+    // A Dora sai do diretório na app
+    let r = await obter('/api/meu', { method: 'PATCH', ...json({ diretorio: 'nao' }, dora) });
+    verificar('sair do diretório na app', r.status === 200 && (await r.json()).diretorio === 'nao');
+    r = await obter('/api/meu', { method: 'PATCH', ...json({ diretorio: 'talvez' }, dora) });
+    verificar('valor inválido para o diretório é recusado', r.status === 400);
+
+    // ---------- Diretório ----------
+    let html = await texto('/psicologos');
+    verificar('/psicologos mostra os publicados', ['Ana Braga', 'Bruno Porto', 'Carla Online'].every((nome) => html.includes(nome)));
+    verificar('não mostra quem saiu, quem está por rever nem o exemplo', !html.includes('Dora Fora') && !html.includes('Eva Revisao') && !html.includes('Inês Exemplo'));
+    verificar('quem tem vagas aparece primeiro', antesDe(html, 'Ana Braga', 'Carla Online') && antesDe(html, 'Carla Online', 'Bruno Porto'));
+    verificar('filtros de cidade e online', html.includes('href="/psicologos/braga"') && html.includes('href="/psicologos/porto"') && html.includes('href="/psicologos/online"'));
+    verificar('mostra "Sem vagas de momento" e o preço', html.includes('Sem vagas de momento') && html.includes('Consultas de 50 minutos · 55 €'));
+
+    html = await texto('/psicologos/braga');
+    const [principal, online] = html.split('Também dão consultas online');
+    verificar('/psicologos/braga: a Ana na lista da cidade', principal.includes('Ana Braga') && !principal.includes('Carla Online') && !principal.includes('Bruno Porto'));
+    verificar('/psicologos/braga: a Carla em "Também dão consultas online"', online?.includes('Carla Online'));
+    verificar('título com a cidade', html.includes('<title>Psicólogos em Braga · Consultório Aberto</title>'));
+    html = await texto('/psicologos/braga?area=Luto');
+    verificar('filtro de área (Luto): só a Ana', html.includes('Ana Braga') && !html.includes('Carla Online'));
+    html = await texto('/psicologos/online');
+    verificar('/psicologos/online: Ana e Carla, sem o Bruno', html.includes('Ana Braga') && html.includes('Carla Online') && !html.includes('Bruno Porto'));
+    verificar('cidade sem ninguém dá 404', (await obter('/psicologos/lisboa')).status === 404);
+
+    // ---------- Peças para imprimir ----------
+    html = await texto('/meu/imprimir/consentimento', ana);
+    verificar('consentimento preenchido', html.includes('Ana Braga') && html.includes('cédula profissional n.º 11111') && html.includes('Ordem dos Psicólogos Portugueses') && html.includes('55 €'));
+    verificar('consentimento: editável, com aviso de revisão, sem campos por preencher', html.includes('contenteditable="true"') && html.includes('Modelo por rever') && !/\{\{/.test(html));
+    verificar('consentimento da Ana (com online) fala das consultas online', html.includes('<h2>Consultas online</h2>'));
+    html = await texto('/meu/imprimir/consentimento', bruno);
+    verificar('consentimento do Bruno (só presencial) não fala de online', !html.includes('<h2>Consultas online</h2>') && html.includes('Psicólogo clínico'));
+    for (const peca of ['contrato', 'privacidade-pacientes', 'registo-tratamentos']) {
+      html = await texto(`/meu/imprimir/${peca}`, ana);
+      verificar(`${peca}: abre preenchido`, html.includes('Ana Braga') && !/\{\{/.test(html) && html.includes('Modelo por rever'));
+    }
+
+    const endereco = `${BASE}/sites/${id('Ana Braga').slug}/`;
+    const qrEsperado = await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } });
+    html = await texto('/meu/imprimir/cartoes', ana);
+    verificar('cartões: 10 frentes e 10 versos', (html.match(/class="cartao cartao--frente"/g) ?? []).length === 10 && (html.match(/class="cartao cartao--verso"/g) ?? []).length === 10);
+    verificar('cartões: o QR leva ao site da Ana', html.includes(qrEsperado), endereco);
+    verificar('cartões: sem aviso de revisão nem texto editável', !html.includes('Modelo por rever') && !html.includes('contenteditable'));
+    html = await texto('/meu/imprimir/cartao-grafica', ana);
+    verificar('cartão para a gráfica: 91 × 61 mm, frente e verso', html.includes('size: 91mm 61mm') && html.includes('cartao-grafica--frente') && html.includes('cartao-grafica--verso'));
+    html = await texto('/meu/imprimir/cartaz-qr', ana);
+    verificar('cartaz com QR', html.includes('Marque a sua consulta') && html.includes(qrEsperado));
+
+    verificar('peça desconhecida dá 404', (await obter('/meu/imprimir/nao-existe', { headers: { cookie: ana } })).status === 404);
+    r = await obter('/meu/imprimir/consentimento');
+    verificar('sem sessão volta à entrada da app', r.status === 303 && r.headers.get('location') === '/meu/');
+    html = await texto(`/meu/imprimir/contrato?cliente=${id('Bruno Porto').id}`, admin);
+    verificar('no painel, abre a peça de qualquer cliente', html.includes('Bruno Porto') && html.includes(`href="/painel/${id('Bruno Porto').id}"`));
+    html = await texto(`/meu/imprimir/contrato?cliente=${id('Bruno Porto').id}`, ana);
+    verificar('um cliente não abre as peças de outro', html.includes('Ana Braga') && !html.includes('Bruno Porto'));
+    r = await obter('/recursos/imprimir/imprimir.css');
+    verificar('CSS de impressão disponível', r.status === 200 && r.headers.get('content-type').startsWith('text/css'));
+    verificar('os modelos HTML não se descarregam', (await obter('/recursos/imprimir/pagina.html')).status === 404);
+
+    // ---------- Pré-visualização dos links ----------
+    const anaSite = fs.readFileSync(path.join(app.publicar, id('Ana Braga').slug, 'index.html'), 'utf8');
+    const fotoAna = id('Ana Braga').dados.fotografia;
+    verificar('site publicado com og:url e og:image', anaSite.includes(`<meta property="og:url" content="${endereco}">`) && anaSite.includes(`<meta property="og:image" content="${endereco}${fotoAna}">`));
+    const brunoSite = fs.readFileSync(path.join(app.publicar, id('Bruno Porto').slug, 'index.html'), 'utf8');
+    verificar('sem fotografia: og:url sem og:image', brunoSite.includes('property="og:url"') && !brunoSite.includes('og:image'));
+
+    // ---------- A app ----------
+    html = await texto('/meu/', ana);
+    verificar('app com site publicado: Partilhar, Diretório e Imprimir', html.includes('Partilhar') && html.includes('Aparecer no diretório') && (html.match(/href="\/meu\/imprimir\//g) ?? []).length === 7);
+    html = await texto('/meu/', eva);
+    verificar('app com site por rever: sem Partilhar', !html.includes('t-partilhar') && html.includes('Aparecer no diretório'));
+    base.fechar();
+  } finally {
+    await app.parar();
+  }
+});

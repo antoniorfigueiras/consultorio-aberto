@@ -1,12 +1,15 @@
 import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
+import CancelarCliente from '@/componentes/CancelarCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
-import { obterCliente } from '@/lib/bd';
+import PagamentosCliente from '@/componentes/PagamentosCliente';
+import { obterCliente, pagamentosDoCliente } from '@/lib/bd';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { listaDePecas } from '@/lib/imprimir';
-import { profissoes } from '@/lib/modelo';
+import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
+import { estadoDoPagamento } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
 
 export const metadata = { title: 'Cliente · Consultório Aberto', robots: { index: false } };
@@ -18,6 +21,9 @@ export default async function PaginaCliente({ params }) {
   if (!cliente) notFound();
 
   const opcoes = Object.entries(profissoes()).map(([valor, profissao]) => ({ valor, nome: profissao.nome }));
+  const exemplo = cliente.estado === 'exemplo';
+  const pagamentos = pagamentosDoCliente(cliente.id);
+  const { preco, anuidade } = configPrincipal();
 
   return (
     <>
@@ -46,6 +52,18 @@ export default async function PaginaCliente({ params }) {
             ))}
           </ul>
         </section>
+        {!exemplo && (
+          <>
+            <PagamentosCliente
+              clienteId={cliente.id}
+              primeiroNome={cliente.dados.nome.split(/s+/)[0]}
+              numeroWhatsapp={numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '')}
+              inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
+              valores={{ entrada: preco, anuidade }}
+            />
+            <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />
+          </>
+        )}
       </main>
     </>
   );
