@@ -25,7 +25,8 @@ const numero = (texto) => {
 
 const euros = (valor) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(valor);
 
-export default function CalculadoraPreco({ fiscal }) {
+// preLancamento: antes de abrir, o botão do fim leva à lista de lançamento em vez do /comecar
+export default function CalculadoraPreco({ fiscal, preLancamento = false }) {
   const [valores, setValores] = useState(INICIAIS);
   const mudar = (nome, valor) => setValores((atuais) => ({ ...atuais, [nome]: valor }));
 
@@ -139,12 +140,25 @@ export default function CalculadoraPreco({ fiscal }) {
 
       <section className="grupo" aria-labelledby="t-site">
         <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
-        <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Só pagas se o aprovares.</p>
-        <div className="acoes">
-          <a className="botao botao--luz" href="/comecar">
-            Vê o teu site em 3 minutos
-          </a>
-        </div>
+        {preLancamento ? (
+          <>
+            <p className="campo__ajuda">O Consultório Aberto abre em breve. Deixa o teu email e avisamos-te no dia.</p>
+            <div className="acoes">
+              <a className="botao botao--luz" href="/#lista">
+                Avisa-me no lançamento
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Só pagas se o aprovares.</p>
+            <div className="acoes">
+              <a className="botao botao--luz" href="/comecar">
+                Vê o teu site em 3 minutos
+              </a>
+            </div>
+          </>
+        )}
       </section>
     </>
   );

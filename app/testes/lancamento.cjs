@@ -1,5 +1,6 @@
-// A lista de lançamento: antes de abrir, a página principal e o fim do /comecar recolhem emails, a inscrição confirma-se
-// por email e, no dia do lançamento, o painel envia a todos os confirmados, aos poucos, dentro do limite do serviço de email
+// A lista de lançamento: antes de abrir, está fechado tudo o que pressupõe o serviço aberto (o /comecar, os pedidos e o
+// diretório) e a página principal recolhe emails. A inscrição confirma-se por email e, no dia do lançamento, o painel
+// envia a todos os confirmados, aos poucos, dentro do limite do serviço de email
 const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const ligacao = (mensagem, caminho) => mensagem?.texto.match(new RegExp(`https?://[^\\s"<]+${caminho}\\?t=[A-Za-z0-9_-]+`))?.[0];
@@ -19,12 +20,25 @@ executar(async () => {
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
     verificar('e as profissões todas, para medir a procura', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
-    verificar('o /comecar sabe que ainda não abrimos', /preLancamento\\*":true/.test(await texto('/comecar')));
+    verificar('todos os botões levam à lista, e nenhum ao /comecar', !html.includes('href="/comecar') && html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
+    verificar('e as ligações para o diretório saem', !html.includes('href="/psicologos"') && !html.includes('Encontrar um psicólogo'));
+
+    // ---------- Fechado até ao lançamento ----------
+    let r = await obter('/comecar?de=instagram');
+    verificar('o /comecar leva à lista, com a mesma origem', r.status === 307 && r.headers.get('location') === '/?de=instagram#lista', `${r.status} ${r.headers.get('location')}`);
+    verificar('o obrigado do /comecar também', (await obter('/comecar/obrigado')).headers.get('location') === '/#lista');
+    r = await obter('/api/pedidos', { method: 'POST', body: new FormData() });
+    verificar('os pedidos de site são recusados', r.status === 409 && (await r.json()).erro.includes('Ainda não abrimos'));
+    verificar('e a pré-visualização do /comecar', (await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: {} }) })).status === 409);
+    verificar('o diretório leva à página principal', (await obter('/psicologos')).headers.get('location') === '/' && (await obter('/psicologos/braga')).headers.get('location') === '/');
+    verificar('e sai do sitemap', !(await texto('/sitemap.xml')).includes('/psicologos'));
+    html = await texto('/quanto-cobrar');
+    verificar('a calculadora continua aberta, mas leva à lista', html.includes('Já sabes quanto cobrar') && html.includes('href="/#lista"') && !html.includes('href="/comecar"'));
 
     // ---------- Inscrever pelo formulário, que funciona sem JavaScript ----------
     const inscrever = (campos, ip) =>
       obter('/api/lancamento', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'x-forwarded-for': ip }, body: new URLSearchParams(campos).toString() });
-    let r = await inscrever({ email: 'Ana@Exemplo.test', profissao: 'psicologia', consentimento: 'sim', origem: 'instagram' }, '198.51.100.1');
+    r = await inscrever({ email: 'Ana@Exemplo.test', profissao: 'psicologia', consentimento: 'sim', origem: 'instagram' }, '198.51.100.1');
     verificar('o formulário leva à página de obrigado', r.status === 303 && r.headers.get('location') === '/lancamento/obrigado');
     verificar('que pede para confirmar', (await texto('/lancamento/obrigado')).includes('Falta só confirmar'));
     verificar('e chega o email de confirmação', (await chegaram(1)) && correio.recebidos[0].para.includes('ana@exemplo.test'));
@@ -89,6 +103,8 @@ executar(async () => {
     base = abrirBaseDeDados(app);
     let html = await texto('/');
     verificar('depois do lançamento, a página principal deixa a lista', !html.includes('id="lista"') && html.includes('esta semana'));
+    verificar('e os botões voltam ao /comecar, com o diretório', html.includes('href="/comecar">Experimentar grátis</a>') && html.includes('href="/psicologos">Encontrar um psicólogo</a>'));
+    verificar('o /comecar abre', (await obter('/comecar')).status === 200);
     const admin = await entrarNoPainel();
     let r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
     let resultado = await r.json();

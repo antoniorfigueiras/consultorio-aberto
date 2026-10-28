@@ -88,11 +88,11 @@ As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses
 
 Com `"preLancamento": true` em `modelos/principal/config.json`, a app está em pré-lançamento:
 
+- **Está fechado tudo o que pressupõe o serviço aberto.** O `/comecar` leva à lista (com a mesma origem), os pedidos de site e a pré-visualização dão "Ainda não abrimos", e o diretório (`/psicologos`) leva à página principal e sai do `sitemap.xml`. Os botões da página principal e da calculadora levam à lista, e as ligações para o diretório saem. Continuam abertos a página principal, o site de exemplo, a calculadora, os textos legais, o painel e a app dos clientes (para experimentares).
 - **A página principal** diz "Abrimos em breve" e tem a secção "Queres saber primeiro?": o email, a profissão (as quatro e "Outra", para medires a procura das outras profissões) e a caixa do consentimento. O formulário funciona mesmo sem JavaScript.
-- **O `/comecar`** continua a mostrar o site a nascer, mas o último passo inscreve na lista em vez de enviar o pedido. As respostas ficam guardadas no aparelho: no dia do lançamento, só falta enviá-las.
 - **A inscrição confirma-se por email** (`/lancamento/confirmar`). Só os confirmados recebem o aviso. Cada inscrição guarda a origem, por isso `/painel/origens` mostra quantos inscritos vieram do Instagram, de cada campanha, etc.
 - **No painel**, em "Lista de lançamento" (`/painel/lancamento`): os confirmados, por profissão, a lista em CSV e o email do lançamento, com um teste para ti antes.
-- **No dia do lançamento**, mudas `preLancamento` para `false` e envias o email do painel. Vai só para os confirmados, uma vez a cada um, com uma ligação para sair da lista (e o botão de sair dos programas de email). Se a lista passar o limite diário do serviço de email (`EMAIL_MAXIMO_POR_DIA`), o resto sai sozinho nos dias seguintes.
+- **No dia do lançamento**, mudas `preLancamento` para `false` (abre-se tudo: o `/comecar`, os pedidos e o diretório) e envias o email do painel. Vai só para os confirmados, uma vez a cada um, com uma ligação para sair da lista (e o botão de sair dos programas de email). Se a lista passar o limite diário do serviço de email (`EMAIL_MAXIMO_POR_DIA`), o resto sai sozinho nos dias seguintes.
 - **Prazos**, como diz o aviso de privacidade: as inscrições por confirmar saem ao fim de 7 dias, e as avisadas 90 dias depois do aviso.
 
 Precisa do envio de emails (`producao/LEIA-ME.md`, passo 9): sem ele, ninguém consegue confirmar a inscrição.
@@ -214,7 +214,7 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 - [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.
 - [ ] O envio de emails (passo 9): um serviço na União Europeia, os registos SPF e DKIM no DNS e os dados SMTP no `.env.local`. Sem ele, ninguém confirma a inscrição na lista. Se o plano do serviço tiver um limite diário, põe-no em `EMAIL_MAXIMO_POR_DIA`.
 - [ ] Os alertas (passo 8) e as cópias fora do servidor (rclone, cifradas). Guarda as palavras-passe da cifra no gestor de palavras-passe: sem elas, as cópias não se abrem.
-- [ ] Confirmar que `"preLancamento": true` está em `config.json` (já está): a página principal mostra a lista e o `/comecar` acaba nela.
+- [ ] Confirmar que `"preLancamento": true` está em `config.json` (já está): a página principal mostra a lista, e o `/comecar`, os pedidos e o diretório estão fechados.
 - [ ] Inscrever-te tu na lista, no site já no ar, e confirmar que o email chega à caixa de entrada (e não ao spam).
 - [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
 
@@ -231,7 +231,7 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
 
   Foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais justificam um. O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo.
-- [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista e o `/comecar` volta a aceitar pedidos.
+- [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista, e abrem-se o `/comecar`, os pedidos e o diretório.
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
 
 ### No primeiro perfil do Google Maps

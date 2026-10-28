@@ -3,6 +3,7 @@ import CalculadoraPreco from '@/componentes/CalculadoraPreco';
 import Cabecalho from '@/componentes/Cabecalho';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { quemConvida } from '@/lib/convites';
+import { preLancamento } from '@/lib/lancamento';
 import { dadosFiscais } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 
@@ -25,7 +26,7 @@ export default async function QuantoCobrar({ searchParams }) {
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Quanto cobrar por consulta?</h1>
         <p className="intro">Diz quanto queres ganhar e quantas consultas dás. Calculamos o preço mínimo, já com a Segurança Social e o IRS.</p>
-        <CalculadoraPreco fiscal={dadosFiscais()} />
+        <CalculadoraPreco fiscal={dadosFiscais()} preLancamento={preLancamento()} />
       </main>
       <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} />
     </>

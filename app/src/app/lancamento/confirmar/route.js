@@ -16,7 +16,7 @@ export function GET(pedido) {
         ? {
             titulo: 'Estás na lista',
             mensagemHtml:
-              '<p>Obrigado! Avisamos-te por email no dia em que o Consultório Aberto abrir. Em cada email há uma ligação para saíres da lista, se mudares de ideias.</p><p><a class="botao botao--primario" href="/comecar">Ver como fica o meu site</a></p>',
+              '<p>Obrigado! Avisamos-te por email no dia em que o Consultório Aberto abrir. Em cada email há uma ligação para saíres da lista, se mudares de ideias.</p><p><a class="botao botao--primario" href="/exemplo">Ver o site de exemplo</a></p>',
           }
         : {
             titulo: 'Este link já não é válido',

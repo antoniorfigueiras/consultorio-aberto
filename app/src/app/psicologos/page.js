@@ -1,7 +1,9 @@
+import { redirect } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
 import Diretorio from '@/componentes/Diretorio';
 import ListaParaOGoogle from '@/componentes/ListaParaOGoogle';
 import { areas, cidades, comArea, comLingua, linguas, noDiretorio, online, resumoParaOGoogle } from '@/lib/diretorio';
+import { preLancamento } from '@/lib/lancamento';
 import { enderecoDaApp } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
@@ -14,8 +16,10 @@ export function generateMetadata() {
   };
 }
 
-// Diretório público, para pacientes: todos os psicólogos publicados que não pediram para sair
+// Diretório público, para pacientes: todos os psicólogos publicados que não pediram para sair.
+// Antes de abrir (lib/lancamento.js), ainda não há ninguém: leva à página principal.
 export default async function Psicologos({ searchParams }) {
+  if (preLancamento()) redirect('/');
   const { area = '', lingua = '' } = await searchParams;
   const todos = noDiretorio();
 

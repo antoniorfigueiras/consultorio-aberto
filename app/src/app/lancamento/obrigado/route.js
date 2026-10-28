@@ -16,7 +16,7 @@ export function GET(pedido) {
         : {
             titulo: 'Falta só confirmar',
             mensagemHtml:
-              '<p>Enviámos-te um email com um link para confirmares a inscrição. Se não o vires daqui a uns minutos, procura na pasta de spam.</p><p>Entretanto, já podes ver como fica o teu site: respondes a umas perguntas e vês o site a nascer.</p><p><a class="botao botao--primario" href="/comecar">Ver o meu site</a></p>',
+              '<p>Enviámos-te um email com um link para confirmares a inscrição. Se não o vires daqui a uns minutos, procura na pasta de spam.</p><p>Entretanto, vê como fica um site feito por nós.</p><p><a class="botao botao--primario" href="/exemplo">Ver o site de exemplo</a></p>',
           },
     ),
   );

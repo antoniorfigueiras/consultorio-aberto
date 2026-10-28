@@ -4,15 +4,20 @@ import { urlPublico } from './caminhos';
 import { enviarEmail } from './email';
 import { configPrincipal, escapar, profissoes } from './modelo';
 
-// A lista de lançamento: antes de abrir, a página principal e o fim do /comecar recolhem os emails de quem quer ser avisado.
+// A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
 // A inscrição confirma-se por email (só os confirmados recebem o aviso), e no dia do lançamento o painel envia a todos.
 
-// Em pré-lançamento (preLancamento em config.json), a página principal mostra a lista e o /comecar acaba nela.
+// Em pré-lançamento (preLancamento em config.json), está fechado tudo o que pressupõe o serviço aberto: o /comecar
+// (e os pedidos), o diretório de psicólogos e os botões que levavam lá. A página principal mostra a lista.
 // CONSULTORIO_PRE_LANCAMENTO (sim ou nao) sobrepõe-se ao config.json: serve para experimentar os dois modos.
 export function preLancamento() {
   const ambiente = process.env.CONSULTORIO_PRE_LANCAMENTO;
   return ambiente ? ambiente === 'sim' : Boolean(configPrincipal().preLancamento);
 }
+
+// A resposta das rotas fechadas até ao lançamento (os pedidos de site e a pré-visualização do /comecar)
+export const aindaNaoAbrimos = () =>
+  Response.json({ ok: false, erro: 'Ainda não abrimos. Inscreve-te na lista de lançamento, na página principal, e avisamos-te no dia.' }, { status: 409 });
 
 // As profissões do formulário: as dos sites e "outra", para medir a procura antes de abrir cada uma
 export const profissoesDaLista = () => ({ ...Object.fromEntries(Object.entries(profissoes()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
@@ -53,7 +58,6 @@ export const mensagemSugerida = (origem = '') => ({
     'Olá!',
     'Inscreveste-te para saber quando o Consultório Aberto abria. Já abriu: respondes a umas perguntas, vês o teu site a nascer e em 48 horas fica no ar.',
     `Começa aqui: ${endereco(origem)}/comecar?de=lista`,
-    'Se já tinhas começado no /comecar, as tuas respostas ainda estão guardadas nesse aparelho: só tens de as enviar.',
     'Até já,\nConsultório Aberto',
   ].join('\n\n'),
 });
@@ -99,17 +103,25 @@ export async function enviarLote(origem = '') {
 }
 
 /**
- * Os textos da página principal que mudam no pré-lançamento, e a secção da lista ({{{listaLancamentoHtml}}}).
+ * Os textos e os botões da página principal que mudam no pré-lançamento, e a secção da lista ({{{listaLancamentoHtml}}}).
+ * Antes de abrir, os botões que levavam ao /comecar levam à lista, e as ligações para o diretório saem.
  * de: a origem da visita (lib/origens.js), que vai com a inscrição.
  */
 export function valoresDaPaginaPrincipal(de) {
   if (!preLancamento()) {
     return {
       seloTexto: 'Sites para psicólogos, prontos em 48 horas',
+      topoLigacao: '/comecar',
+      topoBotao: 'Experimentar grátis',
+      principalLigacao: '/comecar',
+      principalBotao: 'Vê o teu site em 3 minutos',
       chamadaTituloHtml: 'Abre o teu consultório <em>esta semana</em>.',
       chamadaTexto: 'Grátis para experimentar. Só pagas se aprovares o site.',
       chamadaLigacao: '/comecar',
       chamadaBotao: 'Vê o teu site em 3 minutos',
+      diretorioHtml: '<a href="/psicologos">diretório do Consultório Aberto</a>',
+      rodapePacientesHtml:
+        '<nav class="rodape__coluna" aria-label="Para pacientes">\n      <p>Para pacientes</p>\n      <a href="/psicologos">Encontrar um psicólogo</a>\n    </nav>',
       listaLancamentoHtml: '',
     };
   }
@@ -118,17 +130,23 @@ export function valoresDaPaginaPrincipal(de) {
     .join('');
   return {
     seloTexto: 'Abrimos em breve · Sites para psicólogos',
+    topoLigacao: '#lista',
+    topoBotao: 'Avisa-me',
+    principalLigacao: '#lista',
+    principalBotao: 'Avisa-me no lançamento',
     chamadaTituloHtml: 'Sê dos primeiros a <em>abrir o consultório</em>.',
     chamadaTexto: 'Inscreve-te na lista e avisamos-te no dia em que abrirmos.',
     chamadaLigacao: '#lista',
     chamadaBotao: 'Avisa-me no lançamento',
+    diretorioHtml: 'diretório do Consultório Aberto',
+    rodapePacientesHtml: '',
     listaLancamentoHtml: `<section class="seccao seccao--linho" id="lista" aria-labelledby="t-lista">
     <div class="contentor lista">
       <div class="lista__texto">
         <p class="sobretitulo">Abrimos em breve</p>
         <h2 id="t-lista">Queres saber <em>primeiro</em>?</h2>
         <p>Deixa o teu email e avisamos-te no dia em que abrirmos. É só esse email: nada de newsletters.</p>
-        <p>Entretanto, já podes ver como fica o teu site: <a href="/comecar">respondes a umas perguntas</a> e vês o site a nascer.</p>
+        <p>Entretanto, vê como fica um site feito por nós: <a href="/exemplo">o site de exemplo</a>.</p>
       </div>
       <form class="lista__formulario" method="post" action="/api/lancamento">
         <input type="hidden" name="origem" value="${escapar(de)}">

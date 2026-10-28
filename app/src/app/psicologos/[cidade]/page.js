@@ -1,8 +1,9 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
 import Diretorio from '@/componentes/Diretorio';
 import ListaParaOGoogle from '@/componentes/ListaParaOGoogle';
 import { areas, cidades, comArea, comLingua, daCidade, linguas, noDiretorio, online, resumoParaOGoogle } from '@/lib/diretorio';
+import { preLancamento } from '@/lib/lancamento';
 import { enderecoDaApp } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +33,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PsicologosEm({ params, searchParams }) {
+  // Antes de abrir (lib/lancamento.js), o diretório está fechado
+  if (preLancamento()) redirect('/');
   const { cidade: slug } = await params;
   const { area = '', lingua = '' } = await searchParams;
   const pagina = paginaDe(slug);

@@ -1,4 +1,6 @@
+import { redirect } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
+import { preLancamento } from '@/lib/lancamento';
 import { configPrincipal, linkWhatsapp } from '@/lib/modelo';
 
 export const metadata = { title: 'Recebemos os teus dados · Consultório Aberto' };
@@ -7,6 +9,8 @@ export const metadata = { title: 'Recebemos os teus dados · Consultório Aberto
 export const dynamic = 'force-dynamic';
 
 export default function Obrigado() {
+  // Antes de abrir, não há pedidos: leva à lista de lançamento
+  if (preLancamento()) redirect('/#lista');
   const config = configPrincipal();
   return (
     <>

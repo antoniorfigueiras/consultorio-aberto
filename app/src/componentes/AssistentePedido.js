@@ -100,19 +100,14 @@ function Acrescentar({ id, rotulo, aoAcrescentar }) {
   );
 }
 
-// origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null.
-// preLancamento: antes de abrir, o último passo inscreve na lista de lançamento (lib/lancamento.js) e guarda as respostas
-// neste aparelho, para no dia do lançamento só faltar enviar.
-export default function AssistentePedido({ origem = '', convite = null, preLancamento = false }) {
+// origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null
+export default function AssistentePedido({ origem = '', convite = null }) {
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState('');
   const [fotografia, setFotografia] = useState(null);
   const [consentimento, setConsentimento] = useState(false);
   const [aEnviar, setAEnviar] = useState(false);
-  // Pré-lançamento: o email para a lista (vem preenchido com o das respostas) e se já se inscreveu
-  const [emailLista, setEmailLista] = useState(null);
-  const [inscrito, setInscrito] = useState(false);
   const [html, setHtml] = useState('');
   const [previaAberta, setPreviaAberta] = useState(false);
   const [largura, setLargura] = useState('telemovel');
@@ -228,35 +223,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     setFotografia(null);
   }
 
-  // Antes de abrir: inscreve na lista de lançamento. As respostas ficam guardadas neste aparelho (não se chama esquecer()).
-  async function inscrever() {
-    if (!consentimento) {
-      setErro('Para te avisarmos, marca a caixa a aceitar o email do lançamento.');
-      return;
-    }
-    setAEnviar(true);
-    setErro('');
-    try {
-      const resposta = await fetch('/api/lancamento', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: emailLista ?? respostas.email, profissao: 'psicologia', origem, consentimento: true }),
-      });
-      const resultado = await resposta.json().catch(() => ({}));
-      if (resultado.ok) setInscrito(true);
-      else setErro(resultado.erro ?? 'Não foi possível inscrever-te. Tenta outra vez.');
-    } catch {
-      setErro('Não foi possível inscrever-te. Verifica a ligação à internet e tenta outra vez.');
-    }
-    setAEnviar(false);
-  }
-
   async function enviar(evento) {
     evento.preventDefault();
-    if (preLancamento) {
-      await inscrever();
-      return;
-    }
     const erros = errosDasRespostas(respostas);
     const primeiroErro = PASSOS.find((nome) => erros[nome]);
     if (primeiroErro) {
@@ -618,49 +586,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </>
           )}
 
-          {passo === 'enviar' && preLancamento && (
-            <>
-              <h1 ref={titulo} tabIndex={-1}>
-                {inscrito ? 'Falta só confirmar' : 'Está quase!'}
-              </h1>
-              {inscrito ? (
-                <p className="passo__ajuda">
-                  Enviámos-te um email com um link para confirmares a inscrição. Se não o vires daqui a uns minutos, procura na pasta de spam. As tuas respostas
-                  ficam guardadas neste aparelho: no dia em que abrirmos, só tens de as enviar.
-                </p>
-              ) : (
-                <>
-                  <p className="passo__ajuda">
-                    Ainda não abrimos. Deixa o teu email e avisamos-te no dia do lançamento. As tuas respostas ficam guardadas neste aparelho: nesse dia, só
-                    tens de as enviar.
-                  </p>
-                  <div className="campo">
-                    <label htmlFor="r-email-lista">O teu email</label>
-                    <input
-                      id="r-email-lista"
-                      type="email"
-                      autoComplete="email"
-                      maxLength={200}
-                      value={emailLista ?? respostas.email}
-                      onChange={(evento) => setEmailLista(evento.target.value)}
-                    />
-                  </div>
-                  <div className="caixa-verificacao">
-                    <input id="r-consentimento" type="checkbox" checked={consentimento} onChange={(evento) => setConsentimento(evento.target.checked)} />
-                    <label htmlFor="r-consentimento">
-                      Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (
-                      <a href="/privacidade" target="_blank" rel="noopener">
-                        aviso de privacidade
-                      </a>
-                      ).
-                    </label>
-                  </div>
-                </>
-              )}
-            </>
-          )}
-
-          {passo === 'enviar' && !preLancamento && (
+          {passo === 'enviar' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
                 Está quase!
@@ -716,11 +642,9 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 Fica para depois
               </button>
             )}
-            {!(passo === 'enviar' && inscrito) && (
-              <button type="submit" className="botao botao--luz navegacao__seguinte" disabled={aEnviar}>
-                {passo !== 'enviar' ? 'Continuar' : aEnviar ? 'A enviar…' : preLancamento ? 'Avisem-me no lançamento' : 'Enviar'}
-              </button>
-            )}
+            <button type="submit" className="botao botao--luz navegacao__seguinte" disabled={aEnviar}>
+              {passo === 'enviar' ? (aEnviar ? 'A enviar…' : 'Enviar') : 'Continuar'}
+            </button>
           </div>
         </form>
       </div>

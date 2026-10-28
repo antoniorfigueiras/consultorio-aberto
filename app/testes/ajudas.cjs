@@ -105,6 +105,8 @@ async function arrancarApp({ env = {}, pasta = novaPasta() } = {}) {
       VAPID_CONTACTO: 'mailto:testes@example.com',
       // Vazio de propósito: sem isto, viria o do ambiente. Os testes de produção passam o seu.
       URL_PUBLICO: '',
+      // Os testes são da app aberta, seja qual for o "preLancamento" do config.json. O da lista de lançamento muda isto.
+      CONSULTORIO_PRE_LANCAMENTO: 'nao',
       // O serviço de notificações falso tem um certificado feito para os testes
       NODE_TLS_REJECT_UNAUTHORIZED: '0',
       NODE_NO_WARNINGS: '1',

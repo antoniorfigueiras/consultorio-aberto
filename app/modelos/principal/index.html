@@ -32,7 +32,7 @@
       <a href="#rede">Rede de colegas</a>
       <a href="#preco">Preço</a>
     </nav>
-    <a class="botao botao--primario botao--pequeno topo__botao" href="/comecar">Experimentar grátis</a>
+    <a class="botao botao--primario botao--pequeno topo__botao" href="{{topoLigacao}}">{{topoBotao}}</a>
   </div>
 </header>
 
@@ -48,7 +48,7 @@
         <h1>O teu consultório, <em class="sublinhado">aberto<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em> na internet.</h1>
         <p class="heroi__sub">Um site feito para as regras da tua profissão, com a cédula à vista, as vagas sempre certas e uma rede de colegas que se recomendam quando a agenda enche.</p>
         <div class="botoes">
-          <a class="botao botao--primario" href="/comecar">Vê o teu site em 3 minutos<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="botao botao--secundario" href="/exemplo">Ver um site de exemplo</a>
         </div>
         <ul class="garantias">
@@ -354,7 +354,7 @@
           <li>Documentos, cartões de visita e cartaz com QR</li>
           <li>Perfil no Google Maps, se tiveres consultório</li>
         </ul>
-        <a class="botao botao--primario botao--largo" href="/comecar">Vê o teu site em 3 minutos<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="botao botao--primario botao--largo" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="preco__nota">O domínio paga-se à parte, cerca de 15 a 25 € por ano. Vê os <a href="/termos">termos do serviço</a>.</p>
       </div>
     </div>
@@ -400,7 +400,7 @@
           </details>
           <details>
             <summary>Onde é que os pacientes me encontram?</summary>
-            <p>No teu site, no Google Maps se tiveres consultório, nos sites de colegas da rede quando estão cheios, e no <a href="/psicologos">diretório do Consultório Aberto</a>, onde os pacientes procuram por cidade e por área.</p>
+            <p>No teu site, no Google Maps se tiveres consultório, nos sites de colegas da rede quando estão cheios, e no {{{diretorioHtml}}}, onde os pacientes procuram por cidade e por área.</p>
             <p>Na tua app também crias, num toque, uma imagem com as tuas vagas para partilhar no Instagram ou no WhatsApp. E imprimes cartões de visita e um cartaz com um código QR que abre o teu site.</p>
           </details>
           <details>
@@ -452,10 +452,7 @@
       <a href="/quanto-cobrar">Quanto cobrar</a>
       <a href="/exemplo">Site de exemplo</a>
     </nav>
-    <nav class="rodape__coluna" aria-label="Para pacientes">
-      <p>Para pacientes</p>
-      <a href="/psicologos">Encontrar um psicólogo</a>
-    </nav>
+    {{{rodapePacientesHtml}}}
     <nav class="rodape__coluna" aria-label="Contacto e informação legal">
       <p>Contacto</p>
       <a href="{{whatsappLink}}">WhatsApp</a>
@@ -470,7 +467,7 @@
 </footer>
 
 <div class="barra-movel">
-  <a class="botao botao--primario" href="/comecar">Vê o teu site em 3 minutos</a>
+  <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
 </div>
 {{{scriptOrigem}}}
 </body>

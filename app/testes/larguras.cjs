@@ -117,7 +117,7 @@ executar(async () => {
     process.exitCode = 1;
     return;
   }
-  const app = await arrancarApp();
+  let app = await arrancarApp();
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-navegador-'));
   let navegador;
   try {
@@ -159,29 +159,39 @@ executar(async () => {
     }
     if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 
-    for (const pagina of PAGINAS) {
-      let cabe = true;
-      for (const largura of LARGURAS) {
-        await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
-        await pedir('Page.navigate', { url: BASE + pagina });
-        for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
-        await avaliar('document.fonts.ready.then(() => true)');
-        await esperar(300);
-        const resultado = await avaliar(DETETAR);
-        const culpados = resultado?.culpados ?? [];
-        if (culpados.length) {
-          cabe = false;
-          verificar(`${pagina} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
+    // Abre cada página nas 8 larguras. modo: um nome para juntar ao das páginas e das capturas (por exemplo, pré-lançamento).
+    const verificarPaginas = async (paginas, modo = '') => {
+      for (const pagina of paginas) {
+        let cabe = true;
+        for (const largura of LARGURAS) {
+          await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
+          await pedir('Page.navigate', { url: BASE + pagina });
+          for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
+          await avaliar('document.fonts.ready.then(() => true)');
+          await esperar(300);
+          const resultado = await avaliar(DETETAR);
+          const culpados = resultado?.culpados ?? [];
+          if (culpados.length) {
+            cabe = false;
+            verificar(`${pagina}${modo} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
+          }
+          if (CAPTURAS && [375, 768, 1280].includes(largura)) {
+            // Nota: as imagens com loading="lazy" longe do topo saem em branco nestas capturas, mesmo carregadas no browser
+            const altura = await avaliar('document.documentElement.scrollHeight');
+            const { data } = await pedir('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: largura, height: altura, scale: 1 } });
+            const nome = `${modo ? 'pre-lancamento' : ''}${pagina.replace(/[^a-z0-9]+/gi, '_')}`.slice(0, 60);
+            fs.writeFileSync(path.join(CAPTURAS, `${nome}-${largura}.png`), Buffer.from(data, 'base64'));
+          }
         }
-        if (CAPTURAS && [375, 768, 1280].includes(largura)) {
-          // Nota: as imagens com loading="lazy" longe do topo saem em branco nestas capturas, mesmo carregadas no browser
-          const altura = await avaliar('document.documentElement.scrollHeight');
-          const { data } = await pedir('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: largura, height: altura, scale: 1 } });
-          fs.writeFileSync(path.join(CAPTURAS, `${pagina.replace(/[^a-z0-9]+/gi, '_').slice(0, 60)}-${largura}.png`), Buffer.from(data, 'base64'));
-        }
+        if (cabe) verificar(`${pagina}${modo}: cabe no ecrã nas ${LARGURAS.length} larguras`, true);
       }
-      if (cabe) verificar(`${pagina}: cabe no ecrã nas ${LARGURAS.length} larguras`, true);
-    }
+    };
+    await verificarPaginas(PAGINAS);
+
+    // Antes de abrir: a página principal com a lista de lançamento, e a calculadora a levar a ela
+    await app.parar();
+    app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
+    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado'], ' (pré-lançamento)');
   } finally {
     navegador?.kill();
     await app.parar();
