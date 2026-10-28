@@ -100,7 +100,7 @@ executar(async () => {
     verificar('a fotografia dela foi apagada e a da outra Joana ficou', !fotografias().some((nome) => /^joana-silva-\d+\.jpg$/.test(nome)) && fotografias().some((nome) => /^joana-silva-2-\d+\.jpg$/.test(nome)));
     verificar('o site saiu do ar', !fs.existsSync(path.join(app.publicar, joana.slug)) && !fs.existsSync(path.join(app.dominios, 'joana.test')));
     verificar('o domínio deixa de ter certificado', (await obter('/api/dominio-permitido?domain=joana.test')).status === 404);
-    verificar('/sites/ e a rede dão 404', (await obter(`/sites/${joana.slug}/`)).status === 404 && (await obter(`/rede/${joana.slug}`)).status === 404);
+    verificar('o site e a rede dão 404', (await obter(`/${joana.slug}/`)).status === 404 && (await obter(`/rede/${joana.slug}`)).status === 404);
     verificar('a página dela no painel dá 404', (await obter(`/painel/${joana.id}`, { headers: { cookie: admin } })).status === 404);
     verificar('a sessão dela na app deixa de servir', !(await texto('/meu/', sessao)).includes('Olá, Joana'));
     verificar('a outra Joana e o Rui continuam publicados', fs.existsSync(path.join(app.publicar, joana2.slug, 'index.html')) && fs.existsSync(path.join(app.publicar, rui.slug, 'index.html')));

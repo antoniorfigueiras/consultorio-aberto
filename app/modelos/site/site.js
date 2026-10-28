@@ -27,17 +27,24 @@
   };
 
   // De onde veio a visita: só o domínio e a primeira parte do caminho (por exemplo, consultorioaberto.pt/psicologos).
-  // A ligação do perfil no Google Maps leva ?de=maps: conta como Google Maps, e sai do endereço para não ir parar a links partilhados.
+  // As ligações nossas para o site levam ?de= (o Google Maps, o diretório, a rede, a página principal): contam por aí,
+  // e o ?de= sai do endereço, para não ir parar a links partilhados.
+  // Sem domínio próprio, o site vive em consultorioaberto.pt/<endereço>/: só as páginas daí para baixo são do próprio site.
+  const raiz = [`/${config.site}/`, `/sites/${config.site}/`].find((inicio) => location.pathname.startsWith(inicio)) ?? '/';
   let de = '';
   const endereco = new URL(location.href);
-  if (endereco.searchParams.get('de') === 'maps') {
-    de = 'maps';
+  const marcada = endereco.searchParams.get('de');
+  if (['maps', 'diretorio', 'rede', 'principal'].includes(marcada)) {
+    de = marcada;
     endereco.searchParams.delete('de');
     history.replaceState(history.state, '', endereco.pathname + endereco.search + endereco.hash);
   } else {
     try {
       const anterior = new URL(document.referrer);
-      de = anterior.hostname === location.hostname ? 'interno' : `${anterior.hostname}/${anterior.pathname.split('/')[1]}`;
+      de =
+        anterior.hostname === location.hostname && anterior.pathname.startsWith(raiz)
+          ? 'interno'
+          : `${anterior.hostname}/${anterior.pathname.split('/')[1]}`;
     } catch {}
   }
 

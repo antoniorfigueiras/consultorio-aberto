@@ -12,13 +12,18 @@ const normal = (texto) =>
 // O endereço da app para o Google (sitemap, robots, endereços canónicos): o URL_PUBLICO ou, sem ele, o de config.json
 export const enderecoDaApp = () => urlPublico() || configPrincipal().url.replace(/\/+$/, '');
 
-// Endereço público do site de um cliente: o domínio dele ou, enquanto não houver, a cópia servida por este servidor
-export const urlDoSite = (cliente) => (cliente.dados.dominio ? `https://${cliente.dados.dominio}` : `/sites/${cliente.slug}/`);
+// Endereço público do site de um cliente: o domínio dele ou, enquanto não houver, consultorioaberto.pt/<endereço>/
+// (os endereços antigos, /sites/<endereço>/, levam para lá)
+export const urlDoSite = (cliente) => (cliente.dados.dominio ? `https://${cliente.dados.dominio}` : `/${cliente.slug}/`);
 
 // Endereço completo, para os códigos QR e para a pré-visualização dos links partilhados.
 // Sem domínio do cliente, usa o endereço público da app (URL_PUBLICO) ou, em desenvolvimento, o endereço onde a app está a correr.
 export const enderecoCompleto = (cliente, origem = '') =>
-  cliente.dados.dominio ? `https://${cliente.dados.dominio}/` : `${urlPublico() || origem}/sites/${cliente.slug}/`;
+  cliente.dados.dominio ? `https://${cliente.dados.dominio}/` : `${urlPublico() || origem}/${cliente.slug}/`;
+
+// A ligação para o site a partir de uma página nossa, com ?de= a dizer qual (diretorio, rede, principal):
+// as estatísticas do cliente contam a visita por aí, mesmo quando o browser não diz de onde veio (modelos/site/site.js)
+export const ligacaoComOrigem = (url, de) => `${url.replace(/\/?$/, '/')}?de=${de}`;
 
 // Endereço para mostrar em texto (cartão, cartaz, imagens): sem https:// nem a barra do fim
 export const enderecoCurto = (endereco) => endereco.replace(/^https?:\/\//, '').replace(/\/$/, '');

@@ -48,7 +48,7 @@ executar(async () => {
     // ---------- Página principal ----------
     html = seccao(await texto('/'));
     verificar('a página principal mostra o fundador, com a frase', html.includes('Quem já abriu o consultório') && html.includes(FRASE) && html.includes('Carla Fundadora'));
-    verificar('com a ligação para o site', html.includes(`href="/sites/${carla.slug}/"`));
+    verificar('com a ligação para o site', html.includes(`href="/${carla.slug}/?de=principal"`));
     const daCarla = base.cliente('Carla Fundadora').dados.fotografia;
     const webp = daCarla.replace('.jpg', '-480.webp');
     verificar('e a fotografia leve (WebP)', html.includes(`srcset="/api/fotografias/${webp}"`) && html.includes(`src="/api/fotografias/${daCarla}"`));

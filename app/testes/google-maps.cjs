@@ -29,7 +29,7 @@ executar(async () => {
     let html = await texto(`/painel/${ana.id}`, admin);
     verificar('o painel tem a secção do Google Maps', html.includes('id="t-google"') && html.includes('Por fazer'));
     verificar('com o nome, a categoria e a morada', ['Ana Braga', 'Psicólogo', MORADA].every((parte) => html.includes(parte)));
-    verificar('o site leva ?de=maps, para as estatísticas', html.includes(`/sites/${ana.slug}/?de=maps`));
+    verificar('o site leva ?de=maps, para as estatísticas', html.includes(`/${ana.slug}/?de=maps`));
     verificar(
       'a descrição junta a apresentação e a cédula, sem repetir as áreas nem as consultas',
       html.includes('Trabalho sobretudo com ansiedade e luto. Consultas presenciais em Braga e online. Psicóloga clínica, com a cédula profissional n.º 11111 da Ordem dos Psicólogos Portugueses.</span>'),
@@ -83,7 +83,7 @@ executar(async () => {
 
     // ---------- Estatísticas: as visitas que vêm do Maps ----------
     const indice = fs.readFileSync(path.join(app.publicar, ana.slug, 'index.html'), 'utf8');
-    verificar('o site publicado reconhece ?de=maps e tira-o do endereço', indice.includes("searchParams.get('de') === 'maps'") && indice.includes('history.replaceState'));
+    verificar('o site publicado reconhece ?de=maps e tira-o do endereço', indice.includes("['maps', 'diretorio', 'rede', 'principal'].includes(marcada)") && indice.includes('history.replaceState'));
     const visita = (ip, de) =>
       obter('/api/estatisticas', { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', 'x-forwarded-for': ip }, body: JSON.stringify({ site: ana.slug, tipo: 'visita', de }) });
     await visita('203.0.113.1', 'maps');

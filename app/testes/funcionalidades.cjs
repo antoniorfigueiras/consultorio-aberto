@@ -67,7 +67,7 @@ executar(async () => {
       verificar(`${peca}: abre preenchido`, html.includes('Ana Braga') && !/\{\{/.test(html) && html.includes('Modelo por rever'));
     }
 
-    const endereco = `${BASE}/sites/${id('Ana Braga').slug}/`;
+    const endereco = `${BASE}/${id('Ana Braga').slug}/`;
     const qrEsperado = await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } });
     html = await texto('/meu/imprimir/cartoes', ana);
     verificar('cartões: 10 frentes e 10 versos', (html.match(/class="cartao cartao--frente"/g) ?? []).length === 10 && (html.match(/class="cartao cartao--verso"/g) ?? []).length === 10);

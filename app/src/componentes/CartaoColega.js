@@ -1,5 +1,5 @@
 import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
-import { urlDoSite } from '@/lib/rede';
+import { ligacaoComOrigem, urlDoSite } from '@/lib/rede';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
 
@@ -11,8 +11,9 @@ const ondeAtende = (dados) => {
 
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 
-// Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e no diretório (/psicologos)
-export default function CartaoColega({ cliente, Titulo = 'h2' }) {
+// Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e no diretório (/psicologos).
+// de: de que lista vem a visita (rede ou diretorio), para as estatísticas do site dele.
+export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
   const { dados } = cliente;
   const vagas = VAGAS[dados.vagas] ? dados.vagas : 'sim';
   const consulta = [dados.duracao && `Consultas de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
@@ -36,7 +37,7 @@ export default function CartaoColega({ cliente, Titulo = 'h2' }) {
           Próximo horário livre: {diaPorExtenso(proximo.dia)}, às {proximo.hora}
         </p>
       )}
-      <a className="botao botao--tinta botao--pequeno" href={urlDoSite(cliente)}>
+      <a className="botao botao--tinta botao--pequeno" href={ligacaoComOrigem(urlDoSite(cliente), de)}>
         Ver o site
       </a>
     </li>

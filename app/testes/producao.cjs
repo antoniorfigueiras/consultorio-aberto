@@ -43,8 +43,10 @@ executar(async () => {
     // ---------- Atrás do proxy, os redirecionamentos não levam ao localhost ----------
     let r = await pedirPeloProxy('/meu/entrar?t=nao-existe', '192.0.2.1');
     verificar('link inválido volta à entrada, sem domínio no Location', r.status === 303 && r.headers.location === '/meu/?erro=link', `${r.status} ${r.headers.location}`);
-    r = await pedirPeloProxy('/sites/ninguem', '192.0.2.1');
-    verificar('/sites/<endereço> sem barra acrescenta a barra', r.status === 308 && r.headers.location === '/sites/ninguem/', `${r.status} ${r.headers.location}`);
+    r = await pedirPeloProxy('/ninguem', '192.0.2.1');
+    verificar('/<endereço> sem barra acrescenta a barra', r.status === 308 && r.headers.location === '/ninguem/', `${r.status} ${r.headers.location}`);
+    r = await pedirPeloProxy('/sites/ninguem/', '192.0.2.1');
+    verificar('o endereço antigo, /sites/<endereço>/, leva ao novo', r.status === 308 && r.headers.location === '/ninguem/', `${r.status} ${r.headers.location}`);
     r = await pedirPeloProxy('/pre-visualizar/1', '192.0.2.1');
     verificar('pré-visualizar sem sessão leva à entrada do painel', r.status === 303 && r.headers.location === '/painel/entrar');
     r = await pedirPeloProxy('/pre-visualizar/1/privacidade', '192.0.2.1');
@@ -87,7 +89,11 @@ executar(async () => {
     verificar('com maiúsculas também', (await permitido('JoanaSilva.TEST')) === 200);
     verificar('domínios desconhecidos, subdomínios e vazio não', (await permitido('outro.test')) === 404 && (await permitido('mail.joanasilva.test')) === 404 && (await permitido('')) === 404);
 
-    // ---------- Os QR antigos (/sites/<endereço>/) levam ao domínio ----------
+    // ---------- Os QR impressos antes do domínio (/<endereço>/, e o antigo /sites/<endereço>/) levam ao domínio ----------
+    r = await pedirPeloProxy(`/${joana.slug}/`, '192.0.2.1');
+    verificar('/<endereço>/ leva ao domínio', r.status === 302 && r.headers.location === 'https://joanasilva.test/', `${r.status} ${r.headers.location}`);
+    r = await pedirPeloProxy(`/${joana.slug}/privacidade.html?de=maps`, '192.0.2.1');
+    verificar('com a página e o ?de= da ligação', r.status === 302 && r.headers.location === 'https://joanasilva.test/privacidade.html?de=maps', `${r.status} ${r.headers.location}`);
     r = await pedirPeloProxy(`/sites/${joana.slug}/`, '192.0.2.1');
     verificar('/sites/<endereço>/ leva ao domínio', r.status === 302 && r.headers.location === 'https://joanasilva.test/', `${r.status} ${r.headers.location}`);
     r = await pedirPeloProxy(`/sites/${joana.slug}/privacidade.html`, '192.0.2.1');
@@ -95,10 +101,12 @@ executar(async () => {
     r = await pedirPeloProxy(`/sites/${joana.slug}`, '192.0.2.1');
     verificar('sem a barra no fim, vai direto ao domínio', r.status === 302 && r.headers.location === 'https://joanasilva.test/');
 
-    // ---------- Sem domínio, o site continua em /sites/ ----------
+    // ---------- Sem domínio, o site fica em consultorioaberto.pt/<endereço>/ ----------
     await publicar(admin, sara.id);
-    r = await pedirPeloProxy(`/sites/${sara.slug}/`, '192.0.2.1');
-    verificar('site sem domínio continua em /sites/', r.status === 200 && r.corpo.includes('Sara Lopes'));
+    r = await pedirPeloProxy(`/${sara.slug}/`, '192.0.2.1');
+    verificar('site sem domínio abre em /<endereço>/', r.status === 200 && r.corpo.includes('Sara Lopes'));
+    r = await pedirPeloProxy(`/sites/${sara.slug}/privacidade.html`, '192.0.2.1');
+    verificar('e o endereço antigo leva lá, com a mesma página', r.status === 308 && r.headers.location === `/${sara.slug}/privacidade.html`, `${r.status} ${r.headers.location}`);
     verificar('e não tem pasta de domínio', fs.readdirSync(app.dominios).length === 1);
 
     // ---------- Mudar de domínio apaga a cópia antiga; tirar o domínio também ----------
@@ -110,7 +118,7 @@ executar(async () => {
     await guardarNoPainel(admin, base, 'Joana Silva', { dominio: '' });
     await publicar(admin, joana.id);
     verificar('sem domínio, a pasta do domínio desaparece', fs.readdirSync(app.dominios).length === 0);
-    verificar('e o site volta a abrir em /sites/', (await pedirPeloProxy(`/sites/${joana.slug}/`, '192.0.2.1')).status === 200);
+    verificar('e o site volta a abrir em /<endereço>/', (await pedirPeloProxy(`/${joana.slug}/`, '192.0.2.1')).status === 200);
     await guardarNoPainel(admin, base, 'Joana Silva', { dominio: 'joana.test' });
     await publicar(admin, joana.id);
 
@@ -123,10 +131,10 @@ executar(async () => {
     verificar('incluindo a pasta do domínio', existe(app.dominios, 'joana.test', 'index.html') && existe(app.publicar, sara.slug, 'index.html'));
     verificar('e não publica quem está por rever', !existe(app.publicar, rui.slug));
 
-    // ---------- O cartaz com QR aponta para o domínio, ou para /sites/ no endereço público ----------
+    // ---------- O cartaz com QR aponta para o domínio, ou para /<endereço>/ no endereço público ----------
     const cartaz = async (pessoa) => (await pedirPeloProxy(`/meu/imprimir/cartaz-qr?cliente=${pessoa.id}`, '192.0.2.1', { headers: { cookie: admin } })).corpo;
     verificar('cartaz da Joana mostra o domínio', (await cartaz(joana)).includes('joana.test'));
-    verificar('cartaz da Sara mostra o endereço público', (await cartaz(sara)).includes(`consultorioaberto.test/sites/${sara.slug}`));
+    verificar('cartaz da Sara mostra o endereço público', (await cartaz(sara)).includes(`consultorioaberto.test/${sara.slug}`) && !(await cartaz(sara)).includes('/sites/'));
 
     // ---------- O painel mostra o botão e o estado das cópias ----------
     let painel = await texto('/painel', admin);

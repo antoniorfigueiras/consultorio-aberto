@@ -34,7 +34,7 @@ export default async function ColegasComVagas({ params }) {
         {colegas.length ? (
           <ul className="colegas">
             {colegas.map(({ cliente }) => (
-              <CartaoColega key={cliente.id} cliente={cliente} />
+              <CartaoColega key={cliente.id} cliente={cliente} de="rede" />
             ))}
           </ul>
         ) : (

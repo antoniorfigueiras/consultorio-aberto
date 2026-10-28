@@ -5,6 +5,7 @@ const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const https = require('node:https');
+const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { createRequire } = require('node:module');
@@ -245,6 +246,70 @@ async function servicoDeNotificacoes() {
   };
 }
 
+// ---------- Emails ----------
+
+/**
+ * Um servidor de email falso (SMTP, sem cifra nem palavra-passe), para a app enviar os links de acesso.
+ * recebidos: os emails que chegaram ({ para: [endereços], texto: a mensagem já descodificada }).
+ * env: o que a app precisa no ambiente para enviar para este servidor.
+ */
+async function servicoDeEmail() {
+  const recebidos = [];
+  // As mensagens vêm em quoted-printable: =C3=A1 é "á", e um = no fim da linha junta-a à seguinte
+  const descodificar = (bruto) =>
+    Buffer.from(bruto.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/g, (_, hexa) => String.fromCharCode(parseInt(hexa, 16))), 'latin1').toString('utf8');
+
+  const servidor = net.createServer((ligacao) => {
+    ligacao.setEncoding('latin1');
+    let resto = '';
+    let aReceber = false;
+    let mensagem = { para: [], linhas: [] };
+    const responder = (linha) => ligacao.write(`${linha}\r\n`);
+    responder('220 testes ESMTP');
+    ligacao.on('data', (parte) => {
+      resto += parte;
+      for (let fim = resto.indexOf('\r\n'); fim >= 0; fim = resto.indexOf('\r\n')) {
+        const linha = resto.slice(0, fim);
+        resto = resto.slice(fim + 2);
+        if (aReceber) {
+          if (linha === '.') {
+            aReceber = false;
+            recebidos.push({ para: mensagem.para, texto: descodificar(mensagem.linhas.join('\n')) });
+            mensagem = { para: [], linhas: [] };
+            responder('250 Recebido');
+          } else {
+            mensagem.linhas.push(linha.startsWith('..') ? linha.slice(1) : linha);
+          }
+          continue;
+        }
+        const comando = linha.slice(0, 4).toUpperCase();
+        if (comando === 'RCPT') mensagem.para.push(linha.match(/<([^>]+)>/)?.[1]);
+        if (comando === 'DATA') {
+          aReceber = true;
+          responder('354 Acaba com uma linha só com um ponto');
+        } else if (comando === 'QUIT') {
+          responder('221 Adeus');
+          ligacao.end();
+        } else {
+          responder('250 OK');
+        }
+      }
+    });
+    ligacao.on('error', () => {});
+  });
+  await new Promise((resolver) => servidor.listen(0, '127.0.0.1', resolver));
+
+  return {
+    recebidos,
+    env: {
+      EMAIL_SMTP_HOST: '127.0.0.1',
+      EMAIL_SMTP_PORTA: String(servidor.address().port),
+      EMAIL_REMETENTE: 'Consultório Aberto <ola@consultorioaberto.test>',
+    },
+    fechar: () => new Promise((resolver) => servidor.close(resolver)),
+  };
+}
+
 // O aparelho do admin, posto direto na base de dados (a API só aceita endereços públicos em https)
 function subscreverAdmin(base, subscricao) {
   base.bd.prepare('INSERT INTO subscricoes (endpoint, chaves, criado_em) VALUES (?, ?, ?)').run(subscricao.endpoint, JSON.stringify(subscricao.keys), new Date().toISOString());
@@ -280,6 +345,7 @@ module.exports = {
   obter,
   publicar,
   semComentarios,
+  servicoDeEmail,
   servicoDeNotificacoes,
   subscreverAdmin,
   texto,

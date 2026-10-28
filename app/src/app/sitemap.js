@@ -20,6 +20,6 @@ export default function sitemap() {
   ];
   const sites = listarClientes()
     .filter((cliente) => cliente.estado === 'publicado' && !cliente.dados.dominio)
-    .map((cliente) => ({ url: `${base}/sites/${cliente.slug}/`, lastModified: cliente.publicadoEm ?? cliente.atualizadoEm, changeFrequency: 'weekly', priority: 0.7 }));
+    .map((cliente) => ({ url: `${base}/${cliente.slug}/`, lastModified: cliente.publicadoEm ?? cliente.atualizadoEm, changeFrequency: 'weekly', priority: 0.7 }));
   return [...paginas, ...sites];
 }

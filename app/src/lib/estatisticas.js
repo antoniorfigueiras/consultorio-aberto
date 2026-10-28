@@ -27,6 +27,7 @@ export const ORIGENS = {
   linkedin: 'LinkedIn',
   diretorio: 'Diretório do Consultório Aberto',
   rede: 'Sites de colegas',
+  principal: 'Página principal do Consultório Aberto',
   direto: 'Link direto, QR ou WhatsApp',
   outros: 'Outros sites',
 };
@@ -34,12 +35,16 @@ export const ORIGENS = {
 // "colegas com vagas" não é um contacto: é o paciente a ir ver outros psicólogos
 const TIPOS = new Set(['visita', 'texto', 'rede', ...Object.keys(CONTACTOS)]);
 
-// De onde veio a visita, a partir do domínio e da primeira parte do caminho que o site envia (por exemplo, www.google.com/).
-// "maps": a ligação do perfil no Google Maps, que leva ?de=maps (lib/google.js).
+// As ligações nossas para os sites levam ?de=: o perfil no Google Maps (lib/google.js), o diretório e a rede
+// (componentes/CartaoColega.js) e os fundadores na página principal (lib/fundadores.js)
+const MARCADAS = new Set(['maps', 'diretorio', 'rede', 'principal']);
+
+// De onde veio a visita, a partir do domínio e da primeira parte do caminho que o site envia (por exemplo, www.google.com/),
+// ou do ?de= das nossas ligações
 export function origemDaVisita(de) {
   if (de === 'interno') return null;
   if (!de) return 'direto';
-  if (de === 'maps') return 'maps';
+  if (MARCADAS.has(de)) return de;
   const [dominio, caminho = ''] = String(de).toLowerCase().split('/');
   const nosso = urlPublico() ? new URL(urlPublico()).hostname : 'consultorioaberto.pt';
   if (dominio === nosso || dominio === `www.${nosso}`) return caminho === 'psicologos' ? 'diretorio' : caminho === 'rede' ? 'rede' : 'outros';

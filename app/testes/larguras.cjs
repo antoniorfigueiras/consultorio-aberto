@@ -124,7 +124,7 @@ executar(async () => {
     const { admin, cliente, maria, slugTexto, codigo } = await prepararDados(app);
     const PAGINAS = [
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
-      '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/sites/${maria.slug}/`, `/sites/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
+      '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
       `/painel/${maria.id}`, '/painel/origens',
     ];

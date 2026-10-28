@@ -26,7 +26,7 @@ executar(async () => {
     const sitemap = await r.text();
     verificar('o sitemap.xml existe', r.status === 200 && r.headers.get('content-type').includes('xml'));
     verificar('com a página principal, o diretório e as cidades', [`${BASE}/`, `${BASE}/psicologos`, `${BASE}/psicologos/braga`, `${BASE}/psicologos/porto`, `${BASE}/quanto-cobrar`].every((url) => sitemap.includes(`<loc>${url}</loc>`)));
-    verificar('com os sites sem domínio próprio', sitemap.includes(`<loc>${BASE}/sites/${ana.slug}/</loc>`) && sitemap.includes(`<loc>${BASE}/sites/${bruno.slug}/</loc>`));
+    verificar('com os sites sem domínio próprio', sitemap.includes(`<loc>${BASE}/${ana.slug}/</loc>`) && sitemap.includes(`<loc>${BASE}/${bruno.slug}/</loc>`));
     verificar('sem os sites com domínio (têm sitemap no domínio) nem os por rever', !sitemap.includes(carla.slug) && !sitemap.includes(dora.slug) && !sitemap.includes('/psicologos/faro'));
     verificar('sem o painel nem a app', !sitemap.includes('/painel') && !sitemap.includes('/meu'));
     r = await obter('/robots.txt');
@@ -39,7 +39,7 @@ executar(async () => {
     verificar('o diretório tem endereço canónico, sem os filtros', html.includes(`<link rel="canonical" href="${BASE}/psicologos/braga"/>`));
     verificar('a descrição diz quantos há e quantos têm vagas', html.includes('Psicólogos em Braga: 2 psicólogos, 1 com vagas agora.'));
     const dados = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? '{}');
-    verificar('com a lista para o Google (schema.org)', dados['@type'] === 'ItemList' && dados.itemListElement?.length === 2 && dados.itemListElement[0].item.url.startsWith(`${BASE}/sites/`), JSON.stringify(dados).slice(0, 160));
+    verificar('com a lista para o Google (schema.org)', dados['@type'] === 'ItemList' && dados.itemListElement?.length === 2 && dados.itemListElement[0].item.url === `${BASE}/${ana.slug}/`, JSON.stringify(dados).slice(0, 160));
     html = await texto('/psicologos');
     verificar('a página principal do diretório também', html.includes(`<link rel="canonical" href="${BASE}/psicologos"/>`) && html.includes('3 psicólogos, 2 com vagas agora.'));
     const lista = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? '{}');
@@ -56,11 +56,11 @@ executar(async () => {
     verificar('mais leves do que a JPG', fs.statSync(webp(860)).size < fs.statSync(path.join(pasta, fotoJpg)).size);
     const indice = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
     verificar('o site escolhe a fotografia pela largura do ecrã', indice.includes(`<picture><source type="image/webp" srcset="${fotoJpg.replace('.jpg', '-480.webp')} 480w, ${fotoJpg.replace('.jpg', '-860.webp')} 860w"`) && indice.includes('fetchpriority="high"'));
-    verificar('a JPG continua lá, para os browsers antigos e a partilha dos links', indice.includes(`<img src="${fotoJpg}"`) && indice.includes(`og:image" content="${BASE}/sites/${ana.slug}/${fotoJpg}"`));
+    verificar('a JPG continua lá, para os browsers antigos e a partilha dos links', indice.includes(`<img src="${fotoJpg}"`) && indice.includes(`og:image" content="${BASE}/${ana.slug}/${fotoJpg}"`));
     html = await texto('/exemplo');
     verificar('a pré-visualização (sem os ficheiros WebP) usa só a imagem', !html.includes('<picture>'));
-    r = await obter(`/sites/${ana.slug}/${fotoJpg.replace('.jpg', '-480.webp')}`);
-    verificar('/sites/ serve o WebP', r.status === 200 && r.headers.get('content-type') === 'image/webp');
+    r = await obter(`/${ana.slug}/${fotoJpg.replace('.jpg', '-480.webp')}`);
+    verificar('o site serve o WebP', r.status === 200 && r.headers.get('content-type') === 'image/webp');
 
     // ---------- Termos do serviço e acordo de dados ----------
     html = await texto('/termos');

@@ -2,7 +2,7 @@ import { lerDeTodos, lerDoCliente, listarClientes } from './bd';
 import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { configPrincipal, escapar } from './modelo';
 import { paraCentimos } from './pagamentos';
-import { urlDoSite } from './rede';
+import { ligacaoComOrigem, urlDoSite } from './rede';
 
 // Os primeiros psicólogos («fundadores»): um preço combinado contigo e, se autorizarem, o nome, a fotografia,
 // uma frase deles e a ligação para o site na página principal. A autorização pode ser retirada na app.
@@ -79,7 +79,7 @@ export function fundadoresHtml(lista = fundadoresNaPagina()) {
               ${foto}
               <span class="fundador__nome"><strong>${escapar(nome)}</strong><span>${escapar([titulo, cidade].filter(Boolean).join(' · '))}</span></span>
             </figcaption>
-            <a class="fundador__site" href="${escapar(urlDoSite(cliente))}">Ver o site<span class="escondido"> de ${escapar(nome)}</span></a>
+            <a class="fundador__site" href="${escapar(ligacaoComOrigem(urlDoSite(cliente), 'principal'))}">Ver o site<span class="escondido"> de ${escapar(nome)}</span></a>
           </figure>
         </li>`;
   });

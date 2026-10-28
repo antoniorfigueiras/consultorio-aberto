@@ -65,7 +65,8 @@ export async function clienteDaSessao() {
   const [quem, id, expira, marca, assinatura] = partes;
   if (quem !== 'cliente' || Number(expira) < Date.now() / 1000) return null;
   if (!iguais(assinatura, assinar(`${quem}.${id}.${expira}.${marca}`))) return null;
-  if (marca !== marcaDoToken(id)) return null;
+  // Quem entrou por um link pedido por email sem nunca ter recebido um link do painel não tem marca ("null")
+  if (marca !== String(marcaDoToken(id))) return null;
   return obterCliente(id);
 }
 

@@ -22,7 +22,8 @@ Abre http://localhost:3000.
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos (ver abaixo) |
-| `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
+| `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
+| `/<endereço>/` | O site de um cliente sem domínio próprio, por exemplo `consultorioaberto.pt/joana-silva/`. Os endereços antigos, `/sites/<endereço>/`, levam para aqui. Os endereços das páginas da app estão reservados (`src/lib/enderecos.js`) |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
 | `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`), por área e pela língua das consultas. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
 | `/termos` e `/acordo-dados` | Termos do serviço e acordo de tratamento de dados (artigo 28.º do RGPD). Mostram o aviso "Rascunho" até mudares `termosRevistos` em `config.json` |
@@ -36,7 +37,8 @@ Abre http://localhost:3000.
 - Sem vagas, o botão principal passa a "Lista de espera" (WhatsApp). Se o psicólogo estiver na rede, aparece também "Colegas com vagas".
 - A página da rede é calculada a cada visita. Mostra colegas publicados, na rede, com vagas, da mesma cidade ou com consultas online, ordenados pelas áreas e pelo público em comum.
 - Quando o psicólogo muda as vagas na app, o site dele é publicado de novo, sozinho.
-- No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior.
+- No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior e termina as sessões abertas com ele.
+- Com o envio de emails ligado (`EMAIL_SMTP_HOST` e `EMAIL_REMETENTE` no `.env.local`, ver `producao/LEIA-ME.md`, passo 9), o ecrã de entrada da app tem "Não tens o link?": o psicólogo escreve o email que deu e recebe um link que vale 30 minutos. Esse link não desativa o do painel nem termina sessões. A resposta é sempre a mesma, exista ou não o email, e há limites: 5 pedidos por quarto de hora em cada IP e 3 emails por hora para o mesmo endereço.
 
 O aviso "ExperimentalWarning: SQLite" no terminal é normal: a base de dados usa o SQLite que vem com o Node.
 
@@ -122,7 +124,9 @@ Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no te
 1. **O psicólogo preenche `/comecar`.** Os dados e a fotografia ficam guardados como "Por rever".
 2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço.
 3. **Pré-visualizar** mostra o site com a última versão guardada.
-4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Vês o resultado em `/sites/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/sites/<endereço>/` passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
+4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Vês o resultado em `/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/<endereço>/` (e o antigo `/sites/<endereço>/`) passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
+
+Os sites publicados antes da mudança para `/<endereço>/` continuam a abrir pelo endereço antigo. Para atualizar os endereços dentro deles (o QR do cartão de contacto, a pré-visualização dos links), carrega em "Voltar a publicar todos os sites", no painel.
 
 A fotografia de um cliente só fica pública depois de o site ser publicado. Quando chega, é endireitada, reduzida a 1200 px e gravada em JPG sem metadados, incluindo as coordenadas GPS que os telemóveis juntam às fotografias. O original não fica guardado.
 

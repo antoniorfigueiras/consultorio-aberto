@@ -14,7 +14,7 @@ function Lista({ titulo, psicologos }) {
       <h2 className="diretorio__titulo">{titulo}</h2>
       <ul className="colegas">
         {psicologos.map((cliente) => (
-          <CartaoColega key={cliente.id} cliente={cliente} Titulo="h3" />
+          <CartaoColega key={cliente.id} cliente={cliente} de="diretorio" Titulo="h3" />
         ))}
       </ul>
     </>

@@ -2,9 +2,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
+import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 6;
+const ESQUEMA = 7;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -62,6 +63,12 @@ function bd() {
       codigo TEXT PRIMARY KEY,
       cliente_id INTEGER NOT NULL UNIQUE,
       criado_em TEXT NOT NULL
+    );
+    -- Links de acesso pedidos por email (app/api/meu/link): o resumo (hash) de cada um e até quando vale
+    CREATE TABLE IF NOT EXISTS links_email (
+      hash TEXT PRIMARY KEY,
+      cliente_id INTEGER NOT NULL,
+      expira INTEGER NOT NULL
     );
     -- Visitas às páginas do Consultório Aberto para psicólogos, por dia e por origem (lib/origens.js). Nada sobre quem visita.
     CREATE TABLE IF NOT EXISTS visitas_principal (
@@ -131,7 +138,9 @@ export function obterClientePorSlug(slug) {
   return paraCliente(bd().prepare('SELECT * FROM clientes WHERE slug = ?').get(String(slug)));
 }
 
+// Os endereços das páginas da app nunca estão disponíveis: o site do cliente vive em consultorioaberto.pt/<endereço>/
 export function slugDisponivel(slug, ignorarId = 0) {
+  if (ENDERECOS_RESERVADOS.has(slug)) return false;
   return !bd().prepare('SELECT 1 FROM clientes WHERE slug = ? AND id <> ?').get(slug, Number(ignorarId));
 }
 
@@ -190,6 +199,28 @@ export function obterClientePorToken(hash) {
 
 export function marcaDoToken(id) {
   return bd().prepare('SELECT token_hash FROM clientes WHERE id = ?').get(Number(id))?.token_hash?.slice(0, 12) ?? null;
+}
+
+// ---------- Links de acesso pedidos por email (app/api/meu/link) ----------
+
+// O cliente com este email (o mais recente, se houver mais do que um). O exemplo não conta.
+export const clientePorEmail = (email) =>
+  paraCliente(
+    bd()
+      .prepare("SELECT * FROM clientes WHERE estado <> 'exemplo' AND lower(trim(json_extract(dados, '$.email'))) = ? ORDER BY atualizado_em DESC LIMIT 1")
+      .get(String(email).trim().toLowerCase()),
+  );
+
+// Guarda só o resumo (hash) do link, e esquece os que já passaram do prazo
+export function guardarLinkDeEmail(clienteId, hash, expira) {
+  bd().prepare('DELETE FROM links_email WHERE expira < ?').run(Date.now());
+  bd().prepare('INSERT INTO links_email (hash, cliente_id, expira) VALUES (?, ?, ?)').run(hash, Number(clienteId), expira);
+}
+
+// O cliente de um link pedido por email que ainda está dentro do prazo, ou null
+export function clientePorLinkDeEmail(hash) {
+  const linha = bd().prepare('SELECT cliente_id FROM links_email WHERE hash = ? AND expira > ?').get(String(hash), Date.now());
+  return linha ? obterCliente(linha.cliente_id) : null;
 }
 
 // ---------- Aparelhos onde ativaste as notificações do painel (Web Push) ----------
@@ -360,13 +391,14 @@ export function pagamentosPorCliente() {
 
 // ---------- Apagar um cliente ----------
 
-// Apaga o cliente e tudo o que é dele na base de dados: notificações, estatísticas, pagamentos e o link de convite.
+// Apaga o cliente e tudo o que é dele na base de dados: notificações, estatísticas, pagamentos, o link de convite
+// e os links de acesso pedidos por email.
 // Quem ele convidou deixa de ter convite. Os ficheiros (site publicado, fotografias) apagam-se à parte (api/clientes/[id], DELETE).
 export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites', 'links_email']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
     ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));

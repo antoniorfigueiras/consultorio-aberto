@@ -1,5 +1,6 @@
 import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
 import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
+import { ENDERECOS_RESERVADOS } from '@/lib/enderecos';
 import { apagarFotografias } from '@/lib/fotografias';
 import { profissoes } from '@/lib/modelo';
 import { retirarSite } from '@/lib/publicar';
@@ -20,6 +21,8 @@ export async function PUT(pedido, { params }) {
   const slug = String(corpo.slug ?? '').trim();
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {
     erros.slug = 'Usa só letras minúsculas sem acentos, algarismos e hífenes.';
+  } else if (ENDERECOS_RESERVADOS.has(slug)) {
+    erros.slug = 'Este endereço é de uma página do Consultório Aberto. Escolhe outro, por exemplo com o apelido.';
   } else if (!slugDisponivel(slug, cliente.id)) {
     erros.slug = 'Já existe outro cliente com este endereço.';
   }

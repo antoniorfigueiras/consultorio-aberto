@@ -1,8 +1,10 @@
 import EntrarComLink from '@/componentes/EntrarComLink';
 import MeuConsultorio from '@/componentes/MeuConsultorio';
+import PedirLinkPorEmail from '@/componentes/PedirLinkPorEmail';
 import { urlPublico } from '@/lib/caminhos';
 import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/convites';
 import { horariosFuturos } from '@/lib/disponibilidade';
+import { emailConfigurado } from '@/lib/email';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
@@ -15,11 +17,11 @@ import { origemDoPedido } from '@/lib/vistas';
 
 export const metadata = { title: 'O meu consultório' };
 
-// O que /meu/entrar responde quando não deixa entrar
-const ERROS = {
-  link: 'Este link já não é válido. Pede-nos um novo por mensagem.',
+// O que /meu/entrar responde quando não deixa entrar. Com o envio de emails ligado, o link novo pede-se aqui mesmo.
+const erros = (comEmail) => ({
+  link: comEmail ? 'Este link já não é válido. Pede um novo aqui em baixo, ou por mensagem.' : 'Este link já não é válido. Pede-nos um novo por mensagem.',
   limite: 'Houve muitas tentativas seguidas. Espera um quarto de hora e abre o link outra vez.',
-};
+});
 
 // Passados estes dias sem mudar nem confirmar as vagas, a app pergunta se continuam certas
 const DIAS_PARA_CONFIRMAR_VAGAS = 30;
@@ -29,12 +31,14 @@ export default async function Meu({ searchParams }) {
   const cliente = await clienteDaSessao();
 
   if (!cliente) {
+    const comEmail = emailConfigurado();
     return (
       <main className="contentor contentor--estreito meu-entrada">
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
         <h1 className="titulo-pagina">O meu consultório</h1>
-        <p className="intro">{ERROS[erro] ?? 'Para entrares, abre o link que te enviámos por mensagem.'}</p>
+        <p className="intro">{erros(comEmail)[erro] ?? 'Para entrares, abre o link que te enviámos por mensagem.'}</p>
         <EntrarComLink />
+        {comEmail && <PedirLinkPorEmail />}
       </main>
     );
   }

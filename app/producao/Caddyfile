@@ -29,7 +29,7 @@
 	}
 }
 
-# A app: página principal, assistente, painel, app dos clientes e sites sem domínio próprio (/sites/<endereço>/)
+# A app: página principal, assistente, painel, app dos clientes e sites sem domínio próprio (/<endereço>/)
 consultorioaberto.pt {
 	import seguranca
 	encode zstd gzip

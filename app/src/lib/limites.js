@@ -10,15 +10,18 @@ export function ipDoPedido(pedido) {
 }
 
 // Conta mais um pedido. Passado o máximo dentro da janela, devolve quantos segundos faltam para ela acabar (senão, 0).
-export function excedeLimite(nome, pedido, maximo, segundos) {
+export const excedeLimite = (nome, pedido, maximo, segundos) => excedeLimitePorChave(nome, ipDoPedido(pedido), maximo, segundos);
+
+// O mesmo, contado por outra coisa que não o IP (por exemplo, o email para onde se envia um link)
+export function excedeLimitePorChave(nome, chave, maximo, segundos) {
   const agora = Date.now();
   esquecerAntigas(agora);
 
-  const chave = `${nome} ${ipDoPedido(pedido)}`;
-  let contagem = contagens.get(chave);
+  const completa = `${nome} ${chave}`;
+  let contagem = contagens.get(completa);
   if (!contagem || contagem.fim <= agora) {
     contagem = { pedidos: 0, fim: agora + segundos * 1000 };
-    contagens.set(chave, contagem);
+    contagens.set(completa, contagem);
   }
   contagem.pedidos++;
   return contagem.pedidos > maximo ? Math.ceil((contagem.fim - agora) / 1000) : 0;

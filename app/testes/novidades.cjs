@@ -49,8 +49,8 @@ executar(async () => {
     verificar('com a fotografia', vcf.includes('PHOTO;ENCODING=b;TYPE=JPEG:'));
     verificar('linhas com 75 bytes no máximo', linhas.every((linha) => Buffer.byteLength(linha) <= 75));
     verificar('o site tem a ligação para guardar', html.includes('href="contacto.vcf" data-contacto="guardar">Guardar nos contactos</a>'));
-    let r = await obter(`/sites/${joana.slug}/contacto.vcf`);
-    verificar('/sites/ serve o contacto como vCard', r.status === 200 && r.headers.get('content-type') === 'text/vcard; charset=utf-8');
+    let r = await obter(`/${joana.slug}/contacto.vcf`);
+    verificar('o site serve o contacto como vCard', r.status === 200 && r.headers.get('content-type') === 'text/vcard; charset=utf-8');
     r = await obter('/exemplo/contacto.vcf');
     verificar('o exemplo também tem contacto', r.status === 200 && (await r.text()).includes('FN:Inês Exemplo'));
 
