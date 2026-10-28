@@ -15,18 +15,48 @@ export default function Campo({ nome, valorInicial = '', erro }) {
     'aria-describedby': descricao,
   };
   const multilinha = campo.multilinha || campo.lista || campo.paragrafos;
+  const opcional = !campo.obrigatorio && <span className="campo__opcional"> (opcional)</span>;
+  const ajuda = campo.ajuda && (
+    <p className="campo__ajuda" id={idAjuda}>
+      {campo.ajuda}
+    </p>
+  );
+  const mensagemErro = erro && (
+    <p className="campo__erro" id={idErro}>
+      {erro}
+    </p>
+  );
+
+  // Várias caixas (por exemplo, as línguas). Sem nenhuma marcada, fica o português.
+  if (campo.escolhas) {
+    const marcadas = Array.isArray(valorInicial) && valorInicial.length ? valorInicial : [campo.escolhas[0]];
+    return (
+      <fieldset className="campo campo--escolhas" aria-describedby={descricao}>
+        <legend>
+          {campo.rotulo}
+          {opcional}
+        </legend>
+        {ajuda}
+        <div className="escolhas">
+          {campo.escolhas.map((opcao) => (
+            <label key={opcao} className="escolha">
+              <input type="checkbox" name={nome} value={opcao} defaultChecked={marcadas.includes(opcao)} />
+              {opcao}
+            </label>
+          ))}
+        </div>
+        {mensagemErro}
+      </fieldset>
+    );
+  }
 
   return (
     <div className="campo">
       <label htmlFor={id}>
         {campo.rotulo}
-        {!campo.obrigatorio && <span className="campo__opcional"> (opcional)</span>}
+        {opcional}
       </label>
-      {campo.ajuda && (
-        <p className="campo__ajuda" id={idAjuda}>
-          {campo.ajuda}
-        </p>
-      )}
+      {ajuda}
       {campo.opcoes ? (
         <select {...comum} defaultValue={valorInicial || campo.opcoes[0].valor}>
           {campo.opcoes.map((opcao) => (
@@ -40,11 +70,7 @@ export default function Campo({ nome, valorInicial = '', erro }) {
       ) : (
         <input {...comum} type={campo.tipo ?? 'text'} autoComplete={campo.autocomplete} />
       )}
-      {erro && (
-        <p className="campo__erro" id={idErro}>
-          {erro}
-        </p>
-      )}
+      {mensagemErro}
     </div>
   );
 }

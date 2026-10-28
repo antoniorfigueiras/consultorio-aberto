@@ -1,6 +1,6 @@
 import Cabecalho from '@/componentes/Cabecalho';
 import Diretorio from '@/componentes/Diretorio';
-import { areas, cidades, comArea, noDiretorio, online } from '@/lib/diretorio';
+import { areas, cidades, comArea, comLingua, linguas, noDiretorio, online } from '@/lib/diretorio';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
 
 // Diretório público, para pacientes: todos os psicólogos publicados que não pediram para sair
 export default async function Psicologos({ searchParams }) {
-  const { area = '' } = await searchParams;
+  const { area = '', lingua = '' } = await searchParams;
   const todos = noDiretorio();
 
   return (
@@ -20,11 +20,13 @@ export default async function Psicologos({ searchParams }) {
         <h1 className="titulo-pagina">Encontrar um psicólogo</h1>
         <p className="intro">Psicólogos com as vagas atualizadas por eles. Escolha pela cidade ou pela área, veja o site e marque diretamente.</p>
         <Diretorio
-          psicologos={comArea(todos, area)}
+          psicologos={comLingua(comArea(todos, area), lingua)}
           cidades={cidades(todos)}
           temOnline={online(todos).length > 0}
           areas={areas(todos)}
           area={area}
+          linguas={linguas(todos)}
+          lingua={lingua}
           atual=""
           caminho="/psicologos"
         />

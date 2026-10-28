@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Campo from './Campo';
-import { GRUPOS_EDITOR, paraTexto } from '@/lib/campos';
+import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
 const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
@@ -31,8 +31,7 @@ export default function EditorCliente({ cliente: inicial, profissoes }) {
 
   async function guardar() {
     const formulario = document.getElementById('editor-cliente');
-    const dados = new FormData(formulario);
-    const corpo = Object.fromEntries([...NOMES, 'slug', 'profissao'].map((nome) => [nome, dados.get(nome) ?? '']));
+    const corpo = valoresDoFormulario(new FormData(formulario), [...NOMES, 'slug', 'profissao']);
     const resultado = await pedir(`/api/clientes/${cliente.id}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },

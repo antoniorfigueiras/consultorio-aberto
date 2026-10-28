@@ -1,3 +1,4 @@
+import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
 import { urlDoSite } from '@/lib/rede';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
@@ -8,11 +9,15 @@ const ondeAtende = (dados) => {
   return dados.cidade || 'Online';
 };
 
+const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
+
 // Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e no diretório (/psicologos)
 export default function CartaoColega({ cliente, Titulo = 'h2' }) {
   const { dados } = cliente;
   const vagas = VAGAS[dados.vagas] ? dados.vagas : 'sim';
   const consulta = [dados.duracao && `Consultas de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
+  const linguas = outrasLinguas(dados);
+  const [proximo] = vagas === 'nao' ? [] : horariosFuturos(dados.horariosLivres);
 
   return (
     <li className="colega">
@@ -24,7 +29,13 @@ export default function CartaoColega({ cliente, Titulo = 'h2' }) {
         {dados.titulo} · {ondeAtende(dados)}
       </p>
       {consulta && <p className="colega__titulo">{consulta}</p>}
+      {linguas.length > 0 && <p className="colega__titulo">Também em {new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(linguas)}</p>}
       {dados.areas?.length > 0 && <p className="colega__areas">{dados.areas.slice(0, 4).join(' · ')}</p>}
+      {proximo && (
+        <p className="colega__horario">
+          Próximo horário livre: {diaPorExtenso(proximo.dia)}, às {proximo.hora}
+        </p>
+      )}
       <a className="botao botao--tinta botao--pequeno" href={urlDoSite(cliente)}>
         Ver o site
       </a>

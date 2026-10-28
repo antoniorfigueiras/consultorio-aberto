@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
 import Diretorio from '@/componentes/Diretorio';
-import { areas, cidades, comArea, daCidade, noDiretorio, online } from '@/lib/diretorio';
+import { areas, cidades, comArea, comLingua, daCidade, linguas, noDiretorio, online } from '@/lib/diretorio';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
 export default async function PsicologosEm({ params, searchParams }) {
   const { cidade: slug } = await params;
-  const { area = '' } = await searchParams;
+  const { area = '', lingua = '' } = await searchParams;
   const pagina = paginaDe(slug);
   if (!pagina) notFound();
 
@@ -42,12 +42,14 @@ export default async function PsicologosEm({ params, searchParams }) {
         <h1 className="titulo-pagina">{titulo(pagina)}</h1>
         <p className="intro">Com as vagas atualizadas por eles. Escolha pela área, veja o site e marque diretamente.</p>
         <Diretorio
-          psicologos={comArea(pagina.aqui, area)}
-          maisOnline={comArea(pagina.maisOnline, area)}
+          psicologos={comLingua(comArea(pagina.aqui, area), lingua)}
+          maisOnline={comLingua(comArea(pagina.maisOnline, area), lingua)}
           cidades={cidades(pagina.todos)}
           temOnline={online(pagina.todos).length > 0}
           areas={areas([...pagina.aqui, ...pagina.maisOnline])}
           area={area}
+          linguas={linguas([...pagina.aqui, ...pagina.maisOnline])}
+          lingua={lingua}
           atual={slug}
           caminho={`/psicologos/${slug}`}
         />

@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import AvisoNoSite from './AvisoNoSite';
+import EstatisticasSite from './EstatisticasSite';
+import HorariosLivres from './HorariosLivres';
 import ImagemParaPartilhar from './ImagemParaPartilhar';
+import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
+import { pedirMeu } from './pedirMeu';
 
 const OPCOES_VAGAS = [
   { valor: 'sim', nome: 'Aceito novos pacientes', ajuda: 'O teu site mostra que tens vagas.' },
@@ -12,10 +17,27 @@ const OPCOES_VAGAS = [
 const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-// A app do profissional no telemóvel (PWA): mudar as vagas e a rede num toque.
-// pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js)
-export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda, partilha, pecas }) {
+/**
+ * A app do profissional no telemóvel (PWA): as estatísticas do site, as vagas, os horários livres, o aviso, os textos…
+ * pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js). estatisticas: lib/estatisticas.js (null sem site publicado).
+ */
+export default function MeuConsultorio({
+  inicial,
+  vagasPorConfirmar,
+  publicado,
+  linkSite,
+  linkAjuda,
+  partilha,
+  pecas,
+  estatisticas,
+  horariosLivres,
+  opcoesOnde,
+  aviso,
+  totalTextos,
+  chavePublica,
+}) {
   const [estado, setEstado] = useState(inicial);
+  const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   const [instalar, setInstalar] = useState(null);
@@ -36,29 +58,19 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
   async function guardar(mudanca) {
     setOcupado(true);
     setMensagem(null);
-    try {
-      const resposta = await fetch('/api/meu', {
-        method: 'PATCH',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(mudanca),
-      });
-      const resultado = await resposta.json();
-      if (resposta.status === 401) {
-        setMensagem({ tipo: 'erro', texto: 'A tua sessão terminou. Abre outra vez o link que te enviámos.' });
-      } else if (resultado.ok) {
-        setEstado((atual) => ({
-          ...atual,
-          vagas: resultado.vagas,
-          rede: resultado.rede,
-          diretorio: resultado.diretorio,
-          vagasAtualizadoEm: resultado.vagasAtualizadoEm,
-        }));
-        setMensagem({ tipo: 'ok', texto: publicado ? 'Guardado. O teu site já mostra isto.' : 'Guardado. Vai aparecer quando o teu site for publicado.' });
-      } else {
-        setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
-      }
-    } catch {
-      setMensagem({ tipo: 'erro', texto: 'Sem ligação. Tenta outra vez.' });
+    const resultado = await pedirMeu(mudanca);
+    if (resultado.ok) {
+      setEstado((atual) => ({
+        ...atual,
+        vagas: resultado.vagas,
+        rede: resultado.rede,
+        diretorio: resultado.diretorio,
+        vagasAtualizadoEm: resultado.vagasAtualizadoEm,
+      }));
+      if (mudanca.vagas) setPorConfirmar(false);
+      setMensagem({ tipo: 'ok', texto: publicado ? 'Guardado. O teu site já mostra isto.' : 'Guardado. Vai aparecer quando o teu site for publicado.' });
+    } else {
+      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
     }
     setOcupado(false);
   }
@@ -77,9 +89,29 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Olá, {primeiroNome}</h1>
         <p className="intro">Muda aqui as tuas vagas e o teu site. Atualiza-se sozinho.</p>
+        <div className="acoes meu__acoes">
+          <a className="botao botao--tinta" href="/meu/site">
+            Editar o meu site
+          </a>
+          {linkSite && (
+            <a className="botao botao--contorno" href={linkSite} target="_blank" rel="noopener">
+              Ver o meu site
+            </a>
+          )}
+        </div>
+
+        {estatisticas && <EstatisticasSite resumo={estatisticas} />}
 
         <section className="grupo" aria-labelledby="t-vagas">
           <h2 id="t-vagas">As tuas vagas</h2>
+          {porConfirmar && (
+            <div className="nota-app vagas-confirmar">
+              <p>Há algum tempo que não mudas as vagas. Continuam certas? Os pacientes e o diretório confiam nelas.</p>
+              <button type="button" className="botao botao--contorno botao--pequeno" disabled={ocupado} onClick={() => guardar({ vagas: estado.vagas })}>
+                Sim, continuam certas
+              </button>
+            </div>
+          )}
           <div className="opcoes-vagas" role="group" aria-labelledby="t-vagas">
             {OPCOES_VAGAS.map((opcao) => (
               <button
@@ -99,6 +131,29 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
             ))}
           </div>
           {estado.vagasAtualizadoEm && <p className="campo__ajuda">Mudado a {dataPorExtenso(estado.vagasAtualizadoEm)}.</p>}
+          {mensagem && (
+            <p className={`aviso aviso--${mensagem.tipo}`} role="status">
+              {mensagem.texto}
+            </p>
+          )}
+        </section>
+
+        <HorariosLivres inicial={horariosLivres} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} />
+
+        <AvisoNoSite inicial={aviso} publicado={publicado} />
+
+        <section className="grupo" aria-labelledby="t-textos">
+          <h2 id="t-textos">Textos</h2>
+          <p className="campo__ajuda">
+            {totalTextos === 0
+              ? 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.'
+              : `Tens ${totalTextos === 1 ? '1 texto' : `${totalTextos} textos`} no site. Cada um ajuda-te a aparecer no Google.`}
+          </p>
+          <div className="acoes">
+            <a className="botao botao--contorno botao--pequeno" href="/meu/textos">
+              {totalTextos === 0 ? 'Escrever o primeiro texto' : 'Os meus textos'}
+            </a>
+          </div>
         </section>
 
         <section className="grupo" aria-labelledby="t-rede">
@@ -155,21 +210,9 @@ export default function MeuConsultorio({ inicial, publicado, linkSite, linkAjuda
           </ul>
         </section>
 
-        {mensagem && (
-          <p className={`aviso aviso--${mensagem.tipo}`} role="status">
-            {mensagem.texto}
-          </p>
-        )}
+        <NotificacoesNoTelemovel chavePublica={chavePublica} app="meu" />
 
         <div className="acoes">
-          <a className="botao botao--tinta" href="/meu/site">
-            Editar o meu site
-          </a>
-          {linkSite && (
-            <a className="botao botao--contorno" href={linkSite} target="_blank" rel="noopener">
-              Ver o meu site
-            </a>
-          )}
           <a className="botao botao--contorno" href={linkAjuda}>
             Pedir ajuda
           </a>

@@ -1,13 +1,6 @@
 import { apagarSubscricao, guardarSubscricao } from '@/lib/bd';
+import { subscricaoValida } from '@/lib/notificacoes';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
-
-// A subscrição vem do browser (pushManager.subscribe): o endereço do serviço de notificações e as duas chaves
-const subscricaoValida = (corpo) =>
-  typeof corpo?.endpoint === 'string' &&
-  corpo.endpoint.length <= 1000 &&
-  /^https:\/\/\S+$/.test(corpo.endpoint) &&
-  typeof corpo.keys?.p256dh === 'string' &&
-  typeof corpo.keys?.auth === 'string';
 
 // Ativar as notificações neste aparelho
 export async function POST(pedido) {

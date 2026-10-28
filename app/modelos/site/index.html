@@ -29,22 +29,29 @@
       <a href="#ajuda">Como posso ajudar</a>
       <a href="#consultas">Consultas</a>
       <a href="#sobre">Sobre mim</a>
+      {{{navTextosHtml}}}
       <a href="#contactos">Contactos</a>
     </nav>
-    <a class="botao botao--acento topo__marcar" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+    <a class="botao botao--acento topo__marcar" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
   </div>
 </header>
 
 <main id="conteudo">
+  {{{avisoHtml}}}
+
   <section class="heroi" id="inicio">
     <div class="contentor heroi__grelha">
       <div>
         <p class="etiqueta">{{titulo}}</p>
         <h1>{{frase}}</h1>
         <p class="heroi__sub">{{apresentacao}}</p>
-        {{{vagasHtml}}}
+        {{{linguasHtml}}}
+        <div class="heroi__estado">
+          {{{vagasHtml}}}
+          {{{verHorariosHtml}}}
+        </div>
         <div class="botoes">
-          <a class="botao botao--acento" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+          <a class="botao botao--acento" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
           {{{botaoSecundarioHtml}}}
         </div>
         {{{selosHtml}}}
@@ -55,6 +62,8 @@
 
   <!-- As secções alternam de fundo sozinhas (estilos.css), mesmo quando alguma não aparece -->
   <div class="seccoes">
+    {{{horariosHtml}}}
+
     {{{paraQuemHtml}}}
 
     <section class="seccao" id="ajuda" aria-labelledby="t-ajuda">
@@ -91,6 +100,8 @@
       </div>
     </section>
 
+    {{{textosHtml}}}
+
     {{{perguntasHtml}}}
   </div>
 
@@ -99,6 +110,7 @@
       <div>
         <h2 id="t-contactos">{{tituloContactos}}</h2>
         <p class="contactos__sub">{{notaContactos}}</p>
+        {{{avisoContactosHtml}}}
         <div class="botoes">
           {{{botoesContactosHtml}}}
         </div>
@@ -107,11 +119,15 @@
         {{{moradaHtml}}}
         <div>
           <dt>Telefone</dt>
-          <dd><a href="{{telLink}}">{{telefone}}</a></dd>
+          <dd><a href="{{telLink}}" data-contacto="telefone">{{telefone}}</a></dd>
         </div>
         <div>
           <dt>Email</dt>
-          <dd><a href="mailto:{{email}}">{{email}}</a></dd>
+          <dd><a href="mailto:{{email}}" data-contacto="email">{{email}}</a></dd>
+        </div>
+        <div>
+          <dt>No telemóvel</dt>
+          <dd><a class="ligacao-guardar" href="{{linkContacto}}" data-contacto="guardar">Guardar nos contactos</a></dd>
         </div>
       </dl>
     </div>
@@ -131,7 +147,8 @@
 </footer>
 
 <div class="barra-movel">
-  <a class="botao botao--acento" href="{{botaoPrincipalLink}}">{{botaoPrincipalTexto}}</a>
+  <a class="botao botao--acento" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
 </div>
+{{{scriptHtml}}}
 </body>
 </html>

@@ -2,7 +2,31 @@
 
 import { useEffect, useState } from 'react';
 
-const ESCOPO = '/painel/';
+// As duas apps com notificações: o painel (para ti) e "O meu consultório" (para os clientes)
+const APPS = {
+  painel: {
+    escopo: '/painel/',
+    trabalhador: '/painel/sw.js',
+    api: '/api/notificacoes',
+    entrar: '/painel/entrar',
+    titulo: 'No telemóvel',
+    inativa: 'Instala o painel como app e recebe uma notificação sempre que chega um pedido.',
+    ativa: 'Notificações ativas neste aparelho. Recebes uma por cada pedido novo.',
+    nome: 'o painel',
+    instalar: true,
+  },
+  meu: {
+    escopo: '/meu/',
+    trabalhador: '/meu/sw.js',
+    api: '/api/meu/notificacoes',
+    entrar: '/meu/',
+    titulo: 'Notificações',
+    inativa: 'Recebe à segunda-feira o resumo da semana do teu site, com um lembrete quando as vagas ou os horários livres precisarem de ti.',
+    ativa: 'Notificações ativas neste aparelho. O resumo da semana chega à segunda-feira de manhã.',
+    nome: 'a app',
+    instalar: false,
+  },
+};
 
 // A chave pública VAPID vem em base64url; o browser quer os bytes
 const paraBytes = (base64url) => {
@@ -10,9 +34,9 @@ const paraBytes = (base64url) => {
   return Uint8Array.from(atob(base64), (letra) => letra.charCodeAt(0));
 };
 
-// O painel pode estar aberto em /painel, fora do âmbito /painel/: por isso espera pelo registo, e não por serviceWorker.ready
-async function registoAtivo() {
-  const registo = await navigator.serviceWorker.register('/painel/sw.js', { scope: ESCOPO });
+// A app pode estar aberta fora do âmbito (por exemplo, /painel em vez de /painel/): por isso espera pelo registo, e não por serviceWorker.ready
+async function registoAtivo(config) {
+  const registo = await navigator.serviceWorker.register(config.trabalhador, { scope: config.escopo });
   const trabalhador = registo.installing || registo.waiting;
   if (!registo.active && trabalhador) {
     await new Promise((resolver) =>
@@ -22,8 +46,9 @@ async function registoAtivo() {
   return registo;
 }
 
-// Instalar o painel como app e receber uma notificação por cada pedido novo
-export default function PainelNoTelemovel({ chavePublica }) {
+// Ativar, testar e desativar as notificações num aparelho. No painel, também instalar como app.
+export default function NotificacoesNoTelemovel({ chavePublica, app = 'painel' }) {
+  const config = APPS[app];
   const [aparelho, setAparelho] = useState(null);
   const [ativa, setAtiva] = useState(false);
   const [instalar, setInstalar] = useState(null);
@@ -41,24 +66,25 @@ export default function PainelNoTelemovel({ chavePublica }) {
     });
 
     if ('serviceWorker' in navigator) {
-      registoAtivo()
+      registoAtivo(config)
         .then((registo) => registo.pushManager?.getSubscription())
         .then((subscricao) => setAtiva(Boolean(subscricao)))
         .catch(() => {});
     }
 
+    if (!config.instalar) return undefined;
     const quandoPuder = (evento) => {
       evento.preventDefault();
       setInstalar(evento);
     };
     window.addEventListener('beforeinstallprompt', quandoPuder);
     return () => window.removeEventListener('beforeinstallprompt', quandoPuder);
-  }, []);
+  }, [config]);
 
   async function pedir(url, opcoes) {
     const resposta = await fetch(url, opcoes);
     if (resposta.status === 401) {
-      window.location.href = '/painel/entrar';
+      window.location.href = config.entrar;
       return null;
     }
     return resposta.json();
@@ -71,9 +97,9 @@ export default function PainelNoTelemovel({ chavePublica }) {
       const permissao = await Notification.requestPermission();
       setAparelho((atual) => ({ ...atual, permissao }));
       if (permissao !== 'granted') return;
-      const registo = await registoAtivo();
+      const registo = await registoAtivo(config);
       const subscricao = await registo.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: paraBytes(chavePublica) });
-      const resultado = await pedir('/api/notificacoes', {
+      const resultado = await pedir(config.api, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(subscricao),
@@ -95,10 +121,10 @@ export default function PainelNoTelemovel({ chavePublica }) {
     setOcupado(true);
     setMensagem(null);
     try {
-      const registo = await navigator.serviceWorker.getRegistration(ESCOPO);
+      const registo = await navigator.serviceWorker.getRegistration(config.escopo);
       const subscricao = await registo?.pushManager.getSubscription();
       if (subscricao) {
-        await pedir('/api/notificacoes', {
+        await pedir(config.api, {
           method: 'DELETE',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ endpoint: subscricao.endpoint }),
@@ -118,7 +144,7 @@ export default function PainelNoTelemovel({ chavePublica }) {
     setOcupado(true);
     setMensagem(null);
     try {
-      const resultado = await pedir('/api/notificacoes/teste', { method: 'POST' });
+      const resultado = await pedir(`${config.api}/teste`, { method: 'POST' });
       if (resultado) setMensagem(resultado.ok ? { tipo: 'ok', texto: 'Enviada. Deve chegar dentro de segundos.' } : { tipo: 'erro', texto: resultado.erro });
     } catch {
       setMensagem({ tipo: 'erro', texto: 'Sem ligação ao servidor.' });
@@ -137,20 +163,18 @@ export default function PainelNoTelemovel({ chavePublica }) {
   if (!aparelho) return null;
 
   return (
-    <section className="grupo" aria-labelledby="t-telemovel">
-      <h2 id="t-telemovel">No telemóvel</h2>
-      <p className="campo__ajuda">
-        {ativa
-          ? 'Notificações ativas neste aparelho. Recebes uma por cada pedido novo.'
-          : 'Instala o painel como app e recebe uma notificação sempre que chega um pedido.'}
-      </p>
+    <section className="grupo" aria-labelledby={`t-notificacoes-${app}`}>
+      <h2 id={`t-notificacoes-${app}`}>{config.titulo}</h2>
+      <p className="campo__ajuda">{ativa ? config.ativa : config.inativa}</p>
 
-      {!chavePublica && <p className="aviso aviso--erro">Faltam as chaves VAPID no .env.local. Vê o .env.exemplo.</p>}
+      {!chavePublica && (
+        <p className="aviso aviso--erro">{app === 'painel' ? 'Faltam as chaves VAPID no .env.local. Vê o .env.exemplo.' : 'As notificações ainda não estão disponíveis.'}</p>
+      )}
 
       {aparelho.iphone && !aparelho.instalada && (
         <p className="campo__ajuda painel-telemovel__dica">
-          No iPhone, as notificações só funcionam com o painel instalado: no Safari, carrega em Partilhar e depois em Adicionar ao ecrã principal. Abre o
-          painel a partir do ícone e ativa aqui.
+          No iPhone, as notificações só funcionam com {config.nome} instalada: no Safari, carrega em Partilhar e depois em Adicionar ao ecrã principal.
+          Abre {config.nome} a partir do ícone e ativa aqui.
         </p>
       )}
 

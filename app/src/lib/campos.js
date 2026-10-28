@@ -17,12 +17,23 @@ export const CAMPOS = {
     ],
     ajuda: 'Se sim, o site explica aos pacientes como funcionam.',
   },
+  linguas: {
+    rotulo: 'Línguas das consultas',
+    escolhas: ['Português', 'Inglês', 'Espanhol', 'Francês', 'Alemão', 'Italiano', 'Língua Gestual Portuguesa'],
+    ajuda: 'O site e o diretório mostram as outras línguas além do português, com uma frase em cada uma.',
+  },
   horario: { rotulo: 'Horário', lista: true, ajuda: 'Uma linha por período. Por exemplo, Segunda a sexta, das 9h às 20h.' },
   desmarcacao: { rotulo: 'Regra para desmarcar', max: 160, ajuda: 'Aparece nas perguntas frequentes. Por exemplo, Avise com pelo menos 24 horas de antecedência.' },
   morada: { rotulo: 'Morada do consultório', max: 200, ajuda: 'Deixa em branco se só dás consultas online.' },
   mapa: { rotulo: 'Link do Google Maps', max: 500, tipo: 'url', ajuda: 'Opcional. No Google Maps, carrega em Partilhar e copia o link.' },
   duracao: { rotulo: 'Duração da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 50 minutos.' },
   preco: { rotulo: 'Preço da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 55 €.' },
+  marcacaoOnline: {
+    rotulo: 'Link de marcação online',
+    max: 500,
+    tipo: 'url',
+    ajuda: 'Se já usas uma agenda online (Doctoralia, Calendly…). O botão principal do site passa a «Marcar online».',
+  },
   frase: { rotulo: 'Frase de abertura', obrigatorio: true, max: 120, ajuda: 'O que fazes, para quem e onde. Por exemplo, Psicologia clínica para adultos, em Braga e online.' },
   apresentacao: { rotulo: 'Apresentação curta', obrigatorio: true, max: 300, multilinha: true, ajuda: 'Duas frases que aparecem logo no início do site.' },
   paraQuem: { rotulo: 'Para quem são as consultas', lista: true, ajuda: 'Um grupo por linha. Por exemplo, Adultos a partir dos 18 anos.' },
@@ -66,7 +77,10 @@ export const CAMPOS = {
 
 export const GRUPOS_PEDIDO = [
   { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'email', 'telefone', 'whatsapp'] },
-  { titulo: 'As tuas consultas', campos: ['consultasOnde', 'online', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'desmarcacao'] },
+  {
+    titulo: 'As tuas consultas',
+    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+  },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre'] },
 ];
 
@@ -80,7 +94,10 @@ export const GRUPOS_EDITOR = [
 // que identificam o profissional e passam sempre por ti, e o domínio e o prazo do aviso de privacidade.
 export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
-  { titulo: 'As tuas consultas', campos: ['consultasOnde', 'online', 'cidade', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'desmarcacao'] },
+  {
+    titulo: 'As tuas consultas',
+    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+  },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
 ];
 
@@ -99,10 +116,15 @@ export const PREDEFINICOES = {
 
 // Listas e parágrafos chegam como texto (uma área por linha, parágrafos separados por linha em branco)
 export const paraTexto = (nome, valor) => {
+  if (CAMPOS[nome]?.escolhas) return valor ?? [];
   if (CAMPOS[nome]?.lista) return (valor ?? []).join('\n');
   if (CAMPOS[nome]?.paragrafos) return (valor ?? []).join('\n\n');
   return valor ?? '';
 };
+
+// Lê os campos de um formulário do browser: as caixas de escolha trazem todas as marcadas
+export const valoresDoFormulario = (formulario, nomes) =>
+  Object.fromEntries(nomes.map((nome) => [nome, CAMPOS[nome]?.escolhas ? formulario.getAll(nome) : (formulario.get(nome) ?? '')]));
 
 // O domínio guarda-se sem https://, sem www. e sem barra no fim. O www. leva ao mesmo site (ver producao/Caddyfile).
 const limparDominio = (texto) => texto.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
@@ -114,6 +136,14 @@ export function normalizar(entrada, nomes) {
 
   for (const nome of nomes) {
     const campo = CAMPOS[nome];
+
+    // Várias caixas com o mesmo nome: chegam como lista (ou texto, uma por linha). Ficam pela ordem das opções.
+    if (campo.escolhas) {
+      const marcadas = (Array.isArray(entrada[nome]) ? entrada[nome] : String(entrada[nome] ?? '').split('\n')).map((valor) => String(valor).trim());
+      dados[nome] = campo.escolhas.filter((opcao) => marcadas.includes(opcao));
+      continue;
+    }
+
     const bruto = String(entrada[nome] ?? '').replace(/\r\n/g, '\n').trim();
 
     if (campo.opcoes) {

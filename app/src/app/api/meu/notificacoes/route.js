@@ -1,0 +1,22 @@
+import { apagarSubscricaoCliente, guardarSubscricaoCliente } from '@/lib/bd';
+import { subscricaoValida } from '@/lib/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+
+// O cliente ativa as notificações da app "O meu consultório" neste aparelho (o resumo da semana e os lembretes)
+export async function POST(pedido) {
+  const cliente = await clienteDaSessao();
+  if (!cliente) return naoAutorizado();
+  const corpo = await pedido.json().catch(() => null);
+  if (!subscricaoValida(corpo)) return Response.json({ ok: false, erro: 'Pedido inválido.' }, { status: 400 });
+  guardarSubscricaoCliente(cliente.id, { endpoint: corpo.endpoint, keys: { p256dh: corpo.keys.p256dh, auth: corpo.keys.auth } });
+  return Response.json({ ok: true });
+}
+
+// Desativar neste aparelho
+export async function DELETE(pedido) {
+  const cliente = await clienteDaSessao();
+  if (!cliente) return naoAutorizado();
+  const corpo = await pedido.json().catch(() => null);
+  if (typeof corpo?.endpoint === 'string') apagarSubscricaoCliente(corpo.endpoint);
+  return Response.json({ ok: true });
+}

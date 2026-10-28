@@ -34,9 +34,11 @@ export async function PUT(pedido, { params }) {
   }
 
   const vagasMudaram = dados.vagas !== (cliente.dados.vagas ?? 'sim');
+  // O que não está no editor (horários livres, aviso, textos…) é do cliente e fica como está
   const atualizado = atualizarCliente(cliente.id, {
     slug,
     dados: {
+      ...cliente.dados,
       ...dados,
       profissao: corpo.profissao,
       fotografia: cliente.dados.fotografia ?? '',

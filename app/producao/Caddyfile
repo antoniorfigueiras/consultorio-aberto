@@ -68,6 +68,10 @@ https:// {
 	header @letras Cache-Control "public, max-age=31536000, immutable"
 	header ?Cache-Control "no-cache"
 
+	# O cartão de contacto: com este tipo, o telemóvel abre logo "Guardar contacto"
+	@contacto path /contacto.vcf
+	header @contacto Content-Type "text/vcard; charset=utf-8"
+
 	root * /srv/consultorio-aberto/app/publicar/dominios/{host}
 	file_server {
 		hide .cliente

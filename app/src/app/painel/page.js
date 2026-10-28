@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
-import PainelNoTelemovel from '@/componentes/PainelNoTelemovel';
+import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
 import PublicarTodos from '@/componentes/PublicarTodos';
 import { listarClientes } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
@@ -50,7 +50,7 @@ export default async function Painel() {
             ))}
           </ul>
         )}
-        <PainelNoTelemovel chavePublica={chavePublica()} />
+        <NotificacoesNoTelemovel chavePublica={chavePublica()} app="painel" />
         {clientes.some((cliente) => cliente.estado === 'publicado') && <PublicarTodos />}
         {copias && (
           <section className="grupo" aria-labelledby="t-copias">

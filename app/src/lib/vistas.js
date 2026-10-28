@@ -15,6 +15,8 @@ export const ligacoesServidor = (base) => ({
   raizFotografia: '/api/fotografias/',
   linkInicio: base,
   linkPrivacidade: `${base}/privacidade`,
+  linkContacto: `${base}/contacto.vcf`,
+  raizTextos: `${base}/textos/`,
   urlRede: '/rede/',
 });
 

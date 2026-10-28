@@ -34,6 +34,10 @@
   --branco: #FFFFFF;
   --borda: #E5DFD4;
   --erro: #B3261E;
+  /* Gráficos: um verde da família do pinho, com croma suficiente para não parecer cinzento (validado contra o branco) */
+  --grafico: #1E7F55;
+  --grafico-claro: #2A8F63;
+  --grafico-trilho: #E1EFE7;
 }
 
 *,
@@ -229,6 +233,8 @@ a {
 .campo input[type='tel'],
 .campo input[type='url'],
 .campo input[type='password'],
+.campo input[type='date'],
+.campo input[type='time'],
 .campo textarea,
 .campo select {
   width: 100%;
@@ -1232,4 +1238,394 @@ a {
 
 .moldura--telemovel {
   max-width: 430px;
+}
+
+/* ---------- Caixas de escolha (por exemplo, as línguas das consultas) ---------- */
+.campo--escolhas {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.campo--escolhas legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.escolhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.escolha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px 0 12px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 999px;
+  background: var(--branco);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.escolha:has(input:checked) {
+  border-color: var(--tinta);
+  background: var(--salva);
+}
+
+.escolha input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+/* ---------- Estatísticas do site (/meu e painel) ---------- */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.numero {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--areia);
+}
+
+/* :where() deixa as margens dos parágrafos abaixo ganharem */
+:where(.numero) p {
+  margin: 0;
+}
+
+.numero__rotulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.numero__valor {
+  margin: 2px 0 4px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.numero__variacao {
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.numero__variacao--sobe {
+  color: #2F5D31;
+}
+
+.numero__variacao--desce {
+  color: #8C1D18;
+}
+
+.grafico {
+  margin-bottom: 24px;
+}
+
+.grafico__titulo,
+.partes h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.grafico__dica {
+  min-height: 24px;
+  margin: 2px 0 8px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.grafico__dica strong {
+  color: var(--tinta);
+}
+
+/* Uma linha fina no máximo e a base: o resto do espaço é das colunas */
+.grafico__area {
+  position: relative;
+  padding-top: 20px;
+  border-bottom: 1px solid #CFC6B6;
+}
+
+.grafico__area::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--linho);
+}
+
+.grafico__maximo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+  color: var(--grafite);
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico__colunas {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 120px;
+}
+
+/* A coluna inteira é a zona de toque; a barra lá dentro tem no máximo 24 px e os cantos de cima redondos */
+.grafico__coluna {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  border-radius: 4px 4px 0 0;
+  touch-action: manipulation;
+}
+
+.grafico__coluna:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: 1px;
+}
+
+.grafico__barra {
+  width: 100%;
+  max-width: 24px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--grafico);
+}
+
+.grafico__coluna:hover,
+.grafico__coluna[aria-current='true'] {
+  background: var(--linho);
+}
+
+.grafico__coluna:hover .grafico__barra,
+.grafico__coluna[aria-current='true'] .grafico__barra {
+  background: var(--grafico-claro);
+}
+
+.grafico__eixo {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--grafite);
+}
+
+.grafico__tabela {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.grafico__tabela summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.grafico__tabela table {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico__tabela th,
+.grafico__tabela td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--linho);
+  text-align: left;
+}
+
+.grafico__tabela :is(th, td) + :is(th, td) {
+  text-align: right;
+}
+
+.partes {
+  margin-bottom: 22px;
+}
+
+.partes ul {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.partes__valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.partes__trilho {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--grafico-trilho);
+}
+
+.partes__barra {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grafico);
+}
+
+/* ---------- Horários livres e aviso no site (/meu) ---------- */
+.lista-horarios {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-horarios li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 6px 10px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.lista-horarios__quando {
+  display: grid;
+  min-width: 0;
+}
+
+.lista-horarios__quando span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.lista-horarios .botao {
+  min-height: 36px;
+}
+
+.formulario-linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  align-items: end;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.formulario-linha .botao {
+  min-height: 48px;
+}
+
+.nota-app {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--linho);
+  font-size: 14px;
+}
+
+.aviso-atual {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--luz);
+  border-radius: 12px;
+  background: var(--areia);
+}
+
+.aviso-atual p {
+  margin: 0;
+}
+
+.aviso-atual p + p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+/* ---------- Textos (/meu/textos) ---------- */
+.lista-textos {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-textos a {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+  text-decoration: none;
+}
+
+.lista-textos a:hover {
+  border-color: var(--tinta);
+}
+
+.lista-textos strong {
+  font-size: 17px;
+}
+
+.lista-textos span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.campo textarea.texto-corpo {
+  min-height: 360px;
+}
+
+/* ---------- App O meu consultório (/meu) ---------- */
+.meu__acoes {
+  margin: 0 0 24px;
+}
+
+.vagas-confirmar {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.vagas-confirmar p {
+  margin: 0;
+}
+
+.colega__horario {
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--salva);
+  font-size: 14px;
+  font-weight: 600;
 }

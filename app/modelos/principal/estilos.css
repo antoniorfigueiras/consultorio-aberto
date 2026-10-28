@@ -1941,3 +1941,89 @@ h2 em {
   background: rgba(250, 247, 242, 0.94);
   backdrop-filter: blur(10px);
 }
+
+/* Estatísticas do site */
+.cartao--numeros {
+  border-color: transparent;
+  background: var(--linho);
+}
+
+.ui-numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--branco);
+}
+
+.ui-numeros__numero {
+  display: grid;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.ui-numeros__numero span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.ui-numeros__numero b {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.ui-numeros__barras {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  padding-top: 6px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.ui-numeros__barras i {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: #1E7F55;
+}
+
+/* Textos no site */
+.ui-texto {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--areia);
+}
+
+.ui-texto span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+.ui-texto strong {
+  font-family: var(--letra-titulos);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ui-texto i {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--borda);
+}
+
+.ui-texto i:last-child {
+  width: 70%;
+}

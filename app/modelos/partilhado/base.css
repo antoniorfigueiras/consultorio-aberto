@@ -71,6 +71,11 @@ svg {
   max-width: 100%;
 }
 
+/* O script dos sites esconde o que já passou (avisos, horários) com o atributo hidden: tem de ganhar a qualquer display */
+[hidden] {
+  display: none !important;
+}
+
 h1,
 h2,
 h3 {

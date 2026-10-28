@@ -43,3 +43,8 @@ export function cidades(lista) {
 
 // As áreas que aparecem numa lista, por ordem alfabética
 export const areas = (lista) => [...new Set(lista.flatMap((cliente) => cliente.dados.areas ?? []))].sort((a, b) => a.localeCompare(b, 'pt'));
+
+// Línguas além do português: as que aparecem numa lista, para o filtro, e quem dá consultas numa delas
+export const linguas = (lista) =>
+  [...new Set(lista.flatMap((cliente) => cliente.dados.linguas ?? []))].filter((nome) => nome !== 'Português').sort((a, b) => a.localeCompare(b, 'pt'));
+export const comLingua = (lista, lingua) => (lingua ? lista.filter((cliente) => (cliente.dados.linguas ?? []).includes(lingua)) : lista);

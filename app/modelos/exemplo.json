@@ -8,6 +8,7 @@
   "apresentacao": "Acompanho pessoas em momentos de ansiedade, stress e mudança. Consultas presenciais e por videochamada.",
   "consultasOnde": "Presenciais em Braga e online por videochamada.",
   "online": "sim",
+  "linguas": ["Português", "Inglês"],
   "cidade": "Braga",
   "vagas": "sim",
   "rede": "sim",
@@ -33,5 +34,15 @@
   "whatsapp": "+351 900 000 000",
   "email": "ines@example.com",
   "fotografia": "",
-  "prazoContactos": "6 meses"
+  "prazoContactos": "6 meses",
+  "textos": [
+    {
+      "id": "exemplo1",
+      "slug": "ansiedade-quando-pedir-ajuda",
+      "titulo": "Ansiedade: quando vale a pena pedir ajuda",
+      "corpo": "Todos sentimos ansiedade. Antes de um exame, de uma entrevista ou de uma conversa difícil, ela ajuda-nos a preparar e a dar o nosso melhor. O problema começa quando aparece sem motivo claro, dura semanas ou começa a decidir por nós o que fazemos e o que evitamos.\n\n## Sinais a que vale a pena dar atenção\n\n- Preocupações que não param, mesmo quando tenta pensar noutra coisa\n- Dificuldade em adormecer ou acordar várias vezes durante a noite\n- Coração acelerado, aperto no peito ou falta de ar sem causa física\n- Evitar sítios, pessoas ou tarefas por medo do que possa sentir\n\n## O que acontece numa consulta\n\nNa primeira consulta conversamos sobre o que está a sentir, há quanto tempo e em que situações. Não precisa de chegar com tudo organizado: arrumamos as ideias juntos.\n\nA terapia cognitivo-comportamental tem bons resultados na ansiedade. Aprende a reconhecer os pensamentos que a alimentam e a responder-lhes de outra forma, com exercícios práticos para o dia a dia.\n\nSe se reconhece nestes sinais, não precisa de esperar que piorem. Pedir ajuda cedo torna o caminho mais curto.",
+      "criadoEm": "2026-10-20T09:00:00.000Z",
+      "atualizadoEm": "2026-10-20T09:00:00.000Z"
+    }
+  ]
 }

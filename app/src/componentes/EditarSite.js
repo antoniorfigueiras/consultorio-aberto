@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Campo from './Campo';
-import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto } from '@/lib/campos';
+import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
 // O cliente muda o site na app "O meu consultório" (/meu/site)
 export default function EditarSite({ dados: iniciais, fotografia: fotografiaInicial, publicado }) {
@@ -29,13 +29,12 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
   async function guardar(evento) {
     evento.preventDefault();
     const formulario = evento.currentTarget;
-    const valores = new FormData(formulario);
     setOcupado(true);
     setMensagem(null);
     const resultado = await pedir('/api/meu/site', {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(NOMES_CLIENTE.map((nome) => [nome, valores.get(nome) ?? '']))),
+      body: JSON.stringify(valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE)),
     });
     if (resultado.ok) {
       setErros({});

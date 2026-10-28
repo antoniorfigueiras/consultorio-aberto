@@ -38,6 +38,17 @@ export async function lerFotografia(ficheiro) {
   }
 }
 
+// A fotografia pequena e quadrada, em base64, para o cartão de contacto (vCard). Sem fotografia, ''.
+export async function fotografiaParaContacto(nome) {
+  if (!nome) return '';
+  try {
+    const pequena = await sharp(path.join(FOTOGRAFIAS, nome)).resize(240, 240, { fit: 'cover', position: 'top' }).jpeg({ quality: 72 }).toBuffer();
+    return pequena.toString('base64');
+  } catch {
+    return '';
+  }
+}
+
 export async function guardarFotografia(slug, { bytes, extensao }) {
   await mkdir(FOTOGRAFIAS, { recursive: true });
   const nome = `${slug}-${Date.now()}.${extensao}`;

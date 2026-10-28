@@ -3,9 +3,12 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
 
+// Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
+const ESQUEMA = 2;
+
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
-  if (globalThis.__bdConsultorio) return globalThis.__bdConsultorio;
+  if (globalThis.__bdConsultorio?.esquema === ESQUEMA) return globalThis.__bdConsultorio.ligacao;
   mkdirSync(DADOS, { recursive: true });
   const ligacao = new DatabaseSync(path.join(DADOS, 'consultorio.db'));
   ligacao.exec(`
@@ -24,12 +27,32 @@ function bd() {
       chaves TEXT NOT NULL,
       criado_em TEXT NOT NULL
     );
+    -- Totais de cada dia: visitas, toques nos contactos e de onde vieram as visitas. Nada sobre quem visita.
+    CREATE TABLE IF NOT EXISTS estatisticas (
+      cliente_id INTEGER NOT NULL,
+      dia TEXT NOT NULL,
+      tipo TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (cliente_id, dia, tipo)
+    );
+    -- Aparelhos onde o cliente ativou as notificações da app "O meu consultório"
+    CREATE TABLE IF NOT EXISTS subscricoes_clientes (
+      endpoint TEXT PRIMARY KEY,
+      cliente_id INTEGER NOT NULL,
+      chaves TEXT NOT NULL,
+      criado_em TEXT NOT NULL
+    );
+    -- Tarefas periódicas já feitas (por exemplo, o resumo de uma semana), para não se repetirem
+    CREATE TABLE IF NOT EXISTS tarefas (
+      nome TEXT PRIMARY KEY,
+      feita_em TEXT NOT NULL
+    );
   `);
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
   const colunas = ligacao.prepare('PRAGMA table_info(clientes)').all().map((coluna) => coluna.name);
   if (!colunas.includes('token_hash')) ligacao.exec('ALTER TABLE clientes ADD COLUMN token_hash TEXT');
   semearExemplo(ligacao);
-  globalThis.__bdConsultorio = ligacao;
+  globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
 }
 
@@ -138,6 +161,58 @@ export function listarSubscricoes() {
     .prepare('SELECT endpoint, chaves FROM subscricoes')
     .all()
     .map((linha) => ({ endpoint: linha.endpoint, keys: JSON.parse(linha.chaves) }));
+}
+
+// ---------- Aparelhos onde o cliente ativou as notificações da app "O meu consultório" ----------
+
+export function guardarSubscricaoCliente(clienteId, { endpoint, keys }) {
+  bd()
+    .prepare(
+      'INSERT INTO subscricoes_clientes (endpoint, cliente_id, chaves, criado_em) VALUES (?, ?, ?, ?) ON CONFLICT (endpoint) DO UPDATE SET cliente_id = excluded.cliente_id, chaves = excluded.chaves',
+    )
+    .run(endpoint, Number(clienteId), JSON.stringify(keys), new Date().toISOString());
+}
+
+export function apagarSubscricaoCliente(endpoint) {
+  bd().prepare('DELETE FROM subscricoes_clientes WHERE endpoint = ?').run(String(endpoint));
+}
+
+export function subscricoesDoCliente(clienteId) {
+  return bd()
+    .prepare('SELECT endpoint, chaves FROM subscricoes_clientes WHERE cliente_id = ?')
+    .all(Number(clienteId))
+    .map((linha) => ({ endpoint: linha.endpoint, keys: JSON.parse(linha.chaves) }));
+}
+
+export function clientesComNotificacoes() {
+  return bd().prepare('SELECT DISTINCT cliente_id FROM subscricoes_clientes').all().map((linha) => Number(linha.cliente_id));
+}
+
+// ---------- Estatísticas dos sites ----------
+
+export function contarEstatistica(clienteId, dia, tipo) {
+  bd()
+    .prepare('INSERT INTO estatisticas (cliente_id, dia, tipo, total) VALUES (?, ?, ?, 1) ON CONFLICT (cliente_id, dia, tipo) DO UPDATE SET total = total + 1')
+    .run(Number(clienteId), dia, tipo);
+}
+
+export function estatisticasDesde(clienteId, dia) {
+  return bd()
+    .prepare('SELECT dia, tipo, total FROM estatisticas WHERE cliente_id = ? AND dia >= ? ORDER BY dia')
+    .all(Number(clienteId), dia)
+    .map((linha) => ({ dia: linha.dia, tipo: linha.tipo, total: Number(linha.total) }));
+}
+
+export function apagarEstatisticasAntes(dia) {
+  bd().prepare('DELETE FROM estatisticas WHERE dia < ?').run(dia);
+}
+
+// ---------- Tarefas periódicas ----------
+
+// Marca a tarefa como feita. Devolve false se já estava (outra volta do relógio chegou primeiro).
+export function marcarTarefa(nome) {
+  const resultado = bd().prepare('INSERT INTO tarefas (nome, feita_em) VALUES (?, ?) ON CONFLICT (nome) DO NOTHING').run(nome, new Date().toISOString());
+  return resultado.changes > 0;
 }
 
 export function marcarPublicado(id) {

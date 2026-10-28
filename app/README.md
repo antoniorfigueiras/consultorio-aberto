@@ -22,9 +22,9 @@ Abre http://localhost:3000.
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local` |
-| `/meu/` | App do psicólogo (PWA instalável): muda as vagas e a rede e, em `/meu/site`, os textos, os contactos, o preço, o horário e a fotografia. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
+| `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
-| `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`) e por área. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
+| `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`), por área e pela língua das consultas. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
 | `/meu/imprimir/<peça>` | Consentimento informado, contrato terapêutico, aviso de privacidade para os pacientes, registo de tratamentos, cartões de visita e cartaz com QR, já preenchidos. O cliente abre-os na app; tu, no painel, em cada cliente |
 
 ## Vagas e rede de colegas
@@ -36,6 +36,21 @@ Abre http://localhost:3000.
 - No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior.
 
 O aviso "ExperimentalWarning: SQLite" no terminal é normal: a base de dados usa o SQLite que vem com o Node.
+
+## Estatísticas, horários livres, aviso, textos e contacto
+
+- **Estatísticas.** Cada site conta as visitas, de onde vieram (Google, Instagram, o diretório…), os toques nos contactos e as leituras dos textos, e envia-os para `/api/estatisticas`. Ficam só os totais de cada dia, durante cerca de 13 meses: sem cookies e sem o IP de quem visita. O psicólogo vê os últimos 30 dias na app; tu, no painel, em cada cliente. Só contam os sites publicados, e uma pessoa que recarrega a página conta uma vez.
+- **Horários livres.** O psicólogo marca na app as horas que tem livres. O site mostra-as (sem vagas, não) e cada uma abre o WhatsApp com o pedido escrito. As que já passaram desaparecem sozinhas: o site é estático, por isso quem as esconde é um pequeno script no browser (`modelos/site/site.js`). O diretório mostra o próximo horário livre de cada psicólogo.
+- **Aviso no site.** Um texto com datas (férias, ausências), no topo do site e junto aos contactos. Aparece e desaparece sozinho, pelo mesmo script.
+- **Textos.** Artigos escritos na app, cada um com página própria em `textos/<endereço>.html`. A página inicial mostra os mais recentes. Com domínio próprio, o site ganha `sitemap.xml` e `robots.txt` para o Google. Recebes uma notificação a cada texto novo, para o leres.
+- **Línguas e marcação online.** No painel ou na app: as línguas das consultas (com uma frase em cada língua no site e um filtro no diretório) e o link da agenda online do psicólogo. Com o link, o botão principal do site passa a "Marcar online".
+- **Guardar contacto.** Cada site publicado tem um `contacto.vcf` (nome, título, telefone, email, morada e fotografia), que o telemóvel do paciente guarda nos contactos.
+
+## Notificações para os psicólogos e resumo da semana
+
+Na app, o psicólogo pode ativar as notificações (precisam das mesmas chaves VAPID do painel). À segunda-feira, a partir das 9h, recebe o resumo da semana: as visitas e os contactos dos últimos 7 dias, e um lembrete se as vagas não forem confirmadas há mais de 30 dias ou se os horários livres já tiverem passado. Se o servidor estiver parado nessa altura, o resumo sai quando voltar, na mesma semana.
+
+O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js` e `src/lib/tarefas.js`), só com o `URL_PUBLICO` definido. A tabela `tarefas` da base de dados garante que cada resumo só sai uma vez.
 
 ## Imagens para partilhar e pré-visualização dos links
 
@@ -88,7 +103,9 @@ A fotografia de um cliente só fica pública depois de o site ser publicado. Qua
 |---|---|
 | WhatsApp, email, preço e o teu nome na página principal | `modelos/principal/config.json` |
 | Textos da página principal | `modelos/principal/index.html` |
-| Modelo dos sites dos clientes | `modelos/site/index.html` e `modelos/site/estilos.css` |
+| Modelo dos sites dos clientes | `modelos/site/index.html`, `modelos/site/texto.html` (a página de cada texto) e `modelos/site/estilos.css` |
+| O que os sites fazem no browser (esconder o que já passou, contar as visitas) | `modelos/site/site.js` |
+| Frases das outras línguas nos sites | `src/lib/modelo.js` (`LINGUAS`) |
 | Cores, nomes e perguntas frequentes das profissões | `modelos/site/profissoes.json` |
 | Perguntas do questionário | `src/lib/campos.js` |
 | Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{textoTitulo}} · {{nome}}</title>
+<meta name="description" content="{{textoDescricao}}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{textoTitulo}}">
+<meta property="og:description" content="{{textoDescricao}}">
+{{{textoPartilhaHtml}}}
+<meta name="theme-color" content="#FAF7F2">
+<link rel="preload" href="{{raizPartilhado}}letras/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{raizPartilhado}}letras/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{raizPartilhado}}base.css">
+<link rel="stylesheet" href="{{raizModelo}}estilos.css">
+<script type="application/ld+json">{{{textoJsonLd}}}</script>
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="topo__nome" href="{{linkInicio}}">
+      <span class="topo__nome-principal">{{nome}}</span>
+      <span class="topo__titulo">{{titulo}}</span>
+    </a>
+    <a class="botao botao--acento topo__marcar" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  {{{avisoHtml}}}
+
+  <article class="seccao artigo">
+    <div class="contentor estreito">
+      <a class="artigo__voltar" href="{{linkInicio}}#textos">← Todos os textos</a>
+      <h1>{{textoTitulo}}</h1>
+      <p class="artigo__data">{{textoData}} · {{nome}}</p>
+      <div class="artigo__corpo">
+        {{{textoCorpoHtml}}}
+      </div>
+    </div>
+  </article>
+
+  <aside class="autor" aria-labelledby="t-autor">
+    <div class="contentor estreito">
+      <div class="autor__cartao">
+        <div class="autor__foto">{{{fotografiaPequenaHtml}}}</div>
+        <div>
+          <h2 class="autor__nome" id="t-autor">{{nome}}</h2>
+          <p class="autor__titulo">{{titulo}}</p>
+          <p class="autor__texto">{{apresentacao}}</p>
+          <div class="botoes">
+            <a class="botao botao--acento" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
+            <a class="botao botao--contorno" href="{{linkInicio}}">Conhecer o consultório</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="rodape">
+  <div class="contentor rodape__linha">
+    <p>© {{ano}} {{nome}}</p>
+    <nav class="rodape__links" aria-label="Informação legal">
+      <a href="{{linkPrivacidade}}">Aviso de privacidade</a>
+      <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a>
+    </nav>
+    <a class="assinatura" href="https://consultorioaberto.pt" rel="noopener">{{{simboloSvg}}}<span>Site feito por Consultório Aberto</span></a>
+  </div>
+</footer>
+
+<div class="barra-movel">
+  <a class="botao botao--acento" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
+</div>
+{{{scriptHtml}}}
+</body>
+</html>

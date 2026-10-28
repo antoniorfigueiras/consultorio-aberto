@@ -2,7 +2,9 @@ import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import EditorCliente from '@/componentes/EditorCliente';
+import EstatisticasSite from '@/componentes/EstatisticasSite';
 import { obterCliente } from '@/lib/bd';
+import { resumoEstatisticas } from '@/lib/estatisticas';
 import { listaDePecas } from '@/lib/imprimir';
 import { profissoes } from '@/lib/modelo';
 import { eAdmin } from '@/lib/sessao';
@@ -27,6 +29,9 @@ export default async function PaginaCliente({ params }) {
           ← Clientes
         </a>
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>
+        {cliente.estado === 'publicado' && (
+          <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
+        )}
         <EditorCliente cliente={cliente} profissoes={opcoes} />
         <section className="grupo painel-imprimir" aria-labelledby="t-imprimir">
           <h2 id="t-imprimir">Para imprimir</h2>

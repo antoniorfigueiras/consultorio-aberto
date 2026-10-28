@@ -2,8 +2,10 @@ import { mkdir, writeFile, cp, rm, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
-import { paginasCliente } from './modelo';
+import { paginaTexto, paginasCliente } from './modelo';
 import { enderecoCompleto } from './rede';
+import { textosOrdenados } from './textos';
+import { contactoDoCliente } from './vcard';
 
 // Escreve o site do cliente como ficheiros estáticos. Com domínio próprio, o Caddy serve-os sem passar pela app:
 // se ela parar, os sites continuam no ar.
@@ -12,26 +14,67 @@ export async function publicarCliente(cliente) {
   await rm(destino, { recursive: true, force: true });
   await mkdir(destino, { recursive: true });
 
+  // A pré-visualização dos links partilhados precisa do endereço completo: sem domínio nem URL_PUBLICO, fica de fora
+  const urlSite = cliente.dados.dominio || urlPublico() ? enderecoCompleto(cliente) : '';
+  const comuns = {
+    // Em produção o site vive noutro domínio: a página da rede e as estatísticas ficam no endereço público da app
+    urlRede: `${urlPublico()}/rede/`,
+    urlEstatisticas: `${urlPublico()}/api/estatisticas`,
+    urlSite,
+  };
   const { index, privacidade } = paginasCliente(cliente, {
+    ...comuns,
     raizPartilhado: '',
     raizModelo: '',
     raizFotografia: '',
     linkInicio: 'index.html',
     linkPrivacidade: 'privacidade.html',
-    // Em produção o site vive noutro domínio: a página da rede fica no endereço público da app
-    urlRede: `${urlPublico()}/rede/`,
-    // A pré-visualização dos links partilhados precisa do endereço completo: sem domínio nem URL_PUBLICO, fica de fora
-    urlSite: cliente.dados.dominio || urlPublico() ? enderecoCompleto(cliente) : '',
+    linkContacto: 'contacto.vcf',
+    raizTextos: 'textos/',
   });
 
   await writeFile(path.join(destino, 'index.html'), index);
   await writeFile(path.join(destino, 'privacidade.html'), privacidade);
+  await writeFile(path.join(destino, 'contacto.vcf'), await contactoDoCliente(cliente, urlSite));
   await cp(path.join(MODELOS, 'partilhado', 'base.css'), path.join(destino, 'base.css'));
   await cp(path.join(MODELOS, 'partilhado', 'letras'), path.join(destino, 'letras'), { recursive: true });
   await cp(path.join(MODELOS, 'site', 'estilos.css'), path.join(destino, 'estilos.css'));
   if (cliente.dados.fotografia) {
     await cp(path.join(FOTOGRAFIAS, cliente.dados.fotografia), path.join(destino, cliente.dados.fotografia));
   }
+
+  // Cada texto na sua página, dentro da pasta textos/
+  const textos = textosOrdenados(cliente.dados.textos);
+  if (textos.length) await mkdir(path.join(destino, 'textos'));
+  for (const texto of textos) {
+    const html = paginaTexto(cliente, texto.slug, {
+      ...comuns,
+      raizPartilhado: '../',
+      raizModelo: '../',
+      raizFotografia: '../',
+      linkInicio: '../',
+      linkPrivacidade: '../privacidade.html',
+      linkContacto: '../contacto.vcf',
+      raizTextos: '',
+    });
+    await writeFile(path.join(destino, 'textos', `${texto.slug}.html`), html);
+  }
+
+  // Com domínio próprio, o Google encontra as páginas pelo sitemap.xml, indicado no robots.txt
+  if (cliente.dados.dominio) {
+    const paginas = [
+      { endereco: urlSite, data: cliente.atualizadoEm },
+      ...textos.map((texto) => ({ endereco: `${urlSite}textos/${texto.slug}.html`, data: texto.atualizadoEm })),
+    ];
+    await writeFile(
+      path.join(destino, 'sitemap.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
+        .map(({ endereco, data }) => `  <url><loc>${endereco}</loc><lastmod>${data.slice(0, 10)}</lastmod></url>`)
+        .join('\n')}\n</urlset>\n`,
+    );
+    await writeFile(path.join(destino, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${urlSite}sitemap.xml\n`);
+  }
+
   await copiarParaODominio(cliente, destino);
   return destino;
 }
