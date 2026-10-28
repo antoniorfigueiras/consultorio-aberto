@@ -161,11 +161,13 @@ const RESPOSTAS = {
 const fotografia = ({ largura = 900, altura = 1200, cor = '#B08D74' } = {}) =>
   sharp({ create: { width: largura, height: altura, channels: 3, background: cor } }).jpeg().toBuffer();
 
-// Envia um pedido. respostas junta-se a RESPOSTAS. Devolve { status, corpo }.
-async function fazerPedido(respostas, { foto = null, tipo = 'image/jpeg' } = {}) {
+// Envia um pedido. respostas junta-se a RESPOSTAS; campos são outros campos do formulário (por exemplo, origem e convite).
+// Devolve { status, corpo }.
+async function fazerPedido(respostas, { foto = null, tipo = 'image/jpeg', campos = {} } = {}) {
   const formulario = new FormData();
   formulario.append('respostas', JSON.stringify({ ...RESPOSTAS, ...respostas }));
   formulario.append('consentimento', 'sim');
+  for (const [nome, valor] of Object.entries(campos)) formulario.append(nome, valor);
   if (foto) formulario.append('fotografia', new Blob([foto], { type: tipo }), 'foto');
   const resposta = await obter('/api/pedidos', { method: 'POST', body: formulario });
   return { status: resposta.status, corpo: await resposta.json() };

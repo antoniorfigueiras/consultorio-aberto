@@ -1803,3 +1803,74 @@ a {
 .dados-copiar__estado {
   margin: 8px 0 0;
 }
+
+/* ---------- Convites e origens ---------- */
+.assistente__convite {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--salva);
+  font-size: 14px;
+}
+
+.convite-link {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--areia);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.painel-atalhos {
+  margin: 0 0 20px;
+}
+
+.pagamentos__desconto {
+  margin-top: 16px;
+}
+
+/* A tabela pode ser mais larga do que um telemóvel: desliza dentro da caixa, sem alargar a página */
+.tabela-origens {
+  margin-bottom: 28px;
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+}
+
+.tabela-origens table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-origens th,
+.tabela-origens td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--linho);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela-origens th[scope='row'],
+.tabela-origens thead th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.tabela-origens thead th {
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.tabela-origens tfoot th,
+.tabela-origens tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.campo--separado {
+  margin-top: 18px;
+}

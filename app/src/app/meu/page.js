@@ -1,8 +1,10 @@
 import EntrarComLink from '@/componentes/EntrarComLink';
 import MeuConsultorio from '@/componentes/MeuConsultorio';
+import { urlPublico } from '@/lib/caminhos';
+import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/convites';
 import { horariosFuturos } from '@/lib/disponibilidade';
 import { resumoEstatisticas } from '@/lib/estatisticas';
-import { fundadorDoCliente } from '@/lib/fundadores';
+import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, linkWhatsapp, profissoes } from '@/lib/modelo';
@@ -50,6 +52,17 @@ export default async function Meu({ searchParams }) {
   const google = temConsultorio(cliente) ? googleDoCliente(cliente.id) : null;
   const fundador = fundadorDoCliente(cliente.id);
 
+  // O link de convite, depois de o site estar publicado: para recomendar o que já se usa
+  const convites = publicado ? convitesDoCliente(cliente, precosDoCliente(fundador).anuidade) : null;
+  const convite = publicado
+    ? {
+        link: `${urlPublico() || origem}/?convite=${codigoDeConvite(cliente.id)}`,
+        entraram: convites.entraram,
+        descontoCentimos: convites.descontoCentimos,
+        valor: valorDoConvite(),
+      }
+    : null;
+
   return (
     <MeuConsultorio
       inicial={{ nome, vagas, rede, diretorio, vagasAtualizadoEm }}
@@ -77,6 +90,7 @@ export default async function Meu({ searchParams }) {
           : null
       }
       fraseNaPaginaPrincipal={fundador?.autorizadoEm ? fundador.frase : ''}
+      convite={convite}
     />
   );
 }

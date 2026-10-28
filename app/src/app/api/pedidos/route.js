@@ -1,6 +1,8 @@
 import { after } from 'next/server';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
 import { atualizarCliente, criarCliente } from '@/lib/bd';
+import { limparOrigem } from '@/lib/campanhas';
+import { quemConvida } from '@/lib/convites';
 import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { notificarAdmin } from '@/lib/notificacoes';
@@ -32,7 +34,7 @@ export async function POST(pedido) {
   if (!respostas || typeof respostas !== 'object' || Array.isArray(respostas)) return pedidoInvalido();
 
   const erros = errosDasRespostas(respostas);
-  if (formulario.get('consentimento') !== 'sim') erros.enviar = 'Para continuar, aceita o aviso de privacidade.';
+  if (formulario.get('consentimento') !== 'sim') erros.enviar = 'Para continuar, confirma que leste os termos do serviço e o aviso de privacidade.';
 
   const ficheiro = formulario.get('fotografia');
   let fotografia = null;
@@ -45,7 +47,10 @@ export async function POST(pedido) {
     return Response.json({ ok: false, erro: 'Há respostas por corrigir.', erros }, { status: 400 });
   }
 
-  const cliente = criarCliente(dadosDoAssistente(respostas));
+  // De onde veio (lib/origens.js) e, se veio pelo link de um cliente, quem o convidou (lib/convites.js)
+  const convidou = quemConvida(formulario.get('convite'));
+  const origem = limparOrigem(formulario.get('origem')) || (convidou ? 'convite' : 'direto');
+  const cliente = criarCliente(dadosDoAssistente(respostas), { origem, convidadoPor: convidou?.id ?? null });
   if (fotografia) {
     const nome = await guardarFotografia(cliente.slug, fotografia);
     atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, fotografia: nome } });

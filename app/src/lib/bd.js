@@ -4,7 +4,7 @@ import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 5;
+const ESQUEMA = 6;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -57,6 +57,20 @@ function bd() {
       nota TEXT NOT NULL DEFAULT '',
       criado_em TEXT NOT NULL
     );
+    -- O código do link de convite de cada cliente (lib/convites.js)
+    CREATE TABLE IF NOT EXISTS convites (
+      codigo TEXT PRIMARY KEY,
+      cliente_id INTEGER NOT NULL UNIQUE,
+      criado_em TEXT NOT NULL
+    );
+    -- Visitas às páginas do Consultório Aberto para psicólogos, por dia e por origem (lib/origens.js). Nada sobre quem visita.
+    CREATE TABLE IF NOT EXISTS visitas_principal (
+      dia TEXT NOT NULL,
+      pagina TEXT NOT NULL,
+      origem TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (dia, pagina, origem)
+    );
   `);
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
   const colunas = ligacao.prepare('PRAGMA table_info(clientes)').all().map((coluna) => coluna.name);
@@ -66,6 +80,9 @@ function bd() {
   // Em JSON, também fora dos dados do site: em que passo está o perfil no Google Maps e o acordo de fundador
   if (!colunas.includes('google')) ligacao.exec("ALTER TABLE clientes ADD COLUMN google TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('fundador')) ligacao.exec("ALTER TABLE clientes ADD COLUMN fundador TEXT NOT NULL DEFAULT ''");
+  // De onde veio o pedido (por exemplo, instagram) e quem o convidou
+  if (!colunas.includes('origem')) ligacao.exec("ALTER TABLE clientes ADD COLUMN origem TEXT NOT NULL DEFAULT ''");
+  if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
   semearExemplo(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
@@ -133,14 +150,27 @@ export function gerarSlug(texto) {
   return slug;
 }
 
-export function criarCliente(dados) {
+// origem: de onde veio o pedido (lib/origens.js); convidadoPor: o id de quem convidou (lib/convites.js)
+export function criarCliente(dados, { origem = '', convidadoPor = null } = {}) {
   const agora = new Date().toISOString();
   const slug = gerarSlug(dados.nome);
   const resultado = bd()
-    .prepare('INSERT INTO clientes (slug, estado, dados, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)')
-    .run(slug, 'por_rever', JSON.stringify(dados), agora, agora);
+    .prepare('INSERT INTO clientes (slug, estado, dados, criado_em, atualizado_em, origem, convidado_por) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .run(slug, 'por_rever', JSON.stringify(dados), agora, agora, origem, convidadoPor);
   return obterCliente(resultado.lastInsertRowid);
 }
+
+// De onde veio cada cliente (Map id → { origem, convidadoPor, estado, criadoEm }), para o painel e para os convites
+export const origensDosClientes = () =>
+  new Map(
+    bd()
+      .prepare('SELECT id, estado, origem, convidado_por, criado_em FROM clientes')
+      .all()
+      .map((linha) => [
+        Number(linha.id),
+        { origem: linha.origem, convidadoPor: linha.convidado_por == null ? null : Number(linha.convidado_por), estado: linha.estado, criadoEm: linha.criado_em },
+      ]),
+  );
 
 export function atualizarCliente(id, { slug, dados }) {
   bd()
@@ -223,7 +253,36 @@ export function estatisticasDesde(clienteId, dia) {
 
 export function apagarEstatisticasAntes(dia) {
   bd().prepare('DELETE FROM estatisticas WHERE dia < ?').run(dia);
+  bd().prepare('DELETE FROM visitas_principal WHERE dia < ?').run(dia);
 }
+
+// ---------- Visitas às páginas do Consultório Aberto (lib/origens.js) ----------
+
+export function contarVisitaPrincipal(dia, pagina, origem) {
+  bd()
+    .prepare('INSERT INTO visitas_principal (dia, pagina, origem, total) VALUES (?, ?, ?, 1) ON CONFLICT (dia, pagina, origem) DO UPDATE SET total = total + 1')
+    .run(dia, pagina, origem);
+}
+
+export const visitasPrincipalDesde = (dia) =>
+  bd()
+    .prepare('SELECT pagina, origem, SUM(total) AS total FROM visitas_principal WHERE dia >= ? GROUP BY pagina, origem')
+    .all(dia)
+    .map((linha) => ({ pagina: linha.pagina, origem: linha.origem, total: Number(linha.total) }));
+
+// ---------- Links de convite (lib/convites.js) ----------
+
+export const codigoDoCliente = (id) => bd().prepare('SELECT codigo FROM convites WHERE cliente_id = ?').get(Number(id))?.codigo ?? null;
+
+export function guardarCodigo(id, codigo) {
+  bd().prepare('INSERT INTO convites (codigo, cliente_id, criado_em) VALUES (?, ?, ?) ON CONFLICT (cliente_id) DO NOTHING').run(codigo, Number(id), new Date().toISOString());
+  return codigoDoCliente(id);
+}
+
+export const clientePorCodigo = (codigo) => {
+  const linha = bd().prepare('SELECT cliente_id FROM convites WHERE codigo = ?').get(String(codigo ?? ''));
+  return linha ? obterCliente(linha.cliente_id) : null;
+};
 
 // ---------- Tarefas periódicas ----------
 
@@ -301,15 +360,16 @@ export function pagamentosPorCliente() {
 
 // ---------- Apagar um cliente ----------
 
-// Apaga o cliente e tudo o que é dele na base de dados: notificações, estatísticas e pagamentos.
-// Os ficheiros (site publicado, fotografias) apagam-se à parte (api/clientes/[id], DELETE).
+// Apaga o cliente e tudo o que é dele na base de dados: notificações, estatísticas, pagamentos e o link de convite.
+// Quem ele convidou deixa de ter convite. Os ficheiros (site publicado, fotografias) apagam-se à parte (api/clientes/[id], DELETE).
 export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
+    ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));
     ligacao.prepare('DELETE FROM clientes WHERE id = ?').run(Number(id));
     ligacao.exec('COMMIT');
   } catch (erro) {

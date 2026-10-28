@@ -2156,3 +2156,15 @@ h2 em {
 .seccao--seguida {
   padding-top: 0;
 }
+
+/* Faixa para quem chega pelo link de convite de um cliente (lib/convites.js) */
+.convite {
+  background: var(--salva);
+}
+
+.convite__texto {
+  margin: 0 auto;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-size: 15px;
+}

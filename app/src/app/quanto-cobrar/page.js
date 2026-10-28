@@ -1,6 +1,10 @@
+import { headers } from 'next/headers';
 import CalculadoraPreco from '@/componentes/CalculadoraPreco';
 import Cabecalho from '@/componentes/Cabecalho';
+import ScriptOrigem from '@/componentes/ScriptOrigem';
+import { quemConvida } from '@/lib/convites';
 import { dadosFiscais } from '@/lib/modelo';
+import { origemPrincipal } from '@/lib/origens';
 
 export const metadata = {
   title: 'Quanto cobrar por consulta de psicologia? · Consultório Aberto',
@@ -10,8 +14,11 @@ export const metadata = {
 // Lê os valores fiscais de modelos/fiscal.json a cada pedido
 export const dynamic = 'force-dynamic';
 
-// Ferramenta grátis para atrair psicólogos: no fim, leva ao questionário
-export default function QuantoCobrar() {
+// Ferramenta grátis para atrair psicólogos: no fim, leva ao questionário (com a origem e o convite, se houver)
+export default async function QuantoCobrar({ searchParams }) {
+  const { de, convite } = await searchParams;
+  const codigo = quemConvida(convite) ? String(convite) : '';
+  const origem = origemPrincipal({ de, convite: codigo, referer: (await headers()).get('referer') });
   return (
     <>
       <Cabecalho />
@@ -20,6 +27,7 @@ export default function QuantoCobrar() {
         <p className="intro">Diz quanto queres ganhar e quantas consultas dás. Calculamos o preço mínimo, já com a Segurança Social e o IRS.</p>
         <CalculadoraPreco fiscal={dadosFiscais()} />
       </main>
+      <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} />
     </>
   );
 }

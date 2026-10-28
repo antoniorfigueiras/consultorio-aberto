@@ -21,11 +21,11 @@ Abre http://localhost:3000.
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
-| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local` |
+| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos (ver abaixo) |
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
 | `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`), por área e pela língua das consultas. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
-| `/termos` e `/acordo-dados` | Termos do serviço e acordo de tratamento de dados (artigo 28.º do RGPD). Rascunhos: mostram um aviso até o jurista os rever |
+| `/termos` e `/acordo-dados` | Termos do serviço e acordo de tratamento de dados (artigo 28.º do RGPD). Mostram o aviso "Rascunho" até mudares `termosRevistos` em `config.json` |
 | `/sitemap.xml` e `/robots.txt` | Para o Google: a página principal, o diretório por cidade e os sites sem domínio próprio. O painel, a app e as rotas internas ficam de fora |
 | `/api/saude` | Para um serviço de alertas (ver `producao/LEIA-ME.md`): 200 se a app, a base de dados e o disco estão bem, 503 se não |
 | `/meu/imprimir/<peça>` | Consentimento informado, contrato terapêutico, aviso de privacidade para os pacientes, registo de tratamentos, cartões de visita e cartaz com QR, já preenchidos. O cliente abre-os na app; tu, no painel, em cada cliente |
@@ -55,6 +55,8 @@ Na app, o psicólogo pode ativar as notificações (precisam das mesmas chaves V
 
 O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js` e `src/lib/tarefas.js`), só com o `URL_PUBLICO` definido. A tabela `tarefas` da base de dados garante que cada resumo só sai uma vez.
 
+As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses e os pedidos que estão por rever há mais de um ano sem mudanças e sem pagamentos, com a fotografia (o aviso de privacidade promete-o). Quando apagam algum pedido, recebes uma notificação.
+
 ## Pagamentos e cancelamentos (painel)
 
 - **Pagamentos.** Em cada cliente, registas a entrada e as anuidades (dia, valor e uma nota, por exemplo "MB Way, fatura FT 2026/14"). A entrada inclui o primeiro ano e cada anuidade acrescenta outro, a contar do fim do anterior ou do dia em que foi paga, o que for mais tarde. A fatura continua a fazer-se num programa de faturação certificado: aqui fica só o registo.
@@ -72,6 +74,12 @@ O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js`
 
   A ligação para o site leva `?de=maps`: as visitas que vêm do Maps aparecem à parte nas estatísticas. Quem só dá consultas online não tem esta secção, porque a Google não aceita esses perfis.
 - **Fundadores.** Em cada cliente, "É fundador" guarda o preço combinado da entrada e da anuidade (os pagamentos e o lembrete da renovação passam a usá-lo), uma frase dele e a autorização para a mostrar. Com a autorização e o site publicado, a página principal ganha a secção "Quem já abriu o consultório connosco": o nome, a fotografia, a frase e a ligação para o site, por ordem de autorização. Sem ninguém autorizado, a secção não aparece. O cliente pode retirar a autorização na app (e tu és avisado); o preço combinado fica.
+
+## Convites e origens
+
+- **Links de convite.** Com o site publicado, cada cliente tem na app um link para convidar colegas (`/?convite=<código>`), para enviar por WhatsApp ou copiar. Quem chega por ele vê, na página principal e no `/comecar`, quem o convidou. Por cada colega que faz o pedido pelo link e paga a entrada, os dois têm um desconto na anuidade seguinte (`descontoConvite` em `config.json`), que não passa do valor da anuidade. O painel mostra quem convidou quem, e o valor sugerido para a anuidade já vem com o desconto. Uma anuidade paga toda com descontos regista-se a 0 €, para contar o ano.
+- **De onde vêm os psicólogos.** A página principal, a calculadora e o `/comecar` contam as visitas e de onde vieram, sem cookies e só com os totais de cada dia. Cada pedido guarda a sua origem. Em `/painel/origens` vês, por origem, as visitas, os pedidos e quantos pagaram a entrada, nos últimos 30 dias, 90 dias ou 12 meses.
+- **As tuas campanhas.** Acrescenta `?de=<nome>` às ligações que partilhas (por exemplo, `consultorioaberto.pt/?de=grupo-psicologos`): o painel monta-as por ti. Sem `?de=`, a origem é o site de onde a pessoa veio (Google, Instagram…). A assinatura "Site feito por Consultório Aberto" dos sites dos clientes leva `?de=assinatura`, por isso também vês quantos chegam por ela. Os sites publicados antes disto só a ganham com "Voltar a publicar todos os sites".
 
 ## Imagens para partilhar e pré-visualização dos links
 
@@ -136,7 +144,8 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 
 | Quero mudar | Ficheiro |
 |---|---|
-| WhatsApp, email, preço e o teu nome na página principal | `modelos/principal/config.json` |
+| WhatsApp, email, preço, desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
+| O fornecedor do servidor, que aparece no acordo de dados e no aviso de privacidade | `modelos/principal/config.json` (`fornecedorServidor`) |
 | Textos da página principal | `modelos/principal/index.html` |
 | Modelo dos sites dos clientes | `modelos/site/index.html`, `modelos/site/texto.html` (a página de cada texto) e `modelos/site/estilos.css` |
 | O que os sites fazem no browser (esconder o que já passou, contar as visitas) | `modelos/site/site.js` |
@@ -145,9 +154,9 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 | O email que os clientes juntam como gestor do perfil no Google Maps (o da tua conta Google) | `modelos/principal/config.json` (`emailGoogle`) |
 | Perguntas do questionário | `src/lib/campos.js` |
 | Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |
-| Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html`. O que está entre parênteses retos é para decidires |
-| Tirar o aviso "Rascunho" dos termos e do acordo, depois de um jurista os rever | `modelos/principal/config.json` (`"termosRevistos": true`) |
-| Tirar o aviso "Modelo por rever" dos documentos, depois de um jurista os rever | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
+| Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html` |
+| Tirar o aviso "Rascunho" dos termos e do acordo | `modelos/principal/config.json` (`"termosRevistos": true`) |
+| Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
 | Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json` (volta a ser lido sempre que o servidor arranca) |
 
@@ -171,8 +180,8 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
-- [ ] Trocar o WhatsApp (`+351 900 000 000`) e o responsável (`[O teu nome]`) em `modelos/principal/config.json`. Confirmar que o `emailGoogle` é o de uma conta Google tua: é esse que os clientes juntam como gestor no Google Maps.
-- [ ] Rever com um jurista os avisos de privacidade, os termos do serviço, o acordo de tratamento de dados e os documentos para imprimir. Decidir o que está entre parênteses retos nos termos (IVA, prazo para pagar a anuidade, devolução, tribunal) e o fornecedor do servidor no acordo.
+- [ ] Em `modelos/principal/config.json`: trocar o WhatsApp (`+351 900 000 000`) e preencher o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). A lei do comércio eletrónico manda mostrá-los. Confirmar que o `emailGoogle` é o de uma conta Google tua e que o `fornecedorServidor` é o que escolheste.
+- [ ] Os textos legais foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Antes de tirar os avisos "Rascunho" e "Modelo por rever", decide se os mostras assim ou se pedes primeiro a revisão a um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais a justificam.
 - [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`, incluindo os alertas (passo 8) e as cópias fora do servidor. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Quando houver mais movimento, passar do SQLite para PostgreSQL. Só muda `src/lib/bd.js`.
 

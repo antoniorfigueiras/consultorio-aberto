@@ -95,6 +95,11 @@ export default async function Painel({ searchParams }) {
           {porRever === 0 ? 'Não há pedidos por rever.' : porRever === 1 ? 'Há 1 pedido por rever.' : `Há ${porRever} pedidos por rever.`}
           {avisoPagamentos && ` ${avisoPagamentos.charAt(0).toUpperCase()}${avisoPagamentos.slice(1)}.`}
         </p>
+        <div className="acoes painel-atalhos">
+          <a className="botao botao--contorno botao--pequeno" href="/painel/origens">
+            De onde vêm os pedidos
+          </a>
+        </div>
         {clientes.length > 0 && (
           <>
             <form className="painel-procura" action="/painel/" role="search">

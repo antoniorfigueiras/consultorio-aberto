@@ -1,16 +1,19 @@
-import { apagarEstatisticasAntes, clientesComNotificacoes, listarClientes, marcarTarefa, obterCliente, pagamentosPorCliente } from './bd';
+import { apagarCliente, apagarEstatisticasAntes, clientesComNotificacoes, listarClientes, marcarTarefa, obterCliente, pagamentosPorCliente } from './bd';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, horariosFuturos, somarDias } from './disponibilidade';
 import { resumoEstatisticas } from './estatisticas';
+import { apagarFotografias } from './fotografias';
 import { notificarAdmin, notificarCliente } from './notificacoes';
 import { estadoDoPagamento } from './pagamentos';
 
 // Tarefas periódicas da app: o resumo semanal nas notificações dos clientes, os avisos de renovação para ti
-// e a limpeza das estatísticas antigas.
+// e a limpeza das estatísticas antigas e dos pedidos sem resposta.
 // Correm dentro do servidor, de hora a hora. A tabela "tarefas" garante que cada uma só se faz uma vez.
 
 const DIAS_PARA_CONFIRMAR_VAGAS = 30;
 const DIAS_DE_ESTATISTICAS = 400;
+// O aviso de privacidade promete apagar os pedidos que não avançam ao fim de um ano sem novidades
+const DIAS_DE_PEDIDOS_PARADOS = 365;
 
 // A segunda-feira da semana de um dia: dá o nome à semana
 const segundaFeira = (dia) => somarDias(dia, -((new Date(`${dia}T12:00:00Z`).getUTCDay() + 6) % 7));
@@ -70,9 +73,33 @@ export async function avisarRenovacoes(hoje = agoraEmLisboa().dia) {
   return avisos;
 }
 
+// Apaga os pedidos por rever que não mudam há mais de um ano e nunca pagaram nada: os dados e a fotografia.
+// Avisa-te de quantos foram. Devolve quantos apagou.
+export async function apagarPedidosParados(hoje = agoraEmLisboa().dia) {
+  const limite = somarDias(hoje, -DIAS_DE_PEDIDOS_PARADOS);
+  const pagamentos = pagamentosPorCliente();
+  const parados = listarClientes().filter(
+    (cliente) => cliente.estado === 'por_rever' && cliente.atualizadoEm.slice(0, 10) < limite && !(pagamentos.get(cliente.id) ?? []).length,
+  );
+  for (const cliente of parados) {
+    await apagarFotografias(cliente);
+    apagarCliente(cliente.id);
+  }
+  if (parados.length) {
+    await notificarAdmin({
+      titulo: 'Pedidos antigos apagados',
+      texto: `${contar(parados.length, 'pedido sem novidades há mais de um ano foi apagado', 'pedidos sem novidades há mais de um ano foram apagados')}, como diz o aviso de privacidade.`,
+      url: '/painel/',
+      tag: 'pedidos-parados',
+    });
+  }
+  return parados.length;
+}
+
 export async function correrTarefas(agora = agoraEmLisboa()) {
-  // Uma vez por dia: as estatísticas guardam pouco mais de um ano
+  // Uma vez por dia: as estatísticas guardam pouco mais de um ano, e os pedidos parados há mais de um ano saem
   if (marcarTarefa(`limpar-estatisticas-${agora.dia}`)) apagarEstatisticasAntes(somarDias(agora.dia, -DIAS_DE_ESTATISTICAS));
+  if (marcarTarefa(`limpar-pedidos-${agora.dia}`)) await apagarPedidosParados(agora.dia);
 
   // O resumo sai à segunda-feira a partir das 9h. Se o servidor estiver parado nessa altura, sai quando voltar, na mesma semana.
   const semana = segundaFeira(agora.dia);

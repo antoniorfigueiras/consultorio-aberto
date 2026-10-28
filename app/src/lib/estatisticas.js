@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { contarEstatistica, estatisticasDesde, obterClientePorSlug } from './bd';
+import { contarEstatistica, contarVisitaPrincipal, estatisticasDesde, obterClientePorSlug } from './bd';
+import { PAGINAS_PRINCIPAIS, limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
 
@@ -92,6 +93,19 @@ export function registarEvento({ ip, site, tipo, texto, de }) {
     const origem = origemDaVisita(de);
     if (origem) contarEstatistica(cliente.id, dia, `de:${origem}`);
   }
+  return true;
+}
+
+/**
+ * Uma visita a uma página do Consultório Aberto para psicólogos (modelos/principal/origem.js). Devolve true se contou.
+ * { ip, pagina: inicio, calculadora ou comecar, de: a origem que a página recebeu do servidor (lib/origens.js) }
+ */
+export function registarVisitaPrincipal({ ip, pagina, de }) {
+  if (!Object.hasOwn(PAGINAS_PRINCIPAIS, pagina)) return false;
+  const origem = limparOrigem(de) || 'direto';
+  const pessoa = createHash('sha256').update(`${SEGREDO} ${ip}`).digest('base64url').slice(0, 16);
+  if (repetido(`${pessoa} principal ${pagina}`, JANELA_VISITA, Date.now())) return false;
+  contarVisitaPrincipal(agoraEmLisboa().dia, pagina, origem);
   return true;
 }
 

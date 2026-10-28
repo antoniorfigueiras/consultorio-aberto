@@ -100,7 +100,8 @@ function Acrescentar({ id, rotulo, aoAcrescentar }) {
   );
 }
 
-export default function AssistentePedido() {
+// origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null
+export default function AssistentePedido({ origem = '', convite = null }) {
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState('');
@@ -232,7 +233,7 @@ export default function AssistentePedido() {
       return;
     }
     if (!consentimento) {
-      setErro('Para continuar, aceita o aviso de privacidade.');
+      setErro('Para continuar, confirma que leste os termos do serviço e o aviso de privacidade.');
       return;
     }
 
@@ -241,6 +242,8 @@ export default function AssistentePedido() {
     const corpo = new FormData();
     corpo.append('respostas', JSON.stringify(respostas));
     corpo.append('consentimento', 'sim');
+    corpo.append('origem', origem);
+    if (convite) corpo.append('convite', convite.codigo);
     if (fotografia) corpo.append('fotografia', fotografia.ficheiro);
 
     try {
@@ -294,6 +297,11 @@ export default function AssistentePedido() {
             Ver o meu site
           </button>
         </header>
+        {convite && (
+          <p className="assistente__convite">
+            <strong>Convite de {convite.nome}.</strong> Se fizeres o teu site connosco, tens {convite.desconto} € de desconto na primeira anuidade.
+          </p>
+        )}
 
         <div
           className="progresso"
@@ -603,15 +611,15 @@ export default function AssistentePedido() {
               <div className="caixa-verificacao">
                 <input id="r-consentimento" type="checkbox" checked={consentimento} onChange={(evento) => setConsentimento(evento.target.checked)} />
                 <label htmlFor="r-consentimento">
-                  Li o{' '}
-                  <a href="/privacidade" target="_blank" rel="noopener">
-                    aviso de privacidade
-                  </a>{' '}
-                  e os{' '}
+                  Li e aceito os{' '}
                   <a href="/termos" target="_blank" rel="noopener">
                     termos do serviço
                   </a>
-                  , e aceito que guardem estes dados para fazer o meu site.
+                  , e li o{' '}
+                  <a href="/privacidade" target="_blank" rel="noopener">
+                    aviso de privacidade
+                  </a>
+                  .
                 </label>
               </div>
             </>

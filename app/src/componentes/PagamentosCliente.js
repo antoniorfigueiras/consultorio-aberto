@@ -1,15 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { agoraEmLisboa } from '@/lib/disponibilidade';
 import { TIPOS_PAGAMENTO, dataCompleta, euros } from '@/lib/pagamentos';
 
 /**
  * Os pagamentos de um cliente, no painel: até quando está pago, a lista e o registo de um pagamento novo.
- * valores: o preço da entrada e da anuidade (modelos/principal/config.json), para preencher o valor.
+ * valores: o preço da entrada e da anuidade deste cliente (o combinado, se for fundador, e com o desconto dos convites),
+ * para preencher o valor. descontoTexto: a explicação do desconto, se houver.
  * numeroWhatsapp: o número do cliente, com indicativo, para o lembrete da renovação.
  */
-export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhatsapp, inicial, valores }) {
+export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhatsapp, inicial, valores, descontoTexto = '' }) {
+  const router = useRouter();
   const [pagamentos, setPagamentos] = useState(inicial.pagamentos);
   const [estado, setEstado] = useState(inicial.estado);
   const tipoSugerido = pagamentos.length ? 'anuidade' : 'entrada';
@@ -17,6 +20,11 @@ export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhats
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
+
+  // Os valores mudam quando a página se atualiza (um pagamento gasta o desconto dos convites, o preço de fundador muda…)
+  useEffect(() => {
+    setNovo((atual) => ({ ...atual, valor: valores[atual.tipo] ?? atual.valor }));
+  }, [valores.entrada, valores.anuidade]);
 
   async function pedir(url, opcoes) {
     setOcupado(true);
@@ -47,6 +55,8 @@ export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhats
     setEstado(resultado.estado);
     setNovo({ dia: agoraEmLisboa().dia, tipo: 'anuidade', valor: valores.anuidade, nota: '' });
     setMensagem({ tipo: 'ok', texto: textoOk });
+    // O desconto dos convites e o resto da página dependem dos pagamentos
+    router.refresh();
   }
 
   async function registar(evento) {
@@ -122,6 +132,7 @@ export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhats
         </ul>
       )}
 
+      {descontoTexto && <p className="campo__ajuda pagamentos__desconto">{descontoTexto}</p>}
       <form className="formulario-linha" onSubmit={registar} noValidate>
         {campo(
           'dia',

@@ -2,19 +2,22 @@ import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import CancelarCliente from '@/componentes/CancelarCliente';
+import ConvitesCliente from '@/componentes/ConvitesCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
 import FundadorCliente from '@/componentes/FundadorCliente';
 import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
-import { notasDoCliente, obterCliente, pagamentosDoCliente } from '@/lib/bd';
+import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
+import { nomeDaOrigem } from '@/lib/campanhas';
+import { convitesDoCliente } from '@/lib/convites';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { MAXIMO_FRASE, fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
-import { estadoDoPagamento } from '@/lib/pagamentos';
+import { estadoDoPagamento, euros } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
@@ -33,6 +36,10 @@ export default async function PaginaCliente({ params }) {
   const fundador = exemplo ? null : fundadorDoCliente(cliente.id);
   const primeiroNome = cliente.dados.nome.split(/\s+/)[0];
   const numeroWhatsapp = numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '');
+  // O preço dele (o combinado, se for fundador), com o desconto dos convites na próxima anuidade
+  const precos = precosDoCliente(fundador);
+  const convites = exemplo ? null : convitesDoCliente(cliente, precos.anuidade);
+  const origem = origensDosClientes().get(cliente.id)?.origem;
 
   return (
     <>
@@ -82,12 +89,14 @@ export default async function PaginaCliente({ params }) {
               publicado={cliente.estado === 'publicado'}
               maximoFrase={MAXIMO_FRASE}
             />
+            <ConvitesCliente origem={origem ? nomeDaOrigem(origem) : 'sem origem registada'} resumo={convites} />
             <PagamentosCliente
               clienteId={cliente.id}
               primeiroNome={primeiroNome}
               numeroWhatsapp={numeroWhatsapp}
               inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
-              valores={precosDoCliente(fundador)}
+              valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto }}
+              descontoTexto={convites.descontoCentimos > 0 ? `A anuidade sugerida já tem o desconto dos convites (${euros(convites.descontoCentimos)}).` : ''}
             />
             <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />
           </>

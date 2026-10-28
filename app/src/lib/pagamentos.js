@@ -53,7 +53,8 @@ export function paraCentimos(texto) {
 export function normalizarPagamento(entrada, hoje = agoraEmLisboa().dia) {
   const dia = String(entrada?.dia ?? '');
   const tipo = String(entrada?.tipo ?? '');
-  const valorCentimos = paraCentimos(entrada?.valor);
+  // 0 também vale: uma anuidade paga toda com o desconto dos convites regista-se na mesma, para contar o ano
+  const valorCentimos = /^\s*0+([.,]0+)?\s*€?\s*$/.test(String(entrada?.valor ?? '')) ? 0 : paraCentimos(entrada?.valor);
   const nota = String(entrada?.nota ?? '').replace(/\s+/g, ' ').trim();
   const erros = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || Number.isNaN(Date.parse(`${dia}T00:00:00Z`)) || new Date(`${dia}T00:00:00Z`).toISOString().slice(0, 10) !== dia) {

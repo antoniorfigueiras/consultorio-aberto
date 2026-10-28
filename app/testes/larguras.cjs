@@ -99,8 +99,16 @@ async function prepararDados(app) {
   const frase = 'Em dois dias tinha o site no ar, com a cédula à vista. Mudo as vagas no telemóvel entre consultas e os pacientes chegam-me já pelo Google.';
   await obter(`/api/clientes/${maria.id}/fundador`, { method: 'PUT', ...json({ fundador: true, entrada: '99', anuidade: '79', frase, autorizado: true }, admin) });
   await obter(`/api/clientes/${base.cliente('Bruno Porto').id}/fundador`, { method: 'PUT', ...json({ fundador: true, frase: 'Simples.', autorizado: true }, admin) });
+  // Visitas e pedidos de várias origens, com nomes de campanha compridos, para a tabela do painel
+  const inserirVisita = base.bd.prepare('INSERT INTO visitas_principal (dia, pagina, origem, total) VALUES (?, ?, ?, ?)');
+  for (const [pagina, origem, total] of [['inicio', 'instagram', 1234], ['calculadora', 'instagram', 310], ['comecar', 'instagram', 95], ['inicio', 'sessao-universidade-do-minho-psicologia', 48], ['inicio', 'direto', 12]]) {
+    inserirVisita.run(diaLisboa(0), pagina, origem, total);
+  }
+  base.bd.prepare("UPDATE clientes SET origem = 'instagram' WHERE id = ?").run(maria.id);
   base.fechar();
-  return { admin, cliente, maria, slugTexto: texto.texto.slug };
+  // A app cria o link de convite da Maria na primeira vez que abre
+  const codigo = (await (await obter('/meu/', { headers: { cookie: cliente } })).text()).match(/\?convite=([a-z0-9]{8})/)?.[1];
+  return { admin, cliente, maria, slugTexto: texto.texto.slug, codigo };
 }
 
 executar(async () => {
@@ -113,11 +121,12 @@ executar(async () => {
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-navegador-'));
   let navegador;
   try {
-    const { admin, cliente, maria, slugTexto } = await prepararDados(app);
+    const { admin, cliente, maria, slugTexto, codigo } = await prepararDados(app);
     const PAGINAS = [
-      '/', '/privacidade', '/termos', '/acordo-dados', '/comecar', '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade', '/exemplo/textos/ansiedade-quando-pedir-ajuda.html',
-      `/sites/${maria.slug}/`, `/sites/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos', '/psicologos/vila-nova-de-gaia',
-      '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/painel/', `/painel/${maria.id}`,
+      '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
+      '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/sites/${maria.slug}/`, `/sites/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
+      '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
+      `/painel/${maria.id}`, '/painel/origens',
     ];
 
     navegador = spawn(NAVEGADOR, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${PORTA_DEPURACAO}`, `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
