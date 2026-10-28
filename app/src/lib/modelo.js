@@ -104,8 +104,11 @@ const corpoHtml = (corpo) =>
     })
     .join('\n        ');
 
-// O script de cada página (modelos/site/site.js), com a configuração dentro
-function scriptHtml({ urlEstatisticas = '', site = '', texto = '' }) {
+// O script de cada página (modelos/site/site.js), com a configuração dentro.
+// Só vai quando faz falta: com estatísticas, ou com um aviso ou horários para esconder quando passarem.
+// (Na pré-visualização do assistente, o quadro nem deixa correr scripts.)
+function scriptHtml({ urlEstatisticas = '', site = '', texto = '', comDatas = false }) {
+  if (!urlEstatisticas && !comDatas) return '';
   const config = JSON.stringify({ estatisticas: urlEstatisticas, site, texto }).replace(/</g, '\\u003c');
   return `<script>\n${ler('site/site.js').replace('/*CONFIG*/ null', config)}</script>`;
 }
@@ -352,21 +355,21 @@ function valoresDoSite(cliente, ligacoes) {
     jsonLd,
     partilhaHtml,
   };
-  return { dados, valores, textos };
+  return { dados, valores, textos, comDatas: Boolean(aviso) || horarios.length > 0 };
 }
 
 // As páginas principais do site de um cliente: a inicial e o aviso de privacidade
 export function paginasCliente(cliente, ligacoes) {
-  const { valores } = valoresDoSite(cliente, ligacoes);
+  const { valores, comDatas } = valoresDoSite(cliente, ligacoes);
   return {
-    index: preencher(ler('site/index.html'), { ...valores, scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug }) }, 'modelos/site/index.html'),
+    index: preencher(ler('site/index.html'), { ...valores, scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, comDatas }) }, 'modelos/site/index.html'),
     privacidade: preencher(ler('site/privacidade.html'), valores, 'modelos/site/privacidade.html'),
   };
 }
 
 // A página de um texto (artigo), ou null se não existir. As ligacoes são as de uma página dentro da pasta textos/.
 export function paginaTexto(cliente, slug, ligacoes) {
-  const { dados, valores, textos } = valoresDoSite(cliente, ligacoes);
+  const { dados, valores, textos, comDatas } = valoresDoSite(cliente, ligacoes);
   const texto = textos.find((candidato) => candidato.slug === slug);
   if (!texto) return null;
 
@@ -393,7 +396,7 @@ export function paginaTexto(cliente, slug, ligacoes) {
       textoCorpoHtml: corpoHtml(texto.corpo),
       textoPartilhaHtml: url ? `<meta property="og:url" content="${escapar(url)}">\n<link rel="canonical" href="${escapar(url)}">` : '',
       textoJsonLd: jsonLd,
-      scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, texto: texto.slug }),
+      scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, texto: texto.slug, comDatas }),
     },
     'modelos/site/texto.html',
   );
