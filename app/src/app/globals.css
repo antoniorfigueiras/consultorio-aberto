@@ -1724,3 +1724,82 @@ a {
 .painel-vazio {
   margin-bottom: 32px;
 }
+
+.cartao-cliente__fundador {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--salva);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Google Maps e fundadores (painel e app) ---------- */
+.grupo__subtitulo {
+  margin: 28px 0 8px;
+  font-size: 22px;
+}
+
+.formulario-linha--sem-margem {
+  margin-top: 0;
+}
+
+.passos-app {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding-left: 22px;
+}
+
+.passos-app li {
+  padding-left: 4px;
+}
+
+.dados-copiar {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.dados-copiar > div {
+  padding: 10px 8px 10px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.dados-copiar dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.dados-copiar dd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 0;
+}
+
+/* O horário vem em várias linhas; os endereços compridos partem em qualquer sítio */
+.dados-copiar__valor {
+  min-width: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.dados-copiar .botao {
+  flex: none;
+}
+
+.dados-copiar dd.dados-copiar__longo {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dados-copiar .campo__ajuda {
+  margin: 6px 0 0;
+}
+
+.dados-copiar__estado {
+  margin: 8px 0 0;
+}

@@ -19,6 +19,7 @@ export const CONTACTOS = {
 
 export const ORIGENS = {
   google: 'Google',
+  maps: 'Google Maps',
   pesquisa: 'Outros motores de pesquisa',
   instagram: 'Instagram',
   facebook: 'Facebook',
@@ -32,10 +33,12 @@ export const ORIGENS = {
 // "colegas com vagas" não é um contacto: é o paciente a ir ver outros psicólogos
 const TIPOS = new Set(['visita', 'texto', 'rede', ...Object.keys(CONTACTOS)]);
 
-// De onde veio a visita, a partir do domínio e da primeira parte do caminho que o site envia (por exemplo, www.google.com/)
+// De onde veio a visita, a partir do domínio e da primeira parte do caminho que o site envia (por exemplo, www.google.com/).
+// "maps": a ligação do perfil no Google Maps, que leva ?de=maps (lib/google.js).
 export function origemDaVisita(de) {
   if (de === 'interno') return null;
   if (!de) return 'direto';
+  if (de === 'maps') return 'maps';
   const [dominio, caminho = ''] = String(de).toLowerCase().split('/');
   const nosso = urlPublico() ? new URL(urlPublico()).hostname : 'consultorioaberto.pt';
   if (dominio === nosso || dominio === `www.${nosso}`) return caminho === 'psicologos' ? 'diretorio' : caminho === 'rede' ? 'rede' : 'outros';

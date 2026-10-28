@@ -2,6 +2,8 @@ import EntrarComLink from '@/componentes/EntrarComLink';
 import MeuConsultorio from '@/componentes/MeuConsultorio';
 import { horariosFuturos } from '@/lib/disponibilidade';
 import { resumoEstatisticas } from '@/lib/estatisticas';
+import { fundadorDoCliente } from '@/lib/fundadores';
+import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, linkWhatsapp, profissoes } from '@/lib/modelo';
 import { chavePublica } from '@/lib/notificacoes';
@@ -42,6 +44,11 @@ export default async function Meu({ searchParams }) {
   const { cor, corClara, corTexto } = profissoes()[dados.profissao] ?? profissoes().psicologia;
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
+  const origem = await origemDoPedido();
+
+  // O Google Maps só aparece na app quando é a vez do cliente (ou depois); a página principal, se autorizou
+  const google = temConsultorio(cliente) ? googleDoCliente(cliente.id) : null;
+  const fundador = fundadorDoCliente(cliente.id);
 
   return (
     <MeuConsultorio
@@ -50,7 +57,7 @@ export default async function Meu({ searchParams }) {
       publicado={publicado}
       linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `)}
-      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, endereco: enderecoCurto(enderecoCompleto(cliente, await origemDoPedido())) } : null}
+      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       horariosLivres={horariosFuturos(dados.horariosLivres)}
@@ -59,6 +66,17 @@ export default async function Meu({ searchParams }) {
       aviso={dados.aviso ?? null}
       totalTextos={(dados.textos ?? []).length}
       chavePublica={chavePublica()}
+      google={
+        google && google.estado !== 'por_fazer'
+          ? {
+              inicial: google,
+              dados: dadosParaOGoogle(cliente, origem, { paraOCliente: true }),
+              emailGoogle: emailParaOGoogle(),
+              linkAjuda: linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Preciso de ajuda com o Google Maps.`),
+            }
+          : null
+      }
+      fraseNaPaginaPrincipal={fundador?.autorizadoEm ? fundador.frase : ''}
     />
   );
 }

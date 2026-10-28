@@ -4,7 +4,7 @@ import path from 'node:path';
 import { DADOS, MODELOS } from './caminhos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 4;
+const ESQUEMA = 5;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -63,6 +63,9 @@ function bd() {
   if (!colunas.includes('token_hash')) ligacao.exec('ALTER TABLE clientes ADD COLUMN token_hash TEXT');
   // As tuas notas sobre cada cliente: só aparecem no painel, por isso ficam fora dos dados do site
   if (!colunas.includes('notas')) ligacao.exec("ALTER TABLE clientes ADD COLUMN notas TEXT NOT NULL DEFAULT ''");
+  // Em JSON, também fora dos dados do site: em que passo está o perfil no Google Maps e o acordo de fundador
+  if (!colunas.includes('google')) ligacao.exec("ALTER TABLE clientes ADD COLUMN google TEXT NOT NULL DEFAULT ''");
+  if (!colunas.includes('fundador')) ligacao.exec("ALTER TABLE clientes ADD COLUMN fundador TEXT NOT NULL DEFAULT ''");
   semearExemplo(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
@@ -240,6 +243,27 @@ export function guardarNotas(id, notas) {
 
 // Todas as notas (Map id → texto), para a pesquisa do painel
 export const notasPorCliente = () => new Map(bd().prepare('SELECT id, notas FROM clientes').all().map((linha) => [Number(linha.id), linha.notas]));
+
+// ---------- Google Maps e fundadores (lib/google.js e lib/fundadores.js) ----------
+
+// As colunas guardam JSON, ou '' quando ainda não há nada (que se lê como null)
+const COLUNAS_JSON = new Set(['google', 'fundador']);
+const lerJson = (texto) => (texto ? JSON.parse(texto) : null);
+
+function colunaJson(coluna) {
+  if (!COLUNAS_JSON.has(coluna)) throw new Error(`Coluna desconhecida: ${coluna}`);
+  return coluna;
+}
+
+export const lerDoCliente = (coluna, id) => lerJson(bd().prepare(`SELECT ${colunaJson(coluna)} AS valor FROM clientes WHERE id = ?`).get(Number(id))?.valor);
+
+export function guardarNoCliente(coluna, id, valor) {
+  bd().prepare(`UPDATE clientes SET ${colunaJson(coluna)} = ? WHERE id = ?`).run(valor ? JSON.stringify(valor) : '', Number(id));
+}
+
+// De todos os clientes (Map id → valor), para a lista do painel e para a página principal
+export const lerDeTodos = (coluna) =>
+  new Map(bd().prepare(`SELECT id, ${colunaJson(coluna)} AS valor FROM clientes`).all().map((linha) => [Number(linha.id), lerJson(linha.valor)]));
 
 // ---------- Pagamentos ----------
 

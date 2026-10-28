@@ -26,12 +26,20 @@
     }
   };
 
-  // De onde veio a visita: só o domínio e a primeira parte do caminho (por exemplo, consultorioaberto.pt/psicologos)
+  // De onde veio a visita: só o domínio e a primeira parte do caminho (por exemplo, consultorioaberto.pt/psicologos).
+  // A ligação do perfil no Google Maps leva ?de=maps: conta como Google Maps, e sai do endereço para não ir parar a links partilhados.
   let de = '';
-  try {
-    const anterior = new URL(document.referrer);
-    de = anterior.hostname === location.hostname ? 'interno' : `${anterior.hostname}/${anterior.pathname.split('/')[1]}`;
-  } catch {}
+  const endereco = new URL(location.href);
+  if (endereco.searchParams.get('de') === 'maps') {
+    de = 'maps';
+    endereco.searchParams.delete('de');
+    history.replaceState(history.state, '', endereco.pathname + endereco.search + endereco.hash);
+  } else {
+    try {
+      const anterior = new URL(document.referrer);
+      de = anterior.hostname === location.hostname ? 'interno' : `${anterior.hostname}/${anterior.pathname.split('/')[1]}`;
+    } catch {}
+  }
 
   enviar(config.texto ? { tipo: 'texto', texto: config.texto, de } : { tipo: 'visita', de });
   document.addEventListener('click', (evento) => {

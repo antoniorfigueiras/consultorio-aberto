@@ -4,14 +4,19 @@ import Cabecalho from '@/componentes/Cabecalho';
 import CancelarCliente from '@/componentes/CancelarCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
+import FundadorCliente from '@/componentes/FundadorCliente';
+import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
 import { notasDoCliente, obterCliente, pagamentosDoCliente } from '@/lib/bd';
 import { resumoEstatisticas } from '@/lib/estatisticas';
+import { MAXIMO_FRASE, fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
+import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
 import { estadoDoPagamento } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
+import { origemDoPedido } from '@/lib/vistas';
 
 export const metadata = { title: 'Cliente · Consultório Aberto', robots: { index: false } };
 
@@ -25,6 +30,9 @@ export default async function PaginaCliente({ params }) {
   const exemplo = cliente.estado === 'exemplo';
   const pagamentos = pagamentosDoCliente(cliente.id);
   const { preco, anuidade } = configPrincipal();
+  const fundador = exemplo ? null : fundadorDoCliente(cliente.id);
+  const primeiroNome = cliente.dados.nome.split(/\s+/)[0];
+  const numeroWhatsapp = numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '');
 
   return (
     <>
@@ -56,12 +64,30 @@ export default async function PaginaCliente({ params }) {
         {!exemplo && (
           <>
             <NotasCliente clienteId={cliente.id} inicial={notasDoCliente(cliente.id)} />
+            {temConsultorio(cliente) && (
+              <GoogleMapsCliente
+                clienteId={cliente.id}
+                inicial={googleDoCliente(cliente.id)}
+                estados={ESTADOS_GOOGLE}
+                dados={dadosParaOGoogle(cliente, await origemDoPedido())}
+                emailGoogle={emailParaOGoogle()}
+                primeiroNome={primeiroNome}
+                numeroWhatsapp={numeroWhatsapp}
+              />
+            )}
+            <FundadorCliente
+              clienteId={cliente.id}
+              inicial={fundador}
+              precosBase={{ preco, anuidade }}
+              publicado={cliente.estado === 'publicado'}
+              maximoFrase={MAXIMO_FRASE}
+            />
             <PagamentosCliente
               clienteId={cliente.id}
-              primeiroNome={cliente.dados.nome.split(/s+/)[0]}
-              numeroWhatsapp={numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '')}
+              primeiroNome={primeiroNome}
+              numeroWhatsapp={numeroWhatsapp}
               inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
-              valores={{ entrada: preco, anuidade }}
+              valores={precosDoCliente(fundador)}
             />
             <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />
           </>

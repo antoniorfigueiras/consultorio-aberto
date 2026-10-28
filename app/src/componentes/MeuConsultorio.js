@@ -3,9 +3,11 @@
 import { useEffect, useState } from 'react';
 import AvisoNoSite from './AvisoNoSite';
 import EstatisticasSite from './EstatisticasSite';
+import GoogleMapsMeu from './GoogleMapsMeu';
 import HorariosLivres from './HorariosLivres';
 import ImagemParaPartilhar from './ImagemParaPartilhar';
 import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
+import PaginaPrincipalMeu from './PaginaPrincipalMeu';
 import { pedirMeu } from './pedirMeu';
 
 const OPCOES_VAGAS = [
@@ -20,6 +22,7 @@ const dataPorExtenso = (iso) =>
 /**
  * A app do profissional no telemóvel (PWA): as estatísticas do site, as vagas, os horários livres, o aviso, os textos…
  * pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js). estatisticas: lib/estatisticas.js (null sem site publicado).
+ * google: o perfil no Google Maps (null enquanto não é a vez do cliente). fraseNaPaginaPrincipal: só para os fundadores que autorizaram.
  */
 export default function MeuConsultorio({
   inicial,
@@ -35,6 +38,8 @@ export default function MeuConsultorio({
   aviso,
   totalTextos,
   chavePublica,
+  google,
+  fraseNaPaginaPrincipal,
 }) {
   const [estado, setEstado] = useState(inicial);
   const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
@@ -101,6 +106,9 @@ export default function MeuConsultorio({
         </div>
 
         {estatisticas && <EstatisticasSite resumo={estatisticas} />}
+
+        {/* Na vez do cliente, os passos ficam no topo; depois, o estado do perfil fica mais abaixo */}
+        {google?.inicial.estado === 'cliente' && <GoogleMapsMeu {...google} />}
 
         <section className="grupo" aria-labelledby="t-vagas">
           <h2 id="t-vagas">As tuas vagas</h2>
@@ -193,6 +201,10 @@ export default function MeuConsultorio({
             <span>Aparecer no diretório</span>
           </label>
         </section>
+
+        {google && google.inicial.estado !== 'cliente' && <GoogleMapsMeu {...google} />}
+
+        {fraseNaPaginaPrincipal && <PaginaPrincipalMeu frase={fraseNaPaginaPrincipal} />}
 
         {partilha && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
 

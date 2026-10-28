@@ -59,8 +59,19 @@ O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js`
 
 - **Pagamentos.** Em cada cliente, registas a entrada e as anuidades (dia, valor e uma nota, por exemplo "MB Way, fatura FT 2026/14"). A entrada inclui o primeiro ano e cada anuidade acrescenta outro, a contar do fim do anterior ou do dia em que foi paga, o que for mais tarde. A fatura continua a fazer-se num programa de faturação certificado: aqui fica só o registo.
 - **Renovações.** A lista do painel mostra até quando cada site está pago, e o topo diz quantas renovações há nos próximos 30 dias e quantos pagamentos estão em atraso. No telemóvel, recebes uma notificação quando faltam 30 dias e outra se o pagamento passar a estar em atraso (a partir das 9h, uma vez cada). Na página do cliente, "Lembrar por WhatsApp" abre a mensagem já escrita.
-- **Pesquisa e notas.** A lista procura pelo nome, cidade, email, telefone, endereço, domínio e pelas tuas notas, sem ligar a acentos nem maiúsculas, e filtra por "Por rever", "Publicados" e "A cobrar". Cada cliente tem notas que só tu vês: não entram nos dados do site nem na app dele.
+- **Pesquisa e notas.** A lista procura pelo nome, cidade, email, telefone, endereço, domínio e pelas tuas notas, sem ligar a acentos nem maiúsculas, e filtra por "Por rever", "Publicados", "A cobrar" e "Sem Google Maps". Cada cliente tem notas que só tu vês: não entram nos dados do site nem na app dele.
 - **Cancelar.** Quando um cliente sai, "Descarregar o site (zip)" dá-te os ficheiros todos para lhe enviares, como a página principal promete: sem a contagem de visitas, sem a rede e com um LEIA-ME. Depois, "Apagar o cliente" tira o site do ar e apaga os dados, as fotografias, as estatísticas e os pagamentos. As cópias de segurança ainda os guardam durante 14 dias.
+
+## Google Maps e fundadores (painel)
+
+- **Google Maps.** A Google só deixa confirmar um consultório a quem o gere, muitas vezes com um vídeo gravado lá. Por isso:
+  1. Em cada cliente com morada, no painel, escolhes "À espera do cliente".
+  2. A app dele mostra os passos que só ele pode dar: criar o perfil com a conta Google dele, confirmar que o consultório é dele e juntar o teu email como gestor (`emailGoogle` em `config.json`). O telemóvel dele é avisado, e "Lembrar por WhatsApp" abre a mensagem escrita.
+  3. Quando ele carrega em "Já fiz os três passos", recebes uma notificação. Completas o perfil com os dados do painel, prontos a copiar (a descrição faz-se a partir do site).
+  4. No fim, escolhes "No Google Maps" e colas a ligação do perfil. A app dele passa a mostrá-la.
+
+  A ligação para o site leva `?de=maps`: as visitas que vêm do Maps aparecem à parte nas estatísticas. Quem só dá consultas online não tem esta secção, porque a Google não aceita esses perfis.
+- **Fundadores.** Em cada cliente, "É fundador" guarda o preço combinado da entrada e da anuidade (os pagamentos e o lembrete da renovação passam a usá-lo), uma frase dele e a autorização para a mostrar. Com a autorização e o site publicado, a página principal ganha a secção "Quem já abriu o consultório connosco": o nome, a fotografia, a frase e a ligação para o site, por ordem de autorização. Sem ninguém autorizado, a secção não aparece. O cliente pode retirar a autorização na app (e tu és avisado); o preço combinado fica.
 
 ## Imagens para partilhar e pré-visualização dos links
 
@@ -130,7 +141,8 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 | Modelo dos sites dos clientes | `modelos/site/index.html`, `modelos/site/texto.html` (a página de cada texto) e `modelos/site/estilos.css` |
 | O que os sites fazem no browser (esconder o que já passou, contar as visitas) | `modelos/site/site.js` |
 | Frases das outras línguas nos sites | `src/lib/modelo.js` (`LINGUAS`) |
-| Cores, nomes e perguntas frequentes das profissões | `modelos/site/profissoes.json` |
+| Cores, nomes, perguntas frequentes e categoria no Google Maps das profissões | `modelos/site/profissoes.json` |
+| O email que os clientes juntam como gestor do perfil no Google Maps (o da tua conta Google) | `modelos/principal/config.json` (`emailGoogle`) |
 | Perguntas do questionário | `src/lib/campos.js` |
 | Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |
 | Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html`. O que está entre parênteses retos é para decidires |
@@ -159,7 +171,7 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
-- [ ] Trocar o WhatsApp (`+351 900 000 000`) e o responsável (`[O teu nome]`) em `modelos/principal/config.json`.
+- [ ] Trocar o WhatsApp (`+351 900 000 000`) e o responsável (`[O teu nome]`) em `modelos/principal/config.json`. Confirmar que o `emailGoogle` é o de uma conta Google tua: é esse que os clientes juntam como gestor no Google Maps.
 - [ ] Rever com um jurista os avisos de privacidade, os termos do serviço, o acordo de tratamento de dados e os documentos para imprimir. Decidir o que está entre parênteses retos nos termos (IVA, prazo para pagar a anuidade, devolução, tribunal) e o fornecedor do servidor no acordo.
 - [ ] Pôr no servidor com o guia em `producao/LEIA-ME.md`, incluindo os alertas (passo 8) e as cópias fora do servidor. Inclui o `.env.local` do servidor, com uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Quando houver mais movimento, passar do SQLite para PostgreSQL. Só muda `src/lib/bd.js`.

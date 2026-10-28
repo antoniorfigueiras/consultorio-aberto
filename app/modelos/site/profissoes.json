@@ -2,6 +2,7 @@
   "psicologia": {
     "nome": "Psicologia",
     "ordem": "Ordem dos Psicólogos Portugueses",
+    "categoriaGoogle": "Psicólogo",
     "cor": "#6E5BA8",
     "corClara": "#ECE7F5",
     "corTexto": "#4F3F8C",
@@ -35,6 +36,7 @@
   "nutricao": {
     "nome": "Nutrição",
     "ordem": "Ordem dos Nutricionistas",
+    "categoriaGoogle": "Nutricionista",
     "cor": "#557229",
     "corClara": "#E7EEDC",
     "corTexto": "#3F5520"
@@ -42,6 +44,7 @@
   "fisioterapia": {
     "nome": "Fisioterapia",
     "ordem": "Ordem dos Fisioterapeutas",
+    "categoriaGoogle": "Fisioterapeuta",
     "cor": "#2C6E9E",
     "corClara": "#E0ECF5",
     "corTexto": "#20557C"
@@ -49,6 +52,7 @@
   "terapia-da-fala": {
     "nome": "Terapia da fala",
     "ordem": "ACSS",
+    "categoriaGoogle": "Terapeuta da fala",
     "cor": "#B2456E",
     "corClara": "#F5E3EA",
     "corTexto": "#8C3355"

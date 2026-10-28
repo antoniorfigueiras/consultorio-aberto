@@ -414,10 +414,12 @@ export function paginaTexto(cliente, slug, ligacoes) {
   );
 }
 
-export function paginaPrincipal(pagina) {
+// extra: valores que só uma página usa (por exemplo, os fundadores na página inicial)
+export function paginaPrincipal(pagina, extra = {}) {
   const config = configPrincipal();
   const valores = {
     ...config,
+    ...extra,
     // "99" passa a "8,25": o valor anual dividido pelos meses, para comparar com uma mensalidade
     anuidadePorMes: new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(config.anuidade) / 12),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),

@@ -94,6 +94,11 @@ async function prepararDados(app) {
   for (const [tipo, total] of [['whatsapp', 9], ['marcacao', 5], ['de:google', 120], ['de:diretorio', 22]]) inserir.run(maria.id, diaLisboa(0), tipo, total);
   await obter(`/api/clientes/${maria.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(-350), tipo: 'entrada', valor: '149', nota: 'MB Way, fatura FT 2026/14' }, admin) });
   await publicar(admin, maria.id);
+  // O Google Maps na vez do cliente (os passos e os dados para copiar, na app) e a fundadora na página principal
+  await obter(`/api/clientes/${maria.id}/google`, { method: 'PUT', ...json({ estado: 'cliente', ligacao: '' }, admin) });
+  const frase = 'Em dois dias tinha o site no ar, com a cédula à vista. Mudo as vagas no telemóvel entre consultas e os pacientes chegam-me já pelo Google.';
+  await obter(`/api/clientes/${maria.id}/fundador`, { method: 'PUT', ...json({ fundador: true, entrada: '99', anuidade: '79', frase, autorizado: true }, admin) });
+  await obter(`/api/clientes/${base.cliente('Bruno Porto').id}/fundador`, { method: 'PUT', ...json({ fundador: true, frase: 'Simples.', autorizado: true }, admin) });
   base.fechar();
   return { admin, cliente, maria, slugTexto: texto.texto.slug };
 }
@@ -160,6 +165,7 @@ executar(async () => {
           verificar(`${pagina} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
         }
         if (CAPTURAS && [375, 768, 1280].includes(largura)) {
+          // Nota: as imagens com loading="lazy" longe do topo saem em branco nestas capturas, mesmo carregadas no browser
           const altura = await avaliar('document.documentElement.scrollHeight');
           const { data } = await pedir('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: largura, height: altura, scale: 1 } });
           fs.writeFileSync(path.join(CAPTURAS, `${pagina.replace(/[^a-z0-9]+/gi, '_').slice(0, 60)}-${largura}.png`), Buffer.from(data, 'base64'));

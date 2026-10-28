@@ -3,9 +3,10 @@ import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
 import PublicarTodos from '@/componentes/PublicarTodos';
-import { listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
+import { lerDeTodos, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
+import { estadoGoogle, temConsultorio } from '@/lib/google';
 import { dataPorExtenso, profissoes } from '@/lib/modelo';
 import { chavePublica } from '@/lib/notificacoes';
 import { estadoDoPagamento } from '@/lib/pagamentos';
@@ -37,11 +38,17 @@ const normal = (texto) =>
     .toLowerCase();
 
 // Os filtros da lista. "A cobrar": publicados sem pagamentos, a renovar nos próximos 30 dias ou em atraso.
+// "Sem Google Maps": publicados com consultório cujo perfil ainda não está pronto.
 const FILTROS = [
   { valor: '', nome: 'Todos', passa: () => true },
   { valor: 'por_rever', nome: 'Por rever', passa: (cliente) => cliente.estado === 'por_rever' },
   { valor: 'publicados', nome: 'Publicados', passa: (cliente) => cliente.estado === 'publicado' },
-  { valor: 'a_cobrar', nome: 'A cobrar', passa: (_cliente, pagamento) => ['sem', 'renova', 'atraso'].includes(pagamento?.estado) },
+  { valor: 'a_cobrar', nome: 'A cobrar', passa: (_cliente, { pagamento }) => ['sem', 'renova', 'atraso'].includes(pagamento?.estado) },
+  {
+    valor: 'google',
+    nome: 'Sem Google Maps',
+    passa: (cliente, { google }) => cliente.estado === 'publicado' && temConsultorio(cliente) && estadoGoogle(google).estado !== 'feito',
+  },
 ];
 
 const comFiltros = (filtros) => {
@@ -60,6 +67,9 @@ export default async function Painel({ searchParams }) {
   const estados = new Map(clientes.map((cliente) => [cliente.id, estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [])]));
   const aRenovar = [...estados.values()].filter((estado) => estado?.estado === 'renova').length;
   const emAtraso = [...estados.values()].filter((estado) => estado?.estado === 'atraso').length;
+  const google = lerDeTodos('google');
+  const fundadores = lerDeTodos('fundador');
+  const contexto = (cliente) => ({ pagamento: estados.get(cliente.id), google: google.get(cliente.id) });
   const avisoPagamentos = [aRenovar && `${contar(aRenovar, 'renovação', 'renovações')} nos próximos 30 dias`, emAtraso && `${contar(emAtraso, 'pagamento', 'pagamentos')} em atraso`]
     .filter(Boolean)
     .join(' e ');
@@ -72,7 +82,7 @@ export default async function Painel({ searchParams }) {
   const encontrado = (cliente) =>
     !procura ||
     normal([cliente.dados.nome, cliente.dados.cidade, cliente.dados.email, cliente.dados.telefone, cliente.slug, cliente.dados.dominio, notas.get(cliente.id)].join(' ')).includes(procura);
-  const visiveis = clientes.filter((cliente) => filtro.passa(cliente, estados.get(cliente.id)) && encontrado(cliente));
+  const visiveis = clientes.filter((cliente) => filtro.passa(cliente, contexto(cliente)) && encontrado(cliente));
 
   return (
     <>
@@ -105,7 +115,7 @@ export default async function Painel({ searchParams }) {
                   href={comFiltros({ q, ver: opcao.valor })}
                   aria-current={filtro.valor === opcao.valor ? 'page' : undefined}
                 >
-                  {opcao.nome} ({clientes.filter((cliente) => opcao.passa(cliente, estados.get(cliente.id))).length})
+                  {opcao.nome} ({clientes.filter((cliente) => opcao.passa(cliente, contexto(cliente))).length})
                 </a>
               ))}
             </nav>
@@ -123,6 +133,7 @@ export default async function Painel({ searchParams }) {
               <li key={cliente.id}>
                 <a className="cartao-cliente" href={`/painel/${cliente.id}`}>
                   <span className="cartao-cliente__nome">{cliente.dados.nome}</span>
+                  {fundadores.get(cliente.id) && <span className="cartao-cliente__fundador">Fundador</span>}
                   <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
                   <span className="cartao-cliente__info">
                     {cliente.dados.titulo} · {lista[cliente.dados.profissao]?.nome ?? cliente.dados.profissao} · Pedido a{' '}
