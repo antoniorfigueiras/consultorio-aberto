@@ -5,7 +5,7 @@ import { DADOS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 7;
+const ESQUEMA = 8;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -69,6 +69,25 @@ function bd() {
       hash TEXT PRIMARY KEY,
       cliente_id INTEGER NOT NULL,
       expira INTEGER NOT NULL
+    );
+    -- A lista de lançamento (lib/lancamento.js): quem quer ser avisado quando o Consultório Aberto abrir.
+    -- O token serve para confirmar a inscrição e para sair da lista.
+    CREATE TABLE IF NOT EXISTS lista_lancamento (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT NOT NULL UNIQUE,
+      profissao TEXT NOT NULL,
+      origem TEXT NOT NULL DEFAULT '',
+      token TEXT NOT NULL UNIQUE,
+      criado_em TEXT NOT NULL,
+      confirmado_em TEXT,
+      avisado_em TEXT
+    );
+    -- O email do lançamento que está a ser enviado (só há um), para as tarefas continuarem o envio
+    CREATE TABLE IF NOT EXISTS envio_lancamento (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      assunto TEXT NOT NULL,
+      texto TEXT NOT NULL,
+      comecado_em TEXT NOT NULL
     );
     -- Visitas às páginas do Consultório Aberto para psicólogos, por dia e por origem (lib/origens.js). Nada sobre quem visita.
     CREATE TABLE IF NOT EXISTS visitas_principal (
@@ -300,6 +319,77 @@ export const visitasPrincipalDesde = (dia) =>
     .prepare('SELECT pagina, origem, SUM(total) AS total FROM visitas_principal WHERE dia >= ? GROUP BY pagina, origem')
     .all(dia)
     .map((linha) => ({ pagina: linha.pagina, origem: linha.origem, total: Number(linha.total) }));
+
+// ---------- A lista de lançamento (lib/lancamento.js) ----------
+
+const paraInscrito = (linha) =>
+  linha && {
+    id: Number(linha.id),
+    email: linha.email,
+    profissao: linha.profissao,
+    origem: linha.origem,
+    token: linha.token,
+    criadoEm: linha.criado_em,
+    confirmadoEm: linha.confirmado_em,
+    avisadoEm: linha.avisado_em,
+  };
+
+// Junta o email à lista, se ainda lá não estiver. Devolve a inscrição (a nova ou a que já existia).
+export function inscreverNaLista({ email, profissao, origem, token }) {
+  bd()
+    .prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em) VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
+    .run(email, profissao, origem, token, new Date().toISOString());
+  return paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE email = ?').get(email));
+}
+
+export const inscritoPorToken = (token) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE token = ?').get(String(token ?? '')));
+
+// Confirma a inscrição (se ainda não estava). Devolve a inscrição, ou null se o token não existir.
+export function confirmarInscricao(token) {
+  bd().prepare('UPDATE lista_lancamento SET confirmado_em = ? WHERE token = ? AND confirmado_em IS NULL').run(new Date().toISOString(), String(token ?? ''));
+  return inscritoPorToken(token);
+}
+
+// Sair da lista apaga a inscrição. Devolve true se havia uma.
+export const sairDaLista = (token) => bd().prepare('DELETE FROM lista_lancamento WHERE token = ?').run(String(token ?? '')).changes > 0;
+
+export const listaDeLancamento = () => bd().prepare('SELECT * FROM lista_lancamento ORDER BY id DESC').all().map(paraInscrito);
+
+// Os confirmados que ainda não receberam o email do lançamento, pela ordem em que se inscreveram
+export const porAvisar = (quantos) =>
+  bd().prepare('SELECT * FROM lista_lancamento WHERE confirmado_em IS NOT NULL AND avisado_em IS NULL ORDER BY id LIMIT ?').all(Math.max(0, quantos)).map(paraInscrito);
+
+export const contarPorAvisar = () => Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE confirmado_em IS NOT NULL AND avisado_em IS NULL').get().n);
+
+export const avisadosDesde = (momento) => Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE avisado_em >= ?').get(momento).n);
+
+export function marcarAvisado(id) {
+  bd().prepare('UPDATE lista_lancamento SET avisado_em = ? WHERE id = ?').run(new Date().toISOString(), Number(id));
+}
+
+export const envioLancamento = () => {
+  const linha = bd().prepare('SELECT assunto, texto, comecado_em FROM envio_lancamento WHERE id = 1').get();
+  return linha ? { assunto: linha.assunto, texto: linha.texto, comecadoEm: linha.comecado_em } : null;
+};
+
+export function guardarEnvioLancamento({ assunto, texto }) {
+  bd()
+    .prepare('INSERT INTO envio_lancamento (id, assunto, texto, comecado_em) VALUES (1, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET assunto = excluded.assunto, texto = excluded.texto')
+    .run(assunto, texto, new Date().toISOString());
+}
+
+export function acabarEnvioLancamento() {
+  bd().prepare('DELETE FROM envio_lancamento WHERE id = 1').run();
+}
+
+// O aviso de privacidade promete: inscrições por confirmar saem ao fim de 7 dias; as avisadas, 90 dias depois do aviso
+export function apagarInscricoesAntigas(agora = Date.now()) {
+  const dias = (n) => new Date(agora - n * 86_400_000).toISOString();
+  return (
+    bd().prepare('DELETE FROM lista_lancamento WHERE confirmado_em IS NULL AND criado_em < ?').run(dias(7)).changes +
+    bd().prepare('DELETE FROM lista_lancamento WHERE avisado_em IS NOT NULL AND avisado_em < ?').run(dias(90)).changes
+  );
+}
 
 // ---------- Links de convite (lib/convites.js) ----------
 

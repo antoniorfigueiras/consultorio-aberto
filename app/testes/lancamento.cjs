@@ -1,0 +1,148 @@
+// A lista de lançamento: antes de abrir, a página principal e o fim do /comecar recolhem emails, a inscrição confirma-se
+// por email e, no dia do lançamento, o painel envia a todos os confirmados, aos poucos, dentro do limite do serviço de email
+const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+
+const ligacao = (mensagem, caminho) => mensagem?.texto.match(new RegExp(`https?://[^\\s"<]+${caminho}\\?t=[A-Za-z0-9_-]+`))?.[0];
+const relativo = (link) => new URL(link).pathname + new URL(link).search;
+const MENSAGEM = { assunto: 'Abrimos!', texto: 'Olá!\n\nJá abrimos: https://consultorioaberto.pt/comecar?de=lista\n\nAté já' };
+
+executar(async () => {
+  const correio = await servicoDeEmail();
+  const chegaram = (quantos) => esperarPor(() => correio.recebidos.length >= quantos, 8000);
+  let app = await arrancarApp({ env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
+  let base;
+  const inscritos = () => base.bd.prepare('SELECT * FROM lista_lancamento ORDER BY id').all();
+  try {
+    // ---------- A página principal em pré-lançamento ----------
+    let html = await texto('/?de=instagram');
+    verificar('a página principal mostra a lista de lançamento', html.includes('id="lista"') && html.includes('action="/api/lancamento"') && html.includes('Avisa-me no lançamento'));
+    verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
+    verificar('e as profissões todas, para medir a procura', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
+    verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
+    verificar('o /comecar sabe que ainda não abrimos', /preLancamento\\*":true/.test(await texto('/comecar')));
+
+    // ---------- Inscrever pelo formulário, que funciona sem JavaScript ----------
+    const inscrever = (campos, ip) =>
+      obter('/api/lancamento', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'x-forwarded-for': ip }, body: new URLSearchParams(campos).toString() });
+    let r = await inscrever({ email: 'Ana@Exemplo.test', profissao: 'psicologia', consentimento: 'sim', origem: 'instagram' }, '198.51.100.1');
+    verificar('o formulário leva à página de obrigado', r.status === 303 && r.headers.get('location') === '/lancamento/obrigado');
+    verificar('que pede para confirmar', (await texto('/lancamento/obrigado')).includes('Falta só confirmar'));
+    verificar('e chega o email de confirmação', (await chegaram(1)) && correio.recebidos[0].para.includes('ana@exemplo.test'));
+    base = abrirBaseDeDados(app);
+    verificar('a inscrição fica por confirmar, com a profissão e a origem', inscritos().length === 1 && inscritos()[0].profissao === 'psicologia' && inscritos()[0].origem === 'instagram' && !inscritos()[0].confirmado_em);
+    html = await texto(relativo(ligacao(correio.recebidos[0], '/lancamento/confirmar')));
+    verificar('o link do email confirma a inscrição', html.includes('Estás na lista') && Boolean(inscritos()[0].confirmado_em));
+    verificar('um link inventado não confirma nada', (await texto('/lancamento/confirmar?t=inventado')).includes('Este link já não é válido'));
+
+    // ---------- Validações ----------
+    r = await inscrever({ email: 'sem-caixa@exemplo.test', profissao: 'psicologia' }, '198.51.100.2');
+    verificar('sem a caixa marcada, não inscreve', r.headers.get('location') === '/lancamento/obrigado?erro=1' && inscritos().length === 1);
+    r = await inscrever({ email: 'robo@exemplo.test', profissao: 'psicologia', consentimento: 'sim', empresa: 'Spam Lda' }, '198.51.100.3');
+    verificar('o campo escondido trava os robôs, sem eles saberem', r.headers.get('location') === '/lancamento/obrigado' && inscritos().length === 1);
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'isto não é email', profissao: 'psicologia', consentimento: true }) });
+    verificar('em JSON, um email inválido é recusado', r.status === 400);
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'x@exemplo.test', profissao: 'astrologia', consentimento: true }) });
+    verificar('e uma profissão que não existe também', r.status === 400);
+
+    // ---------- Pelo fim do /comecar (JSON), e outras profissões ----------
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'bruno@exemplo.test', profissao: 'psicologia', origem: 'grupo-fb', consentimento: true }) });
+    verificar('o /comecar inscreve em JSON', r.status === 200 && (await r.json()).ok === true);
+    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'carla@exemplo.test', profissao: 'fisioterapia', origem: 'instagram', consentimento: true }) });
+    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'duarte@exemplo.test', profissao: 'nutricao', consentimento: true }) });
+    await chegaram(4);
+    for (const email of ['bruno@exemplo.test', 'carla@exemplo.test']) {
+      await obter(relativo(ligacao(correio.recebidos.find((mensagem) => mensagem.para.includes(email)), '/lancamento/confirmar')));
+    }
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'ANA@exemplo.test', profissao: 'psicologia', consentimento: true }) });
+    await esperar(800);
+    verificar('inscrever outra vez tem a mesma resposta, sem duplicar nem reenviar a quem já confirmou', r.status === 200 && inscritos().length === 4 && correio.recebidos.length === 4);
+
+    // ---------- O painel ----------
+    const admin = await entrarNoPainel();
+    html = await texto('/painel/lancamento', admin);
+    verificar('o painel conta os confirmados e os por confirmar', html.includes('3 pessoas confirmadas, 1 por confirmar'));
+    verificar('por profissão', html.includes('Psicologia: 2') && html.includes('Fisioterapia: 1'));
+    verificar('e lembra que ainda está em pré-lançamento', html.includes('ainda estão em pré-lançamento'));
+    verificar('a lista de clientes liga à lista de lançamento', (await texto('/painel/', admin)).includes('Lista de lançamento (<!-- -->3<!-- -->)') || (await texto('/painel/', admin)).includes('Lista de lançamento (3)'));
+    r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
+    const csv = await r.text();
+    verificar('a lista descarrega-se em CSV', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","instagram"'));
+    verificar('só com sessão', (await obter('/painel/lancamento/lista.csv')).status === 401);
+    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>2</td>'));
+
+    // ---------- Ainda em pré-lançamento: o teste sai, o envio espera ----------
+    r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
+    verificar('em pré-lançamento, o envio à lista espera', r.status === 409);
+    r = await obter('/api/lancamento/teste', { method: 'POST', ...json(MENSAGEM, admin) });
+    verificar('mas o teste vai para o teu email', r.status === 200 && (await chegaram(5)) && correio.recebidos[4].para.includes('ola@consultorioaberto.pt'));
+    verificar('com "[Teste]" no assunto e o rodapé da lista', correio.recebidos[4].cabecalhos.includes('[Teste] Abrimos!') && correio.recebidos[4].texto.includes('Para saíres da lista'));
+    base.fechar();
+    base = null;
+  } finally {
+    base?.fechar();
+    await app.parar();
+  }
+
+  // ---------- O dia do lançamento ----------
+  app = await arrancarApp({ pasta: app.pasta, env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao', EMAIL_MAXIMO_POR_DIA: '2' } });
+  try {
+    base = abrirBaseDeDados(app);
+    let html = await texto('/');
+    verificar('depois do lançamento, a página principal deixa a lista', !html.includes('id="lista"') && html.includes('esta semana'));
+    const admin = await entrarNoPainel();
+    let r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
+    let resultado = await r.json();
+    verificar('o envio respeita o limite diário do serviço de email', r.status === 200 && resultado.enviados === 2 && resultado.faltam === 1, JSON.stringify(resultado));
+    await chegaram(7);
+    const doLancamento = correio.recebidos.slice(5);
+    verificar('só para os confirmados, pela ordem de inscrição', doLancamento.length === 2 && doLancamento[0].para.includes('ana@exemplo.test') && doLancamento[1].para.includes('bruno@exemplo.test'));
+    verificar(
+      'com a ligação para sair e o botão de sair dos programas de email',
+      doLancamento.every((mensagem) => mensagem.texto.includes('/lancamento/sair?t=') && /List-Unsubscribe:\s*<http/i.test(mensagem.cabecalhos) && mensagem.cabecalhos.includes('List-Unsubscribe-Post: List-Unsubscribe=One-Click')),
+    );
+    r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
+    resultado = await r.json();
+    verificar('carregar outra vez não passa o limite', resultado.enviados === 0 && resultado.faltam === 1);
+
+    // ---------- Sair da lista ----------
+    const sair = ligacao(doLancamento[0], '/lancamento/sair');
+    html = await texto(relativo(sair));
+    verificar('a ligação para sair mostra um botão, e ainda não tira ninguém', html.includes('action="/api/lancamento/sair"') && inscritos().length === 4);
+    const token = new URL(sair).searchParams.get('t');
+    r = await obter('/api/lancamento/sair', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `t=${token}` });
+    verificar('o botão tira da lista', r.status === 303 && r.headers.get('location') === '/lancamento/sair?feito=1' && !inscritos().some((inscrito) => inscrito.token === token));
+    verificar('e diz que saiu', (await texto('/lancamento/sair?feito=1')).includes('Saíste da lista'));
+    const umClique = doLancamento[1].cabecalhos.match(/List-Unsubscribe:\s*<([^>]+)>/i)?.[1];
+    r = await obter(relativo(umClique), { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' });
+    verificar('o botão dos programas de email também', r.status === 200 && inscritos().length === 2);
+    base.fechar();
+    base = null;
+  } finally {
+    base?.fechar();
+    await app.parar();
+  }
+
+  // ---------- As tarefas continuam o envio e limpam a lista ----------
+  base = abrirBaseDeDados(app);
+  const inserir = base.bd.prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, confirmado_em, avisado_em) VALUES (?, ?, ?, ?, ?, ?, ?)');
+  const haDias = (dias) => new Date(Date.now() - dias * 86_400_000).toISOString();
+  inserir.run('antigo-por-confirmar@exemplo.test', 'psicologia', 'direto', 'token-antigo-1', haDias(8), null, null);
+  inserir.run('avisado-ha-muito@exemplo.test', 'psicologia', 'direto', 'token-antigo-2', haDias(120), haDias(119), haDias(91));
+  base.fechar();
+  base = null;
+  app = await arrancarApp({ pasta: app.pasta, env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao', EMAIL_MAXIMO_POR_DIA: '2', URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '1' } });
+  try {
+    base = abrirBaseDeDados(app);
+    verificar('as tarefas enviam a quem faltava', (await chegaram(8)) && correio.recebidos[7].para.includes('carla@exemplo.test'));
+    await esperarPor(() => !base.bd.prepare('SELECT 1 FROM envio_lancamento').get(), 5000);
+    verificar('e dão o envio por acabado', !base.bd.prepare('SELECT 1 FROM envio_lancamento').get());
+    const emails = inscritos().map((inscrito) => inscrito.email);
+    verificar('as inscrições por confirmar há mais de 7 dias saem', !emails.includes('antigo-por-confirmar@exemplo.test'));
+    verificar('as avisadas há mais de 90 dias também', !emails.includes('avisado-ha-muito@exemplo.test'));
+    verificar('as recentes ficam', emails.includes('duarte@exemplo.test') && emails.includes('carla@exemplo.test'));
+  } finally {
+    base?.fechar();
+    await app.parar();
+    await correio.fechar();
+  }
+});

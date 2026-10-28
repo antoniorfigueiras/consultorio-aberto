@@ -18,6 +18,7 @@ export const NOMES_DAS_ORIGENS = {
   diretorio: 'Diretório do Consultório Aberto',
   rede: 'Sites de colegas',
   convite: 'Convites de clientes',
+  lista: 'Email do lançamento',
   assinatura: 'Assinatura nos sites dos clientes',
   direto: 'Link direto, QR ou WhatsApp',
   outros: 'Outros sites',

@@ -126,7 +126,7 @@ executar(async () => {
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
       '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
-      `/painel/${maria.id}`, '/painel/origens',
+      `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado',
     ];
 
     navegador = spawn(NAVEGADOR, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${PORTA_DEPURACAO}`, `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });

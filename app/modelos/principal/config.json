@@ -12,5 +12,6 @@
   "fornecedorServidor": "Hetzner Online GmbH (Alemanha)",
   "exemplo": "ines-exemplo",
   "atualizado": "28 de outubro de 2026",
-  "termosRevistos": false
+  "termosRevistos": false,
+  "preLancamento": true
 }

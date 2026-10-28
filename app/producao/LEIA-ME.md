@@ -201,9 +201,9 @@ O endereço `https://consultorioaberto.pt/api/saude` responde `"ok":true` quando
 
 As cópias de segurança não fazem parte do alerta: a idade da última aparece em `/api/saude` e no painel, que fica a vermelho se passarem 36 horas.
 
-## 9. Emails (links de acesso pedidos pelo psicólogo)
+## 9. Emails (lista de lançamento e links de acesso)
 
-Com o envio de emails ligado, quem perdeu o acesso à app pede um link novo no ecrã de entrada, e a app envia-o para o email que o psicólogo deu. Sem isto, a app funciona na mesma: os links continuam a sair do painel.
+A app envia três tipos de email: a confirmação de quem se inscreve na lista de lançamento, o email do dia do lançamento (que envias no painel) e o link novo que o psicólogo pede no ecrã de entrada da app, se perdeu o acesso. Sem o envio de emails, a lista de lançamento não funciona: ninguém consegue confirmar a inscrição.
 
 1. Cria uma conta num serviço de envio de emails com servidores na União Europeia (por exemplo, a Brevo ou a Mailjet, ambas em França). Os planos grátis chegam para estes emails.
 2. No serviço, junta o domínio `consultorioaberto.pt` como remetente. Ele dá-te registos para pores no DNS do domínio (SPF, DKIM e, às vezes, DMARC). Sem eles, os emails vão parar ao spam.
@@ -214,10 +214,11 @@ Com o envio de emails ligado, quem perdeu o acesso à app pede um link novo no e
    EMAIL_SMTP_UTILIZADOR=...
    EMAIL_SMTP_PALAVRA_PASSE=...
    EMAIL_REMETENTE="Consultório Aberto <ola@consultorioaberto.pt>"
+   EMAIL_MAXIMO_POR_DIA=250
    ```
-   Na porta 587, a app só envia depois de cifrar a ligação.
+   Na porta 587, a app só envia depois de cifrar a ligação. `EMAIL_MAXIMO_POR_DIA` é o limite diário do plano do serviço (os grátis andam pelos 200 a 300): o email do lançamento nunca passa dele, e o resto sai sozinho nos dias seguintes.
 4. Reinicia a app: `systemctl restart consultorio-aberto`.
-5. Experimenta: abre `https://consultorioaberto.pt/meu/` numa janela privada, escreve o email de um cliente teu (ou o teu, num cliente de teste) em "Não tens o link?" e confirma que chega. Se não chegar, vê `journalctl -u consultorio-aberto -n 50`: os erros de envio aparecem lá.
+5. Experimenta: inscreve-te na lista de lançamento, na página principal, e confirma que o email chega à caixa de entrada (e não ao spam). Se não chegar, vê `journalctl -u consultorio-aberto -n 50`: os erros de envio aparecem lá.
 
 ## Quando um cliente tem domínio próprio
 

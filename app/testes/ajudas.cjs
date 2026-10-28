@@ -250,7 +250,7 @@ async function servicoDeNotificacoes() {
 
 /**
  * Um servidor de email falso (SMTP, sem cifra nem palavra-passe), para a app enviar os links de acesso.
- * recebidos: os emails que chegaram ({ para: [endereços], texto: a mensagem já descodificada }).
+ * recebidos: os emails que chegaram ({ para: [endereços], cabecalhos, texto: o corpo já descodificado }).
  * env: o que a app precisa no ambiente para enviar para este servidor.
  */
 async function servicoDeEmail() {
@@ -274,7 +274,10 @@ async function servicoDeEmail() {
         if (aReceber) {
           if (linha === '.') {
             aReceber = false;
-            recebidos.push({ para: mensagem.para, texto: descodificar(mensagem.linhas.join('\n')) });
+            // Os cabeçalhos acabam na primeira linha vazia e não vêm em quoted-printable: só o corpo se descodifica
+            const bruto = mensagem.linhas.join('\n');
+            const fim = bruto.indexOf('\n\n');
+            recebidos.push({ para: mensagem.para, cabecalhos: bruto.slice(0, fim), texto: descodificar(bruto.slice(fim + 2)) });
             mensagem = { para: [], linhas: [] };
             responder('250 Recebido');
           } else {

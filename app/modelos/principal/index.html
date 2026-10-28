@@ -44,7 +44,7 @@
   <section class="heroi" id="inicio">
     <div class="contentor heroi__grelha">
       <div class="heroi__texto">
-        <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Sites para psicólogos, prontos em 48 horas</p>
+        <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>{{seloTexto}}</p>
         <h1>O teu consultório, <em class="sublinhado">aberto<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em> na internet.</h1>
         <p class="heroi__sub">Um site feito para as regras da tua profissão, com a cédula à vista, as vagas sempre certas e uma rede de colegas que se recomendam quando a agenda enche.</p>
         <div class="botoes">
@@ -106,6 +106,9 @@
       <li>Domínio em teu nome</li>
     </ul>
   </section>
+
+  <!-- ========== Lista de lançamento: só antes de abrir (preLancamento em config.json, lib/lancamento.js) ========== -->
+  {{{listaLancamentoHtml}}}
 
   <!-- ========== Porquê agora ========== -->
   <section class="seccao" aria-labelledby="t-agora">
@@ -429,9 +432,9 @@
   <section class="chamada" aria-labelledby="t-chamada">
     <svg class="chamada__simbolo" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>
     <div class="contentor chamada__conteudo">
-      <h2 id="t-chamada">Abre o teu consultório <em>esta semana</em>.</h2>
-      <p>Grátis para experimentar. Só pagas se aprovares o site.</p>
-      <a class="botao botao--alperce" href="/comecar">Vê o teu site em 3 minutos<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <h2 id="t-chamada">{{{chamadaTituloHtml}}}</h2>
+      <p>{{chamadaTexto}}</p>
+      <a class="botao botao--alperce" href="{{chamadaLigacao}}">{{chamadaBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 </main>

@@ -2168,3 +2168,110 @@ h2 em {
   padding-bottom: 12px;
   font-size: 15px;
 }
+
+/* ---------- Lista de lançamento (só antes de abrir; lib/lancamento.js) ---------- */
+.lista {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .lista {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
+  }
+}
+
+.lista__texto h2 {
+  margin-bottom: 24px;
+}
+
+.lista__texto p {
+  max-width: 34em;
+  color: var(--grafite);
+}
+
+.lista__texto a {
+  color: var(--tinta);
+  text-underline-offset: 3px;
+}
+
+.lista__formulario {
+  display: grid;
+  gap: 10px;
+  padding: 36px;
+  border: 1px solid var(--borda);
+  border-radius: 32px;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+@media (max-width: 420px) {
+  .lista__formulario {
+    padding: 28px 22px;
+  }
+}
+
+.lista__formulario > label {
+  font-weight: 600;
+}
+
+.lista__formulario input[type='email'],
+.lista__formulario select {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 10px;
+  padding: 0 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: 14px;
+  background: var(--areia);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.lista__formulario input[type='email']:focus,
+.lista__formulario select:focus {
+  outline: 3px solid var(--luz);
+  outline-offset: 1px;
+  border-color: var(--tinta);
+}
+
+.lista__consentimento {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.lista__consentimento input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--tinta);
+}
+
+.lista__consentimento a {
+  color: var(--tinta);
+}
+
+/* Campo para os robôs: fora do ecrã, longe dos leitores de ecrã e do teclado */
+.lista__isco {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* As páginas de obrigado, confirmar e sair (modelos/principal/lancamento.html) */
+.mensagem-lista .botao {
+  margin-top: 8px;
+}
+
+.lista__texto p + p {
+  margin-top: 12px;
+}

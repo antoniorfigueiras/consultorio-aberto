@@ -70,12 +70,12 @@ executar(async () => {
     verificar('a lista de clientes liga às origens', (await texto('/painel/', admin)).includes('href="/painel/origens"'));
     html = await texto('/painel/origens', admin);
     verificar(
-      'uma linha por origem: visitas de cada página, pedidos e quem pagou',
-      html.includes('<th scope="row">Instagram</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td>'),
+      'uma linha por origem: visitas de cada página, inscritos na lista, pedidos e quem pagou',
+      html.includes('<th scope="row">Instagram</th><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td>'),
       html.match(/<th scope="row">Instagram<\/th>.{0,80}/)?.[0],
     );
     verificar('as campanhas aparecem com o nome que lhes deste', html.includes('<th scope="row">sessao-uminho</th><td>1</td>'));
-    verificar('os links diretos e o total', html.includes('<th scope="row">Link direto, QR ou WhatsApp</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td>') && html.includes('<th scope="row">Total</th>'));
+    verificar('os links diretos e o total', html.includes('<th scope="row">Link direto, QR ou WhatsApp</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td>') && html.includes('<th scope="row">Total</th>'));
     verificar('o período escolhido fica marcado', (await texto('/painel/origens?dias=90', admin)).includes('aria-current="page">90 dias'));
     base.fechar();
   } finally {

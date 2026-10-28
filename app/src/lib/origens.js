@@ -1,4 +1,4 @@
-import { origensDosClientes, pagamentosPorCliente, visitasPrincipalDesde } from './bd';
+import { listaDeLancamento, origensDosClientes, pagamentosPorCliente, visitasPrincipalDesde } from './bd';
 import { PAGINAS_PRINCIPAIS, limparOrigem, nomeDaOrigem } from './campanhas';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
 import { origemDaVisita } from './estatisticas';
@@ -23,21 +23,24 @@ export function origemPrincipal({ de, convite, referer }) {
 export const scriptOrigem = (config) => ler('principal/origem.js').replace('/*CONFIG*/ null', JSON.stringify(config).replace(/</g, '\\u003c'));
 
 /**
- * O resumo para o painel: uma linha por origem, com as visitas de cada página, os pedidos feitos nesses dias
- * e quantos desses pedidos já pagaram a entrada. Os pedidos de antes de haver origens ficam numa linha à parte.
+ * O resumo para o painel: uma linha por origem, com as visitas de cada página, as inscrições confirmadas na lista
+ * de lançamento, os pedidos feitos nesses dias e quantos desses pedidos já pagaram a entrada.
+ * Os pedidos de antes de haver origens ficam numa linha à parte.
  */
 export function resumoDasOrigens(dias = 30) {
   const inicio = somarDias(agoraEmLisboa().dia, -(dias - 1));
   const linhas = new Map();
+  const vazia = () => ({ ...Object.fromEntries(Object.keys(PAGINAS_PRINCIPAIS).map((pagina) => [pagina, 0])), inscritos: 0, pedidos: 0, pagaram: 0 });
   const linha = (origem) => {
-    if (!linhas.has(origem)) {
-      linhas.set(origem, { origem, nome: origem ? nomeDaOrigem(origem) : 'Sem origem registada', ...Object.fromEntries(Object.keys(PAGINAS_PRINCIPAIS).map((pagina) => [pagina, 0])), pedidos: 0, pagaram: 0 });
-    }
+    if (!linhas.has(origem)) linhas.set(origem, { origem, nome: origem ? nomeDaOrigem(origem) : 'Sem origem registada', ...vazia() });
     return linhas.get(origem);
   };
 
   for (const visita of visitasPrincipalDesde(inicio)) {
     if (Object.hasOwn(PAGINAS_PRINCIPAIS, visita.pagina)) linha(visita.origem)[visita.pagina] += visita.total;
+  }
+  for (const inscrito of listaDeLancamento()) {
+    if (inscrito.confirmadoEm && inscrito.criadoEm.slice(0, 10) >= inicio) linha(inscrito.origem).inscritos++;
   }
   const pagamentos = pagamentosPorCliente();
   for (const [id, cliente] of origensDosClientes()) {
@@ -48,11 +51,12 @@ export function resumoDasOrigens(dias = 30) {
   }
 
   const lista = [...linhas.values()].sort(
-    (a, b) => b.pedidos - a.pedidos || b.inicio + b.calculadora + b.comecar - (a.inicio + a.calculadora + a.comecar) || a.nome.localeCompare(b.nome, 'pt'),
+    (a, b) =>
+      b.pedidos - a.pedidos ||
+      b.inscritos - a.inscritos ||
+      b.inicio + b.calculadora + b.comecar - (a.inicio + a.calculadora + a.comecar) ||
+      a.nome.localeCompare(b.nome, 'pt'),
   );
-  const total = lista.reduce(
-    (soma, item) => Object.fromEntries(Object.entries(soma).map(([chave, valor]) => [chave, valor + item[chave]])),
-    { ...Object.fromEntries(Object.keys(PAGINAS_PRINCIPAIS).map((pagina) => [pagina, 0])), pedidos: 0, pagaram: 0 },
-  );
+  const total = lista.reduce((soma, item) => Object.fromEntries(Object.entries(soma).map(([chave, valor]) => [chave, valor + item[chave]])), vazia());
   return { dias, linhas: lista, total };
 }

@@ -7,6 +7,7 @@ export const ENDERECOS_RESERVADOS = new Set([
   'api',
   'comecar',
   'exemplo',
+  'lancamento',
   'meu',
   'painel',
   'pre-visualizar',

@@ -1,8 +1,19 @@
-import { apagarCliente, apagarEstatisticasAntes, clientesComNotificacoes, listarClientes, marcarTarefa, obterCliente, pagamentosPorCliente } from './bd';
+import {
+  apagarCliente,
+  apagarEstatisticasAntes,
+  apagarInscricoesAntigas,
+  clientesComNotificacoes,
+  envioLancamento,
+  listarClientes,
+  marcarTarefa,
+  obterCliente,
+  pagamentosPorCliente,
+} from './bd';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, horariosFuturos, somarDias } from './disponibilidade';
 import { resumoEstatisticas } from './estatisticas';
 import { apagarFotografias } from './fotografias';
+import { enviarLote } from './lancamento';
 import { notificarAdmin, notificarCliente } from './notificacoes';
 import { estadoDoPagamento } from './pagamentos';
 
@@ -100,6 +111,11 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
   // Uma vez por dia: as estatísticas guardam pouco mais de um ano, e os pedidos parados há mais de um ano saem
   if (marcarTarefa(`limpar-estatisticas-${agora.dia}`)) apagarEstatisticasAntes(somarDias(agora.dia, -DIAS_DE_ESTATISTICAS));
   if (marcarTarefa(`limpar-pedidos-${agora.dia}`)) await apagarPedidosParados(agora.dia);
+  // A lista de lançamento: as inscrições por confirmar há mais de 7 dias, e as avisadas há mais de 90, saem
+  if (marcarTarefa(`limpar-lista-${agora.dia}`)) apagarInscricoesAntigas();
+
+  // O email do lançamento, se estiver a meio: continua a enviar, sem passar o limite diário do serviço de email
+  if (envioLancamento()) await enviarLote();
 
   // O resumo sai à segunda-feira a partir das 9h. Se o servidor estiver parado nessa altura, sai quando voltar, na mesma semana.
   const semana = segundaFeira(agora.dia);

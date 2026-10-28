@@ -17,11 +17,12 @@ Abre http://localhost:3000.
 
 | Endereço | O que é |
 |---|---|
-| `/` | Página principal |
+| `/` | Página principal. Antes de abrir, com a lista de lançamento (ver abaixo) |
+| `/lancamento/...` | As páginas da lista de lançamento: obrigado, confirmar a inscrição e sair da lista |
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
-| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos (ver abaixo) |
+| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos, e em `/painel/lancamento`, a lista de lançamento (ver abaixo) |
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
 | `/<endereço>/` | O site de um cliente sem domínio próprio, por exemplo `consultorioaberto.pt/joana-silva/`. Os endereços antigos, `/sites/<endereço>/`, levam para aqui. Os endereços das páginas da app estão reservados (`src/lib/enderecos.js`) |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
@@ -82,6 +83,19 @@ As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses
 - **Links de convite.** Com o site publicado, cada cliente tem na app um link para convidar colegas (`/?convite=<código>`), para enviar por WhatsApp ou copiar. Quem chega por ele vê, na página principal e no `/comecar`, quem o convidou. Por cada colega que faz o pedido pelo link e paga a entrada, os dois têm um desconto na anuidade seguinte (`descontoConvite` em `config.json`), que não passa do valor da anuidade. O painel mostra quem convidou quem, e o valor sugerido para a anuidade já vem com o desconto. Uma anuidade paga toda com descontos regista-se a 0 €, para contar o ano.
 - **De onde vêm os psicólogos.** A página principal, a calculadora e o `/comecar` contam as visitas e de onde vieram, sem cookies e só com os totais de cada dia. Cada pedido guarda a sua origem. Em `/painel/origens` vês, por origem, as visitas, os pedidos e quantos pagaram a entrada, nos últimos 30 dias, 90 dias ou 12 meses.
 - **As tuas campanhas.** Acrescenta `?de=<nome>` às ligações que partilhas (por exemplo, `consultorioaberto.pt/?de=grupo-psicologos`): o painel monta-as por ti. Sem `?de=`, a origem é o site de onde a pessoa veio (Google, Instagram…). A assinatura "Site feito por Consultório Aberto" dos sites dos clientes leva `?de=assinatura`, por isso também vês quantos chegam por ela. Os sites publicados antes disto só a ganham com "Voltar a publicar todos os sites".
+
+## Lista de lançamento (antes de abrir)
+
+Com `"preLancamento": true` em `modelos/principal/config.json`, a app está em pré-lançamento:
+
+- **A página principal** diz "Abrimos em breve" e tem a secção "Queres saber primeiro?": o email, a profissão (as quatro e "Outra", para medires a procura das outras profissões) e a caixa do consentimento. O formulário funciona mesmo sem JavaScript.
+- **O `/comecar`** continua a mostrar o site a nascer, mas o último passo inscreve na lista em vez de enviar o pedido. As respostas ficam guardadas no aparelho: no dia do lançamento, só falta enviá-las.
+- **A inscrição confirma-se por email** (`/lancamento/confirmar`). Só os confirmados recebem o aviso. Cada inscrição guarda a origem, por isso `/painel/origens` mostra quantos inscritos vieram do Instagram, de cada campanha, etc.
+- **No painel**, em "Lista de lançamento" (`/painel/lancamento`): os confirmados, por profissão, a lista em CSV e o email do lançamento, com um teste para ti antes.
+- **No dia do lançamento**, mudas `preLancamento` para `false` e envias o email do painel. Vai só para os confirmados, uma vez a cada um, com uma ligação para sair da lista (e o botão de sair dos programas de email). Se a lista passar o limite diário do serviço de email (`EMAIL_MAXIMO_POR_DIA`), o resto sai sozinho nos dias seguintes.
+- **Prazos**, como diz o aviso de privacidade: as inscrições por confirmar saem ao fim de 7 dias, e as avisadas 90 dias depois do aviso.
+
+Precisa do envio de emails (`producao/LEIA-ME.md`, passo 9): sem ele, ninguém consegue confirmar a inscrição.
 
 ## Imagens para partilhar e pré-visualização dos links
 
@@ -184,46 +198,41 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
-Tudo o que ficou por fazer, para tratar de uma vez quando chegar a altura, pela ordem em que convém. Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
+Tudo o que ficou por fazer, em duas fases. Para recolher emails pelo Instagram, a página tem de estar no ar antes do lançamento (fase 1); as Finanças e o resto ficam para o dia do lançamento (fase 2). Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
 
-### Finanças (antes do primeiro pagamento)
+### Fase 1: pôr a página no ar com a lista de lançamento
 
-- [ ] Abrir atividade no Portal das Finanças (é grátis), no regime simplificado e com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
+Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
+
+- [ ] Registar `consultorioaberto.pt` num registador `.pt`.
+- [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
+- [ ] Os teus dados em `modelos/principal/config.json`:
+  - o WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico manda mostrar estes dados. A lista do que é obrigatório foi feita de memória: confirma-a no Decreto-Lei 7/2004, artigo 10.º;
+  - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps;
+  - o `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
+- [ ] O servidor (`producao/LEIA-ME.md`, passos 1 a 7): na União Europeia, com o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
+- [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.
+- [ ] O envio de emails (passo 9): um serviço na União Europeia, os registos SPF e DKIM no DNS e os dados SMTP no `.env.local`. Sem ele, ninguém confirma a inscrição na lista. Se o plano do serviço tiver um limite diário, põe-no em `EMAIL_MAXIMO_POR_DIA`.
+- [ ] Os alertas (passo 8) e as cópias fora do servidor (rclone, cifradas). Guarda as palavras-passe da cifra no gestor de palavras-passe: sem elas, as cópias não se abrem.
+- [ ] Confirmar que `"preLancamento": true` está em `config.json` (já está): a página principal mostra a lista e o `/comecar` acaba nela.
+- [ ] Inscrever-te tu na lista, no site já no ar, e confirmar que o email chega à caixa de entrada (e não ao spam).
+- [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
+
+### Fase 2: o dia do lançamento
+
+- [ ] Abrir atividade no Portal das Finanças (é grátis), antes do primeiro pagamento: regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
   - 149 € de entrada e 99 € por ano, finais (com o IVA incluído, se um dia for devido);
   - fundadores a 99 € e 79 € por ano (combina-se no painel, em cada cliente);
   - 20 € de desconto por convite (`descontoConvite`).
-
-### Domínio e email
-
-- [ ] Registar `consultorioaberto.pt` num registador `.pt`.
-- [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, e o Caddy usa-o para os certificados.
-- [ ] Escolher o serviço de envio de emails da app, na União Europeia (passo 9 do guia), e pôr no DNS os registos SPF e DKIM que ele indicar.
-
-### Os teus dados (`modelos/principal/config.json`)
-
-- [ ] O WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). A lei do comércio eletrónico manda mostrá-los, e aparecem nos termos e no aviso de privacidade. A lista do que é obrigatório foi feita de memória: confirma-a no Decreto-Lei 7/2004, artigo 10.º.
-- [ ] O `emailGoogle`: o email de uma conta Google tua. É esse que os clientes juntam como gestor do perfil no Google Maps.
-- [ ] O `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
-
-### Servidor (`producao/LEIA-ME.md`)
-
-- [ ] Passos 1 a 7: o servidor na União Europeia, o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
-- [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.
-- [ ] Passo 8: os alertas (UptimeRobot), para a app e para um site com domínio próprio.
-- [ ] As cópias fora do servidor (rclone, cifradas). Guarda as palavras-passe da cifra no gestor de palavras-passe: sem elas, as cópias não se abrem.
-- [ ] Passo 9: o envio de emails, com os dados SMTP no `.env.local`. Sem isto, o "Não tens o link?" não aparece na app.
-- [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
-
-### Textos legais
-
 - [ ] Decidir se tiras os avisos "Rascunho" e "Modelo por rever":
   - termos e acordo de dados: `termosRevistos` em `modelos/principal/config.json`;
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
 
-  Foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais justificam um.
-- [ ] O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo. Um jurista ou a Ordem podem confirmá-lo.
+  Foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais justificam um. O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo.
+- [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista e o `/comecar` volta a aceitar pedidos.
+- [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
 
 ### No primeiro perfil do Google Maps
 

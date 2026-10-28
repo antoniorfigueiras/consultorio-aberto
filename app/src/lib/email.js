@@ -24,12 +24,21 @@ function transporte() {
 
 /**
  * Envia um email, em texto e em HTML. Devolve true se o servidor de email o aceitou.
+ * sair: nos emails de uma lista, o endereço para sair dela com um clique (os programas de email mostram o botão).
  * Nunca lança erros: um email perdido não pode estragar um pedido.
  */
-export async function enviarEmail({ para, assunto, texto, html }) {
+export async function enviarEmail({ para, assunto, texto, html, sair = '' }) {
   if (!emailConfigurado()) return false;
   try {
-    await transporte().sendMail({ from: process.env.EMAIL_REMETENTE, to: para, subject: assunto, text: texto, html, textEncoding: 'quoted-printable' });
+    await transporte().sendMail({
+      from: process.env.EMAIL_REMETENTE,
+      to: para,
+      subject: assunto,
+      text: texto,
+      html,
+      textEncoding: 'quoted-printable',
+      ...(sair ? { list: { unsubscribe: { url: sair, comment: 'Sair da lista' } }, headers: { 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
+    });
     return true;
   } catch (erro) {
     console.error(`Email não enviado: ${erro.message}`);

@@ -24,7 +24,7 @@ export default async function Origens({ searchParams }) {
   const { dias } = await searchParams;
   const periodo = PERIODOS.find((opcao) => String(opcao.dias) === dias) ?? PERIODOS[0];
   const { linhas, total } = resumoDasOrigens(periodo.dias);
-  const colunas = [...Object.entries(PAGINAS_PRINCIPAIS), ['pedidos', 'Pedidos'], ['pagaram', 'Pagaram a entrada']];
+  const colunas = [...Object.entries(PAGINAS_PRINCIPAIS), ['inscritos', 'Inscritos na lista'], ['pedidos', 'Pedidos'], ['pagaram', 'Pagaram a entrada']];
 
   return (
     <>

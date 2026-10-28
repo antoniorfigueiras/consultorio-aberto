@@ -3,7 +3,7 @@ import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
 import PublicarTodos from '@/componentes/PublicarTodos';
-import { lerDeTodos, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
+import { lerDeTodos, listaDeLancamento, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
 import { estadoGoogle, temConsultorio } from '@/lib/google';
@@ -67,6 +67,7 @@ export default async function Painel({ searchParams }) {
   const estados = new Map(clientes.map((cliente) => [cliente.id, estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [])]));
   const aRenovar = [...estados.values()].filter((estado) => estado?.estado === 'renova').length;
   const emAtraso = [...estados.values()].filter((estado) => estado?.estado === 'atraso').length;
+  const inscritosConfirmados = listaDeLancamento().filter((inscrito) => inscrito.confirmadoEm).length;
   const google = lerDeTodos('google');
   const fundadores = lerDeTodos('fundador');
   const contexto = (cliente) => ({ pagamento: estados.get(cliente.id), google: google.get(cliente.id) });
@@ -98,6 +99,9 @@ export default async function Painel({ searchParams }) {
         <div className="acoes painel-atalhos">
           <a className="botao botao--contorno botao--pequeno" href="/painel/origens">
             De onde vêm os pedidos
+          </a>
+          <a className="botao botao--contorno botao--pequeno" href="/painel/lancamento">
+            Lista de lançamento ({inscritosConfirmados})
           </a>
         </div>
         {clientes.length > 0 && (
