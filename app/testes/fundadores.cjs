@@ -89,7 +89,7 @@ executar(async () => {
     r = await guardar(carla.id, { fundador: false });
     verificar('deixar de ser fundador', r.status === 200 && (await r.json()).fundador === null);
     html = await texto(`/painel/${carla.id}`, admin);
-    verificar('sai da página principal e volta ao preço normal', !seccao(await texto('/')).includes('Carla Fundadora') && /id="pagamento-valor"[^>]*value="149"/.test(html));
+    verificar('sai da página principal e volta ao preço normal', !seccao(await texto('/')).includes('Carla Fundadora') && /id="pagamento-valor"[^>]*value="199"/.test(html));
 
     verificar('o aviso de privacidade fala da página principal e do consentimento', (await texto('/privacidade')).includes('Para apareceres na página principal, o teu consentimento'));
     base.fechar();

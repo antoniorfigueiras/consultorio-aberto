@@ -34,10 +34,13 @@ export function vcard(dados, { url = '', fotografia = '', ordem = '' } = {}) {
   const nomes = (partes.length > 1 ? partes.slice(0, -1) : partes).join(' ');
   const whatsapp = dados.whatsapp && numeroInternacional(dados.whatsapp) !== numeroInternacional(dados.telefone) ? dados.whatsapp : '';
 
+  // Uma clínica é uma organização: o nome vai como ORG, sem nome próprio nem cédula (as cédulas são da equipa)
+  const clinica = dados.tipo === 'clinica';
   const linhas = [
     'BEGIN:VCARD',
     'VERSION:3.0',
-    `N:${escaparValor(apelido)};${escaparValor(nomes)};;;`,
+    clinica ? 'N:;;;;' : `N:${escaparValor(apelido)};${escaparValor(nomes)};;;`,
+    clinica && `ORG:${escaparValor(dados.nome)}`,
     `FN:${escaparValor(dados.nome)}`,
     `TITLE:${escaparValor(dados.titulo)}`,
     `TEL;TYPE=CELL,VOICE:+${numeroInternacional(dados.telefone)}`,
@@ -45,7 +48,7 @@ export function vcard(dados, { url = '', fotografia = '', ordem = '' } = {}) {
     `EMAIL;TYPE=INTERNET:${escaparValor(dados.email)}`,
     dados.morada && `ADR;TYPE=WORK:;;${escaparValor(dados.morada)};;;;Portugal`,
     url && `URL:${url}`,
-    `NOTE:${escaparValor(`Cédula profissional n.º ${dados.cedula}${ordem ? ` (${ordem})` : ''}`)}`,
+    !clinica && `NOTE:${escaparValor(`Cédula profissional n.º ${dados.cedula}${ordem ? ` (${ordem})` : ''}`)}`,
     fotografia && `PHOTO;ENCODING=b;TYPE=JPEG:${fotografia}`,
     'END:VCARD',
   ];

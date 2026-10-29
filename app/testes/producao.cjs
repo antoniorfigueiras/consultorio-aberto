@@ -143,14 +143,20 @@ executar(async () => {
 
     // ---------- Cópia de segurança, com a app a correr ----------
     const total = base.bd.prepare('SELECT COUNT(*) AS n FROM clientes').get().n;
+    // As fotografias: a do cliente e as do consultório do site de exemplo (copiadas de modelos/exemplo quando a app arranca)
+    const fotografias = fs.readdirSync(path.join(app.dados, 'fotografias')).length;
     let resultado = copia();
-    verificar('cópia de segurança corre', resultado.status === 0 && resultado.stdout.includes(`: ${total} clientes e 1 fotografia.`), (resultado.stdout + resultado.stderr).trim());
+    verificar(
+      'cópia de segurança corre',
+      resultado.status === 0 && resultado.stdout.includes(`: ${total} clientes e ${fotografias === 1 ? '1 fotografia' : `${fotografias} fotografias`}.`),
+      (resultado.stdout + resultado.stderr).trim(),
+    );
     const pastas = fs.readdirSync(app.copias);
     verificar('numa pasta com a data e a hora', pastas.length === 1 && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(pastas[0]), pastas.join(','));
     const copiaBd = new DatabaseSync(path.join(app.copias, pastas[0], 'consultorio.db'));
     verificar('a base de dados copiada tem os clientes', copiaBd.prepare('SELECT COUNT(*) AS n FROM clientes').get().n === total);
     copiaBd.close();
-    verificar('e as fotografias', fs.readdirSync(path.join(app.copias, pastas[0], 'fotografias')).length === 1);
+    verificar('e as fotografias', fs.readdirSync(path.join(app.copias, pastas[0], 'fotografias')).length === fotografias);
     painel = await texto('/painel', admin);
     verificar('o painel mostra a última cópia', painel.includes('A última cópia de segurança foi há menos de uma hora.'));
 

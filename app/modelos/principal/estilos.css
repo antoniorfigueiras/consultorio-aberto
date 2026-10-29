@@ -1598,17 +1598,36 @@ h2 em {
 }
 
 /* ---------- Preço ---------- */
+/* O texto em cima, e os dois cartões (psicólogos e clínicas) lado a lado a partir dos 860 px */
 .preco {
   display: grid;
-  gap: 48px;
-  align-items: center;
+  gap: 40px;
 }
 
-@media (min-width: 980px) {
-  .preco {
+.preco__cartoes {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .preco__cartoes {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 80px;
+    align-items: stretch;
   }
+
+  .preco__cartao {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .preco__cartao .certos {
+    flex: 1;
+    align-content: start;
+  }
+}
+
+.preco__etiqueta--clinica {
+  background: var(--linho);
 }
 
 .preco__texto h2 {

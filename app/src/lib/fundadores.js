@@ -12,10 +12,24 @@ const MAXIMO_NA_PAGINA = 6;
 
 export const fundadorDoCliente = (id) => lerDoCliente('fundador', id);
 
-// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador, ou o de config.json
-export function precosDoCliente(fundador) {
-  const { preco, anuidade } = configPrincipal();
-  return { entrada: fundador?.entrada || preco, anuidade: fundador?.anuidade || anuidade };
+// O preço normal (config.json), sem o combinado com um fundador:
+// - uma clínica paga o seu preço, com os profissionais a mais da equipa somados à anuidade;
+// - quem estava na lista de lançamento (precoLancamento) paga o preço de lançamento;
+// - os outros, o preço normal.
+export function precoBase(dados = {}) {
+  const config = configPrincipal();
+  if (dados.tipo === 'clinica') {
+    const aMais = Math.max(0, (dados.equipa?.length ?? 0) - Number(config.profissionaisIncluidos));
+    return { entrada: config.precoClinica, anuidade: String(Number(config.anuidadeClinica) + aMais * Number(config.anuidadeProfissionalExtra)) };
+  }
+  if (dados.precoLancamento === 'sim') return { entrada: config.precoLancamento, anuidade: config.anuidadeLancamento };
+  return { entrada: config.preco, anuidade: config.anuidade };
+}
+
+// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador, ou o normal (precoBase)
+export function precosDoCliente(fundador, cliente) {
+  const base = precoBase(cliente?.dados);
+  return { entrada: fundador?.entrada || base.entrada, anuidade: fundador?.anuidade || base.anuidade };
 }
 
 const preco = (texto) => String(texto ?? '').replace(/€/g, '').trim();

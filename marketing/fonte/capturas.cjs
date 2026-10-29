@@ -29,7 +29,7 @@ const ESTADOS_DO_ASSISTENTE = [
   { passo: 6, respostas: { preco: '55' } },
   { passo: 7, respostas: { telefone: '+351 900 000 000', email: 'ines@example.com' } },
   { passo: 8, respostas: { vagas: 'sim', rede: 'sim' } },
-  { passo: 11, respostas: {} },
+  { passo: 12, respostas: {} },
 ];
 
 // O cliente pelo nome, sem contar com o site de exemplo (que também se chama Inês Exemplo)
@@ -47,6 +47,17 @@ async function guardarNoPainel(admin, base, nome, mudancas) {
   }
   const resposta = await a.obter(`/api/clientes/${cliente.id}`, { method: 'PUT', ...a.json(corpo, admin) });
   if (resposta.status !== 200) throw new Error(`O painel não guardou ${nome}: ${await resposta.text()}`);
+}
+
+// As fotografias do consultório do site de exemplo (modelos/exemplo, do Pexels), juntadas pelo painel
+async function juntarFotografiasDoExemplo(admin, id) {
+  for (const nome of EXEMPLO.galeria) {
+    const formulario = new FormData();
+    formulario.append('tipo', 'galeria');
+    formulario.append('ficheiro', new Blob([fs.readFileSync(path.join(a.APP, 'modelos/exemplo', nome))], { type: 'image/jpeg' }), nome);
+    const resposta = await a.obter(`/api/clientes/${id}/imagens`, { method: 'POST', body: formulario, headers: { cookie: admin } });
+    if (resposta.status !== 200) throw new Error(`As fotografias do consultório não entraram: ${await resposta.text()}`);
+  }
 }
 
 // Os próximos dias úteis (AAAA-MM-DD), em Lisboa
@@ -68,6 +79,16 @@ async function prepararDados(app) {
     { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', ers: 'E000001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
     { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', ers: 'E000002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
   ];
+  // E uma clínica, com equipa, no estilo "Fotografia"
+  pedidos.push({
+    tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', ers: 'E000003', entidade: 'Mente Serena, Lda.', email: 'ola@example.com',
+    paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Luto', 'Relações'], vagas: 'sim', estilo: 'fotografia', cor: 'petroleo', letra: 'suave',
+    equipa: [
+      { nome: 'Ana Exemplo', titulo: 'Psicóloga clínica', cedula: '00003' },
+      { nome: 'Bruno Exemplo', titulo: 'Psicólogo clínico', cedula: '00004' },
+      { nome: 'Carla Exemplo', titulo: 'Psicóloga', cedula: '00005' },
+    ],
+  });
   for (const pedido of pedidos) {
     const { status, corpo } = await a.fazerPedido({ ...comuns, ...pedido });
     if (status !== 200) throw new Error(`O pedido de ${pedido.nome} falhou: ${JSON.stringify(corpo)}`);
@@ -81,8 +102,10 @@ async function prepararDados(app) {
     for (const campo of ['frase', 'apresentacao', 'consultasOnde', 'linguas', 'horario', 'duracao', 'preco', 'desmarcacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto']) {
       textos[campo] = EXEMPLO[campo];
     }
-    await guardarNoPainel(admin, base, 'Inês Exemplo', textos);
-    for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo']) {
+    // Como no site de exemplo: o estilo "Fotografia", com as fotografias do consultório (as de modelos/exemplo)
+    await guardarNoPainel(admin, base, 'Inês Exemplo', { ...textos, estilo: EXEMPLO.estilo });
+    for (const nome of ['Inês Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) await juntarFotografiasDoExemplo(admin, clientePorNome(base, nome).id);
+    for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) {
       const publicado = await a.publicar(admin, clientePorNome(base, nome).id);
       if (publicado.status !== 200) throw new Error(`Não consegui publicar ${nome}.`);
     }
@@ -102,7 +125,7 @@ async function prepararDados(app) {
     const horariosLivres = proximosDiasUteis(4).map((dia, i) => ({ dia, hora: horas[i][0], onde: horas[i][1] }));
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ horariosLivres }, cliente) });
     await a.publicar(admin, ines.id);
-    return { slug: ines.slug, cliente, admin };
+    return { slug: ines.slug, cliente, admin, clinica: clientePorNome(base, 'Clínica Mente Serena').slug, marta: clientePorNome(base, 'Marta Exemplo').slug };
   } finally {
     base.fechar();
   }
@@ -131,7 +154,7 @@ async function capturarProduto(pasta) {
     console.log(`  captura: ${nome}`);
   };
   try {
-    const { slug, cliente, admin } = await prepararDados(app);
+    const { slug, cliente, admin, clinica, marta } = await prepararDados(app);
     navegador = await abrirNavegador();
     await navegador.pedir('Network.enable');
     const [nomeCookie, valorCookie] = cliente.split('=');
@@ -172,6 +195,27 @@ async function capturarProduto(pasta) {
     await paginaInteira('site-inteiro', `/${slug}/`, 3600);
     await navegador.abrir(`${a.BASE}/${slug}/`, COMPUTADOR);
     guardar('site-computador', await navegador.capturar());
+
+    // A clínica: o topo, no telemóvel e no computador, e a equipa
+    await navegador.abrir(`${a.BASE}/${clinica}/`, TELEMOVEL);
+    guardar('clinica', await navegador.capturar());
+    const equipa = await posicaoDe(navegador, '#equipa');
+    guardar('clinica-equipa', await navegador.capturar({ y: equipa.y, largura: 390, altura: 844 }));
+    await navegador.abrir(`${a.BASE}/${clinica}/`, COMPUTADOR);
+    guardar('clinica-computador', await navegador.capturar());
+
+    // Os quatro estilos, no mesmo site (o da Marta), cada um com a sua cor e a sua letra
+    const baseDosEstilos = a.abrirBaseDeDados(app);
+    try {
+      for (const [estilo, cor, letra] of [['claro', 'violeta', 'classica'], ['fotografia', 'pinho', 'classica'], ['minimal', 'azul', 'moderna'], ['escuro', 'terracota', 'suave']]) {
+        await guardarNoPainel(admin, baseDosEstilos, 'Marta Exemplo', { estilo, cor, letra });
+        await a.publicar(admin, clientePorNome(baseDosEstilos, 'Marta Exemplo').id);
+        await navegador.abrir(`${a.BASE}/${marta}/`, TELEMOVEL);
+        guardar(`estilo-${estilo}`, await navegador.capturar());
+      }
+    } finally {
+      baseDosEstilos.fechar();
+    }
 
     // A app: o topo (com as visitas) e as vagas, antes e depois do toque em "Sem vagas"
     await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);

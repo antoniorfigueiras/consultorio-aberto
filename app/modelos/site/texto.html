@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<html lang="pt-PT" data-estilo="{{estilo}}" data-letra="{{letra}}" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,8 +22,7 @@
 <header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__nome" href="{{linkInicio}}">
-      <span class="topo__nome-principal">{{nome}}</span>
-      <span class="topo__titulo">{{titulo}}</span>
+      {{{marcaHtml}}}
     </a>
     <a class="botao botao--acento topo__marcar" href="{{botaoPrincipalLink}}" data-contacto="{{botaoPrincipalContacto}}">{{botaoPrincipalTexto}}</a>
   </div>

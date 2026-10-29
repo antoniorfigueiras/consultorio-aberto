@@ -1,7 +1,7 @@
 // A lista de lançamento: antes de abrir, está fechado tudo o que pressupõe o serviço aberto (o /comecar, os pedidos e o
 // diretório) e a página principal recolhe emails. A inscrição confirma-se por email e, no dia do lançamento, o painel
 // envia a todos os confirmados, aos poucos, dentro do limite do serviço de email
-const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const ligacao = (mensagem, caminho) => mensagem?.texto.match(new RegExp(`https?://[^\\s"<]+${caminho}\\?t=[A-Za-z0-9_-]+`))?.[0];
 const relativo = (link) => new URL(link).pathname + new URL(link).search;
@@ -19,6 +19,11 @@ executar(async () => {
     verificar('a página principal mostra a lista de lançamento', html.includes('id="lista"') && html.includes('action="/api/lancamento"') && html.includes('Avisa-me no lançamento'));
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
     verificar('com a psicologia e "outra", para medir a procura', ['Psicologia', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
+    verificar(
+      'antes de abrir, o preço é o de lançamento, com o normal ao lado',
+      html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149 €</strong>') && html.includes('o preço normal é 199 € e 119 € por ano'),
+    );
+    verificar('e as clínicas também se inscrevem na lista', html.includes('id="clinicas"') && html.includes('<strong>499 €</strong>'));
     verificar('e sem as profissões escondidas', ['Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => !html.includes(`>${nome}</option>`)) && !html.includes('nutricionistas'));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
@@ -110,6 +115,13 @@ executar(async () => {
     verificar('depois do lançamento, a página principal deixa a lista', !html.includes('id="lista"') && html.includes('esta semana'));
     verificar('e os botões voltam ao /comecar, com o diretório', html.includes('href="/comecar">Experimentar grátis</a>') && html.includes('href="/psicologos">Encontrar um psicólogo</a>'));
     verificar('o /comecar abre', (await obter('/comecar')).status === 200);
+    verificar('o preço passa ao normal, e as clínicas pedem pelo /comecar', html.includes('<strong>199 €</strong>') && html.includes('<strong>499 €</strong>') && html.includes('href="/comecar?para=clinica"'));
+
+    // Quem confirmou a inscrição fica com o preço de lançamento, mesmo com o email escrito de outra maneira
+    await fazerPedido({ nome: 'Bruno Da Lista', email: 'Bruno+site@Exemplo.test' });
+    await fazerPedido({ nome: 'Zé Sem Lista', email: 'ze@exemplo.test' });
+    verificar('o pedido de quem estava na lista fica com o preço de lançamento', base.cliente('Bruno Da Lista').dados.precoLancamento === 'sim');
+    verificar('e o de quem não estava, não', !base.cliente('Zé Sem Lista').dados.precoLancamento);
     const admin = await entrarNoPainel();
     let r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
     let resultado = await r.json();

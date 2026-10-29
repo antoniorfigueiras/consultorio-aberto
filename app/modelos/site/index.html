@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<html lang="pt-PT" data-estilo="{{estilo}}" data-letra="{{letra}}" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,13 +22,13 @@
 <header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__nome" href="#inicio">
-      <span class="topo__nome-principal">{{nome}}</span>
-      <span class="topo__titulo">{{titulo}}</span>
+      {{{marcaHtml}}}
     </a>
     <nav class="topo__nav" aria-label="Principal">
-      <a href="#ajuda">Como posso ajudar</a>
+      <a href="#ajuda">{{tituloAjuda}}</a>
+      {{{navEquipaHtml}}}
       <a href="#consultas">Consultas</a>
-      <a href="#sobre">Sobre mim</a>
+      <a href="#sobre">{{tituloSobre}}</a>
       {{{navTextosHtml}}}
       <a href="#contactos">Contactos</a>
     </nav>
@@ -39,8 +39,9 @@
 <main id="conteudo">
   {{{avisoHtml}}}
 
-  <section class="heroi" id="inicio">
-    <div class="contentor heroi__grelha">
+  <section class="{{heroiClasse}}" id="inicio">
+    {{{heroiFundoHtml}}}
+    <div class="{{heroiGrelhaClasse}}">
       <div>
         <p class="etiqueta">{{titulo}}</p>
         <h1>{{frase}}</h1>
@@ -56,7 +57,7 @@
         </div>
         {{{selosHtml}}}
       </div>
-      <div class="heroi__foto">{{{fotografiaHtml}}}</div>
+      {{{heroiFotoHtml}}}
     </div>
   </section>
 
@@ -68,10 +69,12 @@
 
     <section class="seccao" id="ajuda" aria-labelledby="t-ajuda">
       <div class="contentor">
-        <h2 id="t-ajuda">Como posso ajudar</h2>
+        <h2 id="t-ajuda">{{tituloAjuda}}</h2>
         <ul class="areas">{{{areasHtml}}}</ul>
       </div>
     </section>
+
+    {{{equipaHtml}}}
 
     <section class="seccao" id="consultas" aria-labelledby="t-consultas">
       <div class="contentor">
@@ -81,6 +84,8 @@
         </div>
       </div>
     </section>
+
+    {{{galeriaHtml}}}
 
     {{{comoTrabalhoHtml}}}
 
@@ -95,7 +100,7 @@
 
     <section class="seccao" id="sobre" aria-labelledby="t-sobre">
       <div class="contentor estreito texto-corrido">
-        <h2 id="t-sobre">Sobre mim</h2>
+        <h2 id="t-sobre">{{tituloSobre}}</h2>
         {{{sobreHtml}}}
       </div>
     </section>

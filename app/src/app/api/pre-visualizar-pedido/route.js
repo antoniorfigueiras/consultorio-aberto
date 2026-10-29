@@ -21,7 +21,11 @@ export async function POST(pedido) {
 
   const dados = dadosDoAssistente(corpo?.respostas ?? {}, { rascunho: true });
   // A fotografia escolhida ainda só existe no browser: chega como endereço blob: e só serve para ver
-  if (/^blob:https?:\/\/[^\s"'<>]+$/.test(String(corpo?.fotografiaPrevia ?? ''))) dados.fotografia = corpo.fotografiaPrevia;
+  const blob = (valor) => /^blob:https?:\/\/[^\s"'<>]+$/.test(String(valor ?? ''));
+  if (blob(corpo?.fotografiaPrevia)) dados.fotografia = corpo.fotografiaPrevia;
+  // O logótipo e as fotografias do consultório, também só no browser
+  if (blob(corpo?.logotipoPrevia)) dados.logotipo = corpo.logotipoPrevia;
+  if (Array.isArray(corpo?.galeriaPrevia)) dados.galeria = corpo.galeriaPrevia.filter(blob).slice(0, 4);
 
   let html;
   try {

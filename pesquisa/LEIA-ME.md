@@ -17,10 +17,10 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 
 | Tema | Decisão |
 |---|---|
-| Negócio | Kit de arranque (sites) para psicólogos |
+| Negócio | Kit de arranque (sites) para psicólogos e, desde 29/10/2026, para clínicas de psicologia, com a equipa. Nutrição, fisioterapia e terapia da fala ficam escondidas por agora |
 | Nome | Consultório Aberto · consultorioaberto.pt |
 | Marca | Identidade 2, de 27/10/2026: verde-pinho, Instrument Serif e Sans, símbolo «o aberto» (ver `marca/LEIA-ME.md`). O nome fica; registar como marca mista |
-| Preço a testar | 149–199€ de entrada + 99€ por ano (decidido a 27/10/2026; antes era 9€ por mês) |
+| Preço | 199€ de entrada (com o 1.º ano) + 119€ por ano. Preço de lançamento, para quem está na lista: 149€ + 99€ por ano. Clínicas: 499€ + 249€ por ano, até 5 profissionais, mais 30€ por ano por cada um a mais (decidido a 29/10/2026, depois de comparar com agências, construtores de sites e o preço das consultas) |
 | Pagamento | A entrada só se paga depois de o cliente aprovar o site |
 | Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |
 | Alterações | O cliente muda o site sozinho na app. O nome, o título, a cédula, o registo na ERS e o NIF passam por nós. 2 alterações por ano feitas por nós, para quem preferir |

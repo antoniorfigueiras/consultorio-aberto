@@ -170,3 +170,13 @@ Duas stories seguidas.
 
 - **Imagem:** `25-ve-o-teu-site-a-nascer.png`: "O teu site, a nascer." (O site a mudar com as respostas.)
 - **Autocolante de ligação:** "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
+
+## 26. Quatro estilos (semana do lançamento)
+
+- **Imagem:** `26-quatro-estilos.png`: "Quatro estilos, oito cores." (O mesmo site nos quatro estilos: claro, fotografia, minimalista e escuro.)
+- **Autocolante:** sondagem "Qual preferes?" com "Claro" e "Escuro" ou, depois de abrir, ligação "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
+
+## 27. Tens uma clínica? (semana do lançamento)
+
+- **Imagem:** `27-tens-uma-clinica.png`: "Tens uma clínica?" (O site de uma clínica, no telemóvel.)
+- **Autocolante de ligação:** "Para clínicas", para `consultorioaberto.pt/?de=instagram-stories#clinicas` (antes de abrir, o cartão das clínicas leva à lista; depois, ao pedido).

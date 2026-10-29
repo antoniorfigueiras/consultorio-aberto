@@ -1900,3 +1900,226 @@ a {
 .campo--separado {
   margin-top: 18px;
 }
+
+/* O logótipo e as fotografias do consultório, no painel e na app (componentes/ImagensDoSite.js) */
+.logotipo-atual {
+  display: block;
+  max-width: 220px;
+  max-height: 72px;
+  padding: 10px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.galeria-editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galeria-editor li {
+  display: grid;
+  gap: 8px;
+}
+
+.galeria-editor img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* A letra "suave" dos sites (lib/aspeto.js), para a amostra no /comecar */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/recursos/partilhado/letras/fraunces.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* ---------- O /comecar: subtítulos, aspeto do site, equipa de uma clínica e logótipo ---------- */
+.passo__subtitulo {
+  margin: 26px 0 8px;
+  font-family: var(--letra-texto, inherit);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.opcoes-aspeto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.opcao-aspeto {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcao-aspeto span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.opcao-aspeto[aria-pressed='true'] {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+.opcao-aspeto--classica strong {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.opcao-aspeto--moderna strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.opcao-aspeto--suave strong {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cor[aria-pressed='true'] {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+.cor__amostra {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--amostra);
+}
+
+.equipa-pedido {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.equipa-pedido__membro {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #E2DACB;
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+/* O nome numa linha; o título e a cédula lado a lado, por baixo */
+@media (min-width: 420px) {
+  .equipa-pedido__membro {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
+
+  .equipa-pedido__membro > .acrescentar:first-child,
+  .equipa-pedido__membro > .botao--texto {
+    grid-column: 1 / -1;
+  }
+
+  .equipa-pedido__membro > .botao--texto {
+    justify-self: start;
+  }
+}
+
+.equipa-pedido__membro .acrescentar {
+  margin: 0;
+}
+
+.fotografia--logotipo img {
+  width: auto;
+  max-width: 200px;
+  height: 64px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 8px 12px;
+  border: 1px solid #E2DACB;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+/* A equipa de uma clínica, no painel e na app (componentes/EditarEquipa.js) */
+.membro-editor {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.membro-editor legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.membro-editor__campos {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .membro-editor__campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .membro-editor__largo {
+    grid-column: 1 / -1;
+  }
+}
+
+.membro-editor__foto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.membro-editor__foto img {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  object-fit: cover;
+}

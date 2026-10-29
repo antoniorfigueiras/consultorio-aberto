@@ -13,7 +13,7 @@ import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente }
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { convitesDoCliente } from '@/lib/convites';
 import { resumoEstatisticas } from '@/lib/estatisticas';
-import { MAXIMO_FRASE, fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
+import { MAXIMO_FRASE, fundadorDoCliente, precoBase, precosDoCliente } from '@/lib/fundadores';
 import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
@@ -34,13 +34,16 @@ export default async function PaginaCliente({ params }) {
     .filter(([valor, profissao]) => !profissao.oculta || valor === cliente.dados.profissao)
     .map(([valor, profissao]) => ({ valor, nome: profissao.nome }));
   const exemplo = cliente.estado === 'exemplo';
+  const { profissionaisIncluidos, anuidadeProfissionalExtra } = configPrincipal();
+  const precosDasClinicas = { profissionaisIncluidos, anuidadeExtra: anuidadeProfissionalExtra };
   const pagamentos = pagamentosDoCliente(cliente.id);
-  const { preco, anuidade } = configPrincipal();
+  // O preço normal deste cliente (individual, de lançamento ou de clínica), antes do combinado com um fundador
+  const { entrada: preco, anuidade } = precoBase(cliente.dados);
   const fundador = exemplo ? null : fundadorDoCliente(cliente.id);
   const primeiroNome = cliente.dados.nome.split(/\s+/)[0];
   const numeroWhatsapp = numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '');
   // O preço dele (o combinado, se for fundador), com o desconto dos convites na próxima anuidade
-  const precos = precosDoCliente(fundador);
+  const precos = precosDoCliente(fundador, cliente);
   const convites = exemplo ? null : convitesDoCliente(cliente, precos.anuidade);
   const origem = origensDosClientes().get(cliente.id)?.origem;
 
@@ -57,7 +60,7 @@ export default async function PaginaCliente({ params }) {
         {cliente.estado === 'publicado' && (
           <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
         )}
-        <EditorCliente cliente={cliente} profissoes={opcoes} />
+        <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} />
         <section className="grupo painel-imprimir" aria-labelledby="t-imprimir">
           <h2 id="t-imprimir">Para imprimir</h2>
           <p className="campo__ajuda">O que o cliente vê na app, com os dados guardados. Os documentos são modelos: revê-os com um jurista antes de os venderes.</p>

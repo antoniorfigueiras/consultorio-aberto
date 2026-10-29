@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { obterClientePorSlug } from '@/lib/bd';
 import { FOTOGRAFIAS, PUBLICAR, TIPOS, dentroDe } from '@/lib/caminhos';
-import { LARGURAS_WEBP, nomeWebp } from '@/lib/fotografias';
+import { LARGURAS_WEBP, fotografiasDoCliente, imagensDoCliente, nomeWebp } from '@/lib/fotografias';
 import { clienteDaSessao, eAdmin } from '@/lib/sessao';
 import { naoEncontrado } from '@/lib/vistas';
 
@@ -25,8 +25,8 @@ export async function GET(_pedido, { params }) {
   const versao = ficheiro.match(/^([a-z0-9-]+-\d+)-(\d+)\.webp$/);
   if (versao && LARGURAS_WEBP.includes(Number(versao[2]))) {
     const dono = obterClientePorSlug(versao[1].replace(/-\d+$/, ''));
-    const foto = dono?.estado === 'publicado' ? dono.dados.fotografia : '';
-    if (foto && nomeWebp(foto, Number(versao[2])) === ficheiro) {
+    const foto = dono?.estado === 'publicado' ? fotografiasDoCliente(dono.dados).find((nome) => nomeWebp(nome, Number(versao[2])) === ficheiro) : '';
+    if (foto) {
       return (
         (await resposta(dentroDe(PUBLICAR, dono.slug, ficheiro), 'image/webp')) ??
         (await resposta(dentroDe(FOTOGRAFIAS, foto), TIPOS[path.extname(foto)])) ??
@@ -36,8 +36,9 @@ export async function GET(_pedido, { params }) {
   }
 
   const dono = obterClientePorSlug(ficheiro.replace(/-\d+\.\w+$/, ''));
-  const publica = dono && ['publicado', 'exemplo'].includes(dono.estado) && dono.dados.fotografia === ficheiro;
-  const daSessao = !publica && (await clienteDaSessao())?.dados.fotografia === ficheiro;
+  // Qualquer imagem do site: o retrato, o logótipo, as fotografias do consultório e as da equipa
+  const publica = dono && ['publicado', 'exemplo'].includes(dono.estado) && imagensDoCliente(dono.dados).includes(ficheiro);
+  const daSessao = !publica && imagensDoCliente((await clienteDaSessao())?.dados).includes(ficheiro);
   if (!publica && !daSessao && !(await eAdmin())) return naoEncontrado();
 
   return (await resposta(dentroDe(FOTOGRAFIAS, ficheiro), TIPOS[path.extname(ficheiro)])) ?? naoEncontrado();

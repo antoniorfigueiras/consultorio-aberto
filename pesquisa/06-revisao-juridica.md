@@ -152,6 +152,7 @@ A frase "feito para as regras da profissão" tem agora apoio no que os sites faz
 - **A página principal** mostra no rodapé o teu nome, o NIF e a morada.
 - **Os avisos "Rascunho" e "Modelo por rever"** já não falam de um jurista.
 - **Os testes** (`testes/legal.cjs`) verificam tudo isto.
+- **Os sites de clínicas** (desde 29 de outubro) identificam a empresa: denominação, NIF, registo na ERS e licença de funcionamento, se houver. Cada profissional da equipa aparece com a cédula e a Ordem, como o Regulamento da ERS n.º 1058/2016 pede para cada profissional anunciado. O aviso de privacidade e o registo de tratamentos têm a clínica como responsável pelos dados (`testes/personalizar.cjs`).
 
 ## Pontos em aberto
 

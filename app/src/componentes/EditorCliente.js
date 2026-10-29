@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Campo from './Campo';
+import EditarEquipa from './EditarEquipa';
+import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
@@ -10,7 +12,8 @@ const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 
 const dataCurta = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-export default function EditorCliente({ cliente: inicial, profissoes }) {
+// precos: { profissionaisIncluidos, anuidadeExtra } das clínicas (config.json), para a ajuda da equipa
+export default function EditorCliente({ cliente: inicial, profissoes, precos }) {
   const [cliente, setCliente] = useState(inicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
@@ -32,6 +35,9 @@ export default function EditorCliente({ cliente: inicial, profissoes }) {
   async function guardar() {
     const formulario = document.getElementById('editor-cliente');
     const corpo = valoresDoFormulario(new FormData(formulario), [...NOMES, 'slug', 'profissao']);
+    // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
+    const equipa = new FormData(formulario).get('equipa');
+    if (equipa !== null) corpo.equipa = equipa;
     const resultado = await pedir(`/api/clientes/${cliente.id}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
@@ -208,6 +214,25 @@ export default function EditorCliente({ cliente: inicial, profissoes }) {
           )}
         </div>
       </section>
+
+      {cliente.dados.tipo === 'clinica' && (
+        <EditarEquipa
+          key={`equipa-${cliente.atualizadoEm}`}
+          inicial={cliente.dados.equipa ?? []}
+          api={`/api/clientes/${cliente.id}/imagens`}
+          erro={erros.equipa}
+          profissionaisIncluidos={precos?.profissionaisIncluidos}
+          anuidadeExtra={precos?.anuidadeExtra}
+        />
+      )}
+
+      <ImagensDoSite
+        key={cliente.id}
+        api={`/api/clientes/${cliente.id}/imagens`}
+        inicial={{ logotipo: cliente.dados.logotipo, galeria: cliente.dados.galeria }}
+        clinica={cliente.dados.tipo === 'clinica'}
+        aoMudar={setCliente}
+      />
 
       <section className="grupo" aria-labelledby="grupo-acesso">
         <h2 id="grupo-acesso">Acesso do cliente</h2>

@@ -38,6 +38,33 @@ export async function lerFotografia(ficheiro) {
   }
 }
 
+/**
+ * O logótipo: devolve { erro } ou { bytes, extensao }. Fica em PNG, com o fundo transparente, reduzido para caber
+ * em 600 × 240 (no site aparece com 48 px de altura), e sem metadados.
+ */
+export async function lerLogotipo(ficheiro) {
+  if (ficheiro.size > 5 * 1024 * 1024) return { erro: 'O logótipo pode ter até 5 MB.' };
+  const bytes = new Uint8Array(await ficheiro.arrayBuffer());
+  if (!extensaoReal(bytes)) return { erro: 'Usa um logótipo em PNG, JPG ou WEBP.' };
+  try {
+    const reduzido = await sharp(bytes).autoOrient().resize({ width: 600, height: 240, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
+    return { bytes: reduzido, extensao: 'png' };
+  } catch {
+    return { erro: 'Não foi possível abrir este logótipo. Experimenta outro.' };
+  }
+}
+
+// Até 4 fotografias do consultório, e as da equipa de uma clínica (lib/equipa.js)
+export const MAXIMO_GALERIA = 4;
+
+// Todas as imagens de um cliente: o retrato, o logótipo, as fotografias do consultório e as da equipa
+export const imagensDoCliente = (dados = {}) =>
+  [dados.fotografia, dados.logotipo, ...(dados.galeria ?? []), ...(dados.equipa ?? []).map((membro) => membro.fotografia)].filter(Boolean);
+
+// As que também vão em WebP no site publicado (o logótipo fica só em PNG, por causa da transparência)
+export const fotografiasDoCliente = (dados = {}) =>
+  [dados.fotografia, ...(dados.galeria ?? []), ...(dados.equipa ?? []).map((membro) => membro.fotografia)].filter(Boolean);
+
 // A fotografia pequena e quadrada, em base64, para o cartão de contacto (vCard). Sem fotografia, ''.
 export async function fotografiaParaContacto(nome) {
   if (!nome) return '';
@@ -66,14 +93,20 @@ export async function gravarVersoesWebp(nome, pasta) {
 // As de "joana-silva-2-<data>.jpg" são de outro cliente e ficam.
 export async function apagarFotografias(cliente) {
   const doCliente = new RegExp(`^${cliente.slug}-\\d+\\.(jpg|png|webp)$`);
+  const atuais = imagensDoCliente(cliente.dados);
   for (const nome of await readdir(FOTOGRAFIAS).catch(() => [])) {
-    if (nome === cliente.dados.fotografia || doCliente.test(nome)) await rm(path.join(FOTOGRAFIAS, nome), { force: true });
+    if (atuais.includes(nome) || doCliente.test(nome)) await rm(path.join(FOTOGRAFIAS, nome), { force: true });
   }
 }
 
+// O número no nome é o instante em que foi guardada. Várias de seguida (as fotografias do consultório num pedido)
+// ficam com instantes diferentes, para os nomes nunca se repetirem.
+let ultimoInstante = 0;
+
 export async function guardarFotografia(slug, { bytes, extensao }) {
   await mkdir(FOTOGRAFIAS, { recursive: true });
-  const nome = `${slug}-${Date.now()}.${extensao}`;
+  ultimoInstante = Math.max(Date.now(), ultimoInstante + 1);
+  const nome = `${slug}-${ultimoInstante}.${extensao}`;
   await writeFile(path.join(FOTOGRAFIAS, nome), bytes);
   return nome;
 }

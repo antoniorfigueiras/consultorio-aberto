@@ -4,23 +4,32 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AREAS,
   DURACOES,
+  MAXIMO_EQUIPA,
   ONDE,
   PARA_QUEM,
-  PASSOS,
   PASSOS_OPCIONAIS,
   REDE,
   RESPOSTAS_INICIAIS,
   TITULOS,
+  TITULOS_CLINICA,
   VAGAS,
   erroDoPasso,
   errosDasRespostas,
+  passosDe,
 } from '@/lib/assistente';
+import { CORES, ESTILOS, LETRAS } from '@/lib/aspeto';
 
 const CHAVE_GUARDADA = 'consultorio-aberto:pedido';
 const MAXIMO_FOTOGRAFIA = 10 * 1024 * 1024;
+const MAXIMO_GALERIA = 4;
+const FORMATOS_IMAGEM = ['image/jpeg', 'image/png', 'image/webp'];
+const TIPOS = [
+  { valor: 'individual', nome: 'Para mim' },
+  { valor: 'clinica', nome: 'Para a minha clínica' },
+];
 
 // Secção do site que a pré-visualização mostra em cada passo
-const SECCAO_DO_PASSO = { onde: 'consultas', paraQuem: 'para-quem', areas: 'ajuda', consulta: 'consultas', contactos: 'contactos', sobre: 'sobre' };
+const SECCAO_DO_PASSO = { equipa: 'equipa', onde: 'consultas', paraQuem: 'para-quem', areas: 'ajuda', consulta: 'consultas', contactos: 'contactos', sobre: 'sobre', fotografia: 'espaco' };
 
 // As respostas ficam guardadas neste browser, para não se perderem se a página fechar a meio
 function lerGuardadas() {
@@ -104,11 +113,15 @@ function Acrescentar({ id, rotulo, aoAcrescentar }) {
 // Antes de abrir (preLancamento), dá para experimentar tudo, mas o último passo inscreve na lista de lançamento em vez de
 // enviar o pedido: as respostas ficam neste browser para o dia em que abrirmos. colega: o código da ligação de um colega
 // da lista que convidou (lib/lancamento.js).
-export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, colega = '' }) {
+// para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica)
+export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, colega = '', para = '' }) {
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState('');
   const [fotografia, setFotografia] = useState(null);
+  // O logótipo e as fotografias do consultório: { ficheiro, url } escolhidos neste browser, enviados com o pedido
+  const [logotipo, setLogotipo] = useState(null);
+  const [galeria, setGaleria] = useState([]);
   const [consentimento, setConsentimento] = useState(false);
   // O email para a lista de lançamento: o das respostas, até ser mudado
   const [emailLista, setEmailLista] = useState(null);
@@ -121,6 +134,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   const posicao = useRef(0);
   const titulo = useRef(null);
 
+  const PASSOS = passosDe(respostas);
+  const clinica = respostas.tipo === 'clinica';
   const passo = PASSOS[indice];
   const total = PASSOS.length;
   const opcional = PASSOS_OPCIONAIS.includes(passo);
@@ -128,7 +143,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
 
   useEffect(() => {
     const guardadas = lerGuardadas();
-    if (guardadas) setRespostas(guardadas);
+    if (guardadas || para === 'clinica') setRespostas({ ...(guardadas ?? RESPOSTAS_INICIAIS), ...(para === 'clinica' ? { tipo: 'clinica' } : {}) });
     carregadas.current = true;
   }, []);
 
@@ -144,7 +159,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         const resposta = await fetch('/api/pre-visualizar-pedido', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ respostas, fotografiaPrevia: fotografia?.url ?? '' }),
+          body: JSON.stringify({ respostas, fotografiaPrevia: fotografia?.url ?? '', logotipoPrevia: logotipo?.url ?? '', galeriaPrevia: galeria.map((foto) => foto.url) }),
           signal: controlo.signal,
         });
         if (!resposta.ok) return;
@@ -157,7 +172,12 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
       clearTimeout(espera);
       controlo.abort();
     };
-  }, [respostas, fotografia]);
+  }, [respostas, fotografia, logotipo, galeria]);
+
+  // Na equipa de uma clínica, a primeira linha aparece já aberta
+  useEffect(() => {
+    if (passo === 'equipa' && !respostas.equipa.length) setRespostas((atuais) => ({ ...atuais, equipa: [{ nome: '', titulo: '', cedula: '' }] }));
+  }, [passo]);
 
   // Em cada passo: foco na resposta (ou no título) e a pré-visualização mostra a secção certa
   useEffect(() => {
@@ -168,7 +188,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     const documento = quadro.current?.contentDocument;
     const seccao = SECCAO_DO_PASSO[passo] && documento?.getElementById(SECCAO_DO_PASSO[passo]);
     if (seccao) seccao.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else if (['nome', 'titulo', 'cedula', 'vagas'].includes(passo)) quadro.current?.contentWindow?.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (['nome', 'titulo', 'cedula', 'registo', 'vagas', 'aspeto'].includes(passo)) quadro.current?.contentWindow?.scrollTo({ top: 0, behavior: 'smooth' });
   }, [indice]);
 
   const mudar = (campo, valor) => {
@@ -228,6 +248,53 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     setFotografia(null);
   }
 
+  // Uma imagem escolhida neste browser, já validada, ou null (e o erro no ecrã)
+  function imagemValida(evento) {
+    const ficheiro = evento.target.files?.[0];
+    evento.target.value = '';
+    if (!ficheiro) return null;
+    if (!FORMATOS_IMAGEM.includes(ficheiro.type)) {
+      setErro('Usa uma imagem em JPG, PNG ou WEBP.');
+      return null;
+    }
+    if (ficheiro.size > MAXIMO_FOTOGRAFIA) {
+      setErro('A imagem pode ter até 10 MB.');
+      return null;
+    }
+    setErro('');
+    return { ficheiro, url: URL.createObjectURL(ficheiro) };
+  }
+
+  function escolherLogotipo(evento) {
+    const escolhido = imagemValida(evento);
+    if (!escolhido) return;
+    if (logotipo) URL.revokeObjectURL(logotipo.url);
+    setLogotipo(escolhido);
+  }
+
+  function tirarLogotipo() {
+    if (logotipo) URL.revokeObjectURL(logotipo.url);
+    setLogotipo(null);
+  }
+
+  function juntarAGaleria(evento) {
+    const escolhida = imagemValida(evento);
+    if (escolhida) setGaleria((atual) => [...atual, escolhida].slice(0, MAXIMO_GALERIA));
+  }
+
+  function tirarDaGaleria(url) {
+    URL.revokeObjectURL(url);
+    setGaleria((atual) => atual.filter((foto) => foto.url !== url));
+  }
+
+  // A equipa de uma clínica: cada linha é um profissional
+  const mudarMembro = (i, campo, valor) => {
+    setRespostas((atuais) => ({ ...atuais, equipa: atuais.equipa.map((membro, j) => (j === i ? { ...membro, [campo]: valor } : membro)) }));
+    setErro('');
+  };
+  const juntarMembro = () => setRespostas((atuais) => ({ ...atuais, equipa: [...atuais.equipa, { nome: '', titulo: '', cedula: '' }].slice(0, MAXIMO_EQUIPA) }));
+  const tirarMembro = (i) => setRespostas((atuais) => ({ ...atuais, equipa: atuais.equipa.filter((_, j) => j !== i) }));
+
   // Antes de abrir: inscreve na lista de lançamento (as respostas ficam guardadas neste browser)
   async function inscrever(evento) {
     evento.preventDefault();
@@ -258,6 +325,9 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   function apagarRespostas() {
     esquecer();
     tirarFotografia();
+    tirarLogotipo();
+    for (const foto of galeria) URL.revokeObjectURL(foto.url);
+    setGaleria([]);
     setRespostas(RESPOSTAS_INICIAIS);
     setEmailLista(null);
     setIndice(0);
@@ -285,6 +355,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     corpo.append('origem', origem);
     if (convite) corpo.append('convite', convite.codigo);
     if (fotografia) corpo.append('fotografia', fotografia.ficheiro);
+    if (logotipo) corpo.append('logotipo', logotipo.ficheiro);
+    for (const foto of galeria) corpo.append('galeria', foto.ficheiro);
 
     try {
       const resposta = await fetch('/api/pedidos', { method: 'POST', body: corpo });
@@ -307,13 +379,28 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   const extras = (lista, base) => [...base, ...lista.filter((item) => !base.includes(item))];
 
   const resumo = [
-    { passo: 'nome', rotulo: 'Nome', valor: respostas.nome },
-    { passo: 'titulo', rotulo: 'Como te apresentas', valor: respostas.titulo },
-    {
-      passo: 'cedula',
-      rotulo: 'Cédula, ERS e NIF',
-      valor: [respostas.cedula, respostas.ers && `ERS ${respostas.ers}`, respostas.nif && `NIF ${respostas.nif}`].filter(Boolean).join(' · '),
-    },
+    { passo: 'nome', rotulo: clinica ? 'Clínica' : 'Nome', valor: respostas.nome },
+    { passo: 'titulo', rotulo: clinica ? 'Como se apresenta' : 'Como te apresentas', valor: respostas.titulo },
+    ...(clinica
+      ? [
+          {
+            passo: 'equipa',
+            rotulo: 'Equipa',
+            valor: respostas.equipa.map((membro) => membro.nome.trim()).filter(Boolean).join(', '),
+          },
+          {
+            passo: 'registo',
+            rotulo: 'Empresa, ERS e NIF',
+            valor: [respostas.entidade, respostas.ers && `ERS ${respostas.ers}`, respostas.nif && `NIF ${respostas.nif}`].filter(Boolean).join(' · '),
+          },
+        ]
+      : [
+          {
+            passo: 'cedula',
+            rotulo: 'Cédula, ERS e NIF',
+            valor: [respostas.cedula, respostas.ers && `ERS ${respostas.ers}`, respostas.nif && `NIF ${respostas.nif}`].filter(Boolean).join(' · '),
+          },
+        ]),
     { passo: 'onde', rotulo: 'Onde', valor: [onde?.nome, respostas.onde !== 'online' && respostas.cidade].filter(Boolean).join(', ') },
     { passo: 'paraQuem', rotulo: 'Com quem trabalhas', valor: respostas.paraQuem.join(', ') },
     { passo: 'areas', rotulo: 'Áreas', valor: respostas.areas.join(', ') },
@@ -326,8 +413,23 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         .filter(Boolean)
         .join(' · '),
     },
-    { passo: 'sobre', rotulo: 'Sobre ti', valor:respostas.sobre.trim() ? 'Escrito por ti' : 'Escrevemos uma primeira versão' },
-    { passo: 'fotografia', rotulo: 'Fotografia', valor: fotografia ? 'Escolhida' : 'Envias depois' },
+    {
+      passo: 'aspeto',
+      rotulo: 'Aspeto',
+      valor: [
+        ESTILOS.find((opcao) => opcao.valor === respostas.estilo)?.nome,
+        CORES.find((opcao) => opcao.valor === (respostas.cor || 'violeta'))?.nome,
+        `letra ${LETRAS.find((opcao) => opcao.valor === respostas.letra)?.nome.toLowerCase()}`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    },
+    { passo: 'sobre', rotulo: clinica ? 'Sobre a clínica' : 'Sobre ti', valor: respostas.sobre.trim() ? 'Escrito por ti' : 'Escrevemos uma primeira versão' },
+    {
+      passo: 'fotografia',
+      rotulo: 'Fotografias',
+      valor: [fotografia && 'fotografia', logotipo && 'logótipo', galeria.length && `${galeria.length} do espaço`].filter(Boolean).join(', ') || 'Envias depois',
+    },
   ];
 
   return (
@@ -370,21 +472,22 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         <form className="passo" key={passo} onSubmit={passo !== 'enviar' ? avancar : preLancamento ? inscrever : enviar} noValidate>
           {passo === 'nome' && (
             <>
+              <Fichas rotulo="Para quem é o site" opcoes={TIPOS} escolhidas={[respostas.tipo]} aoEscolher={(valor) => mudar('tipo', valor)} />
               <h1 ref={titulo} tabIndex={-1}>
-                Olá! Como te chamas?
+                {clinica ? 'Como se chama a clínica?' : 'Olá! Como te chamas?'}
               </h1>
-              <p className="passo__ajuda">É assim que vais aparecer no teu site.</p>
+              <p className="passo__ajuda">{clinica ? 'É assim que a clínica vai aparecer no site. A equipa vem a seguir.' : 'É assim que vais aparecer no teu site.'}</p>
               <label className="escondido" htmlFor="r-nome">
-                Nome
+                {clinica ? 'Nome da clínica' : 'Nome'}
               </label>
               <input
                 id="r-nome"
                 data-principal
                 className="entrada-grande"
                 type="text"
-                autoComplete="name"
+                autoComplete={clinica ? 'organization' : 'name'}
                 maxLength={80}
-                placeholder="Por exemplo, Joana Silva"
+                placeholder={clinica ? 'Por exemplo, Clínica Mente Serena' : 'Por exemplo, Joana Silva'}
                 value={respostas.nome}
                 onChange={(evento) => mudar('nome', evento.target.value)}
               />
@@ -394,18 +497,18 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'titulo' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                {primeiroNome ? `Prazer, ${primeiroNome}. Como te apresentas?` : 'Como te apresentas?'}
+                {clinica ? 'Como se apresenta a clínica?' : primeiroNome ? `Prazer, ${primeiroNome}. Como te apresentas?` : 'Como te apresentas?'}
               </h1>
               <p className="passo__ajuda">Escolhe uma opção ou escreve a tua.</p>
-              <Fichas rotulo="Como te apresentas" opcoes={TITULOS} escolhidas={[respostas.titulo]} aoEscolher={(valor) => mudar('titulo', valor)} />
+              <Fichas rotulo="Como te apresentas" opcoes={clinica ? TITULOS_CLINICA : TITULOS} escolhidas={[respostas.titulo]} aoEscolher={(valor) => mudar('titulo', valor)} />
               <div className="acrescentar">
                 <label htmlFor="r-titulo">Ou escreve como preferes</label>
                 <input
                   id="r-titulo"
                   type="text"
                   maxLength={80}
-                  placeholder="Por exemplo, Psicóloga educacional"
-                  value={TITULOS.includes(respostas.titulo) ? '' : respostas.titulo}
+                  placeholder={clinica ? 'Por exemplo, Clínica de psicologia e terapia familiar' : 'Por exemplo, Psicóloga educacional'}
+                  value={(clinica ? TITULOS_CLINICA : TITULOS).includes(respostas.titulo) ? '' : respostas.titulo}
                   onChange={(evento) => mudar('titulo', evento.target.value)}
                 />
               </div>
@@ -460,10 +563,155 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </>
           )}
 
+          {passo === 'equipa' && (
+            <>
+              <h1 ref={titulo} tabIndex={-1}>
+                Quem faz parte da equipa?
+              </h1>
+              <p className="passo__ajuda">
+                O nome, o título e a cédula de cada psicólogo: a lei pede a cédula de cada um no site. As fotografias e as áreas de cada um juntam-se depois, na
+                app. O preço inclui até 5 profissionais.
+              </p>
+              <ol className="equipa-pedido">
+                {respostas.equipa.map((membro, i) => (
+                  <li key={i} className="equipa-pedido__membro">
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-nome`}>Nome</label>
+                      <input id={`r-equipa-${i}-nome`} type="text" maxLength={80} value={membro.nome} onChange={(evento) => mudarMembro(i, 'nome', evento.target.value)} />
+                    </div>
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-titulo`}>Título</label>
+                      <input
+                        id={`r-equipa-${i}-titulo`}
+                        type="text"
+                        maxLength={80}
+                        list="titulos-equipa"
+                        placeholder="Por exemplo, Psicóloga clínica"
+                        value={membro.titulo}
+                        onChange={(evento) => mudarMembro(i, 'titulo', evento.target.value)}
+                      />
+                    </div>
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-cedula`}>Cédula profissional n.º</label>
+                      <input
+                        id={`r-equipa-${i}-cedula`}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={20}
+                        value={membro.cedula}
+                        onChange={(evento) => mudarMembro(i, 'cedula', evento.target.value)}
+                      />
+                    </div>
+                    {respostas.equipa.length > 1 && (
+                      <button type="button" className="botao botao--texto" onClick={() => tirarMembro(i)}>
+                        Tirar<span className="escondido"> {membro.nome || `o psicólogo ${i + 1}`}</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <datalist id="titulos-equipa">
+                {TITULOS.map((opcao) => (
+                  <option key={opcao} value={opcao} />
+                ))}
+              </datalist>
+              {respostas.equipa.length < MAXIMO_EQUIPA && (
+                <button type="button" className="botao botao--contorno" onClick={juntarMembro}>
+                  Juntar outro psicólogo
+                </button>
+              )}
+            </>
+          )}
+
+          {passo === 'registo' && (
+            <>
+              <h1 ref={titulo} tabIndex={-1}>
+                Os dados da clínica
+              </h1>
+              <p className="passo__ajuda">A lei pede que os sites de saúde mostrem quem presta os cuidados. Ficam no fundo do site. Tudo opcional agora: podes juntar depois.</p>
+              <div className="campos-extra">
+                <div className="acrescentar">
+                  <label htmlFor="r-entidade">
+                    Denominação social <span className="campo__opcional">(por exemplo, Mente Serena, Lda.)</span>
+                  </label>
+                  <input id="r-entidade" type="text" maxLength={120} autoComplete="organization" value={respostas.entidade ?? ''} onChange={(evento) => mudar('entidade', evento.target.value)} />
+                </div>
+                <div className="acrescentar">
+                  <label htmlFor="r-nif-clinica">NIF da empresa</label>
+                  <input id="r-nif-clinica" type="text" inputMode="numeric" autoComplete="off" maxLength={11} value={respostas.nif ?? ''} onChange={(evento) => mudar('nif', evento.target.value)} />
+                </div>
+                <div className="acrescentar">
+                  <label htmlFor="r-ers-clinica">
+                    Número de registo na ERS <span className="campo__opcional">(está na certidão, por exemplo E123456)</span>
+                  </label>
+                  <input id="r-ers-clinica" type="text" maxLength={20} value={respostas.ers ?? ''} onChange={(evento) => mudar('ers', evento.target.value)} />
+                </div>
+                <div className="acrescentar">
+                  <label htmlFor="r-licenca">
+                    Licença de funcionamento <span className="campo__opcional">(só se a clínica tiver uma)</span>
+                  </label>
+                  <input id="r-licenca" type="text" maxLength={40} value={respostas.licenca ?? ''} onChange={(evento) => mudar('licenca', evento.target.value)} />
+                </div>
+              </div>
+            </>
+          )}
+
+          {passo === 'aspeto' && (
+            <>
+              <h1 ref={titulo} tabIndex={-1}>
+                Que cara queres dar ao site?
+              </h1>
+              <p className="passo__ajuda">Vês a mudança logo, ao lado. Mudas quando quiseres, na app.</p>
+              <h2 className="passo__subtitulo">Estilo</h2>
+              <div className="opcoes-aspeto" role="group" aria-label="Estilo do site">
+                {ESTILOS.map((estilo) => (
+                  <button key={estilo.valor} type="button" className="opcao-aspeto" aria-pressed={respostas.estilo === estilo.valor} onClick={() => mudar('estilo', estilo.valor)}>
+                    <strong>{estilo.nome}</strong>
+                    <span>{estilo.descricao}</span>
+                  </button>
+                ))}
+              </div>
+              {respostas.estilo === 'fotografia' && !galeria.length && (
+                <p className="passo__ajuda">Junta as fotografias {clinica ? 'da clínica' : 'do consultório'} no último passo. Sem elas, o site fica no estilo claro.</p>
+              )}
+              <h2 className="passo__subtitulo">Cor</h2>
+              <div className="cores" role="group" aria-label="Cor">
+                {CORES.map((cor) => (
+                  <button
+                    key={cor.valor}
+                    type="button"
+                    className="cor"
+                    style={{ '--amostra': cor.cor }}
+                    aria-pressed={(respostas.cor || 'violeta') === cor.valor}
+                    onClick={() => mudar('cor', cor.valor)}
+                  >
+                    <span className="cor__amostra" aria-hidden="true" />
+                    {cor.nome}
+                  </button>
+                ))}
+              </div>
+              <h2 className="passo__subtitulo">Letra dos títulos</h2>
+              <div className="opcoes-aspeto" role="group" aria-label="Letra dos títulos">
+                {LETRAS.map((letra) => (
+                  <button
+                    key={letra.valor}
+                    type="button"
+                    className={`opcao-aspeto opcao-aspeto--${letra.valor}`}
+                    aria-pressed={respostas.letra === letra.valor}
+                    onClick={() => mudar('letra', letra.valor)}
+                  >
+                    <strong>{letra.nome}</strong>
+                    <span>{letra.descricao}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
           {passo === 'onde' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Onde dás consultas?
+                {clinica ? 'Onde são as consultas?' : 'Onde dás consultas?'}
               </h1>
               <Fichas rotulo="Onde dás consultas" opcoes={ONDE} escolhidas={[respostas.onde]} aoEscolher={(valor) => mudar('onde', valor)} />
               {respostas.onde && respostas.onde !== 'online' && (
@@ -505,7 +753,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'paraQuem' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Com quem trabalhas?
+                {clinica ? 'Com quem trabalham?' : 'Com quem trabalhas?'}
               </h1>
               <p className="passo__ajuda">Escolhe todas as que se aplicam.</p>
               <Fichas
@@ -521,7 +769,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'areas' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Em que áreas trabalhas?
+                {clinica ? 'Em que áreas trabalham?' : 'Em que áreas trabalhas?'}
               </h1>
               <p className="passo__ajuda">Escolhe até 8. No site aparecem em «Como posso ajudar».</p>
               <Fichas rotulo="Áreas" opcoes={extras(respostas.areas, AREAS)} escolhidas={respostas.areas} aoEscolher={(valor) => alternar('areas', valor)} />
@@ -532,7 +780,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'consulta' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Como são as tuas consultas?
+                {clinica ? 'Como são as consultas?' : 'Como são as tuas consultas?'}
               </h1>
               <p className="rotulo-grupo" id="r-duracao-rotulo">
                 Duração
@@ -580,7 +828,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'contactos' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Como te podem contactar?
+                {clinica ? 'Como vos podem contactar?' : 'Como te podem contactar?'}
               </h1>
               <p className="passo__ajuda">Os pacientes marcam por WhatsApp ou por telefone.</p>
               <div className="campos-extra">
@@ -622,7 +870,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'vagas' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Neste momento aceitas novos pacientes?
+                {clinica ? 'Neste momento aceitam novos pacientes?' : 'Neste momento aceitas novos pacientes?'}
               </h1>
               <p className="passo__ajuda">O teu site mostra isto. Depois mudas num toque, na tua app, sempre que quiseres.</p>
               <Fichas rotulo="Aceitas novos pacientes" opcoes={VAGAS} escolhidas={[respostas.vagas]} aoEscolher={(valor) => mudar('vagas', valor)} />
@@ -638,7 +886,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'sobre' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                Queres contar um pouco sobre ti?
+                {clinica ? 'Queres contar um pouco sobre a clínica?' : 'Queres contar um pouco sobre ti?'}
               </h1>
               <p className="passo__ajuda">
                 Formação, experiência e como são as tuas consultas. Se preferires, escrevemos uma primeira versão e mudas depois.
@@ -660,9 +908,13 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           {passo === 'fotografia' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
-                E uma fotografia?
+                {clinica ? 'E fotografias?' : 'E uma fotografia?'}
               </h1>
-              <p className="passo__ajuda">Vertical, com boa luz. Uma fotografia tua dá confiança a quem procura ajuda. Também a podes enviar depois.</p>
+              <p className="passo__ajuda">
+                {clinica
+                  ? 'Uma fotografia da equipa, o logótipo e fotografias do espaço. As de cada psicólogo juntam-se depois, na app. Tudo opcional: também podes enviar depois.'
+                  : 'Vertical, com boa luz. Uma fotografia tua dá confiança a quem procura ajuda. Também a podes enviar depois.'}
+              </p>
               <div className="fotografia">
                 {fotografia && <img src={fotografia.url} alt="A fotografia que escolheste" />}
                 <div className="fotografia__acoes">
@@ -677,6 +929,48 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                   )}
                 </div>
               </div>
+
+              <h2 className="passo__subtitulo">Logótipo <span className="campo__opcional">(opcional)</span></h2>
+              <p className="passo__ajuda">Se tiveres, de preferência em PNG com fundo transparente. Fica no lugar do nome, no cabeçalho.</p>
+              <div className="fotografia fotografia--logotipo">
+                {logotipo && <img src={logotipo.url} alt="O logótipo que escolheste" />}
+                <div className="fotografia__acoes">
+                  <label className="botao botao--contorno" htmlFor="r-logotipo">
+                    {logotipo ? 'Escolher outro' : 'Escolher logótipo'}
+                  </label>
+                  <input id="r-logotipo" className="escondido" type="file" accept="image/jpeg,image/png,image/webp" onChange={escolherLogotipo} />
+                  {logotipo && (
+                    <button type="button" className="botao botao--contorno botao--pequeno" onClick={tirarLogotipo}>
+                      Tirar
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <h2 className="passo__subtitulo">
+                Fotografias {clinica ? 'da clínica' : 'do consultório'} <span className="campo__opcional">(até {MAXIMO_GALERIA})</span>
+              </h2>
+              <p className="passo__ajuda">O espaço, com boa luz e sem pessoas. No estilo «Fotografia», a primeira fica em grande no topo do site.</p>
+              {galeria.length > 0 && (
+                <ul className="galeria-editor">
+                  {galeria.map((foto, i) => (
+                    <li key={foto.url}>
+                      <img src={foto.url} alt={`Fotografia ${i + 1}`} />
+                      <button type="button" className="botao botao--contorno botao--pequeno" onClick={() => tirarDaGaleria(foto.url)}>
+                        Tirar<span className="escondido"> a fotografia {i + 1}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {galeria.length < MAXIMO_GALERIA && (
+                <div className="fotografia__acoes">
+                  <label className="botao botao--contorno" htmlFor="r-galeria">
+                    Juntar uma fotografia
+                  </label>
+                  <input id="r-galeria" className="escondido" type="file" accept="image/jpeg,image/png,image/webp" onChange={juntarAGaleria} />
+                </div>
+              )}
             </>
           )}
 

@@ -126,17 +126,17 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 **Imagens:** [posts/6-o-que-vem-incluido/](posts/6-o-que-vem-incluido/), 6 slides.
 
 1. **Capa:** O que vem num site do *Consultório Aberto*.
-2. O site, pronto em *48 horas*. Com o teu nome, a fotografia e a cédula, e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
+2. O site, pronto em *48 horas*. Com o estilo e a cor que escolheres, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório de psicólogos e a rede de colegas. (O diretório.)
-6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Só pagas se aprovares o site. O domínio paga-se à parte. Abrimos em breve. Entra na lista: ligação na bio.
+6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
 
 **Legenda:**
 
 > Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões, o Google Maps, o diretório e a rede de colegas.
 >
-> Preço de lançamento: 149 € de entrada, com o primeiro ano, e depois 99 € por ano. Só pagas se aprovares o site.
+> Preço de lançamento, para quem entra na lista: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois do lançamento, o preço passa a 199 € e 119 € por ano. Só pagas se aprovares o site.
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
@@ -257,7 +257,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 **Imagens:** [posts/12-mito-ou-verdade/](posts/12-mito-ou-verdade/), 6 slides.
 
 1. **Capa:** «Um site é caro e *dá trabalho*.»
-2. **Mito:** «É *caro*.» No Consultório Aberto: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
+2. **Mito:** «É *caro*.» Para quem entra na lista: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
@@ -272,3 +272,24 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 > Abrimos em breve: entra na lista (ligação na bio).
 >
 > #psicologia #psicologos #consultorio #psicologiaportugal
+
+---
+
+## 13. Novidade: "Também para clínicas"
+
+**Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 4 slides. Para a semana do lançamento, ou logo que haja a primeira clínica interessada.
+
+1. **Capa:** Também para *clínicas*.
+2. A *equipa*, com a cédula de cada um. Cada psicólogo com a fotografia, o título, as áreas e a cédula, como a lei pede. (A equipa, no telemóvel.)
+3. O *estilo* da clínica. O logótipo, as fotografias do espaço, quatro estilos e oito cores. E a app, para mudarem tudo. (O site de uma clínica no computador.)
+4. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> O Consultório Aberto também faz o site de clínicas de psicologia: a equipa com a cédula de cada um, o logótipo, as fotografias do espaço e o estilo da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
+>
+> 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais. Só pagam se aprovarem o site.
+>
+> Conheces uma clínica que precise? Partilha com ela.
+>
+> #psicologia #clinicadepsicologia #psicologos #consultorio

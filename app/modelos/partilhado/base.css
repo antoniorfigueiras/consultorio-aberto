@@ -26,6 +26,15 @@
   font-display: swap;
 }
 
+/* A letra "suave" dos títulos (data-letra="suave" nos sites dos clientes). Só se descarrega se for usada. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('letras/fraunces.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --tinta: #1F2A44;
   --areia: #FAF7F2;

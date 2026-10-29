@@ -1,6 +1,7 @@
 import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
 import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
 import { ENDERECOS_RESERVADOS } from '@/lib/enderecos';
+import { normalizarEquipa } from '@/lib/equipa';
 import { apagarFotografias } from '@/lib/fotografias';
 import { profissoes } from '@/lib/modelo';
 import { retirarSite } from '@/lib/publicar';
@@ -31,6 +32,17 @@ export async function PUT(pedido, { params }) {
   const profissao = Object.hasOwn(profissoes(), corpo.profissao) ? profissoes()[corpo.profissao] : null;
   if (!profissao || (profissao.oculta && corpo.profissao !== cliente.dados.profissao)) erros.profissao = 'Escolhe uma profissão.';
 
+  // Numa clínica, a cédula é de cada pessoa da equipa (lib/equipa.js), e a equipa tem de ter alguém
+  const clinica = dados.tipo === 'clinica';
+  if (clinica) delete erros.cedula;
+  let equipa = cliente.dados.equipa;
+  if (corpo.equipa !== undefined) {
+    const lida = normalizarEquipa(corpo.equipa, cliente.dados.equipa ?? []);
+    if (lida.erro) erros.equipa = lida.erro;
+    else equipa = lida.equipa;
+  }
+  if (clinica && !equipa?.length && !erros.equipa) erros.equipa = 'Junta pelo menos um profissional à equipa.';
+
   // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
   if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {
     erros.dominio = 'Já existe outro cliente com este domínio.';
@@ -49,6 +61,7 @@ export async function PUT(pedido, { params }) {
       ...dados,
       profissao: corpo.profissao,
       fotografia: cliente.dados.fotografia ?? '',
+      ...(equipa ? { equipa } : {}),
       vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
     },
   });

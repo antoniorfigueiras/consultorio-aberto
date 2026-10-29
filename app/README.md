@@ -107,6 +107,27 @@ Precisa do envio de emails (`producao/LEIA-ME.md`, passo 9): sem ele, ninguém c
 
 Os três contam as visitas por origem, como a página principal (`/painel/origens`), e levam à lista de lançamento antes de abrir, e ao `/comecar` depois.
 
+## Aspeto do site, logótipo e fotografias do consultório
+
+- **O aspeto** (`src/lib/aspeto.js`). Cada site escolhe:
+  - um de 4 estilos: claro, fotografia (a primeira fotografia do consultório em grande, no topo), minimalista e escuro;
+  - uma de 8 cores, todas com contraste de 4,5:1 ou mais (o teste `personalizar` confirma);
+  - uma de 3 letras para os títulos: clássica, moderna e suave (a Fraunces, em `modelos/partilhado/letras/`, com a licença ao lado).
+  
+  Escolhe-se no passo "Que cara queres dar ao site?" do `/comecar`, com a pré-visualização a mudar, e muda-se depois no painel e na app.
+- **O logótipo** fica no lugar do nome, no cabeçalho, em PNG com o fundo transparente.
+- **Até 4 fotografias do consultório** têm uma secção própria no site. Juntam-se no último passo do `/comecar`, no painel e na app, onde também se tiram e se põe uma em primeiro (`src/lib/imagens.js`). Os ficheiros ficam com o retrato, em `dados/fotografias`, e o site publicado leva-os também em WebP.
+- O site de exemplo usa o estilo "Fotografia", com três fotografias do Pexels (`modelos/exemplo/`, com os créditos).
+
+## Clínicas
+
+- No `/comecar`, o primeiro passo pergunta "Para mim" ou "Para a minha clínica". A página principal leva as clínicas para `/comecar?para=clinica`.
+- Uma clínica tem, em vez da cédula, a equipa: cada profissional com nome, título e cédula (no pedido) e, depois, no painel e na app, as áreas, uma frase e a fotografia (`src/lib/equipa.js`, `componentes/EditarEquipa.js`). E ainda os dados da empresa: denominação social, NIF, registo na ERS e licença, se houver.
+- **O site** fala no plural ("Como podemos ajudar", "Sobre nós") e tem a secção "A equipa", com a cédula de cada um. O fundo da página identifica a empresa, e o aviso de privacidade também.
+- **Os documentos para os pacientes** saem em nome do psicólogo escolhido (`?membro=`), com a clínica como responsável pelos dados.
+- **No diretório,** o cartão diz quantos psicólogos tem a clínica.
+- **O preço** (`modelos/principal/config.json`): 499 € de entrada e 249 € por ano, com até 5 profissionais. Cada um a mais soma 30 € à anuidade (`precoBase`, em `src/lib/fundadores.js`). Os pagamentos e o lembrete da renovação já contam com isto.
+
 ## Imagens para partilhar e pré-visualização dos links
 
 - Na app, com o site publicado, o psicólogo cria uma imagem com as vagas (publicação 4:5 ou story) e partilha-a no Instagram ou no WhatsApp. A imagem é desenhada no próprio telemóvel.
@@ -172,7 +193,9 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 
 | Quero mudar | Ficheiro |
 |---|---|
-| WhatsApp, email, preço, desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
+| WhatsApp, email, preços (individual, de lançamento e das clínicas), desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
+| Estilos, cores e letras dos sites | `src/lib/aspeto.js` e o fim de `modelos/site/estilos.css` |
+| Profissões escondidas (nutrição, fisioterapia e terapia da fala) | `modelos/site/profissoes.json` (tirar `"oculta": true` para abrir uma) |
 | O fornecedor do servidor, que aparece no acordo de dados e no aviso de privacidade | `modelos/principal/config.json` (`fornecedorServidor`) |
 | Textos da página principal | `modelos/principal/index.html` |
 | Modelo dos sites dos clientes | `modelos/site/index.html`, `modelos/site/texto.html` (a página de cada texto) e `modelos/site/estilos.css` |
@@ -224,7 +247,7 @@ Valores aproximados: confirma o preço de cada coisa na altura de comprar.
 | Fase 2 | Abrir atividade nas Finanças | 0 € |
 | Mais tarde, opcional | Registo da marca no INPI | pouco mais de 100 € por classe |
 
-Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 €) paga mais de um ano de servidor. De cada pagamento, guarda um quarto para o IRS do ano seguinte (soma-se ao salário), até falares com um contabilista. A Segurança Social é isenta nos primeiros 12 meses, e o IVA até 15 000 € por ano (artigo 53.º). O domínio de cada cliente é pago pelo próprio cliente, ao registador (está nos termos).
+Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 € a 199 €) paga mais de um ano de servidor. De cada pagamento, guarda um quarto para o IRS do ano seguinte (soma-se ao salário), até falares com um contabilista. A Segurança Social é isenta nos primeiros 12 meses, e o IVA até 15 000 € por ano (artigo 53.º). O domínio de cada cliente é pago pelo próprio cliente, ao registador (está nos termos).
 
 ### Fase 1: pôr a página no ar com a lista de lançamento
 
@@ -250,7 +273,9 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 - [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
-  - 149 € de entrada e 99 € por ano, finais (com o IVA incluído, se um dia for devido);
+  - 199 € de entrada e 119 € por ano, finais (com o IVA incluído, se um dia for devido);
+  - o preço de lançamento, 149 € e 99 € por ano, para quem confirmou a inscrição na lista e pede o site com o mesmo email. Fica sozinho no pedido; no painel, em "Outros", dá-se a quem usou outro email;
+  - clínicas a 499 € e 249 € por ano, com até 5 profissionais, mais 30 € por ano por cada um a mais;
   - fundadores a 99 € e 79 € por ano (combina-se no painel, em cada cliente);
   - 20 € de desconto por convite (`descontoConvite`).
 - [ ] Uma semana antes de abrir, pedir ao Claude a revisão final dos textos legais, com a lei e as orientações em vigor nesse dia: os termos, o acordo de dados, o aviso de privacidade e os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos). Não há jurista: a decisão foi tua, e o Claude não é advogado (ver "Os textos legais, sem jurista", abaixo).

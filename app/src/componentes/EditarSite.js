@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import Campo from './Campo';
+import EditarEquipa from './EditarEquipa';
+import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
 // O cliente muda o site na app "O meu consultório" (/meu/site)
-export default function EditarSite({ dados: iniciais, fotografia: fotografiaInicial, publicado }) {
+export default function EditarSite({ dados: iniciais, fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
   const [dados, setDados] = useState(iniciais);
   const [fotografia, setFotografia] = useState(fotografiaInicial);
   const [erros, setErros] = useState({});
@@ -34,7 +36,11 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
     const resultado = await pedir('/api/meu/site', {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE)),
+      body: JSON.stringify({
+        ...valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE),
+        // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
+        ...(clinica ? { equipa: new FormData(formulario).get('equipa') ?? '' } : {}),
+      }),
     });
     if (resultado.ok) {
       setErros({});
@@ -94,6 +100,19 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
           </div>
         </div>
       </section>
+
+      {clinica && (
+        <EditarEquipa
+          key={`equipa-${versao}`}
+          inicial={dados.equipa ?? equipa}
+          api="/api/meu/imagens"
+          erro={erros.equipa}
+          profissionaisIncluidos={precos?.profissionaisIncluidos}
+          anuidadeExtra={precos?.anuidadeExtra}
+        />
+      )}
+
+      <ImagensDoSite api="/api/meu/imagens" inicial={imagens} clinica={clinica} />
 
       {GRUPOS_CLIENTE.map((grupo) => (
         <section className="grupo" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`}>

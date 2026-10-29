@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
-import { gravarVersoesWebp } from './fotografias';
+import { fotografiasDoCliente, gravarVersoesWebp, imagensDoCliente } from './fotografias';
 import { paginaTexto, paginasCliente } from './modelo';
 import { enderecoCompleto } from './rede';
 import { textosOrdenados } from './textos';
@@ -37,10 +37,9 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
   await cp(path.join(MODELOS, 'partilhado', 'base.css'), path.join(destino, 'base.css'));
   await cp(path.join(MODELOS, 'partilhado', 'letras'), path.join(destino, 'letras'), { recursive: true });
   await cp(path.join(MODELOS, 'site', 'estilos.css'), path.join(destino, 'estilos.css'));
-  if (cliente.dados.fotografia) {
-    await cp(path.join(FOTOGRAFIAS, cliente.dados.fotografia), path.join(destino, cliente.dados.fotografia));
-    await gravarVersoesWebp(cliente.dados.fotografia, destino);
-  }
+  // Todas as imagens (retrato, logótipo, fotografias do consultório e da equipa); as fotografias também em WebP
+  for (const nome of imagensDoCliente(cliente.dados)) await cp(path.join(FOTOGRAFIAS, nome), path.join(destino, nome));
+  for (const nome of fotografiasDoCliente(cliente.dados)) await gravarVersoesWebp(nome, destino);
 
   // Cada texto na sua página, dentro da pasta textos/
   const textos = textosOrdenados(cliente.dados.textos);

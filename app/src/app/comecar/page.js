@@ -11,7 +11,7 @@ export const metadata = { title: 'O teu site · Consultório Aberto' };
 // Antes de abrir (lib/lancamento.js), dá para experimentar, mas o último passo inscreve na lista de lançamento em vez de
 // enviar o pedido (com o colega da lista que convidou, se vier por ?colega=<código>).
 export default async function Comecar({ searchParams }) {
-  const { de, convite, colega } = await searchParams;
+  const { de, convite, colega, para } = await searchParams;
   const convidou = quemConvida(convite);
   const codigo = convidou ? String(convite) : '';
   const codigoDoColega = colegaQueConvida(colega) ? String(colega) : '';
@@ -23,6 +23,7 @@ export default async function Comecar({ searchParams }) {
         convite={convidou ? { codigo, nome: convidou.dados.nome, desconto: valorDoConvite() } : null}
         preLancamento={preLancamento()}
         colega={codigoDoColega}
+        para={para === 'clinica' ? 'clinica' : ''}
       />
       <ScriptOrigem pagina="comecar" de={origem} convite={codigo} colega={codigoDoColega} />
     </>

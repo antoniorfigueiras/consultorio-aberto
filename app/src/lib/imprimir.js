@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { comPredefinicoes, dataPorExtenso, ler, preencher, profissoes } from './modelo';
+import { comPredefinicoes, dataPorExtenso, escapar, ler, preencher, profissoes } from './modelo';
 import { enderecoCompleto, enderecoCurto } from './rede';
 
 // Documentos, cartões e cartaz que o cliente imprime ou guarda em PDF (/meu/imprimir/[peca]). Os modelos estão em modelos/imprimir/.
@@ -28,9 +28,16 @@ const CARTOES_POR_FOLHA = 10;
  * Página pronta a imprimir, com os dados do cliente.
  * origem: o endereço da app, para o código QR quando o cliente ainda não tem domínio. voltar: para onde leva o botão "Voltar".
  */
-export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
+// membro: numa clínica, o id do psicólogo para quem são os documentos (por omissão, o primeiro da equipa)
+export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro = '' }) {
   const { titulo: tituloPeca, tipo, pagina = 'size: A4; margin: 0;' } = PECAS[peca];
-  const dados = comPredefinicoes(cliente.dados);
+  const daClinica = comPredefinicoes(cliente.dados);
+  const clinica = daClinica.tipo === 'clinica';
+  const equipa = clinica ? daClinica.equipa ?? [] : [];
+  const escolhido = equipa.find((pessoa) => pessoa.id === membro) ?? equipa[0];
+  // Numa clínica, os documentos são do psicólogo escolhido (nome, título e cédula), com os contactos da clínica;
+  // os cartões e o cartaz são da clínica
+  const dados = clinica && tipo === 'documento' && escolhido ? { ...daClinica, nome: escolhido.nome, titulo: escolhido.titulo, cedula: escolhido.cedula } : daClinica;
   const profissao = profissoes()[dados.profissao] ?? profissoes().psicologia;
   const endereco = enderecoCompleto(cliente, origem);
   const online = dados.online !== 'nao';
@@ -42,6 +49,12 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
     moradaTexto: dados.morada || dados.moradaProfissional || 'Consultas online',
+    // Quem trata os dados dos pacientes (aviso de privacidade e registo de tratamentos): o psicólogo, ou a clínica
+    responsavelTexto: clinica
+      ? `${daClinica.entidade || daClinica.nome}${daClinica.nif ? `, NIF ${daClinica.nif}` : ''}`
+      : `${dados.nome}, ${dados.titulo}, com a cédula profissional n.º ${dados.cedula}`,
+    // A cédula nos cartões e no cartaz: numa clínica não há (as cédulas estão no site), e a linha fica escondida
+    cedulaTexto: clinica ? '' : `Cédula n.º ${dados.cedula} · ${profissao.ordem}`,
     // Nos cartões e no cartaz: a morada do consultório ou, só com consultas online, a morada profissional
     moradaPapel: dados.morada || dados.moradaProfissional || '',
     // Nos cartões e no cartaz, a publicidade em saúde pede o registo na ERS ou, sem ele, o NIF (Regulamento da ERS n.º 1058/2016)
@@ -79,9 +92,15 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
       corpo,
       editavel: tipo === 'documento' ? ' contenteditable="true" spellcheck="true"' : '',
       avisoHtml:
-        tipo === 'documento' && !revistos
+        (tipo === 'documento' && !revistos
           ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
-          : '',
+          : '') +
+        // Numa clínica, escolhe-se para que psicólogo são os documentos
+        (tipo === 'documento' && equipa.length > 1
+          ? `<p class="aviso-revisao nao-imprimir"><strong>Para quem:</strong> ${equipa
+              .map((pessoa) => (pessoa.id === escolhido.id ? `<strong>${escapar(pessoa.nome)}</strong>` : `<a href="?membro=${escapar(pessoa.id)}${voltar.startsWith('/painel/') ? `&amp;cliente=${cliente.id}` : ''}">${escapar(pessoa.nome)}</a>`))
+              .join(' · ')}</p>`
+          : ''),
     },
     'modelos/imprimir/pagina.html',
   );

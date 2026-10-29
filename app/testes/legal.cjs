@@ -136,6 +136,10 @@ executar(async () => {
     subscreverAdmin(base, push.subscricao('/admin'));
     base.fechar();
     base = null;
+  } catch (erro) {
+    // Se esta parte falhar, o serviço de notificações fecha já: aberto, deixava o teste à espera para sempre
+    await push.fechar();
+    throw erro;
   } finally {
     base?.fechar();
     await app.parar();

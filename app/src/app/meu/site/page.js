@@ -11,9 +11,10 @@ export default async function MeuSite() {
   const cliente = await clienteDaSessao();
   if (!cliente) redirect('/meu/');
 
-  const { nome, fotografia = '' } = cliente.dados;
+  const { nome, fotografia = '', logotipo = '', galeria = [], tipo, equipa = [] } = cliente.dados;
+  const config = configPrincipal();
   const dados = Object.fromEntries(NOMES_CLIENTE.map((campo) => [campo, cliente.dados[campo]]));
-  const linkAjuda = linkWhatsapp(configPrincipal().whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `);
+  const linkAjuda = linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `);
 
   return (
     <div className="meu">
@@ -29,7 +30,12 @@ export default async function MeuSite() {
         <p className="campo__ajuda meu-site__nota">
           O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
         </p>
-        <EditarSite dados={dados} fotografia={fotografia} publicado={cliente.estado === 'publicado'} />
+        <EditarSite dados={dados} fotografia={fotografia} imagens={{ logotipo, galeria }}
+          clinica={tipo === 'clinica'}
+          equipa={equipa}
+          precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}
+          publicado={cliente.estado === 'publicado'}
+        />
       </main>
     </div>
   );

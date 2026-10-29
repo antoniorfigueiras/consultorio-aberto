@@ -306,25 +306,27 @@
   <section class="seccao" aria-labelledby="t-comparar">
     <div class="contentor">
       <p class="sobretitulo">Comparar</p>
-      <h2 id="t-comparar">Porque não <em>fazer sozinho</em>?</h2>
+      <h2 id="t-comparar">Fazer sozinho, uma agência ou o <em>Consultório Aberto</em>?</h2>
       <div class="comparar">
         <table>
           <thead>
             <tr>
               <th scope="col"><span class="escondido">O que conta</span></th>
               <th scope="col">Fazer sozinho</th>
-              <th scope="col">Contratar um designer</th>
+              <th scope="col">Contratar uma agência</th>
               <th scope="col" class="comparar__nos">Consultório Aberto</th>
             </tr>
           </thead>
           <tbody>
             <!-- data-coluna: no telemóvel, cada linha passa a cartão e mostra o nome da coluna antes da resposta -->
-            <tr><th scope="row">Pronto em</th><td data-coluna="Fazer sozinho">Semanas, nas horas vagas</td><td data-coluna="Designer">Semanas</td><td data-coluna="Consultório Aberto" class="comparar__nos">48 horas</td></tr>
-            <tr><th scope="row">Feito para as regras da profissão</th><td data-coluna="Fazer sozinho">Fazes tu</td><td data-coluna="Designer">Depende</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
-            <tr><th scope="row">Mudas o que quiseres, quando quiseres</th><td data-coluna="Fazer sozinho">Sim</td><td data-coluna="Designer">Pedes e esperas</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim, no telemóvel</td></tr>
-            <tr><th scope="row">Vagas e rede de colegas</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Designer">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
-            <tr><th scope="row">Documentos do consultório</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Designer">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
-            <tr><th scope="row">Quanto custa</th><td data-coluna="Fazer sozinho">Mensalidade e o teu tempo</td><td data-coluna="Designer">Centenas de euros</td><td data-coluna="Consultório Aberto" class="comparar__nos">{{preco}} € e {{anuidade}} € por ano</td></tr>
+            <tr><th scope="row">Pronto em</th><td data-coluna="Fazer sozinho">Semanas, nas horas vagas</td><td data-coluna="Agência">Uma a três semanas</td><td data-coluna="Consultório Aberto" class="comparar__nos">48 horas</td></tr>
+            <tr><th scope="row">Quanto custa no primeiro ano</th><td data-coluna="Fazer sozinho">A mensalidade do construtor de sites e o teu tempo</td><td data-coluna="Agência">Centenas de euros, e a manutenção à parte</td><td data-coluna="Consultório Aberto" class="comparar__nos">{{precoComparar}}</td></tr>
+            <tr><th scope="row">Pagas antes de ver o site</th><td data-coluna="Fazer sozinho">Sim, a mensalidade</td><td data-coluna="Agência">Em regra, uma parte</td><td data-coluna="Consultório Aberto" class="comparar__nos">Não: só depois de aprovares</td></tr>
+            <tr><th scope="row">Mudas o que quiseres, quando quiseres</th><td data-coluna="Fazer sozinho">Sim, se souberes</td><td data-coluna="Agência">Pedes, esperas e, muitas vezes, pagas</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim, no telemóvel, incluído</td></tr>
+            <tr><th scope="row">Cédula, registo na ERS, NIF e Livro de Reclamações</th><td data-coluna="Fazer sozinho">Fazes tu</td><td data-coluna="Agência">Depende</td><td data-coluna="Consultório Aberto" class="comparar__nos">Já vem feito</td></tr>
+            <tr><th scope="row">Cookies e o aviso de cookies</th><td data-coluna="Fazer sozinho">Quase sempre</td><td data-coluna="Agência">Quase sempre</td><td data-coluna="Consultório Aberto" class="comparar__nos">Nenhum</td></tr>
+            <tr><th scope="row">Vagas, lista de espera e rede de colegas</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Agência">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
+            <tr><th scope="row">Documentos do consultório</th><td data-coluna="Fazer sozinho">Não</td><td data-coluna="Agência">Não</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim</td></tr>
           </tbody>
         </table>
       </div>
@@ -343,19 +345,36 @@
         <p>Vês o site a nascer enquanto respondes. Em 48 horas enviamos-te a versão final, e a entrada só se paga depois de a aprovares. Depois, pagas uma vez por ano para o manter no ar.</p>
         <p>O domínio, como oteunome.pt, fica em teu nome desde o primeiro dia. Se um dia saíres, levas os ficheiros do site.</p>
       </div>
-      <div class="preco__cartao">
-        <p class="preco__etiqueta">Preço de lançamento</p>
-        <p class="preco__valor"><strong>{{preco}} €</strong><span>de entrada</span></p>
-        <p class="preco__anual">E depois {{anuidade}} € por ano, o que dá {{anuidadePorMes}} € por mês.</p>
-        <ul class="certos">
-          <li>Site pronto em 48 horas, com alojamento</li>
-          <li>A tua app, para mudares vagas, textos e fotografia</li>
-          <li>Rede de colegas e lugar no diretório</li>
-          <li>Documentos, cartões de visita e cartaz com QR</li>
-          <li>Perfil no Google Maps, se tiveres consultório</li>
-        </ul>
-        <a class="botao botao--primario botao--largo" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="preco__nota">O domínio paga-se à parte, cerca de 15 a 25 € por ano. Vê os <a href="/termos">termos do serviço</a>.</p>
+      <div class="preco__cartoes">
+        <div class="preco__cartao">
+          <p class="preco__etiqueta">{{precoEtiqueta}}</p>
+          <p class="preco__valor"><strong>{{precoValor}} €</strong><span>de entrada</span></p>
+          <p class="preco__anual">{{precoAnualTexto}}</p>
+          <ul class="certos">
+            <li>Site pronto em 48 horas, com alojamento</li>
+            <li>A tua app, para mudares vagas, textos e fotografias</li>
+            <li>O estilo, a cor e a letra que escolheres</li>
+            <li>Rede de colegas e lugar no diretório</li>
+            <li>Documentos, cartões de visita e cartaz com QR</li>
+            <li>Perfil no Google Maps, se tiveres consultório</li>
+          </ul>
+          <a class="botao botao--primario botao--largo" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="preco__nota">O domínio paga-se à parte, cerca de 15 a 25 € por ano. Vê os <a href="/termos">termos do serviço</a>.</p>
+        </div>
+        <div class="preco__cartao" id="clinicas">
+          <p class="preco__etiqueta preco__etiqueta--clinica">Clínicas e equipas</p>
+          <p class="preco__valor"><strong>{{precoClinica}} €</strong><span>de entrada</span></p>
+          <p class="preco__anual">E depois {{anuidadeClinica}} € por ano, com até {{profissionaisIncluidos}} profissionais. Cada um a mais soma {{anuidadeProfissionalExtra}} € por ano.</p>
+          <ul class="certos">
+            <li>O site da clínica, com a equipa e a cédula de cada um</li>
+            <li>O logótipo, as fotografias do espaço e o estilo da clínica</li>
+            <li>A app, para mudarem a equipa, as vagas e os textos</li>
+            <li>Registo na ERS, NIF e Livro de Reclamações, como a lei pede</li>
+            <li>Documentos, cartões de visita e cartaz com QR</li>
+          </ul>
+          <a class="botao botao--contorno botao--largo" href="{{clinicaLigacao}}">{{clinicaBotao}}</a>
+          <p class="preco__nota">Também só pagam depois de aprovar o site.</p>
+        </div>
       </div>
     </div>
   </section>

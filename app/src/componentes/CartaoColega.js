@@ -23,7 +23,13 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
   // Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS
   // vão em cada cartão (Regulamento da ERS n.º 1058/2016)
   const ordem = profissoes()[dados.profissao]?.ordem;
-  const identificacao = [`Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`, dados.ers && `Registo na ERS n.º ${dados.ers}`]
+  // Numa clínica, as cédulas são da equipa (estão no site dela): o cartão diz quantos são e o registo na ERS
+  const clinica = dados.tipo === 'clinica';
+  const quantos = dados.equipa?.length ?? 0;
+  const identificacao = [
+    clinica ? (quantos === 1 ? 'Clínica com 1 psicólogo' : `Clínica com ${quantos} psicólogos`) : `Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`,
+    dados.ers && `Registo na ERS n.º ${dados.ers}`,
+  ]
     .filter(Boolean)
     .join(' · ');
 

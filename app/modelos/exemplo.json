@@ -6,20 +6,44 @@
   "cedula": "00000",
   "ers": "E000000",
   "nif": "000000000",
+  "estilo": "fotografia",
+  "letra": "classica",
+  "galeria": [
+    "ines-exemplo-1.jpg",
+    "ines-exemplo-2.jpg",
+    "ines-exemplo-3.jpg"
+  ],
   "frase": "Psicologia clínica para adultos, em Braga e online.",
   "apresentacao": "Acompanho pessoas em momentos de ansiedade, stress e mudança. Consultas presenciais e por videochamada.",
   "consultasOnde": "Presenciais em Braga e online por videochamada.",
   "online": "sim",
-  "linguas": ["Português", "Inglês"],
+  "linguas": [
+    "Português",
+    "Inglês"
+  ],
   "cidade": "Braga",
   "vagas": "sim",
   "rede": "sim",
-  "horario": ["Segunda a sexta, das 9h às 20h", "Sábado de manhã, só online"],
+  "horario": [
+    "Segunda a sexta, das 9h às 20h",
+    "Sábado de manhã, só online"
+  ],
   "duracao": "50 minutos",
   "preco": "55 €",
   "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
-  "paraQuem": ["Adultos a partir dos 18 anos", "Estudantes do ensino superior", "Pessoas em fases de mudança"],
-  "areas": ["Ansiedade", "Depressão", "Stress e burnout", "Luto", "Autoestima", "Relações"],
+  "paraQuem": [
+    "Adultos a partir dos 18 anos",
+    "Estudantes do ensino superior",
+    "Pessoas em fases de mudança"
+  ],
+  "areas": [
+    "Ansiedade",
+    "Depressão",
+    "Stress e burnout",
+    "Luto",
+    "Autoestima",
+    "Relações"
+  ],
   "comoTrabalho": [
     "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
     "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."

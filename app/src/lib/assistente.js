@@ -1,5 +1,6 @@
 // Perguntas do assistente de pedido (/comecar) e como as respostas se transformam nos dados do site.
 // Corre no browser e no servidor: não pode importar módulos do Node.
+import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
 
 export const TITULOS = ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'];
@@ -40,10 +41,18 @@ export const REDE = [
   { valor: 'nao', nome: 'Agora não' },
 ];
 
-export const PASSOS = ['nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'sobre', 'fotografia', 'enviar'];
+// Os passos de um psicólogo e os de uma clínica (que, em vez da cédula, tem a equipa e o registo da empresa)
+export const PASSOS = ['nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
+export const PASSOS_CLINICA = ['nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
 export const PASSOS_OPCIONAIS = ['sobre', 'fotografia'];
+export const passosDe = (r) => (r?.tipo === 'clinica' ? PASSOS_CLINICA : PASSOS);
+
+export const TITULOS_CLINICA = ['Clínica de psicologia', 'Centro de psicologia', 'Consultório de psicologia'];
+// Uma clínica pode ter até 30 profissionais no site (o preço conta os que passam de 5: lib/fundadores.js)
+export const MAXIMO_EQUIPA = 30;
 
 export const RESPOSTAS_INICIAIS = {
+  tipo: 'individual',
   nome: '',
   titulo: '',
   cedula: '',
@@ -64,6 +73,14 @@ export const RESPOSTAS_INICIAIS = {
   vagas: '',
   rede: '',
   sobre: '',
+  // O aspeto do site (lib/aspeto.js): a cor em branco é a da profissão
+  estilo: ESTILO_PREDEFINIDO,
+  cor: '',
+  letra: LETRA_PREDEFINIDA,
+  // Só nas clínicas: a equipa ({ nome, titulo, cedula }) e o registo da empresa
+  equipa: [],
+  entidade: '',
+  licenca: '',
 };
 
 const algarismos = (valor) => String(valor ?? '').replace(/\D/g, '');
@@ -82,8 +99,33 @@ export function erroDoPasso(passo, r) {
   switch (passo) {
     case 'nome': {
       const nome = texto(r.nome);
-      if (nome.length < 2) return 'Escreve o teu nome.';
+      if (nome.length < 2) return r.tipo === 'clinica' ? 'Escreve o nome da clínica.' : 'Escreve o teu nome.';
       return nome.length > 80 ? 'No máximo 80 caracteres.' : '';
+    }
+    case 'equipa': {
+      const equipa = Array.isArray(r.equipa) ? r.equipa : [];
+      if (!equipa.length) return 'Junta pelo menos um psicólogo da equipa.';
+      if (equipa.length > MAXIMO_EQUIPA) return `No máximo ${MAXIMO_EQUIPA} profissionais.`;
+      for (const [i, membro] of equipa.entries()) {
+        const quem = `O psicólogo ${i + 1}`;
+        if (texto(membro?.nome).length < 2) return `${quem} precisa do nome.`;
+        if (!texto(membro?.cedula)) return `${quem} precisa do número da cédula.`;
+        if (texto(membro?.nome).length > 80 || texto(membro?.titulo).length > 80 || texto(membro?.cedula).length > 20) return `${quem} tem um campo demasiado longo.`;
+      }
+      return '';
+    }
+    case 'registo': {
+      if (texto(r.entidade).length > 120) return 'A denominação pode ter até 120 caracteres.';
+      if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
+      if (texto(r.licenca).length > 40) return 'A licença pode ter até 40 caracteres.';
+      const nif = String(r.nif ?? '').replace(/\s+/g, '');
+      return nif && !nifValido(nif) ? 'O NIF não parece válido: confirma os 9 algarismos.' : '';
+    }
+    case 'aspeto': {
+      // Sem escolha, ficam os predefinidos (lib/aspeto.js); uma escolha que não existe é um erro
+      if (r.estilo && !ESTILOS.some((opcao) => opcao.valor === r.estilo)) return 'Escolhe um estilo.';
+      if (r.cor && !CORES.some((opcao) => opcao.valor === r.cor)) return 'Escolhe uma cor.';
+      return !r.letra || LETRAS.some((opcao) => opcao.valor === r.letra) ? '' : 'Escolhe a letra dos títulos.';
     }
     case 'titulo': {
       const titulo = texto(r.titulo);
@@ -133,7 +175,7 @@ export function erroDoPasso(passo, r) {
 
 export function errosDasRespostas(r) {
   const erros = {};
-  for (const passo of PASSOS) {
+  for (const passo of passosDe(r)) {
     const erro = erroDoPasso(passo, r);
     if (erro) erros[passo] = erro;
   }
@@ -150,8 +192,9 @@ const juntar = (itens) => (itens.length < 2 ? (itens[0] ?? '') : `${itens.slice(
  * Em rascunho, o que ainda falta fica com textos de exemplo, para a pré-visualização ter sempre bom aspeto.
  */
 export function dadosDoAssistente(r, { rascunho = false } = {}) {
-  const nome = texto(r.nome) || (rascunho ? 'O teu nome' : '');
-  const titulo = texto(r.titulo) || (rascunho ? 'Psicóloga clínica' : '');
+  const clinica = r.tipo === 'clinica';
+  const nome = texto(r.nome) || (rascunho ? (clinica ? 'O nome da clínica' : 'O teu nome') : '');
+  const titulo = texto(r.titulo) || (rascunho ? (clinica ? 'Clínica de psicologia' : 'Psicóloga clínica') : '');
   const onde = ONDE.some((opcao) => opcao.valor === r.onde) ? r.onde : rascunho ? 'ambos' : 'online';
   const presencial = onde !== 'online';
   const online = onde !== 'consultorio';
@@ -177,18 +220,41 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     : presencial
       ? `Consultas presenciais ${emCidade}.`
       : 'Consultas online, por videochamada.';
-  const apresentacao = areas.length ? `Trabalho sobretudo com ${juntar(areas.slice(0, 3).map(minusculas))}. ${fraseConsultas}` : fraseConsultas;
+  const trabalho = clinica ? 'Trabalhamos' : 'Trabalho';
+  const apresentacao = areas.length ? `${trabalho} sobretudo com ${juntar(areas.slice(0, 3).map(minusculas))}. ${fraseConsultas}` : fraseConsultas;
+
+  // A equipa de uma clínica: só quem tem nome. Na pré-visualização, sem ninguém ainda, aparece um exemplo.
+  const equipaEscrita = (Array.isArray(r.equipa) ? r.equipa : [])
+    .map((membro) => ({ nome: texto(membro?.nome), titulo: texto(membro?.titulo), cedula: texto(membro?.cedula) }))
+    .filter((membro) => membro.nome)
+    .slice(0, MAXIMO_EQUIPA)
+    .map((membro, i) => ({ id: `m${i + 1}`, ...membro, titulo: membro.titulo || 'Psicólogo', areas: [], sobre: '', fotografia: '' }));
+  const equipa = equipaEscrita.length || !rascunho ? equipaEscrita : [{ id: 'm1', nome: 'O nome de um psicólogo', titulo: 'Psicólogo clínico', cedula: '00000', areas: [], sobre: '', fotografia: '' }];
 
   const sobreEscrito = String(r.sobre ?? '').replace(/\r\n/g, '\n').split(/\n\s*\n/).map(texto).filter(Boolean);
-  const sobre = sobreEscrito.length ? sobreEscrito : [`Sou ${minusculas(titulo)} e acompanho ${publico || 'pessoas'}, ${ondeCurto}.`];
+  const sobreDeExemplo = clinica
+    ? `Somos uma equipa de ${equipa.length === 1 ? 'um psicólogo' : `${equipa.length} psicólogos`} e acompanhamos ${publico || 'pessoas'}, ${ondeCurto}.`
+    : `Sou ${minusculas(titulo)} e acompanho ${publico || 'pessoas'}, ${ondeCurto}.`;
+  const sobre = sobreEscrito.length ? sobreEscrito : [sobreDeExemplo];
 
   const preco = String(r.preco ?? '').trim().replace('.', ',');
 
+  // O aspeto: o que não for uma das opções fica com o predefinido
+  const aspeto = {
+    estilo: ESTILOS.some((opcao) => opcao.valor === r.estilo) ? r.estilo : ESTILO_PREDEFINIDO,
+    cor: CORES.some((opcao) => opcao.valor === r.cor) ? r.cor : '',
+    letra: LETRAS.some((opcao) => opcao.valor === r.letra) ? r.letra : LETRA_PREDEFINIDA,
+  };
+
   return {
     profissao: 'psicologia',
+    tipo: clinica ? 'clinica' : 'individual',
     nome,
     titulo,
-    cedula: texto(r.cedula) || (rascunho ? '00000' : ''),
+    // Numa clínica, a cédula é de cada pessoa da equipa
+    cedula: clinica ? '' : texto(r.cedula) || (rascunho ? '00000' : ''),
+    ...(clinica ? { equipa, entidade: texto(r.entidade), licenca: texto(r.licenca) } : {}),
+    ...aspeto,
     ers: texto(r.ers),
     nif: String(r.nif ?? '').replace(/\s+/g, ''),
     frase,

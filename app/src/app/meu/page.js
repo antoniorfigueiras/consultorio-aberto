@@ -59,7 +59,7 @@ export default async function Meu({ searchParams }) {
   const fundador = fundadorDoCliente(cliente.id);
 
   // O link de convite, depois de o site estar publicado: para recomendar o que já se usa
-  const convites = publicado ? convitesDoCliente(cliente, precosDoCliente(fundador).anuidade) : null;
+  const convites = publicado ? convitesDoCliente(cliente, precosDoCliente(fundador, cliente).anuidade) : null;
   const convite = publicado
     ? {
         link: `${urlPublico() || origem}/?convite=${codigoDeConvite(cliente.id)}`,

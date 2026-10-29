@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { DADOS, MODELOS } from './caminhos';
+import { DADOS, FOTOGRAFIAS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
@@ -136,6 +136,13 @@ function semearExemplo(ligacao) {
       .run(slug, 'exemplo', JSON.stringify(dados), agora, agora);
   } else if (existente.estado === 'exemplo') {
     ligacao.prepare('UPDATE clientes SET dados = ?, atualizado_em = ? WHERE id = ?').run(JSON.stringify(dados), agora, existente.id);
+  }
+  // As fotografias do consultório do exemplo vêm de modelos/exemplo/ (do Pexels, ver o CREDITOS.md de lá)
+  for (const nome of dados.galeria ?? []) {
+    const origem = path.join(MODELOS, 'exemplo', nome);
+    if (!existsSync(origem) || existsSync(path.join(FOTOGRAFIAS, nome))) continue;
+    mkdirSync(FOTOGRAFIAS, { recursive: true });
+    copyFileSync(origem, path.join(FOTOGRAFIAS, nome));
   }
 }
 
@@ -369,6 +376,9 @@ export const inscritoPorCodigo = (codigo) => paraInscrito(bd().prepare('SELECT *
 
 // Se este email (sem variantes) já está na lista, noutra inscrição
 export const emailBaseNaLista = (base) => Boolean(bd().prepare('SELECT 1 FROM lista_lancamento WHERE email_base = ?').get(String(base)));
+// Quem confirmou a inscrição na lista tem o preço de lançamento, se pedir o site com o mesmo email
+export const emailBaseConfirmadoNaLista = (base) =>
+  Boolean(bd().prepare('SELECT 1 FROM lista_lancamento WHERE email_base = ? AND confirmado_em IS NOT NULL').get(String(base)));
 
 // Guarda o código da ligação de convite, se a inscrição ainda não tiver um. Devolve o código que ficou (ou null, se
 // a inscrição já não existir). Um código repetido falha no índice único.

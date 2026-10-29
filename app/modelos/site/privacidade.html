@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<html lang="pt-PT" data-estilo="{{estilo}}" data-letra="{{letra}}" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,7 @@
 <header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__nome" href="{{linkInicio}}">
-      <span class="topo__nome-principal">{{nome}}</span>
-      <span class="topo__titulo">{{titulo}}</span>
+      {{{marcaHtml}}}
     </a>
     <a class="botao botao--contorno" href="{{linkInicio}}">Voltar</a>
   </div>
@@ -25,7 +24,7 @@
     <p class="legal__data">Última atualização: {{atualizado}}</p>
 
     <h2>Quem trata os seus dados</h2>
-    <p>{{nome}}, {{titulo}}, com cédula profissional n.º {{cedula}} ({{ordem}}). Contacto: <a href="mailto:{{email}}">{{email}}</a>.</p>
+    <p>{{{responsavelHtml}}}</p>
 
     <h2>Que dados recolho</h2>
     <p>Os dados que me envia por mensagem, telefone ou email para marcar uma consulta: o nome, o contacto e o que decidir contar.</p>

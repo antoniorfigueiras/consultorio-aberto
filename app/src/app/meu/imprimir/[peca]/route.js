@@ -19,6 +19,7 @@ export async function GET(pedido, { params }) {
   const html = await paginaParaImprimir(peca, cliente, {
     origem: urlPublico() || (await origemDoPedido()),
     voltar: doPainel ? `/painel/${cliente.id}` : '/meu/',
+    membro: url.searchParams.get('membro') ?? '',
   });
   return respostaHtml(html);
 }

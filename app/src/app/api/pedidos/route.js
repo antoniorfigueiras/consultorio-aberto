@@ -1,9 +1,9 @@
 import { after } from 'next/server';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
-import { atualizarCliente, criarCliente } from '@/lib/bd';
+import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista } from '@/lib/bd';
 import { limparOrigem } from '@/lib/campanhas';
 import { quemConvida } from '@/lib/convites';
-import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
+import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
 import { aindaNaoAbrimos, preLancamento } from '@/lib/lancamento';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { notificarAdmin } from '@/lib/notificacoes';
@@ -44,6 +44,18 @@ export async function POST(pedido) {
     fotografia = await lerFotografia(ficheiro);
     if (fotografia.erro) erros.fotografia = fotografia.erro;
   }
+  // O logótipo e até 4 fotografias do consultório, se vierem
+  let logotipo = null;
+  if (temFicheiro(formulario.get('logotipo'))) {
+    logotipo = await lerLogotipo(formulario.get('logotipo'));
+    if (logotipo.erro) erros.fotografia = logotipo.erro;
+  }
+  const galeria = [];
+  for (const foto of formulario.getAll('galeria').filter(temFicheiro).slice(0, MAXIMO_GALERIA)) {
+    const lida = await lerFotografia(foto);
+    if (lida.erro) erros.fotografia = lida.erro;
+    else galeria.push(lida);
+  }
 
   if (Object.keys(erros).length) {
     return Response.json({ ok: false, erro: 'Há respostas por corrigir.', erros }, { status: 400 });
@@ -52,10 +64,17 @@ export async function POST(pedido) {
   // De onde veio (lib/origens.js) e, se veio pelo link de um cliente, quem o convidou (lib/convites.js)
   const convidou = quemConvida(formulario.get('convite'));
   const origem = limparOrigem(formulario.get('origem')) || (convidou ? 'convite' : 'direto');
-  const cliente = criarCliente(dadosDoAssistente(respostas), { origem, convidadoPor: convidou?.id ?? null });
-  if (fotografia) {
-    const nome = await guardarFotografia(cliente.slug, fotografia);
-    atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, fotografia: nome } });
+  // Quem confirmou a inscrição na lista de lançamento com este email fica com o preço de lançamento (lib/fundadores.js)
+  const dados = dadosDoAssistente(respostas);
+  if (emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
+  const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
+  if (fotografia || logotipo || galeria.length) {
+    const imagens = {};
+    if (fotografia) imagens.fotografia = await guardarFotografia(cliente.slug, fotografia);
+    if (logotipo) imagens.logotipo = await guardarFotografia(cliente.slug, logotipo);
+    if (galeria.length) imagens.galeria = [];
+    for (const foto of galeria) imagens.galeria.push(await guardarFotografia(cliente.slug, foto));
+    atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...imagens } });
   }
 
   // Avisa-te no telemóvel depois de responder, para o psicólogo não ficar à espera

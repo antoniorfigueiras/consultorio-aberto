@@ -418,7 +418,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'O site, pronto em *48 horas*.',
-          texto: 'Com o teu nome, a fotografia e a cédula, e o domínio em teu nome (como inesexemplo.pt).',
+          texto: 'Com o estilo e a cor que escolheres, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
           visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
         }),
       (n, t) =>
@@ -451,7 +451,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: '',
           antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, a partir do segundo.</span></p></div>`,
-          texto: 'Só pagas se aprovares o site. O domínio paga-se à parte. Abrimos em breve.',
+          texto: 'Preço de lançamento, para quem entra na lista. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site.',
         }),
     ],
   },
@@ -650,7 +650,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112,
           titulo: '«É *caro*.»',
-          texto: 'No Consultório Aberto: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
+          texto: 'Para quem entra na lista: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
         }),
       (n, t) =>
         conteudo({
@@ -675,6 +675,35 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: 'Sites para psicólogos, *sem complicações*.',
           texto: 'Só pagas se aprovares o site. Abrimos em breve.',
+        }),
+    ],
+  },
+
+  // ---------- Novidades: as clínicas ----------
+  {
+    pasta: '13-tambem-para-clinicas',
+    slides: [
+      () => capa({ etiqueta: 'Novidade', titulo: 'Também para *clínicas*.', tamanho: 140, foto: 'sala-com-sol', foco: 'center 55%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'A *equipa*, com a cédula de cada um.',
+          texto: 'Cada psicólogo com a fotografia, o título, as áreas e a cédula, como a lei pede.',
+          visual: telemovelEmBaixo('clinica-equipa', { y: 680 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho',
+          titulo: 'O *estilo* da clínica.',
+          texto: 'O logótipo, as fotografias do espaço, quatro estilos e oito cores. E a app, para mudarem tudo.',
+          visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: '',
+          antes: `<div class="preco"><p><strong>499 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>249 €</strong><span>por ano, com até 5 profissionais.</span></p></div>`,
+          texto: 'Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site.',
         }),
     ],
   },
@@ -823,6 +852,22 @@ const STORIES = [
       fundo: 'papel', etiqueta: 'Já abrimos', titulo: 'O teu site, *a nascer*.', tamanho: 124,
       texto: 'Cada resposta muda o site, ao vivo. Experimenta.',
       visual: telemovelNaStory('comecar-10-site', { y: 880, altura: 640, largura: 480, alturaCss: 872 }),
+    }),
+  },
+  {
+    ficheiro: '26-quatro-estilos',
+    html: story({
+      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Quatro *estilos*, oito cores.', tamanho: 120,
+      texto: 'Escolhes no fim das perguntas e vês o site mudar. Mudas quando quiseres, na app.',
+      visual: ['claro', 'fotografia', 'minimal', 'escuro'].map((estilo, i) => telemovel({ captura: `estilo-${estilo}`, largura: 228, x: 66 + i * 242, y: 1010 })).join(''),
+    }),
+  },
+  {
+    ficheiro: '27-tens-uma-clinica',
+    html: story({
+      fundo: 'linho', etiqueta: 'Novidade', titulo: 'Tens uma *clínica*?', tamanho: 124,
+      texto: 'O site da equipa, com a cédula de cada um. 499 € de entrada, com o primeiro ano.',
+      visual: telemovelNaStory('clinica', { y: 940, altura: 600, largura: 470 }),
     }),
   },
 ];

@@ -5,6 +5,7 @@ import { PREDEFINICOES } from './campos';
 import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from './disponibilidade';
 import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { blocos, resumo, textosOrdenados } from './textos';
+import { aspetoDe } from './aspeto';
 
 // Os modelos são lidos a cada pedido, para que uma mudança num .html apareça logo
 export const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf8');
@@ -133,13 +134,63 @@ function valoresDoSite(cliente, ligacoes) {
   const iniciais = (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase();
   const whatsapp = dados.whatsapp || dados.telefone;
 
-  // No site publicado (comWebp), a fotografia vai também em WebP, em duas larguras: o browser escolhe a mais leve que chegue.
+  // No site publicado (comWebp), as fotografias vão também em WebP, em duas larguras: o browser escolhe a mais leve que chegue.
   // A JPG fica para os browsers antigos e para a pré-visualização dos links partilhados.
-  const fotografia = (img, tamanhos) => {
+  const imagem = (nome, img, tamanhos) => {
     if (!ligacoes.comWebp) return img;
-    const srcset = LARGURAS_WEBP.map((largura) => `${escapar(ligacoes.raizFotografia + nomeWebp(dados.fotografia, largura))} ${largura}w`).join(', ');
+    const srcset = LARGURAS_WEBP.map((largura) => `${escapar(ligacoes.raizFotografia + nomeWebp(nome, largura))} ${largura}w`).join(', ');
     return `<picture><source type="image/webp" srcset="${srcset}" sizes="${tamanhos}">${img}</picture>`;
   };
+  const fotografia = (img, tamanhos) => imagem(dados.fotografia, img, tamanhos);
+  const srcDe = (nome) => escapar(ligacoes.raizFotografia + nome);
+
+  // O aspeto escolhido (lib/aspeto.js) e, numa clínica, a voz no plural
+  const aspeto = aspetoDe(dados, profissao);
+  const clinica = dados.tipo === 'clinica';
+  // As frases que mudam numa clínica, que fala no plural
+  const voz = clinica
+    ? {
+        semVagas: 'Neste momento não temos vagas. Deixe o seu contacto e avisamos quando abrir uma vaga.',
+        confirmo: 'Confirmamos assim que pudermos.',
+        ajuda: 'Como podemos ajudar',
+        sobre: 'Sobre nós',
+        vagasSim: 'Aceitamos novos pacientes',
+        envio: 'enviamos-lhe',
+      }
+    : {
+        semVagas: 'Neste momento não tenho vagas. Deixe o seu contacto e aviso quando abrir uma vaga.',
+        confirmo: 'Confirmo assim que puder.',
+        ajuda: 'Como posso ajudar',
+        sobre: 'Sobre mim',
+        vagasSim: TEXTO_VAGAS.sim,
+        envio: 'envio-lhe',
+      };
+
+  // O logótipo, se houver, fica no lugar do nome no cabeçalho
+  const marcaHtml = dados.logotipo
+    ? `<img class="topo__logotipo" src="${srcDe(dados.logotipo)}" alt="${escapar(dados.nome)}" height="48">`
+    : `<span class="topo__nome-principal">${escapar(dados.nome)}</span>\n      <span class="topo__titulo">${escapar(dados.titulo)}</span>`;
+
+  // As fotografias do consultório (até 4). No estilo "Fotografia", a primeira fica em grande por trás da abertura.
+  const galeria = (dados.galeria ?? []).slice(0, 4);
+  const nomeDoEspaco = clinica ? 'A clínica' : 'O consultório';
+  const galeriaHtml = galeria.length
+    ? seccao(
+        'espaco',
+        nomeDoEspaco,
+        `<ul class="galeria">${galeria
+          .map(
+            (nome, i) =>
+              `<li>${imagem(nome, `<img src="${srcDe(nome)}" alt="${escapar(`${nomeDoEspaco}, fotografia ${i + 1} de ${galeria.length}`)}" width="1200" height="900" loading="lazy">`, '(min-width: 860px) 280px, 50vw')}</li>`,
+          )
+          .join('')}</ul>`,
+      )
+    : '';
+  const fundo = aspeto.estilo === 'fotografia' ? galeria[0] : '';
+  const heroiClasse = fundo ? 'heroi heroi--fotografia' : 'heroi';
+  const heroiFundoHtml = fundo
+    ? `<div class="heroi__fundo" aria-hidden="true">${imagem(fundo, `<img src="${srcDe(fundo)}" alt="" width="1200" height="900" fetchpriority="high">`, '100vw')}</div>`
+    : '';
   const iniciaisHtml = `<div class="iniciais" aria-hidden="true">${escapar(iniciais)}</div>`;
   const fotografiaHtml = dados.fotografia
     ? fotografia(
@@ -150,6 +201,10 @@ function valoresDoSite(cliente, ligacoes) {
   const fotografiaPequenaHtml = dados.fotografia
     ? fotografia(`<img src="${escapar(ligacoes.raizFotografia + dados.fotografia)}" alt="" width="160" height="200" loading="lazy">`, '120px')
     : iniciaisHtml;
+  // No estilo "Fotografia" sem retrato, o arco das iniciais sai: o texto fica sozinho sobre a fotografia
+  const semArco = Boolean(fundo) && !dados.fotografia;
+  const heroiFotoHtml = semArco ? '' : `<div class="heroi__foto">${fotografiaHtml}</div>`;
+  const heroiGrelhaClasse = semArco ? 'contentor heroi__grelha heroi__grelha--texto' : 'contentor heroi__grelha';
 
   const mapaHtml = dados.mapa ? `<br><a class="ligacao-mapa" href="${escapar(dados.mapa)}" rel="noopener">Ver no mapa</a>` : '';
   const moradaHtml = dados.morada ? `<div>\n          <dt>Morada</dt>\n          <dd>${escapar(dados.morada)}${mapaHtml}</dd>\n        </div>` : '';
@@ -184,7 +239,11 @@ function valoresDoSite(cliente, ligacoes) {
       ? [principal, mensagem]
       : [mensagem, ligar];
   const tituloContactos = semVagas ? 'Lista de espera' : 'Marque a sua primeira consulta';
-  const notaContactos = semVagas ? 'Neste momento não tenho vagas. Deixe o seu contacto e aviso quando abrir uma vaga.' : dados.notaContacto;
+  const notaContactos = semVagas
+    ? voz.semVagas
+    : clinica && !cliente.dados.notaContacto
+      ? 'Respondemos às mensagens no próprio dia útil.'
+      : dados.notaContacto;
 
   // Aviso com datas (férias, ausências). Aparece já como deve ser no dia em que o site é gerado; o script acerta o resto.
   const aviso = dados.aviso;
@@ -200,7 +259,7 @@ function valoresDoSite(cliente, ligacoes) {
     ? seccao(
         'horarios',
         'Horários livres',
-        `<p class="seccao__intro">Toque num horário para o pedir por mensagem. Confirmo assim que puder.</p>
+        `<p class="seccao__intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
         <ul class="horarios">${horarios
           .map(
             (horario) => `
@@ -227,8 +286,9 @@ function valoresDoSite(cliente, ligacoes) {
     ? `<p class="linguas">${frases.map((nome) => `<span lang="${LINGUAS[nome].codigo}">${LINGUAS[nome].frase}</span>`).join(' ')}</p>`
     : '';
 
+  const equipa = clinica ? dados.equipa ?? [] : [];
   const selos = [
-    `Cédula profissional n.º ${dados.cedula}`,
+    clinica ? (equipa.length === 1 ? 'Um psicólogo' : `Equipa de ${equipa.length} psicólogos`) : `Cédula profissional n.º ${dados.cedula}`,
     online ? 'Consultas online' : null,
     `Consultas de ${dados.duracao}`,
     outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
@@ -238,22 +298,57 @@ function valoresDoSite(cliente, ligacoes) {
   // A identificação que a lei pede num site de saúde: a ordem que emite a cédula e as regras da profissão (Decreto-Lei
   // n.º 7/2004, artigo 10.º), o registo na ERS e o NIF (Regulamento da ERS n.º 1058/2016). Ver pesquisa/06-revisao-juridica.md.
   // (As outras profissões de profissoes.json ainda não têm o estatuto e o código: falta juntá-los antes de as usar.)
+  // Numa clínica: a empresa (denominação e NIF), o registo na ERS e a licença, se houver; as cédulas estão na equipa.
+  const regras = profissao.codigo ? `Regras da profissão: ${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>.` : '';
   const identificacao = [
-    `${escapar(dados.nome)}, ${escapar(dados.titulo)}. Cédula profissional n.º ${escapar(dados.cedula)}, emitida pela ${escapar(profissao.ordem)} (Portugal).`,
-    profissao.codigo ? `Regras da profissão: ${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>.` : '',
+    clinica
+      ? `${escapar(dados.entidade || dados.nome)}${dados.entidade && dados.entidade !== dados.nome ? ` (${escapar(dados.nome)})` : ''}, ${escapar(dados.titulo)}. Os psicólogos da equipa são membros da ${escapar(profissao.ordem)} (Portugal): a cédula de cada um está em «A equipa».`
+      : `${escapar(dados.nome)}, ${escapar(dados.titulo)}. Cédula profissional n.º ${escapar(dados.cedula)}, emitida pela ${escapar(profissao.ordem)} (Portugal).`,
+    regras,
     dados.ers ? `Registo na Entidade Reguladora da Saúde n.º ${escapar(dados.ers)}.` : '',
+    clinica && dados.licenca ? `Licença de funcionamento n.º ${escapar(dados.licenca)}.` : '',
     dados.nif ? `NIF ${escapar(dados.nif)}.` : '',
     // A morada onde está estabelecido: a do consultório ou, só com consultas online, a morada profissional
     dados.morada || dados.moradaProfissional ? `Morada: ${escapar(dados.morada || dados.moradaProfissional)}.` : '',
   ];
   const identificacaoHtml = `<p class="contentor rodape__identificacao">${identificacao.filter(Boolean).join(' ')}</p>`;
 
+  // A equipa de uma clínica: cada um com a fotografia (ou as iniciais), o título, a cédula e quem a emite (a ERS pede-a
+  // para cada profissional que aparece na publicidade), as áreas e uma frase
+  const equipaHtml = equipa.length
+    ? seccao(
+        'equipa',
+        'A equipa',
+        `<ul class="equipa">${equipa
+          .map((membro) => {
+            const partes = membro.nome.trim().split(/\s+/);
+            const iniciaisDoMembro = (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase();
+            const foto = membro.fotografia
+              ? imagem(membro.fotografia, `<img src="${srcDe(membro.fotografia)}" alt="Fotografia de ${escapar(membro.nome)}" width="600" height="600" loading="lazy">`, '(min-width: 860px) 300px, 100vw')
+              : `<div class="iniciais" aria-hidden="true">${escapar(iniciaisDoMembro)}</div>`;
+            const areas = membro.areas?.length ? `<ul class="membro__areas">${membro.areas.map((area) => `<li>${escapar(area)}</li>`).join('')}</ul>` : '';
+            return `
+          <li class="membro">${foto}<h3>${escapar(membro.nome)}</h3><p class="membro__titulo">${escapar(membro.titulo)}</p><p class="membro__cedula">Cédula profissional n.º ${escapar(membro.cedula)}, ${escapar(profissao.ordem)}</p>${membro.sobre ? `<p class="membro__sobre">${escapar(membro.sobre)}</p>` : ''}${areas}</li>`;
+          })
+          .join('')}
+        </ul>`,
+      )
+    : '';
+  const contactoPrivacidade = `Contacto: <a href="mailto:${escapar(dados.email)}">${escapar(dados.email)}</a>.`;
+  const responsavelHtml = clinica
+    ? `${escapar(dados.entidade || dados.nome)}${dados.nif ? `, NIF ${escapar(dados.nif)}` : ''}. ${contactoPrivacidade}`
+    : `${escapar(dados.nome)}, ${escapar(dados.titulo)}, com cédula profissional n.º ${escapar(dados.cedula)} (${escapar(profissao.ordem)}). ${contactoPrivacidade}`;
+
   const cartoesHtml = [
     cartao('Onde', `<p>${escapar(dados.consultasOnde)}</p>`),
     dados.horario?.length ? cartao('Horário', dados.horario.map((linha) => `<p>${escapar(linha)}</p>`).join('')) : '',
     cartao('Duração e preço', `<p>${escapar(dados.duracao)} · ${escapar(dados.preco)}</p>`),
     outrasLinguas.length ? cartao('Línguas', `<p>${escapar(comMaiuscula(porExtenso(linguas.map(nomeDaLingua))))}</p>`) : '',
-    cartao('Cédula profissional', `<p>${escapar(profissao.ordem)} n.º ${escapar(dados.cedula)}</p>`),
+    clinica
+      ? dados.ers
+        ? cartao('Registo na ERS', `<p>N.º ${escapar(dados.ers)}</p>`)
+        : ''
+      : cartao('Cédula profissional', `<p>${escapar(profissao.ordem)} n.º ${escapar(dados.cedula)}</p>`),
   ]
     .filter(Boolean)
     .join('\n          ');
@@ -266,7 +361,7 @@ function valoresDoSite(cliente, ligacoes) {
     ? seccao('como-trabalho', 'Como trabalho', dados.comoTrabalho.map((paragrafo) => `<p>${escapar(paragrafo)}</p>`).join('\n        '), 'estreito texto-corrido')
     : '';
 
-  const onlineHtml = online ? seccao('online', 'Consultas online', PASSOS_ONLINE) : '';
+  const onlineHtml = online ? seccao('online', 'Consultas online', PASSOS_ONLINE.replace('envio-lhe', voz.envio)) : '';
 
   // Textos: os três mais recentes com o início, os outros só com o título
   const textos = textosOrdenados(dados.textos);
@@ -320,7 +415,8 @@ function valoresDoSite(cliente, ligacoes) {
     ? [
         `<meta property="og:url" content="${escapar(ligacoes.urlSite)}">`,
         `<link rel="canonical" href="${escapar(ligacoes.urlSite)}">`,
-        dados.fotografia ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + dados.fotografia)}">` : '',
+        // Sem retrato, a pré-visualização mostra a primeira fotografia do consultório
+        dados.fotografia || galeria[0] ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + (dados.fotografia || galeria[0]))}">` : '',
       ]
         .filter(Boolean)
         .join('\n')
@@ -344,11 +440,20 @@ function valoresDoSite(cliente, ligacoes) {
     ...dados,
     ...ligacoes,
     ordem: profissao.ordem,
+    // O aspeto (lib/aspeto.js): a cor escolhida, ou a da profissão
+    estilo: aspeto.estilo,
+    letra: aspeto.letra,
+    marcaHtml,
+    heroiClasse,
+    heroiFundoHtml,
+    heroiFotoHtml,
+    heroiGrelhaClasse,
+    galeriaHtml,
     // Quanto tempo ficam os registos das consultas: cada ordem tem a sua regra (o aviso de privacidade do site)
     conservacaoRegistos: profissao.conservacao ?? 'pelo prazo exigido pela lei e pelas regras da profissão',
-    cor: profissao.cor,
-    corClara: profissao.corClara,
-    corTexto: profissao.corTexto,
+    cor: aspeto.cor,
+    corClara: aspeto.corClara,
+    corTexto: aspeto.corTexto,
     descricao: `${dados.titulo}. ${dados.apresentacao}`,
     areasHtml: dados.areas.map((area) => `<li>${escapar(area)}</li>`).join(''),
     sobreHtml: dados.sobre.map((paragrafo) => `<p>${escapar(paragrafo)}</p>`).join('\n      '),
@@ -370,7 +475,12 @@ function valoresDoSite(cliente, ligacoes) {
     textosHtml,
     navTextosHtml,
     telLink,
-    vagasHtml: `<p class="vagas vagas--${vagas}"><span class="vagas__ponto" aria-hidden="true"></span>${TEXTO_VAGAS[vagas]}</p>`,
+    vagasHtml: `<p class="vagas vagas--${vagas}"><span class="vagas__ponto" aria-hidden="true"></span>${vagas === 'sim' ? voz.vagasSim : TEXTO_VAGAS[vagas]}</p>`,
+    tituloAjuda: voz.ajuda,
+    tituloSobre: voz.sobre,
+    equipaHtml,
+    navEquipaHtml: equipaHtml ? '<a href="#equipa">A equipa</a>' : '',
+    responsavelHtml,
     botaoPrincipalTexto: principal.texto,
     botaoPrincipalLink: principal.link,
     botaoPrincipalContacto: principal.contacto,
@@ -388,12 +498,22 @@ function valoresDoSite(cliente, ligacoes) {
   return { dados, valores, textos, comDatas: Boolean(aviso) || horarios.length > 0 };
 }
 
+// Numa clínica, o aviso de privacidade do site fala no plural
+const PLURAL_DA_PRIVACIDADE = [
+  ['Os dados que me envia', 'Os dados que nos envia'],
+  ['o meu interesse legítimo em saber como me encontram', 'o nosso interesse legítimo em saber como nos encontram'],
+  ['Para eu saber', 'Para sabermos'],
+  ['só por minha conta', 'só por nossa conta'],
+];
+
 // As páginas principais do site de um cliente: a inicial e o aviso de privacidade
 export function paginasCliente(cliente, ligacoes) {
   const { valores, comDatas } = valoresDoSite(cliente, ligacoes);
+  let privacidade = preencher(ler('site/privacidade.html'), valores, 'modelos/site/privacidade.html');
+  if (cliente.dados.tipo === 'clinica') for (const [singular, plural] of PLURAL_DA_PRIVACIDADE) privacidade = privacidade.replace(singular, plural);
   return {
     index: preencher(ler('site/index.html'), { ...valores, scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, comDatas }) }, 'modelos/site/index.html'),
-    privacidade: preencher(ler('site/privacidade.html'), valores, 'modelos/site/privacidade.html'),
+    privacidade,
   };
 }
 
@@ -438,8 +558,6 @@ export function paginaPrincipal(pagina, extra = {}) {
   const valores = {
     ...config,
     ...extra,
-    // "99" passa a "8,25": o valor anual dividido pelos meses, para comparar com uma mensalidade
-    anuidadePorMes: new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(config.anuidade) / 12),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
     ano: new Date().getFullYear(),
     // Os termos e o acordo de dados são rascunhos até à revisão final, antes de abrir (termosRevistos em config.json)

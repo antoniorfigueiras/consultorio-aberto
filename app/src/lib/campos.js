@@ -1,6 +1,17 @@
 // Campos do questionário e do editor do painel. Este ficheiro também corre no browser: não pode importar módulos do Node.
+import { CORES, ESTILOS, LETRAS } from './aspeto';
 
 export const CAMPOS = {
+  tipo: {
+    rotulo: 'Tipo de site',
+    opcoes: [
+      { valor: 'individual', nome: 'Um psicólogo' },
+      { valor: 'clinica', nome: 'Uma clínica, com equipa' },
+    ],
+    ajuda: 'Numa clínica, a cédula é de cada pessoa da equipa (mais abaixo), e o site fala no plural.',
+  },
+  entidade: { rotulo: 'Denominação social (clínicas)', max: 120, ajuda: 'O nome da empresa, por exemplo Mente Serena, Lda. Aparece no fundo do site e no aviso de privacidade.' },
+  licenca: { rotulo: 'Licença de funcionamento (clínicas)', max: 40, ajuda: 'Só se a clínica tiver uma. Aparece no fundo do site.' },
   nome: { rotulo: 'Nome profissional', obrigatorio: true, max: 80, ajuda: 'Como queres aparecer no site. Por exemplo, Joana Silva.', autocomplete: 'name' },
   titulo: { rotulo: 'Título', obrigatorio: true, max: 80, ajuda: 'Por exemplo, Psicóloga clínica.' },
   cedula: { rotulo: 'Número da cédula profissional', obrigatorio: true, max: 20 },
@@ -85,10 +96,25 @@ export const CAMPOS = {
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
   notaContacto: { rotulo: 'Nota junto aos contactos', max: 160 },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
+  estilo: {
+    rotulo: 'Estilo do site',
+    opcoes: ESTILOS.map(({ valor, nome, descricao }) => ({ valor, nome: `${nome}: ${descricao}` })),
+    ajuda: 'O estilo «Fotografia» precisa de uma fotografia do consultório: sem ela, o site fica no estilo claro.',
+  },
+  cor: { rotulo: 'Cor', opcoes: CORES.map(({ valor, nome }) => ({ valor, nome })), ajuda: 'A cor dos botões e dos destaques. Todas se leem bem.' },
+  letra: { rotulo: 'Letra dos títulos', opcoes: LETRAS.map(({ valor, nome, descricao }) => ({ valor, nome: `${nome}: ${descricao}` })) },
+  precoLancamento: {
+    rotulo: 'Preço de lançamento',
+    opcoes: [
+      { valor: 'nao', nome: 'Não' },
+      { valor: 'sim', nome: 'Sim, estava na lista de lançamento' },
+    ],
+    ajuda: 'Fica sozinho em "Sim" quando o pedido chega com o email de uma inscrição confirmada na lista. Muda aqui se a pessoa usou outro email.',
+  },
 };
 
 export const GRUPOS_PEDIDO = [
-  { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'ers', 'nif', 'email', 'telefone', 'whatsapp'] },
+  { titulo: 'Sobre ti', campos: ['tipo', 'nome', 'titulo', 'cedula', 'ers', 'nif', 'entidade', 'licenca', 'email', 'telefone', 'whatsapp'] },
   {
     titulo: 'As tuas consultas',
     campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
@@ -98,8 +124,9 @@ export const GRUPOS_PEDIDO = [
 
 export const GRUPOS_EDITOR = [
   ...GRUPOS_PEDIDO,
+  { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
   { titulo: 'Vagas, rede e diretório', campos: ['vagas', 'rede', 'diretorio', 'cidade'] },
-  { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos'] },
+  { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos', 'precoLancamento'] },
 ];
 
 // O que o cliente muda sozinho na app "O meu consultório" (/meu/site). Ficam de fora o nome, o título, a cédula, o registo
@@ -111,6 +138,7 @@ export const GRUPOS_CLIENTE = [
     campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
+  { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);

@@ -232,9 +232,37 @@ export async function enviarLote(origem = '') {
  * Antes de abrir, os botões que levavam ao /comecar levam à lista, e as ligações para o diretório saem.
  * de: a origem da visita (lib/origens.js), que vai com a inscrição. colega: o código da ligação do colega que convidou.
  */
+// "119" passa a "9,92": a anuidade dividida pelos meses
+const porMes = (anuidade) => new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(anuidade) / 12);
+
+// O cartão do preço e a linha "Quanto custa" da comparação. Antes de abrir, mostram o preço de lançamento,
+// que fica para sempre a quem está na lista (lib/fundadores.js); depois, o preço normal.
+function precosDaPaginaPrincipal(antesDeAbrir) {
+  const config = configPrincipal();
+  if (antesDeAbrir) {
+    return {
+      precoEtiqueta: 'Preço de lançamento, para quem está na lista',
+      precoValor: config.precoLancamento,
+      precoAnualTexto: `E depois ${config.anuidadeLancamento} € por ano, enquanto renovares. Depois do lançamento, o preço normal é ${config.preco} € e ${config.anuidade} € por ano.`,
+      precoComparar: `${config.precoLancamento} €, com o primeiro ano (preço de lançamento)`,
+      clinicaLigacao: '#lista',
+      clinicaBotao: 'Avisa-me no lançamento',
+    };
+  }
+  return {
+    precoEtiqueta: 'Psicólogos',
+    precoValor: config.preco,
+    precoAnualTexto: `E depois ${config.anuidade} € por ano, o que dá ${porMes(config.anuidade)} € por mês.`,
+    precoComparar: `${config.preco} €, com o primeiro ano`,
+    clinicaLigacao: '/comecar?para=clinica',
+    clinicaBotao: 'Pedir o site da clínica',
+  };
+}
+
 export function valoresDaPaginaPrincipal(de, colega = '') {
   if (!preLancamento()) {
     return {
+      ...precosDaPaginaPrincipal(false),
       seloTexto: 'Sites para psicólogos, prontos em 48 horas',
       topoLigacao: '/comecar',
       topoBotao: 'Experimentar grátis',
@@ -256,6 +284,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     .map(([valor, nome]) => `<option value="${escapar(valor)}">${escapar(nome)}</option>`)
     .join('');
   return {
+    ...precosDaPaginaPrincipal(true),
     seloTexto: 'Abrimos em breve · Sites para psicólogos',
     topoLigacao: '#lista',
     topoBotao: 'Avisa-me',

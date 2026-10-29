@@ -900,3 +900,289 @@
   width: 13px;
   height: auto;
 }
+
+/* ---------- Logótipo (no lugar do nome, no cabeçalho) ---------- */
+.topo__logotipo {
+  display: block;
+  width: auto;
+  max-width: 220px;
+  max-height: 48px;
+}
+
+/* ---------- Fotografias do consultório ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+  object-fit: cover;
+}
+
+.galeria picture {
+  display: block;
+}
+
+/* ---------- Equipa (sites de clínicas) ---------- */
+.equipa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+
+.seccoes > .seccao:nth-child(odd) .membro {
+  background: var(--areia);
+}
+
+.membro img,
+.membro .iniciais {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+  border-radius: calc(var(--raio) - 8px);
+  object-fit: cover;
+  object-position: 50% 25%;
+  font-size: 64px;
+}
+
+.membro picture {
+  display: block;
+}
+
+.membro h3 {
+  font-size: 26px;
+}
+
+.membro__titulo {
+  font-weight: 600;
+  color: var(--acento-texto);
+}
+
+.membro__cedula {
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.membro__sobre {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--grafite);
+}
+
+.membro__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membro__areas li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento-texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- A letra dos títulos (data-letra no <html>, lib/aspeto.js) ---------- */
+[data-letra='moderna'] {
+  --letra-titulos: var(--letra-texto);
+}
+
+[data-letra='moderna'] :is(h1, h2, h3, .topo__nome-principal) {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+[data-letra='suave'] {
+  --letra-titulos: 'Fraunces', Georgia, serif;
+}
+
+[data-letra='suave'] :is(h1, h2, h3, .topo__nome-principal) {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Estilo "Fotografia": a primeira fotografia do consultório em grande, por trás da abertura ---------- */
+.heroi--fotografia {
+  isolation: isolate;
+  color: #FFFFFF;
+}
+
+@media (min-width: 860px) {
+  .heroi--fotografia {
+    padding: 112px 0 128px;
+  }
+}
+
+.heroi__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroi__fundo img,
+.heroi__fundo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Escurece a fotografia do lado do texto, para se ler bem em cima dela */
+.heroi__fundo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(14, 20, 34, 0.86) 0%, rgba(14, 20, 34, 0.66) 55%, rgba(14, 20, 34, 0.4) 100%);
+}
+
+.heroi--fotografia :is(h1, .etiqueta, .selos li, .linguas, .ver-horarios) {
+  color: #FFFFFF;
+}
+
+.heroi--fotografia .heroi__sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.heroi--fotografia .etiqueta::before {
+  background: #FFFFFF;
+}
+
+.heroi--fotografia .botao--contorno {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
+}
+
+.heroi--fotografia .botao--contorno:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Estilo "Minimalista": fundo branco, linhas finas, cantos discretos ---------- */
+[data-estilo='minimal'] {
+  --areia: #FFFFFF;
+  --linho: #F6F6F4;
+  --borda: #E6E6E3;
+  --raio: 10px;
+}
+
+[data-estilo='minimal'] .topo {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+[data-estilo='minimal'] .seccoes > .seccao:nth-child(odd) {
+  background: var(--areia);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+[data-estilo='minimal'] :is(.cartao, .para-quem li, .passo-online, .horario, .texto-cartao, .membro) {
+  border: 1px solid var(--borda);
+  background: var(--areia);
+  box-shadow: none;
+}
+
+[data-estilo='minimal'] .heroi__foto::before {
+  display: none;
+}
+
+[data-estilo='minimal'] :is(.heroi__foto img, .heroi__foto .iniciais) {
+  border-radius: 12px;
+}
+
+[data-estilo='minimal'] .botao {
+  border-radius: 10px;
+}
+
+[data-estilo='minimal'] .barra-movel {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ---------- Estilo "Escuro": as cores trocam (o texto fica claro), e a cor clara serve de destaque ---------- */
+[data-estilo='escuro'] {
+  --areia: #151C2E;
+  --linho: #1A2236;
+  --branco: #1F2840;
+  --tinta: #F3EFE8;
+  --grafite: #B8BDCA;
+  --borda: #2E3852;
+  color-scheme: dark;
+}
+
+/* A cor de texto do destaque vem no style do <html> (que ganha a esta folha): troca-se a partir do <body> */
+[data-estilo='escuro'] body {
+  --acento-texto: var(--acento-claro);
+}
+
+[data-estilo='escuro'] .topo {
+  background: rgba(21, 28, 46, 0.9);
+  border-bottom-color: rgba(243, 239, 232, 0.1);
+}
+
+[data-estilo='escuro'] .botao--acento {
+  color: #FFFFFF;
+}
+
+[data-estilo='escuro'] .botao--contorno:hover {
+  background: rgba(243, 239, 232, 0.08);
+}
+
+[data-estilo='escuro'] .iniciais {
+  background: linear-gradient(165deg, #2A3452 0%, var(--acento) 100%);
+  color: #FFFFFF;
+}
+
+[data-estilo='escuro'] .contactos {
+  background: #0E1424;
+  color: #F3EFE8;
+}
+
+[data-estilo='escuro'] :is(.contactos h2, .contactos__lista a) {
+  color: #F3EFE8;
+}
+
+[data-estilo='escuro'] .contactos .botao--claro {
+  background: #F3EFE8;
+  color: #151C2E;
+}
+
+[data-estilo='escuro'] .barra-movel {
+  background: rgba(21, 28, 46, 0.94);
+}
+
+[data-estilo='escuro'] .membro__areas li {
+  background: rgba(243, 239, 232, 0.1);
+}
+
+/* Sem o arco (estilo "Fotografia" sem retrato): o texto ocupa a largura toda da abertura */
+@media (min-width: 860px) {
+  .heroi__grelha--texto {
+    grid-template-columns: minmax(0, 780px);
+  }
+}
