@@ -41,7 +41,9 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
     cor: profissao.cor,
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
-    moradaTexto: dados.morada || 'Consultas online',
+    moradaTexto: dados.morada || dados.moradaProfissional || 'Consultas online',
+    // Nos cartões e no cartaz: a morada do consultório ou, só com consultas online, a morada profissional
+    moradaPapel: dados.morada || dados.moradaProfissional || '',
     // Nos cartões e no cartaz, a publicidade em saúde pede o registo na ERS ou, sem ele, o NIF (Regulamento da ERS n.º 1058/2016)
     registoTexto: dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : '',
     hoje: dataPorExtenso(new Date().toISOString()),

@@ -52,6 +52,7 @@ export const RESPOSTAS_INICIAIS = {
   onde: '',
   cidade: '',
   morada: '',
+  moradaProfissional: '',
   paraQuem: [],
   areas: [],
   duracao: '50',
@@ -102,6 +103,7 @@ export function erroDoPasso(passo, r) {
       if (!ONDE.some((opcao) => opcao.valor === r.onde)) return 'Escolhe uma opção.';
       if (r.onde !== 'online' && !texto(r.cidade)) return 'Escreve a cidade do consultório.';
       if (texto(r.cidade).length > 60) return 'A cidade pode ter até 60 caracteres.';
+      if (texto(r.moradaProfissional).length > 200) return 'A morada profissional pode ter até 200 caracteres.';
       return texto(r.morada).length > 200 ? 'A morada pode ter até 200 caracteres.' : '';
     }
     case 'paraQuem':
@@ -194,6 +196,8 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     consultasOnde,
     online: online ? 'sim' : 'nao',
     morada: presencial ? texto(r.morada) || cidade : '',
+    // Só consultas online: a morada onde está estabelecido, que a lei pede e que só aparece no fundo do site
+    moradaProfissional: presencial ? '' : texto(r.moradaProfissional),
     cidade: presencial ? cidade : '',
     vagas: VAGAS.some((opcao) => opcao.valor === r.vagas) ? r.vagas : 'sim',
     rede: r.rede === 'sim' ? 'sim' : 'nao',

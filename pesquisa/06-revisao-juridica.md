@@ -155,10 +155,15 @@ A frase "feito para as regras da profissão" tem agora apoio no que os sites faz
 
 ## Pontos em aberto
 
-1. **Psicólogos só online.** A lei do comércio eletrónico pede o endereço onde o profissional está estabelecido, e o Código Deontológico (5.17) pede um endereço físico para a intervenção à distância. Hoje, quem dá só consultas online fica sem morada no site. **Recomendação:** um campo "morada profissional" (pode ser a do registo na ERS), que só aparece no rodapé, para não levar pacientes a uma casa. Precisa da tua decisão, porque é mais uma pergunta no pedido.
-2. **Psicólogos sem registo próprio na ERS** (só dão consultas numa clínica de outra pessoa). O site mostra o NIF, e é a clínica que tem o registo. Raro no público-alvo: resolve-se caso a caso.
-3. **As outras profissões** de `modelos/site/profissoes.json` (nutrição, fisioterapia e terapia da fala) ainda não têm o estatuto, o código deontológico nem o prazo dos registos. Junta-os antes de vender a estas profissões.
-4. **O registo do Consultório Aberto no Livro de Reclamações Eletrónico,** depois de abrir atividade (fase 2).
+1. **Psicólogos sem registo próprio na ERS** (só dão consultas numa clínica de outra pessoa). O site mostra o NIF, e é a clínica que tem o registo. Raro no público-alvo: resolve-se caso a caso.
+2. **O registo do Consultório Aberto no Livro de Reclamações Eletrónico,** depois de abrir atividade (fase 2).
+3. **A licença de funcionamento** (se algum consultório de psicologia a precisar) e o **prazo das faturas** (10 anos, em regra): confirmar com a ERS e com o contabilista.
+
+**Resolvidos a 29 de outubro de 2026:**
+
+- **Psicólogos só online.** A lei do comércio eletrónico pede o endereço onde o profissional está estabelecido, e o Código Deontológico (5.17) pede um endereço físico para a intervenção à distância. Há agora o campo "morada profissional" (no `/comecar`, no painel e na app do cliente). Só aparece no rodapé do site, nos cartões e no cartaz, nunca nos contactos, para não levar pacientes a uma casa. Sem morada nenhuma, o painel avisa ao publicar.
+- **As outras profissões** (nutrição, fisioterapia e terapia da fala) estão escondidas (`"oculta": true` em `modelos/site/profissoes.json`): não se escolhem no painel, nem na lista de lançamento, e a página principal já não fala delas. Antes de as abrir, junta-lhes o estatuto, o código deontológico e o prazo dos registos de cada ordem.
+- **A referência ao Estatuto.** O Estatuto da Ordem foi aprovado em anexo à Lei n.º 57/2008 e alterado pelas Leis n.º 27/2012, 138/2015 e 72/2023 (a última, de 12 de dezembro de 2023). O rodapé diz agora "Lei n.º 57/2008, na versão atual" ([versão consolidada](https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-75107102), [Lei n.º 72/2023](https://diariodarepublica.pt/dr/detalhe/lei/72-2023-229915928)).
 
 ## Fontes
 

@@ -5,7 +5,7 @@ import {
 import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { enviarEmail } from './email';
-import { configPrincipal, escapar, profissoes } from './modelo';
+import { configPrincipal, escapar, profissoes, profissoesVisiveis } from './modelo';
 
 // A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
 // A inscrição confirma-se por email (só os confirmados recebem o aviso), e no dia do lançamento o painel envia a todos,
@@ -25,15 +25,17 @@ export function preLancamento() {
 export const aindaNaoAbrimos = () =>
   Response.json({ ok: false, erro: 'Ainda não abrimos. Inscreve-te na lista de lançamento, na página principal, e avisamos-te no dia.' }, { status: 409 });
 
-// As profissões do formulário: as dos sites e "outra", para medir a procura antes de abrir cada uma
+// Os nomes das profissões da lista, para o painel (também as escondidas, de quem se inscreveu antes) e "outra"
 export const profissoesDaLista = () => ({ ...Object.fromEntries(Object.entries(profissoes()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
+// As que o formulário oferece: só as visíveis e "outra", que mede a procura das restantes
+const profissoesParaEscolher = () => ({ ...Object.fromEntries(Object.entries(profissoesVisiveis()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
 
 // Valida a inscrição. Devolve { inscricao } ou { erro }.
 export function normalizarInscricao(corpo) {
   const email = String(corpo?.email ?? '').trim().toLowerCase();
   const profissao = String(corpo?.profissao ?? '');
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { erro: 'Escreve o teu email.' };
-  if (!Object.hasOwn(profissoesDaLista(), profissao)) return { erro: 'Escolhe a tua profissão.' };
+  if (!Object.hasOwn(profissoesParaEscolher(), profissao)) return { erro: 'Escolhe a tua profissão.' };
   if (![true, 'sim', 'on'].includes(corpo?.consentimento)) return { erro: 'Para te avisarmos, marca a caixa a aceitar o email do lançamento.' };
   return { inscricao: { email, profissao, origem: limparOrigem(corpo?.origem) || 'direto' } };
 }
@@ -250,7 +252,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       listaLancamentoHtml: '',
     };
   }
-  const opcoes = Object.entries(profissoesDaLista())
+  const opcoes = Object.entries(profissoesParaEscolher())
     .map(([valor, nome]) => `<option value="${escapar(valor)}">${escapar(nome)}</option>`)
     .join('');
   return {

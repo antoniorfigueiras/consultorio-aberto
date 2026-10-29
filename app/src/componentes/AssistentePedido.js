@@ -480,6 +480,25 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                   </div>
                 </div>
               )}
+              {respostas.onde === 'online' && (
+                <div className="campos-extra">
+                  <p className="passo__ajuda">
+                    Mesmo só com consultas online, a lei pede a morada onde estás estabelecido (pode ser a do registo na ERS). Fica só no fundo do site, não nos contactos.
+                  </p>
+                  <div className="acrescentar">
+                    <label htmlFor="r-morada-profissional">
+                      Morada profissional <span className="campo__opcional">(opcional, podes juntar depois)</span>
+                    </label>
+                    <input
+                      id="r-morada-profissional"
+                      type="text"
+                      maxLength={200}
+                      value={respostas.moradaProfissional ?? ''}
+                      onChange={(evento) => mudar('moradaProfissional', evento.target.value)}
+                    />
+                  </div>
+                </div>
+              )}
             </>
           )}
 

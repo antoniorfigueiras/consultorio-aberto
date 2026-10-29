@@ -18,7 +18,8 @@ executar(async () => {
     let html = await texto('/?de=instagram');
     verificar('a página principal mostra a lista de lançamento', html.includes('id="lista"') && html.includes('action="/api/lancamento"') && html.includes('Avisa-me no lançamento'));
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
-    verificar('e as profissões todas, para medir a procura', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
+    verificar('com a psicologia e "outra", para medir a procura', ['Psicologia', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
+    verificar('e sem as profissões escondidas', ['Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => !html.includes(`>${nome}</option>`)) && !html.includes('nutricionistas'));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
     verificar('e o assistente fica para experimentar', html.includes('href="/comecar">Experimenta: vê o teu site a nascer</a>') && !html.includes('Experimentar grátis'));
@@ -63,8 +64,10 @@ executar(async () => {
     // ---------- Pelo fim do /comecar (JSON), e outras profissões ----------
     r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'bruno@exemplo.test', profissao: 'psicologia', origem: 'grupo-fb', consentimento: true }) });
     verificar('o /comecar inscreve em JSON', r.status === 200 && (await r.json()).ok === true);
-    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'carla@exemplo.test', profissao: 'fisioterapia', origem: 'instagram', consentimento: true }) });
-    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'duarte@exemplo.test', profissao: 'nutricao', consentimento: true }) });
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'escondida@exemplo.test', profissao: 'fisioterapia', consentimento: true }) });
+    verificar('uma profissão escondida não se escolhe', r.status === 400);
+    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'carla@exemplo.test', profissao: 'outra', origem: 'instagram', consentimento: true }) });
+    await obter('/api/lancamento', { method: 'POST', ...json({ email: 'duarte@exemplo.test', profissao: 'outra', consentimento: true }) });
     await chegaram(4);
     for (const email of ['bruno@exemplo.test', 'carla@exemplo.test']) {
       await obter(relativo(ligacao(correio.recebidos.find((mensagem) => mensagem.para.includes(email)), '/lancamento/confirmar')));
@@ -77,7 +80,7 @@ executar(async () => {
     const admin = await entrarNoPainel();
     html = await texto('/painel/lancamento', admin);
     verificar('o painel conta os confirmados e os por confirmar', html.includes('3 pessoas confirmadas, 1 por confirmar'));
-    verificar('por profissão', html.includes('Psicologia: 2') && html.includes('Fisioterapia: 1'));
+    verificar('por profissão', html.includes('Psicologia: 2') && html.includes('Outra: 1'));
     verificar('e lembra que ainda está em pré-lançamento', html.includes('ainda estão em pré-lançamento'));
     verificar('a lista de clientes liga à lista de lançamento', (await texto('/painel/', admin)).includes('Lista de lançamento (<!-- -->3<!-- -->)') || (await texto('/painel/', admin)).includes('Lista de lançamento (3)'));
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });

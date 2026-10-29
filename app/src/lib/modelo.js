@@ -39,6 +39,8 @@ export function numeroInternacional(numero) {
 export const linkWhatsapp = (numero, mensagem) => `https://wa.me/${numeroInternacional(numero)}?text=${encodeURIComponent(mensagem)}`;
 
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
+// As que se podem escolher: as "oculta" (nutrição, fisioterapia e terapia da fala) ficam escondidas até abrirmos para elas
+export const profissoesVisiveis = () => Object.fromEntries(Object.entries(profissoes()).filter(([, profissao]) => !profissao.oculta));
 export const configPrincipal = () => JSON.parse(ler('principal/config.json'));
 export const dadosFiscais = () => JSON.parse(ler('fiscal.json'));
 
@@ -241,6 +243,8 @@ function valoresDoSite(cliente, ligacoes) {
     profissao.codigo ? `Regras da profissão: ${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>.` : '',
     dados.ers ? `Registo na Entidade Reguladora da Saúde n.º ${escapar(dados.ers)}.` : '',
     dados.nif ? `NIF ${escapar(dados.nif)}.` : '',
+    // A morada onde está estabelecido: a do consultório ou, só com consultas online, a morada profissional
+    dados.morada || dados.moradaProfissional ? `Morada: ${escapar(dados.morada || dados.moradaProfissional)}.` : '',
   ];
   const identificacaoHtml = `<p class="contentor rodape__identificacao">${identificacao.filter(Boolean).join(' ')}</p>`;
 

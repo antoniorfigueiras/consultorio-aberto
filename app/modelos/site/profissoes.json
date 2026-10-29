@@ -2,7 +2,7 @@
   "psicologia": {
     "nome": "Psicologia",
     "ordem": "Ordem dos Psicólogos Portugueses",
-    "estatuto": "Estatuto da Ordem (Lei n.º 57/2008)",
+    "estatuto": "Estatuto da Ordem (Lei n.º 57/2008, na versão atual)",
     "codigo": "https://www.ordemdospsicologos.pt/pt/cod_deontologico",
     "conservacao": "durante 5 anos depois do fim do acompanhamento, como pede o Código Deontológico da Ordem, e depois destruídos de forma segura",
     "categoriaGoogle": "Psicólogo",
@@ -37,6 +37,7 @@
     ]
   },
   "nutricao": {
+    "oculta": true,
     "nome": "Nutrição",
     "ordem": "Ordem dos Nutricionistas",
     "categoriaGoogle": "Nutricionista",
@@ -45,6 +46,7 @@
     "corTexto": "#3F5520"
   },
   "fisioterapia": {
+    "oculta": true,
     "nome": "Fisioterapia",
     "ordem": "Ordem dos Fisioterapeutas",
     "categoriaGoogle": "Fisioterapeuta",
@@ -53,6 +55,7 @@
     "corTexto": "#20557C"
   },
   "terapia-da-fala": {
+    "oculta": true,
     "nome": "Terapia da fala",
     "ordem": "ACSS",
     "categoriaGoogle": "Terapeuta da fala",

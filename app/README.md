@@ -146,9 +146,9 @@ Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no te
 ## Como funciona
 
 1. **O psicólogo preenche `/comecar`.** Os dados e a fotografia ficam guardados como "Por rever".
-2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço. Se o psicólogo não deu o registo na ERS e o NIF no `/comecar`, pede-os: a lei obriga a mostrá-los no site (ver `pesquisa/06-revisao-juridica.md`). Lembra-lhe também o registo no Livro de Reclamações Eletrónico (livroreclamacoes.pt), que é dele.
+2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço. Se o psicólogo não deu no `/comecar` o registo na ERS, o NIF e (se só dá consultas online) a morada profissional, pede-os: a lei obriga a mostrá-los no site (ver `pesquisa/06-revisao-juridica.md`). Lembra-lhe também o registo no Livro de Reclamações Eletrónico (livroreclamacoes.pt), que é dele.
 3. **Pré-visualizar** mostra o site com a última versão guardada.
-4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Sem o registo na ERS ou o NIF, publica na mesma, mas o painel avisa. Vês o resultado em `/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/<endereço>/` (e o antigo `/sites/<endereço>/`) passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
+4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Sem o registo na ERS, o NIF ou uma morada, publica na mesma, mas o painel avisa. Vês o resultado em `/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/<endereço>/` (e o antigo `/sites/<endereço>/`) passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
 
 Os sites publicados antes da mudança para `/<endereço>/` continuam a abrir pelo endereço antigo. Para atualizar os endereços dentro deles (o QR do cartão de contacto, a pré-visualização dos links), carrega em "Voltar a publicar todos os sites", no painel.
 

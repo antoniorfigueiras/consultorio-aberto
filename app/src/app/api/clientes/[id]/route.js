@@ -27,7 +27,9 @@ export async function PUT(pedido, { params }) {
     erros.slug = 'Já existe outro cliente com este endereço.';
   }
 
-  if (!Object.hasOwn(profissoes(), corpo.profissao)) erros.profissao = 'Escolhe uma profissão.';
+  // As profissões escondidas (profissoes.json, "oculta") não se escolhem, a não ser que o cliente já tenha uma
+  const profissao = Object.hasOwn(profissoes(), corpo.profissao) ? profissoes()[corpo.profissao] : null;
+  if (!profissao || (profissao.oculta && corpo.profissao !== cliente.dados.profissao)) erros.profissao = 'Escolhe uma profissão.';
 
   // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
   if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {

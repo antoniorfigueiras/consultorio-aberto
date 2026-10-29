@@ -32,6 +32,11 @@ export const CAMPOS = {
   horario: { rotulo: 'Horário', lista: true, ajuda: 'Uma linha por período. Por exemplo, Segunda a sexta, das 9h às 20h.' },
   desmarcacao: { rotulo: 'Regra para desmarcar', max: 160, ajuda: 'Aparece nas perguntas frequentes. Por exemplo, Avise com pelo menos 24 horas de antecedência.' },
   morada: { rotulo: 'Morada do consultório', max: 200, ajuda: 'Deixa em branco se só dás consultas online.' },
+  moradaProfissional: {
+    rotulo: 'Morada profissional',
+    max: 200,
+    ajuda: 'Só para quem dá consultas apenas online: a lei pede a morada onde está estabelecido (pode ser a do registo na ERS). Fica só no fundo do site, não nos contactos.',
+  },
   mapa: { rotulo: 'Link do Google Maps', max: 500, tipo: 'url', ajuda: 'Opcional. No Google Maps, carrega em Partilhar e copia o link.' },
   duracao: { rotulo: 'Duração da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 50 minutos.' },
   preco: { rotulo: 'Preço da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 55 €.' },
@@ -86,7 +91,7 @@ export const GRUPOS_PEDIDO = [
   { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'ers', 'nif', 'email', 'telefone', 'whatsapp'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre'] },
 ];
@@ -103,7 +108,7 @@ export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
 ];

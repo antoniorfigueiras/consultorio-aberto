@@ -29,7 +29,10 @@ export default async function PaginaCliente({ params }) {
   const cliente = obterCliente(id);
   if (!cliente) notFound();
 
-  const opcoes = Object.entries(profissoes()).map(([valor, profissao]) => ({ valor, nome: profissao.nome }));
+  // As profissões escondidas não se escolhem, a não ser que o cliente já tenha uma
+  const opcoes = Object.entries(profissoes())
+    .filter(([valor, profissao]) => !profissao.oculta || valor === cliente.dados.profissao)
+    .map(([valor, profissao]) => ({ valor, nome: profissao.nome }));
   const exemplo = cliente.estado === 'exemplo';
   const pagamentos = pagamentosDoCliente(cliente.id);
   const { preco, anuidade } = configPrincipal();
