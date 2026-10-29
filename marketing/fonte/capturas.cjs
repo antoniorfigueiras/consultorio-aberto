@@ -154,9 +154,20 @@ async function capturarProduto(pasta) {
       guardar(nome, await navegador.capturar({ largura: 390, altura }));
     };
 
-    // O site da Inês, com vagas
+    // A página principal depois de abrir (para as stories do dia do lançamento)
+    await navegador.abrir(`${a.BASE}/`, TELEMOVEL);
+    guardar('principal-aberto', await navegador.capturar());
+
+    // O site da Inês, com vagas, e os horários livres, como se veem ao deslizar até eles
     await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
     guardar('site', await navegador.capturar());
+    await navegador.avaliar(`(() => {
+      const titulo = [...document.querySelectorAll('h2')].find((h2) => h2.textContent.includes('Horários livres'));
+      window.scrollTo(0, titulo.closest('section').getBoundingClientRect().top + scrollY - 60);
+      return true;
+    })()`);
+    await esperar(300);
+    guardar('site-horarios', await navegador.capturar());
     await paginaInteira('site-inteiro', `/${slug}/`, 3600);
     await navegador.abrir(`${a.BASE}/${slug}/`, COMPUTADOR);
     guardar('site-computador', await navegador.capturar());
@@ -185,6 +196,13 @@ async function capturarProduto(pasta) {
     guardar('rede', await navegador.capturar());
     await navegador.abrir(`${a.BASE}/psicologos/braga`, TELEMOVEL);
     guardar('diretorio', await navegador.capturar());
+
+    // As vagas outra vez abertas, e um aviso de férias no topo do site
+    const aviso = 'Estou de férias até dia 3. Respondo às mensagens a partir de dia 4, por ordem de chegada.';
+    await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', aviso: { texto: aviso, ate: a.diaLisboa(5) } }, cliente) });
+    for (let i = 0; i < 60 && !(await a.texto(`/${slug}/`)).includes('Estou de férias'); i++) await esperar(250);
+    await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
+    guardar('site-aviso', await navegador.capturar());
 
     // O assistente: em cada estado, as respostas até aí (o assistente guarda-as no browser) e o passo certo
     await navegador.abrir(`${a.BASE}/comecar`, ASSISTENTE);
@@ -257,6 +275,26 @@ async function capturarProduto(pasta) {
     // As contas do ano, sem a nota do fim
     await navegador.avaliar(`document.querySelector('.contas__nota').style.display = 'none', true`);
     guardar('calculadora-contas', await navegador.capturar(await posicaoDe(navegador, 'section[aria-labelledby="t-contas"]')));
+
+    // As ferramentas grátis e um guia
+    await navegador.abrir(`${a.BASE}/consentimento-informado`, TELEMOVEL);
+    guardar('consentimento', await navegador.capturar());
+    await navegador.abrir(`${a.BASE}/guias/quanto-cobrar-por-consulta-de-psicologia`, TELEMOVEL);
+    guardar('guia', await navegador.capturar());
+
+    // A página de quem confirmou a inscrição: o lugar na fila (com 36 pessoas inventadas à frente) e a ligação para convidar
+    const baseDaLista = a.abrirBaseDeDados(app);
+    try {
+      const inserir = baseDaLista.bd.prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, confirmado_em, email_base) VALUES (?, ?, ?, ?, ?, ?, ?)');
+      const agora = new Date().toISOString();
+      for (let n = 1; n <= 37; n++) inserir.run(`pessoa${n}@example.com`, 'psicologia', 'instagram', `token-${n}`, agora, agora, `pessoa${n}@example.com`);
+    } finally {
+      baseDaLista.fechar();
+    }
+    await navegador.abrir(`${a.BASE}/lancamento/confirmar?t=token-37`, TELEMOVEL);
+    // Na imagem, o endereço público em vez do da app de testes
+    await navegador.avaliar(`(() => { const campo = document.querySelector('.fila__ligacao'); campo.value = campo.value.replace(/^https?:\\/\\/[^/]+/, 'consultorioaberto.pt'); return true; })()`);
+    guardar('confirmar-fila', await navegador.capturar());
 
     fs.writeFileSync(path.join(pasta, 'posicoes.json'), JSON.stringify(posicoes, null, 2));
     return posicoes;

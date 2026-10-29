@@ -5,12 +5,12 @@ O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lan
 | Pasta ou ficheiro | O que tem |
 |---|---|
 | [posts/](posts/) | As 12 publicações (8 semanas): os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
-| [stories/](stories/) | As 6 stories (1080 × 1920): as imagens e o vídeo da story 4 |
+| [stories/](stories/) | As 26 stories (1080 × 1920), para 3 ou 4 dias por semana: as imagens e o vídeo da story 4 |
 | [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
-| [stories.md](stories.md) | O autocolante a pôr em cada story |
+| [stories.md](stories.md) | O calendário das stories, semana a semana, e o autocolante a pôr em cada uma |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |
 | [identidade.md](identidade.md) | A identidade gráfica: cores, letras, logótipo, tamanhos e tom de voz, para peças novas |
-| [imagens/](imagens/) | A fotografia de perfil do Instagram e os logótipos em PNG |
+| [imagens/](imagens/) | A fotografia de perfil (`perfil-instagram.png`, para o Instagram e o Facebook), a capa da página de Facebook (`capa-facebook.png`) e os logótipos em PNG |
 | [fonte/](fonte/) | O programa que gera as imagens e os vídeos, e as fotografias (com os créditos em [fonte/fotografias/CREDITOS.md](fonte/fotografias/CREDITOS.md)) |
 
 As capturas de ecrã são da app a sério, com uma psicóloga inventada (Inês Exemplo, como o site de exemplo) e números de exemplo. Nada é de uma pessoa real. As fotografias são do Pexels, de uso livre também em publicidade, e nenhuma mostra caras.

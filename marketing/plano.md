@@ -72,14 +72,14 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 | Semana | Publicações | Stories | O resto |
 |---|---|---|---|
 | 0, antes de divulgar | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página no ar com a lista (fase 1 do README). |
-| 1 | Post 3 (vídeo: o site a nascer) | Stories 1 e 2 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
-| 2 | Post 4 (agenda cheia) | Story 3 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
-| 3 | Post 5 (Google Maps) | Stories 4 e 5 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| 4 | Posts 7 e 8 (plataformas; a primeira página) | Repetir os formatos das stories 1 a 3 com outro tema | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
-| 5 | Posts 9 e 10 (sem jargão; fotografias) | Stories com as perguntas que recebeste | As primeiras stories das parcerias |
-| 6 | Posts 11 e 12 (consulta online; mito ou verdade) | Uma story a pedir aos inscritos para partilharem a sua ligação | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | O anúncio da data (o post 1, com a data) | Story 6 (contagem decrescente) | Preparar o lançamento (fase 2 do README) |
-| 8 | No dia: uma publicação "Já abrimos" | "Já abrimos", com a ligação | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
+| 1 | Post 3 (vídeo: o site a nascer) | Stories 1, 2, 7 e 8 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
+| 2 | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
+| 3 | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
+| 4 | Posts 7 e 8 (plataformas; a primeira página) | Stories 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 5 | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
+| 6 | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | Preparar o lançamento (fase 2 do README) |
+| 8 | No dia: uma publicação "Já abrimos" | Stories 24 e 25 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 
 ## Mais ideias, para depois
 

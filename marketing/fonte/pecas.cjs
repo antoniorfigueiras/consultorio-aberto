@@ -190,8 +190,20 @@ function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = ''
 const telemovelEmBaixo = (captura, { largura = 470, y = 640, x } = {}) => telemovel({ captura, largura, x: x ?? Math.round((1080 - largura) / 2), y });
 
 // Um telemóvel numa story, que se desvanece em baixo para deixar lugar ao autocolante
-const telemovelNaStory = (captura, { largura = 500, y = 700, altura = 760 } = {}) =>
-  `<div class="desvanecer" style="left:0;top:${y - 60}px;width:1080px;height:${altura + 60}px">${telemovel({ captura, largura, x: Math.round((1080 - largura) / 2), y: 60 })}</div>`;
+const telemovelNaStory = (captura, { largura = 500, y = 700, altura = 760, alturaCss = 844 } = {}) =>
+  `<div class="desvanecer" style="left:0;top:${y - 60}px;width:1080px;height:${altura + 60}px">${telemovel({ captura, largura, x: Math.round((1080 - largura) / 2), y: 60, alturaCss })}</div>`;
+
+// Numa story: o consentimento e o contrato em leque, a desvanecer em baixo
+const papeisNaStory = (y = 860) =>
+  `<div class="desvanecer" style="left:0;top:${y}px;width:1080px;height:700px">${papel({ captura: 'papel-consentimento', largura: 460, x: 90, y: 70, rodar: -6 })}${papel({ captura: 'papel-contrato', largura: 460, x: 500, y: 30, rodar: 5, z: 2 })}</div>`;
+
+// Numa story: o cartaz com o código QR e um cartão por cima (a tapar parte do código, que leva a um domínio inventado)
+const cartoesNaStory = (y = 840) =>
+  `<div class="desvanecer" style="left:0;top:${y}px;width:1080px;height:720px">${papel({ captura: 'papel-cartaz-qr', largura: 470, x: 160, y: 40, rodar: -5 })}${papel({ captura: 'papel-cartao', largura: 540, x: 300, y: 350, rodar: 4, z: 2 })}</div>`;
+
+// A cédula como aparece no site
+const cartaoDaCedula = () =>
+  `<div class="cedula-cartao"><span class="lista__icone">${ICONE.certo}</span><p><small>Cédula profissional</small>Ordem dos Psicólogos Portugueses n.º 00000</p></div>`;
 
 // IRS Jovem: a parte isenta em cada um dos 10 anos
 function graficoIrsJovem() {
@@ -699,7 +711,131 @@ const STORIES = [
     ficheiro: '6-contagem-decrescente',
     html: story({ etiqueta: 'Contagem decrescente', titulo: 'Falta *pouco*.', texto: 'Ativa o lembrete e o Instagram avisa-te no dia.', tamanho: 150, foto: 'sala-branca', foco: 'center' }),
   },
+
+  // ---------- Mais stories, para os dias entre as publicações (o calendário está em stories.md) ----------
+  { ficheiro: '7-isto-ou-aquilo', html: story({ fundo: 'papel', etiqueta: 'Isto ou aquilo', titulo: 'Os teus pacientes marcam por *WhatsApp* ou por telefone?', tamanho: 104 }) },
+  {
+    ficheiro: '8-rede-de-colegas',
+    html: story({
+      fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Agenda cheia? O site sugere *colegas*.', tamanho: 104,
+      texto: 'Colegas da rede, com vagas. Ninguém paga nem recebe por isso.',
+      visual: telemovelNaStory('rede', { y: 900, altura: 600, largura: 480 }),
+    }),
+  },
+  { ficheiro: '9-quiz-irs-jovem', html: story({ fundo: 'pinho', etiqueta: 'Quiz', titulo: 'Até que idade há *IRS Jovem*?', tamanho: 130 }) },
+  {
+    ficheiro: '10-consentimento-gratis',
+    html: story({
+      fundo: 'linho', etiqueta: 'Grátis', titulo: 'O teu consentimento informado, *em 1 minuto*.', tamanho: 100,
+      texto: 'Escreves os teus dados e sai pronto a imprimir. Não guardamos nada.',
+      visual: telemovelNaStory('consentimento', { y: 960, altura: 560, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '11-horarios-livres',
+    html: story({
+      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Tens uma hora livre? *Mostra-a*.', tamanho: 104,
+      texto: 'O paciente toca na hora e pede-a por WhatsApp. As que já passaram saem sozinhas.',
+      visual: telemovelNaStory('site-horarios', { y: 960, altura: 560, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '12-papeis-do-consultorio',
+    html: story({
+      fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Os papéis, já *preenchidos*.', tamanho: 112,
+      texto: 'Consentimento, contrato e aviso de privacidade, com os teus dados.',
+      visual: papeisNaStory(),
+    }),
+  },
+  { ficheiro: '13-pergunta-primeira-consulta', html: story({ fundo: 'pinho', etiqueta: 'Caixa de perguntas', titulo: 'O que te perguntam *sempre* antes da primeira consulta?', tamanho: 104 }) },
+  {
+    ficheiro: '14-diretorio',
+    html: story({
+      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Os pacientes procuram por *cidade*.', tamanho: 112,
+      texto: 'No diretório de psicólogos, apareces com as tuas áreas e as tuas vagas.',
+      visual: telemovelNaStory('diretorio', { y: 960, altura: 560, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '15-dica-cedula',
+    html: story({
+      fundo: 'linho', etiqueta: 'Dica rápida', titulo: 'Põe a tua *cédula* à vista.', tamanho: 116,
+      texto: 'No site, junto ao nome da Ordem. Quem procura ajuda quer saber que és mesmo psicólogo.',
+      visual: cartaoDaCedula(),
+    }),
+  },
+  { ficheiro: '16-manter-o-site-em-dia', html: story({ fundo: 'pinho', etiqueta: 'Diz-nos', titulo: 'Quanto te custa manter o site *em dia*?', tamanho: 116 }) },
+  {
+    ficheiro: '17-aviso-de-ferias',
+    html: story({
+      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Vais de férias? O site *avisa*.', tamanho: 112,
+      texto: 'O aviso aparece no topo do site nos dias que escolheres, e desaparece sozinho.',
+      visual: telemovelNaStory('site-aviso', { y: 960, altura: 560, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '18-guia-quanto-cobrar',
+    html: story({
+      fundo: 'linho', etiqueta: 'Guia novo', titulo: 'Quanto cobrar por *consulta*?', tamanho: 116,
+      texto: 'A Segurança Social, o IRS, o IRS Jovem e as contas, num guia.',
+      visual: telemovelNaStory('guia', { y: 920, altura: 600, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '19-passa-a-frente',
+    html: story({
+      fundo: 'papel', etiqueta: 'Lista de lançamento', titulo: 'Já estás na lista? *Passa à frente*.', tamanho: 104,
+      texto: 'Por cada colega que entra pela tua ligação, sobes 10 lugares.',
+      visual: telemovelNaStory('confirmar-fila', { y: 920, altura: 600, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '20-cartoes-e-cartaz',
+    html: story({
+      fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Cartões e um cartaz com *código QR*.', tamanho: 104,
+      texto: 'Prontos a imprimir, com o endereço do teu site.',
+      visual: cartoesNaStory(),
+    }),
+  },
+  {
+    ficheiro: '21-resumo-de-segunda',
+    html: story({
+      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'À segunda-feira, o *resumo*.', tamanho: 116,
+      texto: 'Quantas pessoas viram o teu site e quantas te contactaram, na semana.',
+      visual: telemovelNaStory('app', { y: 920, altura: 600, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '22-o-que-vais-encontrar',
+    html: story({
+      fundo: 'linho', etiqueta: 'Falta pouco', titulo: 'O que vais encontrar *no dia*.', tamanho: 116,
+      visual: lista(['O teu site, pronto em 48 horas', 'As vagas no telemóvel, num toque', 'Os papéis do consultório, preenchidos'], { topo: 64 }),
+    }),
+  },
+  { ficheiro: '23-duvidas', html: story({ fundo: 'pinho', etiqueta: 'Caixa de perguntas', titulo: 'Dúvidas antes de *abrirmos*?', texto: 'Pergunta aqui. Respondemos a todas nas próximas stories.', tamanho: 130 }) },
+  {
+    ficheiro: '24-ja-abrimos',
+    html: story({ etiqueta: 'Lançamento', titulo: 'Já *abrimos*.', texto: 'Responde a umas perguntas e vê o teu site a nascer. Em 48 horas, está no ar.', tamanho: 170, foto: 'sala-de-consulta', foco: 'center 60%' }),
+  },
+  {
+    ficheiro: '25-ve-o-teu-site-a-nascer',
+    html: story({
+      fundo: 'papel', etiqueta: 'Já abrimos', titulo: 'O teu site, *a nascer*.', tamanho: 124,
+      texto: 'Cada resposta muda o site, ao vivo. Experimenta.',
+      visual: telemovelNaStory('comecar-10-site', { y: 880, altura: 640, largura: 480, alturaCss: 872 }),
+    }),
+  },
 ];
+
+// A capa da página de Facebook (1640 × 856): o essencial fica na faixa do meio, que o Facebook mostra no computador e no telemóvel
+const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
+  ${anelGrande({ x: 1240, y: -150, largura: 560 })}
+  <div class="facebook__meio">
+    ${logotipo({ escuro: true, largura: 500 })}
+    <p class="titulo facebook__frase">${realcar('Sites para psicólogos, prontos em *48 horas*.', { traco: false })}</p>
+    <p class="facebook__nota">Abrimos em breve · consultorioaberto.pt</p>
+  </div>
+</div>`;
 
 // A capa do vídeo (publicação 3)
 const CAPA_DO_VIDEO = `<div class="peca peca--pinho story capa-video">
@@ -850,6 +986,12 @@ ul { list-style: none; }
 .lista__item--nao { background: transparent; color: #4D5A54; }
 .lista__item--nao .lista__icone { background: #ECEAE6; color: #4A4E59; }
 
+.cedula-cartao { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; margin-top: 80px; padding: 36px 40px; border-radius: 32px; background: #fff; border: 1px solid #E5DFD4; font-size: 38px; font-weight: 600; line-height: 1.3; }
+.cedula-cartao small { display: block; margin-bottom: 6px; font-size: 26px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4D5A54; }
+.facebook { padding: 0; align-items: center; justify-content: center; text-align: center; }
+.facebook__meio { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.facebook__frase { font-size: 88px; }
+.facebook__nota { font-size: 30px; font-weight: 600; color: rgba(250, 247, 242, 0.75); }
 .citacao { position: relative; z-index: 2; margin-top: 56px; padding: 44px 50px; border-radius: 32px; font-size: 42px; line-height: 1.42; }
 .citacao--antes { background: #ECEAE6; color: #4A4E59; }
 .citacao--depois { background: #DCE6D5; color: #14352D; font-weight: 500; }
@@ -942,6 +1084,7 @@ function todasAsPecas() {
     slides.forEach((slide, i) => pecas.push({ id: `${pasta}-${i + 1}`, ...POST, destino: `posts/${pasta}/${i + 1}.png`, html: slide(i + 1, slides.length) }));
   }
   pecas.push({ id: 'capa-do-video', ...STORY, destino: 'posts/3-um-site-em-3-minutos/capa.png', html: CAPA_DO_VIDEO });
+  pecas.push({ id: 'capa-facebook', largura: 1640, altura: 856, destino: 'imagens/capa-facebook.png', html: CAPA_FACEBOOK });
   for (const { ficheiro, html } of STORIES) pecas.push({ id: ficheiro, ...STORY, destino: `stories/${ficheiro}.png`, html });
   for (const [id, camada] of Object.entries(camadasDosVideos())) pecas.push({ id, transparente: false, destino: null, ...camada });
   return pecas;

@@ -210,6 +210,22 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 Tudo o que ficou por fazer, em duas fases. Para recolher emails pelo Instagram, a página tem de estar no ar antes do lançamento (fase 1); as Finanças e o resto ficam para o dia do lançamento (fase 2). Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
 
+### Quanto custa
+
+Valores aproximados: confirma o preço de cada coisa na altura de comprar.
+
+| Quando | O quê | Custo |
+|---|---|---|
+| Fase 1 | Domínio `consultorioaberto.pt` | 15 a 25 € por ano |
+| Fase 1 | Servidor na União Europeia, com as cópias de segurança do fornecedor | 5 a 8 € por mês |
+| Fase 1 | Serviço de envio de emails (Brevo ou Mailjet) | 0 €, no plano grátis |
+| Fase 1 | Caixa `ola@consultorioaberto.pt` | 0 a 5 € por mês (o reencaminhamento para o teu email é muitas vezes grátis) |
+| Fase 1, opcional | Cópias fora do servidor ("Cópias de segurança", em `producao/LEIA-ME.md`) | uns 4 € por mês |
+| Fase 2 | Abrir atividade nas Finanças | 0 € |
+| Mais tarde, opcional | Registo da marca no INPI | pouco mais de 100 € por classe |
+
+Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 €) paga mais de um ano de servidor. De cada pagamento, guarda um quarto para o IRS do ano seguinte (soma-se ao salário), até falares com um contabilista. A Segurança Social é isenta nos primeiros 12 meses, e o IVA até 15 000 € por ano (artigo 53.º). O domínio de cada cliente é pago pelo próprio cliente, ao registador (está nos termos).
+
 ### Fase 1: pôr a página no ar com a lista de lançamento
 
 Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
@@ -236,13 +252,24 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
   - 149 € de entrada e 99 € por ano, finais (com o IVA incluído, se um dia for devido);
   - fundadores a 99 € e 79 € por ano (combina-se no painel, em cada cliente);
   - 20 € de desconto por convite (`descontoConvite`).
-- [ ] Decidir se tiras os avisos "Rascunho" e "Modelo por rever":
+- [ ] Uma semana antes de abrir, pedir ao Claude a revisão final dos textos legais, com a lei e as orientações em vigor nesse dia: os termos, o acordo de dados, o aviso de privacidade e os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos). Não há jurista: a decisão foi tua, e o Claude não é advogado (ver "Os textos legais, sem jurista", abaixo).
+- [ ] Depois da revisão, decidir se tiras os avisos "Rascunho" e "Modelo por rever":
   - termos e acordo de dados: `termosRevistos` em `modelos/principal/config.json`;
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
 
-  Foram revistos ponto a ponto contra o RGPD e a lei portuguesa, mas não por um jurista. Os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos) são os que mais justificam um. O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo.
+  O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo.
 - [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista, e abrem-se o `/comecar`, os pedidos e o diretório.
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
+
+### Os textos legais, sem jurista
+
+Os textos foram escritos e revistos ponto a ponto contra o RGPD, a Lei 58/2019, o Decreto-Lei 7/2004 e o Código Deontológico da Ordem dos Psicólogos, mas não por um advogado. O que te protege:
+
+- **Os termos dizem que os documentos são modelos**, que não são aconselhamento jurídico e que o psicólogo os revê e adapta antes de usar. E limitam a tua responsabilidade ao que o cliente pagou em 12 meses (salvo dolo ou culpa grave).
+- **Quem usa os documentos com os pacientes é o psicólogo**, que é o responsável pelos dados deles. O teu papel é o de subcontratante, só nas estatísticas dos sites (o acordo de dados).
+- **Antes de abrir, a revisão final** (na fase 2) apanha o que mudar na lei até lá.
+
+O risco que fica é pequeno, mas existe: um erro num documento pode trazer uma queixa ou um diferendo com um cliente, e um erro no teu aviso de privacidade pode trazer uma queixa à CNPD. Se um dia faturares mais, ou um cliente reclamar, uma consulta de uma hora com um advogado, só para os documentos dos pacientes, é o passo seguinte.
 
 ### No primeiro perfil do Google Maps
 

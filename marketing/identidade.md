@@ -51,7 +51,8 @@ Em [imagens/](imagens/), prontos a carregar no Canva:
 | `logotipo-para-fundo-escuro.png` | Sobre pinho |
 | `simbolo-para-fundo-claro.png` | O símbolo sozinho, para cantos e marcas pequenas, em fundos claros |
 | `simbolo-para-fundo-escuro.png` | O mesmo, para fundos escuros |
-| `perfil-instagram.png` | A fotografia de perfil do Instagram (1080 × 1080) |
+| `perfil-instagram.png` | A fotografia de perfil do Instagram e do Facebook (1080 × 1080; os dois cortam-na em círculo) |
+| `capa-facebook.png` | A capa da página de Facebook (1640 × 856, com o essencial na faixa do meio) |
 
 Os originais, em SVG, estão em `app/modelos/partilhado/marca/`. O Canva também os aceita.
 
