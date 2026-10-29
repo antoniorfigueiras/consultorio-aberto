@@ -1,0 +1,128 @@
+# Plano de marketing: pré-lançamento no Instagram
+
+## Objetivo
+
+**100 a 150 psicólogos confirmados na lista de lançamento, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim).
+
+Para lá chegar, são uns 15 inscritos confirmados por semana.
+
+## A quem falamos
+
+Psicólogos em Portugal com consultório privado, ou a abri-lo:
+
+- **Quem está a começar.** Em 2025, 1530 psicólogos começaram o estágio profissional, o número mais alto dos últimos cinco anos. Muitos vão abrir consultório nos próximos anos.
+- **Quem tem consultório e não tem site,** ou tem um que não consegue mudar.
+- **Quem depende de plataformas** (como a Doctoralia) e queria ter um sítio só seu.
+
+O que os preocupa:
+
+- ter pacientes sem depender de plataformas;
+- não saber quanto cobrar;
+- a burocracia: o RGPD, o consentimento informado, as faturas;
+- a agenda: dizer que não tem vagas, a lista de espera;
+- aparecer no Google Maps;
+- não ter tempo nem jeito para fazer um site.
+
+## A mensagem
+
+- **A frase principal:** O teu consultório, aberto na internet.
+- **Numa linha:** Um site para psicólogos, pronto em 48 horas, com as vagas sempre certas e feito para as regras da profissão.
+- **O que mostrar, sempre com provas:**
+  1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em 48 horas.
+  2. Muda-se no telemóvel: as vagas num toque.
+  3. Está dentro das regras: a cédula à vista, o aviso de privacidade, sem cookies.
+  4. Ajuda a ser encontrado: o Google Maps, o diretório e a rede de colegas.
+- **O pedido, no fim de cada publicação:** "Abrimos em breve. Entra na lista: ligação na bio."
+- **O que não dizer:**
+  - Não prometas pacientes nem lugares no topo do Google. A página principal também não promete.
+  - Nada de testemunhos de pacientes. Os testemunhos são de psicólogos, sobre o serviço.
+  - O preço de fundador combina-se em privado, nas mensagens. Em público, só o preço de lançamento.
+
+## O perfil
+
+- **Nome de utilizador:** @consultorioaberto (ou o mais parecido que estiver livre).
+- **Nome** (aparece nas pesquisas do Instagram, por isso leva a palavra que as pessoas procuram): Consultório Aberto · Sites para psicólogos
+- **Fotografia:** `imagens/perfil-instagram.png`.
+- **Bio** (até 150 caracteres):
+
+  > Sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas sempre certas. Abrimos em breve: entra na lista 👇
+
+- **Ligações na bio** (o Instagram deixa pôr até 5):
+  1. "Entra na lista": `https://consultorioaberto.pt/?de=instagram`
+  2. "Calculadora: quanto cobrar": `https://consultorioaberto.pt/quanto-cobrar?de=instagram`
+- **Destaques:** "Lista" (com a story 6), "O que inclui" (as stories do produto) e "Perguntas" (as respostas à caixa de perguntas).
+- **Conta profissional** (de Criador ou de Empresa), para teres as estatísticas de cada publicação.
+
+## Ligações para medir
+
+Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vêm os pedidos", vês por cada uma as visitas e os inscritos confirmados. O painel também monta as ligações por ti, em "Ligações para as tuas campanhas".
+
+| Onde | Ligação |
+|---|---|
+| Bio | `consultorioaberto.pt/?de=instagram` |
+| Autocolante de ligação nas stories | `consultorioaberto.pt/?de=instagram-stories` |
+| Cada parceria | `consultorioaberto.pt/?de=parceria-joana` (com o nome da pessoa) |
+| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` (com o nome do grupo) |
+
+## Calendário de 8 semanas
+
+Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do dia) e **stories em 3 ou 4 dias por semana**. Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
+
+| Semana | Publicações | Stories | O resto |
+|---|---|---|---|
+| 0, antes de divulgar | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página no ar com a lista (fase 1 do README). |
+| 1 | Post 3 (vídeo: o site a nascer) | Stories 1 e 2 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
+| 2 | Post 4 (agenda cheia) | Story 3 | Partilhar a calculadora em 2 ou 3 grupos de psicólogos no Facebook |
+| 3 | Post 5 (Google Maps) | Stories 4 e 5 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
+| 4 | 2 ideias da lista abaixo | Repetir os formatos das stories 1 a 3 com outro tema | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 5 | 2 ideias | Stories com as perguntas que recebeste | As primeiras stories das parcerias |
+| 6 | 2 ideias | | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | O anúncio da data (o post 1, com a data) | Story 6 (contagem decrescente) | Preparar o lançamento (fase 2 do README) |
+| 8 | No dia: uma publicação "Já abrimos" | "Já abrimos", com a ligação | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
+
+## Mais ideias de publicações (semanas 4 a 6)
+
+1. IRS Jovem explicado para psicólogos (até aos 35 anos)
+2. Doctoralia ou site próprio? Podes ter os dois
+3. O que dizer na primeira página do teu site, em 5 pontos
+4. A tua apresentação sem jargão: um antes e depois
+5. Fotografia profissional com o telemóvel: 5 dicas
+6. A primeira consulta online: a lista do que preparar
+7. Como dizer que não tens vagas sem perder o paciente
+8. Bastidores: porque criámos o Consultório Aberto
+9. Mito ou verdade: "um site é caro e dá trabalho"
+10. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
+
+## Parcerias sem reuniões
+
+Tudo por mensagem direta. Quem procurar:
+
+- psicólogos portugueses com 2 000 a 20 000 seguidores: chegam a colegas e costumam responder;
+- núcleos e associações de estudantes de psicologia;
+- espaços que alugam consultórios à hora: têm dezenas de psicólogos independentes.
+
+Mensagem modelo (troca o que está entre parênteses retos):
+
+> Olá, [nome]! Sou o [o teu nome], do Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostava de te oferecer [a tua oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
+
+Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
+
+## Como medir (15 minutos por semana)
+
+- **No painel:** "Lista de lançamento" (os confirmados, por profissão) e "De onde vêm os pedidos" (as visitas e os inscritos, por ligação).
+- **No Instagram:** o alcance, os guardados, as partilhas e os toques nas ligações de cada publicação. Os guardados e as partilhas dizem-te o que foi útil.
+- **A regra:** repete o que traz inscritos, troca o que não traz.
+
+## Quando lançar
+
+- **A meta:** 100 a 150 psicólogos confirmados. Conta só os confirmados e só os de Psicologia (o painel mostra os dois).
+- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que 5 a 15% passem a clientes. Com 100 a 150 confirmados, dá entre 5 e 20 clientes, à volta dos 10 fundadores. Chega para validar e cabe no que consegues entregar em 48 horas cada.
+- **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
+- **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas as 48 horas.
+- **Quando chegares à meta:** marca a data uma a duas semanas antes, com a contagem decrescente nas stories.
+
+## Cuidados
+
+- **Responde no próprio dia** aos comentários e às mensagens: no Instagram, a rapidez conta.
+- **Emails só para quem está na lista.** A lei pede autorização para enviar publicidade por email a pessoas.
+- **Nada de dados reais nos vídeos e capturas:** usa nomes inventados e o site de exemplo.
