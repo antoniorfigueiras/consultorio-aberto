@@ -1,6 +1,6 @@
 # Legal, fiscal e técnico
 
-Notas da pesquisa. Não substituem um contabilista nem um advogado.
+Notas da pesquisa. Não substituem um contabilista nem um advogado. A revisão jurídica antes de abrir (publicidade em saúde, comércio eletrónico, livro de reclamações e Código Deontológico de 2024) está em `06-revisao-juridica.md`.
 
 ## Fiscal (trabalhador independente, a acumular com o emprego)
 
@@ -13,7 +13,7 @@ Notas da pesquisa. Não substituem um contabilista nem um advogado.
 
 ## Contrato de trabalho
 
-- O código que fazes para a GoldPet pertence à empresa. Não o reutilizes.
+- O código que fazes no emprego pertence à empresa. Não o reutilizes aqui: tudo neste projeto é teu (o código, as contas, o email e o equipamento).
 - Lê o contrato antes de começar, para ver se tem cláusula de exclusividade ou de não concorrência.
 
 ## RGPD

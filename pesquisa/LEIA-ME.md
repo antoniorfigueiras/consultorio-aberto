@@ -23,7 +23,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | Preço a testar | 149–199€ de entrada + 99€ por ano (decidido a 27/10/2026; antes era 9€ por mês) |
 | Pagamento | A entrada só se paga depois de o cliente aprovar o site |
 | Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |
-| Alterações | O cliente muda o site sozinho na app. O nome, o título e a cédula passam por nós. 2 alterações por ano feitas por nós, para quem preferir |
+| Alterações | O cliente muda o site sozinho na app. O nome, o título, a cédula, o registo na ERS e o NIF passam por nós. 2 alterações por ano feitas por nós, para quem preferir |
 | Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal |
 | Produto seguinte | PsicoMétrica, na versão tranquila |
 
@@ -36,6 +36,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `03-psicometrica.md` | O plano original da PsicoMétrica, os problemas e a versão tranquila |
 | `04-legal-fiscal-e-tecnico.md` | IVA, Segurança Social, IRS, RGPD, dispositivos médicos, licenças, alojamento e pagamentos |
 | `05-fontes.md` | Todas as ligações usadas na pesquisa |
+| `06-revisao-juridica.md` | A revisão jurídica antes de abrir: publicidade em saúde (ERS), comércio eletrónico, livro de reclamações e Código Deontológico de 2024, com as fontes e o que mudou na app |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca |
 
 O código da aplicação fica na pasta `../app`.

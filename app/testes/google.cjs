@@ -65,7 +65,7 @@ executar(async () => {
     // ---------- Termos do serviço e acordo de dados ----------
     html = await texto('/termos');
     verificar('os termos do serviço abrem, com os preços', html.includes('<h1>Termos do serviço</h1>') && html.includes('A entrada custa 149 €') && html.includes('99 € por ano'));
-    verificar('marcados como rascunho até o jurista os rever', html.includes('class="aviso-rascunho"'));
+    verificar('marcados como rascunho até à revisão final', html.includes('class="aviso-rascunho"'));
     verificar('e ligam ao acordo de dados e à privacidade', html.includes('href="/acordo-dados"') && html.includes('href="/privacidade"'));
     html = await texto('/acordo-dados');
     verificar('o acordo de tratamento de dados abre', html.includes('<h1>Acordo de tratamento de dados</h1>') && html.includes('artigo 28.º') && html.includes('class="aviso-rascunho"'));

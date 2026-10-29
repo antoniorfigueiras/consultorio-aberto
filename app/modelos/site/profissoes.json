@@ -2,6 +2,9 @@
   "psicologia": {
     "nome": "Psicologia",
     "ordem": "Ordem dos Psicólogos Portugueses",
+    "estatuto": "Estatuto da Ordem (Lei n.º 57/2008)",
+    "codigo": "https://www.ordemdospsicologos.pt/pt/cod_deontologico",
+    "conservacao": "durante 5 anos depois do fim do acompanhamento, como pede o Código Deontológico da Ordem, e depois destruídos de forma segura",
     "categoriaGoogle": "Psicólogo",
     "cor": "#6E5BA8",
     "corClara": "#ECE7F5",

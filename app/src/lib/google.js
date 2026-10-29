@@ -45,6 +45,8 @@ export function descricaoParaOGoogle(dados) {
   const frases = [
     apresentacao,
     dados.cedula && profissao ? `${dados.titulo}, com a cédula profissional n.º ${dados.cedula} da ${profissao.ordem}.` : '',
+    // O perfil do Google também é publicidade em saúde: leva o registo na ERS (Regulamento da ERS n.º 1058/2016)
+    dados.ers ? `Registo na ERS n.º ${dados.ers}.` : '',
     dados.areas?.length && !dados.areas.every(falaDe) ? `Áreas: ${dados.areas.join(', ')}.` : '',
     falaDe('consulta') ? '' : dados.consultasOnde,
   ]

@@ -27,7 +27,7 @@ export default async function MeuSite() {
         <h1 className="titulo-pagina">O meu site</h1>
         <p className="intro">Muda o que quiseres. Quando guardas, o teu site atualiza-se sozinho.</p>
         <p className="campo__ajuda meu-site__nota">
-          O nome, o título e a cédula mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
+          O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
         </p>
         <EditarSite dados={dados} fotografia={fotografia} publicado={cliente.estado === 'publicado'} />
       </main>

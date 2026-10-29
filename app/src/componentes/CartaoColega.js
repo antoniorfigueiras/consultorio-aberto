@@ -1,4 +1,5 @@
 import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
+import { profissoes } from '@/lib/modelo';
 import { ligacaoComOrigem, urlDoSite } from '@/lib/rede';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
@@ -19,6 +20,12 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
   const consulta = [dados.duracao && `Consultas de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
   const linguas = outrasLinguas(dados);
   const [proximo] = vagas === 'nao' ? [] : horariosFuturos(dados.horariosLivres);
+  // Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS
+  // vão em cada cartão (Regulamento da ERS n.º 1058/2016)
+  const ordem = profissoes()[dados.profissao]?.ordem;
+  const identificacao = [`Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`, dados.ers && `Registo na ERS n.º ${dados.ers}`]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <li className="colega">
@@ -32,6 +39,7 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
       {consulta && <p className="colega__titulo">{consulta}</p>}
       {linguas.length > 0 && <p className="colega__titulo">Também em {new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(linguas)}</p>}
       {dados.areas?.length > 0 && <p className="colega__areas">{dados.areas.slice(0, 4).join(' · ')}</p>}
+      <p className="colega__cedula">{identificacao}</p>
       {proximo && (
         <p className="colega__horario">
           Próximo horário livre: {diaPorExtenso(proximo.dia)}, às {proximo.hora}

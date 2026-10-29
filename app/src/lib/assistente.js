@@ -1,5 +1,6 @@
 // Perguntas do assistente de pedido (/comecar) e como as respostas se transformam nos dados do site.
 // Corre no browser e no servidor: não pode importar módulos do Node.
+import { nifValido } from './campos';
 
 export const TITULOS = ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'];
 
@@ -46,6 +47,8 @@ export const RESPOSTAS_INICIAIS = {
   nome: '',
   titulo: '',
   cedula: '',
+  ers: '',
+  nif: '',
   onde: '',
   cidade: '',
   morada: '',
@@ -89,7 +92,11 @@ export function erroDoPasso(passo, r) {
     case 'cedula': {
       const cedula = texto(r.cedula);
       if (!cedula) return 'Escreve o número da tua cédula.';
-      return cedula.length > 20 ? 'No máximo 20 caracteres.' : '';
+      if (cedula.length > 20) return 'No máximo 20 caracteres.';
+      // O registo na ERS e o NIF podem ficar para depois, mas o site só se publica com eles
+      if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
+      const nif = String(r.nif ?? '').replace(/\s+/g, '');
+      return nif && !nifValido(nif) ? 'O NIF não parece válido: confirma os 9 algarismos.' : '';
     }
     case 'onde': {
       if (!ONDE.some((opcao) => opcao.valor === r.onde)) return 'Escolhe uma opção.';
@@ -180,6 +187,8 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     nome,
     titulo,
     cedula: texto(r.cedula) || (rascunho ? '00000' : ''),
+    ers: texto(r.ers),
+    nif: String(r.nif ?? '').replace(/\s+/g, ''),
     frase,
     apresentacao,
     consultasOnde,

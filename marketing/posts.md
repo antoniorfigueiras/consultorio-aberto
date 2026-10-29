@@ -19,7 +19,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 1. **Capa:** O teu consultório, *aberto* na internet. Abrimos em breve.
 2. Um site feito para *psicólogos*. Pronto em 48 horas. Respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
 3. As vagas, *sempre certas*. Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera. (A app e o site sem vagas.)
-4. Feito para as regras da *profissão*: cédula à vista, aviso de privacidade, Livro de Reclamações, sem cookies e domínio em teu nome.
+4. Feito para as regras da *profissão*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem cookies e domínio em teu nome.
 5. Abrimos em *breve*. Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada. Ligação na bio. (A inscrição na lista, no telemóvel.)
 
 **Legenda:**
@@ -260,7 +260,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 2. **Mito:** «É *caro*.» No Consultório Aberto: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
-5. **Verdade:** «Tem *regras*.» A cédula à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
+5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
 6. Sites para psicólogos, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**

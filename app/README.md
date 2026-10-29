@@ -146,9 +146,9 @@ Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no te
 ## Como funciona
 
 1. **O psicólogo preenche `/comecar`.** Os dados e a fotografia ficam guardados como "Por rever".
-2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço.
+2. **Tu entras em `/painel`.** Revês, corriges os textos, trocas a fotografia se for preciso e escolhes o endereço. Se o psicólogo não deu o registo na ERS e o NIF no `/comecar`, pede-os: a lei obriga a mostrá-los no site (ver `pesquisa/06-revisao-juridica.md`). Lembra-lhe também o registo no Livro de Reclamações Eletrónico (livroreclamacoes.pt), que é dele.
 3. **Pré-visualizar** mostra o site com a última versão guardada.
-4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Vês o resultado em `/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/<endereço>/` (e o antigo `/sites/<endereço>/`) passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
+4. **Publicar** gera o site em `publicar/clientes/<endereço>/`. Sem o registo na ERS ou o NIF, publica na mesma, mas o painel avisa. Vês o resultado em `/<endereço>/`. Se o cliente tiver domínio próprio, o site também fica em `publicar/dominios/<domínio>/`, que o Caddy serve nesse domínio. Em produção, `/<endereço>/` (e o antigo `/sites/<endereço>/`) passa então a levar ao domínio, para os QR já impressos continuarem a funcionar.
 
 Os sites publicados antes da mudança para `/<endereço>/` continuam a abrir pelo endereço antigo. Para atualizar os endereços dentro deles (o QR do cartão de contacto, a pré-visualização dos links), carrega em "Voltar a publicar todos os sites", no painel.
 
@@ -233,7 +233,7 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 - [ ] Registar `consultorioaberto.pt` num registador `.pt`.
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
 - [ ] Os teus dados em `modelos/principal/config.json`:
-  - o WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico manda mostrar estes dados. A lista do que é obrigatório foi feita de memória: confirma-a no Decreto-Lei 7/2004, artigo 10.º;
+  - o WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico (Decreto-Lei 7/2004, artigo 10.º, confirmado no texto da lei) manda mostrar estes dados: aparecem nos termos e no rodapé da página principal;
   - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps;
   - o `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
 - [ ] O servidor (`producao/LEIA-ME.md`, passos 1 a 7): na União Europeia, com o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
@@ -247,6 +247,7 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 ### Fase 2: o dia do lançamento
 
 - [ ] Abrir atividade no Portal das Finanças (é grátis), antes do primeiro pagamento: regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
+- [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
   - 149 € de entrada e 99 € por ano, finais (com o IVA incluído, se um dia for devido);
@@ -257,13 +258,13 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
   - termos e acordo de dados: `termosRevistos` em `modelos/principal/config.json`;
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
 
-  O prazo para guardar as notas das consultas ficou como "o prazo previsto na lei e nas orientações da Ordem", porque não encontrei um número fixo.
+  O prazo para guardar os registos das consultas é de 5 anos depois do fim do acompanhamento: é o mínimo do Código Deontológico de 2024 (ponto 5.5).
 - [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista, e abrem-se o `/comecar`, os pedidos e o diretório.
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
 
 ### Os textos legais, sem jurista
 
-Os textos foram escritos e revistos ponto a ponto contra o RGPD, a Lei 58/2019, o Decreto-Lei 7/2004 e o Código Deontológico da Ordem dos Psicólogos, mas não por um advogado. O que te protege:
+Os textos foram escritos e revistos ponto a ponto contra o RGPD, a Lei 58/2019, o Decreto-Lei 7/2004, o Código Deontológico da Ordem dos Psicólogos (2024), o regime da publicidade em saúde (Decreto-Lei 238/2015 e Regulamento da ERS 1058/2016) e o do livro de reclamações (Decreto-Lei 156/2005), mas não por um advogado. A revisão de 29 de outubro de 2026, com as fontes, está em `pesquisa/06-revisao-juridica.md`. O que te protege:
 
 - **Os termos dizem que os documentos são modelos**, que não são aconselhamento jurídico e que o psicólogo os revê e adapta antes de usar. E limitam a tua responsabilidade ao que o cliente pagou em 12 meses (salvo dolo ou culpa grave).
 - **Quem usa os documentos com os pacientes é o psicólogo**, que é o responsável pelos dados deles. O teu papel é o de subcontratante, só nas estatísticas dos sites (o acordo de dados).

@@ -267,7 +267,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, fundo: 'linho', centrar: true,
           titulo: 'Feito para as regras da *profissão*.',
-          visual: lista(['Cédula à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem cookies', 'Domínio em teu nome'], { topo: 72 }),
+          visual: lista(['Cédula e ERS à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem cookies', 'Domínio em teu nome'], { topo: 72 }),
         }),
       (n, t) =>
         final({
@@ -668,7 +668,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, selo: { texto: 'Verdade', tom: 'verdade' }, centrar: true, tamanho: 112, fundo: 'linho',
           titulo: '«Tem *regras*.»',
-          texto: 'A cédula à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.',
+          texto: 'A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.',
         }),
       (n, t) =>
         final({

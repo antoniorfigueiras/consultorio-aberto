@@ -227,8 +227,13 @@ body.peca {
   flex-direction: column;
 }
 
+/* A ERS pede, em papel, letra com 9 pontos ou mais (Regulamento n.º 1058/2016, artigo 4.º) */
 .cartao :where(p) {
   margin: 0;
+}
+
+.cartao :where(p):empty {
+  display: none;
 }
 
 .cartao__nome {
@@ -241,20 +246,21 @@ body.peca {
 .cartao__titulo {
   margin-top: 1mm;
   color: var(--acento-texto);
-  font-size: 8.5pt;
+  font-size: 9pt;
   font-weight: 600;
 }
 
 .cartao__cedula {
-  margin-top: 0.8mm;
+  margin-top: 0.5mm;
   color: var(--grafite);
-  font-size: 7pt;
+  font-size: 9pt;
+  line-height: 1.25;
 }
 
 .cartao__contactos {
   margin-top: auto;
-  font-size: 8pt;
-  line-height: 1.45;
+  font-size: 9pt;
+  line-height: 1.4;
 }
 
 .cartao--verso .cartao__conteudo {
@@ -285,8 +291,15 @@ body.peca {
 }
 
 .cartao__endereco {
-  font-size: 8pt;
+  font-size: 9pt;
   overflow-wrap: anywhere;
+}
+
+.cartao__morada {
+  margin-top: 1mm;
+  color: var(--grafite);
+  font-size: 9pt;
+  line-height: 1.25;
 }
 
 /* Para a gráfica: um cartão por página, com 3 mm de sangria à volta */
@@ -339,52 +352,61 @@ body.peca {
   border-top: 6mm solid var(--acento);
 }
 
+/* Num cartaz dentro do consultório, a ERS pede letra com 30 pontos ou mais (Regulamento n.º 1058/2016, artigo 4.º) */
 .cartaz :where(p) {
   margin: 0;
+  font-size: 30pt;
+  line-height: 1.15;
+}
+
+.cartaz :where(p):empty {
+  display: none;
 }
 
 .cartaz__nome {
-  margin-top: 8mm;
+  margin-top: 2mm;
   font-family: var(--letra-titulos);
-  font-size: 32pt;
+  font-size: 36pt;
   font-weight: 400;
 }
 
 .cartaz__titulo {
-  margin-top: 2mm;
+  margin-top: 1mm;
   color: var(--acento-texto);
-  font-size: 13pt;
   font-weight: 600;
 }
 
 .cartaz__chamada {
-  margin: 16mm 0 10mm;
+  margin: 6mm 0 5mm;
   font-family: var(--letra-titulos);
-  font-size: 52pt;
+  font-size: 48pt;
   font-weight: 400;
   line-height: 1.05;
 }
 
 .cartaz__qr {
-  width: 105mm;
+  width: 66mm;
   max-width: 100%;
   aspect-ratio: 1;
 }
 
-.cartaz__instrucao {
-  margin-top: 6mm;
-  color: var(--grafite);
-  font-size: 12pt;
-}
-
 .cartaz__endereco {
-  margin-top: 8mm;
-  font-size: 16pt;
+  margin-top: 6mm;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .cartaz__telefone {
-  margin-top: 2mm;
-  font-size: 14pt;
+  margin-top: 1mm;
+}
+
+/* No fundo da folha, mesmo com a morada e o endereço do site em duas linhas cada (o pior caso cabe numa página A4) */
+.cartaz__identificacao {
+  margin-top: auto;
+  padding: 5mm 8mm 0;
+  color: var(--grafite);
+}
+
+.cartaz__identificacao p + p {
+  margin-top: 1mm;
 }

@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
+// fundo: o espaço livre em baixo. Nas stories, a caixa de resposta do Instagram tapa os últimos 250 px.
 const FORMATOS = {
-  publicacao: { nome: 'Publicação', largura: 1080, altura: 1350, fotoAltura: 640 },
-  story: { nome: 'Story', largura: 1080, altura: 1920, fotoAltura: 1000 },
+  publicacao: { nome: 'Publicação', largura: 1080, altura: 1350, fotoAltura: 560, fundo: 80 },
+  story: { nome: 'Story', largura: 1080, altura: 1920, fotoAltura: 900, fundo: 270 },
 };
 
 const MENSAGENS = {
@@ -45,8 +46,8 @@ function fotografiaACobrir(contexto, imagem, x, y, largura, altura) {
   contexto.drawImage(imagem, x + (largura - w) / 2, y + (altura - h) * 0.25, w, h);
 }
 
-async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClara, corTexto, endereco }) {
-  const { largura, altura, fotoAltura } = FORMATOS[formato];
+async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClara, corTexto, identificacao, endereco }) {
+  const { largura, altura, fotoAltura, fundo } = FORMATOS[formato];
   const margem = 80;
   const util = largura - margem * 2;
 
@@ -111,7 +112,16 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   // Endereço do site, no fundo
   c.fillStyle = CORES.tinta;
   c.font = '600 34px "Instrument Sans"';
-  c.fillText(endereco, margem, altura - margem);
+  c.fillText(endereco, margem, altura - fundo);
+
+  // Por cima, a cédula, quem a emite e o registo na ERS, que a publicidade em saúde pede em cada publicação.
+  // Com 34 px numa imagem de 1080, a letra fica com uns 12 px no ecrã do telemóvel (os 9 pontos que a ERS pede).
+  if (identificacao?.length) {
+    c.fillStyle = CORES.grafite;
+    c.font = '400 34px "Instrument Sans"';
+    const partes = identificacao.flatMap((texto) => linhas(c, texto, util));
+    partes.forEach((linha, i) => c.fillText(linha, margem, altura - fundo - 58 - (partes.length - 1 - i) * 44));
+  }
 
   return new Promise((resolver) => tela.toBlob(resolver, 'image/png'));
 }
@@ -161,7 +171,10 @@ export default function ImagemParaPartilhar({ dados, vagas }) {
   return (
     <section className="grupo" aria-labelledby="t-partilhar">
       <h2 id="t-partilhar">Partilhar</h2>
-      <p className="campo__ajuda">Uma imagem com as tuas vagas, para o Instagram ou o WhatsApp. Usa a tua fotografia e o endereço do teu site.</p>
+      <p className="campo__ajuda">
+        Uma imagem com as tuas vagas, para o Instagram ou o WhatsApp. Usa a tua fotografia e o endereço do teu site, e leva a cédula e o registo na ERS, como a
+        lei pede na publicidade em saúde.
+      </p>
       <div className="acoes">
         {Object.entries(FORMATOS).map(([formato, { nome }]) => (
           <button key={formato} type="button" className="botao botao--contorno botao--pequeno" onClick={() => criar(formato)} disabled={aCriar}>

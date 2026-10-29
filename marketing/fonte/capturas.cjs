@@ -61,11 +61,12 @@ function proximosDiasUteis(quantos) {
 }
 
 async function prepararDados(app) {
-  const comuns = { onde: 'ambos', cidade: 'Braga', morada: EXEMPLO.morada, telefone: '+351 900 000 000', rede: 'sim' };
+  // O registo na ERS e o NIF vão a zeros, como no site de exemplo: a lei pede-os nos sites, nos cartões e no cartaz
+  const comuns = { onde: 'ambos', cidade: 'Braga', morada: EXEMPLO.morada, telefone: '+351 900 000 000', rede: 'sim', nif: EXEMPLO.nif };
   const pedidos = [
-    { nome: 'Inês Exemplo', titulo: 'Psicóloga clínica', cedula: '00000', email: 'ines@example.com', paraQuem: ['Adultos'], areas: EXEMPLO.areas, vagas: 'sim' },
-    { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
-    { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
+    { nome: 'Inês Exemplo', titulo: 'Psicóloga clínica', cedula: '00000', ers: EXEMPLO.ers, email: 'ines@example.com', paraQuem: ['Adultos'], areas: EXEMPLO.areas, vagas: 'sim' },
+    { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', ers: 'E000001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
+    { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', ers: 'E000002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
   ];
   for (const pedido of pedidos) {
     const { status, corpo } = await a.fazerPedido({ ...comuns, ...pedido });

@@ -915,6 +915,13 @@ a {
   font-size: 14px;
 }
 
+/* A ERS pede, na internet, letra com 9 pontos (12 px) ou mais */
+.colega__cedula {
+  margin: 0 0 8px;
+  color: var(--grafite);
+  font-size: 13px;
+}
+
 .estado-vagas {
   padding: 4px 10px;
   border-radius: 999px;

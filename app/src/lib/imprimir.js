@@ -42,11 +42,13 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
     moradaTexto: dados.morada || 'Consultas online',
+    // Nos cartões e no cartaz, a publicidade em saúde pede o registo na ERS ou, sem ele, o NIF (Regulamento da ERS n.º 1058/2016)
+    registoTexto: dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : '',
     hoje: dataPorExtenso(new Date().toISOString()),
     enderecoCurto: enderecoCurto(endereco),
     servicosTexto: online ? 'por exemplo, de email, de faturação e de videochamada' : 'por exemplo, de email e de faturação',
     blocoOnline: online
-      ? `<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada. Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade. As consultas não são gravadas, nem por mim nem por si, sem acordo das duas partes.</p>`
+      ? `<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada. Têm limites: a ligação pode falhar, perde-se parte do que se vê numa conversa ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone. Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade.</p>\n  <p>As consultas não são gravadas, nem por mim nem por si. Se alguma vez fizer sentido gravar, só com o seu acordo por escrito.</p>`
       : '',
     qrSvg: await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } }),
   };
@@ -76,7 +78,7 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar }) {
       editavel: tipo === 'documento' ? ' contenteditable="true" spellcheck="true"' : '',
       avisoHtml:
         tipo === 'documento' && !revistos
-          ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda não foi revisto por um jurista. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
+          ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
           : '',
     },
     'modelos/imprimir/pagina.html',

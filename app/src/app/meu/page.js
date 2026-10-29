@@ -47,7 +47,9 @@ export default async function Meu({ searchParams }) {
   const { dados } = cliente;
   const { nome, titulo, fotografia = '', vagas = 'sim', rede = 'nao', diretorio = 'sim', vagasAtualizadoEm = '' } = dados;
   const publicado = cliente.estado === 'publicado';
-  const { cor, corClara, corTexto } = profissoes()[dados.profissao] ?? profissoes().psicologia;
+  const { cor, corClara, corTexto, ordem } = profissoes()[dados.profissao] ?? profissoes().psicologia;
+  // A imagem para partilhar também é publicidade em saúde: leva a cédula, quem a emite e o registo na ERS (uma linha cada)
+  const identificacao = [`Cédula n.º ${dados.cedula} · ${ordem}`, dados.ers ? `Registo ERS n.º ${dados.ers}` : ''].filter(Boolean);
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
   const origem = await origemDoPedido();
@@ -74,7 +76,7 @@ export default async function Meu({ searchParams }) {
       publicado={publicado}
       linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `)}
-      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
+      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, identificacao, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       horariosLivres={horariosFuturos(dados.horariosLivres)}

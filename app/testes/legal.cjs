@@ -24,6 +24,9 @@ executar(async () => {
     verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20 € de desconto na anuidade seguinte') && html.includes('por exemplo como fundador'));
     verificar('a limitação de responsabilidade respeita a lei', html.includes('Estes limites não se aplicam quando houver dolo ou culpa grave'));
     verificar('e o foro segue a lei geral', html.includes('tribunais portugueses competentes'));
+    verificar('dizem como se faz o contrato (Decreto-Lei 7/2004, artigo 28.º)', html.includes('Como se faz o contrato') && html.includes('O contrato é em português'));
+    verificar('e que o site só se publica com o registo na ERS e o NIF', html.includes('o registo na Entidade Reguladora da Saúde (ERS) e o NIF'));
+    verificar('a página principal identifica quem presta o serviço, no rodapé', (await texto('/')).includes('um serviço de [O teu nome] · NIF [O teu NIF] · [A tua morada]'));
     html = await texto('/acordo-dados');
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes('Hetzner Online GmbH (Alemanha)') && !PENDENTES.test(html));
     verificar('e tem o que o artigo 28.º pede', ['dura enquanto durar o serviço', 'avisamos-te', 'avaliação de impacto', 'auditorias e inspeções', 'nunca é gravado em disco'].every((parte) => html.includes(parte)));
@@ -44,25 +47,68 @@ executar(async () => {
     verificar('sem a caixa marcada, o pedido não segue', r.status === 400 && (await r.json()).erros.enviar.includes('confirma que leste os termos'));
 
     // ---------- Os sites dos clientes e os documentos para os pacientes ----------
+    const nifErrado = await fazerPedido({ nome: 'Nif Errado', nif: '123456780' });
+    verificar('o assistente recusa um NIF que não confere', nifErrado.status === 400 && nifErrado.corpo.erros.cedula?.includes('NIF'));
     await fazerPedido({ nome: 'Joana Legal', onde: 'ambos', morada: 'Rua A, 1, 4700-001 Braga' });
+    await fazerPedido({ nome: 'Rita Registada', ers: 'E123456', nif: '123 456 789' });
     const admin = await entrarNoPainel();
     base = abrirBaseDeDados(app);
     const joana = base.cliente('Joana Legal');
-    await publicar(admin, joana.id);
+    const publicadaSemDados = await (await publicar(admin, joana.id)).json();
+    verificar(
+      'publicar sem o registo na ERS nem o NIF publica, mas avisa que a lei os pede',
+      publicadaSemDados.ok && publicadaSemDados.aviso.startsWith('Falta o registo na ERS e o NIF'),
+    );
+    html = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
+    verificar(
+      'o rodapé do site identifica o psicólogo, a ordem que emite a cédula e as regras da profissão',
+      html.includes('Cédula profissional n.º 11111, emitida pela Ordem dos Psicólogos Portugueses (Portugal).') &&
+        html.includes('Estatuto da Ordem (Lei n.º 57/2008)') &&
+        html.includes('href="https://www.ordemdospsicologos.pt/pt/cod_deontologico"'),
+    );
+    verificar('o livro de reclamações fica destacado', html.includes('class="rodape__reclamacoes" href="https://www.livroreclamacoes.pt"'));
+    verificar('sem o aviso de resolução de litígios de consumo, que não se aplica à saúde', !html.includes('consumidor.gov.pt'));
+    verificar('sem registo na ERS nem NIF, não aparecem', !html.includes('Registo na Entidade Reguladora da Saúde') && !html.includes('NIF '));
+    const rita = base.cliente('Rita Registada');
+    verificar('o NIF guarda-se sem espaços', rita.dados.ers === 'E123456' && rita.dados.nif === '123456789');
+    verificar('com os dois, publicar não deixa aviso', (await (await publicar(admin, rita.id)).json()).aviso === '');
+    html = fs.readFileSync(path.join(app.publicar, rita.slug, 'index.html'), 'utf8');
+    verificar('o rodapé mostra o registo na ERS e o NIF', html.includes('Registo na Entidade Reguladora da Saúde n.º E123456. NIF 123456789.'));
+    html = await texto('/psicologos');
+    verificar('no diretório, cada cartão tem a cédula, quem a emite e o registo na ERS', html.includes('Registo na ERS n.º E123456') && html.includes('Cédula profissional n.º 11111, Ordem dos Psicólogos Portugueses'));
+    verificar('a descrição para o perfil do Google também leva o registo na ERS', (await texto(`/painel/${rita.id}`, admin)).includes('Registo na ERS n.º E123456.'));
+    const sessaoRita = await entrarComoCliente(admin, rita.id);
+    verificar(
+      'os cartões de visita e o cartaz levam o registo na ERS',
+      (await texto('/meu/imprimir/cartoes', sessaoRita)).includes('Registo ERS n.º E123456') && (await texto('/meu/imprimir/cartaz-qr', sessaoRita)).includes('Registo ERS n.º E123456'),
+    );
     html = fs.readFileSync(path.join(app.publicar, joana.slug, 'privacidade.html'), 'utf8');
     verificar(
       'o aviso do site do psicólogo tem os fundamentos e os direitos todos',
       ['artigo 29.º da Lei n.º 58/2019', 'alínea f)', 'portabilidade', 'trata estes dados só por minha conta'].every((parte) => html.includes(parte)),
     );
+    verificar('e o prazo dos registos do Código Deontológico', html.includes('guardados durante 5 anos depois do fim do acompanhamento'));
     const sessao = await entrarComoCliente(admin, joana.id);
     const documento = async (peca) => texto(`/meu/imprimir/${peca}`, sessao);
-    verificar('consentimento: os dois pais assinam pelos menores', (await documento('consentimento')).includes('em regra, os dois pais'));
-    verificar('consentimento: remete para o aviso de privacidade', (await documento('consentimento')).includes('como explica o aviso de privacidade que lhe entreguei'));
+    html = await documento('consentimento');
+    verificar('consentimento: os dois pais assinam pelos menores, mesmo separados', html.includes('em regra, os dois pais, mesmo que estejam separados'));
+    verificar('consentimento: a partir dos 16 anos, o jovem também consente (Código Deontológico, 1.8)', html.includes('A partir dos 16 anos, dá também o seu consentimento'));
+    verificar('consentimento: remete para o aviso de privacidade', html.includes('como explica o aviso de privacidade que lhe entreguei'));
+    verificar('consentimento: os limites do sigilo do Código Deontológico (2.7 e 2.11)', html.includes('maus-tratos') && html.includes('Um tribunal também pode exigir informação'));
+    verificar('consentimento: o processo é do paciente e guarda-se 5 anos (5.5)', html.includes('O processo é seu') && html.includes('durante 5 anos depois do fim do acompanhamento'));
+    verificar('consentimento: as consultas online, com os limites e sem gravações (2.9 e 1.15)', html.includes('Têm limites') && html.includes('só com o seu acordo por escrito'));
+    verificar('consentimento: o preço dos relatórios combina-se antes (5.20)', html.includes('Relatórios, declarações e outros serviços'));
     html = await documento('privacidade-pacientes');
     verificar('aviso aos pacientes: fundamentos, portabilidade e o que é obrigatório', ['artigo 6.º, n.º 1, alínea b)', 'artigo 29.º da Lei n.º 58/2019', 'portabilidade', 'Não tomo decisões automatizadas'].every((parte) => html.includes(parte)));
+    verificar('aviso aos pacientes: prazos certos para o processo e para as faturas', html.includes('Guardo o processo durante 5 anos') && html.includes('em regra, 10 anos'));
     html = await documento('registo-tratamentos');
     verificar('registo de tratamentos: com as estatísticas do site e as transferências', html.includes('4. Estatísticas do site') && html.includes('Fora da UE'));
-    verificar('contrato: as faltas podem ser cobradas, como no consentimento', (await documento('contrato')).includes('pode ser cobrada'));
+    html = await documento('contrato');
+    verificar('contrato: as faltas podem ser cobradas, como no consentimento', html.includes('pode ser cobrada'));
+    verificar('contrato: e o preço dos relatórios combina-se antes', html.includes('Relatórios, declarações e outros serviços'));
+    html = await documento('cartaz-qr');
+    verificar('cartaz: com a ordem que emite a cédula e a morada do consultório', html.includes('Cédula n.º 11111 · Ordem dos Psicólogos Portugueses') && html.includes('Rua A, 1, 4700-001 Braga'));
+    verificar('cartaz: sem registo na ERS nem NIF, a linha fica vazia (e escondida)', !html.includes('Registo ERS') && !html.includes('NIF '));
 
     // ---------- Pedidos parados há mais de um ano ----------
     const foto = await fotografia();

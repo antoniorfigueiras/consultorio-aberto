@@ -861,13 +861,24 @@
 }
 
 .rodape__links a,
-.rodape__ral a {
+.rodape__identificacao a {
   color: var(--grafite);
 }
 
-.rodape__ral {
+/* A lei pede o acesso ao livro de reclamações "em local visível e de forma destacada" (Decreto-Lei n.º 156/2005, artigo 5.º-B) */
+.rodape__links .rodape__reclamacoes {
+  padding: 4px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* A identificação legal: a ERS pede, na internet, letra com 9 pontos (12 px) ou mais */
+.rodape__identificacao {
   margin-top: 16px;
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* "Site feito por Consultório Aberto", com o símbolo da marca */

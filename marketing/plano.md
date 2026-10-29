@@ -30,7 +30,7 @@ O que os preocupa:
 - **O que mostrar, sempre com provas:**
   1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em 48 horas.
   2. Muda-se no telemóvel: as vagas num toque.
-  3. Está dentro das regras: a cédula à vista, o aviso de privacidade, sem cookies.
+  3. Está dentro das regras: a cédula e o registo na ERS à vista, o aviso de privacidade, sem cookies.
   4. Ajuda a ser encontrado: o Google Maps, o diretório e a rede de colegas.
 - **O pedido, no fim de cada publicação:** "Abrimos em breve. Entra na lista: ligação na bio."
 - **O que não dizer:**

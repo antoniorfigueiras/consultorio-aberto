@@ -64,7 +64,9 @@ export default function EditorCliente({ cliente: inicial, profissoes }) {
       const resultado = await pedir(`/api/clientes/${guardado.id}/publicar`, { method: 'POST' });
       if (resultado?.ok) {
         setCliente(resultado.cliente);
-        setMensagem({ tipo: 'ok', texto: `Publicado em publicar/clientes/${resultado.cliente.slug}.`, ligacao: resultado.endereco });
+        // Publicado, mas sem o que a lei pede no site (o registo na ERS ou o NIF): a mensagem fica de aviso
+        const texto = `Publicado em publicar/clientes/${resultado.cliente.slug}.${resultado.aviso ? ` ${resultado.aviso}` : ''}`;
+        setMensagem({ tipo: resultado.aviso ? 'erro' : 'ok', texto, ligacao: resultado.endereco });
       } else if (resultado) {
         setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível publicar.' });
       }
@@ -210,8 +212,8 @@ export default function EditorCliente({ cliente: inicial, profissoes }) {
       <section className="grupo" aria-labelledby="grupo-acesso">
         <h2 id="grupo-acesso">Acesso do cliente</h2>
         <p className="campo__ajuda">
-          Na app O meu consultório, o cliente muda no telemóvel as vagas, a rede, os textos, os contactos e a fotografia. Não muda o nome, o título nem a
-          cédula. Quando muda alguma coisa, recebes uma notificação. Entra com um link, sem palavra-passe. Criar um link novo desativa o anterior.
+          Na app O meu consultório, o cliente muda no telemóvel as vagas, a rede, os textos, os contactos e a fotografia. Não muda o nome, o título, a
+          cédula, o registo na ERS nem o NIF. Quando muda alguma coisa, recebes uma notificação. Entra com um link, sem palavra-passe. Criar um link novo desativa o anterior.
         </p>
         {linkAcesso && (
           <div className="campo">

@@ -4,6 +4,13 @@ export const CAMPOS = {
   nome: { rotulo: 'Nome profissional', obrigatorio: true, max: 80, ajuda: 'Como queres aparecer no site. Por exemplo, Joana Silva.', autocomplete: 'name' },
   titulo: { rotulo: 'Título', obrigatorio: true, max: 80, ajuda: 'Por exemplo, Psicóloga clínica.' },
   cedula: { rotulo: 'Número da cédula profissional', obrigatorio: true, max: 20 },
+  // A lei pede-os no site (ver pesquisa/06-revisao-juridica.md): sem eles, o painel avisa ao publicar
+  ers: {
+    rotulo: 'Número de registo na ERS',
+    max: 20,
+    ajuda: 'Está na certidão de registo da Entidade Reguladora da Saúde (por exemplo, E123456). A lei obriga a mostrá-lo no site.',
+  },
+  nif: { rotulo: 'NIF', max: 20, tipo: 'nif', ajuda: 'Aparece no fundo do site, como a lei pede. Serve também para as faturas.' },
   email: { rotulo: 'Email', obrigatorio: true, max: 120, tipo: 'email', autocomplete: 'email' },
   telefone: { rotulo: 'Telefone', obrigatorio: true, max: 30, tipo: 'tel', autocomplete: 'tel' },
   whatsapp: { rotulo: 'WhatsApp', max: 30, tipo: 'tel', ajuda: 'Deixa em branco se for o mesmo número do telefone.' },
@@ -76,7 +83,7 @@ export const CAMPOS = {
 };
 
 export const GRUPOS_PEDIDO = [
-  { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'email', 'telefone', 'whatsapp'] },
+  { titulo: 'Sobre ti', campos: ['nome', 'titulo', 'cedula', 'ers', 'nif', 'email', 'telefone', 'whatsapp'] },
   {
     titulo: 'As tuas consultas',
     campos: ['consultasOnde', 'online', 'linguas', 'morada', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
@@ -90,8 +97,8 @@ export const GRUPOS_EDITOR = [
   { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos'] },
 ];
 
-// O que o cliente muda sozinho na app "O meu consultório" (/meu/site). Ficam de fora o nome, o título e a cédula,
-// que identificam o profissional e passam sempre por ti, e o domínio e o prazo do aviso de privacidade.
+// O que o cliente muda sozinho na app "O meu consultório" (/meu/site). Ficam de fora o nome, o título, a cédula, o registo
+// na ERS e o NIF, que identificam o profissional e passam sempre por ti, e o domínio e o prazo do aviso de privacidade.
 export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
   {
@@ -125,6 +132,14 @@ export const paraTexto = (nome, valor) => {
 // Lê os campos de um formulário do browser: as caixas de escolha trazem todas as marcadas
 export const valoresDoFormulario = (formulario, nomes) =>
   Object.fromEntries(nomes.map((nome) => [nome, CAMPOS[nome]?.escolhas ? formulario.getAll(nome) : (formulario.get(nome) ?? '')]));
+
+// NIF português: 9 algarismos, e o último confere com os outros (módulo 11)
+export function nifValido(nif) {
+  if (!/^\d{9}$/.test(nif)) return false;
+  const soma = [...nif.slice(0, 8)].reduce((total, algarismo, i) => total + Number(algarismo) * (9 - i), 0);
+  const resto = soma % 11;
+  return Number(nif[8]) === (resto < 2 ? 0 : 11 - resto);
+}
 
 // O domínio guarda-se sem https://, sem www. e sem barra no fim. O www. leva ao mesmo site (ver producao/Caddyfile).
 const limparDominio = (texto) => texto.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
@@ -171,7 +186,8 @@ export function normalizar(entrada, nomes) {
       continue;
     }
 
-    const valor = campo.tipo === 'dominio' ? limparDominio(bruto) : campo.multilinha ? bruto : bruto.replace(/\s+/g, ' ');
+    const valor =
+      campo.tipo === 'dominio' ? limparDominio(bruto) : campo.tipo === 'nif' ? bruto.replace(/\s+/g, '') : campo.multilinha ? bruto : bruto.replace(/\s+/g, ' ');
     dados[nome] = valor;
     if (!valor) {
       if (campo.obrigatorio) erros[nome] = 'Preenche este campo.';
@@ -182,6 +198,7 @@ export function normalizar(entrada, nomes) {
     else if (campo.tipo === 'tel' && valor.replace(/\D/g, '').length < 9) erros[nome] = 'Escreve pelo menos 9 algarismos.';
     else if (campo.tipo === 'url' && !/^https:\/\/\S+$/.test(valor)) erros[nome] = 'O link tem de começar por https://.';
     else if (campo.tipo === 'dominio' && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(valor)) erros[nome] = 'Escreve só o domínio, sem https:// nem barras.';
+    else if (campo.tipo === 'nif' && !nifValido(valor)) erros[nome] = 'O NIF não parece válido: confirma os 9 algarismos.';
   }
 
   return { dados, erros };

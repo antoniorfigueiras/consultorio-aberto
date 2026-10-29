@@ -309,7 +309,11 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   const resumo = [
     { passo: 'nome', rotulo: 'Nome', valor: respostas.nome },
     { passo: 'titulo', rotulo: 'Como te apresentas', valor: respostas.titulo },
-    { passo: 'cedula', rotulo: 'Cédula', valor: respostas.cedula },
+    {
+      passo: 'cedula',
+      rotulo: 'Cédula, ERS e NIF',
+      valor: [respostas.cedula, respostas.ers && `ERS ${respostas.ers}`, respostas.nif && `NIF ${respostas.nif}`].filter(Boolean).join(' · '),
+    },
     { passo: 'onde', rotulo: 'Onde', valor: [onde?.nome, respostas.onde !== 'online' && respostas.cidade].filter(Boolean).join(', ') },
     { passo: 'paraQuem', rotulo: 'Com quem trabalhas', valor: respostas.paraQuem.join(', ') },
     { passo: 'areas', rotulo: 'Áreas', valor: respostas.areas.join(', ') },
@@ -427,6 +431,32 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 value={respostas.cedula}
                 onChange={(evento) => mudar('cedula', evento.target.value)}
               />
+              <div className="campos-extra">
+                <p className="passo__ajuda">
+                  A lei pede que os sites de saúde mostrem também o registo na Entidade Reguladora da Saúde (está na certidão, por exemplo E123456) e o NIF. Ficam
+                  no fundo do site.
+                </p>
+                <div className="acrescentar">
+                  <label htmlFor="r-ers">
+                    Número de registo na ERS <span className="campo__opcional">(opcional, podes juntar depois)</span>
+                  </label>
+                  <input id="r-ers" type="text" maxLength={20} value={respostas.ers ?? ''} onChange={(evento) => mudar('ers', evento.target.value)} />
+                </div>
+                <div className="acrescentar">
+                  <label htmlFor="r-nif">
+                    NIF <span className="campo__opcional">(opcional, podes juntar depois)</span>
+                  </label>
+                  <input
+                    id="r-nif"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    maxLength={11}
+                    value={respostas.nif ?? ''}
+                    onChange={(evento) => mudar('nif', evento.target.value)}
+                  />
+                </div>
+              </div>
             </>
           )}
 

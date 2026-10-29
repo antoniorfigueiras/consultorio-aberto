@@ -233,6 +233,17 @@ function valoresDoSite(cliente, ligacoes) {
   ].filter(Boolean);
   const selosHtml = `<ul class="selos">${selos.map((selo) => `<li>${CERTO}${escapar(selo)}</li>`).join('')}</ul>`;
 
+  // A identificação que a lei pede num site de saúde: a ordem que emite a cédula e as regras da profissão (Decreto-Lei
+  // n.º 7/2004, artigo 10.º), o registo na ERS e o NIF (Regulamento da ERS n.º 1058/2016). Ver pesquisa/06-revisao-juridica.md.
+  // (As outras profissões de profissoes.json ainda não têm o estatuto e o código: falta juntá-los antes de as usar.)
+  const identificacao = [
+    `${escapar(dados.nome)}, ${escapar(dados.titulo)}. Cédula profissional n.º ${escapar(dados.cedula)}, emitida pela ${escapar(profissao.ordem)} (Portugal).`,
+    profissao.codigo ? `Regras da profissão: ${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>.` : '',
+    dados.ers ? `Registo na Entidade Reguladora da Saúde n.º ${escapar(dados.ers)}.` : '',
+    dados.nif ? `NIF ${escapar(dados.nif)}.` : '',
+  ];
+  const identificacaoHtml = `<p class="contentor rodape__identificacao">${identificacao.filter(Boolean).join(' ')}</p>`;
+
   const cartoesHtml = [
     cartao('Onde', `<p>${escapar(dados.consultasOnde)}</p>`),
     dados.horario?.length ? cartao('Horário', dados.horario.map((linha) => `<p>${escapar(linha)}</p>`).join('')) : '',
@@ -329,6 +340,8 @@ function valoresDoSite(cliente, ligacoes) {
     ...dados,
     ...ligacoes,
     ordem: profissao.ordem,
+    // Quanto tempo ficam os registos das consultas: cada ordem tem a sua regra (o aviso de privacidade do site)
+    conservacaoRegistos: profissao.conservacao ?? 'pelo prazo exigido pela lei e pelas regras da profissão',
     cor: profissao.cor,
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
@@ -339,6 +352,7 @@ function valoresDoSite(cliente, ligacoes) {
     fotografiaPequenaHtml,
     moradaHtml,
     selosHtml,
+    identificacaoHtml,
     cartoesHtml,
     paraQuemHtml,
     comoTrabalhoHtml,
@@ -424,10 +438,10 @@ export function paginaPrincipal(pagina, extra = {}) {
     anuidadePorMes: new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(config.anuidade) / 12),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
     ano: new Date().getFullYear(),
-    // Os termos e o acordo de dados são rascunhos até um jurista os rever (termosRevistos em config.json)
+    // Os termos e o acordo de dados são rascunhos até à revisão final, antes de abrir (termosRevistos em config.json)
     avisoRascunho: config.termosRevistos
       ? ''
-      : '<p class="aviso-rascunho"><strong>Rascunho.</strong> Este texto ainda vai ser revisto por um jurista e pode mudar.</p>',
+      : '<p class="aviso-rascunho"><strong>Rascunho.</strong> Este texto ainda vai ter uma última revisão e pode mudar.</p>',
   };
   return preencher(ler(`principal/${pagina}.html`), valores, `modelos/principal/${pagina}.html`);
 }
