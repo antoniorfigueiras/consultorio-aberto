@@ -147,24 +147,26 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const presencial = onde !== 'online';
   const online = onde !== 'consultorio';
   const cidade = texto(r.cidade) || (rascunho ? 'a tua cidade' : '');
+  // Sem cidade, a pré-visualização diz "na tua cidade" (e não "em a tua cidade")
+  const emCidade = texto(r.cidade) || !rascunho ? `em ${cidade}` : 'na tua cidade';
   const paraQuem = lista(r.paraQuem);
   const escolhidas = lista(r.areas);
   const areas = escolhidas.length || !rascunho ? escolhidas : ['Ansiedade', 'Stress e burnout', 'Autoestima'];
 
   const especialidade = /cl[ií]nic/i.test(titulo) ? 'Psicologia clínica' : 'Psicologia';
-  const ondeCurto = presencial && online ? `em ${cidade} e online` : presencial ? `em ${cidade}` : 'online';
+  const ondeCurto = presencial && online ? `${emCidade} e online` : presencial ? emCidade : 'online';
   const publico = paraQuem.length ? juntar(paraQuem.map(minusculas)) : '';
   const frase = publico ? `${especialidade} para ${publico}, ${ondeCurto}.` : `${especialidade} ${ondeCurto}.`;
 
   const consultasOnde = presencial && online
-    ? `Presenciais em ${cidade} e online, por videochamada.`
+    ? `Presenciais ${emCidade} e online, por videochamada.`
     : presencial
-      ? `Presenciais em ${cidade}.`
+      ? `Presenciais ${emCidade}.`
       : 'Online, por videochamada.';
   const fraseConsultas = presencial && online
-    ? `Consultas presenciais em ${cidade} e online.`
+    ? `Consultas presenciais ${emCidade} e online.`
     : presencial
-      ? `Consultas presenciais em ${cidade}.`
+      ? `Consultas presenciais ${emCidade}.`
       : 'Consultas online, por videochamada.';
   const apresentacao = areas.length ? `Trabalho sobretudo com ${juntar(areas.slice(0, 3).map(minusculas))}. ${fraseConsultas}` : fraseConsultas;
 

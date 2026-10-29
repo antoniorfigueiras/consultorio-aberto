@@ -1,0 +1,278 @@
+// As capturas do produto para as imagens do Instagram. Arranca a app já compilada pelo npm test (em .next-testes), com os
+// dados numa pasta temporária (nunca a pasta dados), cria uma psicóloga inventada (Inês Exemplo, como o site de exemplo)
+// e dois colegas, e fotografa o site, a app, o assistente (/comecar), os papéis, o diretório e a calculadora.
+const fs = require('node:fs');
+const path = require('node:path');
+const a = require('../../app/testes/ajudas.cjs');
+const { abrirNavegador, esperar } = require('./navegador.cjs');
+
+const EXEMPLO = JSON.parse(fs.readFileSync(path.join(a.APP, 'modelos/exemplo.json'), 'utf8'));
+const TELEMOVEL = { largura: 390, altura: 844, escala: 3, movel: true };
+const COMPUTADOR = { largura: 1280, altura: 800, escala: 2 };
+const ASSISTENTE = { largura: 1280, altura: 960, escala: 2 };
+const A4 = { largura: 794, altura: 1123, escala: 1.5 };
+
+// As respostas do assistente, pela ordem dos passos, e os estados a fotografar: o passo e as respostas que se juntam
+const RESPOSTAS_INICIAIS = {
+  nome: '', titulo: '', cedula: '', onde: '', cidade: '', morada: '', paraQuem: [], areas: [], duracao: '50', preco: '',
+  telefone: '', mesmoWhatsapp: true, whatsapp: '', email: '', vagas: '', rede: '', sobre: '',
+};
+const ESTADOS_DO_ASSISTENTE = [
+  { passo: 0, respostas: {} },
+  { passo: 0, respostas: { nome: 'Inês' } },
+  { passo: 0, respostas: { nome: 'Inês Exemplo' } },
+  { passo: 1, respostas: { titulo: 'Psicóloga clínica' } },
+  { passo: 2, respostas: { cedula: '00000' } },
+  { passo: 3, respostas: { onde: 'ambos', cidade: 'Braga' } },
+  { passo: 4, respostas: { paraQuem: ['Adultos'] } },
+  { passo: 5, respostas: { areas: ['Ansiedade', 'Stress e burnout', 'Autoestima'] } },
+  { passo: 6, respostas: { preco: '55' } },
+  { passo: 7, respostas: { telefone: '+351 900 000 000', email: 'ines@example.com' } },
+  { passo: 8, respostas: { vagas: 'sim', rede: 'sim' } },
+  { passo: 11, respostas: {} },
+];
+
+// O cliente pelo nome, sem contar com o site de exemplo (que também se chama Inês Exemplo)
+const clientePorNome = (base, nome) => {
+  const linha = base.bd.prepare("SELECT id, slug, dados FROM clientes WHERE estado <> 'exemplo' AND json_extract(dados, '$.nome') = ?").get(nome);
+  return { id: Number(linha.id), slug: linha.slug, dados: JSON.parse(linha.dados) };
+};
+
+// O painel guarda todos os campos de uma vez (as listas e os parágrafos vão como texto, como no formulário)
+async function guardarNoPainel(admin, base, nome, mudancas) {
+  const cliente = clientePorNome(base, nome);
+  const corpo = { slug: cliente.slug, diretorio: 'sim' };
+  for (const [campo, valor] of Object.entries({ ...cliente.dados, ...mudancas })) {
+    corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' ? valor.join('\n\n') : valor;
+  }
+  const resposta = await a.obter(`/api/clientes/${cliente.id}`, { method: 'PUT', ...a.json(corpo, admin) });
+  if (resposta.status !== 200) throw new Error(`O painel não guardou ${nome}: ${await resposta.text()}`);
+}
+
+// Os próximos dias úteis (AAAA-MM-DD), em Lisboa
+function proximosDiasUteis(quantos) {
+  const dias = [];
+  for (let n = 1; dias.length < quantos; n++) {
+    const dia = a.diaLisboa(n);
+    const semana = new Date(`${dia}T12:00:00Z`).getUTCDay();
+    if (semana !== 0 && semana !== 6) dias.push(dia);
+  }
+  return dias;
+}
+
+async function prepararDados(app) {
+  const comuns = { onde: 'ambos', cidade: 'Braga', morada: EXEMPLO.morada, telefone: '+351 900 000 000', rede: 'sim' };
+  const pedidos = [
+    { nome: 'Inês Exemplo', titulo: 'Psicóloga clínica', cedula: '00000', email: 'ines@example.com', paraQuem: ['Adultos'], areas: EXEMPLO.areas, vagas: 'sim' },
+    { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
+    { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
+  ];
+  for (const pedido of pedidos) {
+    const { status, corpo } = await a.fazerPedido({ ...comuns, ...pedido });
+    if (status !== 200) throw new Error(`O pedido de ${pedido.nome} falhou: ${JSON.stringify(corpo)}`);
+  }
+
+  const admin = await a.entrarNoPainel();
+  const base = a.abrirBaseDeDados(app);
+  try {
+    // Os textos do site de exemplo
+    const textos = {};
+    for (const campo of ['frase', 'apresentacao', 'consultasOnde', 'linguas', 'horario', 'duracao', 'preco', 'desmarcacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto']) {
+      textos[campo] = EXEMPLO[campo];
+    }
+    await guardarNoPainel(admin, base, 'Inês Exemplo', textos);
+    for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo']) {
+      const publicado = await a.publicar(admin, clientePorNome(base, nome).id);
+      if (publicado.status !== 200) throw new Error(`Não consegui publicar ${nome}.`);
+    }
+
+    // Visitas e contactos modestos nos últimos 60 dias, para a app não mostrar zeros
+    const ines = clientePorNome(base, 'Inês Exemplo');
+    const inserir = base.bd.prepare('INSERT INTO estatisticas (cliente_id, dia, tipo, total) VALUES (?, ?, ?, ?)');
+    for (let n = 0; n < 60; n++) {
+      inserir.run(ines.id, a.diaLisboa(-n), 'visita', 3 + ((n * 5) % 7) + (n < 30 ? 1 : 0));
+      if (n % 5 === 0) inserir.run(ines.id, a.diaLisboa(-n), 'whatsapp', 1);
+      if (n % 9 === 0) inserir.run(ines.id, a.diaLisboa(-n), 'telefone', 1);
+    }
+
+    // Os horários livres, como no exemplo, e a sessão da Inês na app
+    const cliente = await a.entrarComoCliente(admin, ines.id);
+    const horas = [['10:00', 'consultorio'], ['18:30', 'online'], ['09:00', 'consultorio'], ['17:00', 'online']];
+    const horariosLivres = proximosDiasUteis(4).map((dia, i) => ({ dia, hora: horas[i][0], onde: horas[i][1] }));
+    await a.obter('/api/meu', { method: 'PATCH', ...a.json({ horariosLivres }, cliente) });
+    await a.publicar(admin, ines.id);
+    return { slug: ines.slug, cliente, admin };
+  } finally {
+    base.fechar();
+  }
+}
+
+// A posição de um elemento na página (em px do CSS, a contar do topo da página)
+const posicaoDe = (navegador, seletor) =>
+  navegador.avaliar(`(() => {
+    const elemento = document.querySelector(${JSON.stringify(seletor)});
+    if (!elemento) return null;
+    const r = elemento.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY, largura: r.width, altura: r.height };
+  })()`);
+
+/**
+ * Tira todas as capturas para a pasta. Devolve as posições que os vídeos precisam (o botão "Sem vagas" na app, etc.),
+ * que também ficam em posicoes.json.
+ */
+async function capturarProduto(pasta) {
+  fs.mkdirSync(pasta, { recursive: true });
+  let app = await a.arrancarApp();
+  let navegador;
+  const posicoes = {};
+  const guardar = (nome, imagem) => {
+    fs.writeFileSync(path.join(pasta, `${nome}.png`), imagem);
+    console.log(`  captura: ${nome}`);
+  };
+  try {
+    const { slug, cliente, admin } = await prepararDados(app);
+    navegador = await abrirNavegador();
+    await navegador.pedir('Network.enable');
+    const [nomeCookie, valorCookie] = cliente.split('=');
+    await navegador.pedir('Network.setCookie', { name: nomeCookie, value: valorCookie, domain: '127.0.0.1', path: '/' });
+
+    // A página inteira, para deslizar dentro do telemóvel nos vídeos. O cabeçalho e a barra de baixo, que ficam
+    // sempre no ecrã, saem em capturas à parte e escondem-se na página.
+    const paginaInteira = async (nome, url, alturaMaxima) => {
+      await navegador.abrir(a.BASE + url, { ...TELEMOVEL, escala: 2 });
+      const fixos = await navegador.avaliar(`(() => {
+        const fixos = [...document.querySelectorAll('body *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && e.getBoundingClientRect().height > 0);
+        return fixos.map((e, i) => { e.dataset.fixo = i; const r = e.getBoundingClientRect(); return { y: r.top, altura: r.height }; });
+      })()`);
+      for (const fixo of fixos) {
+        const lugar = fixo.y < 200 ? 'cabecalho' : 'barra';
+        guardar(`${nome}-${lugar}`, await navegador.capturar({ y: fixo.y, largura: 390, altura: fixo.altura }));
+        posicoes[`${nome}-${lugar}`] = fixo;
+      }
+      await navegador.avaliar(`document.querySelectorAll('[data-fixo]').forEach((e) => (e.style.visibility = 'hidden')), true`);
+      const altura = Math.min(alturaMaxima, await navegador.avaliar('document.documentElement.scrollHeight'));
+      guardar(nome, await navegador.capturar({ largura: 390, altura }));
+    };
+
+    // O site da Inês, com vagas
+    await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
+    guardar('site', await navegador.capturar());
+    await paginaInteira('site-inteiro', `/${slug}/`, 3600);
+    await navegador.abrir(`${a.BASE}/${slug}/`, COMPUTADOR);
+    guardar('site-computador', await navegador.capturar());
+
+    // A app: o topo (com as visitas) e as vagas, antes e depois do toque em "Sem vagas"
+    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
+    guardar('app', await navegador.capturar());
+    const vagas = await posicaoDe(navegador, 'section[aria-labelledby="t-vagas"]');
+    const zonaVagas = { y: Math.round(vagas.y - 28), largura: 390, altura: 844 };
+    guardar('app-vagas', await navegador.capturar(zonaVagas));
+    const botao = await posicaoDe(navegador, '.opcao-vagas--nao');
+    posicoes.toqueSemVagas = { x: botao.x + botao.largura * 0.42, y: botao.y - zonaVagas.y + botao.altura * 0.4 };
+    await navegador.avaliar(`document.querySelector('.opcao-vagas--nao').click(), true`);
+    for (let i = 0; i < 50 && !(await navegador.avaliar(`/Guardado/.test(document.body.innerText)`)); i++) await esperar(100);
+    await esperar(400);
+    guardar('app-sem-vagas', await navegador.capturar(zonaVagas));
+
+    // O site já sem vagas (a app publica-o sozinha) e a página dos colegas com vagas
+    for (let i = 0; i < 60 && !/Lista de espera/.test(await a.texto(`/${slug}/`)); i++) await esperar(250);
+    await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
+    guardar('site-sem-vagas', await navegador.capturar());
+    posicoes.contactos = await posicaoDe(navegador, '#contactos');
+    guardar('site-lista-de-espera', await navegador.capturar({ y: posicoes.contactos.y, largura: 390, altura: 844 }));
+    await paginaInteira('site-sem-vagas-inteiro', `/${slug}/`, 99999);
+    await navegador.abrir(`${a.BASE}/rede/${slug}`, TELEMOVEL);
+    guardar('rede', await navegador.capturar());
+    await navegador.abrir(`${a.BASE}/psicologos/braga`, TELEMOVEL);
+    guardar('diretorio', await navegador.capturar());
+
+    // O assistente: em cada estado, as respostas até aí (o assistente guarda-as no browser) e o passo certo
+    await navegador.abrir(`${a.BASE}/comecar`, ASSISTENTE);
+    let acumuladas = { ...RESPOSTAS_INICIAIS };
+    for (const [n, estado] of ESTADOS_DO_ASSISTENTE.entries()) {
+      acumuladas = { ...acumuladas, ...estado.respostas };
+      await navegador.avaliar(`localStorage.setItem('consultorio-aberto:pedido', ${JSON.stringify(JSON.stringify(acumuladas))}), true`);
+      await navegador.abrir(`${a.BASE}/comecar`, ASSISTENTE);
+      // Espera pela pré-visualização (o site pede-se ao servidor pouco depois de as respostas mudarem)
+      for (let i = 0; i < 60 && !(await navegador.avaliar(`!!document.querySelector('.moldura iframe')?.contentDocument?.querySelector('main')`)); i++) await esperar(100);
+      await esperar(600);
+      for (let passo = 0; passo < estado.passo; passo++) {
+        const antes = await navegador.avaliar(`document.querySelector('.progresso__texto').textContent`);
+        await navegador.avaliar(`document.querySelector('.navegacao__seguinte').click(), true`);
+        await esperar(150);
+        // Os passos opcionais (sobre ti e a fotografia) ficam para depois
+        if ((await navegador.avaliar(`document.querySelector('.progresso__texto').textContent`)) === antes) {
+          await navegador.avaliar(`document.querySelector('.navegacao .botao--texto').click(), true`);
+          await esperar(150);
+        }
+      }
+      await esperar(1400);
+      const progresso = await navegador.avaliar(`(() => {
+        const barra = document.querySelector('.progresso').getBoundingClientRect();
+        const texto = document.querySelector('.progresso__texto').getBoundingClientRect();
+        return { x: barra.left - 4, y: barra.top - 6 + scrollY, largura: barra.width + 8, altura: texto.bottom - barra.top + 12 };
+      })()`);
+      guardar(`comecar-${n}-progresso`, await navegador.capturar(progresso));
+      // Só o conteúdo do passo: o formulário ocupa a altura toda do painel, com a pergunta ao meio
+      const perguntas = await navegador.avaliar(`(() => {
+        const zonas = [...document.querySelector('.passo').children].map((filho) => filho.getBoundingClientRect()).filter((r) => r.height > 0);
+        const esquerda = Math.min(...zonas.map((r) => r.left));
+        const topo = Math.min(...zonas.map((r) => r.top));
+        return { x: esquerda - 8, y: topo - 8 + scrollY, largura: Math.max(...zonas.map((r) => r.right)) - esquerda + 16, altura: Math.max(...zonas.map((r) => r.bottom)) - topo + 16 };
+      })()`);
+      guardar(`comecar-${n}-perguntas`, await navegador.capturar(perguntas));
+      guardar(`comecar-${n}-site`, await navegador.capturar(await posicaoDe(navegador, '.moldura iframe')));
+    }
+    await navegador.avaliar(`localStorage.clear(), true`);
+
+    // Os papéis, como saem na impressora. Com um domínio, o cartaz e os cartões mostram-no em vez do endereço da app
+    // (e o site deixa de abrir no endereço da app: por isso fica para o fim).
+    const base = a.abrirBaseDeDados(app);
+    try {
+      await guardarNoPainel(admin, base, 'Inês Exemplo', { dominio: 'inesexemplo.pt' });
+    } finally {
+      base.fechar();
+    }
+    await navegador.pedir('Emulation.setEmulatedMedia', { media: 'print' });
+    for (const peca of ['consentimento', 'contrato', 'cartaz-qr']) {
+      await navegador.abrir(`${a.BASE}/meu/imprimir/${peca}`, A4);
+      guardar(`papel-${peca}`, await navegador.capturar({ largura: A4.largura, altura: A4.altura }));
+    }
+    await navegador.abrir(`${a.BASE}/meu/imprimir/cartao-grafica`, { largura: 344, altura: 231, escala: 3 });
+    guardar('papel-cartao', await navegador.capturar({ largura: 344, altura: 231 }));
+    await navegador.pedir('Emulation.setEmulatedMedia', { media: '' });
+
+    // Antes de abrir: a página principal com a lista e a calculadora a levar a ela
+    await app.parar();
+    app = await a.arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
+    await navegador.abrir(`${a.BASE}/`, TELEMOVEL);
+    guardar('principal', await navegador.capturar());
+    const lista = await posicaoDe(navegador, '#lista');
+    guardar('principal-lista', await navegador.capturar({ y: lista.y, largura: 390, altura: 844 }));
+    await navegador.abrir(`${a.BASE}/quanto-cobrar`, TELEMOVEL);
+    guardar('calculadora', await navegador.capturar());
+    const resultado = await posicaoDe(navegador, '.resultado');
+    guardar('calculadora-resultado', await navegador.capturar({ y: resultado.y - 24, largura: 390, altura: 844 }));
+    guardar('calculadora-preco', await navegador.capturar(resultado));
+    // As contas do ano, sem a nota do fim
+    await navegador.avaliar(`document.querySelector('.contas__nota').style.display = 'none', true`);
+    guardar('calculadora-contas', await navegador.capturar(await posicaoDe(navegador, 'section[aria-labelledby="t-contas"]')));
+
+    fs.writeFileSync(path.join(pasta, 'posicoes.json'), JSON.stringify(posicoes, null, 2));
+    return posicoes;
+  } finally {
+    await navegador?.fechar();
+    await app.parar();
+    fs.rmSync(app.pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+}
+
+module.exports = { capturarProduto };
+
+// node marketing/fonte/capturas.cjs <pasta>: só as capturas, para as ver
+if (require.main === module) {
+  capturarProduto(path.resolve(process.argv[2] ?? 'capturas')).catch((erro) => {
+    console.error(erro);
+    process.exitCode = 1;
+  });
+}

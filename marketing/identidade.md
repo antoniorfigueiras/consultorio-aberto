@@ -1,6 +1,8 @@
-# Identidade gráfica (para o Canva)
+# Identidade gráfica
 
 É a mesma do site. Assim, quem chega do Instagram reconhece logo a página.
+
+As publicações e as stories em [posts/](posts/) e [stories/](stories/) já a seguem. Esta é a referência para peças novas, quer as peças a Claude, quer as faças no Canva.
 
 ## Cores
 
@@ -83,15 +85,15 @@ Os originais, em SVG, estão em `app/modelos/partilhado/marca/`. O Canva também
 - Evita as fotografias de banco gastas: o sofá de terapia, as mãos na cabeça, os cérebros, as peças de puzzle.
 - Nunca mostres pessoas a parecer pacientes em sofrimento.
 
-## Os 5 modelos a criar no Canva
+## Os modelos das publicações
 
-Cria-os uma vez e duplica-os para cada publicação.
+As peças feitas seguem estes 5 modelos. Uma peça nova encaixa num deles.
 
-1. **Capa de carrossel:** fundo pinho. Título em Instrument Serif, cor papel, com a palavra-chave em itálico alperce. O logótipo para fundo escuro em baixo, pequeno.
-2. **Slide de conteúdo:** fundo papel. O número do slide em cima, pequeno, em grafite ("02/05"). Título em serif pinho, texto em sans grafite. O símbolo pequeno no canto de baixo.
-3. **Slide final:** fundo linho. "Abrimos em breve." em serif pinho. Por baixo, uma cápsula pinho com "Entra na lista: ligação na bio" em papel. Em baixo, `consultorioaberto.pt`.
-4. **Story:** fundo linho ou pinho, com a zona segura marcada numa camada escondida, e lugar para o autocolante a meio, em baixo.
-5. **Capa de vídeo:** fundo pinho, com o título grande ao centro.
+1. **Capa de carrossel:** fundo pinho, com o símbolo em grande, num tom de pinho mais claro. Título em Instrument Serif, cor papel, com a palavra-chave em itálico alperce. Em baixo, o logótipo para fundo escuro e uma seta alperce (desliza).
+2. **Slide de conteúdo:** fundo papel (ou linho, para variar). O número do slide em cima, à esquerda, em grafite ("02 / 05"), e o símbolo pequeno à direita. Título em serif pinho, com a palavra-chave sublinhada a alperce, e texto em sans grafite. Por baixo, uma captura do produto num telemóvel ou numa janela, ou uma lista em cartões.
+3. **Slide final:** fundo linho. O título e uma cápsula pinho com "Entra na lista: ligação na bio" em papel. Em baixo, o logótipo e `consultorioaberto.pt`.
+4. **Story:** fundo linho, papel ou pinho, com o texto em cima, abaixo dos 250 px. O espaço em baixo fica livre para o autocolante.
+5. **Capa de vídeo:** fundo pinho, com o título grande e o produto num telemóvel.
 
 ## Tom de voz
 

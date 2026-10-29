@@ -1,0 +1,669 @@
+// O conteúdo e o desenho das imagens do Instagram: as publicações (1080 × 1350), as stories (1080 × 1920) e as camadas
+// dos vídeos. Cada peça é uma página HTML com as letras, as cores e o logótipo da marca, que o gerar.cjs fotografa.
+// Os textos são os de posts.md e stories.md: se mudares um, muda o outro.
+
+const POST = { largura: 1080, altura: 1350 };
+const STORY = { largura: 1080, altura: 1920 };
+
+// ---------- Elementos ----------
+
+const escapar = (texto) => String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// O texto de um parágrafo: as palavras com hífen (atualiza-se, diz-te) não se partem ao fim da linha
+const textoHtml = (texto) => escapar(texto).replace(/\p{L}+(?:-\p{L}+)+/gu, (palavra) => `<span class="junto">${palavra}</span>`);
+
+// *palavras* ficam em itálico. Em fundo claro, com o traço alperce por baixo, como na página principal.
+const TRACO = '<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>';
+const realcar = (texto, { traco = true } = {}) =>
+  textoHtml(texto).replace(/\*([^*]+)\*/g, (_, palavras) => (traco ? `<em class="sublinhado">${palavras}${TRACO}</em>` : `<em>${palavras}</em>`));
+
+const ANEL = 'M64.06 41.93A27 27 0 1 1 37.47 33.8';
+const TRACO_DO_SIMBOLO = 'M66.68 25.08L73.74 14.21';
+const simbolo = ({ anel = '#14352D', altura = 46 } = {}) =>
+  `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="#F2A65A" stroke-width="12" stroke-linecap="round"/></svg>`;
+
+// O símbolo em grande, como fundo, num só tom (o traço alperce, em grande, parece uma mancha)
+const anelGrande = ({ anel = '#1F4A3F', largura = 760, x = 360, y = 640 } = {}) =>
+  `<svg class="anel" style="left:${x}px;top:${y}px;width:${largura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/></svg>`;
+
+const logotipo = ({ escuro = false, largura = 290 } = {}) => `<img class="logotipo" src="/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="" style="width:${largura}px">`;
+
+const ICONE = {
+  seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  ligacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  certo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  nao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  lupa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  cadeado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  globo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+  pino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>',
+  relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  etiqueta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>',
+  fotografia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>',
+  placa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M12 15v6M8 21h8"/></svg>',
+  sala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 18v-6a3 3 0 0 1 6 0v1h2v-1a3 3 0 0 1 6 0v6M3 18h18M7 18v2M17 18v2"/></svg>',
+  porta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>',
+  papel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+};
+
+// A barra de estado do telemóvel: as horas, a rede, o wi-fi e a bateria
+const iconesDaBarra = (escala) =>
+  `<svg style="width:${Math.round(76 * escala)}px;height:${Math.round(13 * escala)}px" viewBox="0 0 76 13" fill="#111"><rect x="0" y="8" width="3.4" height="4.6" rx="1"/><rect x="5" y="5.8" width="3.4" height="6.8" rx="1"/><rect x="10" y="3.4" width="3.4" height="9.2" rx="1"/><rect x="15" y="1" width="3.4" height="11.6" rx="1"/><path d="M30.6 3.6a10.4 10.4 0 0 1 14.3 0l1.3-1.4a12.3 12.3 0 0 0-16.9 0zM33.2 6.4a6.7 6.7 0 0 1 9.1 0l1.3-1.4a8.6 8.6 0 0 0-11.7 0zM35.9 9.2a2.9 2.9 0 0 1 3.7 0l-1.85 2z"/><rect x="51.5" y="0.8" width="21" height="11.4" rx="3.4" fill="none" stroke="#111" stroke-opacity=".38"/><rect x="53.3" y="2.6" width="17.4" height="7.8" rx="2"/><path d="M74.2 4.6v3.8a2.1 2.1 0 0 0 0-3.8z" fill-opacity=".4"/></svg>`;
+
+/**
+ * As medidas do telemóvel desenhado à volta das capturas (o ecrã tem 390 px do CSS de largura, como um iPhone).
+ * Os vídeos usam as mesmas, para o telemóvel ser igual nas imagens e nos vídeos.
+ */
+function geometriaDoTelemovel(largura, alturaCss = 844) {
+  const moldura = Math.round(largura * 0.034);
+  const ecra = largura - 2 * moldura;
+  const escala = ecra / 390;
+  const barra = Math.round(50 * escala);
+  const conteudo = Math.round(alturaCss * escala);
+  const raio = Math.round(largura * 0.16);
+  return { largura, moldura, ecra, escala, barra, conteudo, altura: conteudo + barra + 2 * moldura, raio, raioEcra: raio - moldura };
+}
+
+const barraDeEstado = (g, cor) =>
+  `<div class="telemovel__barra" style="height:${g.barra}px;background:${cor};font-size:${Math.round(16 * g.escala)}px;padding:0 ${Math.round(30 * g.escala)}px 0 ${Math.round(46 * g.escala)}px"><span>9:41</span>${iconesDaBarra(g.escala)}</div>`;
+const ilha = (g) => `<i class="telemovel__ilha" style="top:${Math.round(11 * g.escala)}px;width:${Math.round(120 * g.escala)}px;height:${Math.round(34 * g.escala)}px"></i>`;
+
+// Um telemóvel com uma captura (de cima para baixo, com alturaCss px do CSS à vista)
+function telemovel({ captura, largura, x, y, alturaCss = 844, barra = '#FAF7F2', rodar = 0, z = 1 }) {
+  const g = geometriaDoTelemovel(largura, alturaCss);
+  return `<div class="telemovel" style="left:${x}px;top:${y}px;width:${g.largura}px;border-width:${g.moldura}px;border-radius:${g.raio}px;z-index:${z};${rodar ? `transform:rotate(${rodar}deg);` : ''}">
+    <div class="telemovel__ecra" style="border-radius:${g.raioEcra}px">${barraDeEstado(g, barra)}<div class="telemovel__conteudo" style="height:${g.conteudo}px"><img src="/capturas/${captura}.png" alt=""></div></div>${ilha(g)}
+  </div>`;
+}
+
+// Uma janela de navegador com o site no computador (1280 px do CSS de largura)
+function janela({ captura, largura, x, y, endereco }) {
+  const barra = Math.round(largura * 0.058);
+  return `<div class="janela" style="left:${x}px;top:${y}px;width:${largura}px">
+    <div class="janela__barra" style="height:${barra}px"><span class="janela__pontos"><i></i><i></i><i></i></span><span class="janela__endereco" style="height:${Math.round(barra * 0.62)}px;font-size:${Math.round(barra * 0.36)}px">${ICONE.cadeado}${escapar(endereco)}</span><span class="janela__pontos janela__pontos--vazio"><i></i><i></i><i></i></span></div>
+    <img src="/capturas/${captura}.png" alt="">
+  </div>`;
+}
+
+// Um cartão da app ou da calculadora, recortado da captura (raio em px do CSS)
+const cartao = ({ captura, largura, x, y, raio = 24, larguraCss = 350, rodar = 0 }) =>
+  `<div class="cartao-captura" style="left:${x}px;top:${y}px;width:${largura}px;border-radius:${Math.round((raio * largura) / larguraCss)}px;${rodar ? `transform:rotate(${rodar}deg)` : ''}"><img src="/capturas/${captura}.png" alt=""></div>`;
+
+const papel = ({ captura, largura, x, y, rodar = 0, z = 1 }) =>
+  `<div class="papel" style="left:${x}px;top:${y}px;width:${largura}px;transform:rotate(${rodar}deg);z-index:${z}"><img src="/capturas/${captura}.png" alt=""></div>`;
+
+// Uma lista com um sinal à esquerda de cada linha (certo, ou nao para o que não se faz)
+const lista = (itens, { topo = 64, icones = {} } = {}) =>
+  `<ul class="lista" style="margin-top:${topo}px">${itens
+    .map((item) => {
+      const nao = item.startsWith('!');
+      const texto = nao ? item.slice(1) : item;
+      return `<li class="lista__item${nao ? ' lista__item--nao' : ''}"><span class="lista__icone">${icones[texto] ?? (nao ? ICONE.nao : ICONE.certo)}</span>${textoHtml(texto)}</li>`;
+    })
+    .join('')}</ul>`;
+
+const botao = (texto, { claro = false } = {}) => `<p class="botao${claro ? ' botao--alperce' : ''}">${textoHtml(texto)}${ICONE.ligacao}</p>`;
+
+// ---------- Modelos ----------
+
+// Capa de carrossel: fundo pinho, título grande, o logótipo em baixo e a seta de deslizar
+function capa({ etiqueta, titulo, sub = '', antes = '', tamanho = 124 }) {
+  return `<div class="peca peca--pinho">
+    ${anelGrande()}
+    <div class="topo"><span class="etiqueta">${escapar(etiqueta)}</span></div>
+    <div class="capa__meio">${antes}<h1 class="titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: false })}</h1>${sub ? `<p class="capa__sub">${textoHtml(sub)}</p>` : ''}</div>
+    <div class="rodape">${logotipo({ escuro: true, largura: 300 })}<span class="deslizar">${ICONE.seta}</span></div>
+  </div>`;
+}
+
+const contador = (numero, total) => `<span class="contador">${String(numero).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`;
+
+// Slide de conteúdo: o número do slide, o título, o texto e uma imagem. Os telemóveis e as janelas vão em posição
+// absoluta; o resto vem a seguir ao texto e, com centrar, fica tudo ao meio da altura.
+function conteudo({ numero, total, etiqueta = '', titulo, texto = '', visual = '', fundo = 'papel', tamanho = 96, largura = 904, centrar = false }) {
+  return `<div class="peca peca--${fundo}">
+    <div class="topo">${contador(numero, total)}${simbolo()}</div>
+    <div class="conteudo__corpo${centrar ? ' conteudo__corpo--centrado' : ''}">
+      ${etiqueta ? `<span class="etiqueta conteudo__etiqueta">${escapar(etiqueta)}</span>` : ''}
+      <h2 class="titulo ${etiqueta ? 'conteudo__titulo--etiqueta' : 'conteudo__titulo'}" style="font-size:${tamanho}px;max-width:${largura}px">${realcar(titulo)}</h2>
+      ${texto ? `<p class="texto conteudo__texto" style="max-width:${largura}px">${textoHtml(texto)}</p>` : ''}
+      ${visual}
+    </div>
+  </div>`;
+}
+
+// Slide final: o pedido (entrar na lista), com o logótipo e o endereço em baixo
+function final({ numero, total, titulo, texto = '', pedido = 'Entra na lista: ligação na bio', nota = '', visual = '', antes = '', fundo = 'linho', tamanho = 104, largura = 904 }) {
+  return `<div class="peca peca--${fundo}">
+    <div class="topo">${contador(numero, total)}</div>
+    <div class="final__meio" style="max-width:${largura}px">${antes}${titulo ? `<h2 class="titulo" style="font-size:${tamanho}px">${realcar(titulo)}</h2>` : ''}${texto ? `<p class="texto">${textoHtml(texto)}</p>` : ''}${botao(pedido)}${nota ? `<p class="nota">${textoHtml(nota)}</p>` : ''}</div>
+    ${visual}
+    <div class="rodape">${logotipo()}<span class="endereco">consultorioaberto.pt</span></div>
+  </div>`;
+}
+
+// Story: o texto em cima, longe dos 250 px de cima e de baixo, e espaço livre para os autocolantes do Instagram
+function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true }) {
+  const escuro = fundo === 'pinho';
+  return `<div class="peca peca--${fundo} story">
+    ${anel ? anelGrande(escuro ? { x: 560, y: -170, largura: 620 } : { anel: fundo === 'linho' ? '#E6DED0' : '#EEE8DE', x: 560, y: -170, largura: 620 }) : ''}
+    ${etiqueta ? `<span class="etiqueta">${escapar(etiqueta)}</span>` : ''}
+    <h1 class="titulo story__titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: !escuro })}</h1>
+    ${texto ? `<p class="texto story__texto">${textoHtml(texto)}</p>` : ''}
+    ${visual}
+    <div class="story__marca">${simbolo({ anel: escuro ? '#FAF7F2' : '#14352D', altura: 40 })}<span>consultorioaberto.pt</span></div>
+  </div>`;
+}
+
+// ---------- Imagens dos slides ----------
+
+// Um telemóvel ao fundo do slide, a sair pela margem de baixo
+const telemovelEmBaixo = (captura, { largura = 470, y = 640, x } = {}) => telemovel({ captura, largura, x: x ?? Math.round((1080 - largura) / 2), y });
+
+// Um telemóvel numa story, que se desvanece em baixo para deixar lugar ao autocolante
+const telemovelNaStory = (captura, { largura = 500, y = 700, altura = 760 } = {}) =>
+  `<div class="desvanecer" style="left:0;top:${y - 60}px;width:1080px;height:${altura + 60}px">${telemovel({ captura, largura, x: Math.round((1080 - largura) / 2), y: 60 })}</div>`;
+
+// IRS Jovem: a parte isenta em cada um dos 10 anos
+function graficoIrsJovem() {
+  const grupos = [
+    { valor: 100, anos: [1] },
+    { valor: 75, anos: [2, 3, 4] },
+    { valor: 50, anos: [5, 6, 7] },
+    { valor: 25, anos: [8, 9, 10] },
+  ];
+  const alturaMaxima = 330;
+  return `<div class="grafico">${grupos
+    .map(
+      ({ valor, anos }) => `<div class="grafico__grupo" style="flex:${anos.length}">
+        <span class="grafico__valor">${valor}%</span>
+        <div class="grafico__barras">${anos.map(() => `<i style="height:${Math.round((alturaMaxima * valor) / 100)}px"></i>`).join('')}</div>
+        <div class="grafico__anos">${anos.map((ano) => `<span>${ano}.º</span>`).join('')}</div>
+      </div>`,
+    )
+    .join('')}</div>
+    <p class="grafico__legenda">Ano de trabalho. Em 2026, ficam isentos até 29 542 € por ano.</p>`;
+}
+
+// A ficha de um consultório no Google Maps (genérica, sem a marca da Google)
+function fichaDoMapa() {
+  const linhas = [
+    ['etiqueta', 'Categoria', 'Psicólogo'],
+    ['pino', 'Morada', 'Rua do Exemplo, 10, Braga'],
+    ['relogio', 'Horário', 'Segunda a sexta, das 9h às 20h'],
+    ['fotografia', 'Fotografias', 'O consultório, por dentro e por fora'],
+    ['globo', 'Site', 'inesexemplo.pt'],
+  ];
+  return `<div class="ficha-mapa">
+    <div class="ficha-mapa__fotos"><i></i><i></i><i></i></div>
+    <p class="ficha-mapa__nome">Inês Exemplo · Psicóloga clínica</p>
+    <ul>${linhas.map(([icone, rotulo, valor]) => `<li><span class="ficha-mapa__icone">${ICONE[icone]}</span><span><small>${rotulo}</small>${escapar(valor)}</span><span class="ficha-mapa__certo">${ICONE.certo}</span></li>`).join('')}</ul>
+  </div>`;
+}
+
+// ---------- As publicações ----------
+
+const PUBLICACOES = [
+  {
+    pasta: '1-abrimos-em-breve',
+    slides: [
+      () => capa({ etiqueta: 'Sites para psicólogos', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Um site feito para *psicólogos*.',
+          texto: 'Pronto em 48 horas. Respondes a umas perguntas, e nós tratamos do resto.',
+          visual: janela({ captura: 'site-computador', largura: 900, x: 190, y: 660, endereco: 'inesexemplo.pt' }) + telemovel({ captura: 'site', largura: 290, x: 88, y: 800, z: 2 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'As vagas, *sempre certas*.',
+          texto: 'Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera.',
+          visual: telemovel({ captura: 'app-sem-vagas', largura: 400, x: 96, y: 700, z: 2 }) + telemovel({ captura: 'site-sem-vagas', largura: 400, x: 584, y: 790 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'Feito para as regras da *profissão*.',
+          visual: lista(['Cédula à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem cookies', 'Domínio em teu nome'], { topo: 72 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t, largura: 540, tamanho: 104,
+          titulo: 'Abrimos em *breve*.',
+          texto: 'Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada.',
+          pedido: 'Ligação na bio',
+          visual: telemovel({ captura: 'principal-lista', largura: 400, x: 640, y: 300 }),
+        }),
+    ],
+  },
+  {
+    pasta: '2-quanto-cobrar',
+    slides: [
+      () => capa({ etiqueta: 'Guia rápido · Recibos verdes', titulo: 'Quanto deves *cobrar* por consulta?', sub: 'Guarda para quando fores rever os teus preços.', tamanho: 132 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'O preço não é o que *fica para ti*.',
+          texto: 'Da consulta saem a Segurança Social, o IRS e os custos do consultório.',
+          visual: cartao({ captura: 'calculadora-contas', largura: 740, x: 170, y: 660 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Segurança Social', centrar: true,
+          titulo: '*21,4%* sobre 70% do que recebes.',
+          tamanho: 104,
+          visual: `<div class="destaque">${ICONE.certo}<p>Nos primeiros 12 meses de atividade, não pagas.</p></div>
+            <div class="conta"><p class="conta__rotulo">Por exemplo, por cada 1000 € que recebes:</p><p class="conta__linha">1000 € × 70% × 21,4% = <strong>149,80 €</strong></p></div>`,
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'IRS', centrar: true,
+          titulo: 'Pagas IRS sobre *75%* do que recebes.',
+          tamanho: 104,
+          texto: 'É assim no regime simplificado, em regra. E esses 75% somam-se aos teus outros rendimentos, como um salário.',
+          visual: `<div class="barra-irs"><span class="barra-irs__parte barra-irs__parte--conta" style="flex:75">75% contam para o IRS</span><span class="barra-irs__parte" style="flex:25">25%</span></div>`,
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'IRS Jovem', centrar: true,
+          titulo: 'Até aos 35 anos, parte do rendimento fica *isenta*.',
+          tamanho: 96,
+          texto: 'Nos primeiros 10 anos de trabalho, esta é a parte que não paga IRS:',
+          visual: graficoIrsJovem(),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t, largura: 540, tamanho: 100,
+          titulo: 'Faz a conta em *1 minuto*.',
+          texto: 'A nossa calculadora grátis diz-te o preço mínimo, já com a Segurança Social, o IRS e o IRS Jovem.',
+          pedido: 'Ligação na bio',
+          nota: 'Valores de 2026. Confirma com um contabilista.',
+          visual: telemovel({ captura: 'calculadora-resultado', largura: 400, x: 640, y: 300 }),
+        }),
+    ],
+  },
+  {
+    pasta: '4-agenda-cheia',
+    slides: [
+      () => capa({ etiqueta: 'Agenda', titulo: 'A agenda está cheia. *E agora?*', tamanho: 140 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Diz no site que não tens *vagas*.',
+          texto: 'E muda quando abrir uma. Quem liga para um consultório cheio sem saber fica com má impressão.',
+          visual: telemovelEmBaixo('site-sem-vagas', { y: 700 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Oferece a lista de *espera*.',
+          texto: 'Em vez do silêncio, uma alternativa: «Deixe o seu contacto e aviso quando abrir uma vaga.»',
+          visual: telemovelEmBaixo('site-lista-de-espera', { y: 700 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Recomenda colegas com *vagas*.',
+          texto: 'Ninguém fica sem resposta, e um dia são os colegas a recomendar-te a ti.',
+          visual: telemovelEmBaixo('rede', { y: 640 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'No Consultório Aberto, isto faz-se *num toque*.',
+          texto: 'As vagas, a lista de espera e a rede de colegas, no teu telemóvel. Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '5-google-maps',
+    slides: [
+      () =>
+        capa({
+          etiqueta: 'Google Maps',
+          titulo: 'Quando procuram um psicólogo perto de casa, *apareces*?',
+          tamanho: 112,
+          antes: `<div class="pesquisa">${ICONE.lupa}<span>psicólogo perto de mim</span><i class="pesquisa__cursor"></i></div>`,
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Passo 1 de 3', centrar: true,
+          titulo: 'Cria o *perfil*.',
+          texto: 'Com a tua conta Google, em:',
+          visual: `<div class="endereco-web">${ICONE.globo}<span>business.google.com</span></div><div class="aviso"><span class="aviso__icone">!</span><p><strong>Já existe um perfil do teu consultório?</strong> Pede acesso a ele, em vez de criares outro.</p></div>`,
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Passo 2 de 3', centrar: true,
+          titulo: 'Confirma que é *teu*.',
+          texto: 'A Google escolhe como. Muitas vezes, é um vídeo curto gravado no consultório, a mostrar:',
+          visual: lista(['A rua ou a placa', 'A sala', 'Tu a abrir a porta', '!Papéis de pacientes, nunca'], { topo: 48, icones: { 'A rua ou a placa': ICONE.placa, 'A sala': ICONE.sala, 'Tu a abrir a porta': ICONE.porta } }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Passo 3 de 3', centrar: true,
+          titulo: 'Completa *tudo*.',
+          texto: 'Quanto mais completo, mais confiança dá a quem te encontra.',
+          visual: fichaDoMapa(),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Só dás consultas *online*?',
+          texto: 'A Google não aceita perfis sem um sítio onde se receba pessoas. Nesse caso, o que conta é o site.',
+          visual: telemovelEmBaixo('site', { y: 700 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'No Consultório Aberto, tratamos do perfil *contigo*.',
+          texto: 'Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '6-o-que-vem-incluido',
+    slides: [
+      () => capa({ etiqueta: 'O que inclui', titulo: 'O que vem num site do *Consultório Aberto*.', tamanho: 132 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'O site, pronto em *48 horas*.',
+          texto: 'Com o teu nome, a fotografia e a cédula, e o domínio em teu nome (como inesexemplo.pt).',
+          visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'A tua *app*.',
+          texto: 'As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou.',
+          visual: telemovelEmBaixo('app', { y: 720 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Os papéis do *consultório*.',
+          texto: 'Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR.',
+          visual:
+            papel({ captura: 'papel-consentimento', largura: 400, x: 70, y: 790, rodar: -7 }) +
+            papel({ captura: 'papel-contrato', largura: 400, x: 360, y: 740, rodar: 2, z: 2 }) +
+            papel({ captura: 'papel-cartaz-qr', largura: 380, x: 650, y: 800, rodar: 8 }) +
+            papel({ captura: 'papel-cartao', largura: 400, x: 560, y: 1080, rodar: -4, z: 3 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Ser *encontrado*.',
+          texto: 'O perfil no Google Maps (se tiveres consultório), o diretório de psicólogos e a rede de colegas.',
+          visual: telemovelEmBaixo('diretorio', { y: 640 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: '',
+          antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, a partir do segundo.</span></p></div>`,
+          texto: 'Só pagas se aprovares o site. O domínio paga-se à parte. Abrimos em breve.',
+        }),
+    ],
+  },
+];
+
+// ---------- As stories ----------
+
+const STORIES = [
+  { ficheiro: '1-pergunta-rapida', html: story({ fundo: 'linho', etiqueta: 'Pergunta rápida', titulo: 'Tens site para o teu *consultório*?' }) },
+  { ficheiro: '2-caixa-de-perguntas', html: story({ fundo: 'pinho', etiqueta: 'Caixa de perguntas', titulo: 'Qual é a parte mais *chata* de ter consultório?' }) },
+  { ficheiro: '3a-quiz', html: story({ fundo: 'papel', etiqueta: 'Quiz', titulo: 'Numa consulta, o que sai *antes* de o dinheiro ser teu?', tamanho: 108 }) },
+  {
+    ficheiro: '3b-calculadora',
+    html: story({
+      fundo: 'linho',
+      etiqueta: 'A resposta: os dois, e os custos',
+      titulo: 'Faz a tua conta em *1 minuto*.',
+      texto: 'A calculadora diz-te o preço mínimo, já com o IRS Jovem.',
+      tamanho: 108,
+      visual: telemovelNaStory('calculadora-resultado', { y: 770, altura: 640, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '5-site-de-exemplo',
+    html: story({
+      fundo: 'papel',
+      etiqueta: 'O site de exemplo',
+      titulo: 'É assim que fica um site do *Consultório Aberto*.',
+      tamanho: 104,
+      visual: telemovelNaStory('site', { y: 720, altura: 700, largura: 500 }),
+    }),
+  },
+  { ficheiro: '6-contagem-decrescente', html: story({ fundo: 'pinho', etiqueta: 'Contagem decrescente', titulo: 'Falta *pouco*.', texto: 'Ativa o lembrete e o Instagram avisa-te no dia.', tamanho: 150 }) },
+];
+
+// A capa do vídeo (publicação 3)
+const CAPA_DO_VIDEO = `<div class="peca peca--pinho story capa-video">
+  ${anelGrande({ x: 560, y: -170, largura: 620 })}
+  <span class="etiqueta">Vê um site a nascer</span>
+  <h1 class="titulo story__titulo" style="font-size:150px">${realcar('Um site em *3 minutos*.', { traco: false })}</h1>
+  ${telemovel({ captura: 'comecar-10-site', largura: 520, x: 280, y: 820, alturaCss: 872 })}
+</div>`;
+
+// ---------- As camadas dos vídeos ----------
+
+// Os telemóveis de cada vídeo: { largura, alturaCss, x, y }
+const TELEMOVEIS = {
+  assistente: { largura: 420, alturaCss: 872, x: 330, y: 1000 },
+  site: { largura: 600, alturaCss: 844, x: 240, y: 430 },
+  vagas: { largura: 480, alturaCss: 844, x: 300, y: 515 },
+};
+// A moldura sai com uma margem à volta, para a sombra
+const MARGEM_DA_MOLDURA = 120;
+
+const textoDoVideo = (titulo, { tamanho = 96, cor = 'pinho' } = {}) =>
+  `<div class="peca peca--transparente video-texto" style="color:${cor === 'pinho' ? '#14352D' : '#FAF7F2'}"><h2 class="titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: cor === 'pinho' })}</h2></div>`;
+
+function camadasDosVideos() {
+  const camadas = {
+    'reel-abertura': {
+      ...STORY,
+      html: `<div class="peca peca--pinho video-ecra">${anelGrande({ x: 560, y: -170, largura: 620 })}${simbolo({ anel: '#FAF7F2', altura: 96 })}<h1 class="titulo" style="font-size:150px">${realcar('Um site de psicólogo em *3 minutos*?', { traco: false })}</h1></div>`,
+    },
+    'reel-legenda-perguntas': { largura: 1080, altura: 150, transparente: true, html: `<div class="peca peca--transparente video-legenda"><p>Respondes a umas perguntas…</p></div>` },
+    'reel-legenda-site': { largura: 1080, altura: 150, transparente: true, html: `<div class="peca peca--transparente video-legenda"><p>…e vês o teu site a nascer.</p></div>` },
+    'reel-legenda-pronto': { largura: 1080, altura: 260, transparente: true, html: textoDoVideo('Pronto em *48 horas*.', { tamanho: 110 }) },
+    'reel-fecho': {
+      ...STORY,
+      html: `<div class="peca peca--pinho video-ecra">${anelGrande({ x: 560, y: -170, largura: 620 })}${logotipo({ escuro: true, largura: 560 })}<h1 class="titulo" style="font-size:150px">${realcar('Abrimos *em breve*.', { traco: false })}</h1>${botao('Entra na lista: ligação na bio', { claro: true })}</div>`,
+    },
+    'vagas-titulo-app': { largura: 1080, altura: 280, transparente: true, html: textoDoVideo('Mudar as vagas: *um toque*.', { tamanho: 92 }) },
+    'vagas-titulo-site': { largura: 1080, altura: 280, transparente: true, html: textoDoVideo('O site atualiza-se *sozinho*.', { tamanho: 92 }) },
+  };
+  // Para cada telemóvel: a moldura (com o ecrã transparente) e a barra de estado (sem fundo, que o vídeo pinta)
+  for (const [nome, { largura, alturaCss }] of Object.entries(TELEMOVEIS)) {
+    const g = geometriaDoTelemovel(largura, alturaCss);
+    camadas[`moldura-${nome}`] = {
+      largura: largura + 2 * MARGEM_DA_MOLDURA,
+      altura: g.altura + 2 * MARGEM_DA_MOLDURA,
+      transparente: true,
+      html: `<div class="peca peca--transparente"><div class="telemovel" style="left:${MARGEM_DA_MOLDURA}px;top:${MARGEM_DA_MOLDURA}px;width:${largura}px;height:${g.altura}px;border-width:${g.moldura}px;border-radius:${g.raio}px">${ilha(g)}</div></div>`,
+    };
+    camadas[`barra-${nome}`] = { largura: g.ecra, altura: g.barra, transparente: true, html: `<div class="peca peca--transparente">${barraDeEstado(g, 'transparent')}</div>` };
+  }
+  return camadas;
+}
+
+// ---------- A página de cada peça ----------
+
+const CSS = `
+@font-face { font-family: 'Instrument Serif'; src: url('/letras/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Instrument Serif'; src: url('/letras/instrument-serif-italico.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Instrument Sans'; src: url('/letras/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; background: transparent; }
+body { font-family: 'Instrument Sans', system-ui, sans-serif; color: #14352D; -webkit-font-smoothing: antialiased; }
+ul { list-style: none; }
+
+.peca { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 88px; }
+.peca--pinho { background: #14352D; color: #FAF7F2; }
+.peca--papel { background: #FAF7F2; }
+.peca--linho { background: #F1ECE3; }
+.peca--transparente { background: transparent; padding: 0; }
+
+.topo { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.contador { font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: #4D5A54; font-variant-numeric: tabular-nums; }
+.simbolo { display: block; }
+.etiqueta { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4D5A54; }
+.etiqueta::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #F2A65A; }
+.peca--pinho .etiqueta { color: rgba(250, 247, 242, 0.8); }
+
+.titulo { position: relative; z-index: 2; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.018em; text-wrap: balance; }
+.titulo em { font-style: italic; }
+.peca--pinho .titulo em { color: #F2A65A; }
+.sublinhado { position: relative; white-space: nowrap; }
+.sublinhado svg { position: absolute; z-index: -1; left: -3%; bottom: 0.03em; width: 106%; height: 0.17em; color: #F2A65A; overflow: visible; }
+
+.texto { position: relative; z-index: 2; font-size: 40px; line-height: 1.42; color: #4D5A54; text-wrap: pretty; }
+.junto { white-space: nowrap; }
+.peca--pinho .texto { color: rgba(250, 247, 242, 0.82); }
+.conteudo__corpo { display: flex; flex-direction: column; align-items: stretch; }
+.conteudo__corpo--centrado { flex: 1; justify-content: center; padding-bottom: 52px; }
+.conteudo__corpo > .etiqueta { align-self: flex-start; }
+.conteudo__corpo--centrado > :first-child { margin-top: 0; }
+.conteudo__titulo { margin-top: 76px; }
+.conteudo__etiqueta { margin-top: 72px; }
+.conteudo__titulo--etiqueta { margin-top: 28px; }
+.conteudo__texto { margin-top: 32px; }
+
+.anel { position: absolute; z-index: 0; }
+.capa__meio { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.capa__sub { margin-top: 44px; font-size: 44px; line-height: 1.32; color: rgba(250, 247, 242, 0.82); }
+.rodape { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; }
+.logotipo { display: block; }
+.deslizar { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #F2A65A; color: #14352D; }
+.deslizar svg { width: 42px; height: 42px; }
+.endereco { font-size: 28px; font-weight: 600; color: #4D5A54; }
+
+.final__meio { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.final__meio .texto { margin-top: 36px; }
+.botao { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 18px; margin-top: 56px; padding: 30px 46px; border-radius: 999px; background: #14352D; color: #FAF7F2; font-size: 36px; font-weight: 600; box-shadow: 0 24px 44px -26px rgba(20, 53, 45, 0.9); }
+.botao svg { width: 36px; height: 36px; }
+.botao--alperce { background: #F2A65A; color: #14352D; box-shadow: none; }
+.nota { margin-top: 36px; font-size: 28px; line-height: 1.45; color: #4D5A54; }
+
+.telemovel { position: absolute; border-style: solid; border-color: #0E1311; background: transparent; box-shadow: 0 0 0 3px #2D3532, 0 70px 120px -55px rgba(20, 53, 45, 0.7), 0 30px 60px -30px rgba(20, 53, 45, 0.3); }
+.telemovel__ecra { position: relative; overflow: hidden; background: #FAF7F2; }
+.telemovel__barra { position: relative; display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: #111; letter-spacing: -0.01em; }
+.telemovel__barra svg { display: block; }
+.telemovel__ilha { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 999px; background: #0E1311; }
+.telemovel__conteudo { overflow: hidden; }
+.telemovel__conteudo img { display: block; width: 100%; }
+
+.janela { position: absolute; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 53, 45, 0.08), 0 50px 80px -40px rgba(20, 53, 45, 0.55), 0 20px 40px -20px rgba(20, 53, 45, 0.25); }
+.janela img { display: block; width: 100%; }
+.janela__barra { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 26px; background: #EDE7DD; border-bottom: 1px solid #E0D9CD; }
+.janela__pontos { display: flex; gap: 10px; }
+.janela__pontos i { width: 14px; height: 14px; border-radius: 50%; background: #D3CBBE; }
+.janela__pontos--vazio { visibility: hidden; }
+.janela__endereco { display: flex; align-items: center; justify-content: center; gap: 10px; width: 44%; border-radius: 999px; background: #FAF7F2; color: #4D5A54; font-weight: 500; }
+.janela__endereco svg { width: 1em; height: 1em; }
+
+.cartao-captura { position: absolute; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 53, 45, 0.06), 0 60px 110px -50px rgba(20, 53, 45, 0.55), 0 24px 48px -28px rgba(20, 53, 45, 0.25); }
+.cartao-captura img { display: block; width: 100%; }
+.papel { position: absolute; background: #fff; box-shadow: 0 50px 90px -45px rgba(20, 53, 45, 0.6), 0 2px 8px rgba(20, 53, 45, 0.1); }
+.papel img { display: block; width: 100%; }
+
+.lista { position: relative; z-index: 2; display: grid; gap: 18px; }
+.lista__item { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 32px; background: #fff; border: 1px solid #E5DFD4; font-size: 40px; font-weight: 600; color: #14352D; }
+.lista__icone { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #DCE6D5; color: #14352D; }
+.lista__icone svg { width: 32px; height: 32px; }
+.lista__item--nao { background: transparent; color: #4D5A54; }
+.lista__item--nao .lista__icone { background: #ECEAE6; color: #4A4E59; }
+
+.destaque { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; margin-top: 64px; padding: 36px 40px; border-radius: 32px; background: #DCE6D5; font-size: 40px; line-height: 1.35; font-weight: 600; }
+.destaque svg { flex: none; width: 60px; height: 60px; padding: 12px; border-radius: 50%; background: #14352D; color: #FAF7F2; }
+.conta { position: relative; z-index: 2; margin-top: 44px; padding: 36px 40px; border-radius: 32px; background: #fff; border: 1px solid #E5DFD4; }
+.conta__rotulo { font-size: 32px; line-height: 1.4; color: #4D5A54; }
+.conta__linha { margin-top: 16px; font-size: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.conta__linha strong { font-weight: 700; }
+
+.barra-irs { position: relative; z-index: 2; display: flex; gap: 6px; height: 132px; margin-top: 64px; }
+.barra-irs__parte { display: flex; align-items: center; justify-content: center; border-radius: 28px; background: #DCE6D5; font-size: 36px; font-weight: 600; }
+.barra-irs__parte--conta { justify-content: flex-start; padding: 0 40px; background: #14352D; color: #FAF7F2; }
+
+.grafico { position: relative; z-index: 2; display: flex; gap: 14px; align-items: flex-end; height: 470px; margin-top: 44px; }
+.grafico__grupo { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.grafico__valor { padding-bottom: 14px; font-size: 38px; font-weight: 700; text-align: center; }
+.grafico__barras { display: flex; gap: 14px; align-items: flex-end; border-bottom: 3px solid #14352D; }
+.grafico__barras i { flex: 1; border-radius: 12px 12px 0 0; background: #14352D; }
+.grafico__grupo:nth-child(n + 2) .grafico__barras i { background: #1F4A3F; }
+.grafico__anos { display: flex; gap: 14px; padding-top: 14px; }
+.grafico__anos span { flex: 1; text-align: center; font-size: 26px; font-weight: 600; color: #4D5A54; }
+.grafico__legenda { position: relative; z-index: 2; margin-top: 26px; font-size: 28px; line-height: 1.4; color: #4D5A54; }
+
+.pesquisa { display: flex; align-items: center; gap: 26px; width: 100%; height: 132px; margin-bottom: 72px; padding: 0 46px; border-radius: 999px; background: #FAF7F2; color: #14352D; font-size: 44px; box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.6); }
+.pesquisa svg { flex: none; width: 50px; height: 50px; color: #4D5A54; }
+.pesquisa__cursor { width: 4px; height: 56px; margin-left: -18px; border-radius: 2px; background: #F2A65A; }
+
+.aviso { position: relative; z-index: 2; display: flex; gap: 30px; align-items: flex-start; margin-top: 72px; padding: 40px 44px; border-radius: 32px; background: #fff; border: 1px solid #E5DFD4; font-size: 40px; line-height: 1.4; color: #4D5A54; }
+.aviso strong { display: block; margin-bottom: 8px; color: #14352D; font-weight: 600; }
+.aviso__icone { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #F2A65A; color: #14352D; font-size: 40px; font-weight: 700; }
+
+.endereco-web { position: relative; z-index: 2; display: flex; align-items: center; gap: 22px; margin-top: 52px; padding: 30px 42px; border-radius: 999px; background: #fff; border: 1px solid #E5DFD4; font-size: 42px; font-weight: 600; box-shadow: 0 40px 70px -45px rgba(20, 53, 45, 0.45); }
+.endereco-web svg { flex: none; width: 48px; height: 48px; color: #4D5A54; }
+.ficha-mapa { position: relative; z-index: 2; margin-top: 48px; overflow: hidden; border-radius: 34px; background: #fff; border: 1px solid #E5DFD4; box-shadow: 0 50px 90px -50px rgba(20, 53, 45, 0.45); }
+.ficha-mapa__fotos { display: flex; gap: 6px; height: 104px; }
+.ficha-mapa__fotos i { flex: 1; background: #DCE6D5; }
+.ficha-mapa__fotos i:nth-child(2) { background: #E9E2D6; }
+.ficha-mapa__fotos i:nth-child(3) { background: #CFDCC6; }
+.ficha-mapa__nome { padding: 26px 40px 4px; font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1.1; }
+.ficha-mapa ul { padding: 2px 40px 16px; }
+.ficha-mapa li { display: flex; align-items: center; gap: 24px; padding: 12px 0; border-top: 1px solid #EFEAE2; font-size: 31px; color: #14352D; }
+.ficha-mapa li:first-child { border-top: 0; }
+.ficha-mapa li > span:nth-child(2) { flex: 1; }
+.ficha-mapa small { display: block; font-size: 22px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4D5A54; }
+.ficha-mapa__icone { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #F1ECE3; }
+.ficha-mapa__icone svg { width: 28px; height: 28px; }
+.ficha-mapa__certo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3F8F45; color: #fff; }
+.ficha-mapa__certo svg { width: 26px; height: 26px; }
+
+.preco p { display: flex; flex-direction: column; }
+.preco p + p { margin-top: 44px; padding-top: 44px; border-top: 2px solid #E0D8CA; }
+.preco strong { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 196px; line-height: 0.95; letter-spacing: -0.02em; }
+.preco p + p strong { font-size: 128px; }
+.preco span { margin-top: 12px; font-size: 40px; line-height: 1.35; color: #4D5A54; }
+
+.story { padding: 300px 88px 0; }
+.story .etiqueta { align-self: flex-start; }
+.story__titulo { margin-top: 36px; }
+.story__texto { margin-top: 40px; font-size: 44px; }
+.story__marca { position: absolute; left: 0; right: 0; top: 1590px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 28px; font-weight: 600; color: #4D5A54; }
+.peca--pinho .story__marca { color: rgba(250, 247, 242, 0.75); }
+.desvanecer { position: absolute; z-index: 1; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+.capa-video .titulo { margin-top: 36px; }
+
+.video-ecra { align-items: center; justify-content: center; text-align: center; gap: 56px; }
+.video-ecra .titulo { max-width: 900px; }
+.video-ecra .botao { margin-top: 0; }
+.video-texto { align-items: center; justify-content: center; text-align: center; padding: 0 70px; }
+.video-legenda { align-items: center; justify-content: center; }
+.video-legenda p { padding: 26px 46px; border-radius: 999px; background: #14352D; color: #FAF7F2; font-size: 40px; font-weight: 600; }
+`;
+
+const paginaHtml = ({ largura, altura, html }) =>
+  `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><style>${CSS}
+html, body, .peca { width: ${largura}px; height: ${altura}px; }</style></head><body>${html}</body></html>`;
+
+/** Todas as peças: { id, largura, altura, transparente, destino, html }. O destino das camadas dos vídeos é null. */
+function todasAsPecas() {
+  const pecas = [];
+  for (const { pasta, slides } of PUBLICACOES) {
+    slides.forEach((slide, i) => pecas.push({ id: `${pasta}-${i + 1}`, ...POST, destino: `posts/${pasta}/${i + 1}.png`, html: slide(i + 1, slides.length) }));
+  }
+  pecas.push({ id: 'capa-do-video', ...STORY, destino: 'posts/3-um-site-em-3-minutos/capa.png', html: CAPA_DO_VIDEO });
+  for (const { ficheiro, html } of STORIES) pecas.push({ id: ficheiro, ...STORY, destino: `stories/${ficheiro}.png`, html });
+  for (const [id, camada] of Object.entries(camadasDosVideos())) pecas.push({ id, transparente: false, destino: null, ...camada });
+  return pecas;
+}
+
+module.exports = { MARGEM_DA_MOLDURA, TELEMOVEIS, geometriaDoTelemovel, paginaHtml, todasAsPecas };

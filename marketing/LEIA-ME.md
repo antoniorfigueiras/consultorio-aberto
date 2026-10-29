@@ -1,18 +1,45 @@
 # Marketing do Consultório Aberto
 
-O plano para o pré-lançamento no Instagram: juntar psicólogos na lista de lançamento, sem reuniões.
+O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lançamento, sem reuniões) e as publicações já feitas, prontas a publicar.
 
-| Ficheiro | O que tem |
+| Pasta ou ficheiro | O que tem |
 |---|---|
+| [posts/](posts/) | As 6 publicações: os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
+| [stories/](stories/) | As 6 stories (1080 × 1920): as imagens e o vídeo da story 4 |
+| [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
+| [stories.md](stories.md) | O autocolante a pôr em cada story |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |
-| [identidade.md](identidade.md) | A identidade gráfica para o Canva: cores, letras, logótipo, tamanhos, modelos e tom de voz |
-| [posts.md](posts.md) | 6 publicações, com o texto de cada slide, a legenda e as hashtags |
-| [stories.md](stories.md) | 6 stories, com o texto e o autocolante de cada uma |
-| [imagens/](imagens/) | A fotografia de perfil do Instagram e os logótipos em PNG, para carregar no Canva |
+| [identidade.md](identidade.md) | A identidade gráfica: cores, letras, logótipo, tamanhos e tom de voz, para peças novas |
+| [imagens/](imagens/) | A fotografia de perfil do Instagram e os logótipos em PNG |
+| [fonte/](fonte/) | O programa que gera as imagens e os vídeos |
 
-**Por onde começar:**
+As capturas de ecrã são da app a sério, com uma psicóloga inventada (Inês Exemplo, como o site de exemplo) e números de exemplo. Nada é de uma pessoa real.
+
+## Por onde começar
 
 1. Lê o [plano](plano.md) (10 minutos).
-2. No Canva, cria os 5 modelos da [identidade](identidade.md), uma vez só. Depois, cada publicação é duplicar e trocar o texto.
-3. Antes de divulgar, a página tem de estar no ar com a lista de lançamento: é a fase 1 da secção "Antes de ir para produção", no `app/README.md`.
-4. Prepara o perfil e publica os posts 1, 2 e 6. Depois segue o calendário.
+2. Antes de divulgar, a página tem de estar no ar com a lista de lançamento: é a fase 1 da secção "Antes de ir para produção", no `app/README.md`.
+3. Prepara o perfil e publica as publicações 1, 2 e 6, no mesmo dia. Depois, segue o calendário do plano.
+
+## Como publicar
+
+1. Passa as pastas `posts` e `stories` para o telemóvel (por exemplo, pelo Google Drive ou por cabo).
+2. **Carrossel:** no Instagram, escolhe as imagens da pasta da publicação pela ordem (1, 2, 3…) e cola a legenda de [posts.md](posts.md).
+3. **Vídeo (publicação 3):** publica o `video.mp4` como reel, com a `capa.png` como capa. O vídeo não tem som: junta uma música calma da biblioteca do Instagram.
+4. **Stories:** carrega a imagem (ou o vídeo) e põe o autocolante que [stories.md](stories.md) indica, no espaço livre em baixo.
+
+## Mudar uma imagem
+
+As imagens e os vídeos saem do programa em [fonte/](fonte/). Os textos dos slides estão em `fonte/pecas.cjs` (os mesmos de [posts.md](posts.md) e [stories.md](stories.md): se mudares um, muda o outro).
+
+Para mudar um texto ou fazer uma publicação nova, pede ao Claude. Ou muda o `pecas.cjs` e corre, na pasta do projeto:
+
+```
+cd app
+npm test -- pwa
+cd ..
+node marketing/fonte/gerar.cjs
+```
+
+- **`npm test -- pwa`:** compila a app para as capturas. O gerador arranca-a com dados temporários, nunca com os teus.
+- **`gerar.cjs`:** tira as capturas, desenha as imagens e grava os vídeos (uns 5 minutos). Precisa do Edge ou do Chrome. Com `--so 2-quanto-cobrar`, refaz só as imagens dessa publicação.
