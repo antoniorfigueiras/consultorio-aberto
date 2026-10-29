@@ -209,7 +209,7 @@ O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês 
 | Tirar o aviso "Rascunho" dos termos e do acordo | `modelos/principal/config.json` (`"termosRevistos": true`) |
 | Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
 | Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
-| Site de exemplo | `modelos/exemplo.json` (volta a ser lido sempre que o servidor arranca) |
+| Site de exemplo | `modelos/exemplo.json`, com as fotografias em `modelos/exemplo/` (volta a ser lido quando o servidor arranca e sempre que o ficheiro muda) |
 
 As mudanças nos modelos aparecem logo, sem reiniciar.
 

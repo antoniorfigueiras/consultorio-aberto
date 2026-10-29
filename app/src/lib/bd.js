@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { DADOS, FOTOGRAFIAS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
@@ -125,8 +125,16 @@ function bd() {
 }
 
 // O site de exemplo da página principal vive na base de dados, mas quem manda é modelos/exemplo.json:
-// sempre que o servidor arranca, o exemplo é atualizado a partir do ficheiro
+// o exemplo é atualizado a partir do ficheiro quando o servidor arranca e sempre que o ficheiro muda (exemploAtualizado)
+const mudancaDoExemplo = () => statSync(path.join(MODELOS, 'exemplo.json')).mtimeMs;
+
+export function exemploAtualizado() {
+  if (globalThis.__exemploLidoEm === mudancaDoExemplo()) return;
+  semearExemplo(bd());
+}
+
 function semearExemplo(ligacao) {
+  globalThis.__exemploLidoEm = mudancaDoExemplo();
   const { slug, ...dados } = JSON.parse(readFileSync(path.join(MODELOS, 'exemplo.json'), 'utf8'));
   const agora = new Date().toISOString();
   const existente = ligacao.prepare('SELECT id, estado FROM clientes WHERE slug = ?').get(slug);

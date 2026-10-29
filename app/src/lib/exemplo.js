@@ -1,4 +1,4 @@
-import { obterClientePorSlug } from './bd';
+import { exemploAtualizado, obterClientePorSlug } from './bd';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
 import { configPrincipal } from './modelo';
 
@@ -12,6 +12,7 @@ const HORARIOS_DE_EXEMPLO = [
 // O site de exemplo da página principal (modelos/exemplo.json). Os horários livres são sempre os dos próximos dias úteis,
 // para o exemplo nunca ficar sem eles.
 export function clienteDeExemplo() {
+  exemploAtualizado();
   const cliente = obterClientePorSlug(configPrincipal().exemplo);
   if (!cliente) return null;
 
