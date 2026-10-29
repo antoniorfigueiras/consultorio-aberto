@@ -8,6 +8,7 @@ const LARGURA = 1080;
 const ALTURA = 1920;
 const PINHO = '#14352D';
 const LINHO = '#F1ECE3';
+const PAPEL = '#FAF7F2';
 const PLANO = window.PLANO;
 
 const limitar = (valor) => Math.min(1, Math.max(0, valor));
@@ -274,9 +275,159 @@ const VAGAS = {
   desenhar: vagas,
 };
 
+// Uma camada que aparece (de 0 a 1), a subir um pouco
+function aparecer(ctx, imagem, y, p) {
+  if (p <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= p;
+  ctx.drawImage(imagem, 0, y + 24 * (1 - p));
+  ctx.restore();
+}
+
+// O telemóvel a entrar por baixo (de 0 a 1)
+function telemovelAEntrar(ctx, p, nome, opcoes) {
+  ctx.save();
+  ctx.translate(0, 140 * (1 - p));
+  ctx.globalAlpha *= p;
+  telemovel(ctx, nome, opcoes);
+  ctx.restore();
+}
+
+// ---------- Story 5: o site de exemplo, a deslizar (10 segundos) ----------
+
+// Desliza aos poucos, como quem lê: quatro lanços iguais, com uma pausa entre eles
+function deslizarAosLancos(t, inicio, fim, distancia, lancos = 4) {
+  const duracao = (fim - inicio) / lancos;
+  const feitos = Math.min(lancos, Math.max(0, Math.floor((t - inicio) / duracao)));
+  const agora = feitos < lancos ? suave(entre(t - inicio - feitos * duracao, 0, duracao * 0.62)) : 0;
+  return (distancia / lancos) * (feitos + agora);
+}
+
+function exemplo(ctx, t) {
+  fundo(ctx, PAPEL);
+  aparecer(ctx, imagens['exemplo-titulo'], 130, suave(entre(t, 0, 0.8)));
+  const escala = imagens['site-inteiro'].width / 390;
+  const distancia = imagens['site-inteiro'].height / escala - 844;
+  const topo = deslizarAosLancos(t, 1.6, 8.6, distancia);
+  telemovelAEntrar(ctx, suave(entre(t, 0.2, 1.1)), 'exemplo', {
+    cor: corDoTopo(imagens['site-inteiro-cabecalho']),
+    desenhar: (area) => site(ctx, area, 'site-inteiro', topo),
+  });
+  aparecer(ctx, imagens['exemplo-fecho'], 1650, suave(entre(t, 8.4, 9)));
+}
+
+const EXEMPLO = {
+  duracao: 10,
+  imagens: ['exemplo-titulo', 'exemplo-fecho', 'moldura-exemplo', 'barra-exemplo'],
+  capturas: ['site-inteiro', 'site-inteiro-cabecalho', 'site-inteiro-barra'],
+  desenhar: exemplo,
+};
+
+// ---------- Story 26: os quatro estilos, no mesmo site (12 segundos) ----------
+
+const ESTILOS_DO_VIDEO = ['claro', 'fotografia', 'minimal', 'escuro'];
+const POR_ESTILO = 2.4;
+
+function estilos(ctx, t) {
+  fundo(ctx, PAPEL);
+  aparecer(ctx, imagens['estilos-titulo'], 110, suave(entre(t, 0, 0.8)));
+  const n = Math.min(ESTILOS_DO_VIDEO.length - 1, Math.floor(Math.max(0, t - 1) / POR_ESTILO));
+  const inicio = 1 + n * POR_ESTILO;
+  const p = n > 0 ? suave(entre(t, inicio, inicio + 0.5)) : 1;
+  const [antes, agora] = [ESTILOS_DO_VIDEO[Math.max(0, n - 1)], ESTILOS_DO_VIDEO[n]];
+  ctx.save();
+  ctx.globalAlpha = suave(entre(t, 0.3, 1));
+  trocarTransparente(ctx, p, () => ctx.drawImage(imagens[`estilos-fichas-${antes}`], 0, 370), () => ctx.drawImage(imagens[`estilos-fichas-${agora}`], 0, 370));
+  ctx.restore();
+  telemovelAEntrar(ctx, suave(entre(t, 0.2, 1.1)), 'estilos', {
+    cor: PAPEL,
+    desenhar: (area) => trocar(ctx, p, () => pagina(ctx, area, imagens[`estilo-${antes}`]), () => pagina(ctx, area, imagens[`estilo-${agora}`])),
+  });
+  aparecer(ctx, imagens['estilos-fecho'], 1700, suave(entre(t, 10.4, 11)));
+}
+
+const ESTILOS = {
+  duracao: 12,
+  imagens: ['estilos-titulo', 'estilos-fecho', 'moldura-estilos', 'barra-estilos', ...ESTILOS_DO_VIDEO.map((estilo) => `estilos-fichas-${estilo}`)],
+  capturas: ESTILOS_DO_VIDEO.map((estilo) => `estilo-${estilo}`),
+  desenhar: estilos,
+};
+
+// ---------- Story 28: escreve o teu nome e vê o teu site (14 segundos) ----------
+
+const NOME = 'Joana Silva';
+const ESCREVER = { inicio: 1, porLetra: 0.14 };
+const ESCRITO = ESCREVER.inicio + NOME.length * ESCREVER.porLetra;
+// Quando o site muda (o site da página espera um quarto de segundo depois da última letra): [instante, captura, o nome
+// brilha]. Como na página, só brilha o que muda pouco: o nome, e não o estilo.
+const SITES_DO_NOME = [
+  [0, 0, false],
+  [ESCREVER.inicio + 5 * ESCREVER.porLetra + 0.25, 1, true],
+  [ESCRITO + 0.25, 2, true],
+  [5.6, 3, false],
+  [7.9, 4, false],
+];
+
+// O brilho à volta do nome, quando ele muda (como na página: alperce, a desvanecer)
+function brilho(ctx, area, posicao, idade) {
+  if (!posicao || idade < 0 || idade > 1.4) return;
+  const escala = area.largura / 390;
+  ctx.save();
+  ctx.strokeStyle = `rgba(242, 166, 90, ${0.95 * (1 - idade / 1.4)})`;
+  ctx.lineWidth = 3 * escala;
+  ctx.beginPath();
+  ctx.roundRect(area.x + (posicao.x - 4) * escala, area.y + (posicao.y - 4) * escala, (posicao.largura + 8) * escala, (posicao.altura + 8) * escala, 6 * escala);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function escreverONome(ctx, t) {
+  fundo(ctx, PAPEL);
+  const titulo = t < 3.2 ? 1 : t < 5 ? 2 : 3;
+  const mudanca = titulo === 1 ? 1 : suave(entre(t, titulo === 2 ? 3.2 : 5, (titulo === 2 ? 3.2 : 5) + 0.4));
+  const entrada = suave(entre(t, 0, 0.8));
+  ctx.save();
+  ctx.globalAlpha = entrada;
+  trocarTransparente(ctx, mudanca, () => ctx.drawImage(imagens[`nome-titulo-${Math.max(1, titulo - 1)}`], 0, 100), () => ctx.drawImage(imagens[`nome-titulo-${titulo}`], 0, 100));
+  // O campo: letra a letra e, depois de escrito, o cursor a piscar
+  const letras = Math.max(0, Math.min(NOME.length, Math.floor((t - ESCREVER.inicio) / ESCREVER.porLetra) + 1));
+  const pisca = t > ESCRITO && Math.floor((t - ESCRITO) / 0.5) % 2 === 1;
+  ctx.drawImage(imagens[pisca ? 'nome-campo-sem-cursor' : `nome-campo-${t < ESCREVER.inicio ? 0 : letras}`], 0, 330);
+  ctx.restore();
+
+  const i = SITES_DO_NOME.findLastIndex(([instante]) => t >= instante);
+  const [instante, agora, brilha] = SITES_DO_NOME[i];
+  const antes = SITES_DO_NOME[Math.max(0, i - 1)][1];
+  const p = i > 0 ? suave(entre(t, instante, instante + (agora >= 3 ? 0.4 : 0.18))) : 1;
+  telemovelAEntrar(ctx, suave(entre(t, 0.2, 1.1)), 'nome', {
+    cor: PAPEL,
+    desenhar: (area) => {
+      trocar(ctx, p, () => pagina(ctx, area, imagens[`experimenta-${antes}`]), () => pagina(ctx, area, imagens[`experimenta-${agora}`]));
+      if (brilha) brilho(ctx, area, PLANO.posicoes[`experimenta-${agora}-nome`], t - instante - 0.1);
+    },
+  });
+}
+
+function fechoDoNome(ctx) {
+  ctx.drawImage(imagens['nome-fecho'], 0, 0);
+}
+
+const ESCREVER_O_NOME = {
+  duracao: 14,
+  imagens: [
+    'nome-titulo-1', 'nome-titulo-2', 'nome-titulo-3', 'nome-campo-sem-cursor', 'nome-fecho', 'moldura-nome', 'barra-nome',
+    ...Array.from({ length: NOME.length + 1 }, (_, letras) => `nome-campo-${letras}`),
+  ],
+  capturas: SITES_DO_NOME.map(([, n]) => `experimenta-${n}`),
+  desenhar: cenas([
+    { inicio: 0, desenhar: escreverONome },
+    { inicio: 10.4, desenhar: fechoDoNome },
+  ], 0.6),
+};
+
 // ---------- Gravar ----------
 
-const VIDEO = { reel: REEL, vagas: VAGAS }[PLANO.nome];
+const VIDEO = { reel: REEL, vagas: VAGAS, exemplo: EXEMPLO, estilos: ESTILOS, nome: ESCREVER_O_NOME }[PLANO.nome];
 const tela = document.getElementById('tela');
 const contexto = tela.getContext('2d');
 let preparado;

@@ -107,6 +107,49 @@
     </ul>
   </section>
 
+  <!-- ========== Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ========== -->
+  <section class="seccao experimenta" id="experimenta" aria-labelledby="t-experimenta" data-experimenta>
+    <form class="contentor experimenta__grelha" novalidate>
+      <div class="experimenta__cabeca">
+        <p class="sobretitulo">Experimenta aqui</p>
+        <h2 id="t-experimenta">Escreve o teu nome e vê o teu <em>site</em>.</h2>
+        <p class="experimenta__texto">É o site a sério, como os teus pacientes o vão ver no telemóvel. Muda o estilo e a cor, e vê-o mudar.</p>
+      </div>
+      <div class="experimenta__nome">
+        <label for="e-nome">O teu nome</label>
+        <input id="e-nome" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Por exemplo, Joana Silva">
+      </div>
+      <div class="experimenta__telemovel">
+        <div class="experimenta__barra">
+          <span class="experimenta__endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-endereco>consultorioaberto.pt/ines-exemplo</span></span>
+        </div>
+        <div class="experimenta__ecra">
+          <iframe title="O teu site, no telemóvel" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="experimenta__opcoes">
+        <fieldset>
+          <legend>Estilo</legend>
+          <div class="experimenta__estilos">
+            {{{experimentaEstilosHtml}}}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Cor</legend>
+          <div class="experimenta__cores">
+            {{{experimentaCoresHtml}}}
+          </div>
+        </fieldset>
+      </div>
+      <div class="experimenta__acao">
+        <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="experimenta__nota">Mais uns 2 minutos de perguntas e vês o resto. É grátis e sem compromisso.</p>
+      </div>
+    </form>
+  </section>
+  <!-- Sem JavaScript, o site não se mostra: a secção sai -->
+  <noscript><style>.experimenta { display: none; }</style></noscript>
+
   <!-- ========== Lista de lançamento: só antes de abrir (preLancamento em config.json, lib/lancamento.js) ========== -->
   {{{listaLancamentoHtml}}}
 
@@ -490,6 +533,7 @@
 <div class="barra-movel">
   <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
 </div>
+{{{scriptExperimenta}}}
 {{{scriptOrigem}}}
 </body>
 </html>

@@ -8,11 +8,11 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 | Semana | Stories |
 |---|---|
-| 1 (30 de novembro a 6 de dezembro) | 1 (pergunta rápida), 2 (caixa de perguntas), 7 (isto ou aquilo), 8 (rede de colegas) |
+| 1 (30 de novembro a 6 de dezembro) | 28 (escreve o teu nome, vídeo), 1 (pergunta rápida), 2 (caixa de perguntas), 7 (isto ou aquilo) |
 | 2 (7 a 13 de dezembro) | 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
 | 3 (14 a 20 de dezembro) | 4 (vagas num toque), 5 (site de exemplo), 9 (quiz do IRS Jovem), 12 (os papéis) |
 | Pausa do Natal (21 de dezembro a 3 de janeiro) | Uma ou duas, sem número (as boas festas, por exemplo) |
-| 4 (4 a 10 de janeiro) | 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
+| 4 (4 a 10 de janeiro) | 8 (rede de colegas), 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
 | 5 (11 a 17 de janeiro) | 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
 | 6 (18 a 24 de janeiro) | 19 (passa à frente), 20 (cartões e cartaz), 21 (resumo de segunda) |
 | 7 (25 a 31 de janeiro) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
@@ -22,7 +22,7 @@ Nos dias sem story nova, partilha a publicação do dia nas stories (com o botã
 
 **Destaques do perfil:**
 
-- **"O que inclui":** 4, 5, 8, 11, 12, 14, 17, 20 e 21.
+- **"O que inclui":** 28, 4, 5, 8, 11, 12, 14, 17, 20, 21 e 26.
 - **"Lista":** 6, 19 e 22.
 - **"Perguntas":** as respostas às caixas de perguntas.
 
@@ -60,9 +60,9 @@ Duas stories seguidas.
 - **Vídeo:** `4-vagas-num-toque.mp4` (10 segundos, sem som). Na app, um toque em "Sem vagas"; depois, o site já sem vagas, a deslizar até à lista de espera.
 - **Autocolante de ligação:** "Entra na lista".
 
-## 5. O site de exemplo
+## 5. O site de exemplo (vídeo)
 
-- **Imagem:** `5-site-de-exemplo.png`: "É assim que fica um site do Consultório Aberto."
+- **Vídeo:** `5-site-de-exemplo.mp4` (10 segundos, sem som): "É assim que fica um site do Consultório Aberto." O site da Inês Exemplo a deslizar no telemóvel, aos poucos, como quem o lê, e no fim "Vê-o inteiro: ligação na bio".
 - **Autocolante de ligação:** "Ver o exemplo", para `consultorioaberto.pt/exemplo`.
 
 ## 6. Contagem decrescente (semana 7)
@@ -172,12 +172,17 @@ Duas stories seguidas.
 - **Imagem:** `25-ve-o-teu-site-a-nascer.png`: "O teu site, a nascer." (O site a mudar com as respostas.)
 - **Autocolante de ligação:** "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
 
-## 26. Quatro estilos (semana do lançamento)
+## 26. Quatro estilos (vídeo, semana do lançamento)
 
-- **Imagem:** `26-quatro-estilos.png`: "Quatro estilos, oito cores." (O mesmo site nos quatro estilos: claro, fotografia, minimalista e escuro.)
+- **Vídeo:** `26-quatro-estilos.mp4` (12 segundos, sem som): "Quatro estilos, oito cores." O mesmo site a passar pelos quatro estilos (claro, fotografia, minimalista e escuro), cada um com a sua cor, e as fichas dos estilos por cima a mostrar qual é.
 - **Autocolante:** sondagem "Qual preferes?" com "Claro" e "Escuro" ou, depois de abrir, ligação "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
 
 ## 27. Tens uma clínica? (semana do lançamento)
 
 - **Imagem:** `27-tens-uma-clinica.png`: "Tens uma clínica?" (O site de uma clínica, no telemóvel.)
 - **Autocolante de ligação:** "Para clínicas", para `consultorioaberto.pt/?de=instagram-stories#clinicas` (antes de abrir, o cartão das clínicas leva à lista; depois, ao pedido).
+
+## 28. Escreve o teu nome (vídeo, semana 1)
+
+- **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), muda de estilo e de cor, e acaba em "Experimenta com o teu nome".
+- **Autocolante de ligação:** "Experimentar", para `consultorioaberto.pt/?de=instagram-stories#experimenta` (a secção "Experimenta aqui" da página principal).

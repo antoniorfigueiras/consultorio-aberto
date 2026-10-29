@@ -74,11 +74,11 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
 | 0, antes de divulgar | 28 e 29 de novembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 30 de novembro a 6 de dezembro | Post 3 (vídeo: o site a nascer) | Stories 1, 2, 7 e 8 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
+| 1 | 30 de novembro a 6 de dezembro | Post 3 (vídeo: o site a nascer) | Stories 28 (vídeo: escreve o teu nome), 1, 2 e 7 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
 | 2 | 7 a 13 de dezembro | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
 | 3 | 14 a 20 de dezembro | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
 | Pausa do Natal | 21 de dezembro a 3 de janeiro | Nenhuma | Uma ou duas (as boas festas, por exemplo) | Responder às mensagens. Mais nada. |
-| 4 | 4 a 10 de janeiro | Posts 7 e 8 (plataformas; a primeira página) | Stories 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 4 | 4 a 10 de janeiro | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
 | 5 | 11 a 17 de janeiro | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
 | 6 | 18 a 24 de janeiro | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | 25 a 31 de janeiro | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |

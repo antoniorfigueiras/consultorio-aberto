@@ -82,6 +82,14 @@ function bd() {
       confirmado_em TEXT,
       avisado_em TEXT
     );
+    -- As respostas à pergunta opcional de quem confirma a inscrição (o que lhes tira mais tempo no consultório). Ficam
+    -- à parte, sem o email nem o dia: na inscrição só se marca que já respondeu (respondeu), para não perguntar outra vez.
+    CREATE TABLE IF NOT EXISTS respostas_lista (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      dificuldades TEXT NOT NULL,
+      outra TEXT NOT NULL DEFAULT '',
+      mes TEXT NOT NULL
+    );
     -- O email do lançamento que está a ser enviado (só há um), para as tarefas continuarem o envio
     CREATE TABLE IF NOT EXISTS envio_lancamento (
       id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -115,6 +123,7 @@ function bd() {
   if (!colunasDaLista.includes('codigo')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN codigo TEXT');
   if (!colunasDaLista.includes('convidado_por')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN convidado_por INTEGER');
   if (!colunasDaLista.includes('email_base')) ligacao.exec("ALTER TABLE lista_lancamento ADD COLUMN email_base TEXT NOT NULL DEFAULT ''");
+  if (!colunasDaLista.includes('respondeu')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN respondeu INTEGER NOT NULL DEFAULT 0');
   ligacao.exec('CREATE UNIQUE INDEX IF NOT EXISTS lista_lancamento_codigo ON lista_lancamento (codigo)');
   for (const { id, email } of ligacao.prepare("SELECT id, email FROM lista_lancamento WHERE email_base = ''").all()) {
     ligacao.prepare('UPDATE lista_lancamento SET email_base = ? WHERE id = ?').run(emailBase(email), id);
@@ -362,6 +371,7 @@ const paraInscrito = (linha) =>
     codigo: linha.codigo ?? '',
     convidadoPor: linha.convidado_por == null ? null : Number(linha.convidado_por),
     emailBase: linha.email_base || linha.email,
+    respondeu: Boolean(linha.respondeu),
   };
 
 // O email sem as variantes que vão dar à mesma caixa (as maiúsculas, a +etiqueta e, no Gmail, os pontos):
@@ -402,6 +412,28 @@ export function confirmarInscricao(token) {
   bd().prepare('UPDATE lista_lancamento SET confirmado_em = ? WHERE token = ? AND confirmado_em IS NULL').run(new Date().toISOString(), String(token ?? ''));
   return inscritoPorToken(token);
 }
+
+// A resposta à pergunta opcional (lib/lancamento.js, DIFICULDADES): guarda-se à parte, sem o email nem o dia, e a
+// inscrição fica marcada como respondida. Só a primeira resposta conta. Devolve true se ficou guardada.
+export function responderNaLista(id, dificuldades, outra) {
+  const ligacao = bd();
+  ligacao.exec('BEGIN');
+  try {
+    const marcada = ligacao.prepare('UPDATE lista_lancamento SET respondeu = 1 WHERE id = ? AND respondeu = 0').run(Number(id)).changes === 1;
+    if (marcada) ligacao.prepare('INSERT INTO respostas_lista (dificuldades, outra, mes) VALUES (?, ?, ?)').run(dificuldades.join(','), outra, new Date().toISOString().slice(0, 7));
+    ligacao.exec('COMMIT');
+    return marcada;
+  } catch (erro) {
+    ligacao.exec('ROLLBACK');
+    throw erro;
+  }
+}
+
+export const respostasDaLista = () =>
+  bd()
+    .prepare('SELECT dificuldades, outra FROM respostas_lista ORDER BY id DESC')
+    .all()
+    .map((linha) => ({ dificuldades: linha.dificuldades ? linha.dificuldades.split(',') : [], outra: linha.outra }));
 
 // Sair da lista apaga a inscrição. Devolve true se havia uma.
 export const sairDaLista = (token) => bd().prepare('DELETE FROM lista_lancamento WHERE token = ?').run(String(token ?? '')).changes > 0;

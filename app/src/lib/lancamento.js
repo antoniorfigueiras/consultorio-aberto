@@ -112,6 +112,71 @@ export function mensagemDeConfirmacao(token, origem) {
   };
 }
 
+// A pergunta opcional depois de confirmar: o que mais tempo lhes tira no consultório. Serve para decidirmos o que fazer
+// a seguir ao lançamento. A resposta fica à parte, sem o email (bd.js, responderNaLista).
+export const DIFICULDADES = [
+  { valor: 'marcacoes', nome: 'Marcar e remarcar consultas' },
+  { valor: 'faltas', nome: 'Faltas e cancelamentos em cima da hora' },
+  { valor: 'mensagens', nome: 'Responder a mensagens e chamadas' },
+  { valor: 'pacientes', nome: 'Encontrar novos pacientes' },
+  { valor: 'faturas', nome: 'Faturas e recibos' },
+  { valor: 'contas', nome: 'Contas, IRS e Segurança Social' },
+  { valor: 'papelada', nome: 'Consentimentos, RGPD e outros papéis' },
+  { valor: 'registos', nome: 'Notas e registos das sessões' },
+];
+export const MAXIMO_DIFICULDADES = 3;
+
+// Valida a resposta: só as opções que existem, sem repetir, até MAXIMO_DIFICULDADES, e o texto de "outra coisa".
+// Devolve null se não escolheram nada.
+export function normalizarResposta(escolhidas, outra) {
+  const validas = [...new Set([escolhidas].flat().map(String))].filter((valor) => DIFICULDADES.some((opcao) => opcao.valor === valor)).slice(0, MAXIMO_DIFICULDADES);
+  const texto = String(outra ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  return validas.length || texto ? { dificuldades: validas, outra: texto } : null;
+}
+
+// Para o painel: quantas pessoas escolheram cada opção (das mais escolhidas para as menos) e o que escreveram
+export function resumoDasRespostas(respostas) {
+  const opcoes = DIFICULDADES.map((opcao) => ({ ...opcao, total: respostas.filter((resposta) => resposta.dificuldades.includes(opcao.valor)).length }))
+    .filter((opcao) => opcao.total)
+    .sort((a, b) => b.total - a.total);
+  return { total: respostas.length, opcoes, outras: respostas.map((resposta) => resposta.outra).filter(Boolean) };
+}
+
+// A pergunta, na página de confirmação. Funciona sem JavaScript; com ele, não deixa marcar mais do que três.
+function perguntaHtml(inscrito) {
+  if (inscrito.respondeu) {
+    return '<section class="pergunta" id="pergunta"><p class="pergunta__obrigado"><strong>Obrigado pela resposta.</strong> Vamos usá-la para decidir o que fazer a seguir.</p></section>';
+  }
+  const opcoes = DIFICULDADES.map(
+    (opcao) => `<label class="pergunta__opcao"><input type="checkbox" name="dificuldade" value="${opcao.valor}"> ${escapar(opcao.nome)}</label>`,
+  ).join('\n        ');
+  return `<section class="pergunta" id="pergunta" aria-labelledby="t-pergunta">
+    <h2 id="t-pergunta">Uma pergunta, se tiveres 10 segundos</h2>
+    <p>O que te tira mais tempo no consultório? Escolhe até ${MAXIMO_DIFICULDADES}. Ajuda-nos a decidir o que fazer a seguir. A resposta fica guardada à parte, sem o teu email.</p>
+    <form method="post" action="/api/lancamento/resposta" data-pergunta>
+      <input type="hidden" name="t" value="${escapar(inscrito.token)}">
+      <fieldset class="pergunta__opcoes">
+        <legend class="escondido">O que te tira mais tempo no consultório</legend>
+        ${opcoes}
+      </fieldset>
+      <label class="pergunta__outra-rotulo" for="pergunta-outra">Outra coisa <span>(opcional)</span></label>
+      <input class="pergunta__outra" id="pergunta-outra" name="outra" type="text" maxlength="200">
+      <button class="botao botao--primario" type="submit">Enviar a resposta</button>
+    </form>
+    <script>
+    (() => {
+      const formulario = document.querySelector('[data-pergunta]');
+      const caixas = [...formulario.querySelectorAll('input[type="checkbox"]')];
+      const limitar = () => {
+        const cheias = caixas.filter((caixa) => caixa.checked).length >= ${MAXIMO_DIFICULDADES};
+        for (const caixa of caixas) caixa.disabled = cheias && !caixa.checked;
+      };
+      formulario.addEventListener('change', limitar);
+    })();
+    </script>
+  </section>`;
+}
+
 // O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
 const mensagemDoConvite = (ligacao) =>
   `Conheces o Consultório Aberto? São sites para psicólogos, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
@@ -148,6 +213,7 @@ export function mensagemDaFila(inscrito, origem) {
       <a class="botao botao--contorno" href="mailto:?subject=${encodeURIComponent(assunto)}&amp;body=${encodeURIComponent(mensagem)}">Email</a>
     </p>
     <p class="fila__nota">Para voltares a ver o teu lugar, abre outra vez o link do email de confirmação.</p>
+    ${perguntaHtml(inscrito)}
     <script>
     (() => {
       const mensagem = ${JSON.stringify(mensagem).replace(/</g, '\\u003c')};

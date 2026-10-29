@@ -2,10 +2,10 @@ import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import EnvioLancamento from '@/componentes/EnvioLancamento';
-import { contarPorAvisar, envioLancamento, listaDeLancamento } from '@/lib/bd';
+import { contarPorAvisar, envioLancamento, listaDeLancamento, respostasDaLista } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { emailConfigurado } from '@/lib/email';
-import { colegasConvidados, filaDoLancamento, mensagemSugerida, preLancamento, profissoesDaLista } from '@/lib/lancamento';
+import { colegasConvidados, filaDoLancamento, mensagemSugerida, preLancamento, profissoesDaLista, resumoDasRespostas } from '@/lib/lancamento';
 import { configPrincipal } from '@/lib/modelo';
 import { dataCompleta } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
@@ -29,6 +29,7 @@ export default async function Lancamento() {
   const porProfissao = Object.entries(nomes)
     .map(([valor, nome]) => ({ nome, total: confirmados.filter((inscrito) => inscrito.profissao === valor).length }))
     .filter((linha) => linha.total);
+  const respostas = resumoDasRespostas(respostasDaLista());
   const emCurso = envioLancamento();
   const bloqueado = !emailConfigurado()
     ? 'O envio de emails ainda não está ligado: sem ele, ninguém confirma a inscrição nem recebe o aviso (ver producao/LEIA-ME.md, passo 9).'
@@ -66,6 +67,43 @@ export default async function Lancamento() {
           bloqueado={bloqueado}
           emailTeste={configPrincipal().email}
         />
+
+        <section className="grupo" aria-labelledby="t-respostas">
+          <h2 id="t-respostas">O que lhes tira mais tempo</h2>
+          {respostas.total === 0 ? (
+            <p className="campo__ajuda">
+              Ainda ninguém respondeu. A pergunta aparece a quem confirma a inscrição, por baixo do lugar na fila, e é opcional.
+            </p>
+          ) : (
+            <>
+              <p className="campo__ajuda">
+                {contar(respostas.total, 'pessoa respondeu', 'pessoas responderam')}, cada uma com até 3 escolhas. As respostas não estão ligadas aos emails.
+              </p>
+              <ul className="lista-pagamentos">
+                {respostas.opcoes.map((opcao) => (
+                  <li key={opcao.valor}>
+                    <span>
+                      <strong>{opcao.nome}</strong>
+                      <span>
+                        {contar(opcao.total, 'pessoa', 'pessoas')} · {Math.round((opcao.total / respostas.total) * 100)} % de quem respondeu
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {respostas.outras.length > 0 && (
+                <>
+                  <h3 className="painel-subtitulo">Outras coisas que escreveram</h3>
+                  <ul className="lista-simples">
+                    {respostas.outras.slice(0, 50).map((texto, i) => (
+                      <li key={i}>{texto}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )}
+        </section>
 
         <section className="grupo" aria-labelledby="t-inscritos">
           <h2 id="t-inscritos">Inscritos</h2>

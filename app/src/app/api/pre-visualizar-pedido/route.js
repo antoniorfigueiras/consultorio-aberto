@@ -1,4 +1,5 @@
 import { dadosDoAssistente } from '@/lib/assistente';
+import { clienteDeExemplo } from '@/lib/exemplo';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { paginasCliente, respostaHtml } from '@/lib/modelo';
 
@@ -26,6 +27,15 @@ export async function POST(pedido) {
   // O logótipo e as fotografias do consultório, também só no browser
   if (blob(corpo?.logotipoPrevia)) dados.logotipo = corpo.logotipoPrevia;
   if (Array.isArray(corpo?.galeriaPrevia)) dados.galeria = corpo.galeriaPrevia.filter(blob).slice(0, 4);
+  // A secção "Experimenta" da página principal usa as fotografias do consultório do site de exemplo, já servidas em
+  // /api/fotografias/. O retrato só vai com o nome da Inês: é de uma modelo, e só aparece como exemplo (CREDITOS.md).
+  if (corpo?.fotografiasDoExemplo === true) {
+    const exemplo = clienteDeExemplo()?.dados;
+    if (exemplo) {
+      dados.galeria = (exemplo.galeria ?? []).map((nome) => `/api/fotografias/${nome}`);
+      if (exemplo.fotografia && dados.nome === exemplo.nome) dados.fotografia = `/api/fotografias/${exemplo.fotografia}`;
+    }
+  }
 
   let html;
   try {

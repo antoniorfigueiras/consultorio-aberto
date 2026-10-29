@@ -34,6 +34,14 @@ const ESTADOS_DO_ASSISTENTE = [
   { passo: 12, respostas: {} },
 ];
 
+// As respostas de exemplo da secção "Experimenta" da página principal (como RESTO, em app/modelos/principal/experimenta.js)
+const RESTO_DA_EXPERIENCIA = {
+  tipo: 'individual', titulo: 'Psicologia clínica', cedula: '00000', onde: 'ambos', cidade: 'Braga', paraQuem: ['Adultos'],
+  areas: ['Ansiedade', 'Stress e burnout', 'Autoestima'], duracao: '50', preco: '55', telefone: '+351 900 000 000', mesmoWhatsapp: true,
+  email: 'ola@example.com', vagas: 'sim', rede: 'sim', letra: 'classica',
+  sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
+};
+
 // O cliente pelo nome, sem contar com o site de exemplo (que também se chama Inês Exemplo)
 const clientePorNome = (base, nome) => {
   const linha = base.bd.prepare("SELECT id, slug, dados FROM clientes WHERE estado <> 'exemplo' AND json_extract(dados, '$.nome') = ?").get(nome);
@@ -232,6 +240,43 @@ async function capturarProduto(pasta) {
       }
     } finally {
       baseDosEstilos.fechar();
+    }
+
+    // A secção "Experimenta" da página principal (story 28): o site que a pré-visualização devolve enquanto se escreve o
+    // nome e se muda o estilo, à largura de um telemóvel. O resto das respostas é o da secção (RESTO, em
+    // app/modelos/principal/experimenta.js). A posição do nome serve para o vídeo o fazer brilhar, como na página.
+    for (const [n, mudancas] of [
+      { nome: 'Inês Exemplo', estilo: 'fotografia', cor: 'violeta' },
+      { nome: 'Joana', estilo: 'fotografia', cor: 'violeta' },
+      { nome: 'Joana Silva', estilo: 'fotografia', cor: 'violeta' },
+      { nome: 'Joana Silva', estilo: 'escuro', cor: 'terracota' },
+      { nome: 'Joana Silva', estilo: 'claro', cor: 'pinho' },
+    ].entries()) {
+      const resposta = await fetch(`${a.BASE}/api/pre-visualizar-pedido`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ respostas: { ...RESTO_DA_EXPERIENCIA, ...mudancas }, fotografiasDoExemplo: true }),
+      });
+      if (!resposta.ok) throw new Error(`A pré-visualização da experiência falhou (${resposta.status}).`);
+      // Põe o site numa página da mesma origem (para as folhas de estilo, as letras e as fotografias abrirem), pelo
+      // protocolo do navegador: com document.write, a avaliação ficava à espera para sempre
+      await navegador.abrir(`${a.BASE}/termos`, TELEMOVEL);
+      const { frameTree } = await navegador.pedir('Page.getFrameTree');
+      await navegador.pedir('Page.setDocumentContent', { frameId: frameTree.frame.id, html: await resposta.text() });
+      // As fotografias "lazy" fora do ecrã nunca acabariam de carregar
+      await navegador.avaliar(`document.querySelectorAll('img').forEach((imagem) => (imagem.loading = 'eager')), true`);
+      let pronto = false;
+      for (let i = 0; i < 100 && !pronto; i++) {
+        await esperar(100);
+        pronto = await navegador.avaliar(
+          `document.readyState === 'complete' && [...document.querySelectorAll('link[rel="stylesheet"]')].every((ligacao) => ligacao.sheet) && [...document.images].every((imagem) => imagem.complete)`,
+        );
+      }
+      if (!pronto) throw new Error('O site da experiência não acabou de carregar.');
+      await navegador.avaliar('document.fonts.ready.then(() => true)');
+      await esperar(400);
+      guardar(`experimenta-${n}`, await navegador.capturar());
+      posicoes[`experimenta-${n}-nome`] = await posicaoDe(navegador, '.topo__nome');
     }
 
     // A app: o topo (com as visitas) e as vagas, antes e depois do toque em "Sem vagas"

@@ -59,6 +59,23 @@ executar(async () => {
     verificar('um estilo que não existe fica o claro', (await r.text()).includes('data-estilo="claro"'));
     verificar('e o pedido não o aceita', (await pedido({ nome: 'Estilo Errado', estilo: 'inventado' })).status === 400);
 
+    // ---------- A secção "Experimenta" da página principal ----------
+    html = await texto('/');
+    verificar(
+      'a página principal deixa experimentar o nome, os 4 estilos e as 8 cores',
+      html.includes('id="experimenta"') && html.includes('id="e-nome"') && (html.match(/name="estilo"/g) ?? []).length === 4 && (html.match(/name="cor"/g) ?? []).length === 8,
+    );
+    verificar('com o script que pede o site e leva ao /comecar', html.includes('data-experimenta') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'));
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', estilo: 'fotografia' }, fotografiasDoExemplo: true }) });
+    html = await r.text();
+    verificar(
+      'o site da experiência tem as fotografias do consultório do exemplo, mas não o retrato com outro nome',
+      html.includes('src="/api/fotografias/ines-exemplo-1.jpg"') && !html.includes('ines-exemplo-5.jpg') && html.includes('Joana Silva'),
+    );
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Inês Exemplo', estilo: 'fotografia' }, fotografiasDoExemplo: true }) });
+    verificar('o retrato só aparece com o nome da Inês', (await r.text()).includes('src="/api/fotografias/ines-exemplo-5.jpg"'));
+    verificar('e as fotografias do exemplo abrem', (await obter('/api/fotografias/ines-exemplo-1.jpg')).status === 200);
+
     // ---------- Um pedido com logótipo e fotografias do consultório, no estilo "Fotografia" ----------
     const [foto1, foto2] = await Promise.all([fotografia({ largura: 1600, altura: 1200, cor: '#C8B89A' }), fotografia({ largura: 1600, altura: 1200, cor: '#9FB3A8' })]);
     r = await pedido({ nome: 'Rita Fotografias', estilo: 'fotografia', cor: 'terracota', letra: 'moderna' }, { logotipo: await logotipoPng(), galeria: [foto1, foto2] });

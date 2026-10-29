@@ -2342,6 +2342,103 @@ h2 em {
   color: var(--grafite);
 }
 
+/* A pergunta opcional, por baixo do lugar na fila (lib/lancamento.js, perguntaHtml). Cada opção é uma ficha que se
+   marca com um toque; sem JavaScript, continua a ser uma caixa de verificação. */
+.pergunta {
+  margin-top: 36px;
+  padding: 24px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: var(--branco);
+}
+
+.pergunta h2 {
+  margin-top: 0;
+}
+
+.pergunta__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.pergunta__opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 16px 6px 12px;
+  border: 1.5px solid var(--borda);
+  border-radius: 999px;
+  background: var(--areia);
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.pergunta__opcao:has(input:checked) {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.pergunta__opcao:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pergunta__opcao:has(input:focus-visible) {
+  outline: 3px solid var(--luz);
+  outline-offset: 2px;
+}
+
+.pergunta__opcao input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--luz);
+}
+
+.pergunta__outra-rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pergunta__outra-rotulo span {
+  font-weight: 400;
+  color: var(--grafite);
+}
+
+.pergunta__outra {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+}
+
+.pergunta__outra:focus {
+  outline: 3px solid var(--luz);
+  outline-offset: 1px;
+  border-color: var(--tinta);
+}
+
+.pergunta__obrigado {
+  margin: 0;
+}
+
 .lista__texto p + p {
   margin-top: 12px;
 }
@@ -2457,5 +2554,300 @@ h2 em {
   display: block;
   margin-top: 6px;
   font-size: 16px;
+  color: var(--grafite);
+}
+
+/* ---------- Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ----------
+   No telemóvel, por esta ordem: o título, o nome, o site e as opções (ao escrever o nome, o site está logo por baixo).
+   No computador, o site fica à direita, a toda a altura. */
+.experimenta {
+  overflow: hidden;
+}
+
+.experimenta__grelha {
+  display: grid;
+  gap: 26px;
+  max-width: var(--largura);
+  margin: 0 auto;
+}
+
+@media (min-width: 980px) {
+  .experimenta__grelha {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'cabeca telemovel'
+      'nome telemovel'
+      'opcoes telemovel'
+      'acao telemovel';
+    column-gap: 80px;
+    row-gap: 30px;
+  }
+
+  .experimenta__cabeca {
+    grid-area: cabeca;
+  }
+
+  .experimenta__nome {
+    grid-area: nome;
+  }
+
+  .experimenta__telemovel {
+    grid-area: telemovel;
+  }
+
+  .experimenta__opcoes {
+    grid-area: opcoes;
+  }
+
+  .experimenta__acao {
+    grid-area: acao;
+  }
+}
+
+.experimenta h2 {
+  margin-bottom: 18px;
+}
+
+.experimenta__texto {
+  max-width: 34em;
+  margin: 0;
+  font-size: 18px;
+  color: var(--grafite);
+}
+
+.experimenta__nome label,
+.experimenta legend {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.experimenta__nome input {
+  width: 100%;
+  max-width: 520px;
+  min-height: 60px;
+  padding: 0 20px;
+  border: 1.5px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 20px;
+}
+
+.experimenta__nome input:focus {
+  outline: 3px solid var(--luz);
+  outline-offset: 1px;
+  border-color: var(--tinta);
+}
+
+/* O telemóvel: o site é desenhado a 390 px e encolhido para caber no ecrã (--escala, que o script mede) */
+.experimenta__telemovel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 340px);
+  height: 560px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 10px solid #17201C;
+  border-radius: 48px;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+@media (min-width: 980px) {
+  .experimenta__telemovel {
+    width: 380px;
+    height: 680px;
+    margin: 0;
+  }
+}
+
+.experimenta__barra {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--borda);
+  background: #F4F0E9;
+}
+
+.experimenta__endereco {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--grafite);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.experimenta__endereco svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.experimenta__endereco span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.experimenta__ecra {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--areia);
+}
+
+/* Enquanto o site chega */
+.experimenta__ecra::before {
+  content: 'A preparar o teu site…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--grafite);
+  font-size: 14px;
+}
+
+.experimenta__ecra iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 390px;
+  height: calc(100% / var(--escala, 1));
+  border: 0;
+  background: var(--areia);
+  opacity: 0;
+  transform: scale(var(--escala, 1));
+  transform-origin: 0 0;
+  transition: opacity 0.4s ease;
+}
+
+.experimenta--pronta .experimenta__ecra iframe {
+  opacity: 1;
+}
+
+.experimenta__opcoes {
+  display: grid;
+  gap: 22px;
+}
+
+.experimenta fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.experimenta__estilos,
+.experimenta__cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experimenta__cores {
+  gap: 10px;
+}
+
+/* Os estilos e as cores são botões de rádio: a bola fica escondida, mas continua a ser ela que se escolhe (e com as setas) */
+.experimenta__ficha,
+.experimenta__cor {
+  position: relative;
+  cursor: pointer;
+}
+
+.experimenta__ficha input,
+.experimenta__cor input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.experimenta__ficha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.experimenta__ficha:hover {
+  border-color: var(--tinta);
+}
+
+.experimenta__ficha:has(input:checked) {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.experimenta__cor {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--amostra);
+}
+
+/* Num telemóvel, as 8 cores cabem numa linha */
+@media (max-width: 479.98px) {
+  .experimenta__cores {
+    gap: 9px;
+  }
+
+  .experimenta__cor {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.experimenta__cor:has(input:checked) {
+  box-shadow: 0 0 0 3px var(--areia), 0 0 0 5px var(--tinta);
+}
+
+/* O visto na cor escolhida */
+.experimenta__cor:has(input:checked)::after {
+  content: '';
+  width: 13px;
+  height: 7px;
+  margin-top: -3px;
+  border-bottom: 2.5px solid #FFFFFF;
+  border-left: 2.5px solid #FFFFFF;
+  transform: rotate(-45deg);
+}
+
+.experimenta__ficha:has(input:focus-visible),
+.experimenta__cor:has(input:focus-visible) {
+  outline: 3px solid var(--luz);
+  outline-offset: 3px;
+}
+
+.experimenta__acao .botao {
+  margin: 0;
+}
+
+.experimenta__nota {
+  margin: 14px 0 0;
+  font-size: 15px;
   color: var(--grafite);
 }

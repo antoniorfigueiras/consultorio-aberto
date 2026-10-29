@@ -56,6 +56,28 @@ executar(async () => {
     verificar('o link do email confirma a inscrição', html.includes('Estás na lista') && Boolean(inscritos()[0].confirmado_em));
     verificar('um link inventado não confirma nada', (await texto('/lancamento/confirmar?t=inventado')).includes('Este link já não é válido'));
 
+    // ---------- A pergunta opcional, depois de confirmar ----------
+    const confirmar = relativo(ligacao(correio.recebidos[0], '/lancamento/confirmar'));
+    const token = new URL(confirmar, BASE).searchParams.get('t');
+    verificar('a página de confirmação faz a pergunta opcional', html.includes('action="/api/lancamento/resposta"') && html.includes('O que te tira mais tempo no consultório?'));
+    const responder = (campos) =>
+      obter('/api/lancamento/resposta', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(campos).toString() });
+    const respostas = () => base.bd.prepare('SELECT * FROM respostas_lista').all();
+    r = await responder([['t', token], ['dificuldade', 'faltas'], ['dificuldade', 'inventada'], ['dificuldade', 'marcacoes'], ['dificuldade', 'faturas'], ['dificuldade', 'contas'], ['outra', '  Lembrar   os pacientes ']]);
+    verificar('a resposta volta à página de confirmação', r.status === 303 && r.headers.get('location') === `/lancamento/confirmar?t=${token}#pergunta`);
+    verificar('e guarda só as opções que existem, até 3, e o texto', respostas().length === 1 && respostas()[0].dificuldades === 'faltas,marcacoes,faturas' && respostas()[0].outra === 'Lembrar os pacientes');
+    verificar(
+      'à parte, sem o email nem o dia (na inscrição, só fica marcado que respondeu)',
+      Object.keys(respostas()[0]).join() === 'id,dificuldades,outra,mes' && /^\d{4}-\d{2}$/.test(respostas()[0].mes) && inscritos()[0].respondeu === 1,
+    );
+    await responder([['t', token], ['dificuldade', 'pacientes']]);
+    verificar('só a primeira resposta conta', respostas().length === 1);
+    html = await texto(confirmar);
+    verificar('e a página agradece, em vez de perguntar outra vez', html.includes('Obrigado pela resposta') && !html.includes('action="/api/lancamento/resposta"'));
+    await responder([['t', 'inventado'], ['dificuldade', 'faltas']]);
+    verificar('um link inventado não responde', respostas().length === 1);
+    verificar('e o aviso de privacidade explica a pergunta', (await texto('/privacidade')).includes('pergunta opcional'));
+
     // ---------- Validações ----------
     r = await inscrever({ email: 'sem-caixa@exemplo.test', profissao: 'psicologia' }, '198.51.100.2');
     verificar('sem a caixa marcada, não inscreve', r.headers.get('location') === '/lancamento/obrigado?erro=1' && inscritos().length === 1);
@@ -80,6 +102,9 @@ executar(async () => {
     r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'ANA@exemplo.test', profissao: 'psicologia', consentimento: true }) });
     await esperar(800);
     verificar('inscrever outra vez tem a mesma resposta, sem duplicar nem reenviar a quem já confirmou', r.status === 200 && inscritos().length === 4 && correio.recebidos.length === 4);
+    const porConfirmar = new URL(ligacao(correio.recebidos.find((mensagem) => mensagem.para.includes('duarte@exemplo.test')), '/lancamento/confirmar')).searchParams.get('t');
+    await responder([['t', porConfirmar], ['dificuldade', 'faltas']]);
+    verificar('quem ainda não confirmou não responde à pergunta', respostas().length === 1);
 
     // ---------- O painel ----------
     const admin = await entrarNoPainel();
@@ -87,6 +112,10 @@ executar(async () => {
     verificar('o painel conta os confirmados e os por confirmar', html.includes('3 pessoas confirmadas, 1 por confirmar'));
     verificar('por profissão', html.includes('Psicologia: 2') && html.includes('Outra: 1'));
     verificar('e lembra que ainda está em pré-lançamento', html.includes('ainda estão em pré-lançamento'));
+    verificar(
+      'mostra as respostas à pergunta, contadas e sem os emails',
+      html.includes('O que lhes tira mais tempo') && html.includes('Faltas e cancelamentos em cima da hora') && html.includes('Lembrar os pacientes'),
+    );
     verificar('a lista de clientes liga à lista de lançamento', (await texto('/painel/', admin)).includes('Lista de lançamento (<!-- -->3<!-- -->)') || (await texto('/painel/', admin)).includes('Lista de lançamento (3)'));
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
     const csv = await r.text();

@@ -726,16 +726,7 @@ const STORIES = [
       visual: telemovelNaStory('calculadora-resultado', { y: 770, altura: 640, largura: 480 }),
     }),
   },
-  {
-    ficheiro: '5-site-de-exemplo',
-    html: story({
-      fundo: 'papel',
-      etiqueta: 'O site de exemplo',
-      titulo: 'É assim que fica um site do *Consultório Aberto*.',
-      tamanho: 104,
-      visual: telemovelNaStory('site', { y: 720, altura: 700, largura: 500 }),
-    }),
-  },
+  // A story 5 (o site de exemplo) é um vídeo: videos.js
   {
     ficheiro: '6-contagem-decrescente',
     html: story({ etiqueta: 'Contagem decrescente', titulo: 'Falta *pouco*.', texto: 'Ativa o lembrete e o Instagram avisa-te no dia.', tamanho: 150, foto: 'sala-branca', foco: 'center' }),
@@ -854,14 +845,7 @@ const STORIES = [
       visual: telemovelNaStory('comecar-10-site', { y: 880, altura: 640, largura: 480, alturaCss: 872 }),
     }),
   },
-  {
-    ficheiro: '26-quatro-estilos',
-    html: story({
-      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Quatro *estilos*, oito cores.', tamanho: 120,
-      texto: 'Escolhes no fim das perguntas e vês o site mudar. Mudas quando quiseres, na app.',
-      visual: ['claro', 'fotografia', 'minimal', 'escuro'].map((estilo, i) => telemovel({ captura: `estilo-${estilo}`, largura: 228, x: 66 + i * 242, y: 1010 })).join(''),
-    }),
-  },
+  // A story 26 (os quatro estilos) e a 28 (escreve o teu nome) são vídeos: videos.js
   {
     ficheiro: '27-tens-uma-clinica',
     html: story({
@@ -897,7 +881,23 @@ const TELEMOVEIS = {
   assistente: { largura: 420, alturaCss: 872, x: 330, y: 1000 },
   site: { largura: 600, alturaCss: 844, x: 240, y: 430 },
   vagas: { largura: 480, alturaCss: 844, x: 300, y: 515 },
+  exemplo: { largura: 520, alturaCss: 844, x: 280, y: 480 },
+  estilos: { largura: 540, alturaCss: 844, x: 270, y: 520 },
+  nome: { largura: 500, alturaCss: 844, x: 290, y: 640 },
 };
+
+// Os estilos do site, pela ordem da story 26, e o nome que se escreve na story 28
+const ESTILOS_DO_VIDEO = [['claro', 'Claro'], ['fotografia', 'Fotografia'], ['minimal', 'Minimalista'], ['escuro', 'Escuro']];
+const NOME_DO_VIDEO = 'Joana Silva';
+
+// O campo do nome da story 28, com o que já se escreveu e o cursor
+const campoDoNome = (texto, cursor = true) =>
+  `<div class="peca peca--transparente video-campo"><p class="video-campo__rotulo">O teu nome</p><div class="video-campo__caixa">${
+    texto ? escapar(texto) : '<span class="video-campo__vazio">Por exemplo, Joana Silva</span>'
+  }${cursor ? '<i class="video-campo__cursor"></i>' : ''}</div></div>`;
+
+// Um botão ao meio, para o fim de uma story (a ligação vai no autocolante do Instagram)
+const botaoDoVideo = (texto, opcoes) => ({ largura: 1080, altura: 220, transparente: true, html: `<div class="peca peca--transparente video-texto">${botao(texto, opcoes)}</div>` });
 // A moldura sai com uma margem à volta, para a sombra
 const MARGEM_DA_MOLDURA = 120;
 
@@ -919,7 +919,35 @@ function camadasDosVideos() {
     },
     'vagas-titulo-app': { largura: 1080, altura: 280, transparente: true, html: textoDoVideo('Mudar as vagas: *um toque*.', { tamanho: 92 }) },
     'vagas-titulo-site': { largura: 1080, altura: 280, transparente: true, html: textoDoVideo('O site atualiza-se *sozinho*.', { tamanho: 92 }) },
+    // Story 5: o site de exemplo, a deslizar
+    'exemplo-titulo': { largura: 1080, altura: 300, transparente: true, html: textoDoVideo('É assim que fica um site do *Consultório Aberto*.', { tamanho: 86 }) },
+    'exemplo-fecho': botaoDoVideo('Vê-o inteiro: ligação na bio'),
+    // Story 26: os quatro estilos, no mesmo site
+    'estilos-titulo': { largura: 1080, altura: 250, transparente: true, html: textoDoVideo('Quatro *estilos*, oito cores.', { tamanho: 100 }) },
+    'estilos-fecho': botaoDoVideo('Escolhe o teu: ligação na bio'),
+    // Story 28: escreve o teu nome e vê o teu site
+    'nome-titulo-1': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Escreve o teu *nome*…', { tamanho: 100 }) },
+    'nome-titulo-2': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('…e vê o *teu* site.', { tamanho: 100 }) },
+    'nome-titulo-3': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Muda o *estilo* e a cor.', { tamanho: 100 }) },
+    'nome-campo-sem-cursor': { largura: 1080, altura: 230, transparente: true, html: campoDoNome(NOME_DO_VIDEO, false) },
+    'nome-fecho': {
+      ...STORY,
+      html: `<div class="peca peca--pinho video-ecra">${anelGrande({ x: 560, y: -170, largura: 620 })}${logotipo({ escuro: true, largura: 560 })}<h1 class="titulo" style="font-size:140px">${realcar('Experimenta com o *teu nome*.', { traco: false })}</h1>${botao('Na página principal: ligação na bio', { claro: true })}</div>`,
+    },
   };
+  // O campo do nome, letra a letra
+  for (let letras = 0; letras <= NOME_DO_VIDEO.length; letras++) {
+    camadas[`nome-campo-${letras}`] = { largura: 1080, altura: 230, transparente: true, html: campoDoNome(NOME_DO_VIDEO.slice(0, letras)) };
+  }
+  // As fichas dos estilos, com a do estilo à vista escolhida
+  for (const [estilo] of ESTILOS_DO_VIDEO) {
+    camadas[`estilos-fichas-${estilo}`] = {
+      largura: 1080,
+      altura: 130,
+      transparente: true,
+      html: `<div class="peca peca--transparente video-fichas">${ESTILOS_DO_VIDEO.map(([valor, nome]) => `<span class="video-ficha${valor === estilo ? ' video-ficha--ativa' : ''}">${escapar(nome)}</span>`).join('')}</div>`,
+    };
+  }
   // Para cada telemóvel: a moldura (com o ecrã transparente) e a barra de estado (sem fundo, que o vídeo pinta)
   for (const [nome, { largura, alturaCss }] of Object.entries(TELEMOVEIS)) {
     const g = geometriaDoTelemovel(largura, alturaCss);
@@ -1116,6 +1144,15 @@ ul { list-style: none; }
 .video-texto { align-items: center; justify-content: center; text-align: center; padding: 0 70px; }
 .video-legenda { align-items: center; justify-content: center; }
 .video-legenda p { padding: 26px 46px; border-radius: 999px; background: #14352D; color: #FAF7F2; font-size: 40px; font-weight: 600; }
+.video-texto .botao { margin-top: 0; }
+.video-fichas { flex-direction: row; align-items: center; justify-content: center; gap: 16px; }
+.video-ficha { padding: 20px 32px; border: 3px solid rgba(20, 53, 45, 0.18); border-radius: 999px; background: #FFFFFF; color: #14352D; font-size: 34px; font-weight: 600; }
+.video-ficha--ativa { border-color: #14352D; background: #14352D; color: #FAF7F2; }
+.video-campo { justify-content: center; padding: 0 110px; }
+.video-campo__rotulo { margin: 0 0 16px 6px; font-size: 32px; font-weight: 600; color: #14352D; }
+.video-campo__caixa { display: flex; align-items: center; height: 124px; padding: 0 40px; border: 3px solid #14352D; border-radius: 34px; background: #FFFFFF; color: #14352D; font-size: 54px; box-shadow: 0 0 0 9px rgba(242, 166, 90, 0.5); white-space: pre; }
+.video-campo__vazio { color: #8A938E; }
+.video-campo__cursor { display: inline-block; width: 4px; height: 62px; margin-left: 6px; background: #14352D; }
 `;
 
 const paginaHtml = ({ largura, altura, html }) =>

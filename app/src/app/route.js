@@ -1,5 +1,6 @@
 import { conviteHtml, quemConvida } from '@/lib/convites';
 import { fundadoresHtml } from '@/lib/fundadores';
+import { valoresDaExperiencia } from '@/lib/experimenta';
 import { colegaHtml, colegaQueConvida, valoresDaPaginaPrincipal } from '@/lib/lancamento';
 import { paginaPrincipal, respostaHtml } from '@/lib/modelo';
 import { origemPrincipal, scriptOrigem } from '@/lib/origens';
@@ -19,6 +20,7 @@ export function GET(pedido) {
   return respostaHtml(
     paginaPrincipal('index', {
       ...valoresDaPaginaPrincipal(de, colega),
+      ...valoresDaExperiencia(),
       fundadoresHtml: fundadoresHtml(),
       conviteHtml: conviteHtml(convidou) || colegaHtml(daLista),
       scriptOrigem: `<script>\n${scriptOrigem({ pagina: 'inicio', de, convite, colega })}</script>`,
