@@ -28,6 +28,13 @@ const anelGrande = ({ anel = '#1F4A3F', largura = 760, x = 360, y = 640 } = {}) 
 
 const logotipo = ({ escuro = false, largura = 290 } = {}) => `<img class="logotipo" src="/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="" style="width:${largura}px">`;
 
+// Uma fotografia de fotografias/ (créditos em fotografias/CREDITOS.md) a encher a caixa; foco: a parte que fica à vista
+const fotografia = (nome, foco = 'center') => `<img class="foto" src="/fotografias/${nome}.jpg" alt="" style="object-position:${foco}">`;
+
+// Uma fotografia num cartão de cantos redondos, como imagem de um slide
+const fotografiaEmCartao = ({ nome, x, y, largura, altura, foco = 'center' }) =>
+  `<div class="cartao-foto" style="left:${x}px;top:${y}px;width:${largura}px;height:${altura}px">${fotografia(nome, foco)}</div>`;
+
 const ICONE = {
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   ligacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
@@ -102,14 +109,28 @@ const lista = (itens, { topo = 64, icones = {} } = {}) =>
     })
     .join('')}</ul>`;
 
+// Uma frase de exemplo num cartão: tom antes (cinza) ou depois (salva)
+const citacao = (tom, texto) => `<blockquote class="citacao citacao--${tom}">${textoHtml(texto)}</blockquote>`;
+
+// As três maneiras de o site mostrar as vagas, com as cores da app
+const fichasDasVagas = () =>
+  `<div class="vagas-fichas">${[
+    ['Aceito novos pacientes', '#3F8F45', '#E3F0E3', '#2F5D31'],
+    ['Poucas vagas', '#D9822B', '#FCE9D2', '#7A4A12'],
+    ['Sem vagas de momento', '#8A8F9C', '#ECEAE6', '#4A4E59'],
+  ]
+    .map(([texto, ponto, fundo, cor]) => `<span class="vagas-ficha" style="--ponto:${ponto};background:${fundo};color:${cor}">${texto}</span>`)
+    .join('')}</div>`;
+
 const botao = (texto, { claro = false } = {}) => `<p class="botao${claro ? ' botao--alperce' : ''}">${textoHtml(texto)}${ICONE.ligacao}</p>`;
 
 // ---------- Modelos ----------
 
-// Capa de carrossel: fundo pinho, título grande, o logótipo em baixo e a seta de deslizar
-function capa({ etiqueta, titulo, sub = '', antes = '', tamanho = 124 }) {
-  return `<div class="peca peca--pinho">
-    ${anelGrande()}
+// Capa de carrossel: fundo pinho, título grande, o logótipo em baixo e a seta de deslizar. Com uma fotografia, ela fica
+// em cima e funde-se no pinho, com o título por baixo; sem fotografia, o símbolo em grande faz de fundo.
+function capa({ etiqueta, titulo, sub = '', antes = '', tamanho = 124, foto = '', foco = 'center' }) {
+  return `<div class="peca peca--pinho${foto ? ' capa--foto' : ''}">
+    ${foto ? `<div class="capa__foto">${fotografia(foto, foco)}<i class="veu"></i></div>` : anelGrande()}
     <div class="topo"><span class="etiqueta">${escapar(etiqueta)}</span></div>
     <div class="capa__meio">${antes}<h1 class="titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: false })}</h1>${sub ? `<p class="capa__sub">${textoHtml(sub)}</p>` : ''}</div>
     <div class="rodape">${logotipo({ escuro: true, largura: 300 })}<span class="deslizar">${ICONE.seta}</span></div>
@@ -120,11 +141,12 @@ const contador = (numero, total) => `<span class="contador">${String(numero).pad
 
 // Slide de conteúdo: o número do slide, o título, o texto e uma imagem. Os telemóveis e as janelas vão em posição
 // absoluta; o resto vem a seguir ao texto e, com centrar, fica tudo ao meio da altura.
-function conteudo({ numero, total, etiqueta = '', titulo, texto = '', visual = '', fundo = 'papel', tamanho = 96, largura = 904, centrar = false }) {
+function conteudo({ numero, total, etiqueta = '', selo = null, titulo, texto = '', visual = '', fundo = 'papel', tamanho = 96, largura = 904, centrar = false }) {
   return `<div class="peca peca--${fundo}">
     <div class="topo">${contador(numero, total)}${simbolo()}</div>
     <div class="conteudo__corpo${centrar ? ' conteudo__corpo--centrado' : ''}">
       ${etiqueta ? `<span class="etiqueta conteudo__etiqueta">${escapar(etiqueta)}</span>` : ''}
+      ${selo ? `<span class="selo selo--${selo.tom}">${escapar(selo.texto)}</span>` : ''}
       <h2 class="titulo ${etiqueta ? 'conteudo__titulo--etiqueta' : 'conteudo__titulo'}" style="font-size:${tamanho}px;max-width:${largura}px">${realcar(titulo)}</h2>
       ${texto ? `<p class="texto conteudo__texto" style="max-width:${largura}px">${textoHtml(texto)}</p>` : ''}
       ${visual}
@@ -142,16 +164,23 @@ function final({ numero, total, titulo, texto = '', pedido = 'Entra na lista: li
   </div>`;
 }
 
-// Story: o texto em cima, longe dos 250 px de cima e de baixo, e espaço livre para os autocolantes do Instagram
-function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true }) {
-  const escuro = fundo === 'pinho';
-  return `<div class="peca peca--${fundo} story">
-    ${anel ? anelGrande(escuro ? { x: 560, y: -170, largura: 620 } : { anel: fundo === 'linho' ? '#E6DED0' : '#EEE8DE', x: 560, y: -170, largura: 620 }) : ''}
+// Story: o texto em cima, longe dos 250 px de cima e de baixo, e espaço livre para os autocolantes do Instagram.
+// Com uma fotografia, ela enche a story, com um véu pinho por cima (mais escuro onde está o texto).
+// marca: false tira o símbolo e o endereço de baixo (quando tapariam o que a fotografia tem lá).
+function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true, foto = '', foco = 'center', marca = true }) {
+  const escuro = fundo === 'pinho' || Boolean(foto);
+  const decoracao = foto
+    ? `<div class="story__foto">${fotografia(foto, foco)}<i class="veu"></i></div>`
+    : anel
+      ? anelGrande(escuro ? { x: 560, y: -170, largura: 620 } : { anel: fundo === 'linho' ? '#E6DED0' : '#EEE8DE', x: 560, y: -170, largura: 620 })
+      : '';
+  return `<div class="peca peca--${escuro ? 'pinho' : fundo} story">
+    ${decoracao}
     ${etiqueta ? `<span class="etiqueta">${escapar(etiqueta)}</span>` : ''}
     <h1 class="titulo story__titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: !escuro })}</h1>
     ${texto ? `<p class="texto story__texto">${textoHtml(texto)}</p>` : ''}
     ${visual}
-    <div class="story__marca">${simbolo({ anel: escuro ? '#FAF7F2' : '#14352D', altura: 40 })}<span>consultorioaberto.pt</span></div>
+    ${marca ? `<div class="story__marca">${simbolo({ anel: escuro ? '#FAF7F2' : '#14352D', altura: 40 })}<span>consultorioaberto.pt</span></div>` : ''}
   </div>`;
 }
 
@@ -207,7 +236,7 @@ const PUBLICACOES = [
   {
     pasta: '1-abrimos-em-breve',
     slides: [
-      () => capa({ etiqueta: 'Sites para psicólogos', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132 }),
+      () => capa({ etiqueta: 'Sites para psicólogos', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132, foto: 'sala-de-consulta', foco: 'center 62%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
@@ -241,7 +270,11 @@ const PUBLICACOES = [
   {
     pasta: '2-quanto-cobrar',
     slides: [
-      () => capa({ etiqueta: 'Guia rápido · Recibos verdes', titulo: 'Quanto deves *cobrar* por consulta?', sub: 'Guarda para quando fores rever os teus preços.', tamanho: 132 }),
+      () =>
+        capa({
+          etiqueta: 'Guia rápido · Recibos verdes', titulo: 'Quanto deves *cobrar* por consulta?', sub: 'Guarda para quando fores rever os teus preços.', tamanho: 132,
+          foto: 'calculadora-e-euros', foco: 'center 30%',
+        }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
@@ -287,7 +320,7 @@ const PUBLICACOES = [
   {
     pasta: '4-agenda-cheia',
     slides: [
-      () => capa({ etiqueta: 'Agenda', titulo: 'A agenda está cheia. *E agora?*', tamanho: 140 }),
+      () => capa({ etiqueta: 'Agenda', titulo: 'A agenda está cheia. *E agora?*', tamanho: 140, foto: 'agenda', foco: '62% center' }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
@@ -326,6 +359,8 @@ const PUBLICACOES = [
           titulo: 'Quando procuram um psicólogo perto de casa, *apareces*?',
           tamanho: 112,
           antes: `<div class="pesquisa">${ICONE.lupa}<span>psicólogo perto de mim</span><i class="pesquisa__cursor"></i></div>`,
+          foto: 'rua-de-lisboa',
+          foco: 'center 30%',
         }),
       (n, t) =>
         conteudo({
@@ -353,7 +388,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: 'Só dás consultas *online*?',
           texto: 'A Google não aceita perfis sem um sítio onde se receba pessoas. Nesse caso, o que conta é o site.',
-          visual: telemovelEmBaixo('site', { y: 700 }),
+          visual: fotografiaEmCartao({ nome: 'portatil-em-casa', x: 88, y: 600, largura: 904, altura: 660, foco: 'center 18%' }),
         }),
       (n, t) =>
         final({
@@ -366,7 +401,7 @@ const PUBLICACOES = [
   {
     pasta: '6-o-que-vem-incluido',
     slides: [
-      () => capa({ etiqueta: 'O que inclui', titulo: 'O que vem num site do *Consultório Aberto*.', tamanho: 132 }),
+      () => capa({ etiqueta: 'O que inclui', titulo: 'O que vem num site do *Consultório Aberto*.', tamanho: 132, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
@@ -408,13 +443,236 @@ const PUBLICACOES = [
         }),
     ],
   },
+
+  // ---------- Semanas 4 a 6 ----------
+  {
+    pasta: '7-plataformas-ou-site-proprio',
+    slides: [
+      () => capa({ etiqueta: 'Site próprio', titulo: 'Plataformas de marcação ou site próprio? *Podes ter os dois.*', tamanho: 112 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true, tamanho: 112,
+          titulo: 'As plataformas *trazem* pacientes.',
+          texto: 'Muitas pessoas procuram lá, e marcar é fácil. Para muitos psicólogos, valem a pena.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true, fundo: 'linho', tamanho: 112,
+          titulo: 'Mas lá, não estás *sozinho*.',
+          texto: 'Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'O site é a tua *casa*.',
+          texto: 'O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista.',
+          visual: telemovelEmBaixo('site', { y: 700 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Os dois, *juntos*.',
+          visual: lista(['Na plataforma, quem procura um psicólogo', 'No site, quem te procura a ti', 'E o botão de marcar do site pode levar à agenda que já usas'], { topo: 64 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Um site teu, em *48 horas*.',
+          texto: 'Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '8-primeira-pagina-do-site',
+    slides: [
+      () => capa({ etiqueta: 'O teu site', titulo: 'O que pôr na *primeira página* do teu site.', sub: 'Cinco pontos, por ordem.', tamanho: 124, foto: 'escritorio-com-portatil', foco: 'center 55%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Ponto 1 de 5', centrar: true, tamanho: 104,
+          titulo: 'Quem és e com quem *trabalhas*.',
+          texto: 'Numa frase, como «Psicologia clínica para adultos, em Braga e online». Quem chega percebe logo se é para si.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Ponto 2 de 5', centrar: true, tamanho: 104,
+          titulo: 'Se tens *vagas*.',
+          texto: 'Um aviso claro poupa chamadas e dá confiança a quem te procura.',
+          visual: fichasDasVagas(),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Ponto 3 de 5', centrar: true, tamanho: 104, fundo: 'linho',
+          titulo: 'Como *marcar*.',
+          texto: 'Um botão bem à vista: WhatsApp, telefone ou a tua agenda online. Quanto menos passos, melhor.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Ponto 4 de 5', centrar: true, tamanho: 104,
+          titulo: 'A tua *cédula*.',
+          texto: 'O número e o nome da Ordem, à vista. Quem procura ajuda quer saber que és mesmo psicólogo.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Ponto 5 de 5', centrar: true, tamanho: 104, fundo: 'linho',
+          titulo: 'Uma fotografia *tua*.',
+          texto: 'Com boa luz e a olhar para a câmara. As pessoas escolhem quem lhes inspira confiança.',
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t, largura: 540, tamanho: 96,
+          titulo: 'No Consultório Aberto, a primeira página já vem *assim*.',
+          texto: 'Abrimos em breve.',
+          pedido: 'Ligação na bio',
+          visual: telemovel({ captura: 'site', largura: 400, x: 640, y: 300 }),
+        }),
+    ],
+  },
+  {
+    pasta: '9-apresentacao-sem-jargao',
+    slides: [
+      () => capa({ etiqueta: 'Escrever', titulo: 'A tua apresentação, *sem jargão*.', sub: 'Um antes e depois.', tamanho: 132, foto: 'cafe-e-caderno', foco: 'center 45%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Antes', centrar: true,
+          titulo: 'Escrita para *colegas*.',
+          visual: citacao('antes', '«Psicóloga com abordagem cognitivo-comportamental e integrativa, com intervenção baseada na evidência em perturbações de ansiedade e do humor.»'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Depois', centrar: true,
+          titulo: 'Escrita para quem procura *ajuda*.',
+          visual: citacao('depois', '«Ajudo adultos a lidar com a ansiedade e com fases difíceis. Trabalhamos juntos, com objetivos claros, e vamos vendo o que muda.»'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true, fundo: 'linho',
+          titulo: 'Três *regras*.',
+          visual: lista(['Escreve para quem procura ajuda, não para colegas', 'Usa as palavras de quem sofre: ansiedade, tristeza, stress', 'Uma ideia por frase'], { topo: 64 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'No Consultório Aberto, *escrevemos contigo*.',
+          texto: 'Respondes a umas perguntas, e a primeira versão já vem escrita. Depois, mudas o que quiseres. Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '10-fotografias-com-o-telemovel',
+    slides: [
+      () => capa({ etiqueta: 'Fotografia', titulo: 'Uma boa fotografia tua, *com o telemóvel*.', sub: 'Cinco dicas.', tamanho: 124, foto: 'fotografar-com-o-telemovel', foco: 'center 40%' }),
+      (n, t) => conteudo({ numero: n, total: t, etiqueta: 'Dica 1 de 5', centrar: true, tamanho: 112, titulo: 'Luz de *janela*.', texto: 'De frente para a janela, de dia. Nada de flash, nem da luz do teto.' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Dica 2 de 5', centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: 'A câmara à altura dos *olhos*.',
+          texto: 'Pede a alguém, ou usa um tripé e o temporizador. De baixo para cima não favorece ninguém.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Dica 3 de 5', centrar: true, tamanho: 112,
+          titulo: 'Um fundo *simples*.',
+          texto: 'Uma parede clara ou o teu consultório arrumado. O que está atrás de ti também fala de ti.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Dica 4 de 5', centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: 'A câmara de *trás*.',
+          texto: 'Tem mais qualidade do que a da frente. E o modo retrato desfoca o fundo.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Dica 5 de 5', centrar: true, tamanho: 112,
+          titulo: 'Ao alto, e *muitas*.',
+          texto: 'Tira várias, com um sorriso natural, e escolhe a que parece mais tu.',
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'No Consultório Aberto, a fotografia muda-se *num minuto*.',
+          texto: 'Na app, no telemóvel, sempre que quiseres. Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '11-primeira-consulta-online',
+    slides: [
+      () => capa({ etiqueta: 'Consultas online', titulo: 'A primeira consulta online: *a lista*.', sub: 'O que preparar antes.', tamanho: 132, foto: 'portatil-e-auscultadores', foco: 'center 50%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Antes da consulta', centrar: true,
+          titulo: 'Envia tudo *com tempo*.',
+          visual: lista(['A ligação da videochamada e como entrar', 'O consentimento, com a parte das consultas online', 'O que fazer se a ligação cair'], { topo: 64 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'O teu espaço', centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: 'Um sítio *só teu*.',
+          texto: 'Silencioso, com a porta fechada, onde ninguém ouve. Luz de frente e um fundo neutro.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'A técnica', centrar: true,
+          titulo: 'Testa *antes*.',
+          visual: lista(['A câmara, o microfone e a internet', 'Auscultadores, para mais privacidade', 'O telemóvel à mão, se a chamada falhar'], { topo: 64 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'Com o paciente', centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: 'Combina o *essencial*.',
+          texto: 'Confirma se pode falar à vontade e onde está, para o caso de uma urgência.',
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'No Consultório Aberto, o site explica *as consultas online*.',
+          texto: 'E o consentimento já traz a parte das consultas online. Abrimos em breve.',
+        }),
+    ],
+  },
+  {
+    pasta: '12-mito-ou-verdade',
+    slides: [
+      () => capa({ etiqueta: 'Mito ou verdade', titulo: '«Um site é caro e *dá trabalho*.»', tamanho: 132 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112,
+          titulo: '«É *caro*.»',
+          texto: 'No Consultório Aberto: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: '«Dá *muito trabalho*.»',
+          texto: 'Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, selo: { texto: 'Verdade', tom: 'verdade' }, centrar: true, tamanho: 112,
+          titulo: '«Tem de estar *em dia*.»',
+          texto: 'Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, selo: { texto: 'Verdade', tom: 'verdade' }, centrar: true, tamanho: 112, fundo: 'linho',
+          titulo: '«Tem *regras*.»',
+          texto: 'A cédula à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.',
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Sites para psicólogos, *sem complicações*.',
+          texto: 'Só pagas se aprovares o site. Abrimos em breve.',
+        }),
+    ],
+  },
 ];
 
 // ---------- As stories ----------
 
 const STORIES = [
-  { ficheiro: '1-pergunta-rapida', html: story({ fundo: 'linho', etiqueta: 'Pergunta rápida', titulo: 'Tens site para o teu *consultório*?' }) },
-  { ficheiro: '2-caixa-de-perguntas', html: story({ fundo: 'pinho', etiqueta: 'Caixa de perguntas', titulo: 'Qual é a parte mais *chata* de ter consultório?' }) },
+  { ficheiro: '1-pergunta-rapida', html: story({ etiqueta: 'Pergunta rápida', titulo: 'Tens site para o teu *consultório*?', foto: 'sala-com-sol' }) },
+  { ficheiro: '2-caixa-de-perguntas', html: story({ etiqueta: 'Caixa de perguntas', titulo: 'Qual é a parte mais *chata* de ter consultório?', foto: 'chavena-a-janela', marca: false }) },
   { ficheiro: '3a-quiz', html: story({ fundo: 'papel', etiqueta: 'Quiz', titulo: 'Numa consulta, o que sai *antes* de o dinheiro ser teu?', tamanho: 108 }) },
   {
     ficheiro: '3b-calculadora',
@@ -437,7 +695,10 @@ const STORIES = [
       visual: telemovelNaStory('site', { y: 720, altura: 700, largura: 500 }),
     }),
   },
-  { ficheiro: '6-contagem-decrescente', html: story({ fundo: 'pinho', etiqueta: 'Contagem decrescente', titulo: 'Falta *pouco*.', texto: 'Ativa o lembrete e o Instagram avisa-te no dia.', tamanho: 150 }) },
+  {
+    ficheiro: '6-contagem-decrescente',
+    html: story({ etiqueta: 'Contagem decrescente', titulo: 'Falta *pouco*.', texto: 'Ativa o lembrete e o Instagram avisa-te no dia.', tamanho: 150, foto: 'sala-branca', foco: 'center' }),
+  },
 ];
 
 // A capa do vídeo (publicação 3)
@@ -536,6 +797,15 @@ ul { list-style: none; }
 .conteudo__texto { margin-top: 32px; }
 
 .anel { position: absolute; z-index: 0; }
+.foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.veu { position: absolute; inset: 0; }
+.capa__foto { position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 940px; }
+.capa__foto .veu { background: linear-gradient(to bottom, rgba(20, 53, 45, 0.5) 0%, rgba(20, 53, 45, 0) 20%, rgba(20, 53, 45, 0) 40%, rgba(20, 53, 45, 0.78) 74%, #14352D 100%); }
+.capa--foto .capa__meio { justify-content: flex-end; padding-bottom: 52px; }
+.capa--foto .etiqueta { padding: 14px 26px 14px 22px; border-radius: 999px; background: rgba(20, 53, 45, 0.88); color: #FAF7F2; }
+.story__foto { position: absolute; inset: 0; z-index: 0; }
+.story__foto .veu { background: linear-gradient(to bottom, rgba(20, 53, 45, 0.94) 0%, rgba(20, 53, 45, 0.82) 30%, rgba(20, 53, 45, 0.3) 58%, rgba(20, 53, 45, 0.2) 78%, rgba(20, 53, 45, 0.55) 100%); }
+.cartao-foto { position: absolute; z-index: 1; overflow: hidden; border-radius: 36px; box-shadow: 0 50px 90px -45px rgba(20, 53, 45, 0.6), 0 20px 40px -24px rgba(20, 53, 45, 0.25); }
 .capa__meio { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .capa__sub { margin-top: 44px; font-size: 44px; line-height: 1.32; color: rgba(250, 247, 242, 0.82); }
 .rodape { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; }
@@ -580,6 +850,17 @@ ul { list-style: none; }
 .lista__item--nao { background: transparent; color: #4D5A54; }
 .lista__item--nao .lista__icone { background: #ECEAE6; color: #4A4E59; }
 
+.citacao { position: relative; z-index: 2; margin-top: 56px; padding: 44px 50px; border-radius: 32px; font-size: 42px; line-height: 1.42; }
+.citacao--antes { background: #ECEAE6; color: #4A4E59; }
+.citacao--depois { background: #DCE6D5; color: #14352D; font-weight: 500; }
+.selo { position: relative; z-index: 3; align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; margin-top: 72px; padding: 14px 28px; border-radius: 999px; font-size: 30px; font-weight: 700; }
+.selo::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.selo--mito { background: #ECEAE6; color: #4A4E59; }
+.selo--verdade { background: #E3F0E3; color: #2F5D31; }
+.selo + .titulo { margin-top: 30px; }
+.vagas-fichas { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 64px; }
+.vagas-ficha { display: inline-flex; align-items: center; gap: 20px; padding: 24px 36px; border-radius: 999px; font-size: 40px; font-weight: 600; }
+.vagas-ficha::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--ponto); }
 .destaque { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; margin-top: 64px; padding: 36px 40px; border-radius: 32px; background: #DCE6D5; font-size: 40px; line-height: 1.35; font-weight: 600; }
 .destaque svg { flex: none; width: 60px; height: 60px; padding: 12px; border-radius: 50%; background: #14352D; color: #FAF7F2; }
 .conta { position: relative; z-index: 2; margin-top: 44px; padding: 36px 40px; border-radius: 32px; background: #fff; border: 1px solid #E5DFD4; }

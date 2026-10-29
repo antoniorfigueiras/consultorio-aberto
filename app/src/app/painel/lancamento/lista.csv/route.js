@@ -1,5 +1,5 @@
 import { listaDeLancamento } from '@/lib/bd';
-import { profissoesDaLista } from '@/lib/lancamento';
+import { colegasConvidados, filaDoLancamento, profissoesDaLista } from '@/lib/lancamento';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
 // Entre aspas, com as aspas de dentro dobradas: abre bem no Excel e no Google Sheets
@@ -9,9 +9,15 @@ const celula = (valor) => `"${String(valor ?? '').replace(/"/g, '""')}"`;
 export async function GET() {
   if (!(await eAdmin())) return naoAutorizado();
   const nomes = profissoesDaLista();
+  const lista = listaDeLancamento();
+  const lugares = new Map(filaDoLancamento().map((inscrito) => [inscrito.id, inscrito.lugar]));
+  const colegas = colegasConvidados(lista);
   const linhas = [
-    ['email', 'profissao', 'origem', 'inscrito_em', 'confirmado_em', 'avisado_em'],
-    ...listaDeLancamento().map((inscrito) => [inscrito.email, nomes[inscrito.profissao] ?? inscrito.profissao, inscrito.origem, inscrito.criadoEm, inscrito.confirmadoEm, inscrito.avisadoEm]),
+    ['email', 'profissao', 'origem', 'inscrito_em', 'confirmado_em', 'avisado_em', 'lugar_na_fila', 'colegas_que_trouxe'],
+    ...lista.map((inscrito) => [
+      inscrito.email, nomes[inscrito.profissao] ?? inscrito.profissao, inscrito.origem, inscrito.criadoEm, inscrito.confirmadoEm, inscrito.avisadoEm,
+      lugares.get(inscrito.id) ?? '', colegas.get(inscrito.id) ?? 0,
+    ]),
   ];
   // O BOM no início faz o Excel ler os acentos como UTF-8
   return new Response(`﻿${linhas.map((linha) => linha.map(celula).join(',')).join('\r\n')}\r\n`, {

@@ -81,21 +81,31 @@ As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses
 ## Convites e origens
 
 - **Links de convite.** Com o site publicado, cada cliente tem na app um link para convidar colegas (`/?convite=<código>`), para enviar por WhatsApp ou copiar. Quem chega por ele vê, na página principal e no `/comecar`, quem o convidou. Por cada colega que faz o pedido pelo link e paga a entrada, os dois têm um desconto na anuidade seguinte (`descontoConvite` em `config.json`), que não passa do valor da anuidade. O painel mostra quem convidou quem, e o valor sugerido para a anuidade já vem com o desconto. Uma anuidade paga toda com descontos regista-se a 0 €, para contar o ano.
-- **De onde vêm os psicólogos.** A página principal, a calculadora e o `/comecar` contam as visitas e de onde vieram, sem cookies e só com os totais de cada dia. Cada pedido guarda a sua origem. Em `/painel/origens` vês, por origem, as visitas, os pedidos e quantos pagaram a entrada, nos últimos 30 dias, 90 dias ou 12 meses.
+- **De onde vêm os psicólogos.** A página principal, a calculadora, o `/comecar`, o consentimento grátis e os guias contam as visitas e de onde vieram, sem cookies e só com os totais de cada dia. Cada pedido guarda a sua origem. Em `/painel/origens` vês, por origem, as visitas, os pedidos e quantos pagaram a entrada, nos últimos 30 dias, 90 dias ou 12 meses.
 - **As tuas campanhas.** Acrescenta `?de=<nome>` às ligações que partilhas (por exemplo, `consultorioaberto.pt/?de=grupo-psicologos`): o painel monta-as por ti. Sem `?de=`, a origem é o site de onde a pessoa veio (Google, Instagram…). A assinatura "Site feito por Consultório Aberto" dos sites dos clientes leva `?de=assinatura`, por isso também vês quantos chegam por ela. Os sites publicados antes disto só a ganham com "Voltar a publicar todos os sites".
 
 ## Lista de lançamento (antes de abrir)
 
 Com `"preLancamento": true` em `modelos/principal/config.json`, a app está em pré-lançamento:
 
-- **Está fechado tudo o que pressupõe o serviço aberto.** O `/comecar` leva à lista (com a mesma origem), os pedidos de site e a pré-visualização dão "Ainda não abrimos", e o diretório (`/psicologos`) leva à página principal e sai do `sitemap.xml`. Os botões da página principal e da calculadora levam à lista, e as ligações para o diretório saem. Continuam abertos a página principal, o site de exemplo, a calculadora, os textos legais, o painel e a app dos clientes (para experimentares).
+- **Está fechado tudo o que pressupõe o serviço aberto.** Os pedidos de site dão "Ainda não abrimos", e o diretório (`/psicologos`) leva à página principal e sai do `sitemap.xml`. Os botões principais da página principal e da calculadora levam à lista, e as ligações para o diretório saem. Continuam abertos a página principal, o site de exemplo, a calculadora, o consentimento grátis, os guias, os textos legais, o painel e a app dos clientes (para experimentares).
+- **O `/comecar` dá para experimentar.** Responde-se a tudo e vê-se o site a nascer (a pré-visualização não guarda nada), mas o último passo inscreve na lista, com o email das respostas, em vez de enviar o pedido. As respostas ficam no browser da pessoa até ao dia do lançamento (com um botão para as apagar). A página principal tem o botão "Experimenta: vê o teu site a nascer".
 - **A página principal** diz "Abrimos em breve" e tem a secção "Queres saber primeiro?": o email, a profissão (as quatro e "Outra", para medires a procura das outras profissões) e a caixa do consentimento. O formulário funciona mesmo sem JavaScript.
 - **A inscrição confirma-se por email** (`/lancamento/confirmar`). Só os confirmados recebem o aviso. Cada inscrição guarda a origem, por isso `/painel/origens` mostra quantos inscritos vieram do Instagram, de cada campanha, etc.
-- **No painel**, em "Lista de lançamento" (`/painel/lancamento`): os confirmados, por profissão, a lista em CSV e o email do lançamento, com um teste para ti antes.
-- **No dia do lançamento**, mudas `preLancamento` para `false` (abre-se tudo: o `/comecar`, os pedidos e o diretório) e envias o email do painel. Vai só para os confirmados, uma vez a cada um, com uma ligação para sair da lista (e o botão de sair dos programas de email). Se a lista passar o limite diário do serviço de email (`EMAIL_MAXIMO_POR_DIA`), o resto sai sozinho nos dias seguintes.
+- **Convites para a lista.** Depois de confirmar, cada pessoa vê o seu lugar na fila e uma ligação sua (`/?colega=<código>`), com botões para copiar, partilhar e enviar por WhatsApp ou email. Por cada colega que se inscreve por ela e confirma, passa 10 lugares à frente (`LUGARES_POR_COLEGA` em `lib/lancamento.js`). Não contam as variantes do próprio email (a +etiqueta e os pontos do Gmail), quem já estava na lista, nem o mesmo colega duas vezes. Voltar ao link do email de confirmação mostra o lugar de novo. A origem destas inscrições é "Convites de colegas da lista".
+- **No painel**, em "Lista de lançamento" (`/painel/lancamento`): os confirmados, por profissão, o lugar de cada um na fila e quantos colegas trouxe, a lista em CSV e o email do lançamento, com um teste para ti antes.
+- **No dia do lançamento**, mudas `preLancamento` para `false` (abre-se tudo: os pedidos e o diretório) e envias o email do painel. Vai só para os confirmados, uma vez a cada um, pela ordem da fila, com uma ligação para sair da lista (e o botão de sair dos programas de email). Se a lista passar o limite diário do serviço de email (`EMAIL_MAXIMO_POR_DIA`), o resto sai sozinho nos dias seguintes. Para abrires aos poucos e cumprires as 48 horas de cada site, baixa esse limite (por exemplo, para 20 ou 30 por dia).
 - **Prazos**, como diz o aviso de privacidade: as inscrições por confirmar saem ao fim de 7 dias, e as avisadas 90 dias depois do aviso.
 
 Precisa do envio de emails (`producao/LEIA-ME.md`, passo 9): sem ele, ninguém consegue confirmar a inscrição.
+
+## Ferramentas grátis e guias (para atrair psicólogos)
+
+- **A calculadora** (`/quanto-cobrar`): o preço mínimo da consulta, com a Segurança Social, o IRS e o IRS Jovem (`modelos/fiscal.json`, a atualizar todos os anos).
+- **O consentimento informado** (`/consentimento-informado`): escreve-se o nome, a cédula e os contactos e sai o consentimento informado, ou o contrato terapêutico, pronto a imprimir: os mesmos modelos que os clientes têm na app (`modelos/imprimir/`). O documento monta-se no momento e não fica guardado (`lib/consentimento.js`).
+- **Os guias** (`/guias`): textos para quem pesquisa no Google, com o que se publica no Instagram. A lista, os títulos e as descrições estão em `modelos/guias/guias.json`, e o texto de cada guia em `modelos/guias/<endereço>.html`. Um guia novo é um ficheiro novo e uma linha na lista: entra sozinho no `sitemap.xml` e na página `/guias`.
+
+Os três contam as visitas por origem, como a página principal (`/painel/origens`), e levam à lista de lançamento antes de abrir, e ao `/comecar` depois.
 
 ## Imagens para partilhar e pré-visualização dos links
 

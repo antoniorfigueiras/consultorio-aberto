@@ -2272,6 +2272,171 @@ h2 em {
   margin-top: 8px;
 }
 
+/* Depois de confirmar: o lugar na fila e a ligação para convidar colegas (lib/lancamento.js, mensagemDaFila) */
+.fila__lugar {
+  font-size: 22px;
+}
+
+.fila__partilha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 6px;
+}
+
+.fila__ligacao {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+}
+
+.fila__ligacao:focus {
+  outline: 3px solid var(--luz);
+  outline-offset: 1px;
+  border-color: var(--tinta);
+}
+
+.fila__partilha .botao,
+.fila__botoes .botao {
+  margin-top: 0;
+}
+
+.fila__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fila__botoes .botao[hidden] {
+  display: none;
+}
+
+.fila__nota {
+  font-size: 15px;
+  color: var(--grafite);
+}
+
 .lista__texto p + p {
   margin-top: 12px;
+}
+
+/* ---------- Guias para psicólogos (/guias; lib/guias.js) ---------- */
+.guia__entrada {
+  margin: 20px 0 8px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+.guia ul,
+.guia ol {
+  margin: 12px 0;
+  padding-left: 1.3em;
+}
+
+.guia li + li {
+  margin-top: 8px;
+}
+
+.guia a {
+  color: var(--tinta);
+  text-underline-offset: 3px;
+}
+
+.guia__conta {
+  padding: 14px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.guia__tabela {
+  width: 100%;
+  margin: 14px 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.guia__tabela th,
+.guia__tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+}
+
+.guia__nota {
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--grafite);
+}
+
+.guia__chamada {
+  margin-top: 48px;
+  padding: 30px;
+  border-radius: 28px;
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.guia__chamada-titulo {
+  font-family: var(--letra-titulos);
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.guia__chamada .botao {
+  margin-top: 16px;
+}
+
+.guia__outros {
+  margin-top: 48px;
+}
+
+.guias__lista {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guias__lista li + li {
+  margin-top: 0;
+}
+
+.guias__lista a {
+  display: block;
+  padding: 22px 24px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: var(--branco);
+  text-decoration: none;
+}
+
+.guias__lista a:hover {
+  border-color: var(--tinta);
+}
+
+.guias__lista strong {
+  display: block;
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.guias__lista span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--grafite);
 }

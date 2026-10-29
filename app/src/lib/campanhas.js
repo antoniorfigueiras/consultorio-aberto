@@ -6,6 +6,8 @@ export const PAGINAS_PRINCIPAIS = {
   inicio: 'Página principal',
   calculadora: 'Calculadora',
   comecar: 'Começaram o site',
+  consentimento: 'Consentimento grátis',
+  guias: 'Guias',
 };
 
 // Os nomes das origens conhecidas. As outras são os nomes das tuas campanhas, como os escreveste no ?de=.
@@ -18,6 +20,7 @@ export const NOMES_DAS_ORIGENS = {
   diretorio: 'Diretório do Consultório Aberto',
   rede: 'Sites de colegas',
   convite: 'Convites de clientes',
+  colega: 'Convites de colegas da lista',
   lista: 'Email do lançamento',
   assinatura: 'Assinatura nos sites dos clientes',
   direto: 'Link direto, QR ou WhatsApp',

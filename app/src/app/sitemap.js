@@ -1,5 +1,6 @@
 import { listarClientes } from '@/lib/bd';
 import { cidades, noDiretorio, online } from '@/lib/diretorio';
+import { listaDeGuias } from '@/lib/guias';
 import { preLancamento } from '@/lib/lancamento';
 import { enderecoDaApp } from '@/lib/rede';
 
@@ -23,6 +24,9 @@ export default function sitemap() {
     { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
     ...doDiretorio,
     { url: `${base}/quanto-cobrar`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${base}/consentimento-informado`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${base}/guias`, changeFrequency: 'monthly', priority: 0.6 },
+    ...listaDeGuias().map((guia) => ({ url: `${base}/guias/${guia.slug}`, lastModified: guia.atualizado, changeFrequency: 'yearly', priority: 0.6 })),
     { url: `${base}/termos`, changeFrequency: 'yearly', priority: 0.2 },
   ];
   const sites = listarClientes()

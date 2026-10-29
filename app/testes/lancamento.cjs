@@ -20,16 +20,18 @@ executar(async () => {
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
     verificar('e as profissões todas, para medir a procura', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
-    verificar('todos os botões levam à lista, e nenhum ao /comecar', !html.includes('href="/comecar') && html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
+    verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
+    verificar('e o assistente fica para experimentar', html.includes('href="/comecar">Experimenta: vê o teu site a nascer</a>') && !html.includes('Experimentar grátis'));
     verificar('e as ligações para o diretório saem', !html.includes('href="/psicologos"') && !html.includes('Encontrar um psicólogo'));
 
-    // ---------- Fechado até ao lançamento ----------
+    // ---------- Antes de abrir: dá para experimentar o /comecar, mas não para fazer pedidos ----------
     let r = await obter('/comecar?de=instagram');
-    verificar('o /comecar leva à lista, com a mesma origem', r.status === 307 && r.headers.get('location') === '/?de=instagram#lista', `${r.status} ${r.headers.get('location')}`);
-    verificar('o obrigado do /comecar também', (await obter('/comecar/obrigado')).headers.get('location') === '/#lista');
+    verificar('o /comecar abre para experimentar, e diz que ainda não abrimos', r.status === 200 && (await r.text()).includes('Ainda não abrimos'));
+    verificar('o obrigado do /comecar leva à lista', (await obter('/comecar/obrigado')).headers.get('location') === '/#lista');
     r = await obter('/api/pedidos', { method: 'POST', body: new FormData() });
     verificar('os pedidos de site são recusados', r.status === 409 && (await r.json()).erro.includes('Ainda não abrimos'));
-    verificar('e a pré-visualização do /comecar', (await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: {} }) })).status === 409);
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Inês Exemplo' } }) });
+    verificar('a pré-visualização funciona, porque não guarda nada', r.status === 200 && (await r.text()).includes('Inês Exemplo'));
     verificar('o diretório leva à página principal', (await obter('/psicologos')).headers.get('location') === '/' && (await obter('/psicologos/braga')).headers.get('location') === '/');
     verificar('e sai do sitemap', !(await texto('/sitemap.xml')).includes('/psicologos'));
     html = await texto('/quanto-cobrar');
@@ -82,7 +84,7 @@ executar(async () => {
     const csv = await r.text();
     verificar('a lista descarrega-se em CSV', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","instagram"'));
     verificar('só com sessão', (await obter('/painel/lancamento/lista.csv')).status === 401);
-    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>2</td>'));
+    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td>'));
 
     // ---------- Ainda em pré-lançamento: o teste sai, o envio espera ----------
     r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });

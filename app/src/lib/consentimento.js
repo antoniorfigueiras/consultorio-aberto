@@ -1,0 +1,33 @@
+import { RESPOSTAS_INICIAIS, dadosDoAssistente, erroDoPasso } from './assistente';
+import { paginaParaImprimir } from './imprimir';
+
+// A ferramenta grátis do consentimento informado (/consentimento-informado), para atrair psicólogos, como a calculadora:
+// o consentimento informado e o contrato terapêutico que os clientes têm na app, preenchidos com o que se escreve no
+// formulário. Não guarda nada: o documento monta-se no momento e vai direto para o browser.
+export const DOCUMENTOS_GRATIS = { consentimento: 'Consentimento informado', contrato: 'Contrato terapêutico' };
+
+// Os passos do assistente com os dados destes documentos: as regras são as mesmas
+const PASSOS = ['nome', 'titulo', 'cedula', 'onde', 'consulta', 'contactos'];
+const CAMPOS = ['nome', 'titulo', 'cedula', 'onde', 'cidade', 'morada', 'duracao', 'preco', 'telefone', 'email'];
+
+// O que dizer quando falta um passo (o formulário volta com ?erro=<passo>)
+export const ERROS_DO_FORMULARIO = {
+  nome: 'Escreve o teu nome.',
+  titulo: 'Escreve como te apresentas, por exemplo Psicóloga clínica.',
+  cedula: 'Escreve o número da tua cédula profissional.',
+  onde: 'Escolhe onde dás consultas e, se tiveres consultório, escreve a cidade.',
+  consulta: 'Escreve a duração da consulta em minutos e o preço em euros, só com algarismos.',
+  contactos: 'Escreve um telefone com 9 algarismos e um email válido.',
+};
+
+/** Lê o formulário (FormData). Devolve { respostas } ou { passo } do primeiro campo por corrigir. */
+export function lerFormulario(formulario) {
+  const respostas = { ...RESPOSTAS_INICIAIS, mesmoWhatsapp: true };
+  for (const campo of CAMPOS) respostas[campo] = String(formulario.get(campo) ?? '').slice(0, 300);
+  const passo = PASSOS.find((nome) => erroDoPasso(nome, respostas));
+  return passo ? { passo } : { respostas };
+}
+
+/** O documento pronto a imprimir ou a guardar em PDF, como o da app, com o botão Voltar a levar ao formulário. */
+export const documentoGratis = (peca, respostas, origem) =>
+  paginaParaImprimir(peca, { slug: '', dados: dadosDoAssistente(respostas) }, { origem, voltar: '/consentimento-informado' });

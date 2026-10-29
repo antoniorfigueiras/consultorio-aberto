@@ -1,0 +1,68 @@
+// A ferramenta grátis do consentimento informado (/consentimento-informado): o formulário, os dois documentos (o mesmo
+// modelo que os clientes têm na app), os erros, e que nada fica guardado. Antes de abrir, leva à lista de lançamento.
+const { abrirBaseDeDados, arrancarApp, executar, obter, texto, verificar } = require('./ajudas.cjs');
+
+const DADOS = {
+  nome: 'Inês Exemplo', titulo: 'Psicóloga clínica', cedula: '00000', onde: 'ambos', cidade: 'Braga', morada: 'Rua do Exemplo, 10, 4700-000 Braga',
+  duracao: '50', preco: '55', telefone: '+351 900 000 000', email: 'ines@example.com',
+};
+const pedirDocumento = (campos) => obter('/consentimento-informado/documento', { method: 'POST', body: new URLSearchParams(campos) });
+
+executar(async () => {
+  let app = await arrancarApp({ env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
+  let base;
+  try {
+    // ---------- A página ----------
+    let html = await texto('/consentimento-informado?de=instagram');
+    verificar('a página tem o formulário, que abre o documento num separador novo', html.includes('action="/consentimento-informado/documento"') && html.includes('target="_blank"'));
+    verificar('com os dois documentos', html.includes('value="consentimento"') && html.includes('value="contrato"'));
+    verificar('e diz que não guarda nada', html.includes('não guardamos nada do que escreves'));
+    verificar('antes de abrir, leva à lista de lançamento', html.includes('href="/#lista"') && !html.includes('href="/comecar"'));
+    verificar('e conta a visita na origem certa', html.includes('consentimento') && html.includes('instagram'));
+
+    // ---------- Os documentos ----------
+    let r = await pedirDocumento({ ...DADOS, peca: 'consentimento' });
+    html = await r.text();
+    verificar('o consentimento sai preenchido', r.status === 200 && html.includes('Inês Exemplo') && html.includes('n.º 00000') && html.includes('Ordem dos Psicólogos Portugueses'));
+    verificar('com os contactos, o preço e as consultas online', html.includes('ines@example.com') && html.includes('55 €') && html.includes('Consultas online'));
+    verificar('pronto a imprimir, e o Voltar leva ao formulário', html.includes('window.print') || html.includes('Imprimir'));
+    verificar('o Voltar leva ao formulário', html.includes('href="/consentimento-informado"'));
+    r = await pedirDocumento({ ...DADOS, onde: 'consultorio', peca: 'contrato' });
+    html = await r.text();
+    verificar('o contrato terapêutico também', r.status === 200 && html.includes('Contrato terapêutico') && html.includes('Inês Exemplo'));
+    verificar('e sem consultas online, não fala delas no consentimento', !(await (await pedirDocumento({ ...DADOS, onde: 'consultorio', peca: 'consentimento' })).text()).includes('<h2>Consultas online</h2>'));
+
+    // ---------- Os erros ----------
+    r = await pedirDocumento({ ...DADOS, cedula: '', peca: 'consentimento' });
+    verificar('sem a cédula, volta ao formulário', r.status === 303 && r.headers.get('location') === '/consentimento-informado?erro=cedula#formulario', r.headers.get('location'));
+    verificar('a dizer o que falta', (await texto('/consentimento-informado?erro=cedula')).includes('Escreve o número da tua cédula profissional.'));
+    r = await pedirDocumento({ ...DADOS, onde: 'consultorio', cidade: '', peca: 'consentimento' });
+    verificar('com consultório, a cidade faz falta', r.headers.get('location')?.includes('erro=onde'));
+    verificar('um erro inventado não aparece', !(await texto('/consentimento-informado?erro=<b>olá</b>')).includes('olá'));
+    r = await pedirDocumento({ ...DADOS, peca: 'cartaz-qr' });
+    verificar('só estes dois documentos', r.status === 303 && r.headers.get('location') === '/consentimento-informado');
+    r = await obter('/consentimento-informado/documento');
+    verificar('o endereço do documento, aberto diretamente, volta ao formulário', r.status === 303 && r.headers.get('location') === '/consentimento-informado');
+
+    verificar('está no mapa do site', (await texto('/sitemap.xml')).includes('/consentimento-informado'));
+    verificar('e no rodapé da página principal', (await texto('/')).includes('href="/consentimento-informado"'));
+
+    // ---------- Nada fica guardado (a ferramenta nem abre a base de dados: as páginas de cima é que a criaram) ----------
+    base = abrirBaseDeDados(app);
+    verificar('não fica nenhum cliente nem pedido', Number(base.bd.prepare("SELECT COUNT(*) AS n FROM clientes WHERE estado <> 'exemplo'").get().n) === 0);
+    base.fechar();
+    base = null;
+  } finally {
+    base?.fechar();
+    await app.parar();
+  }
+
+  // ---------- Depois de abrir, leva ao /comecar ----------
+  app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'nao' } });
+  try {
+    const html = await texto('/consentimento-informado');
+    verificar('depois de abrir, leva ao /comecar', html.includes('href="/comecar"') && !html.includes('href="/#lista"'));
+  } finally {
+    await app.parar();
+  }
+});

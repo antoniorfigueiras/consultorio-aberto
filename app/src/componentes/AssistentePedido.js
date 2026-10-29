@@ -100,13 +100,18 @@ function Acrescentar({ id, rotulo, aoAcrescentar }) {
   );
 }
 
-// origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null
-export default function AssistentePedido({ origem = '', convite = null }) {
+// origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null.
+// Antes de abrir (preLancamento), dá para experimentar tudo, mas o último passo inscreve na lista de lançamento em vez de
+// enviar o pedido: as respostas ficam neste browser para o dia em que abrirmos. colega: o código da ligação de um colega
+// da lista que convidou (lib/lancamento.js).
+export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, colega = '' }) {
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState('');
   const [fotografia, setFotografia] = useState(null);
   const [consentimento, setConsentimento] = useState(false);
+  // O email para a lista de lançamento: o das respostas, até ser mudado
+  const [emailLista, setEmailLista] = useState(null);
   const [aEnviar, setAEnviar] = useState(false);
   const [html, setHtml] = useState('');
   const [previaAberta, setPreviaAberta] = useState(false);
@@ -223,6 +228,41 @@ export default function AssistentePedido({ origem = '', convite = null }) {
     setFotografia(null);
   }
 
+  // Antes de abrir: inscreve na lista de lançamento (as respostas ficam guardadas neste browser)
+  async function inscrever(evento) {
+    evento.preventDefault();
+    if (!consentimento) {
+      setErro('Para te avisarmos, marca a caixa a aceitar o email do lançamento.');
+      return;
+    }
+    setAEnviar(true);
+    setErro('');
+    try {
+      const resposta = await fetch('/api/lancamento', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: emailLista ?? respostas.email, profissao: 'psicologia', consentimento: true, origem, colega }),
+      });
+      const resultado = await resposta.json().catch(() => ({}));
+      if (resultado.ok) {
+        window.location.href = '/lancamento/obrigado';
+        return;
+      }
+      setErro(resultado.erro ?? 'Não foi possível inscrever-te. Tenta outra vez.');
+    } catch {
+      setErro('Sem ligação à internet. Tenta outra vez.');
+    }
+    setAEnviar(false);
+  }
+
+  function apagarRespostas() {
+    esquecer();
+    tirarFotografia();
+    setRespostas(RESPOSTAS_INICIAIS);
+    setEmailLista(null);
+    setIndice(0);
+  }
+
   async function enviar(evento) {
     evento.preventDefault();
     const erros = errosDasRespostas(respostas);
@@ -302,6 +342,11 @@ export default function AssistentePedido({ origem = '', convite = null }) {
             <strong>Convite de {convite.nome}.</strong> Se fizeres o teu site connosco, tens {convite.desconto} € de desconto na primeira anuidade.
           </p>
         )}
+        {preLancamento && (
+          <p className="assistente__convite">
+            <strong>Ainda não abrimos.</strong> Experimenta à vontade: vês o teu site a nascer e, no fim, deixas o email para te avisarmos no dia.
+          </p>
+        )}
 
         <div
           className="progresso"
@@ -318,7 +363,7 @@ export default function AssistentePedido({ origem = '', convite = null }) {
           Passo {indice + 1} de {total}
         </p>
 
-        <form className="passo" key={passo} onSubmit={passo === 'enviar' ? enviar : avancar} noValidate>
+        <form className="passo" key={passo} onSubmit={passo !== 'enviar' ? avancar : preLancamento ? inscrever : enviar} noValidate>
           {passo === 'nome' && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
@@ -586,7 +631,57 @@ export default function AssistentePedido({ origem = '', convite = null }) {
             </>
           )}
 
-          {passo === 'enviar' && (
+          {passo === 'enviar' && preLancamento && (
+            <>
+              <h1 ref={titulo} tabIndex={-1}>
+                Gostas do que vês?
+              </h1>
+              <p className="passo__ajuda">
+                Ainda não abrimos. As tuas respostas ficam guardadas neste browser: no dia em que abrirmos, voltas aqui e envias o pedido, sem responder outra vez.
+              </p>
+              <dl className="resumo">
+                {resumo.map((linha) => (
+                  <div key={linha.passo}>
+                    <dt>{linha.rotulo}</dt>
+                    <dd>{linha.valor || '—'}</dd>
+                    <button type="button" className="resumo__mudar" onClick={() => irPara(linha.passo)}>
+                      Mudar<span className="escondido"> {linha.rotulo}</span>
+                    </button>
+                  </div>
+                ))}
+              </dl>
+              <p className="passo__ajuda">Deixa o teu email e avisamos-te no dia em que abrirmos. É só esse email: nada de newsletters.</p>
+              <div className="acrescentar">
+                <label htmlFor="r-email-lista">O teu email</label>
+                <input
+                  id="r-email-lista"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={200}
+                  value={emailLista ?? respostas.email}
+                  onChange={(evento) => {
+                    setEmailLista(evento.target.value);
+                    setErro('');
+                  }}
+                />
+              </div>
+              <div className="caixa-verificacao">
+                <input id="r-lista" type="checkbox" checked={consentimento} onChange={(evento) => setConsentimento(evento.target.checked)} />
+                <label htmlFor="r-lista">
+                  Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (
+                  <a href="/privacidade" target="_blank" rel="noopener">
+                    aviso de privacidade
+                  </a>
+                  ).
+                </label>
+              </div>
+              <button type="button" className="botao botao--texto passo__apagar" onClick={apagarRespostas}>
+                Apagar as minhas respostas deste browser
+              </button>
+            </>
+          )}
+
+          {passo === 'enviar' && !preLancamento && (
             <>
               <h1 ref={titulo} tabIndex={-1}>
                 Está quase!
@@ -643,7 +738,7 @@ export default function AssistentePedido({ origem = '', convite = null }) {
               </button>
             )}
             <button type="submit" className="botao botao--luz navegacao__seguinte" disabled={aEnviar}>
-              {passo === 'enviar' ? (aEnviar ? 'A enviar…' : 'Enviar') : 'Continuar'}
+              {passo !== 'enviar' ? 'Continuar' : aEnviar ? 'A enviar…' : preLancamento ? 'Avisa-me no lançamento' : 'Enviar'}
             </button>
           </div>
         </form>

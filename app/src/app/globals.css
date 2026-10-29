@@ -1813,6 +1813,25 @@ a {
   font-size: 14px;
 }
 
+/* A ferramenta grátis do consentimento informado (/consentimento-informado) */
+.campos-documento {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .campos-documento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Antes de abrir, no último passo: apagar as respostas guardadas no browser */
+.passo__apagar {
+  margin-top: 4px;
+  padding: 0;
+  font-size: 15px;
+}
+
 .convite-link {
   margin: 14px 0 0;
   padding: 10px 14px;

@@ -5,7 +5,7 @@ import EnvioLancamento from '@/componentes/EnvioLancamento';
 import { contarPorAvisar, envioLancamento, listaDeLancamento } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { emailConfigurado } from '@/lib/email';
-import { mensagemSugerida, preLancamento, profissoesDaLista } from '@/lib/lancamento';
+import { colegasConvidados, filaDoLancamento, mensagemSugerida, preLancamento, profissoesDaLista } from '@/lib/lancamento';
 import { configPrincipal } from '@/lib/modelo';
 import { dataCompleta } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
@@ -16,11 +16,15 @@ export const metadata = { title: 'Lista de lançamento · Consultório Aberto', 
 const contar = (numero, um, varios) => `${numero} ${numero === 1 ? um : varios}`;
 const estado = (inscrito) => (inscrito.avisadoEm ? 'Avisado' : inscrito.confirmadoEm ? 'Confirmado' : 'Por confirmar');
 
-// Quem quer ser avisado no lançamento, por profissão e por origem, e o email do dia do lançamento (lib/lancamento.js)
+// Quem quer ser avisado no lançamento, por profissão e por origem, o lugar de cada um na fila e os colegas que trouxe,
+// e o email do dia do lançamento (lib/lancamento.js)
 export default async function Lancamento() {
   if (!(await eAdmin())) redirect('/painel/entrar');
   const lista = listaDeLancamento();
   const confirmados = lista.filter((inscrito) => inscrito.confirmadoEm);
+  const lugares = new Map(filaDoLancamento().map((inscrito) => [inscrito.id, inscrito.lugar]));
+  const colegas = colegasConvidados(lista);
+  const trazidos = [...colegas.values()].reduce((soma, numero) => soma + numero, 0);
   const nomes = profissoesDaLista();
   const porProfissao = Object.entries(nomes)
     .map(([valor, nome]) => ({ nome, total: confirmados.filter((inscrito) => inscrito.profissao === valor).length }))
@@ -45,6 +49,7 @@ export default async function Lancamento() {
         <p className="intro">
           {contar(confirmados.length, 'pessoa confirmada', 'pessoas confirmadas')}, {contar(lista.length - confirmados.length, 'por confirmar', 'por confirmar')}.
           {porProfissao.length > 0 && ` ${porProfissao.map((linha) => `${linha.nome}: ${linha.total}`).join(' · ')}.`}
+          {trazidos > 0 && ` ${contar(trazidos, 'entrou', 'entraram')} pela ligação de um colega.`}
         </p>
         <div className="acoes painel-atalhos">
           <a className="botao botao--contorno botao--pequeno" href="/painel/lancamento/lista.csv">
@@ -74,6 +79,8 @@ export default async function Lancamento() {
                     <strong>{inscrito.email}</strong>
                     <span>
                       {nomes[inscrito.profissao] ?? inscrito.profissao} · {nomeDaOrigem(inscrito.origem)} · {dataCompleta(inscrito.criadoEm.slice(0, 10))} · {estado(inscrito)}
+                      {lugares.has(inscrito.id) && ` · ${lugares.get(inscrito.id)}.º na fila`}
+                      {colegas.get(inscrito.id) > 0 && ` · trouxe ${contar(colegas.get(inscrito.id), 'colega', 'colegas')}`}
                     </span>
                   </span>
                 </li>

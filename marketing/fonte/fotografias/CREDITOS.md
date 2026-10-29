@@ -1,0 +1,24 @@
+# Fotografias
+
+Todas do [Pexels](https://www.pexels.com), com a [licença do Pexels](https://www.pexels.com/license/): uso gratuito, também em publicidade, sem pedir licença nem pôr o nome de quem fotografou. Não se pode:
+
+- sugerir que as pessoas ou as marcas das fotografias recomendam o Consultório Aberto;
+- vender as fotografias sem as mudar.
+
+Por isso, nenhuma mostra caras. Estão reduzidas a 2000 px, no máximo.
+
+| Ficheiro | Onde aparece | O que mostra | Quem fotografou |
+|---|---|---|---|
+| `sala-de-consulta.jpg` | Capa da publicação 1 | [Sala clara com um sofá, dois cadeirões de madeira e plantas](https://www.pexels.com/photo/28744513/) | Charm Andaya |
+| `calculadora-e-euros.jpg` | Capa da publicação 2 | [Calculadora, notas e moedas de euro](https://www.pexels.com/photo/5466793/) | Olia Danilevich |
+| `agenda.jpg` | Capa da publicação 4 | [Mão a escrever numa agenda](https://www.pexels.com/photo/5240040/) | Karola G |
+| `rua-de-lisboa.jpg` | Capa da publicação 5 | [Prédios de azulejo em Belém, Lisboa](https://www.pexels.com/photo/12221799/) | Mel Legarda (illumelation) |
+| `cadeirao-e-plantas.jpg` | Capa da publicação 6 | [Cadeirão e plantas junto à janela](https://www.pexels.com/photo/16269026/) | Beyzaa |
+| `portatil-em-casa.jpg` | Publicação 5, slide 5 | [Portátil numa secretária de madeira, com plantas e um candeeiro](https://www.pexels.com/photo/3653849/) | Andrea Davis |
+| `sala-com-sol.jpg` | Story 1 | [Sala vazia com sol a entrar pela janela](https://www.pexels.com/photo/19837082/) | Molnár Tamás Photography |
+| `chavena-a-janela.jpg` | Story 2 | [Chávena junto a uma janela grande](https://www.pexels.com/photo/5582953/) | Lina Kivaka |
+| `sala-branca.jpg` | Story 6 | [Sala branca com um cadeirão e uma mesa verde](https://www.pexels.com/photo/11125322/) | Kei Scampa |
+| `escritorio-com-portatil.jpg` | Capa da publicação 8 | [Secretária com portátil e plantas, junto a janelas grandes](https://www.pexels.com/photo/15599148/) | Dextar Studio |
+| `cafe-e-caderno.jpg` | Capa da publicação 9 | [Café, caderno e caneta numa mesa de madeira](https://www.pexels.com/photo/4195328/) | Karola G |
+| `fotografar-com-o-telemovel.jpg` | Capa da publicação 10 | [Mão a fotografar com o telemóvel](https://www.pexels.com/photo/4483134/) | Anna Shvets |
+| `portatil-e-auscultadores.jpg` | Capa da publicação 11 | [Portátil e auscultadores numa secretária](https://www.pexels.com/photo/11857024/) | I'm Zion |

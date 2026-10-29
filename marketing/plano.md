@@ -62,7 +62,8 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 | Bio | `consultorioaberto.pt/?de=instagram` |
 | Autocolante de ligação nas stories | `consultorioaberto.pt/?de=instagram-stories` |
 | Cada parceria | `consultorioaberto.pt/?de=parceria-joana` (com o nome da pessoa) |
-| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` (com o nome do grupo) |
+| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo) |
+| Os convites dos inscritos | Não precisas de fazer nada: cada um tem a sua ligação, e o painel conta-os em "Convites de colegas da lista" |
 
 ## Calendário de 8 semanas
 
@@ -72,26 +73,29 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 |---|---|---|---|
 | 0, antes de divulgar | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página no ar com a lista (fase 1 do README). |
 | 1 | Post 3 (vídeo: o site a nascer) | Stories 1 e 2 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
-| 2 | Post 4 (agenda cheia) | Story 3 | Partilhar a calculadora em 2 ou 3 grupos de psicólogos no Facebook |
+| 2 | Post 4 (agenda cheia) | Story 3 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
 | 3 | Post 5 (Google Maps) | Stories 4 e 5 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| 4 | 2 ideias da lista abaixo | Repetir os formatos das stories 1 a 3 com outro tema | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
-| 5 | 2 ideias | Stories com as perguntas que recebeste | As primeiras stories das parcerias |
-| 6 | 2 ideias | | **Ponto de situação 2:** ver "Quando lançar" |
+| 4 | Posts 7 e 8 (plataformas; a primeira página) | Repetir os formatos das stories 1 a 3 com outro tema | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 5 | Posts 9 e 10 (sem jargão; fotografias) | Stories com as perguntas que recebeste | As primeiras stories das parcerias |
+| 6 | Posts 11 e 12 (consulta online; mito ou verdade) | Uma story a pedir aos inscritos para partilharem a sua ligação | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | O anúncio da data (o post 1, com a data) | Story 6 (contagem decrescente) | Preparar o lançamento (fase 2 do README) |
 | 8 | No dia: uma publicação "Já abrimos" | "Já abrimos", com a ligação | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 
-## Mais ideias de publicações (semanas 4 a 6)
+## Mais ideias, para depois
 
-1. IRS Jovem explicado para psicólogos (até aos 35 anos)
-2. Doctoralia ou site próprio? Podes ter os dois
-3. O que dizer na primeira página do teu site, em 5 pontos
-4. A tua apresentação sem jargão: um antes e depois
-5. Fotografia profissional com o telemóvel: 5 dicas
-6. A primeira consulta online: a lista do que preparar
-7. Como dizer que não tens vagas sem perder o paciente
-8. Bastidores: porque criámos o Consultório Aberto
-9. Mito ou verdade: "um site é caro e dá trabalho"
-10. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
+As publicações das semanas 4 a 6 já estão feitas (da 7 à 12). Para as seguintes:
+
+1. IRS Jovem explicado para psicólogos (até aos 35 anos), mais a fundo do que na publicação 2
+2. Bastidores: porque criámos o Consultório Aberto (com a tua história, e uma fotografia tua)
+3. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
+4. O consentimento informado: o que deve ter (com a ligação para o modelo grátis)
+5. Como responder a quem pede consulta e não tens vagas: uma mensagem pronta a copiar
+
+## Crescer sem reuniões: as três ferramentas
+
+- **Os convites na lista.** Depois de confirmar, cada inscrito vê o seu lugar na fila e uma ligação sua, para convidar colegas: por cada colega que entra por ela e confirma, passa 10 lugares à frente. Na semana 6, pede numa story que partilhem a ligação. No painel, em "Lista de lançamento", vês quem trouxe colegas.
+- **As ferramentas grátis, para os grupos.** A calculadora (`/quanto-cobrar`) e o consentimento informado (`/consentimento-informado`) resolvem um problema real, por isso partilham-se sem parecer publicidade. Em cada grupo, usa a ligação com o seu `?de=`.
+- **Os guias, para o Google.** Em `/guias` estão quatro guias com o que publicaste: quanto cobrar, o consentimento informado, o Google Maps e a agenda cheia. Trazem visitas durante meses, sem mais trabalho. Quando uma publicação correr bem no Instagram, pede ao Claude o guia dela.
 
 ## Parcerias sem reuniões
 

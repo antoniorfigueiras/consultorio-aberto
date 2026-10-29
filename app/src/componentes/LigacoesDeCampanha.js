@@ -4,8 +4,8 @@ import { useState } from 'react';
 import DadosParaCopiar from './DadosParaCopiar';
 import { limparOrigem } from '@/lib/campanhas';
 
-// Monta as ligações de uma campanha (?de=<nome>) para a página principal, a calculadora e o /comecar.
-// endereco: o endereço público da app, sem a barra do fim.
+// Monta as ligações de uma campanha (?de=<nome>) para a página principal, a calculadora, o /comecar,
+// o consentimento grátis e os guias. endereco: o endereço público da app, sem a barra do fim.
 export default function LigacoesDeCampanha({ endereco }) {
   const [nome, setNome] = useState('');
   const de = limparOrigem(nome);
@@ -25,6 +25,8 @@ export default function LigacoesDeCampanha({ endereco }) {
             { chave: 'inicio', nome: 'Página principal', valor: `${endereco}/?de=${de}` },
             { chave: 'calculadora', nome: 'Calculadora', valor: `${endereco}/quanto-cobrar?de=${de}` },
             { chave: 'comecar', nome: 'Começar o site', valor: `${endereco}/comecar?de=${de}` },
+            { chave: 'consentimento', nome: 'Consentimento informado grátis', valor: `${endereco}/consentimento-informado?de=${de}` },
+            { chave: 'guias', nome: 'Guias', valor: `${endereco}/guias?de=${de}` },
           ]}
         />
       )}

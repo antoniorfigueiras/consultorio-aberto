@@ -1,8 +1,14 @@
-# 6 publicações para o Instagram
+# 12 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
-Ordem sugerida: as publicações 1, 2 e 6 no primeiro dia, antes de divulgares o perfil. Depois a 3, a 4 e a 5, uma ou duas por semana (ver o calendário no [plano](plano.md)).
+Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [fonte/fotografias/CREDITOS.md](fonte/fotografias/CREDITOS.md)). As outras são só tipografia, para o perfil não ficar todo igual.
+
+Ordem sugerida (ver o calendário no [plano](plano.md)):
+
+- **No primeiro dia,** antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **Semanas 1 a 3:** a 3, a 4 e a 5, uma por semana.
+- **Semanas 4 a 6:** da 7 à 12, duas por semana.
 
 ---
 
@@ -135,3 +141,134 @@ Ordem sugerida: as publicações 1, 2 e 6 no primeiro dia, antes de divulgares o
 > Abrimos em breve: entra na lista (ligação na bio).
 >
 > #psicologia #psicologos #psicologiaportugal
+
+---
+
+## 7. "Plataformas de marcação ou site próprio? Podes ter os dois."
+
+**Imagens:** [posts/7-plataformas-ou-site-proprio/](posts/7-plataformas-ou-site-proprio/), 6 slides.
+
+1. **Capa:** Plataformas de marcação ou site próprio? *Podes ter os dois.*
+2. As plataformas *trazem* pacientes. Muitas pessoas procuram lá, e marcar é fácil. Para muitos psicólogos, valem a pena.
+3. Mas lá, não estás *sozinho*. Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.
+4. O site é a tua *casa*. O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista. (O site no telemóvel.)
+5. Os dois, *juntos*: na plataforma, quem procura um psicólogo; no site, quem te procura a ti; e o botão de marcar do site pode levar à agenda que já usas.
+6. Um site teu, em *48 horas*. Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> As plataformas de marcação trazem pacientes, e para muitos psicólogos valem a pena. Mas lá estás ao lado de outros colegas, com as regras da plataforma.
+>
+> O site é a tua casa: o teu nome, a tua abordagem e as tuas vagas. E não tens de escolher: o botão de marcar do site pode levar à agenda que já usas.
+>
+> Abrimos em breve: entra na lista (ligação na bio).
+>
+> #psicologia #psicologos #consultoriodepsicologia #psicologiaportugal
+
+---
+
+## 8. "O que pôr na primeira página do teu site"
+
+**Imagens:** [posts/8-primeira-pagina-do-site/](posts/8-primeira-pagina-do-site/), 7 slides.
+
+1. **Capa** (fotografia de uma secretária com portátil): O que pôr na *primeira página* do teu site. Cinco pontos, por ordem.
+2. **Ponto 1:** Quem és e com quem *trabalhas*. Numa frase, como «Psicologia clínica para adultos, em Braga e online». Quem chega percebe logo se é para si.
+3. **Ponto 2:** Se tens *vagas*. Um aviso claro poupa chamadas e dá confiança a quem te procura. (As três fichas: aceito novos pacientes, poucas vagas, sem vagas de momento.)
+4. **Ponto 3:** Como *marcar*. Um botão bem à vista: WhatsApp, telefone ou a tua agenda online. Quanto menos passos, melhor.
+5. **Ponto 4:** A tua *cédula*. O número e o nome da Ordem, à vista. Quem procura ajuda quer saber que és mesmo psicólogo.
+6. **Ponto 5:** Uma fotografia *tua*. Com boa luz e a olhar para a câmara. As pessoas escolhem quem lhes inspira confiança.
+7. No Consultório Aberto, a primeira página já vem *assim*. Abrimos em breve. Ligação na bio. (O site no telemóvel.)
+
+**Legenda:**
+
+> Quem chega ao teu site decide em segundos se está no sítio certo. Cinco coisas que a primeira página deve dizer: quem és e com quem trabalhas, se tens vagas, como marcar, a tua cédula e uma fotografia tua.
+>
+> Guarda para quando fores rever o teu site.
+>
+> #psicologia #psicologos #consultorio #psicologiaportugal
+
+---
+
+## 9. "A tua apresentação, sem jargão"
+
+**Imagens:** [posts/9-apresentacao-sem-jargao/](posts/9-apresentacao-sem-jargao/), 5 slides.
+
+1. **Capa** (fotografia de café, caderno e caneta): A tua apresentação, *sem jargão*. Um antes e depois.
+2. **Antes:** Escrita para *colegas*. «Psicóloga com abordagem cognitivo-comportamental e integrativa, com intervenção baseada na evidência em perturbações de ansiedade e do humor.»
+3. **Depois:** Escrita para quem procura *ajuda*. «Ajudo adultos a lidar com a ansiedade e com fases difíceis. Trabalhamos juntos, com objetivos claros, e vamos vendo o que muda.»
+4. Três *regras*: escreve para quem procura ajuda, não para colegas; usa as palavras de quem sofre (ansiedade, tristeza, stress); uma ideia por frase.
+5. No Consultório Aberto, *escrevemos contigo*. Respondes a umas perguntas, e a primeira versão já vem escrita. Depois, mudas o que quiseres. Abrimos em breve. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> Quem procura ajuda não procura «intervenção baseada na evidência». Procura alguém que perceba o que está a sentir.
+>
+> Um antes e depois, e três regras para a tua apresentação.
+>
+> #psicologia #psicologos #psicologiaportugal #consultorio
+
+---
+
+## 10. "Uma boa fotografia tua, com o telemóvel"
+
+**Imagens:** [posts/10-fotografias-com-o-telemovel/](posts/10-fotografias-com-o-telemovel/), 7 slides.
+
+1. **Capa** (fotografia de uma mão a fotografar com o telemóvel): Uma boa fotografia tua, *com o telemóvel*. Cinco dicas.
+2. **Dica 1:** Luz de *janela*. De frente para a janela, de dia. Nada de flash, nem da luz do teto.
+3. **Dica 2:** A câmara à altura dos *olhos*. Pede a alguém, ou usa um tripé e o temporizador. De baixo para cima não favorece ninguém.
+4. **Dica 3:** Um fundo *simples*. Uma parede clara ou o teu consultório arrumado. O que está atrás de ti também fala de ti.
+5. **Dica 4:** A câmara de *trás*. Tem mais qualidade do que a da frente. E o modo retrato desfoca o fundo.
+6. **Dica 5:** Ao alto, e *muitas*. Tira várias, com um sorriso natural, e escolhe a que parece mais tu.
+7. No Consultório Aberto, a fotografia muda-se *num minuto*. Na app, no telemóvel, sempre que quiseres. Abrimos em breve. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> Uma fotografia tua dá confiança a quem te procura, e não precisas de um fotógrafo para isso. Cinco dicas para a fazeres com o telemóvel.
+>
+> Guarda e experimenta no próximo dia de sol.
+>
+> #psicologia #psicologos #consultorio #psicologiaportugal
+
+---
+
+## 11. "A primeira consulta online: a lista"
+
+**Imagens:** [posts/11-primeira-consulta-online/](posts/11-primeira-consulta-online/), 6 slides.
+
+1. **Capa** (fotografia de um portátil e auscultadores): A primeira consulta online: *a lista*. O que preparar antes.
+2. **Antes da consulta:** Envia tudo *com tempo*: a ligação da videochamada e como entrar; o consentimento, com a parte das consultas online; o que fazer se a ligação cair.
+3. **O teu espaço:** Um sítio *só teu*. Silencioso, com a porta fechada, onde ninguém ouve. Luz de frente e um fundo neutro.
+4. **A técnica:** Testa *antes*: a câmara, o microfone e a internet; auscultadores, para mais privacidade; o telemóvel à mão, se a chamada falhar.
+5. **Com o paciente:** Combina o *essencial*. Confirma se pode falar à vontade e onde está, para o caso de uma urgência.
+6. No Consultório Aberto, o site explica *as consultas online*. E o consentimento já traz a parte das consultas online. Abrimos em breve. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> A primeira consulta online corre melhor quando está tudo preparado: a ligação, o consentimento, o teu espaço e um plano para quando a internet falha.
+>
+> A lista, para guardares.
+>
+> #psicologia #psicologos #consultasonline #terapiaonline
+
+---
+
+## 12. "Mito ou verdade: «Um site é caro e dá trabalho»"
+
+**Imagens:** [posts/12-mito-ou-verdade/](posts/12-mito-ou-verdade/), 6 slides.
+
+1. **Capa:** «Um site é caro e *dá trabalho*.»
+2. **Mito:** «É *caro*.» No Consultório Aberto: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
+3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
+4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
+5. **Verdade:** «Tem *regras*.» A cédula à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
+6. Sites para psicólogos, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> «Um site é caro e dá trabalho.» Mito ou verdade? Um pouco dos dois.
+>
+> Caro e trabalhoso não precisa de ser. Mas tem de estar em dia e de cumprir as regras da profissão.
+>
+> Abrimos em breve: entra na lista (ligação na bio).
+>
+> #psicologia #psicologos #consultorio #psicologiaportugal

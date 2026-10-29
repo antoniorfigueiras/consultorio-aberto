@@ -5,7 +5,7 @@ import { DADOS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 8;
+const ESQUEMA = 9;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -109,6 +109,16 @@ function bd() {
   // De onde veio o pedido (por exemplo, instagram) e quem o convidou
   if (!colunas.includes('origem')) ligacao.exec("ALTER TABLE clientes ADD COLUMN origem TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
+  // Os convites para a lista de lançamento (lib/lancamento.js): o código da ligação de cada inscrito, quem convidou
+  // (o id de outra inscrição) e o email sem variantes (emailBase), para cada colega contar uma vez
+  const colunasDaLista = ligacao.prepare('PRAGMA table_info(lista_lancamento)').all().map((coluna) => coluna.name);
+  if (!colunasDaLista.includes('codigo')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN codigo TEXT');
+  if (!colunasDaLista.includes('convidado_por')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN convidado_por INTEGER');
+  if (!colunasDaLista.includes('email_base')) ligacao.exec("ALTER TABLE lista_lancamento ADD COLUMN email_base TEXT NOT NULL DEFAULT ''");
+  ligacao.exec('CREATE UNIQUE INDEX IF NOT EXISTS lista_lancamento_codigo ON lista_lancamento (codigo)');
+  for (const { id, email } of ligacao.prepare("SELECT id, email FROM lista_lancamento WHERE email_base = ''").all()) {
+    ligacao.prepare('UPDATE lista_lancamento SET email_base = ? WHERE id = ?').run(emailBase(email), id);
+  }
   semearExemplo(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
@@ -332,17 +342,40 @@ const paraInscrito = (linha) =>
     criadoEm: linha.criado_em,
     confirmadoEm: linha.confirmado_em,
     avisadoEm: linha.avisado_em,
+    codigo: linha.codigo ?? '',
+    convidadoPor: linha.convidado_por == null ? null : Number(linha.convidado_por),
+    emailBase: linha.email_base || linha.email,
   };
 
+// O email sem as variantes que vão dar à mesma caixa (as maiúsculas, a +etiqueta e, no Gmail, os pontos):
+// nos convites para a lista, um colega conta uma vez e ninguém se convida a si próprio
+export function emailBase(email) {
+  const [nome, dominio = ''] = String(email ?? '').trim().toLowerCase().split('@');
+  const semEtiqueta = nome.split('+')[0];
+  return ['gmail.com', 'googlemail.com'].includes(dominio) ? `${semEtiqueta.replace(/\./g, '')}@gmail.com` : `${semEtiqueta}@${dominio}`;
+}
+
 // Junta o email à lista, se ainda lá não estiver. Devolve a inscrição (a nova ou a que já existia).
-export function inscreverNaLista({ email, profissao, origem, token }) {
+// convidadoPor: o id da inscrição de quem o convidou (lib/lancamento.js), ou null.
+export function inscreverNaLista({ email, profissao, origem, token, convidadoPor = null }) {
   bd()
-    .prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em) VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
-    .run(email, profissao, origem, token, new Date().toISOString());
+    .prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, convidado_por, email_base) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
+    .run(email, profissao, origem, token, new Date().toISOString(), convidadoPor, emailBase(email));
   return paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE email = ?').get(email));
 }
 
 export const inscritoPorToken = (token) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE token = ?').get(String(token ?? '')));
+export const inscritoPorCodigo = (codigo) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE codigo = ?').get(String(codigo ?? '')));
+
+// Se este email (sem variantes) já está na lista, noutra inscrição
+export const emailBaseNaLista = (base) => Boolean(bd().prepare('SELECT 1 FROM lista_lancamento WHERE email_base = ?').get(String(base)));
+
+// Guarda o código da ligação de convite, se a inscrição ainda não tiver um. Devolve o código que ficou (ou null, se
+// a inscrição já não existir). Um código repetido falha no índice único.
+export function guardarCodigoDaLista(id, codigo) {
+  bd().prepare('UPDATE lista_lancamento SET codigo = ? WHERE id = ? AND codigo IS NULL').run(codigo, Number(id));
+  return bd().prepare('SELECT codigo FROM lista_lancamento WHERE id = ?').get(Number(id))?.codigo ?? null;
+}
 
 // Confirma a inscrição (se ainda não estava). Devolve a inscrição, ou null se o token não existir.
 export function confirmarInscricao(token) {
@@ -355,9 +388,8 @@ export const sairDaLista = (token) => bd().prepare('DELETE FROM lista_lancamento
 
 export const listaDeLancamento = () => bd().prepare('SELECT * FROM lista_lancamento ORDER BY id DESC').all().map(paraInscrito);
 
-// Os confirmados que ainda não receberam o email do lançamento, pela ordem em que se inscreveram
-export const porAvisar = (quantos) =>
-  bd().prepare('SELECT * FROM lista_lancamento WHERE confirmado_em IS NOT NULL AND avisado_em IS NULL ORDER BY id LIMIT ?').all(Math.max(0, quantos)).map(paraInscrito);
+// As inscrições confirmadas, pela ordem em que se inscreveram (a fila do lançamento faz-se em lib/lancamento.js)
+export const confirmadosDaLista = () => bd().prepare('SELECT * FROM lista_lancamento WHERE confirmado_em IS NOT NULL ORDER BY id').all().map(paraInscrito);
 
 export const contarPorAvisar = () => Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE confirmado_em IS NOT NULL AND avisado_em IS NULL').get().n);
 

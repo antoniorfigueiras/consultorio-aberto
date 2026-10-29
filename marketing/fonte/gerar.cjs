@@ -15,7 +15,7 @@ const { MARGEM_DA_MOLDURA, TELEMOVEIS, geometriaDoTelemovel, paginaHtml, todasAs
 
 const MARKETING = path.resolve(__dirname, '..');
 const PARTILHADO = path.resolve(__dirname, '../../app/modelos/partilhado');
-const TIPOS = { '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8' };
+const TIPOS = { '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8' };
 
 const VIDEOS = [
   { nome: 'reel', destino: 'posts/3-um-site-em-3-minutos/video.mp4', telemoveis: ['assistente', 'site'], previas: [0.5, 3.5, 9, 15.5, 21, 23.5, 27] },
@@ -56,6 +56,7 @@ function servir({ capturas, camadas, pecas, posicoes }) {
     if (pasta === 'capturas') return ficheiroDe(capturas);
     if (pasta === 'camadas') return ficheiroDe(camadas);
     if (pasta === 'fonte') return ficheiroDe(__dirname);
+    if (pasta === 'fotografias') return ficheiroDe(path.join(__dirname, 'fotografias'));
     if (pasta === 'peca' && porId.has(nome)) return html(paginaHtml(porId.get(nome)));
     if (pasta === 'video') return html(paginaDoVideo(VIDEOS.find((video) => video.nome === nome), posicoes));
     if (pasta === 'guardar' && pedido.method === 'POST') {

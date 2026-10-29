@@ -5,12 +5,14 @@ import { origemDaVisita } from './estatisticas';
 import { ler } from './modelo';
 
 // De onde vêm os psicólogos: as visitas à página principal, à calculadora e ao /comecar, e os pedidos, por origem.
-// A origem é o ?de= da ligação (as tuas campanhas, por exemplo ?de=instagram), o convite de um cliente ou, sem nada disso,
-// o site de onde a pessoa veio (o Referer que o browser envia ao abrir a página: Google, Instagram…).
-export function origemPrincipal({ de, convite, referer }) {
+// A origem é o ?de= da ligação (as tuas campanhas, por exemplo ?de=instagram), o convite de um cliente ou de um colega
+// da lista de lançamento ou, sem nada disso, o site de onde a pessoa veio (o Referer que o browser envia ao abrir a
+// página: Google, Instagram…).
+export function origemPrincipal({ de, convite, colega, referer }) {
   const marcada = limparOrigem(de);
   if (marcada) return marcada;
   if (convite) return 'convite';
+  if (colega) return 'colega';
   let anterior = '';
   try {
     const url = new URL(referer);
@@ -19,7 +21,7 @@ export function origemPrincipal({ de, convite, referer }) {
   return origemDaVisita(anterior) ?? 'direto';
 }
 
-// O script de modelos/principal/origem.js, com a configuração dentro: { pagina, de, convite }
+// O script de modelos/principal/origem.js, com a configuração dentro: { pagina, de, convite, colega }
 export const scriptOrigem = (config) => ler('principal/origem.js').replace('/*CONFIG*/ null', JSON.stringify(config).replace(/</g, '\\u003c'));
 
 /**

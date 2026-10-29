@@ -6,6 +6,7 @@ export const ENDERECOS_RESERVADOS = new Set([
   'acordo-dados',
   'api',
   'comecar',
+  'consentimento-informado',
   'exemplo',
   'lancamento',
   'meu',

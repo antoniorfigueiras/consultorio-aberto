@@ -1,11 +1,17 @@
-import { acabarEnvioLancamento, avisadosDesde, contarPorAvisar, envioLancamento, marcarAvisado, porAvisar } from './bd';
+import { randomInt } from 'node:crypto';
+import {
+  acabarEnvioLancamento, avisadosDesde, confirmadosDaLista, contarPorAvisar, envioLancamento, guardarCodigoDaLista, inscritoPorCodigo, marcarAvisado,
+} from './bd';
 import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { enviarEmail } from './email';
 import { configPrincipal, escapar, profissoes } from './modelo';
 
 // A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
-// A inscrição confirma-se por email (só os confirmados recebem o aviso), e no dia do lançamento o painel envia a todos.
+// A inscrição confirma-se por email (só os confirmados recebem o aviso), e no dia do lançamento o painel envia a todos,
+// aos poucos, pela ordem da fila. Cada confirmado tem uma ligação para convidar colegas (/?colega=<código>): por cada
+// colega que se inscreve por ela e confirma, passa LUGARES_POR_COLEGA lugares à frente na fila.
+export const LUGARES_POR_COLEGA = 10;
 
 // Em pré-lançamento (preLancamento em config.json), está fechado tudo o que pressupõe o serviço aberto: o /comecar
 // (e os pedidos), o diretório de psicólogos e os botões que levavam lá. A página principal mostra a lista.
@@ -34,6 +40,58 @@ export function normalizarInscricao(corpo) {
 
 const endereco = (origem) => urlPublico() || origem;
 
+// Sem 0 e o, nem 1, l e i, como os códigos de convite dos clientes (lib/convites.js)
+const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+// O código da ligação para convidar colegas, criado da primeira vez que é preciso
+export function codigoDaLista(inscrito) {
+  if (inscrito.codigo) return inscrito.codigo;
+  for (let tentativa = 0; tentativa < 5; tentativa++) {
+    const codigo = Array.from({ length: 8 }, () => LETRAS[randomInt(LETRAS.length)]).join('');
+    if (inscritoPorCodigo(codigo)) continue;
+    try {
+      const guardado = guardarCodigoDaLista(inscrito.id, codigo);
+      if (guardado) return guardado;
+    } catch {}
+  }
+  throw new Error('Não foi possível criar o código do convite.');
+}
+
+// Quem convidou, pelo código da ligação: só antes de abrir, e só quem já confirmou a inscrição
+export function colegaQueConvida(codigo) {
+  if (!preLancamento() || !/^[a-z0-9]{8}$/.test(String(codigo ?? ''))) return null;
+  const inscrito = inscritoPorCodigo(codigo);
+  return inscrito?.confirmadoEm ? inscrito : null;
+}
+
+// Quantos colegas trouxe cada inscrito (Map do id para o número): só os que confirmaram, e um colega com várias
+// variantes do mesmo email conta uma vez
+export function colegasConvidados(inscritos) {
+  const emails = new Map();
+  for (const inscrito of inscritos) {
+    if (!inscrito.convidadoPor || !inscrito.confirmadoEm) continue;
+    if (!emails.has(inscrito.convidadoPor)) emails.set(inscrito.convidadoPor, new Set());
+    emails.get(inscrito.convidadoPor).add(inscrito.emailBase);
+  }
+  return new Map([...emails].map(([id, deles]) => [id, deles.size]));
+}
+
+/**
+ * A fila do email do lançamento: os confirmados que ainda não o receberam. Cada um começa no lugar em que se inscreveu
+ * e passa LUGARES_POR_COLEGA lugares à frente por cada colega que se inscreveu pela ligação dele e confirmou.
+ * Devolve as inscrições por ordem, cada uma com { lugar, colegas }.
+ */
+export function filaDoLancamento() {
+  const confirmados = confirmadosDaLista();
+  const colegas = colegasConvidados(confirmados);
+  const posicao = (inscrito) => inscrito.ordem - LUGARES_POR_COLEGA * inscrito.colegas;
+  return confirmados
+    .map((inscrito, ordem) => ({ ...inscrito, ordem, colegas: colegas.get(inscrito.id) ?? 0 }))
+    .filter((inscrito) => !inscrito.avisadoEm)
+    .sort((a, b) => posicao(a) - posicao(b) || a.id - b.id)
+    .map(({ ordem, ...inscrito }, i) => ({ ...inscrito, lugar: i + 1 }));
+}
+
 // O email que confirma a inscrição
 export function mensagemDeConfirmacao(token, origem) {
   const link = `${endereco(origem)}/lancamento/confirmar?t=${token}`;
@@ -41,6 +99,7 @@ export function mensagemDeConfirmacao(token, origem) {
     'Olá!',
     'Pediste para te avisarmos quando o Consultório Aberto abrir. Para confirmares, abre este link:',
     link,
+    'Depois de confirmares, vês o teu lugar na fila e a tua ligação para convidares colegas e passares à frente. Guarda este email: o mesmo link mostra-te sempre o teu lugar.',
     'Se não foste tu, ignora este email: sem confirmação, não te inscrevemos.',
     'Consultório Aberto',
   ];
@@ -50,6 +109,70 @@ export function mensagemDeConfirmacao(token, origem) {
     html: paragrafos.map((paragrafo) => (paragrafo === link ? `<p><a href="${escapar(link)}">Confirmar a inscrição</a></p>` : `<p>${escapar(paragrafo)}</p>`)).join('\n'),
   };
 }
+
+// O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
+const mensagemDoConvite = (ligacao) =>
+  `Conheces o Consultório Aberto? São sites para psicólogos, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
+
+/**
+ * A página de confirmação (o link do email), para quem está na lista: o lugar na fila e a ligação para convidar colegas,
+ * com os botões de copiar e de partilhar. Depois de abrir, ou depois do aviso, fica só o agradecimento.
+ */
+export function mensagemDaFila(inscrito, origem) {
+  const naFila = preLancamento() && filaDoLancamento().find((outro) => outro.id === inscrito.id);
+  if (!naFila) {
+    return '<p>Obrigado! Avisamos-te por email no dia em que o Consultório Aberto abrir. Em cada email há uma ligação para saíres da lista, se mudares de ideias.</p><p><a class="botao botao--primario" href="/exemplo">Ver o site de exemplo</a></p>';
+  }
+  const ligacao = `${endereco(origem)}/?colega=${codigoDaLista(inscrito)}`;
+  const mensagem = mensagemDoConvite(ligacao);
+  const colegas =
+    naFila.colegas === 0
+      ? 'Ainda ninguém se inscreveu pela tua ligação.'
+      : naFila.colegas === 1
+        ? 'Já entrou 1 colega pela tua ligação.'
+        : `Já entraram ${naFila.colegas} colegas pela tua ligação.`;
+  const assunto = 'Sites para psicólogos: o Consultório Aberto';
+  return `<p class="fila__lugar">Estás em <strong>${naFila.lugar}.º lugar</strong> na fila.</p>
+    <p>No dia do lançamento, o email sai pela ordem da fila: quem está à frente pode começar primeiro. Em cada email há uma ligação para saíres da lista, se mudares de ideias.</p>
+    <h2>Passa à frente</h2>
+    <p>Por cada colega que se inscrever pela tua ligação e confirmar, passas ${LUGARES_POR_COLEGA} lugares à frente. ${colegas}</p>
+    <div class="fila__partilha">
+      <input class="fila__ligacao" id="fila-ligacao" type="text" readonly value="${escapar(ligacao)}" aria-label="A tua ligação para convidar colegas">
+      <button class="botao botao--primario" type="button" data-copiar="fila-ligacao">Copiar</button>
+    </div>
+    <p class="fila__botoes">
+      <button class="botao botao--contorno" type="button" data-partilhar hidden>Partilhar</button>
+      <a class="botao botao--contorno" href="https://wa.me/?text=${encodeURIComponent(mensagem)}" rel="noopener">WhatsApp</a>
+      <a class="botao botao--contorno" href="mailto:?subject=${encodeURIComponent(assunto)}&amp;body=${encodeURIComponent(mensagem)}">Email</a>
+    </p>
+    <p class="fila__nota">Para voltares a ver o teu lugar, abre outra vez o link do email de confirmação.</p>
+    <script>
+    (() => {
+      const mensagem = ${JSON.stringify(mensagem).replace(/</g, '\\u003c')};
+      const copiar = document.querySelector('[data-copiar]');
+      copiar.addEventListener('click', async () => {
+        const campo = document.getElementById(copiar.dataset.copiar);
+        try {
+          await navigator.clipboard.writeText(campo.value);
+        } catch {
+          campo.select();
+          document.execCommand('copy');
+        }
+        copiar.textContent = 'Copiada';
+      });
+      // A partilha do telemóvel (WhatsApp, Instagram, mensagens…), onde existir
+      const partilhar = document.querySelector('[data-partilhar]');
+      if (navigator.share) {
+        partilhar.hidden = false;
+        partilhar.addEventListener('click', () => navigator.share({ text: mensagem }).catch(() => {}));
+      }
+    })();
+    </script>`;
+}
+
+// A faixa no topo da página principal, para quem chega pela ligação de um colega da lista ({{{conviteHtml}}})
+export const colegaHtml = (inscrito) =>
+  inscrito ? '<div class="convite"><p class="contentor convite__texto"><strong>Um colega convidou-te.</strong> Inscreve-te na lista e sabe primeiro quando abrirmos.</p></div>' : '';
 
 // A mensagem do lançamento que o painel sugere. A ligação leva ?de=lista, para o painel contar quem chega por ela.
 export const mensagemSugerida = (origem = '') => ({
@@ -77,7 +200,7 @@ export function mensagemDeLancamento({ assunto, texto }, inscrito, origem = '') 
 export const maximoPorDia = () => Number(process.env.EMAIL_MAXIMO_POR_DIA) || 250;
 
 /**
- * Envia o email do lançamento a quem ainda não o recebeu, sem passar o limite de 24 horas do serviço de email.
+ * Envia o email do lançamento a quem ainda não o recebeu, pela ordem da fila, sem passar o limite de 24 horas.
  * O resto sai nas voltas seguintes das tarefas (de hora a hora), ou quando carregares outra vez no painel.
  * Devolve { enviados, faltam }. Um envio de cada vez: o painel e as tarefas não se atropelam.
  */
@@ -88,7 +211,7 @@ export async function enviarLote(origem = '') {
   let enviados = 0;
   try {
     const cabem = maximoPorDia() - avisadosDesde(new Date(Date.now() - 86_400_000).toISOString());
-    for (const inscrito of porAvisar(cabem)) {
+    for (const inscrito of filaDoLancamento().slice(0, Math.max(0, cabem))) {
       // Se o serviço de email falhar, para aqui: a próxima volta tenta outra vez
       if (!(await enviarEmail({ para: inscrito.email, ...mensagemDeLancamento(envio, inscrito, origem) }))) break;
       marcarAvisado(inscrito.id);
@@ -105,9 +228,9 @@ export async function enviarLote(origem = '') {
 /**
  * Os textos e os botões da página principal que mudam no pré-lançamento, e a secção da lista ({{{listaLancamentoHtml}}}).
  * Antes de abrir, os botões que levavam ao /comecar levam à lista, e as ligações para o diretório saem.
- * de: a origem da visita (lib/origens.js), que vai com a inscrição.
+ * de: a origem da visita (lib/origens.js), que vai com a inscrição. colega: o código da ligação do colega que convidou.
  */
-export function valoresDaPaginaPrincipal(de) {
+export function valoresDaPaginaPrincipal(de, colega = '') {
   if (!preLancamento()) {
     return {
       seloTexto: 'Sites para psicólogos, prontos em 48 horas',
@@ -115,6 +238,8 @@ export function valoresDaPaginaPrincipal(de) {
       topoBotao: 'Experimentar grátis',
       principalLigacao: '/comecar',
       principalBotao: 'Vê o teu site em 3 minutos',
+      secundarioLigacao: '/exemplo',
+      secundarioBotao: 'Ver um site de exemplo',
       chamadaTituloHtml: 'Abre o teu consultório <em>esta semana</em>.',
       chamadaTexto: 'Grátis para experimentar. Só pagas se aprovares o site.',
       chamadaLigacao: '/comecar',
@@ -134,6 +259,9 @@ export function valoresDaPaginaPrincipal(de) {
     topoBotao: 'Avisa-me',
     principalLigacao: '#lista',
     principalBotao: 'Avisa-me no lançamento',
+    // Antes de abrir, o /comecar dá para experimentar (o último passo inscreve na lista)
+    secundarioLigacao: '/comecar',
+    secundarioBotao: 'Experimenta: vê o teu site a nascer',
     chamadaTituloHtml: 'Sê dos primeiros a <em>abrir o consultório</em>.',
     chamadaTexto: 'Inscreve-te na lista e avisamos-te no dia em que abrirmos.',
     chamadaLigacao: '#lista',
@@ -146,10 +274,11 @@ export function valoresDaPaginaPrincipal(de) {
         <p class="sobretitulo">Abrimos em breve</p>
         <h2 id="t-lista">Queres saber <em>primeiro</em>?</h2>
         <p>Deixa o teu email e avisamos-te no dia em que abrirmos. É só esse email: nada de newsletters.</p>
-        <p>Entretanto, vê como fica um site feito por nós: <a href="/exemplo">o site de exemplo</a>.</p>
+        <p>O email do lançamento sai pela ordem da lista. Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente.</p>
+        <p>Entretanto, experimenta: <a href="/comecar">responde às perguntas e vê o teu site a nascer</a>. Ou vê <a href="/exemplo">o site de exemplo</a>.</p>
       </div>
       <form class="lista__formulario" method="post" action="/api/lancamento">
-        <input type="hidden" name="origem" value="${escapar(de)}">
+        <input type="hidden" name="origem" value="${escapar(de)}">${colega ? `\n        <input type="hidden" name="colega" value="${escapar(colega)}">` : ''}
         <p class="lista__isco" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
         <label for="lista-email">O teu email</label>
         <input id="lista-email" name="email" type="email" autocomplete="email" maxlength="200" required>

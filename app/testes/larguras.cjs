@@ -126,7 +126,8 @@ executar(async () => {
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
       '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
-      `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado',
+      `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',
+      '/guias/quanto-cobrar-por-consulta-de-psicologia',
     ];
 
     navegador = spawn(NAVEGADOR, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${PORTA_DEPURACAO}`, `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
@@ -191,8 +192,17 @@ executar(async () => {
     // Antes de abrir: a página principal com a lista de lançamento, e a calculadora a levar a ela
     await app.parar();
     app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
-    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado'], ' (pré-lançamento)');
+    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado', '/comecar'], ' (pré-lançamento)');
   } finally {
+    // Fechar pelo protocolo fecha também os processos filhos (matar só o processo deixava-os abertos, a segurar o perfil)
+    try {
+      const versao = await fetch(`http://127.0.0.1:${PORTA_DEPURACAO}/json/version`).then((r) => r.json());
+      const ligacao = new WebSocket(versao.webSocketDebuggerUrl);
+      await new Promise((resolver) => ligacao.addEventListener('open', resolver, { once: true }));
+      ligacao.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+      await esperar(2000);
+      ligacao.close();
+    } catch {}
     navegador?.kill();
     await app.parar();
     // O browser deixa processos filhos a segurar o perfil durante uns segundos depois de fechar
