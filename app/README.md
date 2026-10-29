@@ -20,7 +20,7 @@ Abre http://localhost:3000.
 | `/` | Página principal. Antes de abrir, com a lista de lançamento (ver abaixo) |
 | `/lancamento/...` | As páginas da lista de lançamento: obrigado, confirmar a inscrição e sair da lista |
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
-| `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado |
+| `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado (no telemóvel, numa janela por cima das perguntas). O site muda sem recarregar e o que mudou brilha um instante; no modo "Computador", vê-se como num ecrã grande |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos, e em `/painel/lancamento`, a lista de lançamento (ver abaixo) |
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
@@ -251,7 +251,7 @@ Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 € a
 
 ### Fase 1: pôr a página no ar com a lista de lançamento
 
-Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
+Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas estão no calendário de `marketing/plano.md`). Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 
 - [ ] Registar `consultorioaberto.pt` num registador `.pt`.
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
@@ -268,6 +268,8 @@ Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 - [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
 
 ### Fase 2: o dia do lançamento
+
+Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
 
 - [ ] Abrir atividade no Portal das Finanças (é grátis), antes do primeiro pagamento: regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
 - [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).

@@ -1,4 +1,4 @@
-# 12 publicações para o Instagram
+# 13 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -6,9 +6,11 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
-- **No primeiro dia,** antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3:** a 3, a 4 e a 5, uma por semana.
-- **Semanas 4 a 6:** da 7 à 12, duas por semana.
+- **No primeiro dia** (28 ou 29 de novembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **Semanas 1 a 3** (30 de novembro a 20 de dezembro): a 3, a 4 e a 5, uma por semana.
+- **Pausa do Natal** (21 de dezembro a 3 de janeiro): nenhuma.
+- **Semanas 4 a 6** (4 a 24 de janeiro): da 7 à 12, duas por semana.
+- **Semana do lançamento** (1 a 7 de fevereiro): a 13, das clínicas.
 
 ---
 

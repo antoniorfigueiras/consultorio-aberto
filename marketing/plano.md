@@ -69,17 +69,20 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 
 Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do dia) e **stories em 3 ou 4 dias por semana**. Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
-| Semana | Publicações | Stories | O resto |
-|---|---|---|---|
-| 0, antes de divulgar | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página no ar com a lista (fase 1 do README). |
-| 1 | Post 3 (vídeo: o site a nascer) | Stories 1, 2, 7 e 8 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
-| 2 | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
-| 3 | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| 4 | Posts 7 e 8 (plataformas; a primeira página) | Stories 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
-| 5 | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
-| 6 | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | Preparar o lançamento (fase 2 do README) |
-| 8 | No dia: uma publicação "Já abrimos" | Stories 24 e 25 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
+**As datas:** a fase 1 do README (a página no ar com a lista) fica pronta até 27 de novembro de 2026. A publicidade começa a 28 de novembro, para em pausa no Natal (que não conta para as 8 semanas: os psicólogos estão de férias e os grupos param) e acaba com o lançamento na primeira semana de fevereiro de 2027.
+
+| Semana | Datas | Publicações | Stories | O resto |
+|---|---|---|---|---|
+| 0, antes de divulgar | 28 e 29 de novembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
+| 1 | 30 de novembro a 6 de dezembro | Post 3 (vídeo: o site a nascer) | Stories 1, 2, 7 e 8 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
+| 2 | 7 a 13 de dezembro | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
+| 3 | 14 a 20 de dezembro | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
+| Pausa do Natal | 21 de dezembro a 3 de janeiro | Nenhuma | Uma ou duas (as boas festas, por exemplo) | Responder às mensagens. Mais nada. |
+| 4 | 4 a 10 de janeiro | Posts 7 e 8 (plataformas; a primeira página) | Stories 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 5 | 11 a 17 de janeiro | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
+| 6 | 18 a 24 de janeiro | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | 25 a 31 de janeiro | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
+| 8 | 1 a 7 de fevereiro de 2027 | No dia (por exemplo, terça, 2 de fevereiro): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 
 ## Mais ideias, para depois
 

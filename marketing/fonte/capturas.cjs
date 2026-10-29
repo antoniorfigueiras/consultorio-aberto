@@ -9,7 +9,9 @@ const { abrirNavegador, esperar } = require('./navegador.cjs');
 const EXEMPLO = JSON.parse(fs.readFileSync(path.join(a.APP, 'modelos/exemplo.json'), 'utf8'));
 const TELEMOVEL = { largura: 390, altura: 844, escala: 3, movel: true };
 const COMPUTADOR = { largura: 1280, altura: 800, escala: 2 };
-const ASSISTENTE = { largura: 1280, altura: 960, escala: 2 };
+// 1030 de altura: com o aro do telemóvel e a barra do endereço, o site na pré-visualização fica com os 872 px de altura que
+// as peças e o vídeo usam (alturaCss)
+const ASSISTENTE = { largura: 1280, altura: 1030, escala: 2 };
 const A4 = { largura: 794, altura: 1123, escala: 1.5 };
 
 // As respostas do assistente, pela ordem dos passos, e os estados a fotografar: o passo e as respostas que se juntam

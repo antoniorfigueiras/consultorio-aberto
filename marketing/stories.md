@@ -8,14 +8,15 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 | Semana | Stories |
 |---|---|
-| 1 | 1 (pergunta rápida), 2 (caixa de perguntas), 7 (isto ou aquilo), 8 (rede de colegas) |
-| 2 | 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
-| 3 | 4 (vagas num toque), 5 (site de exemplo), 9 (quiz do IRS Jovem), 12 (os papéis) |
-| 4 | 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
-| 5 | 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
-| 6 | 19 (passa à frente), 20 (cartões e cartaz), 21 (resumo de segunda) |
-| 7 | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
-| 8, dia do lançamento | 24 (já abrimos), 25 (vê o teu site a nascer) |
+| 1 (30 de novembro a 6 de dezembro) | 1 (pergunta rápida), 2 (caixa de perguntas), 7 (isto ou aquilo), 8 (rede de colegas) |
+| 2 (7 a 13 de dezembro) | 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
+| 3 (14 a 20 de dezembro) | 4 (vagas num toque), 5 (site de exemplo), 9 (quiz do IRS Jovem), 12 (os papéis) |
+| Pausa do Natal (21 de dezembro a 3 de janeiro) | Uma ou duas, sem número (as boas festas, por exemplo) |
+| 4 (4 a 10 de janeiro) | 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
+| 5 (11 a 17 de janeiro) | 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
+| 6 (18 a 24 de janeiro) | 19 (passa à frente), 20 (cartões e cartaz), 21 (resumo de segunda) |
+| 7 (25 a 31 de janeiro) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
+| 8, lançamento (1 a 7 de fevereiro) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
 
 Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste.
 
