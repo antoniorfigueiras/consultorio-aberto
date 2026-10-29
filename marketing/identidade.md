@@ -84,7 +84,7 @@ Os originais, em SVG, estão em `app/modelos/partilhado/marca/`. O Canva também
 
 - Usa capturas do produto e fotografias reais e calmas: consultórios com luz natural, mãos com o telemóvel.
 - Interiores claros, cuidados e atuais. Nada de velho, gasto ou escuro: a fotografia diz como é o consultório.
-- Sem caras: a licença do Pexels não deixa sugerir que as pessoas das fotografias recomendam o serviço.
+- Caras de banco de imagens, só nos psicólogos de exemplo (a Inês Exemplo e a equipa da clínica inventada) e nunca como clientes, testemunhos ou fundadores: a licença do Pexels não deixa sugerir que as pessoas das fotografias recomendam o serviço.
 - As que já usamos estão em [fonte/fotografias/](fonte/fotografias/), com os créditos.
 - Evita as fotografias de banco gastas: o sofá de terapia, as mãos na cabeça, os cérebros, as peças de puzzle.
 - Nunca mostres pessoas a parecer pacientes em sofrimento.

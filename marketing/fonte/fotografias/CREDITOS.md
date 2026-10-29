@@ -5,7 +5,7 @@ Todas do [Pexels](https://www.pexels.com), com a [licença do Pexels](https://ww
 - sugerir que as pessoas ou as marcas das fotografias recomendam o Consultório Aberto;
 - vender as fotografias sem as mudar.
 
-Por isso, nenhuma mostra caras. Estão reduzidas a 2000 px, no máximo.
+Por isso, as caras só aparecem nos psicólogos de exemplo (a equipa da clínica inventada, nas capturas do produto), nunca como clientes, testemunhos ou fundadores. Estão reduzidas a 2000 px, no máximo. Esta lista é só para saber de onde veio cada fotografia: não aparece em lado nenhum.
 
 | Ficheiro | Onde aparece | O que mostra | Quem fotografou |
 |---|---|---|---|
@@ -22,3 +22,6 @@ Por isso, nenhuma mostra caras. Estão reduzidas a 2000 px, no máximo.
 | `cafe-e-caderno.jpg` | Capa da publicação 9 | [Café, caderno e caneta numa mesa de madeira](https://www.pexels.com/photo/4195328/) | Karola G |
 | `fotografar-com-o-telemovel.jpg` | Capa da publicação 10 | [Mão a fotografar com o telemóvel](https://www.pexels.com/photo/4483134/) | Anna Shvets |
 | `portatil-e-auscultadores.jpg` | Capa da publicação 11 | [Portátil e auscultadores numa secretária](https://www.pexels.com/photo/11857024/) | I'm Zion |
+| `equipa-ana.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling Professional Woman in Modern Office](https://www.pexels.com/photo/39853316/) | Vitaly Gariev |
+| `equipa-bruno.jpg` | A equipa da clínica de exemplo (publicação 13) | [Man in White Polo Shirt Smiling](https://www.pexels.com/photo/3785110/) | Andrea Piacquadio |
+| `equipa-carla.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling African Businesswoman in Office Setting](https://www.pexels.com/photo/20209020/) | Khris Kunta kUkU |

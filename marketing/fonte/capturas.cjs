@@ -49,6 +49,15 @@ async function guardarNoPainel(admin, base, nome, mudancas) {
   if (resposta.status !== 200) throw new Error(`O painel não guardou ${nome}: ${await resposta.text()}`);
 }
 
+// Envia uma imagem ao painel: ficheiros { campo: caminho } e outros campos do formulário
+async function enviarImagem(admin, url, ficheiros, campos = {}) {
+  const formulario = new FormData();
+  for (const [nome, valor] of Object.entries(campos)) formulario.append(nome, valor);
+  for (const [nome, caminho] of Object.entries(ficheiros)) formulario.append(nome, new Blob([fs.readFileSync(caminho)], { type: 'image/jpeg' }), path.basename(caminho));
+  const resposta = await a.obter(url, { method: 'POST', body: formulario, headers: { cookie: admin } });
+  if (resposta.status !== 200) throw new Error(`A imagem não entrou (${url}): ${await resposta.text()}`);
+}
+
 // As fotografias do consultório do site de exemplo (modelos/exemplo, do Pexels), juntadas pelo painel
 async function juntarFotografiasDoExemplo(admin, id) {
   for (const nome of EXEMPLO.galeria) {
@@ -105,6 +114,12 @@ async function prepararDados(app) {
     // Como no site de exemplo: o estilo "Fotografia", com as fotografias do consultório (as de modelos/exemplo)
     await guardarNoPainel(admin, base, 'Inês Exemplo', { ...textos, estilo: EXEMPLO.estilo });
     for (const nome of ['Inês Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) await juntarFotografiasDoExemplo(admin, clientePorNome(base, nome).id);
+    // Os retratos, de modelos do Pexels: o da Inês (o do site de exemplo) e os da equipa da clínica
+    await enviarImagem(admin, `/api/clientes/${clientePorNome(base, 'Inês Exemplo').id}/fotografia`, { fotografia: path.join(a.APP, 'modelos/exemplo', EXEMPLO.fotografia) });
+    const clinica = clientePorNome(base, 'Clínica Mente Serena');
+    for (const [i, retrato] of ['equipa-ana', 'equipa-bruno', 'equipa-carla'].entries()) {
+      await enviarImagem(admin, `/api/clientes/${clinica.id}/imagens`, { ficheiro: path.join(__dirname, 'fotografias', `${retrato}.jpg`) }, { tipo: 'equipa', membro: clinica.dados.equipa[i].id });
+    }
     for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) {
       const publicado = await a.publicar(admin, clientePorNome(base, nome).id);
       if (publicado.status !== 200) throw new Error(`Não consegui publicar ${nome}.`);

@@ -1186,3 +1186,17 @@
     grid-template-columns: minmax(0, 780px);
   }
 }
+
+/* ---------- A faixa do site de exemplo (/exemplo): diz que é um exemplo ---------- */
+.faixa-exemplo {
+  padding: 10px 16px;
+  background: var(--tinta);
+  color: var(--areia);
+  font-size: 14px;
+  text-align: center;
+}
+
+.faixa-exemplo a {
+  color: inherit;
+  font-weight: 600;
+}

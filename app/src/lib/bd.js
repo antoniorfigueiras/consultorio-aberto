@@ -137,8 +137,8 @@ function semearExemplo(ligacao) {
   } else if (existente.estado === 'exemplo') {
     ligacao.prepare('UPDATE clientes SET dados = ?, atualizado_em = ? WHERE id = ?').run(JSON.stringify(dados), agora, existente.id);
   }
-  // As fotografias do consultório do exemplo vêm de modelos/exemplo/ (do Pexels, ver o CREDITOS.md de lá)
-  for (const nome of dados.galeria ?? []) {
+  // O retrato e as fotografias do consultório do exemplo vêm de modelos/exemplo/ (do Pexels, ver o CREDITOS.md de lá)
+  for (const nome of [dados.fotografia, ...(dados.galeria ?? [])].filter(Boolean)) {
     const origem = path.join(MODELOS, 'exemplo', nome);
     if (!existsSync(origem) || existsSync(path.join(FOTOGRAFIAS, nome))) continue;
     mkdirSync(FOTOGRAFIAS, { recursive: true });

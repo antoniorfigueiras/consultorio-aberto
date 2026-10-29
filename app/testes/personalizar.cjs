@@ -165,6 +165,9 @@ executar(async () => {
     const [primeira] = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'exemplo.json'), 'utf8')).galeria;
     verificar('o site de exemplo tem fotografias do consultório e a abertura em grande', html.includes('heroi--fotografia') && html.includes('id="espaco"') && html.includes(primeira));
     verificar('e as fotografias dele abrem', (await obter(`/api/fotografias/${primeira}`)).status === 200);
+    verificar('tem uma faixa a dizer que é um exemplo, em cada página', html.includes('class="faixa-exemplo"') && (await texto('/exemplo/privacidade')).includes('Este é um site de exemplo'));
+    const { fotografia: retrato } = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'exemplo.json'), 'utf8'));
+    verificar('e o retrato da Inês, de uma modelo do Pexels', html.includes(`src="/api/fotografias/${retrato}"`) && (await obter(`/api/fotografias/${retrato}`)).status === 200);
   } finally {
     base?.fechar();
     await app.parar();

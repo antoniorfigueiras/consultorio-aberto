@@ -13,7 +13,7 @@ O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lan
 | [imagens/](imagens/) | A fotografia de perfil (`perfil-instagram.png`, para o Instagram e o Facebook), a capa da página de Facebook (`capa-facebook.png`) e os logótipos em PNG |
 | [fonte/](fonte/) | O programa que gera as imagens e os vídeos, e as fotografias (com os créditos em [fonte/fotografias/CREDITOS.md](fonte/fotografias/CREDITOS.md)) |
 
-As capturas de ecrã são da app a sério, com uma psicóloga inventada (Inês Exemplo, como o site de exemplo) e números de exemplo. Nada é de uma pessoa real. As fotografias são do Pexels, de uso livre também em publicidade, e nenhuma mostra caras.
+As capturas de ecrã são da app a sério, com uma psicóloga inventada (Inês Exemplo, como o site de exemplo) e números de exemplo. Nada é de uma pessoa real. As fotografias são do Pexels, de uso livre também em publicidade. As únicas caras são as dos psicólogos de exemplo, com modelos do Pexels.
 
 ## Por onde começar
 
