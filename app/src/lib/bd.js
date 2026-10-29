@@ -145,12 +145,14 @@ function semearExemplo(ligacao) {
   } else if (existente.estado === 'exemplo') {
     ligacao.prepare('UPDATE clientes SET dados = ?, atualizado_em = ? WHERE id = ?').run(JSON.stringify(dados), agora, existente.id);
   }
-  // O retrato e as fotografias do consultório do exemplo vêm de modelos/exemplo/ (do Pexels, ver o CREDITOS.md de lá)
+  // O retrato e as fotografias do consultório do exemplo vêm de modelos/exemplo/ (do Pexels, ver o CREDITOS.md de lá);
+  // são copiadas outra vez se mudarem lá (com o mesmo nome)
   for (const nome of [dados.fotografia, ...(dados.galeria ?? [])].filter(Boolean)) {
     const origem = path.join(MODELOS, 'exemplo', nome);
-    if (!existsSync(origem) || existsSync(path.join(FOTOGRAFIAS, nome))) continue;
+    const destino = path.join(FOTOGRAFIAS, nome);
+    if (!existsSync(origem) || (existsSync(destino) && statSync(destino).size === statSync(origem).size)) continue;
     mkdirSync(FOTOGRAFIAS, { recursive: true });
-    copyFileSync(origem, path.join(FOTOGRAFIAS, nome));
+    copyFileSync(origem, destino);
   }
 }
 

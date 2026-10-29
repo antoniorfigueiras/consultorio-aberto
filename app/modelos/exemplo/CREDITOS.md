@@ -6,7 +6,7 @@ O retrato é de uma modelo, e só aparece no site de exemplo, que tem uma faixa 
 
 | Ficheiro | Fotografia | Autor |
 |---|---|---|
-| `ines-exemplo-4.jpg` (o retrato) | [Woman Smiling at the Camera](https://www.pexels.com/photo/1181686/) | Christina Morillo |
+| `ines-exemplo-5.jpg` (o retrato, recortado na vertical) | [Woman in Black Top Smiling](https://www.pexels.com/photo/8915584/) | Kampus Production |
 | `ines-exemplo-1.jpg` | [Sala clara com um sofá, dois cadeirões de madeira e plantas](https://www.pexels.com/photo/28744513/) | Charm Andaya |
 | `ines-exemplo-2.jpg` | [Cadeirão e plantas junto à janela](https://www.pexels.com/photo/16269026/) | Beyzaa |
 | `ines-exemplo-3.jpg` | [Sala vazia com sol a entrar pela janela](https://www.pexels.com/photo/19837082/) | Molnár Tamás Photography |

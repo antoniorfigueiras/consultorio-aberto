@@ -22,6 +22,6 @@ Por isso, as caras só aparecem nos psicólogos de exemplo (a equipa da clínica
 | `cafe-e-caderno.jpg` | Capa da publicação 9 | [Café, caderno e caneta numa mesa de madeira](https://www.pexels.com/photo/4195328/) | Karola G |
 | `fotografar-com-o-telemovel.jpg` | Capa da publicação 10 | [Mão a fotografar com o telemóvel](https://www.pexels.com/photo/4483134/) | Anna Shvets |
 | `portatil-e-auscultadores.jpg` | Capa da publicação 11 | [Portátil e auscultadores numa secretária](https://www.pexels.com/photo/11857024/) | I'm Zion |
-| `equipa-ana.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling Professional Woman in Modern Office](https://www.pexels.com/photo/39853316/) | Vitaly Gariev |
-| `equipa-bruno.jpg` | A equipa da clínica de exemplo (publicação 13) | [Man in White Polo Shirt Smiling](https://www.pexels.com/photo/3785110/) | Andrea Piacquadio |
-| `equipa-carla.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling African Businesswoman in Office Setting](https://www.pexels.com/photo/20209020/) | Khris Kunta kUkU |
+| `equipa-ana.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling Young Woman Outdoor Portrait](https://www.pexels.com/photo/35555197/) | DΛVΞ GΛRCIΛ |
+| `equipa-bruno.jpg` | A equipa da clínica de exemplo (publicação 13) | [Portrait of a Man with Beautiful Smile](https://www.pexels.com/photo/6670986/) | Kampus Production |
+| `equipa-carla.jpg` | A equipa da clínica de exemplo (publicação 13) | [A Woman in Teal Scoop Neck Shirt Wearing Eyeglasses](https://www.pexels.com/photo/7799612/) | Kampus Production |
