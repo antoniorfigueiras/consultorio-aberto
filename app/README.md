@@ -177,6 +177,23 @@ A porta 3002 evita as que já estão ocupadas: o `npm run dev` costuma estar na 
 
 Abre no telemóvel o endereço `https://….trycloudflare.com` que aparece no terminal. Enquanto o túnel estiver aberto, a app fica pública na internet: fecha-o quando acabares (Ctrl+C). O endereço muda de cada vez, por isso as apps instaladas e as notificações ativadas num túnel deixam de funcionar quando o fechas.
 
+### Experimentar no GitHub Codespaces (sem o teu computador ligado)
+
+O GitHub Pages não serve: só aloja páginas estáticas, e a app precisa de um servidor Node. O Codespaces é uma máquina na nuvem do GitHub onde a app corre, com um endereço HTTPS temporário. É só para experimentar: os dados são de teste, não há emails, e a máquina desliga-se sozinha depois de 30 minutos parada.
+
+1. No GitHub, no repositório: **Code → Codespaces → Create codespace on main**. Da primeira vez demora uns minutos: instala o Node 24 e as dependências e cria um `app/.env.local` só de teste (`.devcontainer/devcontainer.json` e `scripts/env-de-teste.cjs`). A palavra-passe do painel aparece no fim; se a perderes, está em `app/.env.local`.
+2. No terminal do Codespace:
+   ```
+   cd app
+   npm run build
+   npx next start -p 3000
+   ```
+3. Carrega em **Open in Browser** no aviso da porta 3000. Para abrir no telemóvel sem entrar no GitHub: separador **Ports** → botão direito na 3000 → **Port Visibility → Public**, e copia o endereço (`https://…-3000.app.github.dev`). Enquanto for público, qualquer pessoa com o endereço vê a app; o painel continua com a palavra-passe.
+4. Para ver o `/comecar` aberto (sem a lista de lançamento), junta `CONSULTORIO_PRE_LANCAMENTO=nao` ao `app/.env.local` e volta a correr o `npx next start -p 3000`.
+5. Quando acabares, para o Codespace (menu **Codespaces → Stop Current Codespace**) e, quando já não precisares dele, apaga-o em github.com/codespaces.
+
+Numa conta pessoal, o GitHub dá 120 horas-núcleo por mês (umas 60 horas na máquina de 2 núcleos) e 15 GB, sem pagar. Sem um método de pagamento na conta, ao chegar ao limite o Codespaces para, em vez de cobrar.
+
 ## Como funciona
 
 1. **O psicólogo preenche `/comecar`.** Os dados e a fotografia ficam guardados como "Por rever".
@@ -272,7 +289,7 @@ Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas e
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
 - [ ] Os teus dados em `modelos/principal/config.json`:
   - o WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico (Decreto-Lei 7/2004, artigo 10.º, confirmado no texto da lei) manda mostrar estes dados: aparecem nos termos e no rodapé da página principal;
-  - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps;
+  - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps (já está: `consultorioaberto.pt@gmail.com`, a conta do projeto, que serve também para a OVH, o serviço de email, o servidor e o Instagram);
   - o `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
 - [ ] O servidor (`producao/LEIA-ME.md`, passos 1 a 7): na União Europeia, com o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.

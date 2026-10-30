@@ -8,6 +8,8 @@ const {
 } = require('./ajudas.cjs');
 
 const MORADA = 'Rua do Sol, 12, 4700-123 Braga';
+// O email que os clientes juntam como gestor do perfil (o da tua conta Google, em config.json)
+const { emailGoogle: EMAIL_GOOGLE } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modelos', 'principal', 'config.json'), 'utf8'));
 
 executar(async () => {
   const push = await servicoDeNotificacoes();
@@ -34,7 +36,7 @@ executar(async () => {
       'a descrição junta a apresentação e a cédula, sem repetir as áreas nem as consultas',
       html.includes('Trabalho sobretudo com ansiedade e luto. Consultas presenciais em Braga e online. Psicóloga clínica, com a cédula profissional n.º 11111 da Ordem dos Psicólogos Portugueses.</span>'),
     );
-    verificar('e diz o email a juntar como gestor', html.includes('ola@consultorioaberto.pt'));
+    verificar('e diz o email a juntar como gestor', html.includes(EMAIL_GOOGLE));
     verificar('sem morada completa, avisa que falta o código postal', (await texto(`/painel/${carla.id}`, admin)).includes('Falta o código postal'));
     verificar('quem só dá consultas online não tem a secção (a Google não aceita)', !(await texto(`/painel/${bruno.id}`, admin)).includes('id="t-google"'));
     verificar('nem pode mudar o passo', (await passo({ estado: 'cliente' }, admin, bruno.id)).status === 400);
@@ -55,7 +57,7 @@ executar(async () => {
     );
     html = await texto('/meu/', sessao);
     verificar('a app mostra os três passos ao cliente', html.includes('id="google-maps"') && html.includes('https://business.google.com/') && html.includes('Já fiz os três passos'));
-    verificar('com os dados do primeiro passo e o email a juntar', html.includes(MORADA) && html.includes('Psicólogo') && html.includes('ola@consultorioaberto.pt'));
+    verificar('com os dados do primeiro passo e o email a juntar', html.includes(MORADA) && html.includes('Psicólogo') && html.includes(EMAIL_GOOGLE));
     verificar('sem a descrição (essa completamos nós)', !html.includes('com a cédula profissional n.º 11111'));
     verificar('e lembra que não se filmam papéis de pacientes', html.includes('Não filmes papéis nem nada de pacientes.'));
     html = await texto('/painel/clientes?ver=google', admin);

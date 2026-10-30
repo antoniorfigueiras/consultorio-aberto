@@ -1,0 +1,14 @@
+{
+  // Para experimentar a app no GitHub Codespaces (ver "Experimentar no GitHub Codespaces" em app/README.md):
+  // o Node 24 (o mesmo dos testes no GitHub), as dependências e um .env.local só de teste
+  "name": "Consultório Aberto",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "postCreateCommand": "cd app && npm ci && node scripts/env-de-teste.cjs",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Consultório Aberto", "onAutoForward": "notify" }
+  }
+}
