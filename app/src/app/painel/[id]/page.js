@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
@@ -55,9 +56,9 @@ export default async function PaginaCliente({ params }) {
       </Cabecalho>
       <MenuPainel atual="clientes" />
       <main className="contentor contentor--estreito">
-        <a className="voltar" href="/painel/clientes">
+        <Link className="voltar" href="/painel/clientes">
           ← Clientes
-        </a>
+        </Link>
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>
         {cliente.estado === 'publicado' && (
           <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />

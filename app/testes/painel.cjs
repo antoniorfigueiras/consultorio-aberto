@@ -28,7 +28,7 @@ executar(async () => {
     verificar('publicados: a Maria e o Rui', nomesNaLista(html).sort().join(',') === 'Maria Conceição,Rui Porto');
     html = await texto('/painel/clientes?ver=a_cobrar', admin);
     verificar('a cobrar: o Rui, que não pagou nada', JSON.stringify(nomesNaLista(html)) === '["Rui Porto"]');
-    verificar('o filtro escolhido fica marcado', html.includes('aria-current="page">A cobrar (1)'));
+    verificar('o filtro escolhido fica marcado', /<a[^>]*aria-current="page"[^>]*>A cobrar \(1\)/.test(html));
 
     // ---------- Pesquisa ----------
     html = await texto(`/painel/clientes?q=${encodeURIComponent('conceicao')}`, admin);

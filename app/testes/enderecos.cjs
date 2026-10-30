@@ -51,6 +51,14 @@ executar(async () => {
     verificar('as páginas da app continuam no sítio', (await texto('/termos')).includes('<h1>Termos do serviço</h1>') && (await obter('/psicologos')).status === 200);
     r = await obter('/site.webmanifest');
     verificar('e os ficheiros públicos também', r.status === 200 && (await r.text()).includes('"name"') && (await obter('/favicon.ico')).status === 200);
+    // O ícone do separador: o SVG que muda com o tema do browser (scripts/icones.cjs), ligado na app e na página principal
+    r = await obter('/icone.svg');
+    const icone = await r.text();
+    verificar(
+      'o ícone do separador em SVG, claro e escuro, ligado nas páginas',
+      r.status === 200 && r.headers.get('content-type').startsWith('image/svg+xml') && icone.includes('prefers-color-scheme:dark') &&
+        (await texto('/painel/entrar')).includes('href="/icone.svg"') && (await texto('/')).includes('href="/icone.svg"'),
+    );
 
     // ---------- Endereços reservados ----------
     verificar('um psicólogo chamado como uma página da app fica com outro endereço', base.cliente('Termos').slug === 'termos-2');

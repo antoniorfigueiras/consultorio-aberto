@@ -2045,6 +2045,7 @@ a {
 }
 
 .menu-painel a {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -2070,6 +2071,30 @@ a {
 
 .menu-painel a:focus-visible {
   outline-offset: -3px;
+}
+
+/* Enquanto a página escolhida chega do servidor (componentes/ACarregar.js): uma barra a pulsar no lugar do sublinhado */
+.menu-painel__a-carregar {
+  position: absolute;
+  right: 12px;
+  bottom: -3px;
+  left: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--luz);
+  animation: menu-a-carregar 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes menu-a-carregar {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-painel__a-carregar {
+    animation: none;
+  }
 }
 
 .menu-painel__conta {

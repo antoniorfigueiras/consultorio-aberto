@@ -310,6 +310,27 @@ executar(async () => {
     estado = await menu();
     verificar('no computador, o menu cabe todo: sem setas', !estado.direita && !estado.esquerda, JSON.stringify(estado));
 
+    // ---------- Mudar de página no painel não a recarrega: uma marca posta na janela sobrevive à mudança ----------
+    const esperarPelo = async (condicao) => {
+      for (let i = 0; i < 50 && !(await avaliar(condicao)); i++) await esperar(100);
+      await esperar(300);
+    };
+    await avaliar('(window.semRecarregar = true)');
+    const ligacao = await avaliar(`(() => { const caixa = document.querySelector('.menu-painel a[href="/painel/clientes"]').getBoundingClientRect(); return { x: caixa.x + caixa.width / 2, y: caixa.y + caixa.height / 2 }; })()`);
+    await pedir('Input.dispatchMouseEvent', { type: 'mousePressed', x: ligacao.x, y: ligacao.y, button: 'left', buttons: 1, clickCount: 1 });
+    await pedir('Input.dispatchMouseEvent', { type: 'mouseReleased', x: ligacao.x, y: ligacao.y, button: 'left', buttons: 0, clickCount: 1 });
+    await esperarPelo(`location.pathname === '/painel/clientes'`);
+    verificar(
+      'o menu muda de página sem a recarregar, e marca a página nova',
+      (await avaliar(`location.pathname === '/painel/clientes' && window.semRecarregar === true && document.querySelector('.menu-painel a[aria-current="page"]').getAttribute('href') === '/painel/clientes'`)),
+    );
+    await avaliar(`(() => { document.getElementById('procurar-cliente').value = 'albertina'; document.querySelector('.painel-procura').requestSubmit(); return true; })()`);
+    await esperarPelo(`location.search === '?q=albertina'`);
+    verificar(
+      'e a pesquisa dos clientes também',
+      await avaliar(`location.search === '?q=albertina' && window.semRecarregar === true && [...document.querySelectorAll('.cartao-cliente__nome')].map((nome) => nome.textContent).join() === 'Maria Albertina Conceição Vasconcelos'`),
+    );
+
     // Antes de abrir: a página principal com a lista de lançamento, a calculadora a levar a ela e o Início do painel
     // com a lista. A app nova tem outro segredo das sessões: entra-se outra vez no painel.
     await app.parar();

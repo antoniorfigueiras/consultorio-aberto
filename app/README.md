@@ -224,6 +224,7 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
 | Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json`, com as fotografias em `modelos/exemplo/` (volta a ser lido quando o servidor arranca e sempre que o ficheiro muda) |
+| Ícone do separador do browser (favicon) | `node scripts/icones.cjs`: refaz `public/icone.svg` (claro e escuro, como o browser) e o `favicon.ico` a partir de `modelos/partilhado/marca/simbolo.svg` |
 
 As mudanças nos modelos aparecem logo, sem reiniciar.
 

@@ -1,3 +1,5 @@
+import Form from 'next/form';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
@@ -79,7 +81,7 @@ export default async function Clientes({ searchParams }) {
         </p>
         {clientes.length > 0 && (
           <>
-            <form className="painel-procura" action="/painel/clientes" role="search">
+            <Form className="painel-procura" action="/painel/clientes" role="search">
               <div className="campo">
                 <label htmlFor="procurar-cliente">Procurar</label>
                 <input id="procurar-cliente" name="q" type="search" defaultValue={q} placeholder="Nome, cidade, email, telefone ou nota" />
@@ -88,17 +90,17 @@ export default async function Clientes({ searchParams }) {
               <button className="botao botao--contorno botao--pequeno" type="submit">
                 Procurar
               </button>
-            </form>
+            </Form>
             <nav className="diretorio__filtro" aria-label="Mostrar">
               {FILTROS_DE_CLIENTES.map((opcao) => (
-                <a
+                <Link
                   key={opcao.valor}
                   className="ficha ficha--pequena"
                   href={comFiltros({ q, ver: opcao.valor })}
                   aria-current={filtro.valor === opcao.valor ? 'page' : undefined}
                 >
                   {opcao.nome} ({clientes.filter((cliente) => opcao.passa(cliente, contexto(cliente))).length})
-                </a>
+                </Link>
               ))}
             </nav>
           </>
@@ -107,13 +109,13 @@ export default async function Clientes({ searchParams }) {
           <p>Ainda não há clientes.</p>
         ) : visiveis.length === 0 ? (
           <p className="nota-app painel-vazio">
-            Nenhum cliente encontrado. <a href="/painel/clientes">Ver todos</a>
+            Nenhum cliente encontrado. <Link href="/painel/clientes">Ver todos</Link>
           </p>
         ) : (
           <ul className="lista-clientes">
             {visiveis.map((cliente) => (
               <li key={cliente.id}>
-                <a className="cartao-cliente" href={`/painel/${cliente.id}`}>
+                <Link className="cartao-cliente" href={`/painel/${cliente.id}`}>
                   <span className="cartao-cliente__nome">{cliente.dados.nome}</span>
                   {fundadores.get(cliente.id) && <span className="cartao-cliente__fundador">Fundador</span>}
                   <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
@@ -126,7 +128,7 @@ export default async function Clientes({ searchParams }) {
                       {PAGAMENTO_CURTO[estados.get(cliente.id).estado](estados.get(cliente.id))}
                     </span>
                   )}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

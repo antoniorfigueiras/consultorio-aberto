@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import EnvioLancamento from '@/componentes/EnvioLancamento';
@@ -69,9 +70,9 @@ export default async function Lancamento() {
           <a className="botao botao--contorno botao--pequeno" href="/painel/lancamento/lista.csv">
             Descarregar a lista (CSV)
           </a>
-          <a className="botao botao--contorno botao--pequeno" href="/painel/origens">
+          <Link className="botao botao--contorno botao--pequeno" href="/painel/origens">
             De onde vêm os inscritos
-          </a>
+          </Link>
         </div>
 
         <p className="nota-app">{prazo}</p>

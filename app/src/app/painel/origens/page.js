@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import LigacoesDeCampanha from '@/componentes/LigacoesDeCampanha';
@@ -40,14 +41,14 @@ export default async function Origens({ searchParams }) {
         </p>
         <nav className="diretorio__filtro" aria-label="Período">
           {PERIODOS.map((opcao) => (
-            <a
+            <Link
               key={opcao.dias}
               className="ficha ficha--pequena"
               href={`/painel/origens?dias=${opcao.dias}`}
               aria-current={opcao.dias === periodo.dias ? 'page' : undefined}
             >
               {opcao.nome}
-            </a>
+            </Link>
           ))}
         </nav>
         {linhas.length === 0 ? (

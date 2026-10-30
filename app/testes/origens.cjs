@@ -76,7 +76,7 @@ executar(async () => {
     );
     verificar('as campanhas aparecem com o nome que lhes deste', html.includes('<th scope="row">sessao-uminho</th><td>1</td>'));
     verificar('os links diretos e o total', html.includes('<th scope="row">Link direto, QR ou WhatsApp</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td>') && html.includes('<th scope="row">Total</th>'));
-    verificar('o período escolhido fica marcado', (await texto('/painel/origens?dias=90', admin)).includes('aria-current="page">90 dias'));
+    verificar('o período escolhido fica marcado', /<a[^>]*aria-current="page"[^>]*>90 dias/.test(await texto('/painel/origens?dias=90', admin)));
     base.fechar();
   } finally {
     await app.parar();

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
@@ -218,7 +219,7 @@ function DepoisDeAbrir({ hoje, abertura }) {
       <section className="grupo" aria-label="De quem visita a quem paga">
         <Funil titulo="De quem visita a quem paga (últimos 30 dias)" passos={contas.funil} />
         <p className="campo__ajuda">
-          As visitas contam-se por página: quem abre a página principal e depois o /comecar conta nas duas. Por origem, em <a href="/painel/origens">Origens</a>.
+          As visitas contam-se por página: quem abre a página principal e depois o /comecar conta nas duas. Por origem, em <Link href="/painel/origens">Origens</Link>.
         </p>
       </section>
     </>
@@ -234,7 +235,7 @@ function MetasDoCartao({ hoje }) {
       <h2 id="t-metas-mes">Metas de {nomeDoMes(mes).split(' de ')[0]}</h2>
       {metas.length ? <MetasDoMes metas={metas} /> : <p className="campo__ajuda">Ainda não há metas para este mês.</p>}
       <p className="painel-mais">
-        <a href="/painel/metas">{metas.length ? 'Ver e mudar as metas' : 'Marcar as metas do mês'}</a>
+        <Link href="/painel/metas">{metas.length ? 'Ver e mudar as metas' : 'Marcar as metas do mês'}</Link>
       </p>
     </section>
   );
@@ -278,9 +279,9 @@ export default async function Inicio() {
             <ul>
               {tarefas.map((tarefa) => (
                 <li key={tarefa.ligacao + tarefa.texto}>
-                  <a href={tarefa.ligacao}>
+                  <Link href={tarefa.ligacao}>
                     {tarefa.texto} <span aria-hidden="true">→</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

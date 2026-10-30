@@ -7,6 +7,8 @@ const { APP, abrirBaseDeDados, arrancarApp, diaLisboa, entrarNoPainel, executar,
 // O React separa os textos com <!-- -->: fora, para comparar
 const limpo = (html) => html.replace(/<!-- -->/g, '');
 const pagina = async (caminho, admin) => limpo(await texto(caminho, admin));
+// A ligação marcada (aria-current), com os atributos em qualquer ordem
+const marcada = (html, nome) => new RegExp(`<a[^>]*aria-current="page"[^>]*>${nome}`).test(html);
 
 executar(async () => {
   // ---------- As contas do plano ----------
@@ -43,7 +45,7 @@ executar(async () => {
     let html = await pagina('/painel/', admin);
     verificar(
       'o Início abre com o menu de todas as páginas, e o Início marcado',
-      html.includes('aria-current="page">Início') && ['/painel/clientes', '/painel/metas', '/painel/lancamento', '/painel/origens', '/painel/definicoes'].every((ligacao) => html.includes(`href="${ligacao}"`)),
+      marcada(html, 'Início') && ['/painel/clientes', '/painel/metas', '/painel/lancamento', '/painel/origens', '/painel/definicoes'].every((ligacao) => html.includes(`href="${ligacao}"`)),
     );
     verificar('antes de abrir, conta os confirmados contra os 180', /class="numero__valor">6 <span class="numero__de">de 180<\/span>/.test(html));
     verificar(
@@ -105,9 +107,9 @@ executar(async () => {
     verificar('o gráfico da faturação e o funil', html.includes('Faturação do 1.º ano') && html.includes('De quem visita a quem paga') && /Pediram o site<\/span><span class="partes__valor">3</.test(html));
 
     html = await pagina('/painel/clientes', admin);
-    verificar('a lista de clientes está em /painel/clientes, com os filtros', html.includes('aria-current="page">Clientes') && html.includes('Todos (4)') && html.includes('Por rever (1)'));
+    verificar('a lista de clientes está em /painel/clientes, com os filtros', marcada(html, 'Clientes') && html.includes('Todos (4)') && html.includes('Por rever (1)'));
     html = await pagina(`/painel/${ana.id}`, admin);
-    verificar('a página de um cliente volta à lista', html.includes('class="voltar" href="/painel/clientes"') && html.includes('aria-current="page">Clientes'));
+    verificar('a página de um cliente volta à lista', /<a(?=[^>]*class="voltar")(?=[^>]*href="\/painel\/clientes")/.test(html) && marcada(html, 'Clientes'));
     html = await pagina('/painel/definicoes', admin);
     // (O telemóvel e as notificações só aparecem no browser, depois de se saber o que o aparelho permite)
     verificar('as definições têm publicar todos e as cópias de segurança', ['Sites publicados', 'Cópias de segurança'].every((parte) => html.includes(parte)));

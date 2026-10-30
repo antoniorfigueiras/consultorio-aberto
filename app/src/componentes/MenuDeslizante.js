@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 const semMovimento = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,7 +19,8 @@ export default function MenuDeslizante({ children }) {
     if (caixa) setMais({ esquerda: caixa.scrollLeft > 2, direita: caixa.scrollLeft + caixa.clientWidth < caixa.scrollWidth - 2 });
   };
 
-  useEffect(() => {
+  // Antes de pintar: ao mudar de página sem recarregar, o menu já aparece com a página nova à vista, sem saltar
+  useLayoutEffect(() => {
     const caixa = linha.current;
     const atual = caixa.querySelector('[aria-current="page"]');
     if (atual) caixa.scrollLeft = Math.max(0, atual.offsetLeft + atual.offsetWidth / 2 - caixa.clientWidth / 2);

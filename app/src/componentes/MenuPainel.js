@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { listarClientes } from '@/lib/bd';
+import ACarregar from './ACarregar';
 import MenuDeslizante from './MenuDeslizante';
 
 const ITENS = [
@@ -11,14 +13,15 @@ const ITENS = [
 ];
 
 // O menu do painel, por baixo do cabeçalho de todas as páginas. Os pedidos por rever aparecem junto a "Clientes".
-// Quando não cabe, desliza (componentes/MenuDeslizante.js).
+// Quando não cabe, desliza (componentes/MenuDeslizante.js). As ligações mudam de página sem a recarregar (cada página
+// continua a ser feita no servidor, com os dados do momento).
 export default function MenuPainel({ atual }) {
   const porRever = listarClientes().filter((cliente) => cliente.estado === 'por_rever').length;
   return (
     <nav className="menu-painel" aria-label="Painel">
       <MenuDeslizante>
         {ITENS.map((item) => (
-          <a key={item.chave} href={item.ligacao} aria-current={atual === item.chave ? 'page' : undefined}>
+          <Link key={item.chave} href={item.ligacao} aria-current={atual === item.chave ? 'page' : undefined}>
             {item.nome}
             {item.chave === 'clientes' && porRever > 0 && (
               <span className="menu-painel__conta">
@@ -26,7 +29,8 @@ export default function MenuPainel({ atual }) {
                 <span className="escondido"> por rever</span>
               </span>
             )}
-          </a>
+            <ACarregar />
+          </Link>
         ))}
       </MenuDeslizante>
     </nav>
