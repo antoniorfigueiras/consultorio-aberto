@@ -921,7 +921,7 @@ function camadasDosVideos() {
     'vagas-titulo-site': { largura: 1080, altura: 280, transparente: true, html: textoDoVideo('O site atualiza-se *sozinho*.', { tamanho: 92 }) },
     // Story 5: o site de exemplo, a deslizar
     'exemplo-titulo': { largura: 1080, altura: 300, transparente: true, html: textoDoVideo('É assim que fica um site do *Consultório Aberto*.', { tamanho: 86 }) },
-    'exemplo-fecho': botaoDoVideo('Vê-o inteiro: ligação na bio'),
+    'exemplo-fecho': botaoDoVideo('Vê o site inteiro: ligação na bio'),
     // Story 26: os quatro estilos, no mesmo site
     'estilos-titulo': { largura: 1080, altura: 250, transparente: true, html: textoDoVideo('Quatro *estilos*, oito cores.', { tamanho: 100 }) },
     'estilos-fecho': botaoDoVideo('Escolhe o teu: ligação na bio'),

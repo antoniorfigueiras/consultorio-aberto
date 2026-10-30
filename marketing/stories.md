@@ -62,7 +62,7 @@ Duas stories seguidas.
 
 ## 5. O site de exemplo (vídeo)
 
-- **Vídeo:** `5-site-de-exemplo.mp4` (10 segundos, sem som): "É assim que fica um site do Consultório Aberto." O site da Inês Exemplo a deslizar no telemóvel, aos poucos, como quem o lê, e no fim "Vê-o inteiro: ligação na bio".
+- **Vídeo:** `5-site-de-exemplo.mp4` (10 segundos, sem som): "É assim que fica um site do Consultório Aberto." O site da Inês Exemplo a deslizar no telemóvel, aos poucos, como quem o lê, e no fim "Vê o site inteiro: ligação na bio".
 - **Autocolante de ligação:** "Ver o exemplo", para `consultorioaberto.pt/exemplo`.
 
 ## 6. Contagem decrescente (semana 7)
