@@ -1,9 +1,11 @@
 import { randomInt } from 'node:crypto';
 import {
-  acabarEnvioLancamento, avisadosDesde, confirmadosDaLista, contarPorAvisar, envioLancamento, guardarCodigoDaLista, inscritoPorCodigo, marcarAvisado,
+  acabarEnvioLancamento, confirmadosDaLista, contarPorAvisar, emailsBaseDosClientes, enviadosDaListaDesde, envioLancamento, guardarCodigoDaLista,
+  inscritoPorCodigo, marcarAvisado, marcarLembrado,
 } from './bd';
 import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
+import { agoraEmLisboa, diaPorExtenso, somarDias } from './disponibilidade';
 import { enviarEmail } from './email';
 import { configPrincipal, escapar, profissoes, profissoesVisiveis } from './modelo';
 
@@ -20,6 +22,28 @@ export function preLancamento() {
   const ambiente = process.env.CONSULTORIO_PRE_LANCAMENTO;
   return ambiente ? ambiente === 'sim' : Boolean(configPrincipal().preLancamento);
 }
+
+// O preço de lançamento vale para os pedidos feitos nos diasPrecoLancamento dias a seguir à abertura (decidido a
+// 30/10/2026, para haver pressa no lançamento). A abertura é dataDoLancamento, em config.json: o dia em que
+// preLancamento passa a false. Sem a data, o preço ainda não tem fim. Devolve o último dia (AAAA-MM-DD) ou null.
+// CONSULTORIO_DATA_DO_LANCAMENTO sobrepõe-se ao config.json, como CONSULTORIO_PRE_LANCAMENTO: serve para experimentar.
+export function dataDoLancamento() {
+  const data = String(process.env.CONSULTORIO_DATA_DO_LANCAMENTO ?? configPrincipal().dataDoLancamento ?? '');
+  return /^\d{4}-\d{2}-\d{2}$/.test(data) ? data : '';
+}
+
+export function fimDoPrecoDeLancamento() {
+  const data = dataDoLancamento();
+  return data ? somarDias(data, Number(configPrincipal().diasPrecoLancamento) || 30) : null;
+}
+
+export function precoDeLancamentoEmVigor(hoje = agoraEmLisboa().dia) {
+  const fim = fimDoPrecoDeLancamento();
+  return !fim || hoje <= fim;
+}
+
+// "4 de março"
+const diaEMes = (dia) => diaPorExtenso(dia, { day: 'numeric', month: 'long' });
 
 // A resposta das rotas fechadas até ao lançamento (os pedidos de site e a pré-visualização do /comecar)
 export const aindaNaoAbrimos = () =>
@@ -242,16 +266,69 @@ export function mensagemDaFila(inscrito, origem) {
 export const colegaHtml = (inscrito) =>
   inscrito ? '<div class="convite"><p class="contentor convite__texto"><strong>Um colega convidou-te.</strong> Inscreve-te na lista e sabe primeiro quando abrirmos.</p></div>' : '';
 
+// O preço de lançamento e até quando vale, para os emails da lista
+function frasePrecoDeLancamento() {
+  const config = configPrincipal();
+  const fim = fimDoPrecoDeLancamento();
+  const ate = fim ? `se pedires o site até ${diaEMes(fim)}` : `se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura`;
+  return `Por estares na lista, tens o preço de lançamento: ${config.precoLancamento} € de entrada, com o primeiro ano, e ${config.anuidadeLancamento} € por ano depois, ${ate}. Pede-o com o email com que te inscreveste.`;
+}
+
 // A mensagem do lançamento que o painel sugere. A ligação leva ?de=lista, para o painel contar quem chega por ela.
 export const mensagemSugerida = (origem = '') => ({
   assunto: 'O Consultório Aberto já abriu',
   texto: [
     'Olá!',
     'Inscreveste-te para saber quando o Consultório Aberto abria. Já abriu: respondes a umas perguntas, vês o teu site a nascer e em 48 horas fica no ar.',
+    frasePrecoDeLancamento(),
     `Começa aqui: ${endereco(origem)}/comecar?de=lista`,
     'Até já,\nConsultório Aberto',
   ].join('\n\n'),
 });
+
+/**
+ * Os lembretes depois do email do lançamento, só para quem o recebeu e ainda não pediu o site (com o mesmo email):
+ * 1, uns 10 dias depois de abrir; 2, uns 3 dias antes do fim do preço de lançamento. Cada um vai uma vez a cada pessoa.
+ * As ligações levam a sua origem, para o painel mostrar quantos pedidos trouxe cada um.
+ */
+export const LEMBRETES = {
+  1: { nome: 'Lembrete', quando: 'Uns 10 dias depois de abrir.', origem: 'lista-lembrete' },
+  2: { nome: 'Os últimos dias do preço de lançamento', quando: 'Uns 3 dias antes do fim do preço de lançamento.', origem: 'lista-ultimos-dias' },
+};
+
+export function lembreteSugerido(etapa, origem = '') {
+  const config = configPrincipal();
+  const fim = fimDoPrecoDeLancamento();
+  const comecar = `${endereco(origem)}/comecar?de=${LEMBRETES[etapa].origem}`;
+  const fecho = [`Se tiveres alguma dúvida, escreve-nos para ${config.email}.`, 'Até já,\nConsultório Aberto'];
+  if (Number(etapa) === 1) {
+    return {
+      assunto: 'Ainda vais a tempo do preço de lançamento',
+      texto: [
+        'Olá!',
+        'Há uns dias avisámos-te de que o Consultório Aberto abriu. Se ainda não fizeste o teu site, vais a tempo.',
+        frasePrecoDeLancamento(),
+        `Leva uns 3 minutos, vês o site a nascer enquanto respondes e só pagas se o aprovares: ${comecar}`,
+        ...fecho,
+      ].join('\n\n'),
+    };
+  }
+  return {
+    assunto: fim ? `O preço de lançamento acaba a ${diaEMes(fim)}` : 'Os últimos dias do preço de lançamento',
+    texto: [
+      'Olá!',
+      `O preço de lançamento acaba ${fim ? `a ${diaEMes(fim)}` : 'daqui a uns dias'}. Depois, o site passa a custar ${config.preco} € de entrada e ${config.anuidade} € por ano.`,
+      `Para ficares com os ${config.precoLancamento} € e os ${config.anuidadeLancamento} € por ano, pede o site com o email com que te inscreveste: ${comecar}`,
+      ...fecho,
+    ].join('\n\n'),
+  };
+}
+
+// Quem recebe o lembrete desta etapa: quem recebeu o email do lançamento, ainda não recebeu este e ainda não pediu o site
+export function porLembrar(etapa) {
+  const clientes = emailsBaseDosClientes();
+  return confirmadosDaLista().filter((inscrito) => inscrito.avisadoEm && inscrito.lembretes < Number(etapa) && !clientes.has(inscrito.emailBase));
+}
 
 // O email do lançamento para uma pessoa da lista, com o rodapé e a ligação para sair
 export function mensagemDeLancamento({ assunto, texto }, inscrito, origem = '') {
@@ -267,28 +344,32 @@ export function mensagemDeLancamento({ assunto, texto }, inscrito, origem = '') 
 // Quantos emails do lançamento podem sair em 24 horas: o limite do plano do serviço de email (EMAIL_MAXIMO_POR_DIA)
 export const maximoPorDia = () => Number(process.env.EMAIL_MAXIMO_POR_DIA) || 250;
 
+// Quem ainda tem de receber o envio que está a meio: o email do lançamento (pela ordem da fila) ou um lembrete
+const porEnviar = (envio) => (envio?.etapa ? porLembrar(envio.etapa) : filaDoLancamento());
+
 /**
- * Envia o email do lançamento a quem ainda não o recebeu, pela ordem da fila, sem passar o limite de 24 horas.
- * O resto sai nas voltas seguintes das tarefas (de hora a hora), ou quando carregares outra vez no painel.
- * Devolve { enviados, faltam }. Um envio de cada vez: o painel e as tarefas não se atropelam.
+ * Envia o email do lançamento (ou o lembrete que estiver a meio) a quem ainda não o recebeu, sem passar o limite de
+ * 24 horas, que conta os dois. O resto sai nas voltas seguintes das tarefas (de hora a hora), ou quando carregares
+ * outra vez no painel. Devolve { enviados, faltam }. Um envio de cada vez: o painel e as tarefas não se atropelam.
  */
 export async function enviarLote(origem = '') {
   const envio = envioLancamento();
-  if (!envio || globalThis.__envioLancamento) return { enviados: 0, faltam: contarPorAvisar() };
+  if (!envio || globalThis.__envioLancamento) return { enviados: 0, faltam: envio ? porEnviar(envio).length : contarPorAvisar() };
   globalThis.__envioLancamento = true;
   let enviados = 0;
   try {
-    const cabem = maximoPorDia() - avisadosDesde(new Date(Date.now() - 86_400_000).toISOString());
-    for (const inscrito of filaDoLancamento().slice(0, Math.max(0, cabem))) {
+    const cabem = maximoPorDia() - enviadosDaListaDesde(new Date(Date.now() - 86_400_000).toISOString());
+    for (const inscrito of porEnviar(envio).slice(0, Math.max(0, cabem))) {
       // Se o serviço de email falhar, para aqui: a próxima volta tenta outra vez
       if (!(await enviarEmail({ para: inscrito.email, ...mensagemDeLancamento(envio, inscrito, origem) }))) break;
-      marcarAvisado(inscrito.id);
+      if (envio.etapa) marcarLembrado(inscrito.id, envio.etapa);
+      else marcarAvisado(inscrito.id);
       enviados++;
     }
   } finally {
     globalThis.__envioLancamento = false;
   }
-  const faltam = contarPorAvisar();
+  const faltam = porEnviar(envio).length;
   if (!faltam) acabarEnvioLancamento();
   return { enviados, faltam };
 }
@@ -301,15 +382,16 @@ export async function enviarLote(origem = '') {
 // "119" passa a "9,92": a anuidade dividida pelos meses
 const porMes = (anuidade) => new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(anuidade) / 12);
 
-// O cartão do preço e a linha "Quanto custa" da comparação. Antes de abrir, mostram o preço de lançamento,
-// que fica para sempre a quem está na lista (lib/fundadores.js); depois, o preço normal.
+// O cartão do preço e a linha "Quanto custa" da comparação. Antes de abrir, mostram o preço de lançamento, que é de
+// quem está na lista e pede o site nos dias a seguir à abertura (fimDoPrecoDeLancamento), e fica enquanto renovar
+// (lib/fundadores.js); depois, o preço normal.
 function precosDaPaginaPrincipal(antesDeAbrir) {
   const config = configPrincipal();
   if (antesDeAbrir) {
     return {
       precoEtiqueta: 'Preço de lançamento, para quem está na lista',
       precoValor: config.precoLancamento,
-      precoAnualTexto: `E depois ${config.anuidadeLancamento} € por ano, enquanto renovares. Depois do lançamento, o preço normal é ${config.preco} € e ${config.anuidade} € por ano.`,
+      precoAnualTexto: `E depois ${config.anuidadeLancamento} € por ano, enquanto renovares, se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. Depois, o preço normal é ${config.preco} € e ${config.anuidade} € por ano.`,
       precoComparar: `${config.precoLancamento} €, com o primeiro ano (preço de lançamento)`,
       clinicaLigacao: '#lista',
       clinicaBotao: 'Avisa-me no lançamento',

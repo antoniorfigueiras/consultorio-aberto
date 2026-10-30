@@ -5,7 +5,11 @@ import EnvioLancamento from '@/componentes/EnvioLancamento';
 import { contarPorAvisar, envioLancamento, listaDeLancamento, respostasDaLista } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { emailConfigurado } from '@/lib/email';
-import { colegasConvidados, filaDoLancamento, mensagemSugerida, preLancamento, profissoesDaLista, resumoDasRespostas } from '@/lib/lancamento';
+import { diaPorExtenso } from '@/lib/disponibilidade';
+import {
+  LEMBRETES, colegasConvidados, filaDoLancamento, fimDoPrecoDeLancamento, lembreteSugerido, mensagemSugerida, porLembrar, preLancamento, profissoesDaLista,
+  resumoDasRespostas,
+} from '@/lib/lancamento';
 import { configPrincipal } from '@/lib/modelo';
 import { dataCompleta } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
@@ -31,6 +35,16 @@ export default async function Lancamento() {
     .filter((linha) => linha.total);
   const respostas = resumoDasRespostas(respostasDaLista());
   const emCurso = envioLancamento();
+  const origem = await origemDoPedido();
+  const aberto = !preLancamento();
+  // O preço de lançamento vale nos dias a seguir à abertura (dataDoLancamento em config.json)
+  const fim = fimDoPrecoDeLancamento();
+  const config = configPrincipal();
+  const prazo = fim
+    ? `O preço de lançamento é para quem pedir o site até ${diaPorExtenso(fim, { day: 'numeric', month: 'long', year: 'numeric' })}.`
+    : aberto
+      ? `Falta a data do lançamento ("dataDoLancamento" em modelos/principal/config.json): sem ela, o preço de lançamento não acaba. Põe o dia em que abriste, e acaba ${config.diasPrecoLancamento} dias depois.`
+      : `O preço de lançamento é para quem pedir o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. No dia em que abrires, põe a data em "dataDoLancamento" (modelos/principal/config.json).`;
   const bloqueado = !emailConfigurado()
     ? 'O envio de emails ainda não está ligado: sem ele, ninguém confirma a inscrição nem recebe o aviso (ver producao/LEIA-ME.md, passo 9).'
     : preLancamento()
@@ -61,12 +75,29 @@ export default async function Lancamento() {
           </a>
         </div>
 
+        <p className="nota-app">{prazo}</p>
+
         <EnvioLancamento
-          inicial={emCurso ? { assunto: emCurso.assunto, texto: emCurso.texto } : mensagemSugerida(await origemDoPedido())}
+          inicial={emCurso && emCurso.etapa === 0 ? { assunto: emCurso.assunto, texto: emCurso.texto } : mensagemSugerida(origem)}
           porAvisar={contarPorAvisar()}
           bloqueado={bloqueado}
-          emailTeste={configPrincipal().email}
+          emailTeste={config.email}
         />
+
+        {/* Depois de abrir: os lembretes a quem recebeu o email do lançamento e ainda não pediu o site */}
+        {aberto &&
+          Object.entries(LEMBRETES).map(([etapa, lembrete]) => (
+            <EnvioLancamento
+              key={etapa}
+              etapa={Number(etapa)}
+              titulo={lembrete.nome}
+              ajuda={`${lembrete.quando} Vai só para quem recebeu o email do lançamento e ainda não pediu o site com o mesmo email, uma vez a cada pessoa.`}
+              inicial={emCurso && emCurso.etapa === Number(etapa) ? { assunto: emCurso.assunto, texto: emCurso.texto } : lembreteSugerido(etapa, origem)}
+              porAvisar={porLembrar(etapa).length}
+              bloqueado={bloqueado || (emCurso && emCurso.etapa !== Number(etapa) ? 'Há outro envio a meio. Este fica disponível quando esse acabar.' : '')}
+              emailTeste={config.email}
+            />
+          ))}
 
         <section className="grupo" aria-labelledby="t-respostas">
           <h2 id="t-respostas">O que lhes tira mais tempo</h2>

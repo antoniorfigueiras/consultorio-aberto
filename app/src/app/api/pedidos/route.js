@@ -4,7 +4,7 @@ import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista }
 import { limparOrigem } from '@/lib/campanhas';
 import { quemConvida } from '@/lib/convites';
 import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
-import { aindaNaoAbrimos, preLancamento } from '@/lib/lancamento';
+import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/lancamento';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { notificarAdmin } from '@/lib/notificacoes';
 
@@ -64,9 +64,10 @@ export async function POST(pedido) {
   // De onde veio (lib/origens.js) e, se veio pelo link de um cliente, quem o convidou (lib/convites.js)
   const convidou = quemConvida(formulario.get('convite'));
   const origem = limparOrigem(formulario.get('origem')) || (convidou ? 'convite' : 'direto');
-  // Quem confirmou a inscrição na lista de lançamento com este email fica com o preço de lançamento (lib/fundadores.js)
+  // Quem confirmou a inscrição na lista de lançamento com este email, e pede o site no prazo (os 30 dias a seguir à
+  // abertura), fica com o preço de lançamento (lib/fundadores.js)
   const dados = dadosDoAssistente(respostas);
-  if (emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
+  if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
   if (fotografia || logotipo || galeria.length) {
     const imagens = {};

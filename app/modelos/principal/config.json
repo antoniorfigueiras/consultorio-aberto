@@ -7,6 +7,8 @@
   "anuidade": "119",
   "precoLancamento": "149",
   "anuidadeLancamento": "99",
+  "diasPrecoLancamento": "30",
+  "dataDoLancamento": "",
   "precoClinica": "499",
   "anuidadeClinica": "249",
   "profissionaisIncluidos": "5",

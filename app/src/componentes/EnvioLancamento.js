@@ -3,12 +3,21 @@
 import { useState } from 'react';
 
 /**
- * O email do lançamento, no painel: escrever, enviar um teste para ti e enviar à lista.
- * inicial: { assunto, texto } (o sugerido, ou o do envio que está a meio). porAvisar: confirmados que ainda não o receberam.
+ * Um email à lista de lançamento, no painel: escrever, enviar um teste para ti e enviar.
+ * etapa: 0 para o email do lançamento; 1 e 2 para os lembretes (lib/lancamento.js, LEMBRETES), com o titulo e a ajuda deles.
+ * inicial: { assunto, texto } (o sugerido, ou o do envio que está a meio). porAvisar: quem ainda o tem de receber.
  * bloqueado: a razão para ainda não se poder enviar (por exemplo, o pré-lançamento ligado), ou ''.
  */
-export default function EnvioLancamento({ inicial, porAvisar, bloqueado, emailTeste }) {
-  const [mensagem, setMensagem] = useState(inicial);
+export default function EnvioLancamento({
+  etapa = 0,
+  titulo = 'O email do lançamento',
+  ajuda = 'Vai só para quem confirmou a inscrição, uma vez a cada pessoa, com uma ligação para sair da lista no fim.',
+  inicial,
+  porAvisar,
+  bloqueado,
+  emailTeste,
+}) {
+  const [mensagem, setMensagem] = useState({ ...inicial, etapa });
   const [faltam, setFaltam] = useState(porAvisar);
   const [aviso, setAviso] = useState(null);
   const [ocupado, setOcupado] = useState(false);
@@ -36,7 +45,7 @@ export default function EnvioLancamento({ inicial, porAvisar, bloqueado, emailTe
   }
 
   async function enviar() {
-    if (!window.confirm(`Enviar o email do lançamento a ${faltam === 1 ? '1 pessoa' : `${faltam} pessoas`}? Não dá para desfazer.`)) return;
+    if (!window.confirm(`Enviar «${mensagem.assunto}» a ${faltam === 1 ? '1 pessoa' : `${faltam} pessoas`}? Não dá para desfazer.`)) return;
     const resultado = await pedir('/api/lancamento/envio');
     if (!resultado) return;
     if (!resultado.ok) {
@@ -48,24 +57,36 @@ export default function EnvioLancamento({ inicial, porAvisar, bloqueado, emailTe
       tipo: 'ok',
       texto: resultado.faltam
         ? `Enviados ${resultado.enviados}. Faltam ${resultado.faltam}: o teu serviço de email deixa enviar ${resultado.maximoPorDia} por dia, e a app continua sozinha nas próximas horas.`
-        : `Enviados ${resultado.enviados}. A lista toda já foi avisada.`,
+        : `Enviados ${resultado.enviados}. Já foi a toda a gente.`,
     });
   }
 
   return (
-    <section className="grupo" aria-labelledby="t-envio">
-      <h2 id="t-envio">O email do lançamento</h2>
+    <section className="grupo" aria-labelledby={`t-envio-${etapa}`}>
+      <h2 id={`t-envio-${etapa}`}>{titulo}</h2>
       <p className="campo__ajuda">
-        Vai só para quem confirmou a inscrição, uma vez a cada pessoa, com uma ligação para sair da lista no fim. Envia primeiro um teste para ti ({emailTeste}).
+        {ajuda} Envia primeiro um teste para ti ({emailTeste}).
       </p>
       <div className="grupo__campos campo--separado">
         <div className="campo">
-          <label htmlFor="envio-assunto">Assunto</label>
-          <input id="envio-assunto" type="text" maxLength={120} value={mensagem.assunto} onChange={(evento) => setMensagem({ ...mensagem, assunto: evento.target.value })} />
+          <label htmlFor={`envio-${etapa}-assunto`}>Assunto</label>
+          <input
+            id={`envio-${etapa}-assunto`}
+            type="text"
+            maxLength={120}
+            value={mensagem.assunto}
+            onChange={(evento) => setMensagem({ ...mensagem, assunto: evento.target.value })}
+          />
         </div>
         <div className="campo">
-          <label htmlFor="envio-texto">Mensagem</label>
-          <textarea id="envio-texto" rows={10} maxLength={3000} value={mensagem.texto} onChange={(evento) => setMensagem({ ...mensagem, texto: evento.target.value })} />
+          <label htmlFor={`envio-${etapa}-texto`}>Mensagem</label>
+          <textarea
+            id={`envio-${etapa}-texto`}
+            rows={10}
+            maxLength={3000}
+            value={mensagem.texto}
+            onChange={(evento) => setMensagem({ ...mensagem, texto: evento.target.value })}
+          />
         </div>
       </div>
       {bloqueado && <p className="nota-app">{bloqueado}</p>}
@@ -74,7 +95,7 @@ export default function EnvioLancamento({ inicial, porAvisar, bloqueado, emailTe
           Enviar um teste para mim
         </button>
         <button type="button" className="botao botao--tinta botao--pequeno" disabled={ocupado || Boolean(bloqueado) || faltam === 0} onClick={enviar}>
-          {faltam === 0 ? 'Ninguém por avisar' : `Enviar a ${faltam === 1 ? '1 pessoa' : `${faltam} pessoas`}`}
+          {faltam === 0 ? (etapa ? 'Ninguém por lembrar' : 'Ninguém por avisar') : `Enviar a ${faltam === 1 ? '1 pessoa' : `${faltam} pessoas`}`}
         </button>
       </div>
       {aviso && (

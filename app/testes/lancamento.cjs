@@ -117,6 +117,10 @@ executar(async () => {
       html.includes('O que lhes tira mais tempo') && html.includes('Faltas e cancelamentos em cima da hora') && html.includes('Lembrar os pacientes'),
     );
     verificar('a lista de clientes liga à lista de lançamento', (await texto('/painel/', admin)).includes('Lista de lançamento (<!-- -->3<!-- -->)') || (await texto('/painel/', admin)).includes('Lista de lançamento (3)'));
+    verificar(
+      'e o placar da meta conta os confirmados contra os 180',
+      (await texto('/painel/', admin)).includes('A meta do 1.º ano: 12.000 €') && (await texto('/painel/', admin)).includes('Lista de lançamento: 3 confirmados, de 180 antes de abrir.'),
+    );
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
     const csv = await r.text();
     verificar('a lista descarrega-se em CSV', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","instagram"'));
@@ -202,6 +206,57 @@ executar(async () => {
     verificar('as inscrições por confirmar há mais de 7 dias saem', !emails.includes('antigo-por-confirmar@exemplo.test'));
     verificar('as avisadas há mais de 90 dias também', !emails.includes('avisado-ha-muito@exemplo.test'));
     verificar('as recentes ficam', emails.includes('duarte@exemplo.test') && emails.includes('carla@exemplo.test'));
+  } finally {
+    base?.fechar();
+    await app.parar();
+  }
+
+  // ---------- O fim do preço de lançamento e os lembretes a quem ainda não pediu o site ----------
+  base = abrirBaseDeDados(app);
+  const juntar = base.bd.prepare(
+    'INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, confirmado_em, avisado_em, email_base) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  );
+  juntar.run('eva@exemplo.test', 'psicologia', 'direto', 'token-eva', haDias(45), haDias(45), haDias(40), 'eva@exemplo.test');
+  juntar.run('filipe@exemplo.test', 'psicologia', 'direto', 'token-filipe', haDias(45), haDias(45), haDias(40), 'filipe@exemplo.test');
+  base.fechar();
+  base = null;
+  // Abrimos há 40 dias: o preço de lançamento (30 dias) já acabou
+  app = await arrancarApp({ pasta: app.pasta, env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao', CONSULTORIO_DATA_DO_LANCAMENTO: haDias(40).slice(0, 10) } });
+  try {
+    base = abrirBaseDeDados(app);
+    await fazerPedido({ nome: 'Filipe Da Lista', email: 'Filipe+site@Exemplo.test' });
+    verificar('passados os 30 dias, quem estava na lista já não tem o preço de lançamento', !base.cliente('Filipe Da Lista').dados.precoLancamento);
+    const admin = await entrarNoPainel();
+    const html = await texto('/painel/lancamento', admin);
+    verificar(
+      'o painel diz até quando foi o preço de lançamento, e tem os dois lembretes',
+      html.includes('O preço de lançamento é para quem pedir o site até') && html.includes('>Lembrete</h2>') && html.includes('Os últimos dias do preço de lançamento'),
+    );
+    verificar('os textos sugeridos dizem até quando é o preço', html.includes('se pedires o site até') && html.includes('O preço de lançamento acaba a'));
+    const inicio = await texto('/painel/', admin);
+    verificar('depois de abrir, o placar compara o faturado com o que o plano contava', /Faturado desde a abertura: 0\s€ de 12\s000\s€/u.test(inicio) && inicio.includes('Vais atrás do plano'));
+
+    // Um lembrete não interrompe outro envio a meio
+    base.bd.prepare("INSERT INTO envio_lancamento (id, assunto, texto, comecado_em, etapa) VALUES (1, 'Abrimos!', 'Olá', ?, 0)").run(new Date().toISOString());
+    let r = await obter('/api/lancamento/envio', { method: 'POST', ...json({ ...MENSAGEM, etapa: 1 }, admin) });
+    verificar('um lembrete espera que o envio a meio acabe', r.status === 409);
+    base.bd.prepare('DELETE FROM envio_lancamento').run();
+
+    const antes = correio.recebidos.length;
+    const LEMBRETE = { assunto: 'Ainda vais a tempo', texto: 'Olá!\n\nAinda vais a tempo.', etapa: 1 };
+    r = await obter('/api/lancamento/envio', { method: 'POST', ...json(LEMBRETE, admin) });
+    const resultado = await r.json();
+    verificar('o lembrete sai logo, a quem recebeu o email do lançamento e ainda não pediu o site', r.status === 200 && resultado.enviados === 2 && resultado.faltam === 0, JSON.stringify(resultado));
+    await chegaram(antes + 2);
+    const lembrados = correio.recebidos.slice(antes);
+    const para = lembrados.map((mensagem) => mensagem.para).join(' ');
+    verificar('à Carla e à Eva, e não ao Filipe, que já pediu o site (nem ao Duarte, que não confirmou)', para.includes('carla@') && para.includes('eva@') && !para.includes('filipe@') && !para.includes('duarte@'));
+    verificar('com a ligação para sair da lista', lembrados.every((mensagem) => mensagem.texto.includes('/lancamento/sair?t=')));
+    verificar('fica registado em cada inscrição', base.bd.prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE lembretes = 1').get().n === 2);
+    r = await obter('/api/lancamento/envio', { method: 'POST', ...json(LEMBRETE, admin) });
+    verificar('e vai uma vez a cada pessoa', r.status === 400);
+    r = await obter('/api/lancamento/envio', { method: 'POST', ...json({ ...LEMBRETE, etapa: 7 }, admin) });
+    verificar('um lembrete que não existe é recusado', r.status === 400);
   } finally {
     base?.fechar();
     await app.parar();

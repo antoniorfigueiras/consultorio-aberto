@@ -451,7 +451,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: '',
           antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, a partir do segundo.</span></p></div>`,
-          texto: 'Preço de lançamento, para quem entra na lista. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site.',
+          texto: 'Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site.',
         }),
     ],
   },
@@ -650,7 +650,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112,
           titulo: '«É *caro*.»',
-          texto: 'Para quem entra na lista: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
+          texto: 'Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
         }),
       (n, t) =>
         conteudo({

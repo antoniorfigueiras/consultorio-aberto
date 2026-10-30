@@ -1,6 +1,6 @@
-import { contarPorAvisar, guardarEnvioLancamento } from '@/lib/bd';
+import { contarPorAvisar, envioLancamento, guardarEnvioLancamento } from '@/lib/bd';
 import { emailConfigurado } from '@/lib/email';
-import { enviarLote, maximoPorDia, preLancamento } from '@/lib/lancamento';
+import { LEMBRETES, enviarLote, maximoPorDia, porLembrar, preLancamento } from '@/lib/lancamento';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
@@ -8,6 +8,7 @@ const MAXIMO_ASSUNTO = 120;
 const MAXIMO_TEXTO = 3000;
 
 // O dia do lançamento: envia o email a toda a lista confirmada (no painel). Carregar outra vez continua o envio.
+// Com etapa 1 ou 2, envia um dos lembretes (lib/lancamento.js, LEMBRETES) a quem recebeu o email e ainda não pediu o site.
 export async function POST(pedido) {
   if (!(await eAdmin())) return naoAutorizado();
   if (!emailConfigurado()) return Response.json({ ok: false, erro: 'O envio de emails ainda não está ligado (ver producao/LEIA-ME.md, passo 9).' }, { status: 503 });
@@ -21,9 +22,19 @@ export async function POST(pedido) {
   const texto = String(corpo?.texto ?? '').replace(/\r\n/g, '\n').trim();
   if (!assunto || assunto.length > MAXIMO_ASSUNTO) return Response.json({ ok: false, erro: `Escreve o assunto (até ${MAXIMO_ASSUNTO} caracteres).` }, { status: 400 });
   if (!texto || texto.length > MAXIMO_TEXTO) return Response.json({ ok: false, erro: `Escreve a mensagem (até ${MAXIMO_TEXTO} caracteres).` }, { status: 400 });
-  if (!contarPorAvisar()) return Response.json({ ok: false, erro: 'Não há ninguém por avisar na lista.' }, { status: 400 });
+  const etapa = Number(corpo?.etapa ?? 0);
+  if (etapa !== 0 && !LEMBRETES[etapa]) return Response.json({ ok: false, erro: 'Esse lembrete não existe.' }, { status: 400 });
+  // Um envio de cada vez: um lembrete não interrompe o email do lançamento (nem o outro lembrete) a meio
+  const emCurso = envioLancamento();
+  if (emCurso && emCurso.etapa !== etapa) {
+    return Response.json({ ok: false, erro: 'Ainda há outro envio a meio. Espera que acabe: a app continua-o sozinha, de hora a hora.' }, { status: 409 });
+  }
+  if (etapa === 0 && !contarPorAvisar()) return Response.json({ ok: false, erro: 'Não há ninguém por avisar na lista.' }, { status: 400 });
+  if (etapa !== 0 && !porLembrar(etapa).length) {
+    return Response.json({ ok: false, erro: 'Não há ninguém por lembrar: ou já todos pediram o site, ou já receberam este lembrete.' }, { status: 400 });
+  }
 
-  guardarEnvioLancamento({ assunto, texto });
+  guardarEnvioLancamento({ assunto, texto, etapa });
   const { enviados, faltam } = await enviarLote(await origemDoPedido());
   return Response.json({ ok: true, enviados, faltam, maximoPorDia: maximoPorDia() });
 }

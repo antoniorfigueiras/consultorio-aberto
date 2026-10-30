@@ -132,13 +132,13 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório de psicólogos e a rede de colegas. (O diretório.)
-6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
+6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
 
 **Legenda:**
 
 > Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões, o Google Maps, o diretório e a rede de colegas.
 >
-> Preço de lançamento, para quem entra na lista: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois do lançamento, o preço passa a 199 € e 119 € por ano. Só pagas se aprovares o site.
+> Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois, o preço passa a 199 € e 119 € por ano. Só pagas se aprovares o site.
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
@@ -259,7 +259,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 **Imagens:** [posts/12-mito-ou-verdade/](posts/12-mito-ou-verdade/), 6 slides.
 
 1. **Capa:** «Um site é caro e *dá trabalho*.»
-2. **Mito:** «É *caro*.» Para quem entra na lista: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
+2. **Mito:** «É *caro*.» Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.

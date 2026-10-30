@@ -1931,6 +1931,20 @@ a {
   color: var(--grafite);
 }
 
+/* O placar da meta do 1.º ano, no início do painel (lib/meta.js) */
+.placar__linha {
+  margin: 0 0 6px;
+}
+
+.placar__linha:first-of-type {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.placar__linha--atras {
+  color: #8A4B0F;
+}
+
 /* As respostas à pergunta da lista de lançamento, no painel (painel/lancamento) */
 .painel-subtitulo {
   margin: 22px 0 6px;

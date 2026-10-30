@@ -3,10 +3,13 @@ import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
 import PublicarTodos from '@/componentes/PublicarTodos';
-import { lerDeTodos, listaDeLancamento, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
+import { lerDeTodos, listaDeLancamento, listarClientes, notasPorCliente, pagamentosDesde, pagamentosPorCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
+import { agoraEmLisboa } from '@/lib/disponibilidade';
 import { estadoGoogle, temConsultorio } from '@/lib/google';
+import { dataDoLancamento, preLancamento } from '@/lib/lancamento';
+import { placarDaMeta } from '@/lib/meta';
 import { dataPorExtenso, profissoes } from '@/lib/modelo';
 import { chavePublica } from '@/lib/notificacoes';
 import { estadoDoPagamento } from '@/lib/pagamentos';
@@ -76,6 +79,15 @@ export default async function Painel({ searchParams }) {
     .join(' e ');
   // As cópias de segurança só existem no servidor (URL_PUBLICO definido)
   const copias = urlPublico() ? estadoDasCopias(await horasDesdeAUltimaCopia()) : null;
+  // A meta do 1.º ano (lib/meta.js): antes de abrir, a lista; depois, o que se faturou desde a abertura
+  const abertura = dataDoLancamento();
+  const placar = placarDaMeta({
+    aberto: !preLancamento(),
+    dataDoLancamento: abertura,
+    confirmados: inscritosConfirmados,
+    ...(abertura ? pagamentosDesde(abertura) : { centimos: 0, clientes: 0 }),
+    hoje: agoraEmLisboa().dia,
+  });
 
   // Pesquisa pelo nome, cidade, email, telefone, endereço, domínio ou pelas tuas notas
   const notas = notasPorCliente();
@@ -104,6 +116,14 @@ export default async function Painel({ searchParams }) {
             Lista de lançamento ({inscritosConfirmados})
           </a>
         </div>
+        <section className="grupo placar" aria-labelledby="t-meta">
+          <h2 id="t-meta">A meta do 1.º ano: 12.000 €</h2>
+          {placar.linhas.map((linha, i) => (
+            <p key={i} className={i === placar.linhas.length - 1 && placar.atras ? 'placar__linha placar__linha--atras' : 'placar__linha'}>
+              {linha}
+            </p>
+          ))}
+        </section>
         {clientes.length > 0 && (
           <>
             <form className="painel-procura" action="/painel/" role="search">

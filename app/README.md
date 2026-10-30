@@ -278,7 +278,7 @@ Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
   - 199 € de entrada e 119 € por ano, finais (com o IVA incluído, se um dia for devido);
-  - o preço de lançamento, 149 € e 99 € por ano, para quem confirmou a inscrição na lista e pede o site com o mesmo email. Fica sozinho no pedido; no painel, em "Outros", dá-se a quem usou outro email;
+  - o preço de lançamento, 149 € e 99 € por ano, para quem confirmou a inscrição na lista e pede o site com o mesmo email nos 30 dias a seguir à abertura (`diasPrecoLancamento`). Fica sozinho no pedido; no painel, em "Outros", dá-se a quem usou outro email;
   - clínicas a 499 € e 249 € por ano, com até 5 profissionais, mais 30 € por ano por cada um a mais;
   - fundadores a 99 € e 79 € por ano (combina-se no painel, em cada cliente);
   - 20 € de desconto por convite (`descontoConvite`).
@@ -288,8 +288,9 @@ Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
 
   O prazo para guardar os registos das consultas é de 5 anos depois do fim do acompanhamento: é o mínimo do Código Deontológico de 2024 (ponto 5.5).
-- [ ] Mudar `"preLancamento"` para `false` em `config.json`: a página principal deixa a lista, e abrem-se o `/comecar`, os pedidos e o diretório.
+- [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-02-02"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
+- [ ] Uns 10 dias depois, no mesmo sítio: o "Lembrete", para quem recebeu o email e ainda não pediu o site. E uns 3 dias antes do fim do preço de lançamento: "Os últimos dias do preço de lançamento". Cada um vai uma vez a cada pessoa, e as ligações têm origens próprias (`lista-lembrete` e `lista-ultimos-dias`), para veres em `/painel/origens` quantos pedidos trouxe cada um.
 
 ### Os textos legais, sem jurista
 

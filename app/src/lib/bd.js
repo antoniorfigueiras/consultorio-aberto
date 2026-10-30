@@ -124,6 +124,12 @@ function bd() {
   if (!colunasDaLista.includes('convidado_por')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN convidado_por INTEGER');
   if (!colunasDaLista.includes('email_base')) ligacao.exec("ALTER TABLE lista_lancamento ADD COLUMN email_base TEXT NOT NULL DEFAULT ''");
   if (!colunasDaLista.includes('respondeu')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN respondeu INTEGER NOT NULL DEFAULT 0');
+  // Os lembretes depois do email do lançamento (lib/lancamento.js, LEMBRETES): quantos recebeu e quando foi o último
+  if (!colunasDaLista.includes('lembretes')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN lembretes INTEGER NOT NULL DEFAULT 0');
+  if (!colunasDaLista.includes('lembrado_em')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN lembrado_em TEXT');
+  // O envio que está a meio: 0 é o email do lançamento; 1 e 2, os lembretes
+  const colunasDoEnvio = ligacao.prepare('PRAGMA table_info(envio_lancamento)').all().map((coluna) => coluna.name);
+  if (!colunasDoEnvio.includes('etapa')) ligacao.exec('ALTER TABLE envio_lancamento ADD COLUMN etapa INTEGER NOT NULL DEFAULT 0');
   ligacao.exec('CREATE UNIQUE INDEX IF NOT EXISTS lista_lancamento_codigo ON lista_lancamento (codigo)');
   for (const { id, email } of ligacao.prepare("SELECT id, email FROM lista_lancamento WHERE email_base = ''").all()) {
     ligacao.prepare('UPDATE lista_lancamento SET email_base = ? WHERE id = ?').run(emailBase(email), id);
@@ -372,6 +378,7 @@ const paraInscrito = (linha) =>
     convidadoPor: linha.convidado_por == null ? null : Number(linha.convidado_por),
     emailBase: linha.email_base || linha.email,
     respondeu: Boolean(linha.respondeu),
+    lembretes: Number(linha.lembretes ?? 0),
   };
 
 // O email sem as variantes que vão dar à mesma caixa (as maiúsculas, a +etiqueta e, no Gmail, os pontos):
@@ -445,21 +452,41 @@ export const confirmadosDaLista = () => bd().prepare('SELECT * FROM lista_lancam
 
 export const contarPorAvisar = () => Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE confirmado_em IS NOT NULL AND avisado_em IS NULL').get().n);
 
-export const avisadosDesde = (momento) => Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE avisado_em >= ?').get(momento).n);
+// Quantos emails da lista (o do lançamento e os lembretes) saíram desde este momento: contam todos para o limite diário
+export const enviadosDaListaDesde = (momento) =>
+  Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE avisado_em >= ?').get(momento).n) +
+  Number(bd().prepare('SELECT COUNT(*) AS n FROM lista_lancamento WHERE lembrado_em >= ?').get(momento).n);
 
 export function marcarAvisado(id) {
   bd().prepare('UPDATE lista_lancamento SET avisado_em = ? WHERE id = ?').run(new Date().toISOString(), Number(id));
 }
 
+export function marcarLembrado(id, etapa) {
+  bd().prepare('UPDATE lista_lancamento SET lembretes = ?, lembrado_em = ? WHERE id = ?').run(Number(etapa), new Date().toISOString(), Number(id));
+}
+
+// Os emails (sem variantes) de quem já pediu um site: os lembretes não lhes vão
+export const emailsBaseDosClientes = () =>
+  new Set(
+    bd()
+      .prepare("SELECT json_extract(dados, '$.email') AS email FROM clientes WHERE estado <> 'exemplo'")
+      .all()
+      .filter((linha) => linha.email)
+      .map((linha) => emailBase(linha.email)),
+  );
+
 export const envioLancamento = () => {
-  const linha = bd().prepare('SELECT assunto, texto, comecado_em FROM envio_lancamento WHERE id = 1').get();
-  return linha ? { assunto: linha.assunto, texto: linha.texto, comecadoEm: linha.comecado_em } : null;
+  const linha = bd().prepare('SELECT assunto, texto, comecado_em, etapa FROM envio_lancamento WHERE id = 1').get();
+  return linha ? { assunto: linha.assunto, texto: linha.texto, comecadoEm: linha.comecado_em, etapa: Number(linha.etapa ?? 0) } : null;
 };
 
-export function guardarEnvioLancamento({ assunto, texto }) {
+// etapa: 0 para o email do lançamento; 1 e 2 para os lembretes (lib/lancamento.js, LEMBRETES)
+export function guardarEnvioLancamento({ assunto, texto, etapa = 0 }) {
   bd()
-    .prepare('INSERT INTO envio_lancamento (id, assunto, texto, comecado_em) VALUES (1, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET assunto = excluded.assunto, texto = excluded.texto')
-    .run(assunto, texto, new Date().toISOString());
+    .prepare(
+      'INSERT INTO envio_lancamento (id, assunto, texto, comecado_em, etapa) VALUES (1, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET assunto = excluded.assunto, texto = excluded.texto, etapa = excluded.etapa',
+    )
+    .run(assunto, texto, new Date().toISOString(), Number(etapa));
 }
 
 export function acabarEnvioLancamento() {
@@ -561,6 +588,15 @@ export function pagamentosPorCliente() {
     porCliente.set(pagamento.clienteId, [...(porCliente.get(pagamento.clienteId) ?? []), pagamento]);
   }
   return porCliente;
+}
+
+// O que entrou desde um dia (AAAA-MM-DD), para o placar da meta (lib/meta.js): o total, em cêntimos, e quantos
+// clientes pagaram a entrada
+export function pagamentosDesde(dia) {
+  const linha = bd()
+    .prepare("SELECT COALESCE(SUM(valor_centimos), 0) AS centimos, COUNT(DISTINCT CASE WHEN tipo = 'entrada' THEN cliente_id END) AS clientes FROM pagamentos WHERE dia >= ?")
+    .get(String(dia));
+  return { centimos: Number(linha.centimos), clientes: Number(linha.clientes) };
 }
 
 // ---------- Apagar um cliente ----------

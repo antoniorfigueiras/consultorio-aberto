@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-**100 a 150 psicólogos confirmados na lista de lançamento, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim).
+**180 psicólogos confirmados na lista de lançamento, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta do 1.º ano: 12.000 € de faturação (`pesquisa/07-crescimento-e-numeros.md`).
 
-Para lá chegar, são uns 15 inscritos confirmados por semana.
+Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar.
 
 ## A quem falamos
 
@@ -122,8 +122,9 @@ Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel q
 
 ## Quando lançar
 
-- **A meta:** 100 a 150 psicólogos confirmados. Conta só os confirmados e só os de Psicologia (o painel mostra os dois).
-- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que 5 a 15% passem a clientes. Com 100 a 150 confirmados, dá entre 5 e 20 clientes, à volta dos 10 fundadores. Chega para validar e cabe no que consegues entregar em 48 horas cada.
+- **A meta:** 180 psicólogos confirmados. Conta só os confirmados e só os de Psicologia (o painel mostra os dois).
+- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 12.000 € no 1.º ano. Cabe no que consegues entregar em 48 horas cada, se o email sair em vagas (abaixo).
+- **Os pontos de situação:** na semana 4, ~90 confirmados; na semana 6, ~135. Se a semana 4 ficar abaixo de 60, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
 - **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
 - **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas as 48 horas.
 - **Quando chegares à meta:** marca a data uma a duas semanas antes, com a contagem decrescente nas stories.
