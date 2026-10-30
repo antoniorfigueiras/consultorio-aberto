@@ -1,4 +1,5 @@
 import { listarClientes } from '@/lib/bd';
+import MenuDeslizante from './MenuDeslizante';
 
 const ITENS = [
   { chave: 'inicio', nome: 'Início', ligacao: '/painel/' },
@@ -10,12 +11,12 @@ const ITENS = [
 ];
 
 // O menu do painel, por baixo do cabeçalho de todas as páginas. Os pedidos por rever aparecem junto a "Clientes".
-// No telemóvel, desliza para o lado.
+// Quando não cabe, desliza (componentes/MenuDeslizante.js).
 export default function MenuPainel({ atual }) {
   const porRever = listarClientes().filter((cliente) => cliente.estado === 'por_rever').length;
   return (
     <nav className="menu-painel" aria-label="Painel">
-      <div className="menu-painel__linha">
+      <MenuDeslizante>
         {ITENS.map((item) => (
           <a key={item.chave} href={item.ligacao} aria-current={atual === item.chave ? 'page' : undefined}>
             {item.nome}
@@ -27,7 +28,7 @@ export default function MenuPainel({ atual }) {
             )}
           </a>
         ))}
-      </div>
+      </MenuDeslizante>
     </nav>
   );
 }

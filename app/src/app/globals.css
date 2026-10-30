@@ -1975,20 +1975,69 @@ a {
   color: var(--grafite);
 }
 
-/* ---------- O menu do painel (componentes/MenuPainel.js): no telemóvel, desliza para o lado ---------- */
+/* ---------- O menu do painel (componentes/MenuPainel.js e MenuDeslizante.js): quando não cabe, desliza ---------- */
 .menu-painel {
   border-bottom: 1px solid var(--borda);
 }
 
-/* 8 px de margem mais os 12 px de cada ligação: o texto da primeira alinha com o conteúdo da página */
-.menu-painel__linha {
-  display: flex;
-  gap: 2px;
+.menu-painel__caixa {
+  position: relative;
   max-width: 1120px;
   margin: 0 auto;
+}
+
+/* 8 px de margem mais os 12 px de cada ligação: o texto da primeira alinha com o conteúdo da página */
+.menu-painel__linha {
+  position: relative;
+  display: flex;
+  gap: 2px;
   padding: 0 8px;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.menu-painel__caixa--desliza .menu-painel__linha {
+  cursor: grab;
+}
+
+.menu-painel__caixa--desliza .menu-painel__linha:active {
+  cursor: grabbing;
+}
+
+/* As setas por cima das pontas, só quando há mais para esse lado; o fundo esbate-se para a cor da página */
+.menu-painel__seta {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 48px;
+  padding: 0 8px 3px;
+  border: 0;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-painel__seta--esquerda {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(to right, var(--areia) 55%, rgba(250, 247, 242, 0));
+}
+
+.menu-painel__seta--direita {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(to left, var(--areia) 55%, rgba(250, 247, 242, 0));
+}
+
+.menu-painel__seta:hover {
+  color: var(--grafico);
 }
 
 .menu-painel__linha::-webkit-scrollbar {
@@ -2033,21 +2082,6 @@ a {
   font-weight: 700;
   line-height: 1.5;
   text-align: center;
-}
-
-/* No telemóvel, a ponta direita esbate-se para se ver que o menu desliza; no fim, o espaço a mais deixa a última
-   ligação inteira fora do esbatido */
-@media (max-width: 759px) {
-  .menu-painel__linha {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  }
-
-  .menu-painel__linha::after {
-    content: '';
-    flex: none;
-    width: 24px;
-  }
 }
 
 @media (max-width: 359px) {

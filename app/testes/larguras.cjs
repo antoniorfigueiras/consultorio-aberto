@@ -271,6 +271,45 @@ executar(async () => {
     };
     await verificarPaginas(PAGINAS);
 
+    // ---------- O menu do painel desliza quando não cabe: com a roda do rato, arrastando e com as setas ----------
+    const abrirNaLargura = async (pagina, largura) => {
+      await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 800, deviceScaleFactor: 1, mobile: false });
+      await pedir('Page.navigate', { url: BASE + pagina });
+      for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
+      await avaliar('document.fonts.ready.then(() => true)');
+      await esperar(400);
+    };
+    const menu = () =>
+      avaliar(`(() => {
+        const linha = document.querySelector('.menu-painel__linha');
+        const atual = document.querySelector('.menu-painel a[aria-current="page"]').getBoundingClientRect();
+        return { deslizado: Math.round(linha.scrollLeft), direita: Boolean(document.querySelector('.menu-painel__seta--direita')), esquerda: Boolean(document.querySelector('.menu-painel__seta--esquerda')), atualAVista: atual.left >= 0 && atual.right <= innerWidth };
+      })()`);
+    await abrirNaLargura('/painel/', 480);
+    let estado = await menu();
+    verificar('numa janela de 480 px, o menu do painel não cabe e mostra a seta para a direita', estado.direita && !estado.esquerda && estado.deslizado === 0, JSON.stringify(estado));
+    const centro = await avaliar(`(() => { const caixa = document.querySelector('.menu-painel__linha').getBoundingClientRect(); return { x: caixa.x + caixa.width / 2, y: caixa.y + caixa.height / 2 }; })()`);
+    await pedir('Input.dispatchMouseEvent', { type: 'mouseWheel', x: centro.x, y: centro.y, deltaX: 0, deltaY: 120 });
+    await esperar(400);
+    estado = await menu();
+    verificar('a roda do rato desliza o menu, e aparece a seta para a esquerda', estado.deslizado > 0 && estado.esquerda, JSON.stringify(estado));
+    const pagina = await avaliar('location.pathname');
+    await pedir('Input.dispatchMouseEvent', { type: 'mousePressed', x: centro.x - 80, y: centro.y, button: 'left', buttons: 1, clickCount: 1 });
+    for (const passo of [10, 40, 90, 150, 220]) await pedir('Input.dispatchMouseEvent', { type: 'mouseMoved', x: centro.x - 80 + passo, y: centro.y, button: 'left', buttons: 1 });
+    await pedir('Input.dispatchMouseEvent', { type: 'mouseReleased', x: centro.x + 140, y: centro.y, button: 'left', buttons: 0, clickCount: 1 });
+    await esperar(600);
+    estado = await menu();
+    verificar('arrastar com o rato desliza o menu, sem abrir a ligação onde se larga', estado.deslizado === 0 && (await avaliar('location.pathname')) === pagina, JSON.stringify(estado));
+    await avaliar(`document.querySelector('.menu-painel__seta--direita').click(), true`);
+    await esperar(800);
+    verificar('a seta da direita desliza o menu', (await menu()).deslizado > 0);
+    await abrirNaLargura('/painel/definicoes', 480);
+    estado = await menu();
+    verificar('a página de agora fica à vista: em Definições, a última, o menu abre já deslizado', estado.deslizado > 0 && estado.atualAVista, JSON.stringify(estado));
+    await abrirNaLargura('/painel/', 1280);
+    estado = await menu();
+    verificar('no computador, o menu cabe todo: sem setas', !estado.direita && !estado.esquerda, JSON.stringify(estado));
+
     // Antes de abrir: a página principal com a lista de lançamento, a calculadora a levar a ela e o Início do painel
     // com a lista. A app nova tem outro segredo das sessões: entra-se outra vez no painel.
     await app.parar();
