@@ -16,7 +16,7 @@ function correrScript({ endereco, anterior = '', site = 'ana-braga' }) {
   const janela = {
     URL,
     location: { href: url.href, hostname: url.hostname, pathname: url.pathname },
-    document: { referrer: anterior, querySelectorAll: () => [], querySelector: () => null, addEventListener: () => {} },
+    document: { referrer: anterior, querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, addEventListener: () => {} },
     navigator: { sendBeacon: (_destino, corpo) => enviados.push(JSON.parse(corpo)) > 0 },
     history: { state: null, replaceState: (_estado, _titulo, novo) => (novoEndereco = novo) },
   };

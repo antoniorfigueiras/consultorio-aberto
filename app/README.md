@@ -47,7 +47,8 @@ O aviso "ExperimentalWarning: SQLite" no terminal é normal: a base de dados usa
 ## Estatísticas, horários livres, aviso, textos e contacto
 
 - **Estatísticas.** Cada site conta as visitas, de onde vieram (Google, Instagram, o diretório…), os toques nos contactos e as leituras dos textos, e envia-os para `/api/estatisticas`. Ficam só os totais de cada dia, durante cerca de 13 meses: sem cookies e sem o IP de quem visita. O psicólogo vê os últimos 30 dias na app; tu, no painel, em cada cliente. Só contam os sites publicados, e uma pessoa que recarrega a página conta uma vez.
-- **Horários livres.** O psicólogo marca na app as horas que tem livres. O site mostra-as (sem vagas, não) e cada uma abre o WhatsApp com o pedido escrito. As que já passaram desaparecem sozinhas: o site é estático, por isso quem as esconde é um pequeno script no browser (`modelos/site/site.js`). O diretório mostra o próximo horário livre de cada psicólogo.
+- **Horários livres.** O psicólogo marca na app as horas que tem livres. O site mostra-as (sem vagas, não) e cada uma abre o WhatsApp com o pedido escrito. Quando marca uma, carrega em «Já está marcado» e ela sai do site. As que já passaram desaparecem sozinhas: o site é estático, por isso quem as esconde é um pequeno script no browser (`modelos/site/site.js`). O diretório mostra o próximo horário livre de cada psicólogo.
+- **Pedido de marcação em 3 toques.** Quando o contacto principal é o WhatsApp, os botões de marcar abrem umas perguntas: se é a primeira consulta, para quem, onde e a que horas dá mais jeito. Só aparecem as que fazem sentido (por exemplo, "onde" só com consultório e online, e "com quem" só nas clínicas). O WhatsApp abre com a mensagem escrita a partir das respostas, e quem preferir escreve-a. As respostas ficam no telemóvel do paciente: não passam pelo servidor. As estatísticas contam o contacto quando o WhatsApp abre. Desliga-se no painel ou na app (`pedidoGuiado`), e o botão volta a abrir logo o WhatsApp (`pedidoDeMarcacaoHtml` em `src/lib/modelo.js`).
 - **Aviso no site.** Um texto com datas (férias, ausências), no topo do site e junto aos contactos. Aparece e desaparece sozinho, pelo mesmo script.
 - **Textos.** Artigos escritos na app, cada um com página própria em `textos/<endereço>.html`. A página inicial mostra os mais recentes. Com domínio próprio, o site ganha `sitemap.xml` e `robots.txt` para o Google. Recebes uma notificação a cada texto novo, para o leres.
 - **Línguas e marcação online.** No painel ou na app: as línguas das consultas (com uma frase em cada língua no site e um filtro no diretório) e o link da agenda online do psicólogo. Com o link, o botão principal do site passa a "Marcar online".
@@ -117,7 +118,7 @@ Os três contam as visitas por origem, como a página principal (`/painel/origen
   - uma de 3 letras para os títulos: clássica, moderna e suave (a Fraunces, em `modelos/partilhado/letras/`, com a licença ao lado).
   
   Escolhe-se no passo "Que cara queres dar ao site?" do `/comecar`, com a pré-visualização a mudar, e muda-se depois no painel e na app.
-- **O logótipo** fica no lugar do nome, no cabeçalho, em PNG com o fundo transparente.
+- **O logótipo** fica no lugar do nome, no cabeçalho, em PNG com o fundo transparente. Ao guardá-lo, mede-se o tom dele (`tomDoLogotipo` em `src/lib/aspeto.js`; no `/comecar`, no browser): um logótipo escuro no estilo escuro, ou um branco nos estilos claros, fica numa placa da cor do texto, senão desaparecia no cabeçalho. Um logótipo guardado antes desta medição não tem placa: basta enviá-lo outra vez.
 - **Até 4 fotografias do consultório** têm uma secção própria no site. Juntam-se no último passo do `/comecar`, no painel e na app, onde também se tiram e se põe uma em primeiro (`src/lib/imagens.js`). Os ficheiros ficam com o retrato, em `dados/fotografias`, e o site publicado leva-os também em WebP.
 - O site de exemplo usa o estilo "Fotografia", com três fotografias do Pexels (`modelos/exemplo/`, com os créditos).
 
@@ -187,9 +188,10 @@ Compila a app para a pasta `.next-testes` e corre os testes, um de cada vez (dem
 
 - `npm test -- novidades pagamentos` corre só esses (os nomes são os ficheiros de `testes/`).
 - `npm test -- --sem-compilar` usa a última compilação, se não mudaste o código.
-- `npm run test:larguras` abre cada página em 8 larguras de ecrã, do telemóvel ao computador, e diz se alguma fica mais larga do que o ecrã. Precisa do Edge ou do Chrome e da compilação do `npm test`. Com `-- --capturas <pasta>` guarda também capturas de página inteira.
+- `npm run test:larguras` abre cada página em 10 larguras de ecrã, do telemóvel ao computador (com os 360 e 390 px dos telemóveis mais comuns), e diz se alguma fica mais larga do que o ecrã, ou se algum texto fica cortado: a opção escolhida de uma lista, uma data ou uma hora, ou um botão partido em duas linhas quando cabia numa. Precisa do Edge ou do Chrome e da compilação do `npm test`. Com `-- --capturas <pasta>` guarda também capturas de página inteira.
+- `npm run test:contraste` mede, num browser, cada texto dos sites dos clientes contra o fundo que tem por trás (4,5:1, ou 3:1 no texto grande), e os símbolos e ícones das ligações e dos botões (3:1). Corre nos 4 estilos × 8 cores, no telemóvel e no computador, e em sites publicados com tudo ligado (o aviso, os horários livres, um texto, a equipa de uma clínica, sem vagas). Confirma também a placa do logótipo e o pedido de marcação em 3 toques, até à mensagem do WhatsApp. Precisa do mesmo que o anterior.
 
-O GitHub corre os dois a cada `git push` (`.github/workflows/testes.yml`): vês o resultado no separador Actions do repositório, e o GitHub avisa-te por email se falharem.
+O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês o resultado no separador Actions do repositório, e o GitHub avisa-te por email se falharem.
 
 ## Onde mudar o quê
 

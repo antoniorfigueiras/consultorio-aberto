@@ -8,7 +8,7 @@ on:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: app
@@ -23,3 +23,5 @@ jobs:
       - run: npm test
       # Os ecrãs estreitos, com o Chrome que vem na máquina do GitHub (usa a compilação do passo anterior)
       - run: npm run test:larguras
+      # O contraste dos sites em todos os estilos e cores, o logótipo e o pedido de marcação num browser (idem)
+      - run: npm run test:contraste

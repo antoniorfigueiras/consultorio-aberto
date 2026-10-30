@@ -1,5 +1,6 @@
-// npm run test:larguras: abre cada página em 8 larguras (do telemóvel ao computador) num browser sem janela
-// e diz se alguma fica mais larga do que o ecrã, e porquê. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>).
+// npm run test:larguras: abre cada página em 10 larguras (do telemóvel ao computador) num browser sem janela
+// e diz se alguma fica mais larga do que o ecrã, e porquê, e se algum texto fica cortado: a opção escolhida de uma
+// lista, uma data ou uma hora, ou um botão partido em duas linhas. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>).
 //
 //   npm run test:larguras                       usa a última compilação de npm test (corre antes npm test, ou npm test -- pwa)
 //   npm run test:larguras -- --capturas <pasta>  guarda também capturas de página inteira (375, 768 e 1280 px)
@@ -12,7 +13,8 @@ const {
   verificar,
 } = require('./ajudas.cjs');
 
-const LARGURAS = [280, 320, 375, 414, 768, 1024, 1280, 1440];
+// 360 e 390 são os telemóveis mais comuns (Android e iPhone)
+const LARGURAS = [280, 320, 360, 375, 390, 414, 768, 1024, 1280, 1440];
 const PORTA_DEPURACAO = 9334;
 
 const NAVEGADOR = [
@@ -45,6 +47,65 @@ const DETETAR = `(() => {
     culpados.push(el.tagName.toLowerCase() + classe + ' (até ' + Math.round(r.right) + 'px) "' + (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30) + '"');
   }
   return { total, culpados: culpados.slice(0, 5) };
+})()`;
+
+// Os textos que não cabem no sítio deles, mesmo sem passar do ecrã: a opção escolhida de uma lista (com a seta), uma data
+// ou uma hora (com o ícone), ou um botão que parte o texto em linhas quando, inteiro, cabia na linha onde está
+const CORTADOS = `(() => {
+  const medidor = document.createElement('span');
+  medidor.style.cssText = 'position: absolute; left: -9999px; top: 0; white-space: pre; visibility: hidden';
+  document.body.append(medidor);
+  const larguraDoTexto = (elemento, texto) => {
+    const estilo = getComputedStyle(elemento);
+    for (const propriedade of ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'letterSpacing']) medidor.style[propriedade] = estilo[propriedade];
+    medidor.textContent = texto;
+    return medidor.getBoundingClientRect().width;
+  };
+  const espaco = (elemento) => {
+    const estilo = getComputedStyle(elemento);
+    return elemento.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+  };
+  const visivel = (elemento) => elemento.getClientRects().length > 0 && getComputedStyle(elemento).visibility !== 'hidden';
+  const nome = (elemento) => elemento.tagName.toLowerCase() + (elemento.id ? '#' + elemento.id : '') + (typeof elemento.className === 'string' && elemento.className.trim() ? '.' + elemento.className.trim().split(/\\s+/).join('.') : '');
+  const cortados = [];
+  for (const lista of document.querySelectorAll('select:not([multiple])')) {
+    if (!visivel(lista)) continue;
+    const texto = lista.selectedOptions[0]?.text.trim() ?? '';
+    const seta = getComputedStyle(lista).appearance === 'none' ? 0 : 22;
+    const falta = larguraDoTexto(lista, texto) + seta - espaco(lista);
+    if (falta > 1) cortados.push(nome(lista) + ' «' + texto + '» (faltam ' + Math.ceil(falta) + ' px)');
+  }
+  for (const campo of document.querySelectorAll('input[type="date"], input[type="time"]')) {
+    if (!visivel(campo)) continue;
+    const exemplos = campo.type === 'date' ? ['dd/mm/aaaa', '00/00/0000'] : ['--:--', '00:00'];
+    const falta = Math.max(...exemplos.map((exemplo) => larguraDoTexto(campo, exemplo))) + 24 - espaco(campo);
+    if (falta > 1) cortados.push(nome(campo) + ' (faltam ' + Math.ceil(falta) + ' px)');
+  }
+  // A largura da linha onde o botão está: o conteúdo do primeiro bloco por fora dele
+  const larguraDaLinha = (elemento) => {
+    for (let pai = elemento.parentElement; pai; pai = pai.parentElement) {
+      const estilo = getComputedStyle(pai);
+      if (estilo.display === 'contents' || estilo.display.startsWith('inline')) continue;
+      return espaco(pai);
+    }
+    return document.documentElement.clientWidth;
+  };
+  // Os botões com o texto numa linha só (os que têm blocos lá dentro, como os cartões de escolha, são de várias de propósito)
+  for (const botao of document.querySelectorAll('button, .botao, input[type="submit"]')) {
+    if (!visivel(botao) || [...botao.children].some((filho) => !getComputedStyle(filho).display.startsWith('inline') && getComputedStyle(filho).display !== 'none')) continue;
+    const intervalo = document.createRange();
+    intervalo.selectNodeContents(botao);
+    const linhas = new Set([...intervalo.getClientRects()].filter((caixa) => caixa.width > 0).map((caixa) => Math.round(caixa.bottom))).size;
+    if (linhas < 2) continue;
+    const estiloAntes = botao.getAttribute('style');
+    Object.assign(botao.style, { whiteSpace: 'nowrap', width: 'max-content', maxWidth: 'none' });
+    const inteiro = botao.getBoundingClientRect().width;
+    if (estiloAntes === null) botao.removeAttribute('style');
+    else botao.setAttribute('style', estiloAntes);
+    if (inteiro <= larguraDaLinha(botao) + 0.5) cortados.push(nome(botao) + ' «' + botao.textContent.trim().replace(/\\s+/g, ' ').slice(0, 40) + '» em ' + linhas + ' linhas');
+  }
+  medidor.remove();
+  return cortados;
 })()`;
 
 // Dados com textos compridos de propósito, e todas as funcionalidades ligadas: é aí que as páginas costumam transbordar
@@ -164,6 +225,7 @@ executar(async () => {
     const verificarPaginas = async (paginas, modo = '') => {
       for (const pagina of paginas) {
         let cabe = true;
+        const cortados = new Map();
         for (const largura of LARGURAS) {
           await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
           await pedir('Page.navigate', { url: BASE + pagina });
@@ -176,6 +238,7 @@ executar(async () => {
             cabe = false;
             verificar(`${pagina}${modo} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
           }
+          for (const cortado of (await avaliar(CORTADOS)) ?? []) cortados.set(cortado, new Set([...(cortados.get(cortado) ?? []), largura]));
           if (CAPTURAS && [375, 768, 1280].includes(largura)) {
             // Nota: as imagens com loading="lazy" longe do topo saem em branco nestas capturas, mesmo carregadas no browser
             const altura = await avaliar('document.documentElement.scrollHeight');
@@ -184,7 +247,10 @@ executar(async () => {
             fs.writeFileSync(path.join(CAPTURAS, `${nome}-${largura}.png`), Buffer.from(data, 'base64'));
           }
         }
-        if (cabe) verificar(`${pagina}${modo}: cabe no ecrã nas ${LARGURAS.length} larguras`, true);
+        if (cortados.size) {
+          verificar(`${pagina}${modo}: textos cortados`, false, [...cortados].map(([cortado, larguras]) => `${cortado} a ${[...larguras].join(', ')} px`).join('; '));
+        }
+        if (cabe && !cortados.size) verificar(`${pagina}${modo}: cabe no ecrã e nada fica cortado nas ${LARGURAS.length} larguras`, true);
       }
     };
     await verificarPaginas(PAGINAS);

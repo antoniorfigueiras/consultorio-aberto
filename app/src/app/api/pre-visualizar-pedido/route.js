@@ -25,7 +25,11 @@ export async function POST(pedido) {
   const blob = (valor) => /^blob:https?:\/\/[^\s"'<>]+$/.test(String(valor ?? ''));
   if (blob(corpo?.fotografiaPrevia)) dados.fotografia = corpo.fotografiaPrevia;
   // O logótipo e as fotografias do consultório, também só no browser
-  if (blob(corpo?.logotipoPrevia)) dados.logotipo = corpo.logotipoPrevia;
+  if (blob(corpo?.logotipoPrevia)) {
+    dados.logotipo = corpo.logotipoPrevia;
+    // O tom, medido no browser (lib/aspeto.js, tomDoLogotipo)
+    if (['escuro', 'claro'].includes(corpo?.logotipoTom)) dados.logotipoTom = corpo.logotipoTom;
+  }
   if (Array.isArray(corpo?.galeriaPrevia)) dados.galeria = corpo.galeriaPrevia.filter(blob).slice(0, 4);
   // A secção "Experimenta" da página principal usa as fotografias do consultório do site de exemplo, já servidas em
   // /api/fotografias/. O retrato só vai com o nome da Inês: é de uma modelo, e só aparece como exemplo (CREDITOS.md).
@@ -41,7 +45,7 @@ export async function POST(pedido) {
   try {
     html = paginasCliente(
       { dados, atualizadoEm: new Date().toISOString() },
-      { raizPartilhado: '/recursos/partilhado/', raizModelo: '/recursos/site/', raizFotografia: '', linkInicio: '#', linkPrivacidade: '#', linkContacto: '#', urlRede: '/rede/' },
+      { raizPartilhado: '/recursos/partilhado/', raizModelo: '/recursos/site/', raizFotografia: '', linkInicio: '#', linkPrivacidade: '#', linkContacto: '#', urlRede: '/rede/', semScripts: true },
     ).index;
   } catch {
     return new Response('Não foi possível gerar a pré-visualização', { status: 400 });

@@ -17,7 +17,7 @@ import {
   errosDasRespostas,
   passosDe,
 } from '@/lib/assistente';
-import { CORES, ESTILOS, LETRAS } from '@/lib/aspeto';
+import { CORES, ESTILOS, LETRAS, tomDoLogotipo } from '@/lib/aspeto';
 
 const CHAVE_GUARDADA = 'consultorio-aberto:pedido';
 const MAXIMO_FOTOGRAFIA = 10 * 1024 * 1024;
@@ -162,6 +162,25 @@ function esquecer() {
   try {
     window.localStorage.removeItem(CHAVE_GUARDADA);
   } catch {}
+}
+
+// O tom do logótipo escolhido (lib/aspeto.js), lido num canvas pequeno: a pré-visualização põe-no numa placa quando o
+// fundo do estilo é do mesmo tom, como o site publicado. Se não der para ler, ''.
+async function tomDaImagem(url) {
+  try {
+    const imagem = new Image();
+    imagem.src = url;
+    await imagem.decode();
+    const escala = Math.min(1, 160 / Math.max(imagem.naturalWidth, imagem.naturalHeight));
+    const tela = document.createElement('canvas');
+    tela.width = Math.max(1, Math.round(imagem.naturalWidth * escala));
+    tela.height = Math.max(1, Math.round(imagem.naturalHeight * escala));
+    const contexto = tela.getContext('2d', { willReadFrequently: true });
+    contexto.drawImage(imagem, 0, 0, tela.width, tela.height);
+    return tomDoLogotipo(contexto.getImageData(0, 0, tela.width, tela.height).data);
+  } catch {
+    return '';
+  }
 }
 
 const semMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -365,7 +384,13 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         const resposta = await fetch('/api/pre-visualizar-pedido', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ respostas, fotografiaPrevia: fotografia?.url ?? '', logotipoPrevia: logotipo?.url ?? '', galeriaPrevia: galeria.map((foto) => foto.url) }),
+          body: JSON.stringify({
+            respostas,
+            fotografiaPrevia: fotografia?.url ?? '',
+            logotipoPrevia: logotipo?.url ?? '',
+            logotipoTom: logotipo?.tom ?? '',
+            galeriaPrevia: galeria.map((foto) => foto.url),
+          }),
           signal: controlo.signal,
         });
         if (!resposta.ok) return;
@@ -520,6 +545,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     if (!escolhido) return;
     if (logotipo) URL.revokeObjectURL(logotipo.url);
     setLogotipo(escolhido);
+    tomDaImagem(escolhido.url).then((tom) => setLogotipo((atual) => (atual?.url === escolhido.url ? { ...atual, tom } : atual)));
   }
 
   function tirarLogotipo() {

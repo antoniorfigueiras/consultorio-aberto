@@ -57,6 +57,15 @@ export const CAMPOS = {
     tipo: 'url',
     ajuda: 'Se já usas uma agenda online (Doctoralia, Calendly…). O botão principal do site passa a «Marcar online».',
   },
+  pedidoGuiado: {
+    rotulo: 'Pedido de marcação em 3 toques',
+    opcoes: [
+      { valor: 'sim', nome: 'Sim' },
+      { valor: 'nao', nome: 'Não: o botão abre logo o WhatsApp' },
+    ],
+    ajuda:
+      'Antes de abrir o WhatsApp, o site pergunta a quem marca se é a primeira consulta, para quem é, onde e a que horas dá jeito, e escreve a mensagem por ele. Recebes logo o que precisas para marcar.',
+  },
   frase: { rotulo: 'Frase de abertura', obrigatorio: true, max: 120, ajuda: 'O que fazes, para quem e onde. Por exemplo, Psicologia clínica para adultos, em Braga e online.' },
   apresentacao: { rotulo: 'Apresentação curta', obrigatorio: true, max: 300, multilinha: true, ajuda: 'Duas frases que aparecem logo no início do site.' },
   paraQuem: { rotulo: 'Para quem são as consultas', lista: true, ajuda: 'Um grupo por linha. Por exemplo, Adultos a partir dos 18 anos.' },
@@ -98,11 +107,11 @@ export const CAMPOS = {
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
   estilo: {
     rotulo: 'Estilo do site',
-    opcoes: ESTILOS.map(({ valor, nome, descricao }) => ({ valor, nome: `${nome}: ${descricao}` })),
+    opcoes: ESTILOS.map(({ valor, nome, descricao }) => ({ valor, nome, descricao })),
     ajuda: 'O estilo «Fotografia» precisa de uma fotografia do consultório: sem ela, o site fica no estilo claro.',
   },
   cor: { rotulo: 'Cor', opcoes: CORES.map(({ valor, nome }) => ({ valor, nome })), ajuda: 'A cor dos botões e dos destaques. Todas se leem bem.' },
-  letra: { rotulo: 'Letra dos títulos', opcoes: LETRAS.map(({ valor, nome, descricao }) => ({ valor, nome: `${nome}: ${descricao}` })) },
+  letra: { rotulo: 'Letra dos títulos', opcoes: LETRAS.map(({ valor, nome, descricao }) => ({ valor, nome, descricao })) },
   precoLancamento: {
     rotulo: 'Preço de lançamento',
     opcoes: [
@@ -117,7 +126,7 @@ export const GRUPOS_PEDIDO = [
   { titulo: 'Sobre ti', campos: ['tipo', 'nome', 'titulo', 'cedula', 'ers', 'nif', 'entidade', 'licenca', 'email', 'telefone', 'whatsapp'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre'] },
 ];
@@ -135,7 +144,7 @@ export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
   { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
@@ -148,6 +157,7 @@ export const PREDEFINICOES = {
   online: 'sim',
   vagas: 'sim',
   rede: 'nao',
+  pedidoGuiado: 'sim',
   desmarcacao: 'Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.',
   primeiraConsulta: 'Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.',
   notaContacto: 'Respondo às mensagens no próprio dia útil.',

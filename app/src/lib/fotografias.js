@@ -1,6 +1,7 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { tomDoLogotipo } from './aspeto';
 import { FOTOGRAFIAS } from './caminhos';
 
 // O original pode ser grande (as fotografias de telemóvel têm muitas vezes 5 a 8 MB): o que fica guardado é a versão reduzida
@@ -47,8 +48,13 @@ export async function lerLogotipo(ficheiro) {
   const bytes = new Uint8Array(await ficheiro.arrayBuffer());
   if (!extensaoReal(bytes)) return { erro: 'Usa um logótipo em PNG, JPG ou WEBP.' };
   try {
-    const reduzido = await sharp(bytes).autoOrient().resize({ width: 600, height: 240, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
-    return { bytes: reduzido, extensao: 'png' };
+    // Sem as margens vazias à volta (transparentes, ou da cor do fundo): o desenho fica do tamanho certo no cabeçalho, e a
+    // placa (em baixo) com margens iguais. Se o logótipo for todo da mesma cor, não há nada a cortar.
+    const recortado = await sharp(bytes).autoOrient().trim().png().toBuffer().catch(() => bytes);
+    const reduzido = await sharp(recortado).autoOrient().resize({ width: 600, height: 240, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
+    // O tom, para o site o pôr numa placa quando o fundo do estilo é do mesmo tom (lib/aspeto.js)
+    const { data } = await sharp(reduzido).resize({ width: 160, height: 160, fit: 'inside' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { bytes: reduzido, extensao: 'png', tom: tomDoLogotipo(data) };
   } catch {
     return { erro: 'Não foi possível abrir este logótipo. Experimenta outro.' };
   }

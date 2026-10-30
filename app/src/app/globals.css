@@ -96,10 +96,12 @@ a {
   height: 30px;
 }
 
+/* --margem: a margem dos lados, que a barra das ações também usa para ir de lado a lado */
 .contentor {
+  --margem: 20px;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px 64px;
+  padding: 0 var(--margem) 64px;
 }
 
 .contentor--estreito {
@@ -188,6 +190,17 @@ a {
   background: var(--branco);
 }
 
+/* Nos ecrãs muito estreitos, as margens da página e dos cartões comiam quase um terço da largura e cortavam as listas */
+@media (max-width: 359px) {
+  .contentor {
+    --margem: 14px;
+  }
+
+  .grupo {
+    padding-inline: 16px;
+  }
+}
+
 .grupo h2 {
   margin: 0 0 18px;
   font-size: 28px;
@@ -239,6 +252,8 @@ a {
 .campo textarea,
 .campo select {
   width: 100%;
+  /* Todos da mesma altura, a da data (a mais alta), para lado a lado os rótulos ficarem alinhados */
+  min-height: 53px;
   padding: 12px 14px;
   border: 1.5px solid #CFC6B6;
   border-radius: 12px;
@@ -251,6 +266,11 @@ a {
 .campo textarea {
   min-height: 120px;
   resize: vertical;
+}
+
+/* A seta da lista já traz espaço à volta: à direita, menos margem, para o texto escolhido caber nos ecrãs estreitos */
+.campo select {
+  padding-right: 10px;
 }
 
 .campo input:focus,
@@ -411,8 +431,8 @@ a {
 .barra-acoes {
   position: sticky;
   bottom: 0;
-  margin: 24px -20px 0;
-  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  margin: 24px calc(-1 * var(--margem, 20px)) 0;
+  padding: 12px var(--margem, 20px) calc(12px + env(safe-area-inset-bottom));
   background: rgba(247, 242, 234, 0.96);
   border-top: 1px solid var(--borda);
 }
@@ -1749,7 +1769,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 6px 10px 14px;
+  padding: 10px 10px 10px 14px;
   border-radius: 14px;
   background: var(--areia);
 }
@@ -1764,20 +1784,44 @@ a {
   color: var(--grafite);
 }
 
+/* "Já está marcado" não encolhe: é o dia e a hora, à esquerda, que passam a duas linhas se faltar espaço */
 .lista-horarios .botao {
+  flex: none;
   min-height: 36px;
 }
 
+/* Campos lado a lado enquanto couberem, cada um com a largura de que precisa: a data com «dd/mm/aaaa» e o calendário,
+   a hora mais estreita, a lista com a opção mais comprida. O que não cabe passa para a linha de baixo e estica. No
+   telemóvel, o botão sozinho na linha fica da largura toda; no computador, fica do tamanho do texto. */
 .formulario-linha {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 14px;
   margin-top: 20px;
 }
 
+.formulario-linha > .campo {
+  flex: 1 1 160px;
+}
+
+.formulario-linha > .campo:has(input[type='time']) {
+  flex-basis: 110px;
+}
+
+.formulario-linha > .campo:has(select) {
+  flex-basis: 180px;
+}
+
 .formulario-linha .botao {
+  flex: 1 0 auto;
   min-height: 48px;
+}
+
+@media (min-width: 640px) {
+  .formulario-linha .botao {
+    flex-grow: 0;
+  }
 }
 
 .nota-app {

@@ -72,7 +72,10 @@ export async function POST(pedido) {
   if (fotografia || logotipo || galeria.length) {
     const imagens = {};
     if (fotografia) imagens.fotografia = await guardarFotografia(cliente.slug, fotografia);
-    if (logotipo) imagens.logotipo = await guardarFotografia(cliente.slug, logotipo);
+    if (logotipo) {
+      imagens.logotipo = await guardarFotografia(cliente.slug, logotipo);
+      imagens.logotipoTom = logotipo.tom;
+    }
     if (galeria.length) imagens.galeria = [];
     for (const foto of galeria) imagens.galeria.push(await guardarFotografia(cliente.slug, foto));
     atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...imagens } });

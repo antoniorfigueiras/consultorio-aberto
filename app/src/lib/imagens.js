@@ -23,12 +23,12 @@ export async function juntarImagem(cliente, tipo, ficheiro, membro = '') {
   if (lida.erro) return { erro: lida.erro };
   const nome = await guardarFotografia(cliente.slug, lida);
   if (tipo === 'equipa') return { cliente: guardar(cliente, { equipa: equipa.map((pessoa) => (pessoa.id === membro ? { ...pessoa, fotografia: nome } : pessoa)) }) };
-  return { cliente: guardar(cliente, tipo === 'logotipo' ? { logotipo: nome } : { galeria: [...galeria, nome] }) };
+  return { cliente: guardar(cliente, tipo === 'logotipo' ? { logotipo: nome, logotipoTom: lida.tom } : { galeria: [...galeria, nome] }) };
 }
 
 // Tira o logótipo, ou uma das fotografias do consultório (pelo nome do ficheiro)
 export function tirarImagem(cliente, tipo, nome) {
-  if (tipo === 'logotipo') return guardar(cliente, { logotipo: '' });
+  if (tipo === 'logotipo') return guardar(cliente, { logotipo: '', logotipoTom: '' });
   if (tipo === 'equipa') return guardar(cliente, { equipa: (cliente.dados.equipa ?? []).map((pessoa) => (pessoa.fotografia === nome ? { ...pessoa, fotografia: '' } : pessoa)) });
   return guardar(cliente, { galeria: (cliente.dados.galeria ?? []).filter((outra) => outra !== nome) });
 }

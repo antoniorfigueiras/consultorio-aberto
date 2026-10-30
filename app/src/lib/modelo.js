@@ -108,11 +108,69 @@ const corpoHtml = (corpo) =>
     })
     .join('\n        ');
 
+// O pedido de marcação em 3 toques (pedidoGuiado, em campos.js): antes de abrir o WhatsApp, o site pergunta a quem marca
+// se é a primeira consulta, com quem (numa clínica), para quem é, onde e a que horas dá jeito, e escreve a mensagem.
+// As escolhas e as frases vão no HTML; o site.js junta-as no telemóvel de quem marca, e nada passa pelo site.
+const PARA_QUEM_DO_PEDIDO = {
+  Adultos: ['Para mim', 'para mim'],
+  Crianças: ['Para uma criança', 'para uma criança'],
+  Adolescentes: ['Para um adolescente', 'para um adolescente'],
+  Casais: ['Para o casal', 'para o casal'],
+  Famílias: ['Para a família', 'para a família'],
+  Idosos: ['Para uma pessoa mais velha', 'para uma pessoa mais velha'],
+};
+
+const HORAS_DO_PEDIDO = [
+  ['De manhã', 'Dá-me mais jeito de manhã.'],
+  ['À tarde', 'Dá-me mais jeito à tarde.'],
+  ['Ao fim do dia', 'Dá-me mais jeito ao fim do dia.'],
+  ['Tanto faz', 'Qualquer hora me dá jeito.'],
+];
+
+const FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+// Uma pergunta com uma resposta por toque; com menos de duas respostas, não se pergunta
+const perguntaDoPedido = (nome, legenda, opcoes) =>
+  opcoes.length < 2
+    ? ''
+    : `
+    <fieldset class="pedido__pergunta">
+      <legend>${legenda}</legend>
+      <div class="pedido__opcoes">${opcoes
+        .map(([texto, frase]) => `<label class="pedido__opcao"><input type="radio" name="${nome}" data-frase="${escapar(frase)}"><span>${escapar(texto)}</span></label>`)
+        .join('')}</div>
+    </fieldset>`;
+
+function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico }) {
+  const presencial = !online || Boolean(dados.morada?.trim() || dados.cidade?.trim());
+  const perguntas = [
+    perguntaDoPedido('primeira', 'É a primeira consulta?', [
+      ['Sim, é a primeira', 'uma primeira consulta'],
+      ['Já tive consultas', `uma nova consulta (já tive consultas ${clinica ? 'convosco' : 'consigo'})`],
+    ]),
+    clinica && equipa.length > 1 ? perguntaDoPedido('com', 'Com quem?', [...equipa.map((membro) => [membro.nome, `com ${membro.nome}`]), ['Tanto faz', '']]) : '',
+    perguntaDoPedido('para', 'Para quem é?', (dados.paraQuem ?? []).filter((grupo) => PARA_QUEM_DO_PEDIDO[grupo]).map((grupo) => PARA_QUEM_DO_PEDIDO[grupo])),
+    presencial && online ? perguntaDoPedido('onde', 'Onde?', [['No consultório', 'no consultório'], ['Online', 'online']]) : '',
+    perguntaDoPedido('horas', 'Que horas lhe dão mais jeito?', HORAS_DO_PEDIDO),
+  ].join('');
+  return `<dialog class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <form class="pedido__caixa" data-whatsapp="${numeroInternacional(whatsapp)}" data-ola="Olá! Gostava de marcar">
+    <div class="pedido__topo">
+      <h2 id="t-pedido">Marcar consulta</h2>
+      <button class="pedido__fechar" type="button" data-fechar aria-label="Fechar">${FECHAR}</button>
+    </div>
+    <p class="pedido__intro">Escolha com uns toques e o WhatsApp abre com a mensagem pronta a enviar.</p>${perguntas}
+    <button class="botao botao--acento pedido__enviar" type="submit">Abrir o WhatsApp com a mensagem</button>
+    <a class="pedido__escrever" href="${escapar(linkGenerico)}" data-contacto="whatsapp">Prefiro escrever a mensagem</a>
+  </form>
+</dialog>`;
+}
+
 // O script de cada página (modelos/site/site.js), com a configuração dentro.
-// Só vai quando faz falta: com estatísticas, ou com um aviso ou horários para esconder quando passarem.
-// (Na pré-visualização do assistente, o quadro nem deixa correr scripts.)
-function scriptHtml({ urlEstatisticas = '', site = '', texto = '', comDatas = false }) {
-  if (!urlEstatisticas && !comDatas) return '';
+// Só vai quando faz falta: com estatísticas, com um aviso ou horários para esconder quando passarem, ou com o pedido
+// de marcação. Na pré-visualização do /comecar (semScripts), não vai: o quadro nem deixa correr scripts.
+function scriptHtml({ urlEstatisticas = '', site = '', texto = '', comDatas = false, comPedido = false, semScripts = false }) {
+  if (semScripts || (!urlEstatisticas && !comDatas && !comPedido)) return '';
   const config = JSON.stringify({ estatisticas: urlEstatisticas, site, texto }).replace(/</g, '\\u003c');
   return `<script>\n${ler('site/site.js').replace('/*CONFIG*/ null', config)}</script>`;
 }
@@ -166,9 +224,11 @@ function valoresDoSite(cliente, ligacoes) {
         envio: 'envio-lhe',
       };
 
-  // O logótipo, se houver, fica no lugar do nome no cabeçalho
+  // O logótipo, se houver, fica no lugar do nome no cabeçalho. Com o tom dele, o CSS põe-no numa placa quando o fundo do
+  // estilo é do mesmo tom (lib/aspeto.js, tomDoLogotipo).
+  const atributoDoTom = ['escuro', 'claro'].includes(dados.logotipoTom) ? ` data-tom="${dados.logotipoTom}"` : '';
   const marcaHtml = dados.logotipo
-    ? `<img class="topo__logotipo" src="${srcDe(dados.logotipo)}" alt="${escapar(dados.nome)}" height="48">`
+    ? `<img class="topo__logotipo" src="${srcDe(dados.logotipo)}" alt="${escapar(dados.nome)}" height="48"${atributoDoTom}>`
     : `<span class="topo__nome-principal">${escapar(dados.nome)}</span>\n      <span class="topo__titulo">${escapar(dados.titulo)}</span>`;
 
   // As fotografias do consultório (até 4). No estilo "Fotografia", a primeira fica em grande por trás da abertura.
@@ -436,9 +496,17 @@ function valoresDoSite(cliente, ligacoes) {
       : {}),
   }).replace(/</g, '\\u003c');
 
+  // O pedido de marcação em 3 toques: só quando o botão principal abre o WhatsApp (com vagas e sem agenda online), e se
+  // o profissional não o desligou
+  const pedidoHtml =
+    principal.contacto === 'whatsapp' && dados.pedidoGuiado !== 'nao' && numeroInternacional(whatsapp)
+      ? pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico: whatsappLink })
+      : '';
+
   const valores = {
     ...dados,
     ...ligacoes,
+    pedidoHtml,
     ordem: profissao.ordem,
     // O aspeto (lib/aspeto.js): a cor escolhida, ou a da profissão
     estilo: aspeto.estilo,
@@ -495,7 +563,7 @@ function valoresDoSite(cliente, ligacoes) {
     jsonLd,
     partilhaHtml,
   };
-  return { dados, valores, textos, comDatas: Boolean(aviso) || horarios.length > 0 };
+  return { dados, valores, textos, comDatas: Boolean(aviso) || horarios.length > 0, comPedido: Boolean(pedidoHtml) };
 }
 
 // Numa clínica, o aviso de privacidade do site fala no plural
@@ -508,18 +576,19 @@ const PLURAL_DA_PRIVACIDADE = [
 
 // As páginas principais do site de um cliente: a inicial e o aviso de privacidade
 export function paginasCliente(cliente, ligacoes) {
-  const { valores, comDatas } = valoresDoSite(cliente, ligacoes);
+  const { valores, comDatas, comPedido } = valoresDoSite(cliente, ligacoes);
   let privacidade = preencher(ler('site/privacidade.html'), valores, 'modelos/site/privacidade.html');
   if (cliente.dados.tipo === 'clinica') for (const [singular, plural] of PLURAL_DA_PRIVACIDADE) privacidade = privacidade.replace(singular, plural);
+  const script = scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, comDatas, comPedido, semScripts: ligacoes.semScripts });
   return {
-    index: preencher(ler('site/index.html'), { ...valores, scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, comDatas }) }, 'modelos/site/index.html'),
+    index: preencher(ler('site/index.html'), { ...valores, scriptHtml: script }, 'modelos/site/index.html'),
     privacidade,
   };
 }
 
 // A página de um texto (artigo), ou null se não existir. As ligacoes são as de uma página dentro da pasta textos/.
 export function paginaTexto(cliente, slug, ligacoes) {
-  const { dados, valores, textos, comDatas } = valoresDoSite(cliente, ligacoes);
+  const { dados, valores, textos, comDatas, comPedido } = valoresDoSite(cliente, ligacoes);
   const texto = textos.find((candidato) => candidato.slug === slug);
   if (!texto) return null;
 
@@ -546,7 +615,7 @@ export function paginaTexto(cliente, slug, ligacoes) {
       textoCorpoHtml: corpoHtml(texto.corpo),
       textoPartilhaHtml: url ? `<meta property="og:url" content="${escapar(url)}">\n<link rel="canonical" href="${escapar(url)}">` : '',
       textoJsonLd: jsonLd,
-      scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, texto: texto.slug, comDatas }),
+      scriptHtml: scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, texto: texto.slug, comDatas, comPedido, semScripts: ligacoes.semScripts }),
     },
     'modelos/site/texto.html',
   );

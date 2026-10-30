@@ -1,12 +1,20 @@
+'use client';
+
+import { useState } from 'react';
 import { CAMPOS } from '@/lib/campos';
 
 // Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã
 export default function Campo({ nome, valorInicial = '', erro }) {
   const campo = CAMPOS[nome];
+  // Nas listas com descrição (o estilo e a letra), cada opção diz só o nome, que cabe no telemóvel, e a descrição da
+  // escolhida aparece por baixo
+  const [escolhida, setEscolhida] = useState(valorInicial || campo.opcoes?.[0].valor);
+  const descricaoEscolhida = campo.opcoes?.find((opcao) => opcao.valor === escolhida)?.descricao;
   const id = `campo-${nome}`;
   const idAjuda = `${id}-ajuda`;
   const idErro = `${id}-erro`;
-  const descricao = [campo.ajuda && idAjuda, erro && idErro].filter(Boolean).join(' ') || undefined;
+  const idDescricao = `${id}-descricao`;
+  const descricao = [campo.ajuda && idAjuda, descricaoEscolhida && idDescricao, erro && idErro].filter(Boolean).join(' ') || undefined;
   const comum = {
     id,
     name: nome,
@@ -58,7 +66,7 @@ export default function Campo({ nome, valorInicial = '', erro }) {
       </label>
       {ajuda}
       {campo.opcoes ? (
-        <select {...comum} defaultValue={valorInicial || campo.opcoes[0].valor}>
+        <select {...comum} defaultValue={valorInicial || campo.opcoes[0].valor} onChange={(evento) => setEscolhida(evento.target.value)}>
           {campo.opcoes.map((opcao) => (
             <option key={opcao.valor} value={opcao.valor}>
               {opcao.nome}
@@ -69,6 +77,11 @@ export default function Campo({ nome, valorInicial = '', erro }) {
         <textarea {...comum} rows={campo.paragrafos ? 8 : 4} />
       ) : (
         <input {...comum} type={campo.tipo ?? 'text'} autoComplete={campo.autocomplete} />
+      )}
+      {descricaoEscolhida && (
+        <p className="campo__ajuda" id={idDescricao} aria-live="polite">
+          {descricaoEscolhida}
+        </p>
       )}
       {mensagemErro}
     </div>

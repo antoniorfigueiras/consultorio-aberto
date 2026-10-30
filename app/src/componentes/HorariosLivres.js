@@ -46,8 +46,8 @@ export default function HorariosLivres({ inicial, opcoesOnde, semVagas, publicad
     <section className="grupo" aria-labelledby="t-horarios">
       <h2 id="t-horarios">Horários livres</h2>
       <p className="campo__ajuda">
-        Mostra no site as horas que tens livres. O paciente toca numa e pede-a por WhatsApp, com a mensagem já escrita. As horas que já passaram saem
-        sozinhas.
+        Mostra no site as horas que tens livres. O paciente toca numa e pede-a por WhatsApp, com a mensagem já escrita. Quando a marcares, carrega em «Já
+        está marcado» e ela sai do site, para mais ninguém a pedir. As horas que já passaram saem sozinhas.
       </p>
       {semVagas && <p className="nota-app">Estás sem vagas: enquanto for assim, os horários livres não aparecem no site.</p>}
 
@@ -63,12 +63,17 @@ export default function HorariosLivres({ inicial, opcoesOnde, semVagas, publicad
               </span>
               <button
                 type="button"
-                className="botao botao--texto"
+                className="botao botao--contorno botao--pequeno"
                 disabled={ocupado}
-                aria-label={`Tirar o horário de ${porExtenso(horario)}`}
-                onClick={() => guardar(futuros.filter((outro) => outro !== horario), 'Horário tirado.')}
+                aria-label={`Já está marcado: tirar do site o horário de ${porExtenso(horario)}`}
+                onClick={() =>
+                  guardar(
+                    futuros.filter((outro) => outro !== horario),
+                    `${porExtenso(horario)}: saiu do site. Se desmarcarem, volta a juntá-lo.`,
+                  )
+                }
               >
-                Tirar
+                Já está marcado
               </button>
             </li>
           ))}

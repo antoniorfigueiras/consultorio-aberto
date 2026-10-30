@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --no-warnings testes/correr.cjs",
-    "test:larguras": "node --no-warnings testes/larguras.cjs"
+    "test:larguras": "node --no-warnings testes/larguras.cjs",
+    "test:contraste": "node --no-warnings testes/contraste.cjs"
   },
   "dependencies": {
     "next": "^16.4.3",
