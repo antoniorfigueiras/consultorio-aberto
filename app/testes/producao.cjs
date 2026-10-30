@@ -137,7 +137,7 @@ executar(async () => {
     verificar('cartaz da Sara mostra o endereço público', (await cartaz(sara)).includes(`consultorioaberto.test/${sara.slug}`) && !(await cartaz(sara)).includes('/sites/'));
 
     // ---------- O painel mostra o botão e o estado das cópias ----------
-    let painel = await texto('/painel', admin);
+    let painel = await texto('/painel/definicoes', admin);
     verificar('painel tem "Voltar a publicar todos os sites"', painel.includes('Voltar a publicar todos os sites'));
     verificar('painel avisa que ainda não há cópias', painel.includes('Ainda não há cópias de segurança'));
 
@@ -157,7 +157,7 @@ executar(async () => {
     verificar('a base de dados copiada tem os clientes', copiaBd.prepare('SELECT COUNT(*) AS n FROM clientes').get().n === total);
     copiaBd.close();
     verificar('e as fotografias', fs.readdirSync(path.join(app.copias, pastas[0], 'fotografias')).length === fotografias);
-    painel = await texto('/painel', admin);
+    painel = await texto('/painel/definicoes', admin);
     verificar('o painel mostra a última cópia', painel.includes('A última cópia de segurança foi há menos de uma hora.'));
 
     for (let i = 0; i < 3; i++) {
@@ -213,7 +213,7 @@ executar(async () => {
   app = await arrancarApp({ pasta: app.pasta, env: { URL_PUBLICO: PUBLICO, CONSULTORIO_DADOS: restaurados } });
   try {
     const admin = await entrarNoPainel();
-    const painel = await texto('/painel', admin);
+    const painel = await texto('/painel/clientes', admin);
     verificar('a app arranca com a cópia restaurada', ['Joana Silva', 'Rui Costa', 'Sara Lopes'].every((nome) => painel.includes(nome)));
     const r = await obter('/api/publicar-todos', { method: 'POST', ...json({}, admin) });
     verificar('e volta a publicar tudo a partir dela, com a fotografia', (await r.json()).publicados === 2 && fs.readdirSync(path.join(app.dominios, 'joana.test')).some((f) => f.endsWith('.jpg')) && fs.existsSync(publicarAntes));

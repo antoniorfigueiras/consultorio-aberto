@@ -62,7 +62,7 @@ executar(async () => {
     await pagar(eva, { dia: diaLisboa(0), tipo: 'anuidade', valor: '99' });
 
     // ---------- O painel ----------
-    let pagina = await texto('/painel', admin);
+    let pagina = await texto('/painel/clientes', admin);
     verificar('o painel resume as renovações e os atrasos', pagina.includes('1 renovação nos próximos 30 dias e 1 pagamento em atraso.'));
     verificar('cada cliente publicado mostra o pagamento', pagina.includes('Pago até') && pagina.includes('Renova a') && pagina.includes('Em atraso desde'));
     pagina = await texto(`/painel/${ana.id}`, admin);

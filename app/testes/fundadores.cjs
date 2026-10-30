@@ -42,7 +42,7 @@ executar(async () => {
     let html = await texto(`/painel/${carla.id}`, admin);
     verificar('o painel mostra que aparece na página principal', html.includes('Aparece na página principal desde'));
     verificar('o novo pagamento já vem com o preço combinado', /id="pagamento-valor"[^>]*value="99"/.test(html));
-    html = await texto('/painel/', admin);
+    html = await texto('/painel/clientes', admin);
     verificar('a lista marca o fundador', /Carla Fundadora<\/span><span class="cartao-cliente__fundador">Fundador<\/span>/.test(html));
 
     // ---------- Página principal ----------

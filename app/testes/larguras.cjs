@@ -1,6 +1,7 @@
 // npm run test:larguras: abre cada página em 10 larguras (do telemóvel ao computador) num browser sem janela
-// e diz se alguma fica mais larga do que o ecrã, e porquê, e se algum texto fica cortado: a opção escolhida de uma
-// lista, uma data ou uma hora, ou um botão partido em duas linhas. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>).
+// e diz se alguma fica mais larga do que o ecrã, e porquê, e se algum texto fica cortado ou fora do sítio: a opção
+// escolhida de uma lista, uma data ou uma hora, um botão partido em duas linhas, um campo sem o estilo dos outros, ou um
+// texto a sair da caixa onde está. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>).
 //
 //   npm run test:larguras                       usa a última compilação de npm test (corre antes npm test, ou npm test -- pwa)
 //   npm run test:larguras -- --capturas <pasta>  guarda também capturas de página inteira (375, 768 e 1280 px)
@@ -81,6 +82,10 @@ const CORTADOS = `(() => {
     const falta = Math.max(...exemplos.map((exemplo) => larguraDoTexto(campo, exemplo))) + 24 - espaco(campo);
     if (falta > 1) cortados.push(nome(campo) + ' (faltam ' + Math.ceil(falta) + ' px)');
   }
+  // Os campos de escrever com o estilo dos outros: um type que o CSS não conhece (como type="nif") deixava-o fininho
+  for (const campo of document.querySelectorAll('.campo input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"])')) {
+    if (visivel(campo) && campo.getBoundingClientRect().height < 44) cortados.push(nome(campo) + ' (sem o estilo dos campos: ' + Math.round(campo.getBoundingClientRect().height) + ' px de altura)');
+  }
   // A largura da linha onde o botão está: o conteúdo do primeiro bloco por fora dele
   const larguraDaLinha = (elemento) => {
     for (let pai = elemento.parentElement; pai; pai = pai.parentElement) {
@@ -103,6 +108,14 @@ const CORTADOS = `(() => {
     if (estiloAntes === null) botao.removeAttribute('style');
     else botao.setAttribute('style', estiloAntes);
     if (inteiro <= larguraDaLinha(botao) + 0.5) cortados.push(nome(botao) + ' «' + botao.textContent.trim().replace(/\\s+/g, ' ').slice(0, 40) + '» em ' + linhas + ' linhas');
+  }
+  // O texto que sai da caixa onde está, sem a página ficar mais larga (por exemplo, um número maior do que o cartão)
+  for (const caixa of document.querySelectorAll('body *')) {
+    const estilo = getComputedStyle(caixa);
+    if (estilo.overflowX !== 'visible' || estilo.display.startsWith('inline') || estilo.display === 'contents' || caixa.closest('svg, pre, table') || !visivel(caixa)) continue;
+    if (![...caixa.childNodes].some((no) => no.nodeType === 3 && no.textContent.trim())) continue;
+    const sobra = caixa.scrollWidth - caixa.clientWidth;
+    if (sobra > 1) cortados.push(nome(caixa) + ' «' + caixa.textContent.trim().replace(/\\s+/g, ' ').slice(0, 40) + '» sai ' + sobra + ' px da caixa');
   }
   medidor.remove();
   return cortados;
@@ -154,6 +167,8 @@ async function prepararDados(app) {
   for (let n = 0; n < 30; n++) inserir.run(maria.id, diaLisboa(-n), 'visita', 4 + ((n * 7) % 11));
   for (const [tipo, total] of [['whatsapp', 9], ['marcacao', 5], ['de:google', 120], ['de:diretorio', 22]]) inserir.run(maria.id, diaLisboa(0), tipo, total);
   await obter(`/api/clientes/${maria.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(-350), tipo: 'entrada', valor: '149', nota: 'MB Way, fatura FT 2026/14' }, admin) });
+  // Um valor grande desde a abertura, para os números do Início do painel ocuparem o cartão todo
+  await obter(`/api/clientes/${maria.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(-5), tipo: 'anuidade', valor: '11234' }, admin) });
   await publicar(admin, maria.id);
   // O Google Maps na vez do cliente (os passos e os dados para copiar, na app) e a fundadora na página principal
   await obter(`/api/clientes/${maria.id}/google`, { method: 'PUT', ...json({ estado: 'cliente', ligacao: '' }, admin) });
@@ -178,7 +193,8 @@ executar(async () => {
     process.exitCode = 1;
     return;
   }
-  let app = await arrancarApp();
+  // Aberto há 60 dias, para o Início do painel mostrar os números da faturação (sem a data, só mostra um aviso)
+  let app = await arrancarApp({ env: { CONSULTORIO_DATA_DO_LANCAMENTO: diaLisboa(-60) } });
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-navegador-'));
   let navegador;
   try {
@@ -187,7 +203,7 @@ executar(async () => {
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
       '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
-      `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',
+      '/painel/clientes', '/painel/metas', '/painel/definicoes', `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',
       '/guias/quanto-cobrar-por-consulta-de-psicologia',
     ];
 
@@ -248,17 +264,20 @@ executar(async () => {
           }
         }
         if (cortados.size) {
-          verificar(`${pagina}${modo}: textos cortados`, false, [...cortados].map(([cortado, larguras]) => `${cortado} a ${[...larguras].join(', ')} px`).join('; '));
+          verificar(`${pagina}${modo}: o que fica cortado ou sem estilo`, false, [...cortados].map(([cortado, larguras]) => `${cortado} a ${[...larguras].join(', ')} px`).join('; '));
         }
         if (cabe && !cortados.size) verificar(`${pagina}${modo}: cabe no ecrã e nada fica cortado nas ${LARGURAS.length} larguras`, true);
       }
     };
     await verificarPaginas(PAGINAS);
 
-    // Antes de abrir: a página principal com a lista de lançamento, e a calculadora a levar a ela
+    // Antes de abrir: a página principal com a lista de lançamento, a calculadora a levar a ela e o Início do painel
+    // com a lista. A app nova tem outro segredo das sessões: entra-se outra vez no painel.
     await app.parar();
     app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
-    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado', '/comecar'], ' (pré-lançamento)');
+    const [nomeDaSessao, valorDaSessao] = (await entrarNoPainel()).split('=');
+    await pedir('Network.setCookie', { name: nomeDaSessao, value: valorDaSessao, domain: '127.0.0.1', path: '/' });
+    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado', '/comecar', '/painel/'], ' (pré-lançamento)');
   } finally {
     // Fechar pelo protocolo fecha também os processos filhos (matar só o processo deixava-os abertos, a segurar o perfil)
     try {

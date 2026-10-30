@@ -5,7 +5,7 @@ import { DADOS, FOTOGRAFIAS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 9;
+const ESQUEMA = 10;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -104,6 +104,14 @@ function bd() {
       origem TEXT NOT NULL,
       total INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (dia, pagina, origem)
+    );
+    -- As metas de cada mês (AAAA-MM) que marcas no painel (lib/metas.js): um alvo por indicador. Sem linha, vale a
+    -- sugerida pelo plano, se houver.
+    CREATE TABLE IF NOT EXISTS metas (
+      mes TEXT NOT NULL,
+      indicador TEXT NOT NULL,
+      alvo INTEGER NOT NULL,
+      PRIMARY KEY (mes, indicador)
     );
   `);
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
@@ -362,6 +370,13 @@ export const visitasPrincipalDesde = (dia) =>
     .all(dia)
     .map((linha) => ({ pagina: linha.pagina, origem: linha.origem, total: Number(linha.total) }));
 
+// As visitas de cada dia, por página, desde um dia (os gráficos e as metas do painel)
+export const visitasPrincipalPorDia = (dia) =>
+  bd()
+    .prepare('SELECT dia, pagina, SUM(total) AS total FROM visitas_principal WHERE dia >= ? GROUP BY dia, pagina ORDER BY dia')
+    .all(dia)
+    .map((linha) => ({ dia: linha.dia, pagina: linha.pagina, total: Number(linha.total) }));
+
 // ---------- A lista de lançamento (lib/lancamento.js) ----------
 
 const paraInscrito = (linha) =>
@@ -597,6 +612,33 @@ export function pagamentosDesde(dia) {
     .prepare("SELECT COALESCE(SUM(valor_centimos), 0) AS centimos, COUNT(DISTINCT CASE WHEN tipo = 'entrada' THEN cliente_id END) AS clientes FROM pagamentos WHERE dia >= ?")
     .get(String(dia));
   return { centimos: Number(linha.centimos), clientes: Number(linha.clientes) };
+}
+
+// ---------- As metas de cada mês (lib/metas.js) ----------
+
+// Todas as metas marcadas: { 'AAAA-MM': { indicador: alvo } }
+export function metasGuardadas() {
+  const porMes = {};
+  for (const linha of bd().prepare('SELECT mes, indicador, alvo FROM metas').all()) {
+    porMes[linha.mes] = { ...porMes[linha.mes], [linha.indicador]: Number(linha.alvo) };
+  }
+  return porMes;
+}
+
+// Marca as metas de um mês: { indicador: alvo }. Um alvo null apaga a meta (volta a valer a sugerida).
+export function guardarMetasDoMes(mes, alvos) {
+  const ligacao = bd();
+  ligacao.exec('BEGIN');
+  try {
+    for (const [indicador, alvo] of Object.entries(alvos)) {
+      if (alvo === null) ligacao.prepare('DELETE FROM metas WHERE mes = ? AND indicador = ?').run(mes, indicador);
+      else ligacao.prepare('INSERT INTO metas (mes, indicador, alvo) VALUES (?, ?, ?) ON CONFLICT (mes, indicador) DO UPDATE SET alvo = excluded.alvo').run(mes, indicador, alvo);
+    }
+    ligacao.exec('COMMIT');
+  } catch (erro) {
+    ligacao.exec('ROLLBACK');
+    throw erro;
+  }
 }
 
 // ---------- Apagar um cliente ----------

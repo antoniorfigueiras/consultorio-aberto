@@ -58,7 +58,7 @@ executar(async () => {
     verificar('com os dados do primeiro passo e o email a juntar', html.includes(MORADA) && html.includes('Psicólogo') && html.includes('ola@consultorioaberto.pt'));
     verificar('sem a descrição (essa completamos nós)', !html.includes('com a cédula profissional n.º 11111'));
     verificar('e lembra que não se filmam papéis de pacientes', html.includes('Não filmes papéis nem nada de pacientes.'));
-    html = await texto('/painel/?ver=google', admin);
+    html = await texto('/painel/clientes?ver=google', admin);
     verificar('o filtro «Sem Google Maps» mostra quem tem consultório', html.includes('Sem Google Maps (2)') && html.includes('Ana Braga') && !html.includes('>Bruno Online<'));
 
     // ---------- O cliente diz que já fez ----------
@@ -79,7 +79,7 @@ executar(async () => {
     verificar('o cliente é avisado de que já lá está', await esperarPor(() => push.recebidas('/ana').some((n) => n.titulo === 'Já estás no Google Maps')));
     html = await texto('/meu/', sessao);
     verificar('a app mostra a ligação para o perfil', html.includes('href="https://maps.app.goo.gl/exemplo123"') && html.includes('Ver no Google Maps'));
-    verificar('o filtro deixa de o mostrar', (await texto('/painel/?ver=google', admin)).includes('Sem Google Maps (1)'));
+    verificar('o filtro deixa de o mostrar', (await texto('/painel/clientes?ver=google', admin)).includes('Sem Google Maps (1)'));
 
     // ---------- Estatísticas: as visitas que vêm do Maps ----------
     const indice = fs.readFileSync(path.join(app.publicar, ana.slug, 'index.html'), 'utf8');

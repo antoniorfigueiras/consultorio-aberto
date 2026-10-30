@@ -19,7 +19,7 @@ export default function CancelarCliente({ clienteId, nome, slug }) {
       }
       const resultado = await resposta.json();
       if (resultado.ok) {
-        window.location.href = '/painel/';
+        window.location.href = '/painel/clientes';
         return;
       }
       setMensagem(resultado.erro ?? 'Não foi possível apagar.');

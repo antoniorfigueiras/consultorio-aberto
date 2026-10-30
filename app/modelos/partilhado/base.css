@@ -72,6 +72,8 @@ body {
   -webkit-font-smoothing: antialiased;
   /* A Instrument Serif só tem um peso: sem isto, o browser inventava negritos */
   font-synthesis: none;
+  /* Uma palavra que não cabe na linha (um endereço comprido, num telemóvel estreito) parte, em vez de sair da caixa */
+  overflow-wrap: break-word;
 }
 
 img,

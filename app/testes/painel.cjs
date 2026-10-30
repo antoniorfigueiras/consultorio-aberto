@@ -20,26 +20,26 @@ executar(async () => {
     await obter(`/api/clientes/${maria.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(0), tipo: 'entrada', valor: '149' }, admin) });
 
     // ---------- Filtros ----------
-    let html = await texto('/painel/', admin);
+    let html = await texto('/painel/clientes', admin);
     verificar('a lista mostra todos, com os filtros e as contagens', ['Todos (4)', 'Por rever (1)', 'Publicados (2)', 'A cobrar (1)'].every((parte) => html.includes(parte)), html.match(/ficha--pequena[^>]*>[^<]+/g)?.join(' | '));
-    html = await texto('/painel/?ver=por_rever', admin);
+    html = await texto('/painel/clientes?ver=por_rever', admin);
     verificar('por rever: só a Sara', JSON.stringify(nomesNaLista(html)) === '["Sara Rever"]', nomesNaLista(html).join(', '));
-    html = await texto('/painel/?ver=publicados', admin);
+    html = await texto('/painel/clientes?ver=publicados', admin);
     verificar('publicados: a Maria e o Rui', nomesNaLista(html).sort().join(',') === 'Maria Conceição,Rui Porto');
-    html = await texto('/painel/?ver=a_cobrar', admin);
+    html = await texto('/painel/clientes?ver=a_cobrar', admin);
     verificar('a cobrar: o Rui, que não pagou nada', JSON.stringify(nomesNaLista(html)) === '["Rui Porto"]');
     verificar('o filtro escolhido fica marcado', html.includes('aria-current="page">A cobrar (1)'));
 
     // ---------- Pesquisa ----------
-    html = await texto(`/painel/?q=${encodeURIComponent('conceicao')}`, admin);
+    html = await texto(`/painel/clientes?q=${encodeURIComponent('conceicao')}`, admin);
     verificar('pesquisa sem acentos encontra «Conceição»', JSON.stringify(nomesNaLista(html)) === '["Maria Conceição"]');
-    html = await texto('/painel/?q=PORTO', admin);
+    html = await texto('/painel/clientes?q=PORTO', admin);
     verificar('pela cidade, sem maiúsculas', JSON.stringify(nomesNaLista(html)) === '["Rui Porto"]');
-    html = await texto('/painel/?q=934567890', admin);
+    html = await texto('/painel/clientes?q=934567890', admin);
     verificar('pelo telefone', JSON.stringify(nomesNaLista(html)) === '["Rui Porto"]');
-    html = await texto('/painel/?q=maria%40exemplo', admin);
+    html = await texto('/painel/clientes?q=maria%40exemplo', admin);
     verificar('pelo email', JSON.stringify(nomesNaLista(html)) === '["Maria Conceição"]');
-    html = await texto('/painel/?q=ninguem&ver=publicados', admin);
+    html = await texto('/painel/clientes?q=ninguem&ver=publicados', admin);
     verificar('sem resultados, diz e leva de volta', nomesNaLista(html).length === 0 && html.includes('Nenhum cliente encontrado.') && html.includes('name="ver" value="publicados"'));
 
     // ---------- Notas ----------
@@ -51,7 +51,7 @@ executar(async () => {
     verificar('guardar notas', r.status === 200 && (await r.json()).notas === nota);
     html = await texto(`/painel/${rui.id}`, admin);
     verificar('a página do cliente mostra as notas', html.includes(nota));
-    html = await texto(`/painel/?q=${encodeURIComponent('fotografia nova')}`, admin);
+    html = await texto(`/painel/clientes?q=${encodeURIComponent('fotografia nova')}`, admin);
     verificar('a pesquisa encontra pelas notas', JSON.stringify(nomesNaLista(html)) === '["Rui Porto"]');
     verificar('as notas não estão nos dados do site', !JSON.stringify(base.cliente('Rui Porto').dados).includes('fotografia nova'));
     await publicar(admin, rui.id);

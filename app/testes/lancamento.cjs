@@ -116,10 +116,12 @@ executar(async () => {
       'mostra as respostas à pergunta, contadas e sem os emails',
       html.includes('O que lhes tira mais tempo') && html.includes('Faltas e cancelamentos em cima da hora') && html.includes('Lembrar os pacientes'),
     );
-    verificar('a lista de clientes liga à lista de lançamento', (await texto('/painel/', admin)).includes('Lista de lançamento (<!-- -->3<!-- -->)') || (await texto('/painel/', admin)).includes('Lista de lançamento (3)'));
+    // O React separa os textos com <!-- -->: fora, para comparar
+    const inicio = (await texto('/painel/', admin)).replace(/<!-- -->/g, '');
+    verificar('o menu do painel liga à lista de lançamento', inicio.includes('href="/painel/lancamento"'));
     verificar(
-      'e o placar da meta conta os confirmados contra os 180',
-      (await texto('/painel/', admin)).includes('A meta do 1.º ano: 12.000 €') && (await texto('/painel/', admin)).includes('Lista de lançamento: 3 confirmados, de 180 antes de abrir.'),
+      'antes de abrir, o Início conta os confirmados contra os 180, com a etapa seguinte e o gráfico',
+      /class="numero__valor">3 <span class="numero__de">de 180<\/span>/.test(inicio) && inicio.includes('Próxima etapa') && inicio.includes('A caminho dos 180 confirmados'),
     );
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
     const csv = await r.text();
@@ -233,8 +235,11 @@ executar(async () => {
       html.includes('O preço de lançamento é para quem pedir o site até') && html.includes('>Lembrete</h2>') && html.includes('Os últimos dias do preço de lançamento'),
     );
     verificar('os textos sugeridos dizem até quando é o preço', html.includes('se pedires o site até') && html.includes('O preço de lançamento acaba a'));
-    const inicio = await texto('/painel/', admin);
-    verificar('depois de abrir, o placar compara o faturado com o que o plano contava', /Faturado desde a abertura: 0\s€ de 12\s000\s€/u.test(inicio) && inicio.includes('Vais atrás do plano'));
+    const inicio = (await texto('/painel/', admin)).replace(/<!-- -->/g, '');
+    verificar(
+      'depois de abrir, o Início compara o faturado com o que o plano contava',
+      /Faturado desde a abertura<\/p><p class="numero__valor">0\s€ <span class="numero__de">de 12\s000\s€<\/span>/u.test(inicio) && inicio.includes('atrás do plano') && inicio.includes('Faturação do 1.º ano'),
+    );
 
     // Um lembrete não interrompe outro envio a meio
     base.bd.prepare("INSERT INTO envio_lancamento (id, assunto, texto, comecado_em, etapa) VALUES (1, 'Abrimos!', 'Olá', ?, 0)").run(new Date().toISOString());

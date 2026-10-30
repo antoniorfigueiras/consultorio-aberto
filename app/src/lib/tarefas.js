@@ -100,7 +100,7 @@ export async function apagarPedidosParados(hoje = agoraEmLisboa().dia) {
     await notificarAdmin({
       titulo: 'Pedidos antigos apagados',
       texto: `${contar(parados.length, 'pedido sem novidades há mais de um ano foi apagado', 'pedidos sem novidades há mais de um ano foram apagados')}, como diz o aviso de privacidade.`,
-      url: '/painel/',
+      url: '/painel/clientes',
       tag: 'pedidos-parados',
     });
   }

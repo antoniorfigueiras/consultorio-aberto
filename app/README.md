@@ -23,7 +23,7 @@ Abre http://localhost:3000.
 | `/#experimenta` | Na página principal, "Experimenta aqui": escreve-se o nome, escolhe-se o estilo e a cor e vê-se o site a sério num telemóvel (`lib/experimenta.js` e `modelos/principal/experimenta.js`). "Continuar o meu site" leva ao `/comecar` com isso já respondido |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado (no telemóvel, numa janela por cima das perguntas). O site muda sem recarregar e o que mudou brilha um instante; no modo "Computador", vê-se como num ecrã grande |
 | `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
-| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. Em `/painel/origens`, de onde vêm os psicólogos, e em `/painel/lancamento`, a lista de lançamento (ver abaixo) |
+| `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. O menu leva a cada parte (ver "O painel", abaixo): o Início, os clientes (`/painel/clientes`), as metas (`/painel/metas`), a lista de lançamento (`/painel/lancamento`), de onde vêm os psicólogos (`/painel/origens`) e as definições (`/painel/definicoes`) |
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
 | `/<endereço>/` | O site de um cliente sem domínio próprio, por exemplo `consultorioaberto.pt/joana-silva/`. Os endereços antigos, `/sites/<endereço>/`, levam para aqui. Os endereços das páginas da app estão reservados (`src/lib/enderecos.js`) |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
@@ -61,6 +61,16 @@ Na app, o psicólogo pode ativar as notificações (precisam das mesmas chaves V
 O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js` e `src/lib/tarefas.js`), só com o `URL_PUBLICO` definido. A tabela `tarefas` da base de dados garante que cada resumo só sai uma vez.
 
 As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses e os pedidos que estão por rever há mais de um ano sem mudanças e sem pagamentos, com a fotografia (o aviso de privacidade promete-o). Quando apagam algum pedido, recebes uma notificação.
+
+## O painel: Início, metas e clientes
+
+- **Início** (`/painel/`). Em cima, o que pede uma ação tua (pedidos por rever, clientes a cobrar, perfis do Google Maps por fazer, a cópia de segurança atrasada), cada um a levar à lista de clientes já filtrada. Depois, conforme a fase (`src/lib/painel.js`):
+  - **Antes de abrir**, a lista de lançamento: os confirmados face aos 180, a etapa seguinte e o ritmo para lá chegar, os últimos 7 dias, as visitas e quantas confirmaram, o gráfico do caminho até aos 180 face ao plano, as semanas e de onde vêm.
+  - **Depois de abrir**, o faturado e os clientes face ao que o plano contava a esta altura, os pedidos do mês, o que há por receber (em atraso, a renovar e sem a entrada), o gráfico da faturação do 1.º ano face ao plano, os pedidos por semana e o funil dos últimos 30 dias (visitas, `/comecar`, pedidos, pagamentos).
+  
+  O plano (a meta dos 12.000 €, as etapas da lista e o ritmo depois de abrir) está em `src/lib/meta.js`, com as contas em `pesquisa/07-crescimento-e-numeros.md`. Os gráficos (`componentes/GraficoTendencia.js` e `GraficoColunas.js`) leem-se com o rato, ao tocar e com as setas do teclado, e cada um tem os números numa tabela.
+- **Metas** (`/painel/metas`). As de cada mês: confirmados na lista, visitas, pedidos, clientes novos e faturação (`src/lib/metas.js`). Cada uma mede-se sozinha e diz se vai no ritmo, ao ritmo de agora onde chega no fim do mês e quanto falta por dia. Marcas as deste mês e dos dois seguintes; em branco, vale a sugerida pelo plano, e 0 tira a meta. Os meses anteriores ficam numa tabela, com as cumpridas e as falhadas.
+- **Clientes** (`/painel/clientes`): a pesquisa, os filtros e a lista, como antes. **Definições** (`/painel/definicoes`): o painel no telemóvel e as notificações, publicar todos os sites outra vez e as cópias de segurança.
 
 ## Pagamentos e cancelamentos (painel)
 

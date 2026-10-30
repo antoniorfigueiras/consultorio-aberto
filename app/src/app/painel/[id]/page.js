@@ -6,6 +6,7 @@ import ConvitesCliente from '@/componentes/ConvitesCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
 import FundadorCliente from '@/componentes/FundadorCliente';
+import MenuPainel from '@/componentes/MenuPainel';
 import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
@@ -52,8 +53,9 @@ export default async function PaginaCliente({ params }) {
       <Cabecalho ligacao="/painel/">
         <BotaoSair />
       </Cabecalho>
+      <MenuPainel atual="clientes" />
       <main className="contentor contentor--estreito">
-        <a className="voltar" href="/painel/">
+        <a className="voltar" href="/painel/clientes">
           ← Clientes
         </a>
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>

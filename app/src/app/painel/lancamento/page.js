@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import EnvioLancamento from '@/componentes/EnvioLancamento';
+import MenuPainel from '@/componentes/MenuPainel';
 import { contarPorAvisar, envioLancamento, listaDeLancamento, respostasDaLista } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { emailConfigurado } from '@/lib/email';
@@ -56,10 +57,8 @@ export default async function Lancamento() {
       <Cabecalho ligacao="/painel/">
         <BotaoSair />
       </Cabecalho>
+      <MenuPainel atual="lancamento" />
       <main className="contentor contentor--estreito">
-        <a className="voltar" href="/painel/">
-          ← Clientes
-        </a>
         <h1 className="titulo-pagina">Lista de lançamento</h1>
         <p className="intro">
           {contar(confirmados.length, 'pessoa confirmada', 'pessoas confirmadas')}, {contar(lista.length - confirmados.length, 'por confirmar', 'por confirmar')}.

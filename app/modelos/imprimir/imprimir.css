@@ -156,9 +156,10 @@ body.peca {
 }
 
 /* Espaço para escrever à mão */
+/* A linha para escrever à mão: 7 cm no papel; num ecrã estreito, nunca maior do que a linha onde está */
 .linha {
   display: inline-block;
-  min-width: 70mm;
+  min-width: min(70mm, 100%);
   border-bottom: 0.3mm solid var(--tinta);
   vertical-align: baseline;
 }

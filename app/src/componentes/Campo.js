@@ -3,6 +3,13 @@
 import { useState } from 'react';
 import { CAMPOS } from '@/lib/campos';
 
+// Os tipos que só servem para validar (o NIF e o domínio) não existem no HTML: no browser são texto, com o teclado certo.
+// Como type="nif", o campo ficava sem o estilo dos outros (o CSS escolhe-os pelo type).
+const ATRIBUTOS_DO_TIPO = {
+  nif: { type: 'text', inputMode: 'numeric' },
+  dominio: { type: 'text', inputMode: 'url', autoCapitalize: 'none', spellCheck: false },
+};
+
 // Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã
 export default function Campo({ nome, valorInicial = '', erro }) {
   const campo = CAMPOS[nome];
@@ -76,7 +83,7 @@ export default function Campo({ nome, valorInicial = '', erro }) {
       ) : multilinha ? (
         <textarea {...comum} rows={campo.paragrafos ? 8 : 4} />
       ) : (
-        <input {...comum} type={campo.tipo ?? 'text'} autoComplete={campo.autocomplete} />
+        <input {...comum} {...(ATRIBUTOS_DO_TIPO[campo.tipo] ?? { type: campo.tipo ?? 'text' })} autoComplete={campo.autocomplete} />
       )}
       {descricaoEscolhida && (
         <p className="campo__ajuda" id={idDescricao} aria-live="polite">

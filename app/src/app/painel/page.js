@@ -1,190 +1,304 @@
 import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
-import NotificacoesNoTelemovel from '@/componentes/NotificacoesNoTelemovel';
-import PublicarTodos from '@/componentes/PublicarTodos';
-import { lerDeTodos, listaDeLancamento, listarClientes, notasPorCliente, pagamentosDesde, pagamentosPorCliente } from '@/lib/bd';
+import Funil from '@/componentes/Funil';
+import GraficoColunas from '@/componentes/GraficoColunas';
+import GraficoTendencia from '@/componentes/GraficoTendencia';
+import MenuPainel from '@/componentes/MenuPainel';
+import MetasDoMes from '@/componentes/MetasDoMes';
+import NumeroDoPainel from '@/componentes/NumeroDoPainel';
+import Partes from '@/componentes/Partes';
+import { lerDeTodos, listarClientes, pagamentosPorCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
-import { agoraEmLisboa } from '@/lib/disponibilidade';
-import { estadoGoogle, temConsultorio } from '@/lib/google';
+import { agoraEmLisboa, comMaiuscula, diaPorExtenso, somarDias } from '@/lib/disponibilidade';
 import { dataDoLancamento, preLancamento } from '@/lib/lancamento';
-import { placarDaMeta } from '@/lib/meta';
-import { dataPorExtenso, profissoes } from '@/lib/modelo';
-import { chavePublica } from '@/lib/notificacoes';
+import { LANCAMENTO_PREVISTO, META, euros } from '@/lib/meta';
+import { mesDe, metasDoMes, nomeDoMes } from '@/lib/metas';
+import { FILTROS_DE_CLIENTES, numerosDaFaturacao, numerosDaLista } from '@/lib/painel';
 import { estadoDoPagamento } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
 
 export const metadata = { title: 'Painel · Consultório Aberto', robots: { index: false } };
 
-const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
-
-// "12 nov. 2026" (o Intl em português dá "12/11/2026" com o mês curto)
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-const dataCurta = (dia) => `${Number(dia.slice(8))} ${MESES[Number(dia.slice(5, 7)) - 1]} ${dia.slice(0, 4)}`;
+const numero = (valor) => new Intl.NumberFormat('pt-PT', { useGrouping: 'always' }).format(valor);
+const decimal = (valor) => new Intl.NumberFormat('pt-PT', { maximumFractionDigits: valor < 10 ? 1 : 0 }).format(valor);
+const percentagem = (parte, todo) => `${new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 }).format((parte / todo) * 100)} %`;
+const diaCurto = (dia) => `${Number(dia.slice(8))} ${MESES[Number(dia.slice(5, 7)) - 1]}`;
+const diaLongo = (dia) => diaPorExtenso(dia, { day: 'numeric', month: 'long' });
+const contar = (total, um, varios) => `${numero(total)} ${total === 1 ? um : varios}`;
 
-// O pagamento de cada cliente publicado, em poucas palavras, para a lista
-const PAGAMENTO_CURTO = {
-  sem: () => 'Sem pagamentos registados',
-  pago: (estado) => `Pago até ${dataCurta(estado.ate)}`,
-  renova: (estado) => `Renova a ${dataCurta(estado.ate)}`,
-  atraso: (estado) => `Em atraso desde ${dataCurta(estado.ate)}`,
-};
+// Face ao plano: "▲ 12 à frente do plano" ou "▼ 3 804 € atrás do plano", com o tom para a cor
+function faceAoPlano(diferenca, valor) {
+  if (diferenca >= 0) return { detalhe: `▲ ${valor(diferenca)} à frente do plano`, tom: 'bom' };
+  return { detalhe: `▼ ${valor(-diferenca)} atrás do plano`, tom: 'atras' };
+}
 
-const contar = (numero, um, varios) => `${numero} ${numero === 1 ? um : varios}`;
+// Face ao período anterior: "▲ +5 face aos 7 dias anteriores"
+function faceAoAnterior(atual, anterior, periodo) {
+  if (atual === anterior) return { detalhe: `= igual ${periodo}`, tom: 'neutro' };
+  return atual > anterior ? { detalhe: `▲ +${numero(atual - anterior)} face ${periodo}`, tom: 'bom' } : { detalhe: `▼ −${numero(anterior - atual)} face ${periodo}`, tom: 'atras' };
+}
 
-// Sem acentos nem maiúsculas, para a pesquisa: "Conceição" encontra-se com "conceicao"
-const normal = (texto) =>
-  String(texto ?? '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+// As semanas para o gráfico de colunas: "12 confirmados na semana de 2 de novembro (em curso)"
+const semanasParaColunas = (semanas, unidade) =>
+  semanas.map((semana) => ({
+    chave: semana.inicio,
+    nome: `Semana de ${diaLongo(semana.inicio)}${semana.emCurso ? ' (em curso)' : ''}`,
+    valor: contar(semana.total, ...unidade),
+    texto: `na semana de ${diaLongo(semana.inicio)}${semana.emCurso ? ', que ainda vai a meio' : ''}`,
+    total: semana.total,
+    emCurso: semana.emCurso,
+  }));
 
-// Os filtros da lista. "A cobrar": publicados sem pagamentos, a renovar nos próximos 30 dias ou em atraso.
-// "Sem Google Maps": publicados com consultório cujo perfil ainda não está pronto.
-const FILTROS = [
-  { valor: '', nome: 'Todos', passa: () => true },
-  { valor: 'por_rever', nome: 'Por rever', passa: (cliente) => cliente.estado === 'por_rever' },
-  { valor: 'publicados', nome: 'Publicados', passa: (cliente) => cliente.estado === 'publicado' },
-  { valor: 'a_cobrar', nome: 'A cobrar', passa: (_cliente, { pagamento }) => ['sem', 'renova', 'atraso'].includes(pagamento?.estado) },
-  {
-    valor: 'google',
-    nome: 'Sem Google Maps',
-    passa: (cliente, { google }) => cliente.estado === 'publicado' && temConsultorio(cliente) && estadoGoogle(google).estado !== 'feito',
-  },
-];
-
-const comFiltros = (filtros) => {
-  const pesquisa = new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor)).toString();
-  return pesquisa ? `/painel/?${pesquisa}` : '/painel/';
-};
-
-export default async function Painel({ searchParams }) {
-  if (!(await eAdmin())) redirect('/painel/entrar');
-  const { q = '', ver = '' } = await searchParams;
-  const filtro = FILTROS.find((opcao) => opcao.valor === ver) ?? FILTROS[0];
+// O que pede uma ação tua: os mesmos filtros da lista de clientes, com ligação para eles, e as cópias de segurança
+async function paraFazer() {
   const clientes = listarClientes();
-  const lista = profissoes();
-  const porRever = clientes.filter((cliente) => cliente.estado === 'por_rever').length;
   const pagamentos = pagamentosPorCliente();
-  const estados = new Map(clientes.map((cliente) => [cliente.id, estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [])]));
-  const aRenovar = [...estados.values()].filter((estado) => estado?.estado === 'renova').length;
-  const emAtraso = [...estados.values()].filter((estado) => estado?.estado === 'atraso').length;
-  const inscritosConfirmados = listaDeLancamento().filter((inscrito) => inscrito.confirmadoEm).length;
   const google = lerDeTodos('google');
-  const fundadores = lerDeTodos('fundador');
-  const contexto = (cliente) => ({ pagamento: estados.get(cliente.id), google: google.get(cliente.id) });
-  const avisoPagamentos = [aRenovar && `${contar(aRenovar, 'renovação', 'renovações')} nos próximos 30 dias`, emAtraso && `${contar(emAtraso, 'pagamento', 'pagamentos')} em atraso`]
-    .filter(Boolean)
-    .join(' e ');
+  const contexto = (cliente) => ({ pagamento: estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? []), google: google.get(cliente.id) });
+  const quantos = (valor) => clientes.filter((cliente) => FILTROS_DE_CLIENTES.find((filtro) => filtro.valor === valor).passa(cliente, contexto(cliente))).length;
+  const itens = [
+    { total: quantos('por_rever'), texto: ['pedido por rever', 'pedidos por rever'], ligacao: '/painel/clientes?ver=por_rever' },
+    { total: quantos('a_cobrar'), texto: ['cliente a cobrar', 'clientes a cobrar'], ligacao: '/painel/clientes?ver=a_cobrar' },
+    { total: quantos('google'), texto: ['perfil do Google Maps por fazer', 'perfis do Google Maps por fazer'], ligacao: '/painel/clientes?ver=google' },
+  ]
+    .filter((item) => item.total > 0)
+    .map((item) => ({ texto: contar(item.total, ...item.texto), ligacao: item.ligacao }));
   // As cópias de segurança só existem no servidor (URL_PUBLICO definido)
-  const copias = urlPublico() ? estadoDasCopias(await horasDesdeAUltimaCopia()) : null;
-  // A meta do 1.º ano (lib/meta.js): antes de abrir, a lista; depois, o que se faturou desde a abertura
-  const abertura = dataDoLancamento();
-  const placar = placarDaMeta({
-    aberto: !preLancamento(),
-    dataDoLancamento: abertura,
-    confirmados: inscritosConfirmados,
-    ...(abertura ? pagamentosDesde(abertura) : { centimos: 0, clientes: 0 }),
-    hoje: agoraEmLisboa().dia,
-  });
+  const horas = urlPublico() ? await horasDesdeAUltimaCopia() : undefined;
+  if (horas !== undefined && estadoDasCopias(horas).atrasada) {
+    itens.push({ texto: horas === null ? 'Ainda não há cópias de segurança' : 'A cópia de segurança está atrasada', ligacao: '/painel/definicoes' });
+  }
+  return itens;
+}
 
-  // Pesquisa pelo nome, cidade, email, telefone, endereço, domínio ou pelas tuas notas
-  const notas = notasPorCliente();
-  const procura = normal(q).trim();
-  const encontrado = (cliente) =>
-    !procura ||
-    normal([cliente.dados.nome, cliente.dados.cidade, cliente.dados.email, cliente.dados.telefone, cliente.slug, cliente.dados.dominio, notas.get(cliente.id)].join(' ')).includes(procura);
-  const visiveis = clientes.filter((cliente) => filtro.passa(cliente, contexto(cliente)) && encontrado(cliente));
+// Antes de abrir: a lista de lançamento a caminho dos 180
+function AntesDeAbrir({ hoje }) {
+  const lista = numerosDaLista(hoje);
+  const { etapa } = lista;
+  const ritmo = lista.ultimos7 / 7;
+  // Antes de o plano começar (o Instagram, a 28 de novembro), ainda não há "à frente" nem "atrás"
+  const comecou = lista.esperadoHoje > 0;
+  const doPlano = comecou
+    ? faceAoPlano(lista.confirmados - lista.esperadoHoje, numero)
+    : { detalhe: contar(lista.porConfirmar, 'inscrição por confirmar', 'inscrições por confirmar'), tom: 'neutro' };
+  const daEtapa = !etapa.falta
+    ? { detalhe: '✓ Já lá chegaste', tom: 'bom' }
+    : comecou
+      ? { detalhe: `${ritmo >= etapa.porDia ? '▲' : '▼'} Faltam ${numero(etapa.falta)}: ~${decimal(etapa.porDia)} por dia (estás a ~${decimal(ritmo)})`, tom: ritmo >= etapa.porDia ? 'bom' : 'atras' }
+      : { detalhe: `Faltam ${numero(etapa.falta)}: ~${decimal(etapa.porDia)} por dia a partir de hoje`, tom: 'neutro' };
+  const daSemana = faceAoAnterior(lista.ultimos7, lista.anteriores7, 'aos 7 dias anteriores');
+  return (
+    <>
+      <div className="numeros numeros--painel">
+        <NumeroDoPainel
+          rotulo="Confirmados na lista"
+          valor={numero(lista.confirmados)}
+          de={`de ${META.lista}`}
+          progresso={lista.confirmados / META.lista}
+          marca={comecou ? lista.esperadoHoje / META.lista : undefined}
+          medidor={`${lista.confirmados} de ${META.lista} confirmados. O plano contava com ${lista.esperadoHoje} a esta altura.`}
+          {...doPlano}
+        />
+        <NumeroDoPainel
+          rotulo="Próxima etapa"
+          valor={numero(etapa.confirmados)}
+          de={`até ${diaCurto(etapa.ate)}`}
+          progresso={lista.confirmados / etapa.confirmados}
+          medidor={`${lista.confirmados} de ${etapa.confirmados} confirmados, a meta ${etapa.nome}.`}
+          {...daEtapa}
+        />
+        <NumeroDoPainel rotulo="Confirmados nos últimos 7 dias" valor={numero(lista.ultimos7)} {...daSemana} />
+        <NumeroDoPainel
+          rotulo="Visitas nos últimos 7 dias"
+          valor={numero(lista.visitas7)}
+          detalhe={lista.visitas7 ? `${percentagem(lista.ultimos7, lista.visitas7)} confirmaram a inscrição` : 'Ainda sem visitas às páginas'}
+        />
+      </div>
+      {comecou && (
+        <p className="numeros__nota">
+          <span className="numeros__marca" aria-hidden="true" /> A marca fina na barra é onde o plano contava estar hoje.
+        </p>
+      )}
+
+      <section className="grupo" aria-label="A caminho dos 180 confirmados">
+        <GraficoTendencia
+          titulo={`A caminho dos ${META.lista} confirmados`}
+          pontos={lista.pontos}
+          unidade={['confirmado', 'confirmados']}
+          vazio="O Instagram começa a 28 de novembro: a linha real aparece com o primeiro confirmado."
+        />
+      </section>
+
+      <div className="painel-colunas">
+        <MetasDoCartao hoje={hoje} />
+        <section className="grupo" aria-label="Confirmados por semana e de onde vêm">
+          <GraficoColunas
+            titulo="Confirmados por semana"
+            dica="Toca numa coluna para ver a semana."
+            itens={semanasParaColunas(lista.semanas, ['confirmado', 'confirmados'])}
+            eixo={[diaCurto(lista.semanas[0].inicio), 'esta semana']}
+            tabela={{ resumo: 'Ver os números de cada semana', colunas: ['Semana', 'Confirmados'] }}
+          />
+          {lista.origens.length > 0 ? (
+            <Partes titulo="De onde vêm os confirmados (últimos 30 dias)" itens={lista.origens} />
+          ) : (
+            <p className="campo__ajuda">De onde vêm os confirmados aparece aqui, com as primeiras inscrições.</p>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}
+
+// Depois de abrir: a faturação e os clientes do 1.º ano face ao plano
+function DepoisDeAbrir({ hoje, abertura }) {
+  const contas = numerosDaFaturacao(abertura, hoje);
+  const faturado = contas.centimos / 100;
+  const { atraso, renovar, semEntrada } = contas.porReceber;
+  const porReceber = atraso.centimos + renovar.centimos + semEntrada.centimos;
+  const mesPassado = nomeDoMes(mesDe(somarDias(`${mesDe(hoje)}-01`, -1))).split(' de ')[0];
+  return (
+    <>
+      <div className="numeros numeros--painel">
+        <NumeroDoPainel
+          rotulo="Faturado desde a abertura"
+          valor={euros(faturado)}
+          de={`de ${euros(META.faturacao)}`}
+          progresso={faturado / META.faturacao}
+          marca={contas.faturacaoEsperada / META.faturacao}
+          medidor={`${euros(faturado)} de ${euros(META.faturacao)}. O plano contava com ${euros(contas.faturacaoEsperada)} a esta altura.`}
+          {...faceAoPlano(Math.round(faturado - contas.faturacaoEsperada), euros)}
+        />
+        <NumeroDoPainel
+          rotulo="Clientes"
+          valor={numero(contas.clientes)}
+          de={`de ${META.clientes}`}
+          progresso={contas.clientes / META.clientes}
+          marca={contas.clientesEsperados / META.clientes}
+          medidor={`${contas.clientes} de ${META.clientes} clientes. O plano contava com ${contas.clientesEsperados} a esta altura.`}
+          {...faceAoPlano(contas.clientes - contas.clientesEsperados, numero)}
+        />
+        <NumeroDoPainel rotulo="Pedidos este mês" valor={numero(contas.pedidosMes)} {...faceAoAnterior(contas.pedidosMes, contas.pedidosMesPassado, `a ${mesPassado}`)} />
+        <NumeroDoPainel
+          rotulo="Por receber"
+          valor={euros(porReceber / 100)}
+          detalhe={
+            porReceber
+              ? [atraso.numero && `${atraso.numero} em atraso`, renovar.numero && `${renovar.numero} a renovar`, semEntrada.numero && `${semEntrada.numero} sem a entrada`].filter(Boolean).join(' · ')
+              : '✓ Tudo pago'
+          }
+          tom={atraso.numero ? 'atras' : porReceber ? 'neutro' : 'bom'}
+        />
+      </div>
+      <p className="numeros__nota">
+        <span className="numeros__marca" aria-hidden="true" /> A marca fina nas barras é onde o plano contava estar hoje.
+      </p>
+
+      <section className="grupo" aria-label="A faturação do 1.º ano, face ao plano">
+        <GraficoTendencia titulo={`Faturação do 1.º ano, a caminho dos ${euros(META.faturacao)}`} pontos={contas.pontos} euros vazio="Ainda não há pagamentos desde a abertura." />
+      </section>
+
+      <div className="painel-colunas">
+        <MetasDoCartao hoje={hoje} />
+        <section className="grupo" aria-label="Pedidos por semana">
+          <GraficoColunas
+            titulo="Pedidos por semana"
+            dica="Toca numa coluna para ver a semana."
+            itens={semanasParaColunas(contas.semanas, ['pedido', 'pedidos'])}
+            eixo={[diaCurto(contas.semanas[0].inicio), 'esta semana']}
+            tabela={{ resumo: 'Ver os números de cada semana', colunas: ['Semana', 'Pedidos'] }}
+          />
+          {contas.origens.length > 0 && <Partes titulo="De onde vêm os pedidos (últimos 30 dias)" itens={contas.origens} />}
+        </section>
+      </div>
+
+      <section className="grupo" aria-label="De quem visita a quem paga">
+        <Funil titulo="De quem visita a quem paga (últimos 30 dias)" passos={contas.funil} />
+        <p className="campo__ajuda">
+          As visitas contam-se por página: quem abre a página principal e depois o /comecar conta nas duas. Por origem, em <a href="/painel/origens">Origens</a>.
+        </p>
+      </section>
+    </>
+  );
+}
+
+// As metas deste mês, num cartão
+function MetasDoCartao({ hoje }) {
+  const mes = mesDe(hoje);
+  const metas = metasDoMes(mes, { hoje });
+  return (
+    <section className="grupo" aria-labelledby="t-metas-mes">
+      <h2 id="t-metas-mes">Metas de {nomeDoMes(mes).split(' de ')[0]}</h2>
+      {metas.length ? <MetasDoMes metas={metas} /> : <p className="campo__ajuda">Ainda não há metas para este mês.</p>}
+      <p className="painel-mais">
+        <a href="/painel/metas">{metas.length ? 'Ver e mudar as metas' : 'Marcar as metas do mês'}</a>
+      </p>
+    </section>
+  );
+}
+
+// O Início do painel: o que pede uma ação tua, os números do momento (a lista antes de abrir; a faturação depois) e
+// as metas do mês
+export default async function Inicio() {
+  if (!(await eAdmin())) redirect('/painel/entrar');
+  const hoje = agoraEmLisboa().dia;
+  const aberto = !preLancamento();
+  const abertura = dataDoLancamento();
+  const tarefas = await paraFazer();
+  const quando = abertura || LANCAMENTO_PREVISTO;
+  const dias = Math.round((Date.parse(`${quando}T12:00:00Z`) - Date.parse(`${hoje}T12:00:00Z`)) / 86_400_000);
+  const contagem = aberto
+    ? abertura
+      ? `Dia ${numero(1 - dias)} do 1.º ano.`
+      : ''
+    : dias > 0
+      ? `${dias === 1 ? 'Falta 1 dia' : `Faltam ${numero(dias)} dias`} para abrir${abertura ? '' : ' (data prevista)'}.`
+      : '';
 
   return (
     <>
       <Cabecalho ligacao="/painel/">
         <BotaoSair />
       </Cabecalho>
-      <main className="contentor">
-        <h1 className="titulo-pagina">Clientes</h1>
+      <MenuPainel atual="inicio" />
+      <main className="contentor painel-inicio">
+        <h1 className="titulo-pagina">Início</h1>
         <p className="intro">
-          {porRever === 0 ? 'Não há pedidos por rever.' : porRever === 1 ? 'Há 1 pedido por rever.' : `Há ${porRever} pedidos por rever.`}
-          {avisoPagamentos && ` ${avisoPagamentos.charAt(0).toUpperCase()}${avisoPagamentos.slice(1)}.`}
+          {comMaiuscula(diaPorExtenso(hoje))}. {contagem}
         </p>
-        <div className="acoes painel-atalhos">
-          <a className="botao botao--contorno botao--pequeno" href="/painel/origens">
-            De onde vêm os pedidos
-          </a>
-          <a className="botao botao--contorno botao--pequeno" href="/painel/lancamento">
-            Lista de lançamento ({inscritosConfirmados})
-          </a>
-        </div>
-        <section className="grupo placar" aria-labelledby="t-meta">
-          <h2 id="t-meta">A meta do 1.º ano: 12.000 €</h2>
-          {placar.linhas.map((linha, i) => (
-            <p key={i} className={i === placar.linhas.length - 1 && placar.atras ? 'placar__linha placar__linha--atras' : 'placar__linha'}>
-              {linha}
-            </p>
-          ))}
-        </section>
-        {clientes.length > 0 && (
-          <>
-            <form className="painel-procura" action="/painel/" role="search">
-              <div className="campo">
-                <label htmlFor="procurar-cliente">Procurar</label>
-                <input id="procurar-cliente" name="q" type="search" defaultValue={q} placeholder="Nome, cidade, email, telefone ou nota" />
-              </div>
-              {filtro.valor && <input type="hidden" name="ver" value={filtro.valor} />}
-              <button className="botao botao--contorno botao--pequeno" type="submit">
-                Procurar
-              </button>
-            </form>
-            <nav className="diretorio__filtro" aria-label="Mostrar">
-              {FILTROS.map((opcao) => (
-                <a
-                  key={opcao.valor}
-                  className="ficha ficha--pequena"
-                  href={comFiltros({ q, ver: opcao.valor })}
-                  aria-current={filtro.valor === opcao.valor ? 'page' : undefined}
-                >
-                  {opcao.nome} ({clientes.filter((cliente) => opcao.passa(cliente, contexto(cliente))).length})
-                </a>
+
+        <section className="para-fazer" aria-labelledby="t-para-fazer">
+          <h2 id="t-para-fazer" className="escondido">
+            Para fazer
+          </h2>
+          {tarefas.length ? (
+            <ul>
+              {tarefas.map((tarefa) => (
+                <li key={tarefa.ligacao + tarefa.texto}>
+                  <a href={tarefa.ligacao}>
+                    {tarefa.texto} <span aria-hidden="true">→</span>
+                  </a>
+                </li>
               ))}
-            </nav>
-          </>
-        )}
-        {clientes.length === 0 ? (
-          <p>Ainda não há clientes.</p>
-        ) : visiveis.length === 0 ? (
-          <p className="nota-app painel-vazio">
-            Nenhum cliente encontrado. <a href="/painel/">Ver todos</a>
+            </ul>
+          ) : (
+            <p>
+              <span aria-hidden="true">✓</span> Nada à tua espera: não há pedidos por rever, clientes a cobrar nem perfis do Google Maps por fazer.
+            </p>
+          )}
+        </section>
+
+        {aberto && !abertura ? (
+          <p className="aviso aviso--erro">
+            Põe a data do lançamento em &quot;dataDoLancamento&quot; (modelos/principal/config.json), para o Início contar a faturação desde a abertura.
           </p>
+        ) : aberto ? (
+          <DepoisDeAbrir hoje={hoje} abertura={abertura} />
         ) : (
-          <ul className="lista-clientes">
-            {visiveis.map((cliente) => (
-              <li key={cliente.id}>
-                <a className="cartao-cliente" href={`/painel/${cliente.id}`}>
-                  <span className="cartao-cliente__nome">{cliente.dados.nome}</span>
-                  {fundadores.get(cliente.id) && <span className="cartao-cliente__fundador">Fundador</span>}
-                  <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
-                  <span className="cartao-cliente__info">
-                    {cliente.dados.titulo} · {lista[cliente.dados.profissao]?.nome ?? cliente.dados.profissao} · Pedido a{' '}
-                    {dataPorExtenso(cliente.criadoEm)}
-                  </span>
-                  {estados.get(cliente.id) && (
-                    <span className={`cartao-cliente__pagamento estado-pagamento estado-pagamento--${estados.get(cliente.id).estado}`}>
-                      {PAGAMENTO_CURTO[estados.get(cliente.id).estado](estados.get(cliente.id))}
-                    </span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        <NotificacoesNoTelemovel chavePublica={chavePublica()} app="painel" />
-        {clientes.some((cliente) => cliente.estado === 'publicado') && <PublicarTodos />}
-        {copias && (
-          <section className="grupo" aria-labelledby="t-copias">
-            <h2 id="t-copias">Cópias de segurança</h2>
-            <p className={copias.atrasada ? 'aviso aviso--erro' : 'campo__ajuda'}>{copias.texto}</p>
-          </section>
+          <AntesDeAbrir hoje={hoje} />
         )}
       </main>
     </>

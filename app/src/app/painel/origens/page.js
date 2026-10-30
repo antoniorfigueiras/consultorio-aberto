@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import LigacoesDeCampanha from '@/componentes/LigacoesDeCampanha';
+import MenuPainel from '@/componentes/MenuPainel';
 import { urlPublico } from '@/lib/caminhos';
 import { PAGINAS_PRINCIPAIS } from '@/lib/campanhas';
 import { resumoDasOrigens } from '@/lib/origens';
@@ -31,10 +32,8 @@ export default async function Origens({ searchParams }) {
       <Cabecalho ligacao="/painel/">
         <BotaoSair />
       </Cabecalho>
+      <MenuPainel atual="origens" />
       <main className="contentor">
-        <a className="voltar" href="/painel/">
-          ← Clientes
-        </a>
         <h1 className="titulo-pagina">De onde vêm os pedidos</h1>
         <p className="intro">
           As visitas às páginas para psicólogos e os pedidos de site, por origem. Sem cookies: ficam só os totais de cada dia, e os pedidos guardam de onde vieram.
