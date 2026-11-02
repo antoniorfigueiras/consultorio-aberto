@@ -1,0 +1,541 @@
+/* O cabeçalho do Consultório Aberto, o mesmo em todas as páginas para psicólogos (o HTML vem de lib/cabecalho.js e o
+   menu funciona com cabecalho.js). Serve nas páginas dos modelos (com base.css e principal/estilos.css) e nas do Next
+   (com globals.css): não depende dos estilos de nenhuma, só das cores da marca, que as duas definem com os mesmos
+   valores. */
+
+/* O cabeçalho fica no topo (72 px): as ligações para as secções param abaixo dele, em vez de as taparem */
+html {
+  scroll-padding-top: 88px;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(20, 53, 45, 0.08);
+  background: rgba(250, 247, 242, 0.86);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.topo__linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 480px) {
+  .topo__linha {
+    gap: 24px;
+    padding: 0 24px;
+  }
+}
+
+/* No telemóvel, o logótipo encolhe antes de o botão ao lado partir o texto */
+.topo__logo {
+  display: block;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.topo__logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 30px;
+}
+
+/* As ligações da página principal e o botão principal só aparecem no computador; no telemóvel estão no menu */
+.topo__nav,
+.topo__botao {
+  display: none;
+}
+
+.topo__nav {
+  gap: 30px;
+}
+
+.topo__nav a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--grafite);
+  text-decoration: none;
+}
+
+.topo__nav a:hover {
+  color: var(--tinta);
+}
+
+.topo__botao {
+  flex: none;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--tinta);
+  box-shadow: 0 10px 22px -14px rgba(20, 53, 45, 0.9);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--areia);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.topo__botao:hover {
+  background: #1F4A3F;
+}
+
+/* Fora da página principal, o botão é alperce (como os de inscrição dessas páginas): não se confunde com o "Menu" */
+.topo:not(.topo--inicio) .topo__botao {
+  background: var(--luz);
+  box-shadow: none;
+  color: var(--tinta);
+}
+
+.topo:not(.topo--inicio) .topo__botao:hover {
+  background: #F5B575;
+}
+
+@media (min-width: 1000px) {
+  .topo__nav,
+  .topo__botao {
+    display: flex;
+  }
+
+  .topo__logo img {
+    height: 32px;
+  }
+
+  /* Na página principal, as ligações de cima chegam: o menu fica para o telemóvel */
+  .topo--inicio .topo__menu {
+    display: none;
+  }
+}
+
+/* ---------- O botão do menu: uma pílula com o ícone da marca (dois traços e o ponto alperce do logótipo) ---------- */
+.topo__menu {
+  flex: none;
+}
+
+.topo__menu-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 18px 0 16px;
+  border-radius: 999px;
+  background: var(--tinta);
+  box-shadow: 0 10px 22px -14px rgba(20, 53, 45, 0.9);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: var(--areia);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topo__menu-botao::-webkit-details-marker {
+  display: none;
+}
+
+.topo__menu-botao:hover {
+  background: #1F4A3F;
+  box-shadow: 0 12px 26px -14px rgba(20, 53, 45, 1);
+}
+
+.topo__menu-botao:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: 3px;
+}
+
+.topo__menu-icone {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 12px;
+}
+
+.topo__menu-icone i,
+.topo__menu-icone b {
+  position: absolute;
+  left: 0;
+  border-radius: 2px;
+  transition: transform 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+}
+
+.topo__menu-icone i {
+  height: 2px;
+  background: currentColor;
+}
+
+.topo__menu-icone i:nth-child(1) {
+  top: 1px;
+  width: 18px;
+}
+
+.topo__menu-icone i:nth-child(2) {
+  top: 9px;
+  width: 10px;
+}
+
+.topo__menu-icone b {
+  top: 8px;
+  left: 14px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--luz);
+}
+
+.topo__menu-botao:hover .topo__menu-icone i:nth-child(2) {
+  width: 12px;
+}
+
+/* Aberto: os traços passam a uma cruz, o ponto sai, e "Menu" passa a "Fechar" */
+.topo__menu[open] .topo__menu-icone i:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.topo__menu[open] .topo__menu-icone i:nth-child(2) {
+  width: 18px;
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.topo__menu[open] .topo__menu-icone b {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.topo__menu-fechar,
+.topo__menu[open] .topo__menu-abrir {
+  display: none;
+}
+
+.topo__menu[open] .topo__menu-fechar {
+  display: inline;
+}
+
+/* ---------- O painel: desce de lado a lado por baixo do cabeçalho ----------
+   Opaco: com o desfoque do cabeçalho por cima, um fundo quase opaco deixava ver a página por trás. No computador, as
+   secções à esquerda e o resto à direita. */
+.topo__menu-painel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0 28px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--areia);
+  box-shadow: 0 40px 60px -40px rgba(20, 53, 45, 0.45);
+}
+
+/* Fechado, o painel sai mesmo da página (o browser só escondia o conteúdo do <details>, e ficava a contar nas medidas) */
+.topo__menu:not([open]) .topo__menu-painel {
+  display: none;
+}
+
+.topo__menu[open] .topo__menu-painel {
+  animation: topo-menu-entrar 0.24s ease both;
+}
+
+@keyframes topo-menu-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.topo__menu-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 480px) {
+  .topo__menu-conteudo {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .topo__menu-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 56px;
+    padding-top: 12px;
+  }
+
+  /* Sem secções (a lista dos guias, os textos legais), o resto ocupa a largura toda */
+  .topo__menu-seccoes[hidden] + .topo__menu-lado {
+    grid-column: 1 / -1;
+  }
+}
+
+.topo__menu-seccoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topo__menu-seccoes a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.topo__menu-numero {
+  flex: none;
+  width: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--grafite);
+  transition: color 0.2s ease;
+}
+
+.topo__menu-nome {
+  flex: 1;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-synthesis: none;
+  transition: transform 0.2s ease;
+}
+
+/* A seta aparece e o nome avança ao passar o rato ou o teclado */
+.topo__menu-seta {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--luz);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.topo__menu-seccoes a:hover .topo__menu-numero,
+.topo__menu-seccoes a:focus-visible .topo__menu-numero {
+  color: var(--tinta);
+}
+
+.topo__menu-seccoes a:hover .topo__menu-nome,
+.topo__menu-seccoes a:focus-visible .topo__menu-nome {
+  transform: translateX(4px);
+}
+
+.topo__menu-seccoes a:hover .topo__menu-seta,
+.topo__menu-seccoes a:focus-visible .topo__menu-seta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* A secção onde se está: o número em alperce escuro (o alperce claro não se lê em letra pequena) */
+.topo__menu-seccoes a[aria-current] .topo__menu-numero {
+  color: #9A5514;
+}
+
+/* No toque, a linha escolhida acende antes de o menu fechar */
+.topo__menu-seccoes a:active {
+  background: var(--linho);
+}
+
+/* Como os sobretítulos da página principal: maiúsculas pequenas com o ponto alperce */
+.topo__menu-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+.topo__menu-seccoes[hidden] + .topo__menu-lado .topo__menu-titulo {
+  margin-top: 16px;
+}
+
+.topo__menu-titulo::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--luz);
+}
+
+@media (min-width: 900px) {
+  .topo__menu-titulo {
+    margin-top: 6px;
+  }
+}
+
+.topo__menu-ferramentas {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .topo__menu-ferramentas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .topo__menu-seccoes[hidden] + .topo__menu-lado .topo__menu-ferramentas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.topo__menu-ferramentas a {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topo__menu-ferramentas strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.topo__menu-ferramentas span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--grafite);
+}
+
+.topo__menu-ferramentas a:hover {
+  border-color: var(--tinta);
+  box-shadow: 0 14px 28px -20px rgba(20, 53, 45, 0.6);
+  transform: translateY(-2px);
+}
+
+/* A ferramenta desta página, sem texto a dizê-lo: a borda pinho, o ponto alperce da marca antes do nome, e não salta ao
+   passar o rato (já se está lá) */
+.topo__menu-ferramentas a[aria-current] {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 0.5px var(--tinta);
+  cursor: default;
+}
+
+.topo__menu-ferramentas a[aria-current]:hover {
+  transform: none;
+}
+
+.topo__menu-ferramentas a[aria-current] strong::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--luz);
+  box-shadow: 0 0 0 3px rgba(242, 166, 90, 0.22);
+}
+
+/* O botão principal e o "Voltar ao início" */
+.topo__menu-acoes {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (min-width: 640px) {
+  .topo__menu-seccoes[hidden] + .topo__menu-lado .topo__menu-acoes {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+
+.topo__menu-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(20, 53, 45, 0.22);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.topo__menu-acao:hover {
+  border-color: var(--tinta);
+}
+
+.topo__menu-acao--principal {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  box-shadow: 0 14px 28px -16px rgba(20, 53, 45, 0.9);
+  color: var(--areia);
+}
+
+.topo__menu-acao--principal:hover {
+  border-color: #1F4A3F;
+  background: #1F4A3F;
+}
+
+.topo__menu-seta-botao {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.topo__menu-acao--principal:hover .topo__menu-seta-botao {
+  transform: translateX(3px);
+}
+
+.topo__menu-acao:not(.topo__menu-acao--principal):hover .topo__menu-seta-botao {
+  transform: translateX(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo__menu-botao,
+  .topo__menu-icone i,
+  .topo__menu-icone b,
+  .topo__menu-nome,
+  .topo__menu-seta,
+  .topo__menu-seta-botao,
+  .topo__menu-ferramentas a {
+    transition: none;
+  }
+
+  .topo__menu[open] .topo__menu-painel {
+    animation: none;
+  }
+}

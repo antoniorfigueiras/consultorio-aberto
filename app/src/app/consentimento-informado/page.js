@@ -1,5 +1,5 @@
 import { headers } from 'next/headers';
-import Cabecalho from '@/componentes/Cabecalho';
+import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
 import { ERROS_DO_FORMULARIO } from '@/lib/consentimento';
@@ -24,7 +24,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
 
   return (
     <>
-      <Cabecalho />
+      <CabecalhoDoSite pagina="consentimento" />
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Consentimento informado para psicólogos</h1>
         <p className="intro">
@@ -32,7 +32,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
           não guardamos nada do que escreves.
         </p>
 
-        <form className="grupo" id="formulario" method="post" action="/consentimento-informado/documento" target="_blank">
+        <form className="grupo" id="formulario" data-seccao="Os teus dados" method="post" action="/consentimento-informado/documento" target="_blank">
           <h2>Os teus dados</h2>
           {mensagemDeErro && (
             <p className="campo__erro" role="alert">
@@ -113,7 +113,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
           <p className="campo__ajuda">Abre num separador novo. Antes de imprimir, revê o texto: podes mudá-lo ali mesmo, a escrever por cima.</p>
         </form>
 
-        <section className="grupo" aria-labelledby="t-inclui">
+        <section className="grupo" id="o-que-diz" data-seccao="O que diz o consentimento" aria-labelledby="t-inclui">
           <h2 id="t-inclui">O que diz o consentimento</h2>
           <p>
             Quem és e como te contactar, como funciona o acompanhamento, a confidencialidade e os seus limites, os registos que guardas, as consultas online, os
@@ -125,7 +125,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
           </p>
         </section>
 
-        <section className="grupo" aria-labelledby="t-site">
+        <section className="grupo" id="o-teu-site" data-seccao="O teu site" aria-labelledby="t-site">
           <h2 id="t-site">Isto, e muito mais, já vem feito</h2>
           <p>
             Nos sites do Consultório Aberto, estes documentos vêm preenchidos com os teus dados, junto com o aviso de privacidade para os pacientes, os cartões de

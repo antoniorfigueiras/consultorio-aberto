@@ -7,7 +7,7 @@ import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, diaPorExtenso, somarDias } from './disponibilidade';
 import { enviarEmail } from './email';
-import { configPrincipal, escapar, profissoes, profissoesVisiveis } from './modelo';
+import { configPrincipal, escapar, preLancamento, profissoes, profissoesVisiveis } from './modelo';
 
 // A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
 // A inscrição confirma-se por email (só os confirmados recebem o aviso), e no dia do lançamento o painel envia a todos,
@@ -15,13 +15,8 @@ import { configPrincipal, escapar, profissoes, profissoesVisiveis } from './mode
 // colega que se inscreve por ela e confirma, passa LUGARES_POR_COLEGA lugares à frente na fila.
 export const LUGARES_POR_COLEGA = 10;
 
-// Em pré-lançamento (preLancamento em config.json), está fechado tudo o que pressupõe o serviço aberto: o /comecar
-// (e os pedidos), o diretório de psicólogos e os botões que levavam lá. A página principal mostra a lista.
-// CONSULTORIO_PRE_LANCAMENTO (sim ou nao) sobrepõe-se ao config.json: serve para experimentar os dois modos.
-export function preLancamento() {
-  const ambiente = process.env.CONSULTORIO_PRE_LANCAMENTO;
-  return ambiente ? ambiente === 'sim' : Boolean(configPrincipal().preLancamento);
-}
+// O pré-lançamento (preLancamento em lib/modelo.js, que o cabeçalho das páginas também usa): continua a importar-se daqui
+export { preLancamento };
 
 // O preço de lançamento vale para os pedidos feitos nos diasPrecoLancamento dias a seguir à abertura (decidido a
 // 30/10/2026, para haver pressa no lançamento). A abertura é dataDoLancamento, em config.json: o dia em que

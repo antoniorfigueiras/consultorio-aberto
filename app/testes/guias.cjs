@@ -30,6 +30,15 @@ executar(async () => {
     verificar('e a visita conta como dos guias, na origem certa', html.includes('"pagina":"guias"') && html.includes('"de":"instagram"'));
     html = await texto('/guias/quanto-cobrar-por-consulta-de-psicologia');
     verificar('o guia de quanto cobrar liga à calculadora', html.includes('href="/quanto-cobrar"') && html.includes('21,4%') && html.includes('29 542 €'));
+    verificar(
+      'os guias têm o cabeçalho comum, com os guias marcados no menu, e os títulos do guia são as secções do menu',
+      html.includes('<header class="topo">') &&
+        html.includes('href="/guias" aria-current="page"') &&
+        html.includes('Voltar ao início') &&
+        html.includes('<h2 id="a-seguranca-social" data-seccao="A Segurança Social">'),
+    );
+    const menu = await obter('/recursos/partilhado/cabecalho.js');
+    verificar('e o script do menu é servido', menu.status === 200 && (menu.headers.get('content-type') ?? '').startsWith('text/javascript'));
     html = await texto('/guias/consentimento-informado-o-que-deve-ter');
     verificar('e o do consentimento, à ferramenta grátis', html.includes('href="/consentimento-informado"'));
 

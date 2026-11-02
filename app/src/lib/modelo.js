@@ -6,6 +6,7 @@ import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensa
 import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { blocos, resumo, textosOrdenados } from './textos';
 import { aspetoDe } from './aspeto';
+import { cabecalhoDoSite } from './cabecalho';
 
 // Os modelos são lidos a cada pedido, para que uma mudança num .html apareça logo
 export const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf8');
@@ -621,12 +622,32 @@ export function paginaTexto(cliente, slug, ligacoes) {
   );
 }
 
+// Em pré-lançamento (preLancamento em config.json), está fechado tudo o que pressupõe o serviço aberto: o /comecar
+// (e os pedidos), o diretório de psicólogos e os botões que levavam lá. A página principal mostra a lista.
+// CONSULTORIO_PRE_LANCAMENTO (sim ou nao) sobrepõe-se ao config.json: serve para experimentar os dois modos.
+// Fica aqui, e não em lib/lancamento.js (que a reexporta), porque o cabeçalho das páginas abaixo também a usa.
+export function preLancamento() {
+  const ambiente = process.env.CONSULTORIO_PRE_LANCAMENTO;
+  return ambiente ? ambiente === 'sim' : Boolean(configPrincipal().preLancamento);
+}
+
+// As páginas dos modelos e o que mostram no cabeçalho (lib/cabecalho.js): a página principal tem as suas ligações, e os
+// guias ficam marcados no menu
+const CABECALHOS = { index: 'inicio', guias: 'guias', guia: 'guias' };
+
 // extra: valores que só uma página usa (por exemplo, os fundadores na página inicial)
 export function paginaPrincipal(pagina, extra = {}) {
   const config = configPrincipal();
   const valores = {
     ...config,
     ...extra,
+    // O cabeçalho comum: na página principal, os botões são os dela (a lista antes de abrir, o /comecar depois)
+    cabecalhoHtml: cabecalhoDoSite({
+      pagina: CABECALHOS[pagina] ?? 'texto',
+      antesDeAbrir: preLancamento(),
+      topo: extra.topoLigacao ? { ligacao: extra.topoLigacao, texto: extra.topoBotao } : undefined,
+      chamada: extra.principalLigacao ? { ligacao: extra.principalLigacao, texto: extra.principalBotao } : undefined,
+    }),
     whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
     ano: new Date().getFullYear(),
     // Os termos e o acordo de dados são rascunhos até à revisão final, antes de abrir (termosRevistos em config.json)

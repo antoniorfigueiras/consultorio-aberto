@@ -20,50 +20,13 @@
 <link rel="preload" href="/recursos/partilhado/letras/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/recursos/partilhado/base.css">
 <link rel="stylesheet" href="/recursos/principal/estilos.css">
+<link rel="stylesheet" href="/recursos/partilhado/cabecalho.css">
+<script src="/recursos/partilhado/cabecalho.js" defer></script>
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<header class="topo">
-  <div class="contentor topo__linha">
-    <a class="topo__logo" href="#inicio"><img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" width="223" height="32"></a>
-    <nav class="topo__nav" aria-label="Principal">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#inclui">O que inclui</a>
-      <a href="#rede">Rede de colegas</a>
-      <a href="#preco">Preço</a>
-    </nav>
-    <a class="botao botao--primario botao--pequeno topo__botao" href="{{topoLigacao}}">{{topoBotao}}</a>
-    <!-- Abaixo de 1000 px, as ligações de cima não cabem: as secções, as ferramentas grátis e o botão principal ficam neste
-         menu. Abre sem JavaScript; o script do fim da página fecha-o ao escolher, com um toque fora ou com o Esc. -->
-    <details class="topo__menu">
-      <summary class="topo__menu-botao">
-        <span class="topo__menu-icone" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="topo__menu-abrir">Menu</span><span class="topo__menu-fechar">Fechar</span>
-      </summary>
-      <nav class="topo__menu-painel" aria-label="Secções da página">
-        <div class="contentor">
-          <ol class="topo__menu-seccoes">
-            <li><a href="#experimenta"><span class="topo__menu-numero">01</span><span class="topo__menu-nome">Experimenta</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#como-funciona"><span class="topo__menu-numero">02</span><span class="topo__menu-nome">Como funciona</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#inclui"><span class="topo__menu-numero">03</span><span class="topo__menu-nome">O que inclui</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#rede"><span class="topo__menu-numero">04</span><span class="topo__menu-nome">Rede de colegas</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#comparar"><span class="topo__menu-numero">05</span><span class="topo__menu-nome">Comparar</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#preco"><span class="topo__menu-numero">06</span><span class="topo__menu-nome">Preço</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#perguntas"><span class="topo__menu-numero">07</span><span class="topo__menu-nome">Perguntas frequentes</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          </ol>
-          <p class="sobretitulo">Grátis para psicólogos</p>
-          <ul class="topo__menu-ferramentas">
-            <li><a href="/quanto-cobrar"><strong>Quanto cobrar</strong><span>A calculadora do preço da consulta</span></a></li>
-            <li><a href="/consentimento-informado"><strong>Consentimento informado</strong><span>Pronto a imprimir, com os teus dados</span></a></li>
-            <li><a href="/guias"><strong>Guias</strong><span>Para quem abre consultório</span></a></li>
-          </ul>
-          <a class="botao botao--primario botao--largo topo__menu-chamada" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </nav>
-    </details>
-  </div>
-</header>
+{{{cabecalhoHtml}}}
 
 <main id="conteudo">
   <!-- Só para quem chega pelo link de convite de um cliente (lib/convites.js) -->
@@ -137,7 +100,7 @@
   </section>
 
   <!-- ========== Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ========== -->
-  <section class="seccao experimenta" id="experimenta" aria-labelledby="t-experimenta" data-experimenta>
+  <section class="seccao experimenta" id="experimenta" data-seccao="Experimenta" aria-labelledby="t-experimenta" data-experimenta>
     <form class="contentor experimenta__grelha" novalidate>
       <div class="experimenta__cabeca">
         <p class="sobretitulo">Experimenta aqui</p>
@@ -206,7 +169,7 @@
   </section>
 
   <!-- ========== Como funciona ========== -->
-  <section class="seccao seccao--linho" id="como-funciona" aria-labelledby="t-como">
+  <section class="seccao seccao--linho" id="como-funciona" data-seccao="Como funciona" aria-labelledby="t-como">
     <div class="contentor">
       <p class="sobretitulo">Como funciona</p>
       <h2 id="t-como">Do questionário ao site no ar, em <em>três passos</em>.</h2>
@@ -240,7 +203,7 @@
   </section>
 
   <!-- ========== O que inclui ========== -->
-  <section class="seccao" id="inclui" aria-labelledby="t-inclui">
+  <section class="seccao" id="inclui" data-seccao="O que inclui" aria-labelledby="t-inclui">
     <div class="contentor">
       <p class="sobretitulo">O que inclui</p>
       <h2 id="t-inclui">Tudo o que um consultório precisa para <em>ser encontrado</em>.</h2>
@@ -341,7 +304,7 @@
   </section>
 
   <!-- ========== Rede de colegas ========== -->
-  <section class="seccao seccao--pinho" id="rede" aria-labelledby="t-rede">
+  <section class="seccao seccao--pinho" id="rede" data-seccao="Rede de colegas" aria-labelledby="t-rede">
     <div class="contentor">
       <p class="sobretitulo sobretitulo--claro">A rede de colegas</p>
       <h2 id="t-rede">Quando a agenda enche, ninguém fica <em>sem resposta</em>.</h2>
@@ -375,7 +338,7 @@
   </section>
 
   <!-- ========== Comparar ========== -->
-  <section class="seccao" id="comparar" aria-labelledby="t-comparar">
+  <section class="seccao" id="comparar" data-seccao="Comparar" aria-labelledby="t-comparar">
     <div class="contentor">
       <p class="sobretitulo">Comparar</p>
       <h2 id="t-comparar">Fazer sozinho, uma agência ou o <em>Consultório Aberto</em>?</h2>
@@ -409,7 +372,7 @@
   {{{fundadoresHtml}}}
 
   <!-- ========== Preço ========== -->
-  <section class="seccao seccao--linho" id="preco" aria-labelledby="t-preco">
+  <section class="seccao seccao--linho" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
     <div class="contentor preco">
       <div class="preco__texto">
         <p class="sobretitulo">Preço</p>
@@ -452,13 +415,13 @@
   </section>
 
   <!-- ========== Perguntas ========== -->
-  <section class="seccao" id="perguntas" aria-labelledby="t-perguntas">
+  <section class="seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
         <p class="sobretitulo">Perguntas</p>
         <h2 id="t-perguntas">Perguntas <em>frequentes</em></h2>
         <p class="perguntas__mais">Tens outra pergunta?</p>
-        <a class="botao botao--secundario botao--pequeno" href="{{whatsappLink}}">Envia-nos mensagem</a>
+        <a class="botao botao--secundario botao--pequeno" href="{{whatsappLink}}"><svg class="botao__icone" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5l1.1-3.3A6.8 6.8 0 1 1 7.4 16L3.5 16.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.2 9.8h.01M10 9.8h.01M12.8 9.8h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Envia-nos mensagem</a>
       </div>
       <div>
         <div class="perguntas">
@@ -562,21 +525,6 @@
 <div class="barra-movel">
   <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
 </div>
-<script>
-// O menu do cabeçalho (abaixo de 1000 px): fecha ao escolher uma ligação, com um toque fora dele ou com o Esc
-(() => {
-  const menu = document.querySelector('.topo__menu');
-  if (!menu) return;
-  const fechar = () => { menu.open = false; };
-  menu.addEventListener('click', (evento) => { if (evento.target.closest('a')) fechar(); });
-  document.addEventListener('click', (evento) => { if (menu.open && !menu.contains(evento.target)) fechar(); });
-  document.addEventListener('keydown', (evento) => {
-    if (evento.key !== 'Escape' || !menu.open) return;
-    fechar();
-    menu.querySelector('summary').focus();
-  });
-})();
-</script>
 {{{scriptExperimenta}}}
 {{{scriptOrigem}}}
 </body>

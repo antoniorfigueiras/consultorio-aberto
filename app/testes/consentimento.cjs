@@ -17,6 +17,14 @@ executar(async () => {
     verificar('a página tem o formulário, que abre o documento num separador novo', html.includes('action="/consentimento-informado/documento"') && html.includes('target="_blank"'));
     verificar('com os dois documentos', html.includes('value="consentimento"') && html.includes('value="contrato"'));
     verificar('e diz que não guarda nada', html.includes('não guardamos nada do que escreves'));
+    verificar(
+      'o cabeçalho fica no topo, com o menu da página principal, como na calculadora',
+      html.includes('<header class="topo">') &&
+        html.includes('class="topo__menu"') &&
+        html.includes('href="/consentimento-informado" aria-current="page"') &&
+        html.includes('Voltar ao início') &&
+        ['o-que-diz', 'o-teu-site'].every((id) => html.includes(`id="${id}" data-seccao="`)),
+    );
     verificar('antes de abrir, leva à lista de lançamento', html.includes('href="/#lista"') && !html.includes('href="/comecar"'));
     verificar('e conta a visita na origem certa', html.includes('consentimento') && html.includes('instagram'));
 

@@ -14,6 +14,12 @@ const itemDaLista = (guia) =>
 
 const script = (de) => `<script>\n${scriptOrigem({ pagina: 'guias', de })}</script>`;
 
+// Os títulos de cada guia ganham um id e data-seccao: o menu do cabeçalho (lib/cabecalho.js) mostra-os como as secções
+// da página, para saltar para a parte que interessa
+const enderecoDoTitulo = (titulo) =>
+  titulo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const comSeccoes = (html) => html.replace(/<h2>([^<]+)<\/h2>/g, (_, titulo) => `<h2 id="${enderecoDoTitulo(titulo)}" data-seccao="${titulo}">${titulo}</h2>`);
+
 /** A lista dos guias. origem: o endereço da app, para o endereço canónico; de: a origem da visita (lib/origens.js). */
 export const paginaDosGuias = ({ origem, de }) =>
   paginaPrincipal('guias', { canonico: `${urlPublico() || origem}/guias`, listaHtml: listaDeGuias().map(itemDaLista).join(''), scriptOrigem: script(de) });
@@ -27,7 +33,7 @@ export function paginaDoGuia(guia, { origem, de }) {
     descricao: guia.descricao,
     canonico,
     atualizado: dataPorExtenso(`${guia.atualizado}T12:00:00Z`),
-    corpo: ler(`guias/${guia.slug}.html`),
+    corpo: comSeccoes(ler(`guias/${guia.slug}.html`)),
     chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 48 horas',
     chamadaTexto: antesDeAbrir
       ? 'Sites para psicólogos, com as vagas sempre certas e feitos para as regras da profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'

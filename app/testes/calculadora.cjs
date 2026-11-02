@@ -91,9 +91,11 @@ executar(async () => {
     verificar('e as regras do ano, com as fontes', html.includes(`Regras de ${FISCAL.ano}, verificadas a`) && html.includes('Lei n.º 73-A/2025'));
     verificar('compara com um salário', html.includes('É como ganhar') && html.includes('brutos por mês'));
     verificar(
-      'o cabeçalho fica no topo, com o botão das secções, e as secções estão marcadas',
-      html.includes('class="cabecalho-fixo"') &&
-        html.includes('aria-label="Secções da página"') &&
+      'o cabeçalho fica no topo, com o menu da página principal (a calculadora marcada e o regresso ao início), e as secções estão marcadas',
+      html.includes('<header class="topo">') &&
+        html.includes('class="topo__menu"') &&
+        html.includes('href="/quanto-cobrar" aria-current="page"') &&
+        html.includes('Voltar ao início') &&
         ['numeros', 'situacao', 'resultado', 'reparticao', 'avisa-me', 'contas', 'como-fazemos'].every((id) => html.includes(`id="${id}" data-seccao="`)),
     );
     verificar(
