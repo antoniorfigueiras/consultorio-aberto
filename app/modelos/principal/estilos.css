@@ -108,6 +108,12 @@ h2 em {
 }
 
 /* ---------- Cabeçalho ---------- */
+/* O cabeçalho fica no topo (72 px): as ligações para as secções (o menu, "Avisa-me") param abaixo dele, em vez de as
+   taparem, e o logótipo (#inicio) volta mesmo ao topo da página */
+html {
+  scroll-padding-top: 88px;
+}
+
 .topo {
   position: sticky;
   top: 0;
@@ -178,6 +184,257 @@ h2 em {
   }
 }
 
+/* ---------- Menu do cabeçalho (abaixo de 1000 px) ----------
+   As secções da página, as ferramentas grátis e o botão principal. O botão é um <summary>: abre sem JavaScript, e o
+   ícone passa de três traços a uma cruz. */
+.topo__menu {
+  flex: none;
+}
+
+.topo__menu-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px 0 15px;
+  border: 1.5px solid rgba(20, 53, 45, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.topo__menu-botao::-webkit-details-marker {
+  display: none;
+}
+
+.topo__menu-botao:hover {
+  border-color: var(--tinta);
+  background: var(--branco);
+}
+
+.topo__menu[open] .topo__menu-botao {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.topo__menu-icone {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.topo__menu-icone i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.topo__menu-icone i:nth-child(1) {
+  top: 0;
+}
+
+.topo__menu-icone i:nth-child(2) {
+  top: 5px;
+}
+
+.topo__menu-icone i:nth-child(3) {
+  top: 10px;
+}
+
+.topo__menu[open] .topo__menu-icone i:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.topo__menu[open] .topo__menu-icone i:nth-child(2) {
+  opacity: 0;
+}
+
+.topo__menu[open] .topo__menu-icone i:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.topo__menu-fechar,
+.topo__menu[open] .topo__menu-abrir {
+  display: none;
+}
+
+.topo__menu[open] .topo__menu-fechar {
+  display: inline;
+}
+
+/* O painel desce de lado a lado, por baixo do cabeçalho (que é o seu ponto de partida, por ficar no topo) */
+.topo__menu-painel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0 32px;
+  border-bottom: 1px solid var(--borda);
+  /* Opaco: com o desfoque do cabeçalho por cima, um fundo quase opaco deixava ver a página por trás */
+  background: var(--areia);
+  box-shadow: 0 40px 60px -40px rgba(20, 53, 45, 0.45);
+}
+
+.topo__menu[open] .topo__menu-painel {
+  animation: topo-menu-entrar 0.24s ease both;
+}
+
+@keyframes topo-menu-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.topo__menu-painel .sobretitulo {
+  margin-bottom: 8px;
+}
+
+.topo__menu-seccoes {
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.topo__menu-seccoes a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.topo__menu-numero {
+  flex: none;
+  width: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--grafite);
+  transition: color 0.2s ease;
+}
+
+.topo__menu-nome {
+  flex: 1;
+  font-family: var(--letra-titulos);
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease;
+}
+
+/* A seta aparece e o nome avança ao passar o rato ou o teclado */
+.topo__menu-seta {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--luz);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.topo__menu-seccoes a:hover .topo__menu-numero,
+.topo__menu-seccoes a:focus-visible .topo__menu-numero {
+  color: var(--tinta);
+}
+
+.topo__menu-seccoes a:hover .topo__menu-nome,
+.topo__menu-seccoes a:focus-visible .topo__menu-nome {
+  transform: translateX(4px);
+}
+
+.topo__menu-seccoes a:hover .topo__menu-seta,
+.topo__menu-seccoes a:focus-visible .topo__menu-seta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* No toque, a linha escolhida acende antes de o menu fechar */
+.topo__menu-seccoes a:active {
+  background: var(--linho);
+}
+
+.topo__menu-ferramentas {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .topo__menu-ferramentas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.topo__menu-ferramentas a {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topo__menu-ferramentas strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.topo__menu-ferramentas span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.topo__menu-ferramentas a:hover {
+  border-color: var(--tinta);
+  box-shadow: 0 14px 28px -20px rgba(20, 53, 45, 0.6);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo__menu-icone i,
+  .topo__menu-nome,
+  .topo__menu-seta,
+  .topo__menu-ferramentas a {
+    transition: none;
+  }
+
+  .topo__menu[open] .topo__menu-painel {
+    animation: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .topo__menu {
+    display: none;
+  }
+}
+
 /* ---------- Títulos das secções ---------- */
 .seccao {
   padding: 88px 0;
@@ -186,6 +443,18 @@ h2 em {
 @media (min-width: 980px) {
   .seccao {
     padding: 128px 0;
+  }
+}
+
+/* As páginas de texto (os guias, os textos legais e as mensagens da lista) são uma secção só: o título começa perto do
+   cabeçalho, como no consentimento e na calculadora, e não com o espaço que separa as secções umas das outras */
+main.seccao {
+  padding-top: 28px;
+}
+
+@media (min-width: 980px) {
+  main.seccao {
+    padding-top: 56px;
   }
 }
 
@@ -240,10 +509,11 @@ h2 em {
 }
 
 /* ---------- Abertura ---------- */
+/* No telemóvel, o selo fica perto do cabeçalho (que já dá 72 px de margem em cima) */
 .heroi {
   position: relative;
   overflow: hidden;
-  padding: 48px 0 72px;
+  padding: 28px 0 72px;
 }
 
 .heroi__grelha {

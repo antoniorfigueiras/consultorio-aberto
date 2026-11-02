@@ -34,6 +34,34 @@
       <a href="#preco">Preço</a>
     </nav>
     <a class="botao botao--primario botao--pequeno topo__botao" href="{{topoLigacao}}">{{topoBotao}}</a>
+    <!-- Abaixo de 1000 px, as ligações de cima não cabem: as secções, as ferramentas grátis e o botão principal ficam neste
+         menu. Abre sem JavaScript; o script do fim da página fecha-o ao escolher, com um toque fora ou com o Esc. -->
+    <details class="topo__menu">
+      <summary class="topo__menu-botao">
+        <span class="topo__menu-icone" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="topo__menu-abrir">Menu</span><span class="topo__menu-fechar">Fechar</span>
+      </summary>
+      <nav class="topo__menu-painel" aria-label="Secções da página">
+        <div class="contentor">
+          <ol class="topo__menu-seccoes">
+            <li><a href="#experimenta"><span class="topo__menu-numero">01</span><span class="topo__menu-nome">Experimenta</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#como-funciona"><span class="topo__menu-numero">02</span><span class="topo__menu-nome">Como funciona</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#inclui"><span class="topo__menu-numero">03</span><span class="topo__menu-nome">O que inclui</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#rede"><span class="topo__menu-numero">04</span><span class="topo__menu-nome">Rede de colegas</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#comparar"><span class="topo__menu-numero">05</span><span class="topo__menu-nome">Comparar</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#preco"><span class="topo__menu-numero">06</span><span class="topo__menu-nome">Preço</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#perguntas"><span class="topo__menu-numero">07</span><span class="topo__menu-nome">Perguntas frequentes</span><svg class="topo__menu-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ol>
+          <p class="sobretitulo">Grátis para psicólogos</p>
+          <ul class="topo__menu-ferramentas">
+            <li><a href="/quanto-cobrar"><strong>Quanto cobrar</strong><span>A calculadora do preço da consulta</span></a></li>
+            <li><a href="/consentimento-informado"><strong>Consentimento informado</strong><span>Pronto a imprimir, com os teus dados</span></a></li>
+            <li><a href="/guias"><strong>Guias</strong><span>Para quem abre consultório</span></a></li>
+          </ul>
+          <a class="botao botao--primario botao--largo topo__menu-chamada" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -347,7 +375,7 @@
   </section>
 
   <!-- ========== Comparar ========== -->
-  <section class="seccao" aria-labelledby="t-comparar">
+  <section class="seccao" id="comparar" aria-labelledby="t-comparar">
     <div class="contentor">
       <p class="sobretitulo">Comparar</p>
       <h2 id="t-comparar">Fazer sozinho, uma agência ou o <em>Consultório Aberto</em>?</h2>
@@ -424,7 +452,7 @@
   </section>
 
   <!-- ========== Perguntas ========== -->
-  <section class="seccao" aria-labelledby="t-perguntas">
+  <section class="seccao" id="perguntas" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
         <p class="sobretitulo">Perguntas</p>
@@ -534,6 +562,21 @@
 <div class="barra-movel">
   <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
 </div>
+<script>
+// O menu do cabeçalho (abaixo de 1000 px): fecha ao escolher uma ligação, com um toque fora dele ou com o Esc
+(() => {
+  const menu = document.querySelector('.topo__menu');
+  if (!menu) return;
+  const fechar = () => { menu.open = false; };
+  menu.addEventListener('click', (evento) => { if (evento.target.closest('a')) fechar(); });
+  document.addEventListener('click', (evento) => { if (menu.open && !menu.contains(evento.target)) fechar(); });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !menu.open) return;
+    fechar();
+    menu.querySelector('summary').focus();
+  });
+})();
+</script>
 {{{scriptExperimenta}}}
 {{{scriptOrigem}}}
 </body>

@@ -244,7 +244,7 @@ function ProximosAnos({ anos, fica }) {
   const valor = ({ contas }) => (fica ? contas.liquidoMes : contas.preco);
   const desteAno = valor(anos[0]);
   return (
-    <section className="grupo" aria-labelledby="t-anos">
+    <section className="grupo" id="proximos-anos" data-seccao="Os próximos anos" aria-labelledby="t-anos">
       <h2 id="t-anos">E nos próximos anos?</h2>
       <p className="campo__ajuda">
         {fica ? 'O que te fica por mês a cobrar o mesmo' : 'O preço mínimo para ficares com o mesmo'}, se só passar o tempo, com as regras de hoje:
@@ -294,7 +294,7 @@ function ContasDoAno({ contas, situacao, fiscal }) {
   }
 
   return (
-    <section className="grupo" aria-labelledby="t-contas">
+    <section className="grupo" id="contas" data-seccao="As contas" aria-labelledby="t-contas">
       <div className="contas__topo">
         <h2 id="t-contas">As contas</h2>
         <fieldset className="modos modos--pequenos">
@@ -357,7 +357,7 @@ function ComoFazemos({ fiscal }) {
   const { irs, segurancaSocial: ss, ias } = fiscal;
   const verificado = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(fiscal.verificado));
   return (
-    <details className="grupo calculadora__metodo">
+    <details className="grupo calculadora__metodo" id="como-fazemos" data-seccao="Como fazemos as contas">
       <summary>
         <h2>Como fazemos as contas</h2>
       </summary>
@@ -406,7 +406,7 @@ function ComoFazemos({ fiscal }) {
 // quem está na lista; depois, o /comecar. O resultado nunca fica atrás do email: o consentimento tem de ser livre.
 function Chamada({ preLancamento, oferta, origem, colega }) {
   return (
-    <section className="grupo calculadora__chamada" id="avisa-me" aria-labelledby="t-site">
+    <section className="grupo calculadora__chamada" id="avisa-me" data-seccao={preLancamento ? 'Avisa-me no lançamento' : 'O teu site'} aria-labelledby="t-site">
       <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
       {preLancamento ? (
         <>
@@ -544,7 +544,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
           ))}
         </fieldset>
 
-        <form className="grupo" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-numeros">
+        <form className="grupo" id="numeros" data-seccao="Os teus números" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-numeros">
           <h2 id="t-numeros">Os teus números</h2>
           <div className="calculadora__campos">
             {[fica ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'].map((nome, indice) => (
@@ -553,7 +553,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
           </div>
         </form>
 
-        <form className="grupo" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-situacao">
+        <form className="grupo" id="situacao" data-seccao="A tua situação" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-situacao">
           <h2 id="t-situacao">A tua situação</h2>
           <div className="calculadora__situacao">
             <Escolhas
@@ -619,7 +619,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         </a>
       )}
 
-      <section className="resultado" id="resultado" ref={resultado} aria-live="polite" aria-labelledby="t-resultado">
+      <section className="resultado" id="resultado" data-seccao="O resultado" ref={resultado} aria-live="polite" aria-labelledby="t-resultado">
         {!contas ? (
           <>
             <h2 id="t-resultado">Falta um número para as contas</h2>
@@ -668,7 +668,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
       {anos && <ProximosAnos anos={anos} fica={fica} />}
 
       {contas && !perde && (
-        <section className="grupo calculadora__reparticao" aria-labelledby="t-reparticao">
+        <section className="grupo calculadora__reparticao" id="reparticao" data-seccao="Para onde vai cada consulta" aria-labelledby="t-reparticao">
           <h2 id="t-reparticao">Para onde vai cada consulta de {euros(contas.preco)}</h2>
           <Reparticao contas={contas} />
           <div className="acoes">

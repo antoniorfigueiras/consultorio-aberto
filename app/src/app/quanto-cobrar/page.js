@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import CalculadoraPreco from '@/componentes/CalculadoraPreco';
 import Cabecalho from '@/componentes/Cabecalho';
+import IndiceDaPagina from '@/componentes/IndiceDaPagina';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { valoresDaLigacao } from '@/lib/calculadora';
 import { quemConvida } from '@/lib/convites';
@@ -59,7 +60,9 @@ export default async function QuantoCobrar({ searchParams }) {
     : null;
   return (
     <>
-      <Cabecalho />
+      <Cabecalho fixo>
+        <IndiceDaPagina />
+      </Cabecalho>
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Quanto cobrar por consulta?</h1>
         <p className="intro">O teu preço mínimo, ou quanto te fica ao fim do mês, já com a Segurança Social, o IRS e os custos do consultório.</p>
