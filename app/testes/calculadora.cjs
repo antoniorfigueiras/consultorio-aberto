@@ -1,0 +1,93 @@
+// A calculadora "Quanto cobrar por consulta?" (/quanto-cobrar): as contas de lib/calculadora.js com os valores de
+// modelos/fiscal.json, comparadas com contas feitas à mão, e a página (as duas perguntas e as ligações partilhadas).
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { APP, arrancarApp, executar, texto, verificar } = require('./ajudas.cjs');
+
+const FISCAL = JSON.parse(fs.readFileSync(path.join(APP, 'modelos/fiscal.json'), 'utf8'));
+const perto = (valor, esperado, margem = 0.01) => Math.abs(valor - esperado) <= margem;
+const SEM_SALARIO = { salarioMes: 0, anoAtividade: 3, irsJovemAno: 0 };
+const NUMEROS = { consultasSemana: 15, semanasAno: 44, faltas: 0, custosMes: 250 };
+
+executar(async () => {
+  const contas = await import(pathToFileURL(path.join(APP, 'src/lib/calculadora.js')).href);
+  const { contasDoAno, irsDoAno, liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, segurancaSocialDoAno, valoresDaLigacao } = contas;
+
+  // A Segurança Social: 21,4 % sobre 70 %, o mínimo de 20 € por mês, o teto de 12 IAS e as isenções
+  verificar('Segurança Social: 21,4 % sobre 70 % (20 000 € dão 2996 €)', perto(segurancaSocialDoAno(20000, SEM_SALARIO, FISCAL), 2996));
+  verificar('com o mínimo de 20 € por mês', perto(segurancaSocialDoAno(1000, SEM_SALARIO, FISCAL), 240));
+  verificar('e o teto de 12 IAS por mês', perto(segurancaSocialDoAno(200000, SEM_SALARIO, FISCAL), 12 * 537.13 * 0.214 * 12));
+  verificar('nada no 1.º ano', segurancaSocialDoAno(20000, { ...SEM_SALARIO, anoAtividade: 1 }, FISCAL) === 0);
+  const comSalario = { ...SEM_SALARIO, salarioMes: 1000 };
+  verificar('com salário, nada até 4 IAS de rendimento relevante por mês', segurancaSocialDoAno(36000, comSalario, FISCAL) === 0);
+  verificar('e só sobre o que passa', perto(segurancaSocialDoAno(48000, comSalario, FISCAL), (2800 - 4 * 537.13) * 0.214 * 12));
+  verificar('um salário abaixo de 1 IAS não isenta', perto(segurancaSocialDoAno(20000, { ...SEM_SALARIO, salarioMes: 500 }, FISCAL), 2996));
+
+  // O IRS
+  verificar('IRS de 20 000 € com 3000 € de custos, sem salário: 1706,28 €', perto(contasDoAno(20000, 3000, SEM_SALARIO, FISCAL).irs, 1706.28));
+  verificar('12 000 € não pagam IRS (mínimo de existência)', contasDoAno(12000, 0, SEM_SALARIO, FISCAL).irs === 0);
+  verificar('nem um salário mínimo (920 € × 14)', perto(irsDoAno({ salarioAno: 920 * 14 }, FISCAL), 0));
+  verificar('no 1.º ano conta 37,5 % e no 2.º 56,25 %: menos IRS', (() => {
+    const [primeiro, segundo, terceiro] = [1, 2, 3].map((anoAtividade) => contasDoAno(20000, 3000, { ...SEM_SALARIO, anoAtividade }, FISCAL).irs);
+    return perto(primeiro, 665) && primeiro < segundo && segundo < terceiro;
+  })());
+  verificar('o desconto do início não conta para quem tem salário', perto(
+    contasDoAno(10000, 0, { ...comSalario, anoAtividade: 1 }, FISCAL).irs,
+    contasDoAno(10000, 0, { ...comSalario, anoAtividade: 3 }, FISCAL).irs,
+  ));
+  verificar('com salário, o IRS das consultas é o que acrescentam', (() => {
+    const salarioAno = 1000 * 14;
+    const total = irsDoAno({ salarioAno, faturacao: 10000, custos: 1800 }, FISCAL) - irsDoAno({ salarioAno }, FISCAL);
+    return perto(contasDoAno(10000, 1800, comSalario, FISCAL).irs, total) && total > 1000;
+  })());
+  verificar('a regra dos 15 %: sem despesas, mais IRS', irsDoAno({ faturacao: 60000, anoAtividade: 1 }, FISCAL) > irsDoAno({ faturacao: 60000, custos: 9000, anoAtividade: 1 }, FISCAL));
+  verificar('IRS Jovem no 1.º ano: 20 000 € isentos', contasDoAno(20000, 3000, { ...SEM_SALARIO, irsJovemAno: 1 }, FISCAL).irs === 0);
+  verificar('mas só até 55 IAS', contasDoAno(40000, 3000, { ...SEM_SALARIO, irsJovemAno: 1 }, FISCAL).irs > 0);
+  verificar('e menos isento nos anos seguintes', [1, 2, 5, 8, 0].map((irsJovemAno) => contasDoAno(30000, 3000, { ...SEM_SALARIO, irsJovemAno }, FISCAL).irs).every((irs, i, todos) => !i || irs > todos[i - 1]));
+
+  // O que fica cresce sempre com a faturação: é o que deixa procurar o preço por divisões sucessivas
+  const situacoes = [SEM_SALARIO, { ...SEM_SALARIO, anoAtividade: 1 }, comSalario, { ...SEM_SALARIO, salarioMes: 2500 }, { ...SEM_SALARIO, irsJovemAno: 1 }, { ...comSalario, irsJovemAno: 2, anoAtividade: 1 }];
+  const crescente = situacoes.every((situacao) => {
+    let antes = -Infinity;
+    for (let faturacao = 25; faturacao <= 150000; faturacao += 25) {
+      const { liquido } = contasDoAno(faturacao, 3000, situacao, FISCAL);
+      if (liquido < antes) return false;
+      antes = liquido;
+    }
+    return true;
+  });
+  verificar('o que fica cresce sempre com a faturação, em todas as situações', crescente);
+
+  // As duas perguntas
+  const preco = precoPorConsulta({ ...NUMEROS, liquidoMes: 1200, ...SEM_SALARIO }, FISCAL);
+  verificar('1200 € por mês, 15 consultas por semana, 44 semanas e 250 € de custos: 35 € (o exemplo do guia)', Math.ceil(preco.preco) === 35 && perto(preco.liquido, 14400));
+  const fica = liquidoPorPreco({ ...NUMEROS, preco: preco.preco, ...SEM_SALARIO }, FISCAL);
+  verificar('e a esse preço ficam 1200 € por mês', perto(fica.liquidoMes, 1200));
+  verificar('as faltas sobem o preço', precoPorConsulta({ ...NUMEROS, faltas: 0.1, liquidoMes: 1200, ...SEM_SALARIO }, FISCAL).preco > preco.preco);
+  verificar('um número em falta não dá contas', precoPorConsulta({ ...NUMEROS, consultasSemana: NaN, liquidoMes: 1200, ...SEM_SALARIO }, FISCAL) === null && liquidoPorPreco({ ...NUMEROS, preco: -1, ...SEM_SALARIO }, FISCAL) === null);
+
+  // As ligações partilhadas
+  const valores = { modo: 'fica', liquidoMes: '1200', preco: '50', consultasSemana: '15', semanasAno: '44', faltas: '10', custosMes: '250,5', salario: 'sim', salarioMes: '1 000', inicio: '2', jovem: 'sim', anoJovem: '3' };
+  const ligacao = parametrosDaLigacao(valores);
+  verificar('a ligação leva os números', ligacao === 'modo=fica&preco=50&consultas=15&semanas=44&faltas=10&custos=250.5&salario=1000&inicio=2&jovem=3', ligacao);
+  const lidos = valoresDaLigacao(Object.fromEntries(new URLSearchParams(ligacao)));
+  verificar('e volta a dar os mesmos', lidos.preco === '50' && lidos.custosMes === '250,5' && lidos.salario === 'sim' && lidos.anoJovem === '3' && lidos.inicio === '2' && !lidos.liquidoMes);
+  verificar('o que não é um número fica de fora', Object.keys(valoresDaLigacao({ preco: '<b>1</b>', modo: 'outro', inicio: '9', jovem: '12' })).length === 0);
+
+  const app = await arrancarApp({ env: { CONSULTORIO_PRE_LANCAMENTO: 'nao' } });
+  try {
+    let html = await texto('/quanto-cobrar');
+    verificar('a página abre na pergunta do preço, já com as contas', html.includes('Cobra pelo menos') && html.includes('Para onde vai cada consulta') && html.includes('Quanto me fica?'));
+    verificar('com o endereço canónico e a pré-visualização para as redes', /rel="canonical" href="[^"?]+\/quanto-cobrar"/.test(html) && html.includes('<meta property="og:title"'));
+    verificar('e as regras do ano, com as fontes', html.includes(`Regras de ${FISCAL.ano}, verificadas a`) && html.includes('Lei n.º 73-A/2025'));
+    html = await texto('/quanto-cobrar?modo=fica&preco=50&consultas=15&semanas=44&faltas=10&custos=250&inicio=3&de=calculadora-partilha');
+    verificar('uma ligação partilhada abre com os números dela', html.includes('Ficas com') && html.includes('1588 €') && html.includes('value="50"'));
+    html = await texto('/quanto-cobrar?modo=fica&preco=5');
+    verificar('um preço que não paga as contas diz quanto falta', html.includes('não sobra nada') && html.includes('Ver o preço mínimo'));
+    html = await texto('/quanto-cobrar?inicio=1');
+    verificar('no 1.º ano, avisa do que muda no ano seguinte', html.includes(`Em ${FISCAL.ano + 1}, começas a pagar Segurança Social`));
+  } finally {
+    await app.parar();
+  }
+});

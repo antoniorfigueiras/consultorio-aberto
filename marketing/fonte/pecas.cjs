@@ -292,7 +292,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: 'O preço não é o que *fica para ti*.',
           texto: 'Da consulta saem a Segurança Social, o IRS e os custos do consultório.',
-          visual: cartao({ captura: 'calculadora-contas', largura: 740, x: 170, y: 660 }),
+          visual: cartao({ captura: 'calculadora-reparticao', largura: 740, x: 170, y: 660 }),
         }),
       (n, t) =>
         conteudo({
@@ -322,7 +322,7 @@ const PUBLICACOES = [
         final({
           numero: n, total: t, largura: 540, tamanho: 100,
           titulo: 'Faz a conta em *1 minuto*.',
-          texto: 'A nossa calculadora grátis diz-te o preço mínimo, já com a Segurança Social, o IRS e o IRS Jovem.',
+          texto: 'A nossa calculadora grátis diz-te o preço mínimo, ou quanto te fica, já com a Segurança Social, o IRS e o IRS Jovem.',
           pedido: 'Ligação na bio',
           nota: 'Valores de 2026. Confirma com um contabilista.',
           visual: telemovel({ captura: 'calculadora-resultado', largura: 400, x: 640, y: 300 }),

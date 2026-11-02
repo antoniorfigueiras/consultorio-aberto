@@ -39,17 +39,17 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 **Imagens:** [posts/2-quanto-cobrar/](posts/2-quanto-cobrar/), 6 slides. É o tipo de publicação que as pessoas guardam.
 
 1. **Capa:** Quanto deves *cobrar* por consulta? Guarda para quando fores rever os teus preços.
-2. O preço não é o que *fica para ti*. Da consulta saem a Segurança Social, o IRS e os custos do consultório. (As contas do ano, da calculadora.)
+2. O preço não é o que *fica para ti*. Da consulta saem a Segurança Social, o IRS e os custos do consultório. (Para onde vai cada consulta, da calculadora.)
 3. **Segurança Social:** *21,4%* sobre 70% do que recebes. Nos primeiros 12 meses de atividade, não pagas. Por exemplo, por cada 1000 € que recebes: 1000 € × 70% × 21,4% = 149,80 €.
 4. **IRS:** Pagas IRS sobre *75%* do que recebes. É assim no regime simplificado, em regra. E esses 75% somam-se aos teus outros rendimentos, como um salário.
 5. **IRS Jovem:** Até aos 35 anos, parte do rendimento fica *isenta*. Num gráfico, a parte que não paga IRS em cada um dos primeiros 10 anos de trabalho: 100% no 1.º ano, 75% do 2.º ao 4.º, 50% do 5.º ao 7.º e 25% do 8.º ao 10.º. Em 2026, ficam isentos até 29 542 € por ano.
-6. Faz a conta em *1 minuto*. A nossa calculadora grátis diz-te o preço mínimo, já com a Segurança Social, o IRS e o IRS Jovem. Ligação na bio. Valores de 2026. Confirma com um contabilista. (O resultado da calculadora, no telemóvel.)
+6. Faz a conta em *1 minuto*. A nossa calculadora grátis diz-te o preço mínimo, ou quanto te fica, já com a Segurança Social, o IRS e o IRS Jovem. Ligação na bio. Valores de 2026. Confirma com um contabilista. (O resultado da calculadora, no telemóvel.)
 
 **Legenda:**
 
 > Quanto deves cobrar por consulta? Antes de olhares para o preço dos colegas, faz a tua conta: a Segurança Social, o IRS e os custos saem daí.
 >
-> Fizemos uma calculadora grátis que faz a conta por ti, com o IRS Jovem incluído. Está na ligação da bio.
+> Fizemos uma calculadora grátis que faz a conta por ti, com o IRS Jovem e as ajudas de quem está a começar. Também faz a conta ao contrário: dizes o preço e ela diz quanto te fica por mês. Está na ligação da bio.
 >
 > Guarda esta publicação para quando fores rever os teus preços.
 >

@@ -379,8 +379,11 @@ async function capturarProduto(pasta) {
     const resultado = await posicaoDe(navegador, '.resultado');
     guardar('calculadora-resultado', await navegador.capturar({ y: resultado.y - 24, largura: 390, altura: 844 }));
     guardar('calculadora-preco', await navegador.capturar(resultado));
-    // As contas do ano, sem a nota do fim
-    await navegador.avaliar(`document.querySelector('.contas__nota').style.display = 'none', true`);
+    // Para onde vai cada consulta, sem o botão de partilhar
+    await navegador.avaliar(`document.querySelector('.calculadora__reparticao .acoes').style.display = 'none', true`);
+    guardar('calculadora-reparticao', await navegador.capturar(await posicaoDe(navegador, '.calculadora__reparticao')));
+    // As contas, sem as notas do fim (se houver)
+    await navegador.avaliar(`document.querySelector('.contas__notas')?.remove(), true`);
     guardar('calculadora-contas', await navegador.capturar(await posicaoDe(navegador, 'section[aria-labelledby="t-contas"]')));
 
     // As ferramentas grátis e um guia

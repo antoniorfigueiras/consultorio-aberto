@@ -1,36 +1,49 @@
 {
   "ano": 2026,
-  "fontes": "IRS: Lei n.º 73-A/2025 (Orçamento do Estado para 2026). IAS: Portaria n.º 480-A/2025/1. Atualizar todos os anos.",
+  "verificado": "2026-11-02",
+  "fontes": [
+    "Código do IRS: artigos 12.º-B (IRS Jovem), 25.º (dedução específica), 31.º (regime simplificado), 68.º (taxas), 70.º (mínimo de existência) e 78.º-B (despesas gerais familiares).",
+    "Taxas de 2026: Lei n.º 73-A/2025 (Orçamento do Estado para 2026), com a descida dos seis primeiros escalões autorizada pela Lei n.º 64-B/2026 e aprovada pelo Governo a 29 de outubro de 2026, com efeitos desde 1 de janeiro.",
+    "IAS de 2026: Portaria n.º 480-A/2025/1 (537,13 €).",
+    "Segurança Social: Código dos Regimes Contributivos e Guia Prático do Trabalhador Independente (21,4 % sobre 70 %, mínimo de 20 € por mês, teto de 12 IAS, isenção nos primeiros 12 meses e isenção até 4 IAS para quem também tem salário)."
+  ],
+  "ias": 537.13,
   "irs": {
-    "coeficiente": 0.75,
     "escaloes": [
-      { "ate": 8342, "taxa": 0.125 },
-      { "ate": 12587, "taxa": 0.157 },
-      { "ate": 17838, "taxa": 0.212 },
-      { "ate": 23089, "taxa": 0.241 },
-      { "ate": 29397, "taxa": 0.311 },
-      { "ate": 43090, "taxa": 0.349 },
+      { "ate": 8342, "taxa": 0.122 },
+      { "ate": 12587, "taxa": 0.152 },
+      { "ate": 17838, "taxa": 0.207 },
+      { "ate": 23089, "taxa": 0.236 },
+      { "ate": 29397, "taxa": 0.306 },
+      { "ate": 43090, "taxa": 0.346 },
       { "ate": 46566, "taxa": 0.431 },
       { "ate": 86634, "taxa": 0.446 },
       { "ate": null, "taxa": 0.48 }
-    ]
+    ],
+    "coeficiente": 0.75,
+    "reducaoInicio": [0.5, 0.25],
+    "deducaoEspecificaIAS": 8.54,
+    "despesasJustificadas": 0.15,
+    "segurancaSocialDedutivelAcima": 0.1,
+    "despesasGerais": 250
+  },
+  "minimoExistencia": {
+    "referencia": 12880,
+    "referenciaIAS": 21,
+    "excluiAcimaIAS": 30.8
   },
   "irsJovem": {
-    "limite": 29542.15,
-    "isencao": [
-      { "valor": "1", "nome": "1.º ano (isenção de 100 %)", "percentagem": 1 },
-      { "valor": "2-4", "nome": "2.º ao 4.º ano (75 %)", "percentagem": 0.75 },
-      { "valor": "5-7", "nome": "5.º ao 7.º ano (50 %)", "percentagem": 0.5 },
-      { "valor": "8-10", "nome": "8.º ao 10.º ano (25 %)", "percentagem": 0.25 }
-    ]
+    "idadeMaxima": 35,
+    "limiteIAS": 55,
+    "percentagens": [1, 0.75, 0.75, 0.75, 0.5, 0.5, 0.5, 0.25, 0.25, 0.25]
   },
   "segurancaSocial": {
     "taxa": 0.214,
     "base": 0.7,
-    "minimoMensal": 20
-  },
-  "precoMedio": {
-    "valor": 55,
-    "ano": 2022
+    "minimoMensal": 20,
+    "tetoIAS": 12,
+    "acumulacaoIAS": 4,
+    "salarioMinimoIAS": 1,
+    "taxaTrabalhador": 0.11
   }
 }

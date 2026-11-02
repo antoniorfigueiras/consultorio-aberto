@@ -38,6 +38,10 @@
   --grafico: #1E7F55;
   --grafico-claro: #2A8F63;
   --grafico-trilho: #E1EFE7;
+  /* As outras partes da barra da calculadora, por esta ordem depois do verde (validadas lado a lado, também para daltónicos) */
+  --grafico-custos: #9B4F96;
+  --grafico-seguranca: #C2681F;
+  --grafico-irs: #3F78C9;
 }
 
 *,
@@ -832,19 +836,143 @@ a {
 }
 
 /* ---------- Quanto cobrar (/quanto-cobrar) ---------- */
-.calculadora__campos {
+.calculadora__confianca {
+  margin: -16px 0 24px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+/* As duas perguntas (e, nas contas, por mês ou no ano): botões de rádio com o aspeto de um interruptor */
+.modos {
   display: grid;
-  gap: 22px;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 20px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--linho);
+}
+
+.modo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.modo input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modo:has(input:checked) {
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.modo:has(input:focus-visible) {
+  outline: 3px solid var(--luz);
+  outline-offset: 2px;
+}
+
+.modos--pequenos {
+  margin: 0;
+}
+
+.modos--pequenos .modo {
+  min-height: 36px;
+  padding: 4px 14px;
+  font-size: 14px;
+}
+
+.calculadora__campos,
+.calculadora__situacao {
+  display: grid;
+  gap: 26px;
 }
 
 @media (min-width: 720px) {
   .calculadora__campos {
     grid-template-columns: 1fr 1fr;
+    gap: 30px 32px;
   }
+}
 
-  .calculadora__primeiro-ano {
-    grid-column: 1 / -1;
-  }
+/* Um número com uma régua por baixo: escreve-se o valor certo ou arrasta-se a régua */
+.deslizante__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deslizante .com-unidade {
+  flex: none;
+  width: 116px;
+}
+
+.deslizante .com-unidade input {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.deslizante .com-unidade span {
+  flex: none;
+  width: 16px;
+}
+
+.deslizante__regua {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--tinta);
+  cursor: pointer;
+}
+
+/* Enquanto o resultado está mais abaixo: o número no fundo do ecrã, a mudar com o que escreves */
+.calculadora__resumo {
+  position: fixed;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 10px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  border-radius: 28px;
+  background: var(--tinta);
+  color: var(--areia);
+  box-shadow: 0 10px 30px rgba(20, 53, 45, 0.3);
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.calculadora__resumo strong {
+  font-size: 18px;
+  color: var(--luz);
+}
+
+.calculadora__resumo-ver {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .resultado {
@@ -884,32 +1012,206 @@ a {
   opacity: 0.85;
 }
 
-.contas {
-  display: grid;
-  margin: 0;
+.resultado .acoes {
+  margin-top: 18px;
 }
 
-.contas div {
+/* Os títulos com números ("Para onde vai cada consulta de 37 €") não deixam o número sozinho na linha de baixo */
+.resultado h2,
+.calculadora__reparticao h2 {
+  text-wrap: balance;
+}
+
+.resultado__proximo {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 247, 242, 0.25);
+  font-size: 15px;
+}
+
+/* Para onde vai cada consulta: uma barra com as quatro partes, 2 px de papel entre elas */
+.reparticao {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--borda);
+  gap: 2px;
+  height: 20px;
+  margin: 0 0 16px;
 }
 
-.contas dd {
+.reparticao__parte {
+  flex: 1 1 0;
+  min-width: 4px;
+  border-radius: 4px;
+  background: var(--cor);
+  transition: opacity 0.15s;
+}
+
+.reparticao__parte[data-apagada] {
+  opacity: 0.3;
+}
+
+.reparticao__parte--liquido {
+  --cor: var(--grafico);
+}
+
+.reparticao__parte--custos {
+  --cor: var(--grafico-custos);
+}
+
+.reparticao__parte--seguranca {
+  --cor: var(--grafico-seguranca);
+}
+
+.reparticao__parte--irs {
+  --cor: var(--grafico-irs);
+}
+
+.reparticao__legenda {
+  display: grid;
+  gap: 2px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reparticao__legenda li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.reparticao__legenda li[data-ativa] {
+  background: var(--linho);
+}
+
+.reparticao__cor {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--cor);
+}
+
+.reparticao__percentagem {
+  display: block;
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.reparticao__valor {
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.contas .contas__total {
-  font-weight: 600;
-  border-bottom: 0;
+@media (prefers-reduced-motion: reduce) {
+  .reparticao__parte {
+    transition: none;
+  }
 }
 
-.contas__nota {
-  margin-top: 14px;
+.calculadora__partilha {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--grafite);
+  overflow-wrap: anywhere;
+}
+
+.calculadora__partilha:empty {
+  display: none;
+}
+
+/* As contas, por mês ou no ano */
+.contas__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.grupo .contas__topo h2 {
+  margin: 0;
+}
+
+.contas {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.contas th,
+.contas td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: top;
+}
+
+.contas th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.contas td {
+  padding-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.contas tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+.contas__detalhe {
+  display: block;
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+.contas__notas {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+/* Como fazemos as contas: fechado, com o título a servir de botão */
+.calculadora__metodo summary {
+  cursor: pointer;
+}
+
+.calculadora__metodo summary h2 {
+  display: inline;
+  margin: 0;
+}
+
+.calculadora__metodo[open] summary {
+  margin-bottom: 14px;
+}
+
+.calculadora__metodo ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+.calculadora__metodo .calculadora__fontes {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.calculadora__metodo ul.calculadora__fontes {
+  gap: 4px;
+  margin-top: 6px;
 }
 
 /* ---------- Painel no telemóvel (/painel) ---------- */
@@ -2599,8 +2901,10 @@ a {
   padding-left: 22px;
 }
 
+/* O email do Google (consultorioaberto.pt@gmail.com) não tem onde partir: sem isto, alargava a lista nos ecrãs estreitos */
 .passos-app li {
   padding-left: 4px;
+  overflow-wrap: anywhere;
 }
 
 .dados-copiar {

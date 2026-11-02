@@ -22,7 +22,7 @@ Abre http://localhost:3000.
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
 | `/#experimenta` | Na página principal, "Experimenta aqui": escreve-se o nome, escolhe-se o estilo e a cor e vê-se o site a sério num telemóvel (`lib/experimenta.js` e `modelos/principal/experimenta.js`). "Continuar o meu site" leva ao `/comecar` com isso já respondido |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado (no telemóvel, numa janela por cima das perguntas). O site muda sem recarregar e o que mudou brilha um instante; no modo "Computador", vê-se como num ecrã grande |
-| `/quanto-cobrar` | Calculadora grátis do preço da consulta, com Segurança Social, IRS e IRS Jovem. Serve para atrair psicólogos e leva ao `/comecar` |
+| `/quanto-cobrar` | Calculadora grátis: o preço mínimo da consulta, ou quanto fica por mês a um preço, com a Segurança Social, o IRS, o IRS Jovem, as faltas e os custos. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. O menu leva a cada parte (ver "O painel", abaixo): o Início, os clientes (`/painel/clientes`), as metas (`/painel/metas`), a lista de lançamento (`/painel/lancamento`), de onde vêm os psicólogos (`/painel/origens`) e as definições (`/painel/definicoes`) |
 | `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
 | `/<endereço>/` | O site de um cliente sem domínio próprio, por exemplo `consultorioaberto.pt/joana-silva/`. Os endereços antigos, `/sites/<endereço>/`, levam para aqui. Os endereços das páginas da app estão reservados (`src/lib/enderecos.js`) |
@@ -114,7 +114,7 @@ Precisa do envio de emails (`producao/LEIA-ME.md`, passo 9): sem ele, ninguém c
 
 ## Ferramentas grátis e guias (para atrair psicólogos)
 
-- **A calculadora** (`/quanto-cobrar`): o preço mínimo da consulta, com a Segurança Social, o IRS e o IRS Jovem (`modelos/fiscal.json`, a atualizar todos os anos).
+- **A calculadora** (`/quanto-cobrar`): responde a duas perguntas, o preço mínimo da consulta para ficar com X por mês, ou quanto fica por mês a um preço. Conta a Segurança Social (com a isenção do 1.º ano e a de quem também tem salário), o IRS do regime simplificado (com o desconto dos dois primeiros anos, a regra dos 15 %, o mínimo de existência, o IRS Jovem e o IRS a mais de quem tem salário), as faltas que não se cobram e os custos. Mostra para onde vai cada consulta, as contas por mês ou no ano, quanto muda no ano seguinte e as regras que segue, com as fontes. As contas estão em `lib/calculadora.js` e os valores em `modelos/fiscal.json` (a atualizar todos os anos). O botão "Partilhar estas contas" faz uma ligação com os números (`?modo=fica&preco=50...&de=calculadora-partilha`): quem a abre vê as mesmas contas, e as visitas contam na origem `calculadora-partilha`.
 - **O consentimento informado** (`/consentimento-informado`): escreve-se o nome, a cédula e os contactos e sai o consentimento informado, ou o contrato terapêutico, pronto a imprimir: os mesmos modelos que os clientes têm na app (`modelos/imprimir/`). O documento monta-se no momento e não fica guardado (`lib/consentimento.js`).
 - **Os guias** (`/guias`): textos para quem pesquisa no Google, com o que se publica no Instagram. A lista, os títulos e as descrições estão em `modelos/guias/guias.json`, e o texto de cada guia em `modelos/guias/<endereço>.html`. Um guia novo é um ficheiro novo e uma linha na lista: entra sozinho no `sitemap.xml` e na página `/guias`.
 
@@ -239,7 +239,7 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html` |
 | Tirar o aviso "Rascunho" dos termos e do acordo | `modelos/principal/config.json` (`"termosRevistos": true`) |
 | Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
-| Escalões de IRS, IAS e Segurança Social da calculadora. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
+| As regras da calculadora: escalões de IRS, IAS, mínimo de existência, IRS Jovem e Segurança Social. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json`, com as fotografias em `modelos/exemplo/` (volta a ser lido quando o servidor arranca e sempre que o ficheiro muda) |
 | Ícone do separador do browser (favicon) | `node scripts/icones.cjs`: refaz `public/icone.svg` (claro e escuro, como o browser) e o `favicon.ico` a partir de `modelos/partilhado/marca/simbolo.svg` |
 
@@ -290,7 +290,7 @@ Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas e
 - [ ] Os teus dados em `modelos/principal/config.json`:
   - o WhatsApp (hoje `+351 900 000 000`), o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico (Decreto-Lei 7/2004, artigo 10.º, confirmado no texto da lei) manda mostrar estes dados: aparecem nos termos e no rodapé da página principal;
   - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps (já está: `consultorioaberto.pt@gmail.com`, a conta do projeto, que serve também para a OVH, o serviço de email, o servidor e o Instagram);
-  - o `fornecedorServidor`, se não ficares com a Hetzner. Aparece no acordo de dados e no aviso de privacidade.
+  - o `fornecedorServidor`, se não ficares com a OVH (`OVH SAS (França)`). Aparece no acordo de dados e no aviso de privacidade.
 - [ ] O servidor (`producao/LEIA-ME.md`, passos 1 a 7): na União Europeia, com o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.
 - [ ] Validar o `Caddyfile` no servidor, com `caddy validate --config /etc/caddy/Caddyfile`, antes de ligar o Caddy. Ainda nunca foi validado.
 - [ ] O envio de emails (passo 9): um serviço na União Europeia, os registos SPF e DKIM no DNS e os dados SMTP no `.env.local`. Sem ele, ninguém confirma a inscrição na lista. Se o plano do serviço tiver um limite diário, põe-no em `EMAIL_MAXIMO_POR_DIA`.
@@ -298,6 +298,7 @@ Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas e
 - [ ] Confirmar que `"preLancamento": true` está em `config.json` (já está): a página principal mostra a lista, e o `/comecar`, os pedidos e o diretório estão fechados.
 - [ ] Inscrever-te tu na lista, no site já no ar, e confirmar que o email chega à caixa de entrada (e não ao spam).
 - [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
+- [ ] Confirmar no Diário da República que saiu o decreto-lei com a descida das taxas de IRS de 2026 (autorizada pela Lei n.º 64-B/2026 e aprovada pelo Governo a 29/10/2026). A calculadora já usa as taxas novas: se as publicadas forem outras, corrige `irs.escaloes` e `verificado` em `modelos/fiscal.json`. Se ainda não tiver saído, volta a ver antes de 7 de dezembro, quando a calculadora vai aos grupos do Facebook.
 
 ### Fase 2: o dia do lançamento
 
@@ -338,7 +339,7 @@ O risco que fica é pequeno, mas existe: um erro num documento pode trazer uma q
 
 ### Todos os anos
 
-- [ ] Atualizar `modelos/fiscal.json` com o Orçamento do Estado: os escalões de IRS, o IAS e a Segurança Social da calculadora.
+- [ ] Atualizar `modelos/fiscal.json` com o Orçamento do Estado: os escalões de IRS, o IAS, o mínimo de existência, o IRS Jovem e a Segurança Social da calculadora, as fontes e a data em `verificado`. O teste `calculadora` tem contas feitas à mão com os valores de 2026 e falha de propósito: refaz as contas com os valores novos.
 
 ### Mais tarde
 

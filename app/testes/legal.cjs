@@ -9,6 +9,8 @@ const {
 
 // O que ficou entre parênteses retos nos rascunhos, para decidir
 const PENDENTES = /\[(Por confirmar|cidade|30\]|nome do fornecedor)/;
+// O fornecedor do servidor, como está no config.json (aparece no acordo de dados e no aviso de privacidade)
+const FORNECEDOR = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modelos', 'principal', 'config.json'), 'utf8')).fornecedorServidor;
 
 executar(async () => {
   const push = await servicoDeNotificacoes();
@@ -28,7 +30,7 @@ executar(async () => {
     verificar('e que o site só se publica com o registo na ERS e o NIF', html.includes('o registo na Entidade Reguladora da Saúde (ERS) e o NIF'));
     verificar('a página principal identifica quem presta o serviço, no rodapé', (await texto('/')).includes('um serviço de [O teu nome] · NIF [O teu NIF] · [A tua morada]'));
     html = await texto('/acordo-dados');
-    verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes('Hetzner Online GmbH (Alemanha)') && !PENDENTES.test(html));
+    verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));
     verificar('e tem o que o artigo 28.º pede', ['dura enquanto durar o serviço', 'avisamos-te', 'avaliação de impacto', 'auditorias e inspeções', 'nunca é gravado em disco'].every((parte) => html.includes(parte)));
 
     // ---------- Aviso de privacidade do Consultório Aberto ----------
@@ -36,7 +38,7 @@ executar(async () => {
     verificar('o aviso diz o que se faz com os pagamentos, as origens e os convites', ['Os pagamentos (datas e valores)', 'De onde veio o teu pedido', 'quem te convidou'].every((parte) => html.includes(parte)));
     verificar('com o fundamento de cada coisa', ['alínea b)', 'alínea c)', 'alínea f)', 'alínea a)'].every((parte) => html.includes(parte)));
     verificar('diz quanto tempo ficam os pedidos que não avançam', html.includes('apagamo-lo ao fim de um ano sem novidades'));
-    verificar('com quem são partilhados e as transferências', html.includes('Hetzner Online GmbH (Alemanha)') && html.includes('Quadro de Privacidade de Dados UE-EUA'));
+    verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Quadro de Privacidade de Dados UE-EUA'));
     verificar('e explica o cookie da sessão e as respostas guardadas no browser', html.includes('usam um cookie para manter a sessão iniciada') && html.includes('as respostas ficam guardadas no teu browser'));
     verificar('com todos os direitos', ['a portabilidade', 'opor-te', 'retirá-lo'].every((parte) => html.includes(parte)));
 

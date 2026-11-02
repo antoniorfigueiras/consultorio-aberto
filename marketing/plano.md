@@ -96,13 +96,15 @@ As publicações das semanas 4 a 6 já estão feitas (da 7 à 12). Para as segui
 
 ## Crescer sem reuniões: as três ferramentas
 
+Para o arranque do Instagram do zero (os primeiros 100 seguidores e as mensagens prontas), ver [primeiros-100.md](primeiros-100.md).
+
 - **Os convites na lista.** Depois de confirmar, cada inscrito vê o seu lugar na fila e uma ligação sua, para convidar colegas: por cada colega que entra por ela e confirma, passa 10 lugares à frente. Na semana 6, pede numa story que partilhem a ligação. No painel, em "Lista de lançamento", vês quem trouxe colegas.
 - **As ferramentas grátis, para os grupos.** A calculadora (`/quanto-cobrar`) e o consentimento informado (`/consentimento-informado`) resolvem um problema real, por isso partilham-se sem parecer publicidade. Em cada grupo, usa a ligação com o seu `?de=`.
 - **Os guias, para o Google.** Em `/guias` estão quatro guias com o que publicaste: quanto cobrar, o consentimento informado, o Google Maps e a agenda cheia. Trazem visitas durante meses, sem mais trabalho. Quando uma publicação correr bem no Instagram, pede ao Claude o guia dela.
 
 ## Parcerias sem reuniões
 
-Tudo por mensagem direta. Quem procurar:
+Tudo por mensagem direta, a partir do Instagram @consultorioaberto (nunca da tua conta pessoal). Quem procurar:
 
 - psicólogos portugueses com 2 000 a 20 000 seguidores: chegam a colegas e costumam responder;
 - núcleos e associações de estudantes de psicologia;
@@ -110,7 +112,7 @@ Tudo por mensagem direta. Quem procurar:
 
 Mensagem modelo (troca o que está entre parênteses retos):
 
-> Olá, [nome]! Sou o [o teu nome], do Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostava de te oferecer [a tua oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
 

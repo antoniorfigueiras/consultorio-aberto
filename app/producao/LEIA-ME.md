@@ -25,7 +25,7 @@ Os comandos abaixo são para correr no servidor, como `root`. Onde aparece `IP_D
 ## Antes de começar
 
 - **O domínio `consultorioaberto.pt`**, registado num registador de domínios `.pt`.
-- **Um servidor virtual (VPS)** com Ubuntu 24.04 LTS e pelo menos 2 GB de memória (a compilação da app precisa). Escolhe um fornecedor com centros de dados na União Europeia, por causa do RGPD (por exemplo, a Hetzner, na Alemanha e na Finlândia). Liga as cópias de segurança automáticas do fornecedor: copiam o disco todo e salvam-te se perderes o servidor.
+- **Um servidor virtual (VPS)** com Ubuntu 24.04 LTS e pelo menos 2 GB de memória (a compilação da app precisa). Escolhe um fornecedor com centros de dados na União Europeia, por causa do RGPD (por exemplo, a OVH, com o VPS-1 num centro de dados em França: tem 4 GB e uma cópia de segurança diária incluída). Liga as cópias de segurança automáticas do fornecedor: copiam o disco todo e salvam-te se perderes o servidor.
 - **Uma chave SSH** no teu computador. Se ainda não tens, cria-a no PowerShell com `ssh-keygen -t ed25519` e carrega no Enter a todas as perguntas.
 - **Acesso ao repositório** no GitHub.
 

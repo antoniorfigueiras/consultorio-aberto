@@ -9,6 +9,7 @@ O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lan
 | [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
 | [stories.md](stories.md) | O calendário das stories, semana a semana, e o autocolante a pôr em cada uma |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |
+| [primeiros-100.md](primeiros-100.md) | Os primeiros 100 seguidores: o que fazer antes do dia 28, os 15 minutos de cada dia e as mensagens prontas, todas pelas contas do projeto (parcerias em colaboração, grupos do Facebook como página, núcleos de estudantes) |
 | [identidade.md](identidade.md) | A identidade gráfica: cores, letras, logótipo, tamanhos e tom de voz, para peças novas |
 | [imagens/](imagens/) | A fotografia de perfil (`perfil-instagram.png`, para o Instagram e o Facebook), a capa da página de Facebook (`capa-facebook.png`) e os logótipos em PNG |
 | [fonte/](fonte/) | O programa que gera as imagens e os vídeos, e as fotografias (com os créditos em [fonte/fotografias/CREDITOS.md](fonte/fotografias/CREDITOS.md)) |
