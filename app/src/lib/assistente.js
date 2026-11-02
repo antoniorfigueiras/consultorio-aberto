@@ -2,6 +2,7 @@
 // Corre no browser e no servidor: não pode importar módulos do Node.
 import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
+import { erroDoTelefone } from './telefone';
 
 export const TITULOS = ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'];
 
@@ -94,14 +95,60 @@ function erroDeLista(itens, minimo, maximo) {
   return '';
 }
 
-// Devolve o erro de um passo, ou '' se estiver tudo bem
-export function erroDoPasso(passo, r) {
-  switch (passo) {
+// A cédula da Ordem dos Psicólogos só tem algarismos, até 6 (o exemplo da Ordem é "Cédula Profissional 000000"), também
+// nos psicólogos júnior. Os espaços não contam. Outras ordens têm outros formatos: rever antes de abrir outra profissão.
+export const cedulaValida = (valor) => /^\d{1,6}$/.test(String(valor ?? '').replace(/\s+/g, ''));
+
+// O erro de um campo só, ou '' se estiver bem: os passos usam estas regras, e os formulários verificam-nas ao vivo,
+// enquanto se escreve (componentes/VerificarFormulario.js)
+export function erroDoCampo(campo, r) {
+  switch (campo) {
     case 'nome': {
       const nome = texto(r.nome);
       if (nome.length < 2) return r.tipo === 'clinica' ? 'Escreve o nome da clínica.' : 'Escreve o teu nome.';
       return nome.length > 80 ? 'No máximo 80 caracteres.' : '';
     }
+    case 'titulo': {
+      const titulo = texto(r.titulo);
+      if (!titulo) return 'Escolhe ou escreve como te apresentas.';
+      return titulo.length > 80 ? 'No máximo 80 caracteres.' : '';
+    }
+    case 'cedula':
+      if (!texto(r.cedula)) return 'Escreve o número da tua cédula.';
+      return cedulaValida(r.cedula) ? '' : 'A cédula da Ordem só tem algarismos (até 6), por exemplo 12345.';
+    case 'cidade':
+      if (r.onde !== 'online' && !texto(r.cidade)) return 'Escreve a cidade do consultório.';
+      return texto(r.cidade).length > 60 ? 'A cidade pode ter até 60 caracteres.' : '';
+    case 'morada':
+      return texto(r.morada).length > 200 ? 'A morada pode ter até 200 caracteres.' : '';
+    case 'duracao': {
+      const duracao = Number(algarismos(r.duracao));
+      return !duracao || duracao < 10 || duracao > 180 ? 'Escreve a duração em minutos.' : '';
+    }
+    case 'preco': {
+      const preco = String(r.preco ?? '').trim().replace(',', '.');
+      return /^\d{1,3}(\.\d{1,2})?$/.test(preco) ? '' : 'Escreve o preço em euros, só com algarismos (por exemplo, 55 ou 47,50).';
+    }
+    // Com o indicativo escolhido ao lado (ou escrito no número): quantos algarismos tem um número desse país
+    case 'telefone':
+      return erroDoTelefone(r.telefone, r.indicativo);
+    case 'whatsapp': {
+      if (r.mesmoWhatsapp) return '';
+      const erro = erroDoTelefone(r.whatsapp, r.indicativoWhatsapp);
+      return erro === 'Escreve o teu telefone.' ? 'Escreve o número do WhatsApp.' : erro && `WhatsApp: ${erro.charAt(0).toLowerCase()}${erro.slice(1)}`;
+    }
+    case 'email':
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(r.email)) ? '' : 'O email não parece válido.';
+    default:
+      return '';
+  }
+}
+
+// Devolve o erro de um passo, ou '' se estiver tudo bem
+export function erroDoPasso(passo, r) {
+  switch (passo) {
+    case 'nome':
+      return erroDoCampo('nome', r);
     case 'equipa': {
       const equipa = Array.isArray(r.equipa) ? r.equipa : [];
       if (!equipa.length) return 'Junta pelo menos um psicólogo da equipa.';
@@ -110,6 +157,7 @@ export function erroDoPasso(passo, r) {
         const quem = `O psicólogo ${i + 1}`;
         if (texto(membro?.nome).length < 2) return `${quem} precisa do nome.`;
         if (!texto(membro?.cedula)) return `${quem} precisa do número da cédula.`;
+        if (!cedulaValida(membro?.cedula)) return `A cédula do psicólogo ${i + 1} só tem algarismos (até 6).`;
         if (texto(membro?.nome).length > 80 || texto(membro?.titulo).length > 80 || texto(membro?.cedula).length > 20) return `${quem} tem um campo demasiado longo.`;
       }
       return '';
@@ -127,15 +175,11 @@ export function erroDoPasso(passo, r) {
       if (r.cor && !CORES.some((opcao) => opcao.valor === r.cor)) return 'Escolhe uma cor.';
       return !r.letra || LETRAS.some((opcao) => opcao.valor === r.letra) ? '' : 'Escolhe a letra dos títulos.';
     }
-    case 'titulo': {
-      const titulo = texto(r.titulo);
-      if (!titulo) return 'Escolhe ou escreve como te apresentas.';
-      return titulo.length > 80 ? 'No máximo 80 caracteres.' : '';
-    }
+    case 'titulo':
+      return erroDoCampo('titulo', r);
     case 'cedula': {
-      const cedula = texto(r.cedula);
-      if (!cedula) return 'Escreve o número da tua cédula.';
-      if (cedula.length > 20) return 'No máximo 20 caracteres.';
+      const erro = erroDoCampo('cedula', r);
+      if (erro) return erro;
       // O registo na ERS e o NIF podem ficar para depois, mas o site só se publica com eles
       if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
       const nif = String(r.nif ?? '').replace(/\s+/g, '');
@@ -143,25 +187,21 @@ export function erroDoPasso(passo, r) {
     }
     case 'onde': {
       if (!ONDE.some((opcao) => opcao.valor === r.onde)) return 'Escolhe uma opção.';
-      if (r.onde !== 'online' && !texto(r.cidade)) return 'Escreve a cidade do consultório.';
-      if (texto(r.cidade).length > 60) return 'A cidade pode ter até 60 caracteres.';
+      const cidade = erroDoCampo('cidade', r);
+      if (cidade) return cidade;
       if (texto(r.moradaProfissional).length > 200) return 'A morada profissional pode ter até 200 caracteres.';
-      return texto(r.morada).length > 200 ? 'A morada pode ter até 200 caracteres.' : '';
+      return erroDoCampo('morada', r);
     }
     case 'paraQuem':
       return erroDeLista(lista(r.paraQuem), 1, 8);
     case 'areas':
       return erroDeLista(lista(r.areas), 1, 8);
-    case 'consulta': {
-      const duracao = Number(algarismos(r.duracao));
-      if (!duracao || duracao < 10 || duracao > 180) return 'Escreve a duração em minutos.';
-      const preco = String(r.preco ?? '').trim().replace(',', '.');
-      return /^\d{1,3}(\.\d{1,2})?$/.test(preco) ? '' : 'Escreve o preço em euros, só com algarismos.';
-    }
+    case 'consulta':
+      return erroDoCampo('duracao', r) || erroDoCampo('preco', r);
     case 'contactos': {
-      if (algarismos(r.telefone).length < 9) return 'Escreve um telefone com pelo menos 9 algarismos.';
-      if (!r.mesmoWhatsapp && algarismos(r.whatsapp).length < 9) return 'Escreve o número do WhatsApp.';
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(r.email)) ? '' : 'O email não parece válido.';
+      const telefone = erroDoCampo('telefone', r);
+      if (telefone) return telefone;
+      return erroDoCampo('whatsapp', r) || erroDoCampo('email', r);
     }
     case 'vagas':
       if (!VAGAS.some((opcao) => opcao.valor === r.vagas)) return 'Diz-nos se aceitas novos pacientes.';

@@ -18,6 +18,7 @@ import {
   passosDe,
 } from '@/lib/assistente';
 import { CORES, ESTILOS, LETRAS, tomDoLogotipo } from '@/lib/aspeto';
+import CampoTelefone from '@/componentes/CampoTelefone';
 
 const CHAVE_GUARDADA = 'consultorio-aberto:pedido';
 const MAXIMO_FOTOGRAFIA = 10 * 1024 * 1024;
@@ -1194,15 +1195,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <div className="campos-extra">
               <div className="acrescentar">
                 <label htmlFor="r-telefone">Telefone</label>
-                <input
-                  id="r-telefone"
-                  data-principal
-                  type="tel"
-                  autoComplete="tel"
-                  maxLength={30}
-                  value={respostas.telefone}
-                  onChange={(evento) => mudar('telefone', evento.target.value)}
-                />
+                <CampoTelefone id="r-telefone" principal valorInicial={respostas.telefone} aoMudar={(valor) => mudar('telefone', valor)} />
               </div>
               <div className="caixa-verificacao">
                 <input
@@ -1216,7 +1209,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               {!respostas.mesmoWhatsapp && (
                 <div className="acrescentar">
                   <label htmlFor="r-whatsapp">Número do WhatsApp</label>
-                  <input id="r-whatsapp" type="tel" maxLength={30} value={respostas.whatsapp} onChange={(evento) => mudar('whatsapp', evento.target.value)} />
+                  <CampoTelefone id="r-whatsapp" valorInicial={respostas.whatsapp} aoMudar={(valor) => mudar('whatsapp', valor)} />
                 </div>
               )}
               <div className="acrescentar">

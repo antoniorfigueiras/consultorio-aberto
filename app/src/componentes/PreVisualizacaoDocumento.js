@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { juntarTelefone } from '@/lib/telefone';
 
 // As secções de cada documento, pela ordem dos modelos (modelos/imprimir/consentimento.html e contrato.html), com as
 // linhas de texto a fingir de cada uma. "online" só aparece a quem dá consultas online; "preco" e "duracao" mostram o
@@ -61,6 +62,8 @@ export default function PreVisualizacaoDocumento({ formulario, cor }) {
     return escrito ? <span>{escrito}</span> : <span className="previa__vazio">{exemplo}</span>;
   };
   const documento = DOCUMENTOS[valores.peca] ?? DOCUMENTOS.consentimento;
+  // Como no documento: os números de outros países com o indicativo da lista ao lado (componentes/CampoTelefone.js)
+  const telefone = String(valores.telefone ?? '').trim() && juntarTelefone(valores.indicativo, valores.telefone);
   const online = valores.onde !== 'consultorio';
   const lugar = String(valores.morada || valores.cidade || '').trim() || (valores.onde === 'online' ? 'Consultas online' : '');
   const identidade = (
@@ -91,7 +94,7 @@ export default function PreVisualizacaoDocumento({ formulario, cor }) {
             <p className="previa__identidade">
               {identidade}, membro da Ordem dos Psicólogos Portugueses com a cédula profissional n.º {valor('cedula', '00000')}.
               <br />
-              {lugar ? <span>{lugar}</span> : <span className="previa__vazio">A tua cidade</span>} · {valor('telefone', 'O teu telefone')} ·{' '}
+              {lugar ? <span>{lugar}</span> : <span className="previa__vazio">A tua cidade</span>} · {telefone ? <span>{telefone}</span> : <span className="previa__vazio">O teu telefone</span>} ·{' '}
               {valor('email', 'O teu email')}
             </p>
           </>

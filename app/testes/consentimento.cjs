@@ -62,7 +62,40 @@ executar(async () => {
     // ---------- Os erros ----------
     r = await pedirDocumento({ ...DADOS, cedula: '', peca: 'consentimento' });
     verificar('sem a cédula, volta ao formulário', r.status === 303 && r.headers.get('location') === '/consentimento-informado?erro=cedula#formulario', r.headers.get('location'));
-    verificar('a dizer o que falta', (await texto('/consentimento-informado?erro=cedula')).includes('Escreve o número da tua cédula profissional.'));
+    verificar('a dizer o que falta', (await texto('/consentimento-informado?erro=cedula')).includes('Escreve o número da tua cédula profissional, só com algarismos'));
+    r = await pedirDocumento({ ...DADOS, cedula: 'OPP 12A', peca: 'consentimento' });
+    verificar('uma cédula que não é da Ordem (letras) também volta', r.headers.get('location')?.includes('erro=cedula'));
+    r = await pedirDocumento({ ...DADOS, cedula: '1234567', peca: 'consentimento' });
+    verificar('e uma com mais de 6 algarismos', r.headers.get('location')?.includes('erro=cedula'));
+    r = await pedirDocumento({ ...DADOS, cedula: ' 012 345 ', peca: 'consentimento' });
+    verificar('os espaços não contam', r.status === 200);
+
+    // ---------- O telefone, com o indicativo ----------
+    r = await pedirDocumento({ ...DADOS, indicativo: '+351', telefone: '912345678', peca: 'consentimento' });
+    verificar('um número português sai em grupos de três, sem indicativo', (await r.text()).includes('912 345 678'));
+    r = await pedirDocumento({ ...DADOS, indicativo: '+44', telefone: '07911 123456', peca: 'consentimento' });
+    verificar('um número de outro país sai com o indicativo e sem o 0 da frente', (await r.text()).includes('+44 7911 123456'));
+    r = await pedirDocumento({ ...DADOS, indicativo: '+351', telefone: '9123456789', peca: 'consentimento' });
+    verificar('em Portugal, mais de 9 algarismos não passa', r.headers.get('location')?.includes('erro=contactos'));
+    r = await pedirDocumento({ ...DADOS, indicativo: '+351', telefone: '812345678', peca: 'consentimento' });
+    verificar('nem um número que não começa por 2, 3 ou 9', r.headers.get('location')?.includes('erro=contactos'));
+    r = await pedirDocumento({ ...DADOS, indicativo: '+33', telefone: '612345678', peca: 'consentimento' });
+    verificar('em França, 9 algarismos passam', r.status === 200);
+    html = await texto('/consentimento-informado');
+    verificar(
+      'o telefone tem a lista dos indicativos, com Portugal escolhido, e as sugestões do título são fichas (sem a lista do browser)',
+      /<select id="d-telefone-indicativo" name="indicativo" aria-label="Indicativo do país">/.test(html) &&
+        /<option value="\+351" selected="">Portugal \(\+351\)<\/option>/.test(html) &&
+        !html.includes('<datalist') &&
+        html.includes('aria-label="Sugestões para como te apresentas"'),
+    );
+    html = await texto('/consentimento-informado');
+    verificar(
+      'cada campo tem o lugar da mensagem da verificação ao vivo, ligado ao campo para os leitores de ecrã',
+      ['nome', 'titulo', 'cedula', 'cidade', 'morada', 'preco', 'telefone', 'email'].every(
+        (campo) => html.includes(`aria-describedby="d-${campo}-erro"`) && html.includes(`id="d-${campo}-erro" aria-live="polite" hidden=""`),
+      ),
+    );
     r = await pedirDocumento({ ...DADOS, onde: 'consultorio', cidade: '', peca: 'consentimento' });
     verificar('com consultório, a cidade faz falta', r.headers.get('location')?.includes('erro=onde'));
     verificar('um erro inventado não aparece', !(await texto('/consentimento-informado?erro=<b>olá</b>')).includes('olá'));

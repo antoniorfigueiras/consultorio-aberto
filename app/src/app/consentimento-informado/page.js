@@ -1,6 +1,9 @@
 import { headers } from 'next/headers';
 import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
+import CampoTelefone from '@/componentes/CampoTelefone';
 import LembrarDados from '@/componentes/LembrarDados';
+import SugestoesDoCampo from '@/componentes/SugestoesDoCampo';
+import VerificarFormulario from '@/componentes/VerificarFormulario';
 import PreVisualizacaoDocumento from '@/componentes/PreVisualizacaoDocumento';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
@@ -129,20 +132,19 @@ export default async function ConsentimentoInformado({ searchParams }) {
                   <div className="campos-documento">
                     <div className="campo">
                       <label htmlFor="d-nome">Nome</label>
-                      <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required />
+                      <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required aria-describedby="d-nome-erro" />
+                      <p className="campo__erro" id="d-nome-erro" aria-live="polite" hidden />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-titulo">Como te apresentas</label>
-                      <input id="d-titulo" name="titulo" type="text" list="d-titulos" maxLength={80} placeholder="Por exemplo, Psicóloga clínica" required />
-                      <datalist id="d-titulos">
-                        {TITULOS.map((titulo) => (
-                          <option key={titulo} value={titulo} />
-                        ))}
-                      </datalist>
+                      <input id="d-titulo" name="titulo" type="text" maxLength={80} placeholder="Por exemplo, Psicóloga clínica" required aria-describedby="d-titulo-erro" />
+                      <p className="campo__erro" id="d-titulo-erro" aria-live="polite" hidden />
+                      <SugestoesDoCampo campo="d-titulo" opcoes={TITULOS} rotulo="Sugestões para como te apresentas" />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-cedula">Cédula profissional n.º</label>
-                      <input id="d-cedula" name="cedula" type="text" inputMode="numeric" maxLength={20} required />
+                      <input id="d-cedula" name="cedula" type="text" inputMode="numeric" maxLength={20} placeholder="Por exemplo, 12345" required aria-describedby="d-cedula-erro" />
+                      <p className="campo__erro" id="d-cedula-erro" aria-live="polite" hidden />
                     </div>
                   </div>
                 </fieldset>
@@ -163,13 +165,15 @@ export default async function ConsentimentoInformado({ searchParams }) {
                       <label htmlFor="d-cidade">
                         Cidade do consultório <span className="campo__opcional">(se tiveres)</span>
                       </label>
-                      <input id="d-cidade" name="cidade" type="text" maxLength={60} />
+                      <input id="d-cidade" name="cidade" type="text" maxLength={60} aria-describedby="d-cidade-erro" />
+                      <p className="campo__erro" id="d-cidade-erro" aria-live="polite" hidden />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-morada">
                         Morada <span className="campo__opcional">(opcional)</span>
                       </label>
-                      <input id="d-morada" name="morada" type="text" maxLength={200} />
+                      <input id="d-morada" name="morada" type="text" maxLength={200} aria-describedby="d-morada-erro" />
+                      <p className="campo__erro" id="d-morada-erro" aria-live="polite" hidden />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-duracao">Duração da consulta</label>
@@ -191,8 +195,11 @@ export default async function ConsentimentoInformado({ searchParams }) {
                         maxLength={6}
                         pattern="\d{1,3}([.,]\d{1,2})?"
                         defaultValue={precoDaCalculadora}
+                        placeholder="Por exemplo, 55"
                         required
+                        aria-describedby="d-preco-erro"
                       />
+                      <p className="campo__erro" id="d-preco-erro" aria-live="polite" hidden />
                     </div>
                   </div>
                 </fieldset>
@@ -201,11 +208,13 @@ export default async function ConsentimentoInformado({ searchParams }) {
                   <div className="campos-documento">
                     <div className="campo">
                       <label htmlFor="d-telefone">Telefone</label>
-                      <input id="d-telefone" name="telefone" type="tel" autoComplete="tel" maxLength={30} required />
+                      <CampoTelefone id="d-telefone" nome="telefone" nomeIndicativo="indicativo" required describedBy="d-telefone-erro" />
+                      <p className="campo__erro" id="d-telefone-erro" aria-live="polite" hidden />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-email">Email</label>
-                      <input id="d-email" name="email" type="email" autoComplete="email" maxLength={120} required />
+                      <input id="d-email" name="email" type="email" autoComplete="email" maxLength={120} required aria-describedby="d-email-erro" />
+                      <p className="campo__erro" id="d-email-erro" aria-live="polite" hidden />
                     </div>
                   </div>
                 </fieldset>
@@ -218,6 +227,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
                   </button>
                   <p className="campo__ajuda">Abre num separador novo, pronto a imprimir ou a guardar em PDF. Antes, podes mudar o texto: carrega nele e escreve.</p>
                   <LembrarDados formulario="formulario" />
+                  <VerificarFormulario formulario="formulario" />
                 </div>
               </section>
             </form>

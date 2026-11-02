@@ -118,12 +118,12 @@ executar(async () => {
     const documento = async (peca) => texto(`/meu/imprimir/${peca}`, sessao);
     html = await documento('consentimento');
     verificar('consentimento: os dois pais assinam pelos menores, mesmo separados', html.includes('em regra, os dois pais, mesmo que estejam separados'));
-    verificar('consentimento: a partir dos 16 anos, o jovem também consente (Código Deontológico, 1.8)', html.includes('A partir dos 16 anos, dá também o seu consentimento'));
-    verificar('consentimento: remete para o aviso de privacidade', html.includes('como explica o aviso de privacidade que lhe entreguei'));
-    verificar('consentimento: os limites do sigilo do Código Deontológico (2.7 e 2.11)', html.includes('maus-tratos') && html.includes('Um tribunal também pode exigir informação'));
+    verificar('consentimento: a partir dos 16 anos, o jovem também consente (Código Deontológico, 1.8)', html.includes('a partir dos 16 anos, dá também o seu consentimento'));
+    verificar('consentimento: remete para o aviso de privacidade', html.includes('como explica o aviso de privacidade, que lhe entreguei'));
+    verificar('consentimento: os limites do sigilo do Código Deontológico (2.7, 2.11 e 2.12)', html.includes('maus-tratos') && html.includes('quando um tribunal o exigir') && html.includes('na minha defesa'));
     verificar('consentimento: o processo é do paciente e guarda-se 5 anos (5.5)', html.includes('O processo é seu') && html.includes('durante 5 anos depois do fim do acompanhamento'));
-    verificar('consentimento: as consultas online, com os limites e sem gravações (2.9 e 1.15)', html.includes('Têm limites') && html.includes('só com o seu acordo por escrito'));
-    verificar('consentimento: o preço dos relatórios combina-se antes (5.20)', html.includes('Relatórios, declarações e outros serviços'));
+    verificar('consentimento: as consultas online, com os limites, e as gravações só com consentimento escrito (2.9 e 1.15)', html.includes('Têm, no entanto, limites') && html.includes('só se faz com o seu consentimento escrito'));
+    verificar('consentimento: o preço dos relatórios combina-se antes (5.20)', html.includes('Relatórios, declarações, deslocações e outros serviços'));
     html = await documento('privacidade-pacientes');
     verificar('aviso aos pacientes: fundamentos, portabilidade e o que é obrigatório', ['artigo 6.º, n.º 1, alínea b)', 'artigo 29.º da Lei n.º 58/2019', 'portabilidade', 'Não tomo decisões automatizadas'].every((parte) => html.includes(parte)));
     verificar('aviso aos pacientes: prazos certos para o processo e para as faturas', html.includes('Guardo o processo durante 5 anos') && html.includes('em regra, 10 anos'));
@@ -131,7 +131,7 @@ executar(async () => {
     verificar('registo de tratamentos: com as estatísticas do site e as transferências', html.includes('4. Estatísticas do site') && html.includes('Fora da UE'));
     html = await documento('contrato');
     verificar('contrato: as faltas podem ser cobradas, como no consentimento', html.includes('pode ser cobrada'));
-    verificar('contrato: e o preço dos relatórios combina-se antes', html.includes('Relatórios, declarações e outros serviços'));
+    verificar('contrato: e o preço dos relatórios combina-se antes', html.includes('Relatórios, declarações, deslocações e outros serviços'));
     html = await documento('cartaz-qr');
     verificar('cartaz: com a ordem que emite a cédula e a morada do consultório', html.includes('Cédula n.º 11111 · Ordem dos Psicólogos Portugueses') && html.includes('Rua A, 1, 4700-001 Braga'));
     verificar('cartaz: sem registo na ERS nem NIF, a linha fica vazia (e escondida)', !html.includes('Registo ERS') && !html.includes('NIF '));

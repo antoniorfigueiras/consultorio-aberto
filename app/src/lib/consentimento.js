@@ -1,5 +1,6 @@
 import { RESPOSTAS_INICIAIS, dadosDoAssistente, erroDoPasso } from './assistente';
 import { paginaParaImprimir } from './imprimir';
+import { juntarTelefone } from './telefone';
 
 // A ferramenta grátis do consentimento informado (/consentimento-informado), para atrair psicólogos, como a calculadora:
 // o consentimento informado e o contrato terapêutico que os clientes têm na app, preenchidos com o que se escreve no
@@ -14,16 +15,18 @@ const CAMPOS = ['nome', 'titulo', 'cedula', 'onde', 'cidade', 'morada', 'duracao
 export const ERROS_DO_FORMULARIO = {
   nome: 'Escreve o teu nome.',
   titulo: 'Escreve como te apresentas, por exemplo Psicóloga clínica.',
-  cedula: 'Escreve o número da tua cédula profissional.',
+  cedula: 'Escreve o número da tua cédula profissional, só com algarismos (até 6), por exemplo 12345.',
   onde: 'Escolhe onde dás consultas e, se tiveres consultório, escreve a cidade.',
-  consulta: 'Escreve a duração da consulta em minutos e o preço em euros, só com algarismos.',
-  contactos: 'Escreve um telefone com 9 algarismos e um email válido.',
+  consulta: 'Escreve a duração da consulta em minutos e o preço em euros, só com algarismos (por exemplo, 55 ou 47,50).',
+  contactos: 'Escreve um telefone completo (em Portugal, 9 algarismos, a começar por 2, 3 ou 9) e um email válido.',
 };
 
 /** Lê o formulário (FormData). Devolve { respostas } ou { passo } do primeiro campo por corrigir. */
 export function lerFormulario(formulario) {
   const respostas = { ...RESPOSTAS_INICIAIS, mesmoWhatsapp: true };
   for (const campo of CAMPOS) respostas[campo] = String(formulario.get(campo) ?? '').slice(0, 300);
+  // O indicativo vem na lista ao lado do número (componentes/CampoTelefone.js): fica junto, como se guarda
+  respostas.telefone = juntarTelefone(String(formulario.get('indicativo') ?? ''), respostas.telefone);
   const passo = PASSOS.find((nome) => erroDoPasso(nome, respostas));
   return passo ? { passo } : { respostas };
 }

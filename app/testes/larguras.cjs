@@ -66,7 +66,8 @@ const CORTADOS = `(() => {
     const estilo = getComputedStyle(elemento);
     return elemento.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
   };
-  const visivel = (elemento) => elemento.getClientRects().length > 0 && getComputedStyle(elemento).visibility !== 'hidden';
+  // Transparente também não se vê: por exemplo, a lista do indicativo do telefone, por cima do "+351" (CampoTelefone.js)
+  const visivel = (elemento) => elemento.getClientRects().length > 0 && getComputedStyle(elemento).visibility !== 'hidden' && getComputedStyle(elemento).opacity !== '0';
   const nome = (elemento) => elemento.tagName.toLowerCase() + (elemento.id ? '#' + elemento.id : '') + (typeof elemento.className === 'string' && elemento.className.trim() ? '.' + elemento.className.trim().split(/\\s+/).join('.') : '');
   const cortados = [];
   for (const lista of document.querySelectorAll('select:not([multiple])')) {
