@@ -401,11 +401,12 @@ function ComoFazemos({ fiscal }) {
   );
 }
 
-// O fim: antes de abrir, a inscrição na lista de lançamento ali mesmo (o formulário da página principal, que funciona sem
-// JavaScript, com a origem e o código do colega que convidou); depois, o /comecar
-function Chamada({ preLancamento, origem, colega }) {
+// Logo a seguir ao resultado: antes de abrir, a inscrição na lista de lançamento ali mesmo (o formulário da página
+// principal, que funciona sem JavaScript, com a origem e o código do colega que convidou), com o preço de lançamento de
+// quem está na lista; depois, o /comecar. O resultado nunca fica atrás do email: o consentimento tem de ser livre.
+function Chamada({ preLancamento, oferta, origem, colega }) {
   return (
-    <section className="grupo calculadora__chamada" aria-labelledby="t-site">
+    <section className="grupo calculadora__chamada" id="avisa-me" aria-labelledby="t-site">
       <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
       {preLancamento ? (
         <>
@@ -413,6 +414,12 @@ function Chamada({ preLancamento, origem, colega }) {
             O Consultório Aberto faz sites para psicólogos, prontos em 48 horas. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de
             newsletters.
           </p>
+          {oferta && (
+            <p className="calculadora__oferta">
+              <strong>Preço de lançamento para quem está na lista:</strong> {oferta.precoLancamento} € em vez de {oferta.preco} €, e {oferta.anuidadeLancamento} € por
+              ano em vez de {oferta.anuidade} €, enquanto renovares. Basta pedires o site nos {oferta.dias} dias a seguir à abertura.
+            </p>
+          )}
           <form className="calculadora__lista" method="post" action="/api/lancamento">
             <input type="hidden" name="origem" value={origem} />
             {colega && <input type="hidden" name="colega" value={colega} />}
@@ -464,8 +471,9 @@ function Chamada({ preLancamento, origem, colega }) {
 }
 
 // iniciais: os valores de uma ligação partilhada (lib/calculadora.js, valoresDaLigacao).
-// preLancamento: antes de abrir, o fim inscreve na lista de lançamento, com a origem e o colega; depois, leva ao /comecar.
-export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false, origem = '', colega = '' }) {
+// preLancamento: antes de abrir, a calculadora inscreve na lista de lançamento, com a origem e o colega, e mostra a
+// oferta ({ preco, precoLancamento, anuidade, anuidadeLancamento, dias }); depois, leva ao /comecar.
+export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false, oferta = null, origem = '', colega = '' }) {
   const [valores, setValores] = useState(() => ({ ...INICIAIS, ...iniciais }));
   const [mensagemPartilha, setMensagemPartilha] = useState('');
   const mudar = (nome, valor) => {
@@ -649,6 +657,12 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
             É como ganhar <strong>{euros(Math.round(equivalente / 10) * 10)} brutos por mês</strong> num emprego, com subsídios de férias e de Natal.
           </p>
         )}
+        {/* Antes de abrir, o cartão que todos veem aponta para a inscrição (que nunca esconde o resultado) */}
+        {preLancamento && contas && !perde && (
+          <p className="resultado__lancamento">
+            Abrimos em breve, com preço de lançamento para quem está na lista. <a href="#avisa-me">Avisa-me ↓</a>
+          </p>
+        )}
       </section>
 
       {anos && <ProximosAnos anos={anos} fica={fica} />}
@@ -668,11 +682,24 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         </section>
       )}
 
+      <Chamada preLancamento={preLancamento} oferta={oferta} origem={origem} colega={colega} />
+
       {contas && <ContasDoAno contas={contas} situacao={situacao} fiscal={fiscal} />}
 
       <ComoFazemos fiscal={fiscal} />
 
-      <Chamada preLancamento={preLancamento} origem={origem} colega={colega} />
+      {/* Para quem lê até ao fim: volta à inscrição (ou ao /comecar) */}
+      <p className="calculadora__fim">
+        {preLancamento ? (
+          <a className="botao botao--luz" href="#avisa-me">
+            Avisa-me no lançamento
+          </a>
+        ) : (
+          <a className="botao botao--luz" href="/comecar">
+            Vê o teu site em 3 minutos
+          </a>
+        )}
+      </p>
     </>
   );
 }

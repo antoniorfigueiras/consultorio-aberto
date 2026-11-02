@@ -1074,6 +1074,18 @@ a {
   color: var(--luz);
 }
 
+.resultado__lancamento {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.resultado__lancamento a {
+  font-weight: 600;
+  color: var(--luz);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 /* E nos próximos anos: uma linha do tempo, com este ano marcado */
 .anos {
   display: grid;
@@ -1350,7 +1362,21 @@ a {
   margin-top: 6px;
 }
 
-/* O fim: antes de abrir, a inscrição na lista ali mesmo */
+/* Logo a seguir ao resultado: antes de abrir, a inscrição na lista ali mesmo, com o preço de lançamento à vista */
+.calculadora__oferta {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--luz);
+  border-radius: 12px;
+  background: var(--linho);
+  font-size: 15px;
+}
+
+.calculadora__fim {
+  margin: 0;
+  text-align: center;
+}
+
 .calculadora__lista {
   display: grid;
   gap: 16px;

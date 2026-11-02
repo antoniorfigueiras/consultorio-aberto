@@ -6,6 +6,7 @@ const { pathToFileURL } = require('node:url');
 const { APP, arrancarApp, executar, texto, verificar } = require('./ajudas.cjs');
 
 const FISCAL = JSON.parse(fs.readFileSync(path.join(APP, 'modelos/fiscal.json'), 'utf8'));
+const CONFIG = JSON.parse(fs.readFileSync(path.join(APP, 'modelos/principal/config.json'), 'utf8'));
 const perto = (valor, esperado, margem = 0.01) => Math.abs(valor - esperado) <= margem;
 const SEM_SALARIO = { salarioMes: 0, anoAtividade: 3, irsJovemAno: 0 };
 const NUMEROS = { consultasSemana: 15, semanasAno: 44, faltas: 0, custosMes: 250 };
@@ -93,6 +94,10 @@ executar(async () => {
       'e inscreve na lista ali mesmo, com a origem',
       html.includes('action="/api/lancamento"') && html.includes('name="profissao" value="psicologia"') && html.includes('name="origem" value="grupo-psicologos"') && !html.includes('href="/comecar"'),
     );
+    verificar('logo a seguir ao resultado, antes das contas', html.indexOf('action="/api/lancamento"') < html.indexOf('id="t-contas"'));
+    verificar('com o preço de lançamento de quem está na lista', html.includes(`${CONFIG.precoLancamento} € em vez de ${CONFIG.preco} €`) && html.includes(`nos ${CONFIG.diasPrecoLancamento} dias a seguir à abertura`));
+    verificar('o resultado vê-se sem dar o email', html.indexOf('Cobra pelo menos') < html.indexOf('action="/api/lancamento"'));
+    verificar('e o cartão do resultado aponta para a inscrição', html.includes('com preço de lançamento para quem está na lista') && html.includes('href="#avisa-me"'));
     html = await texto('/quanto-cobrar?modo=fica&preco=50&consultas=15&semanas=44&faltas=10&custos=250&inicio=3&de=calculadora-partilha');
     verificar('uma ligação partilhada abre com os números dela', html.includes('Ficas com') && html.includes('1588 €') && html.includes('value="50"'));
     verificar('quem passa recibos há anos não vê os próximos anos (nada muda)', !html.includes('E nos próximos anos?'));
@@ -111,6 +116,7 @@ executar(async () => {
   try {
     const html = await texto('/quanto-cobrar');
     verificar('depois de abrir, o fim leva ao /comecar', html.includes('href="/comecar"') && !html.includes('action="/api/lancamento"'));
+    verificar('e o cartão do resultado já não fala do lançamento', !html.includes('preço de lançamento'));
   } finally {
     await app.parar();
   }

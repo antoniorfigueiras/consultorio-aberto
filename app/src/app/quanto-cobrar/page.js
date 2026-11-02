@@ -5,7 +5,7 @@ import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { valoresDaLigacao } from '@/lib/calculadora';
 import { quemConvida } from '@/lib/convites';
 import { colegaQueConvida, preLancamento } from '@/lib/lancamento';
-import { dadosFiscais } from '@/lib/modelo';
+import { configPrincipal, dadosFiscais } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 import { enderecoDaApp } from '@/lib/rede';
 
@@ -51,6 +51,12 @@ export default async function QuantoCobrar({ searchParams }) {
   const origem = origemPrincipal({ de, convite: codigo, colega: codigoDoColega, referer: (await headers()).get('referer') });
   const fiscal = dadosFiscais();
   const verificado = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(fiscal.verificado));
+  // Antes de abrir, a inscrição mostra o preço de lançamento de quem está na lista (os mesmos valores dos termos)
+  const antesDeAbrir = preLancamento();
+  const config = configPrincipal();
+  const oferta = antesDeAbrir
+    ? { preco: config.preco, precoLancamento: config.precoLancamento, anuidade: config.anuidade, anuidadeLancamento: config.anuidadeLancamento, dias: config.diasPrecoLancamento }
+    : null;
   return (
     <>
       <Cabecalho />
@@ -71,7 +77,7 @@ export default async function QuantoCobrar({ searchParams }) {
             Não guardamos nada do que escreves
           </li>
         </ul>
-        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={preLancamento()} origem={origem} colega={codigoDoColega} />
+        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={antesDeAbrir} oferta={oferta} origem={origem} colega={codigoDoColega} />
       </main>
       <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} colega={codigoDoColega} />
     </>
