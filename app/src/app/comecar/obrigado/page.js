@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
 import { preLancamento } from '@/lib/lancamento';
-import { configPrincipal, linkWhatsapp } from '@/lib/modelo';
+import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
 
 export const metadata = { title: 'Recebemos os teus dados · Consultório Aberto' };
 
@@ -23,7 +23,7 @@ export default function Obrigado() {
           <a className="botao botao--tinta" href="/">
             Voltar ao início
           </a>
-          <a className="botao botao--contorno" href={linkWhatsapp(config.whatsapp, 'Olá, acabei de enviar os dados para o meu site.')}>
+          <a className="botao botao--contorno" href={linkDeMensagem(config, 'Olá, acabei de enviar os dados para o meu site.')}>
             Enviar mensagem
           </a>
         </div>

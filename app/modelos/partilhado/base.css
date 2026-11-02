@@ -57,9 +57,13 @@
   box-sizing: border-box;
 }
 
+/* A barra de deslocação fina e nas cores do site (no estilo escuro, as variáveis já são as escuras): a do Windows,
+   cinzenta e com setas, destoava */
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scrollbar-color: color-mix(in srgb, var(--tinta) 32%, transparent) var(--areia);
+  scrollbar-width: thin;
 }
 
 body {

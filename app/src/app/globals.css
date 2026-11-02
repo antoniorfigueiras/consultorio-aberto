@@ -50,6 +50,12 @@
   box-sizing: border-box;
 }
 
+/* A barra de deslocação fina e nas cores da marca: a do Windows, cinzenta e com setas, destoava */
+html {
+  scrollbar-color: color-mix(in srgb, var(--tinta) 32%, transparent) var(--areia);
+  scrollbar-width: thin;
+}
+
 body {
   margin: 0;
   font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;

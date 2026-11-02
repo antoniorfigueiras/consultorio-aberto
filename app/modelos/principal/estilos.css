@@ -292,8 +292,8 @@ main.seccao {
   gap: 8px;
 }
 
-/* No telemóvel: os dois botões do topo com a mesma largura, um por cima do outro, e as garantias numa coluna (em linha,
-   a última ficava sozinha) */
+/* No telemóvel: os dois botões do topo com a mesma largura, um por cima do outro, e as duas garantias numa linha, mais
+   juntas (nos ecrãs mais estreitos, passam a uma por linha) */
 @media (max-width: 559px) {
   .heroi .botoes {
     display: grid;
@@ -304,7 +304,13 @@ main.seccao {
   }
 
   .garantias {
-    display: grid;
+    gap: 10px 14px;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .garantias li {
+    gap: 6px;
   }
 }
 

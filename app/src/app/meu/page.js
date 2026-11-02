@@ -9,7 +9,7 @@ import { resumoEstatisticas } from '@/lib/estatisticas';
 import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
-import { configPrincipal, linkWhatsapp, profissoes } from '@/lib/modelo';
+import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/modelo';
 import { chavePublica } from '@/lib/notificacoes';
 import { enderecoCompleto, enderecoCurto, urlDoSite } from '@/lib/rede';
 import { clienteDaSessao } from '@/lib/sessao';
@@ -75,7 +75,7 @@ export default async function Meu({ searchParams }) {
       vagasPorConfirmar={Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
       linkSite={publicado ? urlDoSite(cliente) : null}
-      linkAjuda={linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `)}
+      linkAjuda={linkDeMensagem(config, `Olá, sou ${nome}. Queria mudar no meu site: `)}
       partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, identificacao, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
@@ -91,7 +91,7 @@ export default async function Meu({ searchParams }) {
               inicial: google,
               dados: dadosParaOGoogle(cliente, origem, { paraOCliente: true }),
               emailGoogle: emailParaOGoogle(),
-              linkAjuda: linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Preciso de ajuda com o Google Maps.`),
+              linkAjuda: linkDeMensagem(config, `Olá, sou ${nome}. Preciso de ajuda com o Google Maps.`),
             }
           : null
       }

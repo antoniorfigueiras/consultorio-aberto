@@ -40,6 +40,13 @@ export function numeroInternacional(numero) {
 
 export const linkWhatsapp = (numero, mensagem) => `https://wa.me/${numeroInternacional(numero)}?text=${encodeURIComponent(mensagem)}`;
 
+// Para mandarem mensagem ao Consultório Aberto: o WhatsApp do config.json ou, sem número (antes de haver um só do
+// projeto, para não usar o pessoal), o email, com a mesma mensagem
+export const linkDeMensagem = (config, mensagem) =>
+  config.whatsapp
+    ? linkWhatsapp(config.whatsapp, mensagem)
+    : `mailto:${config.email}?subject=${encodeURIComponent('Consultório Aberto')}&body=${encodeURIComponent(mensagem)}`;
+
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
 // As que se podem escolher: as "oculta" (nutrição, fisioterapia e terapia da fala) ficam escondidas até abrirmos para elas
 export const profissoesVisiveis = () => Object.fromEntries(Object.entries(profissoes()).filter(([, profissao]) => !profissao.oculta));
@@ -648,7 +655,11 @@ export function paginaPrincipal(pagina, extra = {}) {
       topo: extra.topoLigacao ? { ligacao: extra.topoLigacao, texto: extra.topoBotao } : undefined,
       chamada: extra.principalLigacao ? { ligacao: extra.principalLigacao, texto: extra.principalBotao } : undefined,
     }),
-    whatsappLink: linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
+    mensagemLink: linkDeMensagem(config, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
+    // O WhatsApp no rodapé, só se houver número (o email está sempre lá)
+    whatsappRodapeHtml: config.whatsapp
+      ? `<a href="${escapar(linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'))}">WhatsApp</a>`
+      : '',
     ano: new Date().getFullYear(),
     // Os termos e o acordo de dados são rascunhos até à revisão final, antes de abrir (termosRevistos em config.json)
     avisoRascunho: config.termosRevistos

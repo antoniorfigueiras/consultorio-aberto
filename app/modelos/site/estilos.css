@@ -925,10 +925,17 @@
 /* Um logótipo escuro no estilo escuro, ou um branco nos estilos claros, desaparecia no cabeçalho: fica numa placa da cor
    do texto, que é sempre do tom contrário ao do fundo (o tom mede-se ao guardar o logótipo: lib/aspeto.js, tomDoLogotipo) */
 [data-estilo='escuro'] .topo__logotipo[data-tom='escuro'],
-:root:not([data-estilo='escuro']) .topo__logotipo[data-tom='claro'] {
+:root:not([data-estilo='escuro'], [data-estilo='fotografia']) .topo__logotipo[data-tom='claro'] {
   padding: 6px 12px;
   border-radius: 12px;
   background: var(--tinta);
+}
+
+/* No estilo "Fotografia", o cabeçalho é escuro (mais abaixo): um logótipo escuro fica numa placa clara */
+[data-estilo='fotografia'] .topo__logotipo[data-tom='escuro'] {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
 }
 
 /* ---------- Fotografias do consultório ---------- */
@@ -1103,6 +1110,34 @@
 }
 
 .heroi--fotografia .botao--contorno:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* O cabeçalho é escuro, da cor da sombra que escurece a fotografia: o vidro claro ficava cinzento e baço por cima dela,
+   com o título desfocado a passar por baixo. Quase opaco, para ser sempre o mesmo azul-noite, por cima da fotografia e
+   das secções claras (mais transparente, ficava cinzento por cima delas). */
+[data-estilo='fotografia'] .topo {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(14, 20, 34, 0.94);
+  backdrop-filter: saturate(1.2) blur(14px);
+}
+
+[data-estilo='fotografia'] .topo__nome,
+[data-estilo='fotografia'] .topo__nav a:hover {
+  color: #FFFFFF;
+}
+
+[data-estilo='fotografia'] :is(.topo__titulo, .topo__nav a) {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* O "Voltar" das páginas de texto (a privacidade), branco como os botões por cima da fotografia */
+[data-estilo='fotografia'] .topo .botao--contorno {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
+}
+
+[data-estilo='fotografia'] .topo .botao--contorno:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 

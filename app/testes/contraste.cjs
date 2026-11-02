@@ -229,7 +229,10 @@ executar(async () => {
         .png()
         .toBuffer();
     const placas = [];
-    for (const [cor, estilo, comPlaca] of [['#14352D', 'escuro', true], ['#14352D', 'claro', false], ['#FFFFFF', 'claro', true], ['#FFFFFF', 'escuro', false]]) {
+    // O estilo "Fotografia" tem o cabeçalho escuro, como o escuro
+    for (const [cor, estilo, comPlaca] of [
+      ['#14352D', 'escuro', true], ['#14352D', 'claro', false], ['#FFFFFF', 'claro', true], ['#FFFFFF', 'escuro', false], ['#14352D', 'fotografia', true], ['#FFFFFF', 'fotografia', false],
+    ]) {
       const formulario = new FormData();
       formulario.append('tipo', 'logotipo');
       formulario.append('ficheiro', new Blob([await logotipoDe(cor)], { type: 'image/png' }), 'logotipo.png');
@@ -241,7 +244,7 @@ executar(async () => {
       if ((fundo !== 'rgba(0, 0, 0, 0)') !== comPlaca) placas.push(`logótipo ${cor} no estilo ${estilo}: ${comPlaca ? 'sem' : 'com'} placa (${fundo})`);
     }
     await obter('/api/meu/imagens', { method: 'DELETE', ...json({ tipo: 'logotipo' }, sessao) });
-    verificar('um logótipo escuro no estilo escuro, ou um branco num claro, fica numa placa; nos outros casos, não', placas.length === 0, placas.join('; '));
+    verificar('um logótipo escuro nos cabeçalhos escuros (escuro e fotografia), ou um branco nos claros, fica numa placa; nos outros casos, não', placas.length === 0, placas.join('; '));
 
     // ---------- O pedido de marcação em 3 toques, num browser ----------
     await guardarNoPainel(admin, base, 'Joana Contrastes', { estilo: 'claro', cor: 'violeta' });

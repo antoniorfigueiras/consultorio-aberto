@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import EditarSite from '@/componentes/EditarSite';
 import { NOMES_CLIENTE } from '@/lib/campos';
-import { configPrincipal, linkWhatsapp } from '@/lib/modelo';
+import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
 import { clienteDaSessao } from '@/lib/sessao';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
@@ -14,7 +14,7 @@ export default async function MeuSite() {
   const { nome, fotografia = '', logotipo = '', galeria = [], tipo, equipa = [] } = cliente.dados;
   const config = configPrincipal();
   const dados = Object.fromEntries(NOMES_CLIENTE.map((campo) => [campo, cliente.dados[campo]]));
-  const linkAjuda = linkWhatsapp(config.whatsapp, `Olá, sou ${nome}. Queria mudar no meu site: `);
+  const linkAjuda = linkDeMensagem(config, `Olá, sou ${nome}. Queria mudar no meu site: `);
 
   return (
     <div className="meu">

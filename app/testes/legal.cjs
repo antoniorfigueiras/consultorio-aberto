@@ -9,8 +9,10 @@ const {
 
 // O que ficou entre parênteses retos nos rascunhos, para decidir
 const PENDENTES = /\[(Por confirmar|cidade|30\]|nome do fornecedor)/;
-// O fornecedor do servidor, como está no config.json (aparece no acordo de dados e no aviso de privacidade)
-const FORNECEDOR = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modelos', 'principal', 'config.json'), 'utf8')).fornecedorServidor;
+// Os dados do config.json: o fornecedor do servidor (no acordo de dados e no aviso de privacidade) e quem presta o
+// serviço (o nome, o NIF e a morada, nos termos)
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modelos', 'principal', 'config.json'), 'utf8'));
+const FORNECEDOR = CONFIG.fornecedorServidor;
 
 executar(async () => {
   const push = await servicoDeNotificacoes();
@@ -20,7 +22,10 @@ executar(async () => {
     // ---------- Termos e acordo de dados ----------
     let html = await texto('/termos');
     verificar('os termos já não têm decisões por tomar', !PENDENTES.test(html), html.match(PENDENTES)?.[0]);
-    verificar('identificam quem presta o serviço (nome, NIF e morada)', html.includes('[O teu nome], com o número de identificação fiscal [O teu NIF] e morada em [A tua morada]'));
+    verificar(
+      'identificam quem presta o serviço (nome, NIF e morada)',
+      html.includes(`${CONFIG.responsavel}, com o número de identificação fiscal ${CONFIG.nif} e morada em ${CONFIG.morada}`),
+    );
     verificar('dizem que o serviço é para profissionais', html.includes('O serviço é para profissionais, para a sua atividade profissional.'));
     verificar('os preços são finais, com o IVA', html.includes('Os preços são finais.') && html.includes('artigo 53.º do Código do IVA'));
     verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20 € de desconto na anuidade seguinte') && html.includes('por exemplo como fundador'));
@@ -28,7 +33,15 @@ executar(async () => {
     verificar('e o foro segue a lei geral', html.includes('tribunais portugueses competentes'));
     verificar('dizem como se faz o contrato (Decreto-Lei 7/2004, artigo 28.º)', html.includes('Como se faz o contrato') && html.includes('O contrato é em português'));
     verificar('e que o site só se publica com o registo na ERS e o NIF', html.includes('o registo na Entidade Reguladora da Saúde (ERS) e o NIF'));
-    verificar('a página principal identifica quem presta o serviço, no rodapé', (await texto('/')).includes('um serviço de [O teu nome] · NIF [O teu NIF] · [A tua morada]'));
+    const principal = await texto('/');
+    verificar(
+      'a página principal leva à identificação nos termos, sem o NIF nem a morada no rodapé',
+      principal.includes('href="/termos">Informação legal</a>') && !principal.includes(CONFIG.nif) && !principal.includes(CONFIG.morada),
+    );
+    verificar(
+      'sem número no config.json, as mensagens vão para o email e o WhatsApp sai do rodapé',
+      principal.includes('href="mailto:ola@consultorioaberto.pt?subject=') && !principal.includes('https://wa.me/'),
+    );
     html = await texto('/acordo-dados');
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));
     verificar('e tem o que o artigo 28.º pede', ['dura enquanto durar o serviço', 'avisamos-te', 'avaliação de impacto', 'auditorias e inspeções', 'nunca é gravado em disco'].every((parte) => html.includes(parte)));
