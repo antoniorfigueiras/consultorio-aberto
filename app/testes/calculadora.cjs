@@ -90,6 +90,7 @@ executar(async () => {
     verificar('com o endereço canónico e a pré-visualização para as redes', /rel="canonical" href="[^"?]+\/quanto-cobrar"/.test(html) && html.includes('<meta property="og:title"'));
     verificar('e as regras do ano, com as fontes', html.includes(`Regras de ${FISCAL.ano}, verificadas a`) && html.includes('Lei n.º 73-A/2025'));
     verificar('compara com um salário', html.includes('É como ganhar') && html.includes('brutos por mês'));
+    verificar('e leva o preço ao consentimento grátis', /href="\/consentimento-informado\?preco=\d+"/.test(html));
     verificar(
       'o cabeçalho fica no topo, com o menu da página principal (a calculadora marcada e o regresso ao início), e as secções estão marcadas',
       html.includes('<header class="topo">') &&

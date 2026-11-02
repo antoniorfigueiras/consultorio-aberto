@@ -161,6 +161,28 @@ Antes de a ferramenta grátis do consentimento ir aos grupos do Facebook, os doi
 - **O que esperar:** uma frase sobre falar de assuntos difíceis (pode ser desconfortável e faz parte do processo) e sobre não haver resultados garantidos, com a avaliação do progresso feita em conjunto. É a informação sobre os benefícios e os limites que um consentimento informado deve dar.
 - **Linguagem neutra:** "o motivo da consulta", "aviso antes", "a sua identificação" e "em caso de atraso", em vez de formas que supunham um paciente homem.
 
+### Segunda leitura, com o texto do Código ao lado
+
+No mesmo dia, os dois documentos foram comparados frase a frase com o texto do Regulamento n.º 898/2024 (o PDF da Ordem, lido por inteiro: normas 1, 2 e 5). Faltava o seguinte, que foi acrescentado:
+
+| Ponto | O que o Código diz | Onde ficou |
+|---|---|---|
+| 1 (introdução) e 1.6 | O cliente pode interromper ou terminar a relação a qualquer momento | Consentimento, "Participação voluntária": "sem ter de se justificar"; declaração: "sei que posso retirar este consentimento" |
+| 1.2 e 4.4 | Informar sobre os procedimentos, incluindo a avaliação | "Se for útil aplicar testes ou questionários, explico antes para que servem" |
+| 1.5 | O consentimento retoma-se ao longo do processo, sempre que se justificar | "Este consentimento é revisto sempre que se justificar" |
+| 1.12 | Não usar informação das redes sociais ou de fontes públicas sem dizer de onde vem | Confidencialidade |
+| 1.15 | Gravações de som ou imagem: consentimento escrito, que diga o uso que se dá aos dados | Passou do bloco online para "Registos", porque vale também para as consultas presenciais |
+| 2 (introdução) | O sigilo cobre a própria existência da relação | "incluindo o próprio facto de estar em acompanhamento" |
+| 2.6 | Partilhar informação, mesmo no interesse do cliente, só com o consentimento prévio | "Só partilho informação sobre si com outras pessoas [...] se der antes o seu consentimento" |
+| 2.12 | O sigilo também cede na defesa do psicólogo (processo judicial ou disciplinar) | Na lista dos limites |
+| 5.17 | Online: discutir antes os limites, ter condições para atender presencialmente se for preciso | "Se em algum momento for necessário, combinamos uma consulta presencial"; pergunta pelo sítio onde o paciente está, para pedir ajuda numa urgência |
+| 5.20 | Os honorários dos serviços extra (deslocações incluídas) combinam-se antes | Consentimento e contrato; no contrato, uma mudança de preço combina-se com antecedência |
+| 5.21 | O fim da intervenção fala-se com o cliente e pode haver encaminhamento | Consentimento ("indico outro profissional") e contrato, com os motivos |
+
+O que o Código não pede e ficou de fora, de propósito: o número do cartão de cidadão do paciente na declaração (o ponto 2.2 manda recolher só o necessário) e a recusa de ofertas (5.20), que é um dever do psicólogo e não informação para o paciente.
+
+Na forma, os dois ficaram como os documentos formais: secções numeradas, a declaração numa caixa ("Eu, ___, declaro que:" com quatro pontos), "Feito em duplicado, em ___, a ___ de ___ de ___" por cima das assinaturas e, no consentimento, a referência ao Regulamento n.º 898/2024 na nota do fim.
+
 Os dois deixaram de mostrar o aviso "Modelo por rever" (`documentosRevistos` em `modelos/imprimir/config.json` passou a ser a lista dos documentos revistos). O aviso de privacidade para os pacientes e o registo de tratamentos ficam para a revisão final, uma semana antes de abrir.
 
 ## Pontos em aberto

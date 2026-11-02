@@ -1,11 +1,12 @@
-import { obterCliente } from '@/lib/bd';
+import { documentoEditado, obterCliente } from '@/lib/bd';
 import { urlPublico } from '@/lib/caminhos';
-import { paginaParaImprimir, pecaExiste } from '@/lib/imprimir';
+import { membroDosDocumentos, paginaParaImprimir, pecaEditavel, pecaExiste } from '@/lib/imprimir';
 import { respostaHtml } from '@/lib/modelo';
 import { clienteDaSessao, eAdmin } from '@/lib/sessao';
 import { naoEncontrado, origemDoPedido, redirecionar } from '@/lib/vistas';
 
 // Documentos, cartões e cartaz para imprimir. O cliente vê os seus; tu, no painel, vês os de qualquer cliente com ?cliente=<id>.
+// Nos documentos, aparece a versão que o cliente guardou (lib/documentos.js), se a tiver; só ele a pode mudar.
 export async function GET(pedido, { params }) {
   const { peca } = await params;
   if (!pecaExiste(peca)) return naoEncontrado();
@@ -16,10 +17,13 @@ export async function GET(pedido, { params }) {
   const cliente = doPainel ? obterCliente(idDoPainel) : await clienteDaSessao();
   if (!cliente) return redirecionar('/meu/');
 
+  const membro = url.searchParams.get('membro') ?? '';
   const html = await paginaParaImprimir(peca, cliente, {
     origem: urlPublico() || (await origemDoPedido()),
     voltar: doPainel ? `/painel/${cliente.id}` : '/meu/',
-    membro: url.searchParams.get('membro') ?? '',
+    membro,
+    edicao: doPainel ? 'painel' : 'app',
+    guardado: pecaEditavel(peca) ? documentoEditado(cliente.id, peca, membroDosDocumentos(cliente, membro)) : null,
   });
   return respostaHtml(html);
 }

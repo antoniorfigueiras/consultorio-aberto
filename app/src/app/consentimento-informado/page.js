@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
+import LembrarDados from '@/componentes/LembrarDados';
 import PreVisualizacaoDocumento from '@/componentes/PreVisualizacaoDocumento';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
@@ -33,13 +34,14 @@ const DOCUMENTOS = [
 // O que o consentimento cobre, com os pontos do Código Deontológico de 2024 (pesquisa/06-revisao-juridica.md)
 const COBRE = [
   ['Quem és e como te contactar'],
-  ['Como funciona o acompanhamento, e o que esperar'],
-  ['O sigilo e os seus limites', '2.7 e 2.11'],
-  ['Os registos, guardados 5 anos', '5.5 e 5.6'],
-  ['As consultas online e as gravações', '2.9 e 1.15'],
+  ['Como funciona o acompanhamento, e o que esperar', '1.2'],
+  ['A participação voluntária e o direito de terminar', '1.5 e 1.6'],
+  ['O sigilo e os seus limites', '2.7, 2.11 e 2.12'],
+  ['Os registos, guardados 5 anos, e as gravações', '5.5, 5.6 e 1.15'],
+  ['As consultas online', '2.9 e 5.17'],
   ['Os honorários, as faltas e os serviços extra', '5.20'],
   ['Os menores e os pais separados', '1.8 e 1.9'],
-  ['A declaração e as assinaturas'],
+  ['A declaração de consentimento, em duplicado'],
 ];
 
 const Certo = () => (
@@ -52,7 +54,9 @@ const Certo = () => (
 // documento abre num separador novo, para o formulário ficar preenchido. Funciona sem JavaScript; com ele, a folha ao
 // lado (no computador) preenche-se enquanto se escreve. No fim, leva à lista ou ao /comecar.
 export default async function ConsentimentoInformado({ searchParams }) {
-  const { de, erro } = await searchParams;
+  const { de, erro, preco } = await searchParams;
+  // O preço que vem da calculadora (?preco=37): só se for um preço
+  const precoDaCalculadora = /^\d{1,3}([.,]\d{1,2})?$/.test(String(preco ?? '')) ? String(preco) : '';
   const origem = origemPrincipal({ de, referer: (await headers()).get('referer') });
   const mensagemDeErro = ERROS_DO_FORMULARIO[erro];
   const antesDeAbrir = preLancamento();
@@ -179,7 +183,16 @@ export default async function ConsentimentoInformado({ searchParams }) {
                     </div>
                     <div className="campo">
                       <label htmlFor="d-preco">Preço da consulta, em euros</label>
-                      <input id="d-preco" name="preco" type="text" inputMode="decimal" maxLength={6} pattern="\d{1,3}([.,]\d{1,2})?" required />
+                      <input
+                        id="d-preco"
+                        name="preco"
+                        type="text"
+                        inputMode="decimal"
+                        maxLength={6}
+                        pattern="\d{1,3}([.,]\d{1,2})?"
+                        defaultValue={precoDaCalculadora}
+                        required
+                      />
                     </div>
                   </div>
                 </fieldset>
@@ -204,6 +217,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
                     </svg>
                   </button>
                   <p className="campo__ajuda">Abre num separador novo, pronto a imprimir ou a guardar em PDF. Antes, podes mudar o texto: carrega nele e escreve.</p>
+                  <LembrarDados formulario="formulario" />
                 </div>
               </section>
             </form>

@@ -17,6 +17,8 @@ executar(async () => {
     verificar('a página tem o formulário, que abre o documento num separador novo', html.includes('action="/consentimento-informado/documento"') && html.includes('target="_blank"'));
     verificar('com os dois documentos', html.includes('value="consentimento"') && html.includes('value="contrato"'));
     verificar('e diz que não guarda nada', /não guardamos nada do que escreves/i.test(html));
+    verificar('o preço da calculadora (?preco=37) chega já escrito', /id="d-preco"[^>]*value="37"/.test(await texto('/consentimento-informado?preco=37')));
+    verificar('um preço que não é um preço não entra', !(await texto('/consentimento-informado?preco=<b>1</b>')).includes('<b>1</b>'));
     verificar(
       'escolhe-se o documento em cartões (o consentimento já escolhido), com um botão só, e a folha ao lado mostra como fica',
       /<input type="radio" name="peca"[^>]*checked=""[^>]*value="consentimento"/.test(html) && html.includes('Criar o documento') && html.includes('class="previa"'),
@@ -37,11 +39,24 @@ executar(async () => {
     html = await r.text();
     verificar('o consentimento sai preenchido', r.status === 200 && html.includes('Inês Exemplo') && html.includes('n.º 00000') && html.includes('Ordem dos Psicólogos Portugueses'));
     verificar('com os contactos, o preço e as consultas online', html.includes('ines@example.com') && html.includes('55 €') && html.includes('Consultas online'));
+    verificar(
+      'com o que o Código Deontológico de 2024 pede (direito de terminar, limites do sigilo, redes sociais, gravações e registos)',
+      ['sem ter de se justificar', 'na minha defesa, num processo judicial ou disciplinar', 'redes sociais', 'só se faz com o seu consentimento escrito', 'durante 5 anos'].every((frase) => html.includes(frase)),
+    );
+    verificar(
+      'com as secções numeradas, a declaração formal ("Eu, ___, declaro que") e feito em duplicado',
+      html.includes('documento--numerado') && html.includes('<h2>Declaração de consentimento</h2>') && html.includes('Eu, <span class="linha"></span>, declaro que:') && html.includes('Feito em duplicado'),
+    );
     verificar('pronto a imprimir, e o Voltar leva ao formulário', html.includes('window.print') || html.includes('Imprimir'));
+    verificar(
+      'tem a barra de formatação, mas a versão grátis não guarda as mudanças (e diz porquê)',
+      html.includes('data-editor') && !html.includes('data-guardar="') && html.includes('Na versão grátis, as mudanças não ficam guardadas'),
+    );
     verificar('o Voltar leva ao formulário', html.includes('href="/consentimento-informado"'));
     r = await pedirDocumento({ ...DADOS, onde: 'consultorio', peca: 'contrato' });
     html = await r.text();
     verificar('o contrato terapêutico também', r.status === 200 && html.includes('Contrato terapêutico') && html.includes('Inês Exemplo'));
+    verificar('com as secções numeradas, o paciente identificado na abertura e feito em duplicado', html.includes('documento--numerado') && html.includes('e <span class="linha"></span>, paciente, é feito este acordo') && html.includes('Feito em duplicado, em Braga, a'));
     verificar('e sem consultas online, não fala delas no consentimento', !(await (await pedirDocumento({ ...DADOS, onde: 'consultorio', peca: 'consentimento' })).text()).includes('<h2>Consultas online</h2>'));
 
     // ---------- Os erros ----------

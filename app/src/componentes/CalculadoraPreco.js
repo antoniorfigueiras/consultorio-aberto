@@ -675,6 +675,10 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
             <button type="button" className="botao botao--contorno" onClick={partilhar}>
               Partilhar estas contas
             </button>
+            {/* A outra ferramenta grátis, com este preço já escrito (nos honorários do consentimento) */}
+            <a className="botao botao--contorno" href={`/consentimento-informado?preco=${contas.preco}`}>
+              Usar este preço no consentimento
+            </a>
           </div>
           <p className="calculadora__partilha" role="status">
             {mensagemPartilha}

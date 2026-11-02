@@ -8,10 +8,14 @@ body.peca {
   font-family: var(--letra-texto);
 }
 
-.barra {
+/* A barra de cima e a de formatação ficam juntas no topo ao descer */
+.topo-peca {
   position: sticky;
   top: 0;
   z-index: 1;
+}
+
+.barra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -43,6 +47,140 @@ body.peca {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* ---------- A barra de formatação (modelos/imprimir/editor.js), como a fita do Word ---------- */
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #D9D2C5;
+  background: #FFFFFF;
+  box-shadow: 0 8px 18px -14px rgba(20, 53, 45, 0.5);
+}
+
+.editor__grupo {
+  display: flex;
+  gap: 2px;
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid #E6E0D5;
+}
+
+.editor__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #14352D;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* O N, o I e o S com a cor dos outros botões (o itálico dos documentos tem a cor da profissão) */
+.editor__botao strong,
+.editor__botao em,
+.editor__botao u {
+  font-size: 16px;
+  color: inherit;
+}
+
+.editor__botao:hover {
+  background: #F1ECE3;
+}
+
+.editor__botao[aria-pressed='true'] {
+  background: #DCE6D5;
+  box-shadow: inset 0 0 0 1px rgba(20, 53, 45, 0.25);
+}
+
+.editor__botao:focus-visible,
+.editor__repor:focus-visible {
+  outline: 3px solid #F2A65A;
+  outline-offset: 1px;
+}
+
+.editor__repor {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #4D5A54;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.editor__repor:hover {
+  color: #14352D;
+}
+
+.editor__estado {
+  margin-left: auto;
+  font-size: 14px;
+  color: #4D5A54;
+}
+
+/* No telemóvel, as barras não ficam presas no topo (tapavam um terço do ecrã) e a de formatação é uma linha só, que
+   desliza para o lado. Na de cima: o Voltar, a explicação e o botão de imprimir à largura toda, por esta ordem (ao lado
+   do Voltar, o botão partia em duas linhas). */
+@media (max-width: 599px) {
+  .topo-peca {
+    position: static;
+  }
+
+  .barra {
+    display: grid;
+    gap: 8px;
+  }
+
+  .barra__instrucoes {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .barra__botao {
+    margin-top: 4px;
+  }
+
+  /* Desliza com o dedo, sem a barra de deslocação à vista por baixo dos botões */
+  .editor {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px 10px;
+    scrollbar-width: none;
+  }
+
+  .editor::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editor__grupo,
+  .editor__repor,
+  .editor__estado {
+    flex: none;
+  }
+
+  .editor__grupo {
+    padding-right: 4px;
+    margin-right: 2px;
+  }
+
+  .editor__botao {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+  }
 }
 
 .aviso-revisao {
@@ -106,6 +244,12 @@ body.peca {
     break-after: page;
   }
 
+  /* Nos documentos, margens de 2 cm dos lados e um pouco menos em cima e em baixo, para as assinaturas não saltarem
+     sozinhas para outra folha */
+  .documento.folha {
+    padding: 17mm 20mm 14mm;
+  }
+
   .folha:last-child {
     break-after: auto;
   }
@@ -113,8 +257,8 @@ body.peca {
 
 /* ---------- Documentos ---------- */
 .documento {
-  font-size: 10.5pt;
-  line-height: 1.55;
+  font-size: 10pt;
+  line-height: 1.5;
 }
 
 .documento h1 {
@@ -125,27 +269,67 @@ body.peca {
 }
 
 .documento__sub {
-  margin: 2mm 0 6mm;
+  margin: 1.5mm 0 5mm;
   color: var(--acento-texto);
   font-weight: 600;
 }
 
 .documento h2 {
-  margin: 6mm 0 1.5mm;
+  margin: 4.5mm 0 1mm;
   font-family: var(--letra-titulos);
-  font-size: 16pt;
+  font-size: 15pt;
   font-weight: 400;
   break-after: avoid;
 }
 
-.documento p,
-.documento li {
+.documento p {
   margin: 0 0 2mm;
+}
+
+.documento li {
+  margin: 0 0 1mm;
 }
 
 .documento ul {
   margin: 0 0 2mm;
   padding-left: 5mm;
+}
+
+/* O consentimento e o contrato têm as secções numeradas, como os documentos formais (também as que se juntam com a
+   barra de formatação); a declaração, dentro de uma caixa, fica fora da numeração */
+.documento--numerado {
+  counter-reset: seccao;
+}
+
+.documento--numerado > h2::before {
+  counter-increment: seccao;
+  content: counter(seccao) ". ";
+  color: var(--acento-texto);
+}
+
+.declaracao {
+  margin-top: 8mm;
+  padding: 4mm 5mm 2mm;
+  border: 0.3mm solid var(--tinta);
+  border-radius: 1.5mm;
+  break-inside: avoid;
+  break-after: avoid;
+}
+
+.documento .declaracao h2 {
+  margin-top: 0;
+}
+
+/* "Eu, ________, declaro que:" e "Paciente: ________", com a linha a ocupar o espaço que sobra */
+.documento .declaracao__eu {
+  display: flex;
+  align-items: baseline;
+}
+
+.declaracao__eu .linha {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 0.5mm 0 1.5mm;
 }
 
 .documento__nota,
@@ -174,11 +358,100 @@ body.peca {
   height: 7mm;
 }
 
+/* As assinaturas, como nos documentos dos psicólogos: o local e a data numa linha ("Leiria, ___ de ___ de ___") e as
+   duas assinaturas lado a lado, com espaço por cima da linha para assinar e, por baixo, quem assina (o psicólogo com o
+   nome, o título e a cédula já escritos) */
 .assinaturas {
-  display: grid;
-  gap: 5mm;
-  margin-top: 10mm;
+  margin-top: 9mm;
   break-inside: avoid;
+}
+
+.documento .assinaturas__local {
+  margin: 0 0 4mm;
+}
+
+.assinaturas__local .linha {
+  min-width: 0;
+}
+
+.linha--local {
+  width: 35mm;
+}
+
+.linha--dia {
+  width: 10mm;
+}
+
+.linha--mes {
+  width: 32mm;
+}
+
+.linha--ano {
+  width: 14mm;
+}
+
+.assinaturas__colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10mm 16mm;
+}
+
+.assinatura {
+  display: grid;
+  align-content: start;
+}
+
+/* A linha de assinar, com o espaço da assinatura por cima */
+.assinatura > .linha {
+  display: block;
+  min-width: 0;
+  height: 12mm;
+}
+
+.documento .assinatura__quem {
+  margin: 1.5mm 0 0;
+  font-weight: 600;
+}
+
+.documento .assinatura__nome {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  margin: 0.5mm 0 0;
+  font-size: 9pt;
+  color: #4B5563;
+}
+
+.assinatura__nome .linha {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Os documentos guardados com o desenho antigo (o rótulo e a linha na mesma linha) continuam a ler-se bem */
+.assinaturas > p:not(.assinaturas__local) {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 0 0 5mm;
+}
+
+.assinaturas > p:not(.assinaturas__local) .linha {
+  flex: 1 1 auto;
+  min-width: 20mm;
+}
+
+/* A nota do fim (por exemplo, a dos menores), separada das assinaturas por um filete */
+.assinaturas + .documento__nota {
+  margin-top: 8mm;
+  padding-top: 4mm;
+  border-top: 0.2mm solid #D9D2C5;
+}
+
+/* No telemóvel, as duas assinaturas ficam uma por baixo da outra */
+@media screen and (max-width: 520px) {
+  .assinaturas__colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .registo {

@@ -3355,6 +3355,19 @@ a {
   gap: 10px;
 }
 
+/* "Este browser lembra os teus dados... Esquecer" (componentes/LembrarDados.js) */
+.lembrar-dados__esquecer {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* No telemóvel, o botão à largura toda: é o passo seguinte, depois dos dados */
 @media (max-width: 639px) {
   .ferramenta__enviar {
@@ -3446,6 +3459,16 @@ a {
   margin-bottom: 3px !important;
   font-family: 'Instrument Serif', Georgia, serif;
   font-size: 11px;
+}
+
+.previa__numero {
+  color: var(--previa-cor);
+}
+
+.previa__seccao--caixa {
+  padding: 5px 7px 6px;
+  border: 1px solid #C9C3B8;
+  border-radius: 3px;
 }
 
 .previa__texto {

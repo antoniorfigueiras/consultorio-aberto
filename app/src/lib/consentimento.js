@@ -28,6 +28,9 @@ export function lerFormulario(formulario) {
   return passo ? { passo } : { respostas };
 }
 
-/** O documento pronto a imprimir ou a guardar em PDF, como o da app, com o botão Voltar a levar ao formulário. */
+/**
+ * O documento pronto a imprimir ou a guardar em PDF, como o da app, com o botão Voltar a levar ao formulário. Edita-se
+ * e formata-se com a barra, mas não se guarda: guardar as mudanças é para quem tem o serviço.
+ */
 export const documentoGratis = (peca, respostas, origem) =>
-  paginaParaImprimir(peca, { slug: '', dados: dadosDoAssistente(respostas) }, { origem, voltar: '/consentimento-informado' });
+  paginaParaImprimir(peca, { slug: '', dados: dadosDoAssistente(respostas) }, { origem, voltar: '/consentimento-informado', edicao: 'gratis' });

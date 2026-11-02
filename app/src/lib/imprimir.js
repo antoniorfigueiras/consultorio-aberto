@@ -3,8 +3,34 @@ import { comPredefinicoes, dataPorExtenso, escapar, ler, preencher, profissoes }
 import { enderecoCompleto, enderecoCurto } from './rede';
 
 // Documentos, cartões e cartaz que o cliente imprime ou guarda em PDF (/meu/imprimir/[peca]). Os modelos estão em modelos/imprimir/.
+// Nos documentos, a frase depende de quem edita (edicao): o cliente na app (as mudanças guardam-se), quem usa a
+// ferramenta grátis (não se guardam: é a diferença para quem tem o serviço) ou tu, no painel (só para ver)
+const INSTRUCOES_DOS_DOCUMENTOS = {
+  app: 'Muda o que quiseres antes de imprimir: carrega no texto e escreve, ou usa a barra. As tuas mudanças ficam guardadas na tua app.',
+  gratis:
+    'Muda o que quiseres antes de imprimir. Na versão grátis, as mudanças não ficam guardadas: imprime ou guarda em PDF antes de sair. Com o Consultório Aberto, ficam guardadas na tua app.',
+  painel: 'Estás a ver o documento do cliente, com as mudanças que ele guardou. O que mudares aqui não fica guardado.',
+};
+
+// A barra de formatação dos documentos (o script é modelos/imprimir/editor.js). Na app, data-guardar diz onde se guardam
+// as mudanças; data-editado diz que já há uma versão guardada (e o "Repor o texto original" aparece logo).
+function barraDeFormatacao({ peca, edicao, membro, guardado }) {
+  const icone = (caminho) =>
+    `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="${caminho}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const botao = (comando, rotulo, conteudo, valor = '') =>
+    `<button type="button" class="editor__botao" data-comando="${comando}"${valor ? ` data-valor="${valor}"` : ''} aria-label="${rotulo}" title="${rotulo}"${['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList'].includes(comando) ? ' aria-pressed="false"' : ''}>${conteudo}</button>`;
+  const guardar = edicao === 'app' ? ` data-guardar="/api/meu/documentos/${peca}" data-membro="${escapar(membro)}"` : '';
+  return `<div class="editor nao-imprimir" role="toolbar" aria-label="Formatar o texto" data-editor${guardar}${guardado ? ' data-editado' : ''}>
+  <div class="editor__grupo">${botao('bold', 'Negrito (Ctrl+B)', '<strong>N</strong>')}${botao('italic', 'Itálico (Ctrl+I)', '<em>I</em>')}${botao('underline', 'Sublinhado (Ctrl+U)', '<u>S</u>')}</div>
+  <div class="editor__grupo">${botao('formatBlock', 'Título', 'Título', 'h2')}${botao('formatBlock', 'Texto normal', 'Texto', 'p')}</div>
+  <div class="editor__grupo">${botao('insertUnorderedList', 'Lista', icone('M8 5h9M8 10h9M8 15h9M3.5 5h.01M3.5 10h.01M3.5 15h.01'))}${botao('insertOrderedList', 'Lista numerada', icone('M9 5h8M9 10h8M9 15h8M3 4.5l1.5-1v4M3 9.5h2l-2 3h2M3 14h2v3H3'))}</div>
+  <div class="editor__grupo">${botao('undo', 'Desfazer (Ctrl+Z)', icone('M7.5 6 4 9.5 7.5 13M4.5 9.5H12a4 4 0 0 1 0 8h-1'))}${botao('redo', 'Refazer (Ctrl+Y)', icone('M12.5 6 16 9.5 12.5 13M15.5 9.5H8a4 4 0 0 0 0 8h1'))}</div>
+  <button type="button" class="editor__repor" data-repor hidden>Repor o texto original</button>
+  <span class="editor__estado" role="status" aria-live="polite"></span>
+</div>`;
+}
+
 const INSTRUCOES = {
-  documento: 'Revê o texto e muda o que quiseres antes de imprimir: carrega no texto e escreve. As mudanças não ficam guardadas.',
   cartoes: 'Imprime em papel grosso (250 g ou mais), frente e verso, e corta pelas linhas.',
   grafica: 'Para enviar à gráfica: na janela de impressão, escolhe «Guardar como PDF» e margens «Nenhuma». O cartão tem 85 × 55 mm e 3 mm de sangria.',
   cartaz: 'Para a porta ou a sala de espera. Imprime em A4.',
@@ -22,14 +48,25 @@ const PECAS = {
 
 export const pecaExiste = (peca) => Object.hasOwn(PECAS, peca);
 
+// Os documentos (não os cartões nem o cartaz) editam-se com a barra, e na app guardam-se (lib/documentos.js)
+export const pecaEditavel = (peca) => pecaExiste(peca) && PECAS[peca].tipo === 'documento';
+
+// Numa clínica, o psicólogo para quem são os documentos (por omissão, o primeiro da equipa); fora delas, ''
+export function membroDosDocumentos(cliente, membro) {
+  const equipa = cliente.dados.tipo === 'clinica' ? cliente.dados.equipa ?? [] : [];
+  return equipa.some((pessoa) => pessoa.id === membro) ? String(membro) : equipa[0]?.id ?? '';
+}
+
 const CARTOES_POR_FOLHA = 10;
 
 /**
  * Página pronta a imprimir, com os dados do cliente.
  * origem: o endereço da app, para o código QR quando o cliente ainda não tem domínio. voltar: para onde leva o botão "Voltar".
+ * edicao: quem edita os documentos (app, gratis ou painel: INSTRUCOES_DOS_DOCUMENTOS); na app, as mudanças guardam-se.
+ * guardado: o HTML da versão que o cliente guardou (lib/documentos.js), no lugar do modelo.
  */
 // membro: numa clínica, o id do psicólogo para quem são os documentos (por omissão, o primeiro da equipa)
-export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro = '' }) {
+export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro = '', edicao = 'painel', guardado = null }) {
   const { titulo: tituloPeca, tipo, pagina = 'size: A4; margin: 0;' } = PECAS[peca];
   const daClinica = comPredefinicoes(cliente.dados);
   const clinica = daClinica.tipo === 'clinica';
@@ -49,6 +86,8 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
     moradaTexto: dados.morada || dados.moradaProfissional || 'Consultas online',
+    // O local das assinaturas ("Leiria, ___ de ___ de ___"): a cidade do consultório ou, sem ela, uma linha para escrever
+    localDaAssinatura: dados.cidade ? escapar(dados.cidade) : '<span class="linha linha--local"></span>',
     // Quem trata os dados dos pacientes (aviso de privacidade e registo de tratamentos): o psicólogo, ou a clínica
     responsavelTexto: clinica
       ? `${daClinica.entidade || daClinica.nome}${daClinica.nif ? `, NIF ${daClinica.nif}` : ''}`
@@ -63,7 +102,7 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     enderecoCurto: enderecoCurto(endereco),
     servicosTexto: online ? 'por exemplo, de email, de faturação e de videochamada' : 'por exemplo, de email e de faturação',
     blocoOnline: online
-      ? `<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada. Têm limites: a ligação pode falhar, perde-se parte do que se vê numa conversa ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone. Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade.</p>\n  <p>As consultas não são gravadas, nem por mim nem por si. Se alguma vez fizer sentido gravar, só com o seu acordo por escrito.</p>`
+      ? `<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada e seguem as mesmas regras das presenciais. Têm, no entanto, limites: a ligação pode falhar, perde-se parte do que se vê numa conversa ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone.</p>\n  <p>Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade, sem outras pessoas a ouvir. No início de cada consulta, posso perguntar-lhe onde está, para poder pedir ajuda se for preciso. Se em algum momento for necessário, combinamos uma consulta presencial.</p>`
       : '',
     qrSvg: await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } }),
   };
@@ -76,7 +115,7 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
   } else if (tipo === 'grafica') {
     corpo = ['frente', 'verso'].map((lado) => `<section class="cartao-grafica cartao-grafica--${lado}">${modelo(`cartao-${lado}.html`)}</section>`).join('\n');
   } else {
-    corpo = modelo(`${peca}.html`);
+    corpo = guardado ?? modelo(`${peca}.html`);
   }
 
   // documentosRevistos: true (todos) ou a lista dos documentos já revistos, que deixam de ter o aviso "Modelo por rever"
@@ -89,10 +128,13 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
       tituloPeca,
       tipo,
       paginaCss: pagina,
-      instrucoes: INSTRUCOES[tipo],
+      instrucoes: tipo === 'documento' ? INSTRUCOES_DOS_DOCUMENTOS[edicao] : INSTRUCOES[tipo],
       voltar,
       corpo,
       editavel: tipo === 'documento' ? ' contenteditable="true" spellcheck="true"' : '',
+      // A barra de formatação e o script dela, só nos documentos
+      editorHtml: tipo === 'documento' ? barraDeFormatacao({ peca, edicao, membro: clinica && escolhido ? escolhido.id : '', guardado: Boolean(guardado) }) : '',
+      scriptEditor: tipo === 'documento' ? `<script>\n${ler('imprimir/editor.js')}</script>` : '',
       avisoHtml:
         (tipo === 'documento' && !revisto
           ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`

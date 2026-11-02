@@ -4,18 +4,19 @@ import { useEffect, useState } from 'react';
 
 // As secções de cada documento, pela ordem dos modelos (modelos/imprimir/consentimento.html e contrato.html), com as
 // linhas de texto a fingir de cada uma. "online" só aparece a quem dá consultas online; "preco" e "duracao" mostram o
-// que se escreveu no formulário.
+// que se escreveu no formulário; "declaracao" fica numa caixa, sem número.
 const DOCUMENTOS = {
   consentimento: {
     titulo: 'Consentimento informado',
     seccoes: [
-      ['O acompanhamento', 3, 'duracao'],
-      ['Confidencialidade', 3],
-      ['Registos', 2],
-      ['Consultas online', 2, 'online'],
-      ['Honorários e faltas', 1, 'preco'],
-      ['Contactos entre consultas', 1],
-      ['Declaração', 1],
+      ['O acompanhamento', 2, 'duracao'],
+      ['Participação voluntária', 1],
+      ['Confidencialidade e os seus limites', 3],
+      ['Registos e dados pessoais', 2],
+      ['Consultas online', 1, 'online'],
+      ['Honorários, desmarcações e faltas', 1, 'preco'],
+      ['Contactos entre consultas e urgências', 1],
+      ['Declaração de consentimento', 1, 'declaracao'],
     ],
   },
   contrato: {
@@ -23,8 +24,8 @@ const DOCUMENTOS = {
     seccoes: [
       ['Objetivos', 3],
       ['As consultas', 1, 'duracao'],
-      ['Pagamento', 1, 'preco'],
-      ['Desmarcações, faltas e atrasos', 2],
+      ['Honorários e pagamento', 1, 'preco'],
+      ['Desmarcações e faltas', 1],
       ['Fim do acompanhamento', 2],
     ],
   },
@@ -77,9 +78,13 @@ export default function PreVisualizacaoDocumento({ formulario, cor }) {
       <div className="previa__folha" style={{ '--previa-cor': cor }}>
         <p className="previa__titulo">{documento.titulo}</p>
         {valores.peca === 'contrato' ? (
-          <p className="previa__identidade">
-            Acordo entre {identidade} (cédula profissional n.º {valor('cedula', '00000')}), e
-          </p>
+          <>
+            <p className="previa__sub">Acordo de acompanhamento psicológico</p>
+            <p className="previa__identidade">
+              Entre {identidade}, membro da Ordem dos Psicólogos Portugueses com a cédula profissional n.º {valor('cedula', '00000')}, e{' '}
+              <span className="previa__vazio">____________________</span>, paciente, é feito este acordo.
+            </p>
+          </>
         ) : (
           <>
             <p className="previa__sub">Acompanhamento psicológico</p>
@@ -94,17 +99,21 @@ export default function PreVisualizacaoDocumento({ formulario, cor }) {
         {documento.seccoes
           .filter(([, , tipo]) => tipo !== 'online' || online)
           .map(([titulo, linhas, tipo], indice) => (
-            <div key={titulo} className="previa__seccao">
-              <p className="previa__subtitulo">{titulo}</p>
+            // Numeradas como no documento; a declaração vai numa caixa, sem número
+            <div key={titulo} className={tipo === 'declaracao' ? 'previa__seccao previa__seccao--caixa' : 'previa__seccao'}>
+              <p className="previa__subtitulo">
+                {tipo !== 'declaracao' && <span className="previa__numero">{indice + 1}.</span>} {titulo}
+              </p>
               {destaques[tipo] && <p className="previa__texto">{destaques[tipo]}</p>}
               {Array.from({ length: linhas }, (_, linha) => (
                 <span key={linha} className="previa__linha" style={{ width: LARGURAS[(indice + linha) % LARGURAS.length] }} />
               ))}
             </div>
           ))}
+        {/* Como no documento: o paciente à esquerda e o psicólogo à direita */}
         <div className="previa__assinaturas">
-          <span>Assinatura</span>
-          <span>Assinatura de {String(valores.nome ?? '').trim() || 'quem acompanha'}</span>
+          <span>Paciente</span>
+          <span>{String(valores.nome ?? '').trim() || 'O teu nome'}</span>
         </div>
       </div>
       <figcaption className="previa__legenda">Vai sair assim, com o texto todo. A folha preenche-se enquanto escreves.</figcaption>

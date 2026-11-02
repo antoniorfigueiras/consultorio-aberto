@@ -10,14 +10,19 @@
 <style>@page { {{paginaCss}} }</style>
 </head>
 <body class="peca peca--{{tipo}}">
-<div class="barra nao-imprimir">
+<!-- A barra de cima e, nos documentos, a de formatação: ficam juntas no topo ao descer -->
+<div class="topo-peca nao-imprimir">
+<div class="barra">
   <a class="barra__voltar" href="{{voltar}}">← Voltar</a>
   <p class="barra__instrucoes">{{instrucoes}}</p>
   <button class="barra__botao" type="button" onclick="window.print()">Imprimir ou guardar em PDF</button>
+</div>
+{{{editorHtml}}}
 </div>
 {{{avisoHtml}}}
 <main class="folhas"{{{editavel}}}>
 {{{corpo}}}
 </main>
+{{{scriptEditor}}}
 </body>
 </html>

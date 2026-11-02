@@ -71,6 +71,27 @@ executar(async () => {
       );
     }
 
+    // ---------- A barra de formatação e as versões guardadas dos documentos ----------
+    html = await texto('/meu/imprimir/consentimento', ana);
+    verificar(
+      'os documentos têm a barra de formatação, e na app as mudanças guardam-se',
+      html.includes('data-editor') && html.includes('data-guardar="/api/meu/documentos/consentimento"') && html.includes('ficam guardadas na tua app'),
+    );
+    const mudado = '<section class="folha documento" onclick="x"><h1>Consentimento da Ana</h1><p>Texto meu, <b>forte</b> e <u>sublinhado</u>.</p><script>alert(1)</script><img src=x onerror=alert(2)></section>';
+    let resposta = await obter('/api/meu/documentos/consentimento', { method: 'PUT', ...json({ html: mudado }, ana) });
+    verificar('guardar uma versão mudada', resposta.status === 200);
+    html = await texto('/meu/imprimir/consentimento', ana);
+    verificar('e a app mostra-a', html.includes('Consentimento da Ana') && html.includes('Texto meu, <b>forte</b> e <u>sublinhado</u>.') && html.includes('data-editado'));
+    verificar('limpa: sem scripts, sem atributos que corram código e sem imagens', !html.includes('alert(1)') && !html.includes('onclick="x"') && !html.includes('onerror'));
+    verificar('cada cliente só vê as suas versões', !(await texto('/meu/imprimir/consentimento', bruno)).includes('Consentimento da Ana'));
+    resposta = await obter('/api/meu/documentos/consentimento', { method: 'PUT', ...json({ html: mudado }) });
+    verificar('sem sessão, não se guarda', resposta.status === 401);
+    resposta = await obter('/api/meu/documentos/cartoes', { method: 'PUT', ...json({ html: mudado }, ana) });
+    verificar('os cartões não se editam', resposta.status === 404 && !(await texto('/meu/imprimir/cartoes', ana)).includes('data-editor'));
+    resposta = await obter('/api/meu/documentos/consentimento', { method: 'DELETE', ...json({}, ana) });
+    html = await texto('/meu/imprimir/consentimento', ana);
+    verificar('repor o texto original volta ao modelo', resposta.status === 200 && !html.includes('Consentimento da Ana') && html.includes('<h2>O acompanhamento</h2>'));
+
     const endereco = `${BASE}/${id('Ana Braga').slug}/`;
     const qrEsperado = await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } });
     html = await texto('/meu/imprimir/cartoes', ana);

@@ -5,7 +5,7 @@ import { DADOS, FOTOGRAFIAS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 10;
+const ESQUEMA = 11;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -112,6 +112,16 @@ function bd() {
       indicador TEXT NOT NULL,
       alvo INTEGER NOT NULL,
       PRIMARY KEY (mes, indicador)
+    );
+    -- As versões editadas dos documentos para os pacientes (lib/documentos.js), uma por documento e por psicólogo da
+    -- equipa (membro vazio fora das clínicas). Sem linha, vale o modelo.
+    CREATE TABLE IF NOT EXISTS documentos_editados (
+      cliente_id INTEGER NOT NULL,
+      peca TEXT NOT NULL,
+      membro TEXT NOT NULL DEFAULT '',
+      html TEXT NOT NULL,
+      atualizado_em TEXT NOT NULL,
+      PRIMARY KEY (cliente_id, peca, membro)
     );
   `);
   // Coluna acrescentada depois: o resumo (hash) do link de acesso do cliente à app "O meu consultório"
@@ -650,7 +660,7 @@ export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites', 'links_email']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites', 'links_email', 'documentos_editados']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
     ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));
@@ -669,3 +679,22 @@ export function marcarPublicado(id) {
     .run(agora, Number(id));
   return obterCliente(id);
 }
+
+// ---------- As versões editadas dos documentos (lib/documentos.js) ----------
+
+// O HTML guardado de um documento, ou null se o cliente nunca o mudou
+export const documentoEditado = (clienteId, peca, membro = '') =>
+  bd().prepare('SELECT html FROM documentos_editados WHERE cliente_id = ? AND peca = ? AND membro = ?').get(Number(clienteId), peca, membro)?.html ?? null;
+
+export function guardarDocumentoEditado(clienteId, peca, membro, html) {
+  bd()
+    .prepare(
+      'INSERT INTO documentos_editados (cliente_id, peca, membro, html, atualizado_em) VALUES (?, ?, ?, ?, ?) ' +
+        'ON CONFLICT (cliente_id, peca, membro) DO UPDATE SET html = excluded.html, atualizado_em = excluded.atualizado_em',
+    )
+    .run(Number(clienteId), peca, membro, html, new Date().toISOString());
+}
+
+// Volta ao modelo (o "Repor o texto original")
+export const apagarDocumentoEditado = (clienteId, peca, membro = '') =>
+  bd().prepare('DELETE FROM documentos_editados WHERE cliente_id = ? AND peca = ? AND membro = ?').run(Number(clienteId), peca, membro);
