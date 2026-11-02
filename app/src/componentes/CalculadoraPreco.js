@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { liquidoPorPreco, parametrosDaLigacao, precoPorConsulta } from '@/lib/calculadora';
+import { liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, salarioEquivalente } from '@/lib/calculadora';
 
 const INICIAIS = {
   modo: 'cobrar',
@@ -65,8 +65,20 @@ const euros = (valor) => EUROS.format(Math.round(valor) + 0);
 const centimos = (valor) => CENTIMOS.format(valor);
 // O espaço antes do % não parte a linha
 const percentagem = (valor) => `${new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2 }).format(valor * 100)} %`;
+const diferenca = (valor) => (valor > 0 ? `+${euros(valor)}` : `− ${euros(-valor)}`);
 const juntar = (partes) => (partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}` : partes[0]);
 const comMaiuscula = (texto) => texto[0].toUpperCase() + texto.slice(1);
+
+// Os números que faltam ou não servem: as consultas e as semanas não podem ser zero, e as faltas vão até 90 %
+function emFalta(valores) {
+  const nomes = [valores.modo === 'fica' ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'];
+  if (valores.salario === 'sim') nomes.push('salarioMes');
+  return nomes.filter((nome) => {
+    const valor = numero(valores[nome]);
+    if (!Number.isFinite(valor) || valor < 0) return true;
+    return (['consultasSemana', 'semanasAno'].includes(nome) && valor === 0) || (nome === 'faltas' && valor > 90);
+  });
+}
 
 const situacaoDe = (valores, fiscal) => ({
   salarioMes: valores.salario === 'sim' ? numero(valores.salarioMes) : 0,
@@ -76,7 +88,7 @@ const situacaoDe = (valores, fiscal) => ({
 
 // As contas do modo escolhido. "Quanto cobrar?" arredonda o preço para cima e mostra as contas a esse preço.
 function calcular(valores, situacao, fiscal) {
-  if (!Number.isFinite(situacao.salarioMes) || situacao.salarioMes < 0) return null;
+  if (emFalta(valores).length) return null;
   const comum = {
     consultasSemana: numero(valores.consultasSemana),
     semanasAno: numero(valores.semanasAno),
@@ -89,45 +101,52 @@ function calcular(valores, situacao, fiscal) {
   return minimo && liquidoPorPreco({ ...comum, preco: Math.max(1, Math.ceil(minimo.preco - 0.005)) }, fiscal);
 }
 
-// O ano que vem, se só mudar o tempo: acaba a isenção da Segurança Social do início, o desconto do IRS do início baixa
-// e o IRS Jovem avança um ano. Devolve { muda: a frase com o que muda, entao, valor: o novo preço ou o que fica por mês },
-// ou null se nada mudar.
-function proximoAno(valores, situacao, contas, fiscal) {
-  const depois = {
-    ...situacao,
-    anoAtividade: Math.min(3, situacao.anoAtividade + 1),
-    irsJovemAno: situacao.irsJovemAno && situacao.irsJovemAno < fiscal.irsJovem.percentagens.length ? situacao.irsJovemAno + 1 : 0,
-  };
-  const contasDepois = calcular(valores, depois, fiscal);
-  if (!contas || !contasDepois) return null;
+// O ano seguinte da mesma pessoa: acaba a isenção da Segurança Social do início, o desconto do IRS do início baixa e o
+// IRS Jovem avança um ano
+const avancar = (situacao, fiscal) => ({
+  ...situacao,
+  anoAtividade: Math.min(3, situacao.anoAtividade + 1),
+  irsJovemAno: situacao.irsJovemAno && situacao.irsJovemAno < fiscal.irsJovem.percentagens.length ? situacao.irsJovemAno + 1 : 0,
+});
 
+// O que muda de um ano para o seguinte, em frases curtas
+function oQueMuda(antes, depois, contasAntes, contasDepois, fiscal) {
   const muda = [];
-  if (!contas.segurancaSocial && contasDepois.segurancaSocial) muda.push('começas a pagar Segurança Social');
-  if (!situacao.salarioMes && situacao.anoAtividade < 3) {
+  if (!contasAntes.segurancaSocial && contasDepois.segurancaSocial) muda.push('começas a pagar Segurança Social');
+  if (!antes.salarioMes && antes.anoAtividade < 3) {
     const [primeiro, segundo] = fiscal.irs.reducaoInicio;
-    muda.push(situacao.anoAtividade === 1 ? `o desconto de início de atividade no IRS baixa de ${percentagem(primeiro)} para ${percentagem(segundo)}` : 'acaba o desconto de início de atividade no IRS');
+    muda.push(antes.anoAtividade === 1 ? `o desconto do início no IRS baixa de ${percentagem(primeiro)} para ${percentagem(segundo)}` : 'acaba o desconto do início no IRS');
   }
   const isento = (ano) => (ano ? fiscal.irsJovem.percentagens[ano - 1] : 0);
-  if (isento(situacao.irsJovemAno) !== isento(depois.irsJovemAno)) {
-    muda.push(depois.irsJovemAno ? `o IRS Jovem passa de ${percentagem(isento(situacao.irsJovemAno))} para ${percentagem(isento(depois.irsJovemAno))} isento` : 'acaba o IRS Jovem');
+  if (isento(antes.irsJovemAno) !== isento(depois.irsJovemAno)) {
+    muda.push(depois.irsJovemAno ? `o IRS Jovem baixa de ${percentagem(isento(antes.irsJovemAno))} para ${percentagem(isento(depois.irsJovemAno))}` : 'acaba o IRS Jovem');
   }
-
-  const fica = valores.modo === 'fica';
-  if (!muda.length || (fica ? Math.abs(contasDepois.liquidoMes - contas.liquidoMes) < 5 : contasDepois.preco === contas.preco)) return null;
-  return {
-    muda: `Em ${fiscal.ano + 1}, ${juntar(muda)}.`,
-    entao: fica ? 'Com as regras de hoje, a cobrar o mesmo, ficas com' : 'Com as regras de hoje, o preço mínimo passa a',
-    valor: fica ? `${euros(contasDepois.liquidoMes)} por mês` : euros(contasDepois.preco),
-  };
+  return muda;
 }
 
-function CampoNumero({ nome, valor, mudar }) {
+// Este ano e os dois seguintes, se só passar o tempo, com as regras de hoje. null se o preço (ou o que fica) não mudar.
+function proximosAnos(valores, situacao, contas, fiscal) {
+  if (!contas) return null;
+  const anos = [{ ano: fiscal.ano, contas, muda: [] }];
+  let antes = situacao;
+  for (let i = 1; i <= 2; i++) {
+    const depois = avancar(antes, fiscal);
+    const contasDepois = calcular(valores, depois, fiscal);
+    if (!contasDepois) return null;
+    anos.push({ ano: fiscal.ano + i, contas: contasDepois, muda: oQueMuda(antes, depois, anos[i - 1].contas, contasDepois, fiscal) });
+    antes = depois;
+  }
+  const valor = ({ contas: c }) => (valores.modo === 'fica' ? Math.round(c.liquidoMes) : c.preco);
+  return anos.some((ano) => valor(ano) !== valor(anos[0])) ? anos : null;
+}
+
+function CampoNumero({ nome, valor, mudar, destaque = false, invalido = false }) {
   const { rotulo, ajuda, unidade, regua } = NUMEROS[nome];
   const [minimo, maximo, passo] = regua;
   const id = `c-${nome}`;
   const atual = numero(valor);
   return (
-    <div className="campo deslizante">
+    <div className={`campo deslizante${destaque ? ' deslizante--destaque' : ''}`}>
       <div className="deslizante__topo">
         <label htmlFor={id}>{rotulo}</label>
         <div className="com-unidade">
@@ -138,6 +157,7 @@ function CampoNumero({ nome, valor, mudar }) {
             maxLength={7}
             value={valor}
             aria-describedby={`${id}-ajuda`}
+            aria-invalid={invalido || undefined}
             onChange={(evento) => mudar(nome, evento.target.value.replace(/[^\d.,\s]/g, ''))}
           />
           {/* Sempre, mesmo vazio: as caixas ficam alinhadas umas com as outras */}
@@ -192,17 +212,16 @@ function Reparticao({ contas }) {
   return (
     <div onMouseLeave={() => setAtiva(null)}>
       <div className="reparticao" aria-hidden="true">
-        {partes
-          .filter((parte) => parte.valor > 0)
-          .map((parte) => (
-            <span
-              key={parte.chave}
-              className={`reparticao__parte reparticao__parte--${parte.classe}`}
-              style={{ flexGrow: parte.valor }}
-              data-apagada={ativa && ativa !== parte.chave ? '' : undefined}
-              onMouseEnter={() => setAtiva(parte.chave)}
-            />
-          ))}
+        {partes.map((parte) => (
+          <span
+            key={parte.chave}
+            className={`reparticao__parte reparticao__parte--${parte.classe}`}
+            style={{ flexGrow: parte.valor }}
+            data-vazia={parte.valor > 0 ? undefined : ''}
+            data-apagada={ativa && ativa !== parte.chave ? '' : undefined}
+            onMouseEnter={() => setAtiva(parte.chave)}
+          />
+        ))}
       </div>
       <ul className="reparticao__legenda">
         {partes.map((parte) => (
@@ -217,6 +236,35 @@ function Reparticao({ contas }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+// Este ano e os seguintes, para quem está a começar ou tem IRS Jovem
+function ProximosAnos({ anos, fica }) {
+  const valor = ({ contas }) => (fica ? contas.liquidoMes : contas.preco);
+  const desteAno = valor(anos[0]);
+  return (
+    <section className="grupo" aria-labelledby="t-anos">
+      <h2 id="t-anos">E nos próximos anos?</h2>
+      <p className="campo__ajuda">
+        {fica ? 'O que te fica por mês a cobrar o mesmo' : 'O preço mínimo para ficares com o mesmo'}, se só passar o tempo, com as regras de hoje:
+      </p>
+      <ol className="anos">
+        {anos.map((ano, indice) => (
+          <li key={ano.ano} className="ano" aria-current={indice === 0 ? 'true' : undefined}>
+            <p className="ano__topo">
+              <span className="ano__nome">{indice ? ano.ano : `Este ano (${ano.ano})`}</span>
+              <span className="ano__valor">
+                {fica ? `${euros(valor(ano))} por mês` : euros(valor(ano))}
+                {indice > 0 && Math.round(valor(ano)) !== Math.round(desteAno) && <span className="ano__diferenca">{diferenca(valor(ano) - desteAno)}</span>}
+              </span>
+            </p>
+            {indice > 0 && <p className="ano__muda">{ano.muda.length ? `${comMaiuscula(juntar(ano.muda))}.` : 'Nada muda.'}</p>}
+          </li>
+        ))}
+      </ol>
+      {!fica && <p className="anos__nota">É mais fácil começar com o preço certo do que subir o preço a quem já é teu paciente.</p>}
+    </section>
   );
 }
 
@@ -335,6 +383,10 @@ function ComoFazemos({ fiscal }) {
           Contamos uma pessoa sozinha e sem as outras deduções (saúde, educação, casa e filhos), que baixam o IRS. Onde a lei deixa dúvidas, seguimos a leitura que dá
           mais imposto: o preço sugerido fica do lado seguro.
         </li>
+        <li>
+          <strong>A comparação com um emprego:</strong> o salário bruto, 14 vezes por ano, que depois de {percentagem(ss.taxaTrabalhador)} de Segurança Social e do
+          IRS deixa o mesmo dinheiro no ano. Não entram as férias pagas, as baixas e o subsídio de desemprego, que um emprego também dá.
+        </li>
       </ul>
       <p className="calculadora__fontes">
         Regras de {fiscal.ano}, verificadas a {verificado}, com:
@@ -349,9 +401,71 @@ function ComoFazemos({ fiscal }) {
   );
 }
 
+// O fim: antes de abrir, a inscrição na lista de lançamento ali mesmo (o formulário da página principal, que funciona sem
+// JavaScript, com a origem e o código do colega que convidou); depois, o /comecar
+function Chamada({ preLancamento, origem, colega }) {
+  return (
+    <section className="grupo calculadora__chamada" aria-labelledby="t-site">
+      <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
+      {preLancamento ? (
+        <>
+          <p className="campo__ajuda">
+            O Consultório Aberto faz sites para psicólogos, prontos em 48 horas. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de
+            newsletters.
+          </p>
+          <form className="calculadora__lista" method="post" action="/api/lancamento">
+            <input type="hidden" name="origem" value={origem} />
+            {colega && <input type="hidden" name="colega" value={colega} />}
+            <input type="hidden" name="profissao" value="psicologia" />
+            <p className="escondido-robos" aria-hidden="true">
+              <label>
+                Empresa <input name="empresa" tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
+            <div className="campo">
+              <label htmlFor="calc-email">O teu email</label>
+              <input id="calc-email" name="email" type="email" autoComplete="email" maxLength={200} required />
+            </div>
+            <div className="caixa-verificacao">
+              <input id="calc-consentimento" name="consentimento" type="checkbox" value="sim" required />
+              <label htmlFor="calc-consentimento">
+                Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (
+                <a href="/privacidade" target="_blank" rel="noopener">
+                  aviso de privacidade
+                </a>
+                ).
+              </label>
+            </div>
+            <div className="acoes">
+              <button className="botao botao--luz" type="submit">
+                Avisa-me no lançamento
+              </button>
+              <a className="botao botao--contorno" href="/exemplo">
+                Ver um site de exemplo
+              </a>
+            </div>
+          </form>
+        </>
+      ) : (
+        <>
+          <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Só pagas se o aprovares.</p>
+          <div className="acoes">
+            <a className="botao botao--luz" href="/comecar">
+              Vê o teu site em 3 minutos
+            </a>
+            <a className="botao botao--contorno" href="/exemplo">
+              Ver um site de exemplo
+            </a>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 // iniciais: os valores de uma ligação partilhada (lib/calculadora.js, valoresDaLigacao).
-// preLancamento: antes de abrir, o botão do fim leva à lista de lançamento em vez do /comecar
-export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false }) {
+// preLancamento: antes de abrir, o fim inscreve na lista de lançamento, com a origem e o colega; depois, leva ao /comecar.
+export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false, origem = '', colega = '' }) {
   const [valores, setValores] = useState(() => ({ ...INICIAIS, ...iniciais }));
   const [mensagemPartilha, setMensagemPartilha] = useState('');
   const mudar = (nome, valor) => {
@@ -361,9 +475,12 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
 
   const situacao = situacaoDe(valores, fiscal);
   const contas = calcular(valores, situacao, fiscal);
-  const proximo = proximoAno(valores, situacao, contas, fiscal);
+  const faltam = emFalta(valores);
   const fica = valores.modo === 'fica';
   const perde = fica && contas && contas.liquido <= 0;
+  const anos = perde ? null : proximosAnos(valores, situacao, contas, fiscal);
+  // A comparação com um emprego só faz sentido a quem não tem já um salário
+  const equivalente = contas && !perde && !situacao.salarioMes ? salarioEquivalente(contas.liquido, situacao, fiscal) : 0;
 
   // Ao trocar de pergunta, os números continuam os mesmos: o preço passa para o outro lado, ou o que fica
   const mudarModo = (modo) => {
@@ -422,8 +539,8 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         <form className="grupo" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-numeros">
           <h2 id="t-numeros">Os teus números</h2>
           <div className="calculadora__campos">
-            {[fica ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'].map((nome) => (
-              <CampoNumero key={nome} nome={nome} valor={valores[nome]} mudar={mudar} />
+            {[fica ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'].map((nome, indice) => (
+              <CampoNumero key={nome} nome={nome} valor={valores[nome]} mudar={mudar} destaque={indice === 0} invalido={faltam.includes(nome)} />
             ))}
           </div>
         </form>
@@ -442,7 +559,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
               valor={valores.salario}
               mudar={mudar}
             />
-            {valores.salario === 'sim' && <CampoNumero nome="salarioMes" valor={valores.salarioMes} mudar={mudar} />}
+            {valores.salario === 'sim' && <CampoNumero nome="salarioMes" valor={valores.salarioMes} mudar={mudar} invalido={faltam.includes('salarioMes')} />}
             <Escolhas
               nome="inicio"
               pergunta="Quando começaste a passar recibos verdes?"
@@ -496,8 +613,11 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
 
       <section className="resultado" id="resultado" ref={resultado} aria-live="polite" aria-labelledby="t-resultado">
         {!contas ? (
-          <h2 id="t-resultado">Preenche os números para veres as contas.</h2>
-        ) : fica && perde ? (
+          <>
+            <h2 id="t-resultado">Falta um número para as contas</h2>
+            <p className="resultado__nota">Confirma: {juntar(faltam.map((nome) => NUMEROS[nome].rotulo.toLowerCase()))}.</p>
+          </>
+        ) : perde ? (
           <>
             <h2 id="t-resultado">A {euros(contas.preco)} por consulta, não sobra nada</h2>
             <p className="resultado__nota">As consultas não pagam os custos e os impostos: faltam {euros(-contas.liquidoMes)} por mês.</p>
@@ -524,12 +644,14 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
             <p className="resultado__nota">Para ficares com {euros(numero(valores.liquidoMes))} por mês, livres de impostos e de custos.</p>
           </>
         )}
-        {proximo && !perde && (
-          <p className="resultado__proximo">
-            {proximo.muda} {proximo.entao} <strong>{proximo.valor}</strong>.
+        {equivalente > 0 && (
+          <p className="resultado__equivalente">
+            É como ganhar <strong>{euros(Math.round(equivalente / 10) * 10)} brutos por mês</strong> num emprego, com subsídios de férias e de Natal.
           </p>
         )}
       </section>
+
+      {anos && <ProximosAnos anos={anos} fica={fica} />}
 
       {contas && !perde && (
         <section className="grupo calculadora__reparticao" aria-labelledby="t-reparticao">
@@ -550,28 +672,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
 
       <ComoFazemos fiscal={fiscal} />
 
-      <section className="grupo" aria-labelledby="t-site">
-        <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
-        {preLancamento ? (
-          <>
-            <p className="campo__ajuda">O Consultório Aberto abre em breve. Deixa o teu email e avisamos-te no dia.</p>
-            <div className="acoes">
-              <a className="botao botao--luz" href="/#lista">
-                Avisa-me no lançamento
-              </a>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Só pagas se o aprovares.</p>
-            <div className="acoes">
-              <a className="botao botao--luz" href="/comecar">
-                Vê o teu site em 3 minutos
-              </a>
-            </div>
-          </>
-        )}
-      </section>
+      <Chamada preLancamento={preLancamento} origem={origem} colega={colega} />
     </>
   );
 }

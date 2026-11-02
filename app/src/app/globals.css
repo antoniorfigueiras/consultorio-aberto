@@ -836,10 +836,27 @@ a {
 }
 
 /* ---------- Quanto cobrar (/quanto-cobrar) ---------- */
-.calculadora__confianca {
-  margin: -16px 0 24px;
+/* Os selos debaixo da introdução: o que dá confiança, sem frases compridas */
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: -14px 0 26px;
+  padding: 0;
+  list-style: none;
   font-size: 14px;
-  color: var(--grafite);
+  font-weight: 600;
+}
+
+.selos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.selos svg {
+  flex: none;
+  color: var(--grafico);
 }
 
 /* As duas perguntas (e, nas contas, por mês ou no ano): botões de rádio com o aspeto de um interruptor */
@@ -941,6 +958,29 @@ a {
   cursor: pointer;
 }
 
+/* A pergunta principal (quanto queres ganhar, ou quanto cobras): a toda a largura e com o número maior */
+.deslizante--destaque {
+  grid-column: 1 / -1;
+}
+
+.deslizante--destaque label {
+  font-size: 17px;
+}
+
+.deslizante--destaque .com-unidade {
+  width: 156px;
+}
+
+.campo.deslizante--destaque input[type='text'] {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.deslizante--destaque .com-unidade span {
+  width: 20px;
+  font-size: 22px;
+}
+
 /* Enquanto o resultado está mais abaixo: o número no fundo do ecrã, a mudar com o que escreves */
 .calculadora__resumo {
   position: fixed;
@@ -1018,15 +1058,106 @@ a {
 
 /* Os títulos com números ("Para onde vai cada consulta de 37 €") não deixam o número sozinho na linha de baixo */
 .resultado h2,
-.calculadora__reparticao h2 {
+.calculadora__reparticao h2,
+.calculadora__chamada h2 {
   text-wrap: balance;
 }
 
-.resultado__proximo {
+.resultado__equivalente {
   margin: 16px 0 0;
   padding-top: 14px;
   border-top: 1px solid rgba(250, 247, 242, 0.25);
   font-size: 15px;
+}
+
+.resultado__equivalente strong {
+  color: var(--luz);
+}
+
+/* E nos próximos anos: uma linha do tempo, com este ano marcado */
+.anos {
+  display: grid;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ano {
+  position: relative;
+  padding: 0 0 18px 28px;
+}
+
+/* O ponto de cada ano e a linha até ao seguinte */
+.ano::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--branco);
+}
+
+.ano:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: var(--borda);
+}
+
+.ano[aria-current='true']::before {
+  background: var(--tinta);
+}
+
+.ano:last-child {
+  padding-bottom: 0;
+}
+
+.ano p {
+  margin: 0;
+}
+
+.ano__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.ano__nome {
+  font-weight: 600;
+}
+
+.ano__valor {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ano__diferenca {
+  margin-left: 8px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.ano__muda {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.anos__nota {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--linho);
+  font-size: 14px;
 }
 
 /* Para onde vai cada consulta: uma barra com as quatro partes, 2 px de papel entre elas */
@@ -1037,12 +1168,17 @@ a {
   margin: 0 0 16px;
 }
 
+/* As partes deslizam para o tamanho novo quando os números mudam */
 .reparticao__parte {
   flex: 1 1 0;
   min-width: 4px;
   border-radius: 4px;
   background: var(--cor);
-  transition: opacity 0.15s;
+  transition: flex-grow 0.3s ease, opacity 0.15s;
+}
+
+.reparticao__parte[data-vazia] {
+  display: none;
 }
 
 .reparticao__parte[data-apagada] {
@@ -1212,6 +1348,21 @@ a {
 .calculadora__metodo ul.calculadora__fontes {
   gap: 4px;
   margin-top: 6px;
+}
+
+/* O fim: antes de abrir, a inscrição na lista ali mesmo */
+.calculadora__lista {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.calculadora__lista .campo {
+  max-width: 420px;
+}
+
+.calculadora__lista .acoes {
+  margin-top: 4px;
 }
 
 /* ---------- Painel no telemóvel (/painel) ---------- */

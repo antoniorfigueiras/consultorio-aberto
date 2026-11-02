@@ -12,7 +12,7 @@ const NUMEROS = { consultasSemana: 15, semanasAno: 44, faltas: 0, custosMes: 250
 
 executar(async () => {
   const contas = await import(pathToFileURL(path.join(APP, 'src/lib/calculadora.js')).href);
-  const { contasDoAno, irsDoAno, liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, segurancaSocialDoAno, valoresDaLigacao } = contas;
+  const { contasDoAno, irsDoAno, liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, salarioEquivalente, segurancaSocialDoAno, valoresDaLigacao } = contas;
 
   // A Segurança Social: 21,4 % sobre 70 %, o mínimo de 20 € por mês, o teto de 12 IAS e as isenções
   verificar('Segurança Social: 21,4 % sobre 70 % (20 000 € dão 2996 €)', perto(segurancaSocialDoAno(20000, SEM_SALARIO, FISCAL), 2996));
@@ -67,6 +67,12 @@ executar(async () => {
   verificar('as faltas sobem o preço', precoPorConsulta({ ...NUMEROS, faltas: 0.1, liquidoMes: 1200, ...SEM_SALARIO }, FISCAL).preco > preco.preco);
   verificar('um número em falta não dá contas', precoPorConsulta({ ...NUMEROS, consultasSemana: NaN, liquidoMes: 1200, ...SEM_SALARIO }, FISCAL) === null && liquidoPorPreco({ ...NUMEROS, preco: -1, ...SEM_SALARIO }, FISCAL) === null);
 
+  // A comparação com um emprego: 1281,94 € brutos (× 14 = 17 947,16 €) deixam 14 400 €, depois de 1974,19 € de
+  // Segurança Social (11 %) e 1572,99 € de IRS (sobre 17 947,16 € − 4587,09 €, menos os 250 € das despesas gerais)
+  verificar('1200 € por mês a recibos verdes são 1282 € brutos num emprego', perto(salarioEquivalente(14400, SEM_SALARIO, FISCAL), 1281.94));
+  verificar('e o salário mínimo dá o salário mínimo', perto(salarioEquivalente(920 * 14 * 0.89, SEM_SALARIO, FISCAL), 920));
+  verificar('com IRS Jovem, o mesmo dinheiro pede menos salário', salarioEquivalente(14400, { irsJovemAno: 2 }, FISCAL) < salarioEquivalente(14400, SEM_SALARIO, FISCAL));
+
   // As ligações partilhadas
   const valores = { modo: 'fica', liquidoMes: '1200', preco: '50', consultasSemana: '15', semanasAno: '44', faltas: '10', custosMes: '250,5', salario: 'sim', salarioMes: '1 000', inicio: '2', jovem: 'sim', anoJovem: '3' };
   const ligacao = parametrosDaLigacao(valores);
@@ -75,18 +81,36 @@ executar(async () => {
   verificar('e volta a dar os mesmos', lidos.preco === '50' && lidos.custosMes === '250,5' && lidos.salario === 'sim' && lidos.anoJovem === '3' && lidos.inicio === '2' && !lidos.liquidoMes);
   verificar('o que não é um número fica de fora', Object.keys(valoresDaLigacao({ preco: '<b>1</b>', modo: 'outro', inicio: '9', jovem: '12' })).length === 0);
 
-  const app = await arrancarApp({ env: { CONSULTORIO_PRE_LANCAMENTO: 'nao' } });
+  // Antes de abrir: a inscrição na lista fica no fim da calculadora
+  let app = await arrancarApp({ env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
   try {
-    let html = await texto('/quanto-cobrar');
+    let html = await texto('/quanto-cobrar?de=grupo-psicologos');
     verificar('a página abre na pergunta do preço, já com as contas', html.includes('Cobra pelo menos') && html.includes('Para onde vai cada consulta') && html.includes('Quanto me fica?'));
     verificar('com o endereço canónico e a pré-visualização para as redes', /rel="canonical" href="[^"?]+\/quanto-cobrar"/.test(html) && html.includes('<meta property="og:title"'));
     verificar('e as regras do ano, com as fontes', html.includes(`Regras de ${FISCAL.ano}, verificadas a`) && html.includes('Lei n.º 73-A/2025'));
+    verificar('compara com um salário', html.includes('É como ganhar') && html.includes('brutos por mês'));
+    verificar(
+      'e inscreve na lista ali mesmo, com a origem',
+      html.includes('action="/api/lancamento"') && html.includes('name="profissao" value="psicologia"') && html.includes('name="origem" value="grupo-psicologos"') && !html.includes('href="/comecar"'),
+    );
     html = await texto('/quanto-cobrar?modo=fica&preco=50&consultas=15&semanas=44&faltas=10&custos=250&inicio=3&de=calculadora-partilha');
     verificar('uma ligação partilhada abre com os números dela', html.includes('Ficas com') && html.includes('1588 €') && html.includes('value="50"'));
+    verificar('quem passa recibos há anos não vê os próximos anos (nada muda)', !html.includes('E nos próximos anos?'));
     html = await texto('/quanto-cobrar?modo=fica&preco=5');
     verificar('um preço que não paga as contas diz quanto falta', html.includes('não sobra nada') && html.includes('Ver o preço mínimo'));
     html = await texto('/quanto-cobrar?inicio=1');
-    verificar('no 1.º ano, avisa do que muda no ano seguinte', html.includes(`Em ${FISCAL.ano + 1}, começas a pagar Segurança Social`));
+    verificar('no 1.º ano, mostra o preço nos próximos anos e porquê', html.includes('E nos próximos anos?') && html.includes(`${FISCAL.ano + 2}`) && html.includes('Começas a pagar Segurança Social'));
+    html = await texto('/quanto-cobrar?salario=1000');
+    verificar('com salário, não compara com um emprego', !html.includes('É como ganhar'));
+  } finally {
+    await app.parar();
+  }
+
+  // Depois de abrir: leva ao /comecar
+  app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'nao' } });
+  try {
+    const html = await texto('/quanto-cobrar');
+    verificar('depois de abrir, o fim leva ao /comecar', html.includes('href="/comecar"') && !html.includes('action="/api/lancamento"'));
   } finally {
     await app.parar();
   }

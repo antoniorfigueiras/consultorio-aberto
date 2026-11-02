@@ -5,7 +5,7 @@ import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { valoresDaLigacao } from '@/lib/calculadora';
 import { quemConvida } from '@/lib/convites';
 import { colegaQueConvida, preLancamento } from '@/lib/lancamento';
-import { dadosFiscais, dataPorExtenso } from '@/lib/modelo';
+import { dadosFiscais } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 import { enderecoDaApp } from '@/lib/rede';
 
@@ -34,8 +34,15 @@ export function generateMetadata() {
   };
 }
 
-// Ferramenta grátis para atrair psicólogos: no fim, leva ao questionário ou, antes de abrir, à lista de lançamento
-// (com a origem e o convite, de um cliente ou de um colega da lista, se houver). Uma ligação partilhada traz os números.
+const Certo = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+// Ferramenta grátis para atrair psicólogos: no fim, inscreve na lista de lançamento ou, depois de abrir, leva ao
+// questionário (com a origem e o convite, de um cliente ou de um colega da lista, se houver). Uma ligação partilhada
+// traz os números.
 export default async function QuantoCobrar({ searchParams }) {
   const parametros = await searchParams;
   const { de, convite, colega } = parametros;
@@ -43,20 +50,28 @@ export default async function QuantoCobrar({ searchParams }) {
   const codigoDoColega = colegaQueConvida(colega) ? String(colega) : '';
   const origem = origemPrincipal({ de, convite: codigo, colega: codigoDoColega, referer: (await headers()).get('referer') });
   const fiscal = dadosFiscais();
+  const verificado = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(fiscal.verificado));
   return (
     <>
       <Cabecalho />
       <main className="contentor contentor--estreito">
         <h1 className="titulo-pagina">Quanto cobrar por consulta?</h1>
-        <p className="intro">
-          O preço mínimo da tua consulta, ou quanto te fica ao fim do mês com o preço que cobras. Já com a Segurança Social, o IRS, o IRS Jovem e os custos do
-          consultório.
-        </p>
-        <p className="calculadora__confianca">
-          Regras de {fiscal.ano}, verificadas a {dataPorExtenso(fiscal.verificado)}. Grátis e sem registo: as contas fazem-se no teu browser e não guardamos nada do
-          que escreves.
-        </p>
-        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={preLancamento()} />
+        <p className="intro">O teu preço mínimo, ou quanto te fica ao fim do mês, já com a Segurança Social, o IRS e os custos do consultório.</p>
+        <ul className="selos">
+          <li>
+            <Certo />
+            Regras de {fiscal.ano}, verificadas a {verificado}
+          </li>
+          <li>
+            <Certo />
+            Grátis e sem registo
+          </li>
+          <li>
+            <Certo />
+            Não guardamos nada do que escreves
+          </li>
+        </ul>
+        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={preLancamento()} origem={origem} colega={codigoDoColega} />
       </main>
       <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} colega={codigoDoColega} />
     </>

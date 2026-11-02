@@ -41,7 +41,7 @@ executar(async () => {
     verificar('o diretório leva à página principal', (await obter('/psicologos')).headers.get('location') === '/' && (await obter('/psicologos/braga')).headers.get('location') === '/');
     verificar('e sai do sitemap', !(await texto('/sitemap.xml')).includes('/psicologos'));
     html = await texto('/quanto-cobrar');
-    verificar('a calculadora continua aberta, mas leva à lista', html.includes('Já sabes quanto cobrar') && html.includes('href="/#lista"') && !html.includes('href="/comecar"'));
+    verificar('a calculadora continua aberta, e inscreve na lista ali mesmo', html.includes('Já sabes quanto cobrar') && html.includes('action="/api/lancamento"') && !html.includes('href="/comecar"'));
 
     // ---------- Inscrever pelo formulário, que funciona sem JavaScript ----------
     const inscrever = (campos, ip) =>

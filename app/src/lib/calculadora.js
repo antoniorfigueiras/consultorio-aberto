@@ -151,6 +151,24 @@ export function liquidoPorPreco({ preco, consultasSemana, semanasAno, faltas = 0
   return { ...contas, consultas, preco, liquidoMes: contas.liquido / 12 };
 }
 
+/**
+ * O salário bruto por mês (14 salários) que, num emprego, deixa o mesmo dinheiro no ano: depois dos 11 % de Segurança
+ * Social e do IRS, com o IRS Jovem da mesma pessoa. Para comparar as consultas com uma proposta de emprego.
+ */
+export function salarioEquivalente(liquidoAno, { irsJovemAno = 0 }, fiscal) {
+  if (!(liquidoAno > 0)) return 0;
+  const liquidoDoSalario = (mes) => mes * 14 * (1 - fiscal.segurancaSocial.taxaTrabalhador) - irsDoAno({ salarioAno: mes * 14, irsJovemAno }, fiscal);
+  // O que fica cresce sempre com o salário: procura-se por divisões sucessivas, como o preço
+  let baixo = 0;
+  let alto = (liquidoAno / 14) * 3 + 1000;
+  for (let i = 0; i < 60; i++) {
+    const meio = (baixo + alto) / 2;
+    if (liquidoDoSalario(meio) < liquidoAno) baixo = meio;
+    else alto = meio;
+  }
+  return alto;
+}
+
 // A ligação para partilhar as contas, por exemplo /quanto-cobrar?modo=fica&preco=50&consultas=15. Os nomes dos
 // parâmetros e os campos da calculadora (componentes/CalculadoraPreco.js) que preenchem.
 const NA_LIGACAO = { liquido: 'liquidoMes', preco: 'preco', consultas: 'consultasSemana', semanas: 'semanasAno', faltas: 'faltas', custos: 'custosMes', salario: 'salarioMes' };
