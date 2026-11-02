@@ -1,9 +1,11 @@
 import { headers } from 'next/headers';
 import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
+import PreVisualizacaoDocumento from '@/componentes/PreVisualizacaoDocumento';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
 import { ERROS_DO_FORMULARIO } from '@/lib/consentimento';
 import { preLancamento } from '@/lib/lancamento';
+import { profissoes } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 
 export const metadata = {
@@ -14,8 +16,41 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic';
 
-// Ferramenta grátis para atrair psicólogos (lib/consentimento.js): o formulário funciona sem JavaScript, e cada
-// documento abre num separador novo, para o formulário ficar preenchido. No fim, leva à lista ou ao /comecar.
+// Os dois documentos, para escolher em cartões (o valor vai no formulário, em "peca")
+const DOCUMENTOS = [
+  {
+    valor: 'consentimento',
+    nome: 'Consentimento informado',
+    descricao: 'O que o paciente lê e assina antes de começar: o acompanhamento, o sigilo e os seus limites, os registos e os honorários.',
+  },
+  {
+    valor: 'contrato',
+    nome: 'Contrato terapêutico',
+    descricao: 'O que combinam no início: os objetivos, a frequência, o pagamento, as faltas e o fim do acompanhamento.',
+  },
+];
+
+// O que o consentimento cobre, com os pontos do Código Deontológico de 2024 (pesquisa/06-revisao-juridica.md)
+const COBRE = [
+  ['Quem és e como te contactar'],
+  ['Como funciona o acompanhamento, e o que esperar'],
+  ['O sigilo e os seus limites', '2.7 e 2.11'],
+  ['Os registos, guardados 5 anos', '5.5 e 5.6'],
+  ['As consultas online e as gravações', '2.9 e 1.15'],
+  ['Os honorários, as faltas e os serviços extra', '5.20'],
+  ['Os menores e os pais separados', '1.8 e 1.9'],
+  ['A declaração e as assinaturas'],
+];
+
+const Certo = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+// Ferramenta grátis para atrair psicólogos (lib/consentimento.js): escolhe-se o documento, escrevem-se os dados e o
+// documento abre num separador novo, para o formulário ficar preenchido. Funciona sem JavaScript; com ele, a folha ao
+// lado (no computador) preenche-se enquanto se escreve. No fim, leva à lista ou ao /comecar.
 export default async function ConsentimentoInformado({ searchParams }) {
   const { de, erro } = await searchParams;
   const origem = origemPrincipal({ de, referer: (await headers()).get('referer') });
@@ -25,122 +60,195 @@ export default async function ConsentimentoInformado({ searchParams }) {
   return (
     <>
       <CabecalhoDoSite pagina="consentimento" />
-      <main className="contentor contentor--estreito">
-        <h1 className="titulo-pagina">Consentimento informado para psicólogos</h1>
-        <p className="intro">
-          Escreve os teus dados e sai o consentimento informado pronto a imprimir, ou a guardar em PDF. Também há o contrato terapêutico. É grátis, sem registo, e
-          não guardamos nada do que escreves.
-        </p>
+      <main className="contentor">
+        <div className="ferramenta">
+          <div className="ferramenta__principal">
+            <h1 className="titulo-pagina">Consentimento informado para psicólogos</h1>
+            <p className="intro">O consentimento informado, ou o contrato terapêutico, com os teus dados e pronto a imprimir ou a guardar em PDF.</p>
+            <ul className="selos">
+              <li>
+                <Certo />
+                Segue o Código Deontológico de 2024
+              </li>
+              <li>
+                <Certo />
+                Grátis e sem registo
+              </li>
+              <li>
+                <Certo />
+                Não guardamos nada do que escreves
+              </li>
+            </ul>
 
-        <form className="grupo" id="formulario" data-seccao="Os teus dados" method="post" action="/consentimento-informado/documento" target="_blank">
-          <h2>Os teus dados</h2>
-          {mensagemDeErro && (
-            <p className="campo__erro" role="alert">
-              {mensagemDeErro}
-            </p>
-          )}
-          <div className="campos-documento">
-            <div className="campo">
-              <label htmlFor="d-nome">Nome</label>
-              <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-titulo">Como te apresentas</label>
-              <input id="d-titulo" name="titulo" type="text" list="d-titulos" maxLength={80} placeholder="Por exemplo, Psicóloga clínica" required />
-              <datalist id="d-titulos">
-                {TITULOS.map((titulo) => (
-                  <option key={titulo} value={titulo} />
-                ))}
-              </datalist>
-            </div>
-            <div className="campo">
-              <label htmlFor="d-cedula">Cédula profissional n.º</label>
-              <input id="d-cedula" name="cedula" type="text" inputMode="numeric" maxLength={20} required />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-onde">Onde dás consultas</label>
-              <select id="d-onde" name="onde" defaultValue="ambos">
-                {ONDE.map((opcao) => (
-                  <option key={opcao.valor} value={opcao.valor}>
-                    {opcao.nome}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="campo">
-              <label htmlFor="d-cidade">
-                Cidade do consultório <span className="campo__opcional">(se tiveres)</span>
-              </label>
-              <input id="d-cidade" name="cidade" type="text" maxLength={60} />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-morada">
-                Morada <span className="campo__opcional">(opcional)</span>
-              </label>
-              <input id="d-morada" name="morada" type="text" maxLength={200} />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-duracao">Duração da consulta</label>
-              <select id="d-duracao" name="duracao" defaultValue="50">
-                {DURACOES.map((minutos) => (
-                  <option key={minutos} value={minutos}>
-                    {minutos} minutos
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="campo">
-              <label htmlFor="d-preco">Preço da consulta, em euros</label>
-              <input id="d-preco" name="preco" type="text" inputMode="decimal" maxLength={6} pattern="\d{1,3}([.,]\d{1,2})?" required />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-telefone">Telefone</label>
-              <input id="d-telefone" name="telefone" type="tel" autoComplete="tel" maxLength={30} required />
-            </div>
-            <div className="campo">
-              <label htmlFor="d-email">Email</label>
-              <input id="d-email" name="email" type="email" autoComplete="email" maxLength={120} required />
-            </div>
-          </div>
-          <div className="acoes">
-            <button className="botao botao--tinta" type="submit" name="peca" value="consentimento">
-              Ver o consentimento informado
-            </button>
-            <button className="botao botao--contorno" type="submit" name="peca" value="contrato">
-              Ver o contrato terapêutico
-            </button>
-          </div>
-          <p className="campo__ajuda">Abre num separador novo. Antes de imprimir, revê o texto: podes mudá-lo ali mesmo, a escrever por cima.</p>
-        </form>
+            <form id="formulario" method="post" action="/consentimento-informado/documento" target="_blank">
+              {/* Quando falta um dado, o formulário volta com ?erro=<passo>#formulario: a mensagem fica logo à vista */}
+              {mensagemDeErro && (
+                <p className="aviso-formulario" role="alert">
+                  {mensagemDeErro}
+                </p>
+              )}
+              <section className="grupo" id="documento" data-seccao="O documento" aria-labelledby="t-documento">
+                <h2 id="t-documento">
+                  <span className="passo-numero" aria-hidden="true">
+                    1
+                  </span>
+                  Escolhe o documento
+                </h2>
+                <fieldset className="escolha-documento">
+                  <legend className="escondido">Que documento queres?</legend>
+                  {DOCUMENTOS.map((documento) => (
+                    <label key={documento.valor} className="escolha-documento__opcao">
+                      <input type="radio" name="peca" value={documento.valor} defaultChecked={documento.valor === 'consentimento'} />
+                      <span className="escolha-documento__icone" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="escolha-documento__texto">
+                        <strong>{documento.nome}</strong>
+                        <span>{documento.descricao}</span>
+                      </span>
+                    </label>
+                  ))}
+                </fieldset>
+              </section>
 
-        <section className="grupo" id="o-que-diz" data-seccao="O que diz o consentimento" aria-labelledby="t-inclui">
-          <h2 id="t-inclui">O que diz o consentimento</h2>
-          <p>
-            Quem és e como te contactar, como funciona o acompanhamento, a confidencialidade e os seus limites, os registos que guardas, as consultas online, os
-            honorários e as faltas, e o contacto entre consultas. No fim, a declaração e a assinatura do paciente.
-          </p>
-          <p className="campo__ajuda">
-            É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
-            <a href="/guias/consentimento-informado-o-que-deve-ter">o que deve ter um consentimento informado</a>.
-          </p>
-        </section>
+              <section className="grupo" id="dados" data-seccao="Os teus dados" aria-labelledby="t-dados">
+                <h2 id="t-dados">
+                  <span className="passo-numero" aria-hidden="true">
+                    2
+                  </span>
+                  Os teus dados
+                </h2>
+                <fieldset className="campos-grupo">
+                  <legend>Quem és</legend>
+                  <div className="campos-documento">
+                    <div className="campo">
+                      <label htmlFor="d-nome">Nome</label>
+                      <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-titulo">Como te apresentas</label>
+                      <input id="d-titulo" name="titulo" type="text" list="d-titulos" maxLength={80} placeholder="Por exemplo, Psicóloga clínica" required />
+                      <datalist id="d-titulos">
+                        {TITULOS.map((titulo) => (
+                          <option key={titulo} value={titulo} />
+                        ))}
+                      </datalist>
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-cedula">Cédula profissional n.º</label>
+                      <input id="d-cedula" name="cedula" type="text" inputMode="numeric" maxLength={20} required />
+                    </div>
+                  </div>
+                </fieldset>
+                <fieldset className="campos-grupo">
+                  <legend>As consultas</legend>
+                  <div className="campos-documento">
+                    <div className="campo">
+                      <label htmlFor="d-onde">Onde dás consultas</label>
+                      <select id="d-onde" name="onde" defaultValue="ambos">
+                        {ONDE.map((opcao) => (
+                          <option key={opcao.valor} value={opcao.valor}>
+                            {opcao.nome}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-cidade">
+                        Cidade do consultório <span className="campo__opcional">(se tiveres)</span>
+                      </label>
+                      <input id="d-cidade" name="cidade" type="text" maxLength={60} />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-morada">
+                        Morada <span className="campo__opcional">(opcional)</span>
+                      </label>
+                      <input id="d-morada" name="morada" type="text" maxLength={200} />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-duracao">Duração da consulta</label>
+                      <select id="d-duracao" name="duracao" defaultValue="50">
+                        {DURACOES.map((minutos) => (
+                          <option key={minutos} value={minutos}>
+                            {minutos} minutos
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-preco">Preço da consulta, em euros</label>
+                      <input id="d-preco" name="preco" type="text" inputMode="decimal" maxLength={6} pattern="\d{1,3}([.,]\d{1,2})?" required />
+                    </div>
+                  </div>
+                </fieldset>
+                <fieldset className="campos-grupo">
+                  <legend>Contactos</legend>
+                  <div className="campos-documento">
+                    <div className="campo">
+                      <label htmlFor="d-telefone">Telefone</label>
+                      <input id="d-telefone" name="telefone" type="tel" autoComplete="tel" maxLength={30} required />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor="d-email">Email</label>
+                      <input id="d-email" name="email" type="email" autoComplete="email" maxLength={120} required />
+                    </div>
+                  </div>
+                </fieldset>
+                <div className="ferramenta__enviar">
+                  <button className="botao botao--tinta" type="submit">
+                    Criar o documento
+                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+                      <path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <p className="campo__ajuda">Abre num separador novo, pronto a imprimir ou a guardar em PDF. Antes, podes mudar o texto: carrega nele e escreve.</p>
+                </div>
+              </section>
+            </form>
 
-        <section className="grupo" id="o-teu-site" data-seccao="O teu site" aria-labelledby="t-site">
-          <h2 id="t-site">Isto, e muito mais, já vem feito</h2>
-          <p>
-            Nos sites do Consultório Aberto, estes documentos vêm preenchidos com os teus dados, junto com o aviso de privacidade para os pacientes, os cartões de
-            visita e um cartaz com código QR. O site fica pronto em 48 horas.
-          </p>
-          {antesDeAbrir ? <p className="campo__ajuda">O Consultório Aberto abre em breve. Deixa o teu email e avisamos-te no dia.</p> : null}
-          <div className="acoes">
-            <a className="botao botao--luz" href={antesDeAbrir ? '/#lista' : '/comecar'}>
-              {antesDeAbrir ? 'Avisa-me no lançamento' : 'Vê o teu site em 3 minutos'}
-            </a>
-            <a className="botao botao--contorno" href="/quanto-cobrar">
-              Quanto devo cobrar?
-            </a>
+            <section className="grupo" id="o-que-diz" data-seccao="O que diz o consentimento" aria-labelledby="t-inclui">
+              <h2 id="t-inclui">O que diz o consentimento</h2>
+              <ul className="documento-cobre">
+                {COBRE.map(([texto, pontos]) => (
+                  <li key={texto}>
+                    <Certo />
+                    <span>
+                      {texto}
+                      {pontos && <span className="documento-cobre__pontos">Código Deontológico, {pontos}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="campo__ajuda">
+                É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
+                <a href="/guias/consentimento-informado-o-que-deve-ter">o que deve ter um consentimento informado</a>.
+              </p>
+            </section>
+
+            <section className="grupo" id="o-teu-site" data-seccao="O teu site" aria-labelledby="t-site">
+              <h2 id="t-site">Isto, e muito mais, já vem feito</h2>
+              <p>
+                Nos sites do Consultório Aberto, estes documentos vêm preenchidos com os teus dados, junto com o aviso de privacidade para os pacientes, os cartões de
+                visita e um cartaz com código QR. O site fica pronto em 48 horas.
+              </p>
+              {antesDeAbrir ? <p className="campo__ajuda">O Consultório Aberto abre em breve. Deixa o teu email e avisamos-te no dia.</p> : null}
+              <div className="acoes">
+                <a className="botao botao--luz" href={antesDeAbrir ? '/#lista' : '/comecar'}>
+                  {antesDeAbrir ? 'Avisa-me no lançamento' : 'Vê o teu site em 3 minutos'}
+                </a>
+                <a className="botao botao--contorno" href="/quanto-cobrar">
+                  Quanto devo cobrar?
+                </a>
+              </div>
+            </section>
           </div>
-        </section>
+
+          <aside className="ferramenta__lado">
+            <PreVisualizacaoDocumento formulario="formulario" cor={profissoes().psicologia.corTexto} />
+          </aside>
+        </div>
       </main>
       <ScriptOrigem pagina="consentimento" de={origem} />
     </>

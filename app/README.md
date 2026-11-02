@@ -238,7 +238,7 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Documentos, cartões e cartaz para imprimir | `modelos/imprimir/` (um `.html` por peça e o `imprimir.css`) |
 | Termos do serviço e acordo de tratamento de dados | `modelos/principal/termos.html` e `modelos/principal/acordo-dados.html` |
 | Tirar o aviso "Rascunho" dos termos e do acordo | `modelos/principal/config.json` (`"termosRevistos": true`) |
-| Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`"documentosRevistos": true`) |
+| Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`documentosRevistos`: `true` para todos, ou a lista dos já revistos; hoje, o consentimento e o contrato) |
 | As regras da calculadora: escalões de IRS, IAS, mínimo de existência, IRS Jovem e Segurança Social. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json`, com as fotografias em `modelos/exemplo/` (volta a ser lido quando o servidor arranca e sempre que o ficheiro muda) |
 | Ícone do separador do browser (favicon) | `node scripts/icones.cjs`: refaz `public/icone.svg` (claro e escuro, como o browser) e o `favicon.ico` a partir de `modelos/partilhado/marca/simbolo.svg` |
@@ -317,7 +317,7 @@ Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
 - [ ] Uma semana antes de abrir, pedir ao Claude a revisão final dos textos legais, com a lei e as orientações em vigor nesse dia: os termos, o acordo de dados, o aviso de privacidade e os documentos para os pacientes (consentimento, contrato, aviso de privacidade e registo de tratamentos). Não há jurista: a decisão foi tua, e o Claude não é advogado (ver "Os textos legais, sem jurista", abaixo).
 - [ ] Depois da revisão, decidir se tiras os avisos "Rascunho" e "Modelo por rever":
   - termos e acordo de dados: `termosRevistos` em `modelos/principal/config.json`;
-  - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`.
+  - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`. O consentimento informado e o contrato terapêutico já foram revistos a 2 de novembro de 2026, por serem os da ferramenta grátis (`pesquisa/06-revisao-juridica.md`); faltam o aviso de privacidade e o registo de tratamentos.
 
   O prazo para guardar os registos das consultas é de 5 anos depois do fim do acompanhamento: é o mínimo do Código Deontológico de 2024 (ponto 5.5).
 - [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-02-02"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).

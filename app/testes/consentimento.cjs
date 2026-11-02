@@ -16,7 +16,11 @@ executar(async () => {
     let html = await texto('/consentimento-informado?de=instagram');
     verificar('a página tem o formulário, que abre o documento num separador novo', html.includes('action="/consentimento-informado/documento"') && html.includes('target="_blank"'));
     verificar('com os dois documentos', html.includes('value="consentimento"') && html.includes('value="contrato"'));
-    verificar('e diz que não guarda nada', html.includes('não guardamos nada do que escreves'));
+    verificar('e diz que não guarda nada', /não guardamos nada do que escreves/i.test(html));
+    verificar(
+      'escolhe-se o documento em cartões (o consentimento já escolhido), com um botão só, e a folha ao lado mostra como fica',
+      /<input type="radio" name="peca"[^>]*checked=""[^>]*value="consentimento"/.test(html) && html.includes('Criar o documento') && html.includes('class="previa"'),
+    );
     verificar(
       'o cabeçalho fica no topo, com o menu da página principal, como na calculadora',
       html.includes('<header class="topo">') &&

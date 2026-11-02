@@ -3161,6 +3161,326 @@ a {
   }
 }
 
+/* ---------- Consentimento informado grátis (/consentimento-informado) ----------
+   O formulário e, no computador, a folha do documento ao lado, a acompanhar a página */
+.ferramenta {
+  display: grid;
+  gap: 0 48px;
+}
+
+.ferramenta__principal {
+  min-width: 0;
+  max-width: 720px;
+}
+
+.ferramenta__lado {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .ferramenta {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+
+  .ferramenta__lado {
+    display: block;
+    position: sticky;
+    top: 96px;
+    margin-top: 32px;
+  }
+}
+
+/* O número de cada passo, num círculo, antes do título */
+.passo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--tinta);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--areia);
+  vertical-align: 4px;
+}
+
+.aviso-formulario {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--erro);
+  border-radius: 12px;
+  background: #FBEAE8;
+  font-weight: 600;
+  color: var(--erro);
+}
+
+/* Os dois documentos, em cartões para escolher: o escolhido com a borda pinho e o visto num círculo */
+.escolha-documento {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .escolha-documento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.escolha-documento__opcao {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 48px 18px 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.escolha-documento__opcao:hover {
+  border-color: rgba(20, 53, 45, 0.4);
+}
+
+.escolha-documento__opcao input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* O círculo do canto: vazio, ou com o visto no escolhido */
+.escolha-documento__opcao::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 50%;
+  background: var(--branco);
+}
+
+.escolha-documento__opcao:has(input:checked) {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 0.5px var(--tinta), 0 14px 28px -22px rgba(20, 53, 45, 0.7);
+}
+
+.escolha-documento__opcao:has(input:checked)::after {
+  border-color: var(--tinta);
+  background: var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+
+.escolha-documento__opcao:has(input:focus-visible) {
+  outline: 3px solid var(--luz);
+  outline-offset: 2px;
+}
+
+/* Uma folha em miniatura, com três linhas de texto */
+.escolha-documento__icone {
+  display: grid;
+  flex: none;
+  align-content: start;
+  gap: 4px;
+  width: 38px;
+  height: 48px;
+  padding: 9px 7px;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  background: var(--linho);
+}
+
+.escolha-documento__icone i {
+  height: 3px;
+  border-radius: 2px;
+  background: #CFC6B6;
+}
+
+.escolha-documento__icone i:first-child {
+  width: 70%;
+  background: var(--tinta);
+}
+
+.escolha-documento__texto {
+  display: grid;
+  gap: 4px;
+}
+
+.escolha-documento__texto strong {
+  font-size: 16px;
+}
+
+.escolha-documento__texto span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--grafite);
+}
+
+/* Os dados em três grupos, cada um com um título pequeno */
+.campos-grupo {
+  min-width: 0;
+  margin: 0 0 26px;
+  padding: 0;
+  border: 0;
+}
+
+.campos-grupo legend {
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+.ferramenta__enviar {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.ferramenta__enviar .botao {
+  gap: 10px;
+}
+
+/* No telemóvel, o botão à largura toda: é o passo seguinte, depois dos dados */
+@media (max-width: 639px) {
+  .ferramenta__enviar {
+    justify-items: stretch;
+  }
+}
+
+/* O que o consentimento cobre: uma lista de vistos, em duas colunas no computador */
+.documento-cobre {
+  display: grid;
+  gap: 10px 24px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .documento-cobre {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.documento-cobre li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.documento-cobre svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--grafico);
+}
+
+/* Os pontos do Código, numa linha só deles, por baixo */
+.documento-cobre__pontos {
+  display: block;
+  font-size: 13px;
+  color: var(--grafite);
+}
+
+/* A folha em miniatura: como o documento (letra, cores e secções), preenchida com o que se escreve */
+.previa {
+  margin: 0;
+}
+
+.previa__folha {
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  padding: 26px 24px;
+  border-radius: 6px;
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(20, 53, 45, 0.08), 0 30px 60px -30px rgba(20, 53, 45, 0.45);
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: #1F2A44;
+}
+
+.previa__folha p {
+  margin: 0;
+}
+
+.previa__titulo {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.previa__sub {
+  margin-top: 2px !important;
+  font-weight: 600;
+  color: var(--previa-cor);
+}
+
+.previa__identidade {
+  margin: 8px 0 4px !important;
+}
+
+.previa__vazio {
+  color: #A3A8AF;
+}
+
+.previa__seccao {
+  margin-top: 9px;
+}
+
+.previa__subtitulo {
+  margin-bottom: 3px !important;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 11px;
+}
+
+.previa__texto {
+  margin-bottom: 3px !important;
+}
+
+.previa__linha {
+  display: block;
+  height: 4px;
+  margin: 3px 0 0;
+  border-radius: 2px;
+  background: #ECE8E0;
+}
+
+.previa__assinaturas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.previa__assinaturas span {
+  padding-top: 5px;
+  border-top: 1px solid #C9C3B8;
+  font-size: 7.5px;
+  color: #6B7280;
+}
+
+.previa__legenda {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--grafite);
+}
+
 /* Antes de abrir, no último passo: apagar as respostas guardadas no browser */
 .passo__apagar {
   margin-top: 4px;

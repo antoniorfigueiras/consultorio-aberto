@@ -58,13 +58,17 @@ executar(async () => {
     // ---------- Peças para imprimir ----------
     html = await texto('/meu/imprimir/consentimento', ana);
     verificar('consentimento preenchido', html.includes('Ana Braga') && html.includes('cédula profissional n.º 11111') && html.includes('Ordem dos Psicólogos Portugueses') && html.includes('55 €'));
-    verificar('consentimento: editável, com aviso de revisão, sem campos por preencher', html.includes('contenteditable="true"') && html.includes('Modelo por rever') && !/\{\{/.test(html));
+    // O consentimento e o contrato já foram revistos (documentosRevistos em modelos/imprimir/config.json): sem o aviso
+    verificar('consentimento: editável, já revisto (sem o aviso), sem campos por preencher', html.includes('contenteditable="true"') && !html.includes('Modelo por rever') && !/\{\{/.test(html));
     verificar('consentimento da Ana (com online) fala das consultas online', html.includes('<h2>Consultas online</h2>'));
     html = await texto('/meu/imprimir/consentimento', bruno);
     verificar('consentimento do Bruno (só presencial) não fala de online', !html.includes('<h2>Consultas online</h2>') && html.includes('Psicólogo clínico'));
-    for (const peca of ['contrato', 'privacidade-pacientes', 'registo-tratamentos']) {
+    for (const [peca, revisto] of [['contrato', true], ['privacidade-pacientes', false], ['registo-tratamentos', false]]) {
       html = await texto(`/meu/imprimir/${peca}`, ana);
-      verificar(`${peca}: abre preenchido`, html.includes('Ana Braga') && !/\{\{/.test(html) && html.includes('Modelo por rever'));
+      verificar(
+        `${peca}: abre preenchido, ${revisto ? 'já revisto' : 'com o aviso de revisão'}`,
+        html.includes('Ana Braga') && !/\{\{/.test(html) && html.includes('Modelo por rever') !== revisto,
+      );
     }
 
     const endereco = `${BASE}/${id('Ana Braga').slug}/`;

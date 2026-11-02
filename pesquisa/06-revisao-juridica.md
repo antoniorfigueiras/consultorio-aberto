@@ -154,6 +154,15 @@ A frase "feito para as regras da profissão" tem agora apoio no que os sites faz
 - **Os testes** (`testes/legal.cjs`) verificam tudo isto.
 - **Os sites de clínicas** (desde 29 de outubro) identificam a empresa: denominação, NIF, registo na ERS e licença de funcionamento, se houver. Cada profissional da equipa aparece com a cédula e a Ordem, como o Regulamento da ERS n.º 1058/2016 pede para cada profissional anunciado. O aviso de privacidade e o registo de tratamentos têm a clínica como responsável pelos dados (`testes/personalizar.cjs`).
 
+## Revisão de 2 de novembro de 2026: o consentimento informado e o contrato terapêutico
+
+Antes de a ferramenta grátis do consentimento ir aos grupos do Facebook, os dois documentos que ela gera foram relidos contra a tabela do ponto 5 (o Código não mudou desde 29 de outubro). Cobrem tudo o que o Código pede: os objetivos e a duração, a participação voluntária, o sigilo e os seus limites (2.7, 2.7.1 e 2.11), a supervisão sem dados que identifiquem, os registos durante 5 anos e o pedido escrito para os apagar (5.5 e 5.6), as consultas online (2.9 e 1.15), os honorários dos serviços extra combinados antes (5.20) e os menores (1.8 e 1.9). Mudou:
+
+- **O que esperar:** uma frase sobre falar de assuntos difíceis (pode ser desconfortável e faz parte do processo) e sobre não haver resultados garantidos, com a avaliação do progresso feita em conjunto. É a informação sobre os benefícios e os limites que um consentimento informado deve dar.
+- **Linguagem neutra:** "o motivo da consulta", "aviso antes", "a sua identificação" e "em caso de atraso", em vez de formas que supunham um paciente homem.
+
+Os dois deixaram de mostrar o aviso "Modelo por rever" (`documentosRevistos` em `modelos/imprimir/config.json` passou a ser a lista dos documentos revistos). O aviso de privacidade para os pacientes e o registo de tratamentos ficam para a revisão final, uma semana antes de abrir.
+
 ## Pontos em aberto
 
 1. **Psicólogos sem registo próprio na ERS** (só dão consultas numa clínica de outra pessoa). O site mostra o NIF, e é a clínica que tem o registo. Raro no público-alvo: resolve-se caso a caso.

@@ -79,7 +79,9 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     corpo = modelo(`${peca}.html`);
   }
 
+  // documentosRevistos: true (todos) ou a lista dos documentos já revistos, que deixam de ter o aviso "Modelo por rever"
   const revistos = JSON.parse(ler('imprimir/config.json')).documentosRevistos;
+  const revisto = revistos === true || (Array.isArray(revistos) && revistos.includes(peca));
   return preencher(
     ler('imprimir/pagina.html'),
     {
@@ -92,7 +94,7 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
       corpo,
       editavel: tipo === 'documento' ? ' contenteditable="true" spellcheck="true"' : '',
       avisoHtml:
-        (tipo === 'documento' && !revistos
+        (tipo === 'documento' && !revisto
           ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
           : '') +
         // Numa clínica, escolhe-se para que psicólogo são os documentos
