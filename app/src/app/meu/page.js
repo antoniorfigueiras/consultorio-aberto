@@ -48,8 +48,14 @@ export default async function Meu({ searchParams }) {
   const { nome, titulo, fotografia = '', vagas = 'sim', rede = 'nao', diretorio = 'sim', vagasAtualizadoEm = '' } = dados;
   const publicado = cliente.estado === 'publicado';
   const { cor, corClara, corTexto, ordem } = profissoes()[dados.profissao] ?? profissoes().psicologia;
-  // A imagem para partilhar também é publicidade em saúde: leva a cédula, quem a emite e o registo na ERS (uma linha cada)
-  const identificacao = [`Cédula n.º ${dados.cedula} · ${ordem}`, dados.ers ? `Registo ERS n.º ${dados.ers}` : ''].filter(Boolean);
+  // Numa clínica, quem usa a app gere-a: fala-se com essa pessoa, mas o nome, o site e as vagas são da clínica
+  const clinica = dados.tipo === 'clinica';
+  // A imagem para partilhar também é publicidade em saúde: leva a cédula, quem a emite e o registo na ERS (uma linha cada).
+  // Uma clínica não tem cédula própria (as de cada um estão no site): leva o registo na ERS ou, sem ele, o NIF.
+  const identificacao = clinica
+    ? [dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : ''].filter(Boolean)
+    : [`Cédula n.º ${dados.cedula} · ${ordem}`, dados.ers ? `Registo ERS n.º ${dados.ers}` : ''].filter(Boolean);
+  const quemEscreve = clinica ? `Olá! Escrevo em nome de ${nome}.` : `Olá, sou ${nome}.`;
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
   const origem = await origemDoPedido();
@@ -66,17 +72,18 @@ export default async function Meu({ searchParams }) {
         entraram: convites.entraram,
         descontoCentimos: convites.descontoCentimos,
         valor: valorDoConvite(),
+        clinica,
       }
     : null;
 
   return (
     <MeuConsultorio
-      inicial={{ nome, vagas, rede, diretorio, vagasAtualizadoEm }}
+      inicial={{ nome, clinica, vagas, rede, diretorio, vagasAtualizadoEm }}
       vagasPorConfirmar={Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
       linkSite={publicado ? urlDoSite(cliente) : null}
-      linkAjuda={linkDeMensagem(config, `Olá, sou ${nome}. Queria mudar no meu site: `)}
-      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, identificacao, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
+      linkAjuda={linkDeMensagem(config, `${quemEscreve} Queria mudar no ${clinica ? 'nosso' : 'meu'} site: `)}
+      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, identificacao, clinica, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       horariosLivres={horariosFuturos(dados.horariosLivres)}
@@ -91,7 +98,7 @@ export default async function Meu({ searchParams }) {
               inicial: google,
               dados: dadosParaOGoogle(cliente, origem, { paraOCliente: true }),
               emailGoogle: emailParaOGoogle(),
-              linkAjuda: linkDeMensagem(config, `Olá, sou ${nome}. Preciso de ajuda com o Google Maps.`),
+              linkAjuda: linkDeMensagem(config, `${quemEscreve} Preciso de ajuda com o Google Maps.`),
             }
           : null
       }

@@ -88,6 +88,7 @@ export default async function PaginaCliente({ params }) {
                 dados={dadosParaOGoogle(cliente, await origemDoPedido())}
                 emailGoogle={emailParaOGoogle()}
                 primeiroNome={primeiroNome}
+                clinica={cliente.dados.tipo === 'clinica'}
                 numeroWhatsapp={numeroWhatsapp}
               />
             )}
@@ -102,6 +103,7 @@ export default async function PaginaCliente({ params }) {
             <PagamentosCliente
               clienteId={cliente.id}
               primeiroNome={primeiroNome}
+              clinica={cliente.dados.tipo === 'clinica'}
               numeroWhatsapp={numeroWhatsapp}
               inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
               valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto }}

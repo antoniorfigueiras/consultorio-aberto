@@ -274,7 +274,7 @@ Valores aproximados: confirma o preço de cada coisa na altura de comprar.
 | Fase 1 | Domínio `consultorioaberto.pt` | 15 a 25 € por ano |
 | Fase 1 | Servidor na União Europeia, com as cópias de segurança do fornecedor | 5 a 8 € por mês |
 | Fase 1 | Serviço de envio de emails (Brevo ou Mailjet) | 0 €, no plano grátis |
-| Fase 1 | Caixa `ola@consultorioaberto.pt` | 0 a 5 € por mês (o reencaminhamento para o teu email é muitas vezes grátis) |
+| Fase 1 | Caixa `ola@consultorioaberto.pt` | 0 €: a OVH inclui uma caixa com cada domínio novo (Zimbra Starter, 15 GB). Cada caixa a mais custa 0,37 € por mês |
 | Fase 1, opcional | Cópias fora do servidor ("Cópias de segurança", em `producao/LEIA-ME.md`) | uns 4 € por mês |
 | Fase 2 | Abrir atividade nas Finanças | 0 € |
 | Mais tarde, opcional | Registo da marca no INPI | pouco mais de 100 € por classe |
@@ -289,7 +289,7 @@ Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas e
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
 - [ ] Os teus dados em `modelos/principal/config.json`:
   - o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico (Decreto-Lei 7/2004, artigo 10.º, confirmado no texto da lei) manda que estes dados estejam acessíveis de forma fácil e direta: aparecem nos termos, no aviso de privacidade e no acordo de dados, e o rodapé de todas as páginas tem a ligação "Informação legal" para os termos. Se não quiseres a morada de casa à vista, confirma com o contabilista uma morada comercial (domiciliação);
-  - o WhatsApp é opcional (`whatsapp`, hoje vazio, para não usares o teu número pessoal): sem número, o "Envia-nos mensagem", o "Pedir ajuda" da app e o fim do `/comecar` abrem um email para o `email`, e o rodapé mostra só o email. Quando tiveres um número só do projeto (um cartão pré-pago ou um eSIM com o WhatsApp Business, ao lado do teu WhatsApp pessoal), escreve-o aqui e o WhatsApp volta a aparecer;
+  - o WhatsApp (`whatsapp`) tem o teu número pessoal, de propósito (decidido a 2/11/2026). É opcional: sem número, o "Envia-nos mensagem", o "Pedir ajuda" da app e o fim do `/comecar` abrem um email para o `email`, e o rodapé mostra só o email;
   - o `emailGoogle`: o de uma conta Google tua, que os clientes juntam como gestor do perfil no Google Maps (já está: `consultorioaberto.pt@gmail.com`, a conta do projeto, que serve também para a OVH, o serviço de email, o servidor e o Instagram);
   - o `fornecedorServidor`, se não ficares com a OVH (`OVH SAS (França)`). Aparece no acordo de dados e no aviso de privacidade.
 - [ ] O servidor (`producao/LEIA-ME.md`, passos 1 a 7): na União Europeia, com o DNS, o Node, o Caddy e o código. O `.env.local` leva uma palavra-passe forte, um segredo novo, o `URL_PUBLICO` e chaves VAPID novas.

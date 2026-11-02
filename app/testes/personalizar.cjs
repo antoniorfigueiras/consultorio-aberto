@@ -181,6 +181,16 @@ executar(async () => {
     verificar('o cartão de contacto é de uma organização', lerPublicado(app, clinica.slug, 'contacto.vcf').includes('ORG:Clínica Mente Serena') && !lerPublicado(app, clinica.slug, 'contacto.vcf').includes('Cédula'));
     verificar('no diretório, a clínica diz quantos são e o registo na ERS', (await texto('/psicologos')).includes('Clínica com 2 psicólogos · Registo na ERS n.º E123456'));
 
+    // ---------- A app de uma clínica: o nome inteiro e o plural, como no site ----------
+    html = await texto('/meu/', await entrarComoCliente(admin, clinica.id));
+    verificar(
+      'a app da clínica cumprimenta pelo nome inteiro e as vagas vão no plural',
+      html.includes('Olá, <!-- -->Clínica Mente Serena') || html.includes('Olá, Clínica Mente Serena'),
+      html.match(/Olá, [^<]*(<!-- -->)?[^<]*/)?.[0],
+    );
+    verificar('com "Aceitamos novos pacientes" e o site da clínica', html.includes('Aceitamos novos pacientes') && !html.includes('Aceito novos pacientes') && html.includes('Editar o site'));
+    verificar('a imagem para partilhar não leva uma cédula vazia', !html.includes('Cédula n.º  ·') && !html.includes('Cédula n.º · '));
+
     // ---------- O preço de uma clínica: até 5 profissionais; cada um a mais soma 30 € ----------
     html = await texto(`/painel/${clinica.id}`, admin);
     verificar('o painel sugere a entrada de uma clínica (499 €)', /id="pagamento-valor"[^>]*value="499"/.test(html));

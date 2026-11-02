@@ -11,11 +11,48 @@ import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
 import PaginaPrincipalMeu from './PaginaPrincipalMeu';
 import { pedirMeu } from './pedirMeu';
 
-const OPCOES_VAGAS = [
-  { valor: 'sim', nome: 'Aceito novos pacientes', ajuda: 'O teu site mostra que tens vagas.' },
-  { valor: 'poucas', nome: 'Poucas vagas', ajuda: 'O teu site mostra que tens poucas vagas.' },
-  { valor: 'nao', nome: 'Sem vagas', ajuda: 'O teu site passa a oferecer a lista de espera e, se estiveres na rede, colegas com vagas.' },
-];
+// Os textos de um psicólogo e os de uma clínica. Numa clínica, quem usa a app gere-a: fala-se com essa pessoa (tu), mas
+// o nome, o site e as vagas são da clínica, e o que a clínica diz aos pacientes vai no plural (como no site).
+const TEXTOS = {
+  individual: {
+    ola: (nome) => nome.split(/\s+/)[0],
+    intro: 'Muda aqui as tuas vagas e o teu site. Atualiza-se sozinho.',
+    site: 'o teu site',
+    editar: 'Editar o meu site',
+    ver: 'Ver o meu site',
+    tituloVagas: 'As tuas vagas',
+    vagas: [
+      { valor: 'sim', nome: 'Aceito novos pacientes', ajuda: 'O teu site mostra que tens vagas.' },
+      { valor: 'poucas', nome: 'Poucas vagas', ajuda: 'O teu site mostra que tens poucas vagas.' },
+      { valor: 'nao', nome: 'Sem vagas', ajuda: 'O teu site passa a oferecer a lista de espera e, se estiveres na rede, colegas com vagas.' },
+    ],
+    semTextos: 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.',
+    comTextos: 'ajuda-te a aparecer no Google',
+    osTextos: 'Os meus textos',
+    rede: 'Quando estiveres sem vagas, o teu site sugere colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
+    diretorio:
+      'No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as vagas, com a ligação para o teu site.',
+  },
+  clinica: {
+    ola: (nome) => nome,
+    intro: 'Muda aqui as vagas e o site da clínica. Atualiza-se sozinho.',
+    site: 'o site',
+    editar: 'Editar o site',
+    ver: 'Ver o site',
+    tituloVagas: 'As vagas da clínica',
+    vagas: [
+      { valor: 'sim', nome: 'Aceitamos novos pacientes', ajuda: 'O site mostra que a clínica tem vagas.' },
+      { valor: 'poucas', nome: 'Poucas vagas', ajuda: 'O site mostra que a clínica tem poucas vagas.' },
+      { valor: 'nao', nome: 'Sem vagas', ajuda: 'O site passa a oferecer a lista de espera e, se a clínica estiver na rede, colegas com vagas.' },
+    ],
+    semTextos: 'Escreve textos curtos para os pacientes, sobre o que a clínica acompanha. Cada um ganha uma página no site e ajuda a clínica a aparecer no Google.',
+    comTextos: 'ajuda a clínica a aparecer no Google',
+    osTextos: 'Os textos',
+    rede: 'Quando a clínica estiver sem vagas, o site sugere colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
+    diretorio:
+      'No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o nome da clínica, o título, a cidade, as áreas e as vagas, com a ligação para o site.',
+  },
+};
 
 const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
@@ -50,7 +87,7 @@ export default function MeuConsultorio({
   const [ocupado, setOcupado] = useState(false);
   const [instalar, setInstalar] = useState(null);
   const [instalada, setInstalada] = useState(true);
-  const primeiroNome = estado.nome.split(/\s+/)[0];
+  const t = TEXTOS[estado.clinica ? 'clinica' : 'individual'];
 
   useEffect(() => {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/meu/sw.js', { scope: '/meu/' }).catch(() => {});
@@ -76,7 +113,7 @@ export default function MeuConsultorio({
         vagasAtualizadoEm: resultado.vagasAtualizadoEm,
       }));
       if (mudanca.vagas) setPorConfirmar(false);
-      setMensagem({ tipo: 'ok', texto: publicado ? 'Guardado. O teu site já mostra isto.' : 'Guardado. Vai aparecer quando o teu site for publicado.' });
+      setMensagem({ tipo: 'ok', texto: publicado ? `Guardado. ${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} já mostra isto.` : `Guardado. Vai aparecer quando ${t.site} for publicado.` });
     } else {
       setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
     }
@@ -95,15 +132,15 @@ export default function MeuConsultorio({
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
       </header>
       <main className="contentor contentor--estreito">
-        <h1 className="titulo-pagina">Olá, {primeiroNome}</h1>
-        <p className="intro">Muda aqui as tuas vagas e o teu site. Atualiza-se sozinho.</p>
+        <h1 className="titulo-pagina">Olá, {t.ola(estado.nome)}</h1>
+        <p className="intro">{t.intro}</p>
         <div className="acoes meu__acoes">
           <a className="botao botao--tinta" href="/meu/site">
-            Editar o meu site
+            {t.editar}
           </a>
           {linkSite && (
             <a className="botao botao--contorno" href={linkSite} target="_blank" rel="noopener">
-              Ver o meu site
+              {t.ver}
             </a>
           )}
         </div>
@@ -114,7 +151,7 @@ export default function MeuConsultorio({
         {google?.inicial.estado === 'cliente' && <GoogleMapsMeu {...google} />}
 
         <section className="grupo" aria-labelledby="t-vagas">
-          <h2 id="t-vagas">As tuas vagas</h2>
+          <h2 id="t-vagas">{t.tituloVagas}</h2>
           {porConfirmar && (
             <div className="nota-app vagas-confirmar">
               <p>Há algum tempo que não mudas as vagas. Continuam certas? Os pacientes e o diretório confiam nelas.</p>
@@ -124,7 +161,7 @@ export default function MeuConsultorio({
             </div>
           )}
           <div className="opcoes-vagas" role="group" aria-labelledby="t-vagas">
-            {OPCOES_VAGAS.map((opcao) => (
+            {t.vagas.map((opcao) => (
               <button
                 key={opcao.valor}
                 type="button"
@@ -151,28 +188,25 @@ export default function MeuConsultorio({
 
         <HorariosLivres inicial={horariosLivres} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} />
 
-        <AvisoNoSite inicial={aviso} publicado={publicado} />
+        <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
 
         <section className="grupo" aria-labelledby="t-textos">
           <h2 id="t-textos">Textos</h2>
           <p className="campo__ajuda">
             {totalTextos === 0
-              ? 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.'
-              : `Tens ${totalTextos === 1 ? '1 texto' : `${totalTextos} textos`} no site. Cada um ajuda-te a aparecer no Google.`}
+              ? t.semTextos
+              : `Tens ${totalTextos === 1 ? '1 texto' : `${totalTextos} textos`} no site. Cada um ${t.comTextos}.`}
           </p>
           <div className="acoes">
             <a className="botao botao--contorno botao--pequeno" href="/meu/textos">
-              {totalTextos === 0 ? 'Escrever o primeiro texto' : 'Os meus textos'}
+              {totalTextos === 0 ? 'Escrever o primeiro texto' : t.osTextos}
             </a>
           </div>
         </section>
 
         <section className="grupo" aria-labelledby="t-rede">
           <h2 id="t-rede">Rede de colegas</h2>
-          <p className="campo__ajuda">
-            Quando estiveres sem vagas, o teu site sugere colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. Ninguém paga nem
-            recebe por isso.
-          </p>
+          <p className="campo__ajuda">{t.rede}</p>
           <label className="interruptor">
             <input
               type="checkbox"
@@ -188,10 +222,7 @@ export default function MeuConsultorio({
 
         <section className="grupo" aria-labelledby="t-diretorio">
           <h2 id="t-diretorio">Diretório</h2>
-          <p className="campo__ajuda">
-            No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as
-            vagas, com a ligação para o teu site.
-          </p>
+          <p className="campo__ajuda">{t.diretorio}</p>
           <label className="interruptor">
             <input
               type="checkbox"

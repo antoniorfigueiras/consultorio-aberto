@@ -1,0 +1,98 @@
+// O novo desenho dos sites (src/lib/sites/): as famílias desenham todas as secções com os ids que o resto da app usa,
+// a parte legal e a caixa de crise estão em todas as páginas, nada vem de fora, só se servem o CSS e as letras, e o
+// site publicado leva só as letras da sua família. Usa os exemplos de modelos/exemplos/ e um pedido a sério.
+const fs = require('node:fs');
+const path = require('node:path');
+const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, obter, publicar, texto, verificar } = require('./ajudas.cjs');
+
+const SECCOES = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'online', 'sobre', 'textos', 'perguntas', 'contactos'];
+
+executar(async () => {
+  const app = await arrancarApp();
+  let base;
+  try {
+    // ---------- O exemplo da Inês, na família Editorial ----------
+    let html = await texto('/exemplos/ines');
+    verificar('o exemplo desenha-se com a família Editorial', html.includes('data-familia="editorial"') && html.includes('<style id="identidade">:root{--fundo:#'));
+    const emFalta = SECCOES.filter((id) => !html.includes(`id="${id}"`) || !html.includes(`id="t-${id}"`));
+    verificar('todas as secções, cada uma com o título ligado (os ids que a navegação e o /comecar usam)', emFalta.length === 0, emFalta.join(', '));
+    verificar('o ritmo dos fundos ficou resolvido (sem marcadores por trocar)', !html.includes('__TOM__') && /data-tom="(claro|papel|tom)"/.test(html));
+    verificar(
+      'a parte legal: a cédula e quem a emite, a ERS, o NIF, o Livro de Reclamações e o aviso de privacidade',
+      html.includes('<dt>Cédula profissional</dt><dd>N.º 00000, emitida pela Ordem dos Psicólogos Portugueses (Portugal)</dd>') &&
+        html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>') &&
+        html.includes('<dt>NIF</dt><dd>000000000</dd>') &&
+        html.includes('<dt>Morada</dt><dd>Rua do Exemplo, 10, 4700-000 Braga</dd>') &&
+        html.includes('Código Deontológico</a>') &&
+        html.includes('href="https://www.livroreclamacoes.pt"') &&
+        html.includes('Aviso de privacidade'),
+    );
+    const contactos = html.slice(html.indexOf('id="contactos"'), html.indexOf('</section>', html.indexOf('id="contactos"')));
+    verificar(
+      'as urgências (112 e SNS 24) numa linha junto dos botões de contacto, e não no rodapé',
+      contactos.includes('class="urgencias"') && contactos.includes('ligue 112 ou o SNS 24 (808 24 24 24)') && !html.slice(html.indexOf('<footer')).includes('ligue 112'),
+    );
+    verificar('sem o "Guardar nos contactos"', !html.includes('Guardar nos contactos'));
+    verificar('o pedido de marcação em 3 toques e o script', html.includes('<dialog class="pedido" id="pedido"') && html.includes('<script>'));
+    verificar('o monograma e o favicon gerados', html.includes('class="topo__monograma"><svg') && html.includes('rel="icon" type="image/svg+xml" href="data:image/svg+xml,'));
+    verificar(
+      'nada carregado de fora: só ficheiros do próprio site (e as ligações que só abrem ao tocar)',
+      !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')),
+    );
+    verificar('as letras da família são pré-carregadas', html.includes('href="/recursos/sites/letras/newsreader-v1.woff2" as="font"'));
+    verificar('o título da capa com o fim em itálico', /<h1 id="t-inicio" class="capa__titulo">Psicologia clínica para adultos, <em>em Braga e online\.<\/em><\/h1>/.test(html));
+    verificar('os serviços como lista de preços', html.includes('class="precario"') && html.includes('Primeira consulta') && html.includes('60 minutos · 55 €'));
+    verificar('a formação ao lado do "sobre"', html.includes('class="artigo__lado"') && html.includes('Mestrado em Psicologia Clínica'));
+
+    // ---------- Os ficheiros do desenho: o CSS e as letras servem-se; os glifos e as licenças não ----------
+    let r = await obter('/recursos/sites/familias/editorial.css');
+    verificar('o CSS da família serve-se', r.status === 200 && (r.headers.get('content-type') ?? '').startsWith('text/css'));
+    r = await obter('/recursos/sites/letras/newsreader-v1.woff2');
+    verificar('as letras servem-se', r.status === 200 && r.headers.get('content-type') === 'font/woff2');
+    verificar('os glifos do monograma não se servem', (await obter('/recursos/sites/glifos/newsreader.json')).status === 404);
+    verificar('nem nada fora das pastas do desenho', (await obter('/recursos/sites/../principal/config.json')).status === 404);
+
+    // ---------- As páginas interiores ----------
+    html = await texto('/exemplos/ines/privacidade');
+    verificar('o aviso de privacidade, no mesmo desenho e com a identificação legal', html.includes('data-familia="editorial"') && html.includes('Que dados recolho') && html.includes('<dt>Cédula profissional</dt><dd>N.º 00000'));
+    verificar('nas páginas interiores, o menu leva à página inicial', html.includes('href="/exemplos/ines#consultas"'));
+    html = await texto('/exemplos/ines/textos/ansiedade-quando-pedir-ajuda.html');
+    verificar('a página de um texto, com o autor no fim', html.includes('Ansiedade: quando vale a pena pedir ajuda') && html.includes('class="autor"'));
+    verificar('o artigo de exemplo já não promete resultados', !html.includes('bons resultados') && !html.includes('torna o caminho mais curto'));
+    verificar('um exemplo que não existe dá 404', (await obter('/exemplos/nao-existe')).status === 404);
+
+    // ---------- Um site a sério, publicado com o novo desenho ----------
+    const admin = await entrarNoPainel();
+    const pedido = await fazerPedido({ nome: 'Marta Teste', cedula: '12345', email: 'marta@example.com' });
+    verificar('o pedido entra', pedido.status === 200, JSON.stringify(pedido.corpo));
+    base = abrirBaseDeDados(app);
+    const marta = base.cliente('Marta Teste');
+    base.bd
+      .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+      .run(JSON.stringify({ familia: 'editorial', semente: 'marta', matiz: 200, croma: 0.1, estrategia: 'complementar' }), marta.id);
+    r = await publicar(admin, marta.id);
+    verificar('publica-se', r.status === 200);
+    const pasta = path.join(app.publicar, marta.slug);
+    const publicado = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+    verificar('com caminhos relativos para o CSS e as letras', publicado.includes('href="base.css"') && publicado.includes('href="familias/editorial.css"') && publicado.includes('href="letras/newsreader-v1.woff2"'));
+    verificar(
+      'leva só as letras da sua família, com as licenças',
+      fs.existsSync(path.join(pasta, 'letras', 'newsreader-v1.woff2')) &&
+        fs.existsSync(path.join(pasta, 'letras', 'LICENCA-newsreader.txt')) &&
+        !fs.existsSync(path.join(pasta, 'letras', 'bricolage-v1.woff2')) &&
+        !fs.existsSync(path.join(pasta, 'estilos.css')),
+    );
+    verificar('e a privacidade também', fs.readFileSync(path.join(pasta, 'privacidade.html'), 'utf8').includes('data-familia="editorial"'));
+
+    // Uma identidade com valores estranhos não parte nada: fica com o que é válido
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'editorial', matiz: 'azul', croma: 9, estrategia: '<b>' }), marta.id);
+    r = await publicar(admin, marta.id);
+    verificar('uma identidade com valores inválidos publica-se na mesma, com os valores certos', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('<b>'));
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'inventada' }), marta.id);
+    r = await publicar(admin, marta.id);
+    verificar('uma família que não existe volta ao desenho antigo', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('data-familia='));
+  } finally {
+    base?.bd.close();
+    await app.parar();
+  }
+});

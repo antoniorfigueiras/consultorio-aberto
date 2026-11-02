@@ -11,7 +11,8 @@ import { TIPOS_PAGAMENTO, dataCompleta, euros } from '@/lib/pagamentos';
  * para preencher o valor. descontoTexto: a explicação do desconto, se houver.
  * numeroWhatsapp: o número do cliente, com indicativo, para o lembrete da renovação.
  */
-export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhatsapp, inicial, valores, descontoTexto = '' }) {
+// clinica: o lembrete vai para a clínica, no plural e sem o primeiro nome
+export default function PagamentosCliente({ clienteId, primeiroNome, clinica = false, numeroWhatsapp, inicial, valores, descontoTexto = '' }) {
   const router = useRouter();
   const [pagamentos, setPagamentos] = useState(inicial.pagamentos);
   const [estado, setEstado] = useState(inicial.estado);
@@ -76,9 +77,7 @@ export default function PagamentosCliente({ clienteId, primeiroNome, numeroWhats
   const lembrete =
     numeroWhatsapp && estado && ['renova', 'atraso'].includes(estado.estado)
       ? `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(
-          estado.estado === 'atraso'
-            ? `Olá ${primeiroNome}! A anuidade do teu site (${valores.anuidade} €) era a ${dataCompleta(estado.ate)}. Queres que te envie os dados para o pagamento?`
-            : `Olá ${primeiroNome}! A anuidade do teu site (${valores.anuidade} €) renova a ${dataCompleta(estado.ate)}. Queres que te envie os dados para o pagamento?`,
+          `${clinica ? 'Olá! A anuidade do vosso site' : `Olá ${primeiroNome}! A anuidade do teu site`} (${valores.anuidade} €) ${estado.estado === 'atraso' ? 'era' : 'renova'} a ${dataCompleta(estado.ate)}. ${clinica ? 'Querem que vos envie' : 'Queres que te envie'} os dados para o pagamento?`,
         )}`
       : '';
 

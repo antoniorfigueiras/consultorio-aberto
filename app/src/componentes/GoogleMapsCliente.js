@@ -8,7 +8,8 @@ import { dataCompleta } from '@/lib/pagamentos';
  * O perfil do cliente no Google Maps, no painel: em que passo está, a ligação do perfil e os dados para o preencher.
  * estados: ESTADOS_GOOGLE (lib/google.js). dados: dadosParaOGoogle. emailGoogle: o email que o cliente junta como gestor.
  */
-export default function GoogleMapsCliente({ clienteId, inicial, estados, dados, emailGoogle, primeiroNome, numeroWhatsapp }) {
+// clinica: as mensagens vão para a clínica, no plural e sem o primeiro nome
+export default function GoogleMapsCliente({ clienteId, inicial, estados, dados, emailGoogle, primeiroNome, clinica = false, numeroWhatsapp }) {
   const [google, setGoogle] = useState(inicial);
   const [escolha, setEscolha] = useState({ estado: inicial.estado, ligacao: inicial.ligacao });
   const [mensagem, setMensagem] = useState(null);
@@ -47,7 +48,9 @@ export default function GoogleMapsCliente({ clienteId, inicial, estados, dados, 
   const lembrete =
     numeroWhatsapp && google.estado === 'cliente'
       ? `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(
-          `Olá ${primeiroNome}! Para o teu consultório aparecer no Google Maps, falta um passo que só tu podes fazer: confirmar à Google que o consultório é teu. Os passos estão na tua app O meu consultório, em «Google Maps». Leva cerca de 15 minutos.`,
+          clinica
+            ? 'Olá! Para a clínica aparecer no Google Maps, falta um passo que só vocês podem fazer: confirmar à Google que a clínica é vossa. Os passos estão na vossa app O meu consultório, em «Google Maps». Leva cerca de 15 minutos.'
+            : `Olá ${primeiroNome}! Para o teu consultório aparecer no Google Maps, falta um passo que só tu podes fazer: confirmar à Google que o consultório é teu. Os passos estão na tua app O meu consultório, em «Google Maps». Leva cerca de 15 minutos.`,
         )}`
       : '';
   const mudou = escolha.estado !== google.estado || escolha.ligacao !== google.ligacao;

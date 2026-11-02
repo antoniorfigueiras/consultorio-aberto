@@ -7,6 +7,7 @@ import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { blocos, resumo, textosOrdenados } from './textos';
 import { aspetoDe } from './aspeto';
 import { cabecalhoDoSite } from './cabecalho';
+import { paginaTextoNova, paginasClienteNovo, usaNovoDesenho } from './sites/index.js';
 
 // Os modelos são lidos a cada pedido, para que uma mudança num .html apareça logo
 export const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf8');
@@ -80,7 +81,7 @@ const seccao = (id, titulo, conteudo, classeContentor = '', atributos = '') => `
 const ligacao = (classe, link, texto, contacto) =>
   `<a class="${classe}" href="${escapar(link)}"${contacto ? ` data-contacto="${contacto}"` : ''}>${texto}</a>`;
 
-const TEXTO_VAGAS = { sim: 'Aceito novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
+export const TEXTO_VAGAS = { sim: 'Aceito novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
 
 const PASSOS_ONLINE =`<p class="seccao__intro">As consultas online são feitas por videochamada, no computador ou no telemóvel.</p>
         <ol class="passos-online">
@@ -90,7 +91,7 @@ const PASSOS_ONLINE =`<p class="seccao__intro">As consultas online são feitas p
         </ol>`;
 
 // Uma frase em cada língua, para quem procura consultas nessa língua. O código vai para o lang do HTML e para o Google.
-const LINGUAS = {
+export const LINGUAS = {
   Português: { codigo: 'pt' },
   Inglês: { codigo: 'en', frase: 'Sessions also available in English.' },
   Espanhol: { codigo: 'es', frase: 'Consultas también en español.' },
@@ -100,14 +101,14 @@ const LINGUAS = {
   'Língua Gestual Portuguesa': { codigo: 'psr' },
 };
 
-const porExtenso = (itens) => new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(itens);
-const nomeDaLingua = (nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase());
+export const porExtenso = (itens) => new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(itens);
+export const nomeDaLingua = (nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase());
 
 // Sem nenhuma escolhida, as consultas são em português
 export const linguasDe = (dados) => (dados.linguas?.length ? dados.linguas : ['Português']);
 
 // O texto de um artigo, em HTML: parágrafos, subtítulos e listas, tudo escapado
-const corpoHtml = (corpo) =>
+export const corpoHtml = (corpo) =>
   blocos(corpo)
     .map((bloco) => {
       if (bloco.tipo === 'subtitulo') return `<h2>${escapar(bloco.texto)}</h2>`;
@@ -149,7 +150,7 @@ const perguntaDoPedido = (nome, legenda, opcoes) =>
         .join('')}</div>
     </fieldset>`;
 
-function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico }) {
+export function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico }) {
   const presencial = !online || Boolean(dados.morada?.trim() || dados.cidade?.trim());
   const perguntas = [
     perguntaDoPedido('primeira', 'É a primeira consulta?', [
@@ -177,7 +178,7 @@ function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGe
 // O script de cada página (modelos/site/site.js), com a configuração dentro.
 // Só vai quando faz falta: com estatísticas, com um aviso ou horários para esconder quando passarem, ou com o pedido
 // de marcação. Na pré-visualização do /comecar (semScripts), não vai: o quadro nem deixa correr scripts.
-function scriptHtml({ urlEstatisticas = '', site = '', texto = '', comDatas = false, comPedido = false, semScripts = false }) {
+export function scriptHtml({ urlEstatisticas = '', site = '', texto = '', comDatas = false, comPedido = false, semScripts = false }) {
   if (semScripts || (!urlEstatisticas && !comDatas && !comPedido)) return '';
   const config = JSON.stringify({ estatisticas: urlEstatisticas, site, texto }).replace(/</g, '\\u003c');
   return `<script>\n${ler('site/site.js').replace('/*CONFIG*/ null', config)}</script>`;
@@ -584,6 +585,8 @@ const PLURAL_DA_PRIVACIDADE = [
 
 // As páginas principais do site de um cliente: a inicial e o aviso de privacidade
 export function paginasCliente(cliente, ligacoes) {
+  // Os sites com uma identidade do novo desenho (src/lib/sites/) desenham-se com a família escolhida
+  if (usaNovoDesenho(cliente.dados)) return paginasClienteNovo(cliente, ligacoes);
   const { valores, comDatas, comPedido } = valoresDoSite(cliente, ligacoes);
   let privacidade = preencher(ler('site/privacidade.html'), valores, 'modelos/site/privacidade.html');
   if (cliente.dados.tipo === 'clinica') for (const [singular, plural] of PLURAL_DA_PRIVACIDADE) privacidade = privacidade.replace(singular, plural);
@@ -596,6 +599,7 @@ export function paginasCliente(cliente, ligacoes) {
 
 // A página de um texto (artigo), ou null se não existir. As ligacoes são as de uma página dentro da pasta textos/.
 export function paginaTexto(cliente, slug, ligacoes) {
+  if (usaNovoDesenho(cliente.dados)) return paginaTextoNova(cliente, slug, ligacoes);
   const { dados, valores, textos, comDatas, comPedido } = valoresDoSite(cliente, ligacoes);
   const texto = textos.find((candidato) => candidato.slug === slug);
   if (!texto) return null;

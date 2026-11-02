@@ -1,0 +1,257 @@
+// O que o site de um cliente diz, já decidido e organizado, para cada família de desenho só se ocupar da forma: os
+// textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
+// metadados e o script. As regras são as do desenho antigo (lib/modelo.js), de onde vêm as peças partilhadas.
+import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from '../disponibilidade';
+import { LARGURAS_WEBP, nomeWebp } from '../fotografias';
+import {
+  LINGUAS,
+  TEXTO_VAGAS,
+  comPredefinicoes,
+  dataPorExtenso,
+  linguasDe,
+  linkWhatsapp,
+  nomeDaLingua,
+  numeroInternacional,
+  pedidoDeMarcacaoHtml,
+  porExtenso,
+  profissoes,
+  scriptHtml,
+  simboloDecorativo,
+} from '../modelo';
+import { resumo, textosOrdenados } from '../textos';
+import { escapar } from './html.js';
+import { identidadeDoSite } from './identidade/index.js';
+import { iniciaisDe } from './identidade/monograma.js';
+
+// Os passos das consultas online, que se repetem em todos os sites até haver o caminho até à consulta de cada um
+const passosOnline = (voz) => [
+  { titulo: 'Marque por mensagem', texto: 'Combinamos o dia e a hora.' },
+  { titulo: 'Receba o link', texto: `Antes da consulta, ${voz.envio} o link da videochamada.` },
+  { titulo: 'Escolha um sítio calmo', texto: 'Com boa ligação à internet e, se possível, auriculares.' },
+];
+
+/**
+ * O contexto do site de um cliente. ligacoes: os caminhos (ver lib/vistas.js e lib/publicar.js), com raizSites para os
+ * ficheiros do novo desenho (CSS, letras), raizFotografia, links das páginas, urlSite, urlRede, urlEstatisticas,
+ * comWebp e semScripts.
+ */
+export function contextoDoSite(cliente, ligacoes) {
+  const dados = comPredefinicoes(cliente.dados);
+  const profissao = profissoes()[dados.profissao];
+  if (!profissao) throw new Error(`Profissão desconhecida: "${dados.profissao}"`);
+  const identidade = identidadeDoSite(dados);
+  if (!identidade) throw new Error('Este site não tem uma identidade do novo desenho');
+
+  const clinica = dados.tipo === 'clinica';
+  const whatsapp = dados.whatsapp || dados.telefone;
+  const online = dados.online !== 'nao';
+  const voz = clinica
+    ? {
+        semVagas: 'Neste momento não temos vagas. Deixe o seu contacto e avisamos quando abrir uma vaga.',
+        confirmo: 'Confirmamos assim que pudermos.',
+        ajuda: 'Como podemos ajudar',
+        sobre: 'Sobre nós',
+        comoTrabalho: 'Como trabalhamos',
+        vagasSim: 'Aceitamos novos pacientes',
+        envio: 'enviamos-lhe',
+        quandoNao: 'Quando não somos a resposta certa',
+        espaco: 'A clínica',
+      }
+    : {
+        semVagas: 'Neste momento não tenho vagas. Deixe o seu contacto e aviso quando abrir uma vaga.',
+        confirmo: 'Confirmo assim que puder.',
+        ajuda: 'Como posso ajudar',
+        sobre: 'Sobre mim',
+        comoTrabalho: 'Como trabalho',
+        vagasSim: TEXTO_VAGAS.sim,
+        envio: 'envio-lhe',
+        quandoNao: 'Quando não sou a pessoa certa',
+        espaco: 'O consultório',
+      };
+
+  // ---------- Imagens: a JPG e, no site publicado, também WebP em várias larguras ----------
+  const srcDe = (nome) => ligacoes.raizFotografia + nome;
+  const imagem = (nome, alt) =>
+    nome
+      ? {
+          src: srcDe(nome),
+          alt,
+          srcset: ligacoes.comWebp ? LARGURAS_WEBP.map((largura) => `${srcDe(nomeWebp(nome, largura))} ${largura}w`).join(', ') : '',
+        }
+      : null;
+  const retrato = imagem(dados.fotografia, `Fotografia de ${dados.nome}`);
+  const galeria = (dados.galeria ?? []).slice(0, 4).map((nome, i, lista) => imagem(nome, `${voz.espaco}, fotografia ${i + 1} de ${lista.length}`));
+  const logotipo = dados.logotipo ? { src: srcDe(dados.logotipo), alt: dados.nome, tom: ['escuro', 'claro'].includes(dados.logotipoTom) ? dados.logotipoTom : '' } : null;
+  // A equipa de uma clínica: cada um com a fotografia (ou as iniciais), a cédula e quem a emite (a ERS pede-a para
+  // cada profissional que aparece na publicidade)
+  const equipa = clinica
+    ? (dados.equipa ?? []).map((membro) => ({ ...membro, imagem: imagem(membro.fotografia, `Fotografia de ${membro.nome}`), iniciais: iniciaisDe(membro.nome) }))
+    : [];
+
+  // ---------- Vagas e botões (as regras do desenho antigo) ----------
+  const vagas = TEXTO_VAGAS[dados.vagas] ? dados.vagas : 'sim';
+  const semVagas = vagas === 'nao';
+  const naRede = dados.rede === 'sim';
+  const marcacao = semVagas ? '' : dados.marcacaoOnline || '';
+  const whatsappLink = linkWhatsapp(whatsapp, 'Olá, gostaria de marcar uma consulta.');
+  const telLink = `tel:+${numeroInternacional(dados.telefone)}`;
+  const principal = semVagas
+    ? { texto: 'Lista de espera', link: linkWhatsapp(whatsapp, 'Olá, gostava de ficar na sua lista de espera.'), contacto: 'lista' }
+    : marcacao
+      ? { texto: 'Marcar online', link: marcacao, contacto: 'marcacao' }
+      : { texto: 'Marcar consulta', link: whatsappLink, contacto: 'whatsapp' };
+  const mensagem = { texto: 'Enviar mensagem', link: whatsappLink, contacto: 'whatsapp' };
+  const ligar = { texto: 'Ligar', link: telLink, contacto: 'telefone' };
+  const colegas = { texto: 'Colegas com vagas', link: `${ligacoes.urlRede ?? '/rede/'}${encodeURIComponent(cliente.slug ?? '')}`, contacto: 'rede' };
+  const secundario = semVagas && naRede ? colegas : marcacao ? mensagem : ligar;
+  const contactos = semVagas ? [principal, naRede ? colegas : ligar] : marcacao ? [principal, mensagem] : [mensagem, ligar];
+
+  // ---------- Aviso (férias) e horários livres ----------
+  const aviso = dados.aviso ? { texto: dados.aviso.texto, de: dados.aviso.de, ate: dados.aviso.ate, visivel: avisoVisivel(dados.aviso) } : null;
+  const horarios = semVagas
+    ? []
+    : horariosFuturos(dados.horariosLivres)
+        .slice(0, 12)
+        .map((horario) => ({
+          quando: `${horario.dia}T${horario.hora}`,
+          dia: comMaiuscula(diaPorExtenso(horario.dia)),
+          hora: horario.hora,
+          onde: ONDE[horario.onde],
+          link: linkWhatsapp(whatsapp, mensagemHorario(horario)),
+        }));
+
+  // ---------- Línguas ----------
+  const linguas = linguasDe(dados);
+  const outrasLinguas = linguas.filter((nome) => nome !== 'Português');
+  const frasesDasLinguas = outrasLinguas.filter((nome) => LINGUAS[nome]?.frase).map((nome) => ({ codigo: LINGUAS[nome].codigo, frase: LINGUAS[nome].frase }));
+
+  // ---------- Serviços: os que houver, ou um só feito da duração e do preço ----------
+  const servicos = Array.isArray(dados.servicos) && dados.servicos.length
+    ? dados.servicos
+    : [{ nome: clinica ? 'Consulta de psicologia' : 'Consulta', duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
+
+  // ---------- Selos (o resumo de confiança junto à abertura) ----------
+  const selos = [
+    clinica ? (equipa.length === 1 ? 'Um psicólogo' : `Equipa de ${equipa.length} psicólogos`) : `Cédula profissional n.º ${dados.cedula}`,
+    online ? 'Consultas online' : null,
+    `Consultas de ${dados.duracao}`,
+    outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
+  ].filter(Boolean);
+
+  // ---------- Textos (artigos) e perguntas ----------
+  const textos = textosOrdenados(dados.textos).map((texto) => ({
+    slug: texto.slug,
+    titulo: texto.titulo,
+    data: dataPorExtenso(texto.criadoEm),
+    resumo: resumo(texto.corpo),
+    link: `${ligacoes.raizTextos ?? ''}${texto.slug}.html`,
+    corpo: texto.corpo,
+    criadoEm: texto.criadoEm,
+    atualizadoEm: texto.atualizadoEm,
+  }));
+  const perguntas = [
+    ...(Array.isArray(dados.perguntas) ? dados.perguntas.filter((item) => item?.pergunta && item?.resposta) : []),
+    ...(profissao.perguntas ?? []),
+    { pergunta: 'E se precisar de desmarcar?', resposta: dados.desmarcacao },
+  ];
+
+  // ---------- A parte legal (nenhuma família a muda): a identificação que a lei pede num site de saúde ----------
+  // Decreto-Lei n.º 7/2004, artigo 10.º, e Regulamento da ERS n.º 1058/2016 (ver pesquisa/06-revisao-juridica.md)
+  // Em ficha: quem é e, em cada linha, um rótulo e o valor (o rodapé desenha-a; ver pagina.js, rodapeHtml)
+  const titular = clinica
+    ? `${dados.entidade || dados.nome}${dados.entidade && dados.entidade !== dados.nome ? ` (${dados.nome})` : ''} · ${dados.titulo}`
+    : `${dados.nome} · ${dados.titulo}`;
+  const identificacao = [
+    clinica
+      ? { rotulo: 'Profissionais', valor: escapar(`Membros da ${profissao.ordem} (Portugal). A cédula de cada um está em «A equipa».`) }
+      : { rotulo: 'Cédula profissional', valor: escapar(`N.º ${dados.cedula}, emitida pela ${profissao.ordem} (Portugal)`) },
+    dados.ers && { rotulo: 'Registo na Entidade Reguladora da Saúde', valor: escapar(`N.º ${dados.ers}`) },
+    clinica && dados.licenca && { rotulo: 'Licença de funcionamento', valor: escapar(`N.º ${dados.licenca}`) },
+    dados.nif && { rotulo: 'NIF', valor: escapar(dados.nif) },
+    (dados.morada || dados.moradaProfissional) && { rotulo: 'Morada', valor: escapar(dados.morada || dados.moradaProfissional) },
+    profissao.codigo && {
+      rotulo: 'Regras da profissão',
+      valor: `${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>`,
+    },
+  ].filter(Boolean);
+
+  // ---------- Metadados, partilha e o pedido de marcação ----------
+  const partilhaHtml = ligacoes.urlSite
+    ? [
+        `<meta property="og:url" content="${escapar(ligacoes.urlSite)}">`,
+        `<link rel="canonical" href="${escapar(ligacoes.urlSite)}">`,
+        dados.fotografia || dados.galeria?.[0] ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + (dados.fotografia || dados.galeria[0]))}">` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '';
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: `${dados.nome} · ${dados.titulo}`,
+    description: dados.apresentacao,
+    telephone: `+${numeroInternacional(dados.telefone)}`,
+    email: dados.email,
+    ...(ligacoes.urlSite ? { url: ligacoes.urlSite } : {}),
+    ...(dados.morada ? { address: { '@type': 'PostalAddress', streetAddress: dados.morada, addressCountry: 'PT' } } : {}),
+    ...(outrasLinguas.length
+      ? { contactPoint: { '@type': 'ContactPoint', telephone: `+${numeroInternacional(dados.telefone)}`, availableLanguage: linguas.map((nome) => LINGUAS[nome].codigo) } }
+      : {}),
+  }).replace(/</g, '\\u003c');
+  const pedidoHtml =
+    principal.contacto === 'whatsapp' && dados.pedidoGuiado !== 'nao' && numeroInternacional(whatsapp)
+      ? pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico: whatsappLink })
+      : '';
+  const comDatas = Boolean(aviso) || horarios.length > 0;
+
+  return {
+    cliente,
+    dados,
+    profissao,
+    clinica,
+    equipa,
+    voz,
+    identidade,
+    ligacoes,
+    nome: dados.nome,
+    titulo: dados.titulo,
+    frase: dados.frase,
+    apresentacao: dados.apresentacao,
+    descricao: `${dados.titulo}. ${dados.apresentacao}`,
+    cidade: dados.cidade || '',
+    imagens: { retrato, galeria, logotipo },
+    vagas: { estado: vagas, texto: vagas === 'sim' ? voz.vagasSim : TEXTO_VAGAS[vagas] },
+    botoes: {
+      principal,
+      secundario,
+      contactos,
+      tituloContactos: semVagas ? 'Lista de espera' : 'Marque a sua primeira consulta',
+      notaContactos: semVagas ? voz.semVagas : clinica && !cliente.dados.notaContacto ? 'Respondemos às mensagens no próprio dia útil.' : dados.notaContacto,
+    },
+    aviso,
+    horarios,
+    linguas: { todas: linguas, outras: outrasLinguas, frases: frasesDasLinguas, texto: comMaiuscula(porExtenso(linguas.map(nomeDaLingua))) },
+    selos,
+    areas: dados.areas ?? [],
+    paraQuem: dados.paraQuem ?? [],
+    servicos,
+    consultasOnde: dados.consultasOnde,
+    horario: dados.horario ?? [],
+    comoTrabalho: dados.comoTrabalho ?? [],
+    primeiraConsulta: dados.primeiraConsulta,
+    sobre: dados.sobre ?? [],
+    formacao: Array.isArray(dados.formacao) ? dados.formacao : [],
+    online,
+    passosOnline: online ? passosOnline(voz) : [],
+    quandoNao: Array.isArray(dados.naoAcompanho) ? dados.naoAcompanho : [],
+    textos,
+    perguntas,
+    contactos: { telefone: dados.telefone, telLink, email: dados.email, morada: dados.morada, mapa: dados.mapa },
+    legal: { titular, identificacao, linkPrivacidade: ligacoes.linkPrivacidade ?? '#', simboloSvg: simboloDecorativo() },
+    partilhaHtml,
+    jsonLd,
+    pedidoHtml,
+    script: (texto = '') => scriptHtml({ urlEstatisticas: ligacoes.urlEstatisticas, site: cliente.slug, texto, comDatas, comPedido: Boolean(pedidoHtml), semScripts: ligacoes.semScripts }),
+    ano: new Date().getFullYear(),
+  };
+}

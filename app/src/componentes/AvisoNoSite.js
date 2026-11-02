@@ -6,14 +6,18 @@ import { pedirMeu } from './pedirMeu';
 
 const diaEMes = (dia) => diaPorExtenso(dia, { day: 'numeric', month: 'long' });
 
-// Textos prontos: ficam com as datas escolhidas, e podem ser mudados à vontade
+// Textos prontos: ficam com as datas escolhidas, e podem ser mudados à vontade. Numa clínica, no plural, como no site.
+const MODELOS_CLINICA = [
+  { nome: 'Férias', texto: (ate) => `Estamos de férias até ${diaEMes(ate)}. Respondemos às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
+  { nome: 'Ausência', texto: (ate) => `Estamos ausentes até ${diaEMes(ate)}. Voltamos a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
+];
 const MODELOS = [
   { nome: 'Férias', texto: (ate) => `Estou de férias até ${diaEMes(ate)}. Respondo às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
   { nome: 'Ausência', texto: (ate) => `Estou ausente até ${diaEMes(ate)}. Volto a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
 ];
 
 // Um aviso no topo do site, com datas: aparece e desaparece sozinho
-export default function AvisoNoSite({ inicial, publicado }) {
+export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
   const hoje = agoraEmLisboa().dia;
   const [aviso, setAviso] = useState(inicial);
   const [rascunho, setRascunho] = useState(inicial ?? { texto: '', de: hoje, ate: '' });
@@ -45,7 +49,7 @@ export default function AvisoNoSite({ inicial, publicado }) {
 
   const enviar = (evento) => {
     evento.preventDefault();
-    guardar(rascunho, publicado ? 'Guardado. O aviso aparece no site nos dias que escolheste.' : 'Guardado. Vai aparecer quando o teu site for publicado.');
+    guardar(rascunho, publicado ? 'Guardado. O aviso aparece no site nos dias que escolheste.' : `Guardado. Vai aparecer quando ${clinica ? 'o site' : 'o teu site'} for publicado.`);
   };
 
   return (
@@ -85,7 +89,7 @@ export default function AvisoNoSite({ inicial, publicado }) {
             Até {MAXIMO_AVISO} caracteres. Podes começar por um destes:
           </p>
           <div className="fichas">
-            {MODELOS.map((modelo) => (
+            {(clinica ? MODELOS_CLINICA : MODELOS).map((modelo) => (
               <button key={modelo.nome} type="button" className="ficha ficha--pequena" onClick={() => usarModelo(modelo)}>
                 {modelo.nome}
               </button>

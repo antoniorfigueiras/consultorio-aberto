@@ -39,6 +39,8 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `05-fontes.md` | Todas as ligações usadas na pesquisa |
 | `06-revisao-juridica.md` | A revisão jurídica antes de abrir: publicidade em saúde (ERS), comércio eletrónico, livro de reclamações e Código Deontológico de 2024, com as fontes e o que mudou na app |
 | `07-crescimento-e-numeros.md` | O primeiro ano em três cenários (pessimista, realista e excelente), as renovações do 2.º ano e o plano por fases, até à agenda (em vez da Doctoralia) e à empresa |
+| `08-redesenho-dos-sites.md` | O redesenho dos sites dos clientes (famílias de desenho, identidade gerada, 3 propostas): o que está feito e o que vem a seguir |
+| `09-por-no-ar.md` | Pôr no ar, passo a passo: comprar o domínio e o servidor, o DNS, a caixa de correio, o envio de emails, o servidor, os alertas, o Instagram e a página de Facebook |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca |
 
 O código da aplicação fica na pasta `../app`.

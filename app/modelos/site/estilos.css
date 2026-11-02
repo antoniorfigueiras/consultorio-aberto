@@ -1288,6 +1288,10 @@
   background: var(--branco);
   color: var(--tinta);
   box-shadow: 0 -20px 60px -20px rgba(15, 20, 30, 0.35);
+  /* Com scroll (quando as perguntas não cabem), a barra fina: a largura não se herda da página */
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--tinta) 32%, transparent) transparent;
+  scrollbar-width: thin;
 }
 
 .pedido[open] {

@@ -1,0 +1,37 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { TIPOS } from '@/lib/caminhos';
+import { clienteDeExemploNovo, imagemDeExemplo } from '@/lib/exemplos';
+import { comFaixaDeExemplo } from '@/lib/exemplo';
+import { paginaTexto, paginasCliente, respostaHtml } from '@/lib/modelo';
+import { ligacoesServidor, naoEncontrado } from '@/lib/vistas';
+
+export const dynamic = 'force-dynamic';
+
+// Os sites de exemplo do novo desenho (lib/exemplos.js): /exemplos/<nome>, a privacidade, os textos e as imagens
+export async function GET(_pedido, { params }) {
+  const [nome, ...resto] = (await params).caminho;
+  const cliente = clienteDeExemploNovo(nome);
+  if (!cliente) return naoEncontrado();
+  const base = `/exemplos/${nome}`;
+  const ligacoes = { ...ligacoesServidor(base), raizFotografia: `${base}/imagens/` };
+
+  if (!resto.length) return respostaHtml(comFaixaDeExemplo(paginasCliente(cliente, ligacoes).index));
+  if (resto.length === 1 && resto[0] === 'privacidade') return respostaHtml(comFaixaDeExemplo(paginasCliente(cliente, ligacoes).privacidade));
+  if (resto.length === 2 && resto[0] === 'textos') {
+    const html = paginaTexto(cliente, resto[1].replace(/\.html$/, ''), { ...ligacoes, raizTextos: `${base}/textos/` });
+    return html ? respostaHtml(comFaixaDeExemplo(html)) : naoEncontrado();
+  }
+  if (resto.length === 2 && resto[0] === 'imagens') {
+    const ficheiro = imagemDeExemplo(cliente, resto[1]);
+    if (!ficheiro) return naoEncontrado();
+    try {
+      return new Response(await readFile(ficheiro), {
+        headers: { 'content-type': TIPOS[path.extname(ficheiro).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'public, max-age=3600' },
+      });
+    } catch {
+      return naoEncontrado();
+    }
+  }
+  return naoEncontrado();
+}

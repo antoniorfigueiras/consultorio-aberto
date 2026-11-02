@@ -361,7 +361,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   const passo = PASSOS[indice];
   const total = PASSOS.length;
   const opcional = PASSOS_OPCIONAIS.includes(passo);
-  const primeiroNome = respostas.nome.trim().split(/\s+/)[0];
+  // Numa clínica, o "nome" é o da clínica: os títulos ficam sem ele ("Gostas do que vês?", e não "…, Clínica?")
+  const primeiroNome = clinica ? '' : respostas.nome.trim().split(/\s+/)[0];
   const partes = PARTES.map((parte) => ({ ...parte, passos: parte.passos.filter((nome) => PASSOS.includes(nome)) })).filter((parte) => parte.passos.length);
   const parteAtual = partes.find((parte) => parte.passos.includes(passo));
 

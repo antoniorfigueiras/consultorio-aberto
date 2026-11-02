@@ -7,13 +7,15 @@ import { euros } from '@/lib/pagamentos';
  * O link de convite na app do cliente (lib/convites.js): para enviar a colegas, com quantos já entraram por ele
  * e o desconto que isso dá na próxima anuidade. valor: o desconto de cada convite, em euros (por exemplo, "20").
  */
-export default function ConviteMeu({ link, entraram, descontoCentimos, valor }) {
+export default function ConviteMeu({ link, entraram, descontoCentimos, valor, clinica = false }) {
   const [podePartilhar, setPodePartilhar] = useState(false);
   const [mensagem, setMensagem] = useState(null);
 
   useEffect(() => setPodePartilhar(typeof navigator.share === 'function'), []);
 
-  const texto = `Olá! Fiz o site do meu consultório com o Consultório Aberto e mudo as vagas no telemóvel. Se quiseres experimentar, entra por este link e tens ${valor} € de desconto na primeira anuidade: ${link}`;
+  // Numa clínica, quem convida fala pela clínica
+  const quem = clinica ? 'Fizemos o nosso site com o Consultório Aberto e mudamos' : 'Fiz o site do meu consultório com o Consultório Aberto e mudo';
+  const texto = `Olá! ${quem} as vagas no telemóvel. Se quiseres experimentar, entra por este link e tens ${valor} € de desconto na primeira anuidade: ${link}`;
 
   async function copiar() {
     try {

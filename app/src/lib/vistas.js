@@ -12,6 +12,7 @@ export async function origemDoPedido() {
 export const ligacoesServidor = (base) => ({
   raizPartilhado: '/recursos/partilhado/',
   raizModelo: '/recursos/site/',
+  raizSites: '/recursos/sites/',
   raizFotografia: '/api/fotografias/',
   linkInicio: base,
   linkPrivacidade: `${base}/privacidade`,

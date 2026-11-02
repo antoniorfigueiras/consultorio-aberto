@@ -14,7 +14,7 @@ export default async function MeuSite() {
   const { nome, fotografia = '', logotipo = '', galeria = [], tipo, equipa = [] } = cliente.dados;
   const config = configPrincipal();
   const dados = Object.fromEntries(NOMES_CLIENTE.map((campo) => [campo, cliente.dados[campo]]));
-  const linkAjuda = linkDeMensagem(config, `Olá, sou ${nome}. Queria mudar no meu site: `);
+  const linkAjuda = linkDeMensagem(config, tipo === 'clinica' ? `Olá! Escrevo em nome de ${nome}. Queria mudar no nosso site: ` : `Olá, sou ${nome}. Queria mudar no meu site: `);
 
   return (
     <div className="meu">

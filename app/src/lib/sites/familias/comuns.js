@@ -1,0 +1,47 @@
+// Peças que as famílias partilham: as imagens (com WebP no site publicado), a escolha da abertura que os dados
+// permitem, o menu, as perguntas frequentes e as listas em texto corrido.
+import { atributos, html } from '../html.js';
+
+/**
+ * Uma imagem: <picture> com WebP (quando há srcset) ou só <img>. imagem: { src, srcset, alt } (de contexto.js).
+ * largura e altura evitam saltos ao carregar; prioridade: a imagem principal do primeiro ecrã.
+ */
+export function imagemHtml(imagem, { tamanhos = '100vw', prioridade = false, largura = 1200, altura = 900, classe = '' } = {}) {
+  if (!imagem) return '';
+  const img = html`<img${atributos({ class: classe, src: imagem.src, alt: imagem.alt ?? '', width: largura, height: altura, loading: prioridade ? false : 'lazy', fetchpriority: prioridade ? 'high' : false, decoding: 'async' })}>`;
+  return imagem.srcset ? html`<picture><source type="image/webp" srcset="${imagem.srcset}" sizes="${tamanhos}">${img}</picture>` : img;
+}
+
+/**
+ * A abertura que se pode desenhar com o que há: a escolhida (identidade.variantes.inicio), ou a mais parecida.
+ * retrato precisa do retrato; sala precisa de uma fotografia do consultório; tipografico serve sempre.
+ */
+export function inicioPossivel(ctx) {
+  const pedida = ctx.identidade.variantes.inicio;
+  const temRetrato = Boolean(ctx.imagens.retrato);
+  const temSala = ctx.imagens.galeria.length > 0;
+  if (pedida === 'retrato') return temRetrato ? 'retrato' : temSala ? 'sala' : 'tipografico';
+  if (pedida === 'sala') return temSala ? 'sala' : temRetrato ? 'retrato' : 'tipografico';
+  return 'tipografico';
+}
+
+// "Adultos a partir dos 18 anos" passa a "adultos a partir dos 18 anos"; siglas como "PHDA" ficam como estão
+const minuscula = (texto) => (texto.length > 1 && texto[1] === texto[1].toLowerCase() ? texto[0].toLowerCase() + texto.slice(1) : texto);
+export const listaEmTexto = (itens) => new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(itens.map(minuscula));
+
+/** O menu do cabeçalho: só as secções que existem. prefixo: a página inicial, nas páginas interiores */
+export function menuHtml(ctx, prefixo = '') {
+  const ligacoes = [
+    ctx.areas.length && ['#ajuda', ctx.voz.ajuda],
+    ctx.equipa.length && ['#equipa', 'A equipa'],
+    ['#consultas', 'Consultas'],
+    ctx.sobre.length && ['#sobre', ctx.voz.sobre],
+    ctx.textos.length && ['#textos', 'Textos'],
+    ['#contactos', 'Contactos'],
+  ].filter(Boolean);
+  return html`<nav class="topo__nav" aria-label="Principal">${ligacoes.map(([destino, texto]) => html`<a href="${prefixo}${destino}">${texto}</a>`)}</nav>`;
+}
+
+/** As perguntas frequentes, cada uma a abrir e a fechar (sem JavaScript) */
+export const perguntasHtml = (perguntas) =>
+  html`<div class="perguntas">${perguntas.map(({ pergunta, resposta }) => html`<details><summary>${pergunta}</summary><p>${resposta}</p></details>`)}</div>`;

@@ -1,0 +1,648 @@
+/* O CSS comum a todas as famílias do novo desenho (src/lib/sites/). As cores vêm só das variáveis da paleta de cada
+   site (<style id="identidade">): nada de cores escritas à mão. As letras e o resto do desenho vêm do CSS da família
+   (familias/<nome>.css), que define --letra-titulos, --letra-texto, --largura e --raio-botao. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* A barra de scroll fina, nas cores da paleta do site (a do sistema destoava) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+  scrollbar-color: color-mix(in srgb, var(--texto) 32%, transparent) var(--fundo);
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--letra-texto, system-ui, sans-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--acento-texto);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.contentor {
+  width: min(100% - 40px, var(--largura, 1180px));
+  margin-inline: auto;
+}
+
+.contentor.estreito {
+  width: min(100% - 40px, 780px);
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 40;
+  padding: 8px 14px;
+  background: var(--texto);
+  color: var(--fundo);
+}
+
+.saltar:focus {
+  left: 8px;
+}
+
+/* ---------- Botões ---------- */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-botao, 999px);
+  font-family: var(--letra-texto, system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--acento {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.botao--acento:hover {
+  background: var(--acento-texto);
+  color: var(--fundo);
+}
+
+.botao--linha {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.botao--linha:hover {
+  background: var(--texto);
+  color: var(--fundo);
+}
+
+/* Sobre um bloco escuro (os contactos) */
+.botao--claro {
+  background: var(--sobre-bloco-3);
+  color: var(--bloco-3);
+}
+
+.botao--linha-clara {
+  border-color: var(--sobre-bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+/* ---------- Vagas, línguas e o aviso com datas ---------- */
+.vagas {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.vagas__ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vagas-sim);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vagas-sim) 22%, transparent);
+}
+
+.vagas--poucas .vagas__ponto {
+  background: var(--vagas-poucas);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vagas-poucas) 22%, transparent);
+}
+
+.vagas--nao .vagas__ponto {
+  background: var(--vagas-nao);
+  box-shadow: none;
+}
+
+.linguas {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.aviso-site {
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
+}
+
+.aviso-site__linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  font-weight: 600;
+}
+
+.aviso-site svg,
+.contactos__aviso svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Perguntas frequentes (abrem e fecham sem JavaScript) ---------- */
+.perguntas details {
+  border-bottom: 1px solid var(--linha);
+}
+
+.perguntas summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.perguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.perguntas summary::after {
+  content: '+';
+  flex: none;
+  color: var(--acento-texto);
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.perguntas details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.perguntas details p {
+  padding-bottom: 20px;
+  color: var(--texto-suave);
+}
+
+/* ---------- As urgências: uma linha discreta junto dos botões de contacto (pagina.js, urgenciasHtml). Herda a cor
+   do bloco onde está, para se ler em qualquer família e fundo ---------- */
+.urgencias {
+  max-width: 52ch;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Os padrões gerados (identidade/padroes.js): só decoração ---------- */
+.padrao .p1 {
+  fill: var(--padrao-1);
+}
+
+.padrao .p2 {
+  fill: var(--padrao-2);
+}
+
+.padrao .p3 {
+  fill: var(--padrao-3);
+}
+
+.padrao .traco {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Rodapé: a caixa de crise e a identificação legal (≥ 12 px, contraste de 4,5:1) ---------- */
+.rodape {
+  padding-block: 40px calc(40px + 76px);
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.rodape__links a,
+.rodape__identificacao a {
+  color: var(--texto);
+}
+
+.rodape__links .rodape__reclamacoes {
+  font-weight: 600;
+}
+
+.assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.assinatura svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* A identificação legal, em ficha: um rótulo em cada linha, com 12 px ou mais (a ERS pede pelo menos 9 pt) */
+.rodape__identificacao {
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.rodape__titular {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.rodape__ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px 28px;
+}
+
+.rodape__ficha dt {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rodape__ficha dd {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- A barra do telemóvel, com o botão principal sempre à mão ---------- */
+.barra-movel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--fundo) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.barra-movel .botao {
+  width: 100%;
+}
+
+@media (min-width: 761px) {
+  .barra-movel {
+    display: none;
+  }
+
+  .rodape {
+    padding-bottom: 40px;
+  }
+}
+
+/* ---------- O pedido de marcação em 3 toques (modelo.js, pedidoDeMarcacaoHtml; site.js) ---------- */
+/* Quando as perguntas não cabem no ecrã, a janela tem scroll: a barra fina e nas cores do site (a largura não se
+   herda do html), e o scroll não passa para a página por trás */
+.pedido {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--fundo);
+  color: var(--texto);
+  box-shadow: 0 -20px 60px -20px rgba(15, 20, 30, 0.35);
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--texto) 32%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pedido[open] {
+    animation: pedido-sobe 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes pedido-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .pedido {
+    width: min(100% - 48px, 480px);
+    margin: auto;
+    border-radius: 22px;
+  }
+}
+
+.pedido::backdrop {
+  background: rgba(15, 20, 30, 0.5);
+}
+
+.pedido__caixa {
+  display: grid;
+  gap: 18px;
+  padding: 22px 22px calc(22px + env(safe-area-inset-bottom));
+}
+
+.pedido__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pedido__topo h2 {
+  font-family: var(--letra-titulos, inherit);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.pedido__fechar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.pedido__fechar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pedido__intro {
+  margin-top: -8px;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.pedido__pergunta {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pedido__pergunta legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.pedido__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pedido__opcao {
+  position: relative;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.pedido__opcao input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.pedido__opcao span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--linha);
+  border-radius: 999px;
+  background: var(--fundo);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.pedido__opcao:hover span {
+  border-color: var(--acento);
+}
+
+.pedido__opcao input:checked + span {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.pedido__opcao input:focus-visible + span {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.pedido__enviar {
+  width: 100%;
+}
+
+.pedido__escrever {
+  justify-self: center;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+/* ---------- O site de exemplo (lib/exemplo.js): a faixa que diz que é um exemplo ---------- */
+.faixa-exemplo {
+  padding: 10px 16px;
+  background: var(--texto);
+  color: var(--fundo);
+  font-size: 14px;
+  text-align: center;
+}
+
+.faixa-exemplo a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ---------- Páginas interiores: o aviso de privacidade e os textos ---------- */
+.seccao--legal,
+.artigo-pagina {
+  padding-block: 56px 72px;
+}
+
+.legal h1,
+.artigo-pagina h1 {
+  margin-bottom: 12px;
+  font-family: var(--letra-titulos, inherit);
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.legal h2,
+.artigo-pagina__corpo h2 {
+  margin: 34px 0 8px;
+  font-family: var(--letra-titulos, inherit);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.legal p,
+.artigo-pagina__corpo p,
+.artigo-pagina__corpo ul {
+  margin-bottom: 1em;
+}
+
+.artigo-pagina__corpo ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.legal__data,
+.artigo-pagina__data {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.autor {
+  padding-block: 40px;
+  border-top: 1px solid var(--linha);
+  background: var(--superficie);
+}
+
+.autor__linha {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.autor__foto,
+.autor__monograma {
+  width: 96px;
+}
+
+.autor__foto {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.autor__nome {
+  font-family: var(--letra-titulos, inherit);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.autor__titulo {
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+}
+
+.autor .botoes {
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

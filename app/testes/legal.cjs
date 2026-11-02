@@ -38,9 +38,14 @@ executar(async () => {
       'a página principal leva à identificação nos termos, sem o NIF nem a morada no rodapé',
       principal.includes('href="/termos">Informação legal</a>') && !principal.includes(CONFIG.nif) && !principal.includes(CONFIG.morada),
     );
+    // O número do WhatsApp é opcional (2 de novembro de 2026: fica o pessoal do responsável, por decisão dele)
     verificar(
-      'sem número no config.json, as mensagens vão para o email e o WhatsApp sai do rodapé',
-      principal.includes('href="mailto:ola@consultorioaberto.pt?subject=') && !principal.includes('https://wa.me/'),
+      CONFIG.whatsapp
+        ? 'com número no config.json, as mensagens vão para o WhatsApp'
+        : 'sem número no config.json, as mensagens vão para o email e o WhatsApp sai do rodapé',
+      CONFIG.whatsapp
+        ? principal.includes(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '').length === 9 ? '351' : ''}${CONFIG.whatsapp.replace(/\D/g, '')}`)
+        : principal.includes('href="mailto:ola@consultorioaberto.pt?subject=') && !principal.includes('https://wa.me/'),
     );
     html = await texto('/acordo-dados');
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));

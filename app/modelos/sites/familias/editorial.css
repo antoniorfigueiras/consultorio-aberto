@@ -1,0 +1,983 @@
+/* Família Editorial (src/lib/sites/familias/editorial.js): como uma revista de domingo. Títulos em Newsreader (o corte
+   de cartaz, opsz 72), texto em Instrument Sans, filetes finos, secções numeradas e versaletes. As cores vêm da paleta
+   de cada site (variáveis em <style id="identidade">). */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../letras/newsreader-v1.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../letras/newsreader-v1-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../letras/newsreader-italico-v1.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../letras/newsreader-italico-v1-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../letras/instrument-sans-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --letra-titulos: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --letra-texto: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --largura: 1200px;
+  --raio-botao: 2px;
+}
+
+/* Versaletes: as etiquetas, as rubricas e os números das secções */
+.capa__rubrica,
+.ficha li,
+.topo__nav a,
+.agenda__onde,
+.ficha-consultas dt,
+.membro__titulo,
+.texto-cartao__data,
+.artigo__lado h3,
+.contactos__lista dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- O cabeçalho: como o cabeçalho de uma revista ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  border-bottom: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--fundo) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.topo__linha {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 72px;
+}
+
+.topo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo__monograma svg {
+  width: auto;
+  height: 38px;
+}
+
+.topo__nome {
+  font-family: var(--letra-titulos);
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.topo__logotipo {
+  width: auto;
+  max-width: 200px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.topo__nav {
+  display: flex;
+  gap: 26px;
+}
+
+.topo__nav a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo__nav a:hover {
+  color: var(--acento-texto);
+}
+
+.topo__marcar {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+@media (max-width: 1020px) {
+  .topo__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topo__marcar {
+    display: none;
+  }
+
+  .topo__nome {
+    font-size: 21px;
+  }
+}
+
+/* ---------- A capa ---------- */
+.capa {
+  padding-top: clamp(36px, 6vw, 72px);
+  overflow: hidden;
+}
+
+.capa__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.capa__rubrica {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 22px;
+  color: var(--acento-texto);
+}
+
+.capa__rubrica::before {
+  content: '';
+  width: 40px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.capa__rubrica span + span::before {
+  content: '·';
+  margin-right: 14px;
+}
+
+.capa__titulo {
+  font-family: var(--letra-titulos);
+  font-size: clamp(44px, 6.6vw, 94px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.capa__titulo em {
+  color: var(--acento-texto);
+}
+
+.capa__entrada {
+  max-width: 36ch;
+  margin-top: 26px;
+  color: var(--texto-suave);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+
+.capa .linguas {
+  margin-top: 12px;
+}
+
+.capa__estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 26px;
+}
+
+.ver-horarios {
+  font-weight: 600;
+}
+
+.capa .botoes {
+  margin-top: 26px;
+}
+
+.capa__retrato {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.capa__retrato img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.capa__retrato figcaption {
+  position: relative;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-family: var(--letra-titulos);
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* O monograma gigante, em contorno, por trás do retrato (ou ao lado do título, sem fotografia) */
+.capa__monograma {
+  color: var(--acento);
+  pointer-events: none;
+}
+
+.capa__monograma svg {
+  width: 100%;
+  height: auto;
+}
+
+.capa__monograma g {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.capa__monograma path {
+  vector-effect: non-scaling-stroke;
+}
+
+.capa__grelha--tipografica {
+  align-items: center;
+}
+
+.capa__grelha--tipografica .capa__monograma {
+  opacity: 0.8;
+}
+
+.capa__sala img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+}
+
+.capa__grelha--sala {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.capa__grelha--sala .capa__titulo {
+  max-width: 16ch;
+}
+
+/* A ficha técnica no fundo da capa */
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: clamp(36px, 5vw, 64px);
+  border-top: 1.5px solid var(--texto);
+  border-bottom: 1px solid var(--linha);
+}
+
+.ficha li {
+  padding: 14px 20px 14px 0;
+  margin-right: 20px;
+  border-right: 1px solid var(--linha);
+}
+
+.ficha li:last-child {
+  border-right: 0;
+}
+
+/* No telemóvel, a ficha passa a uma lista, com um filete entre cada linha */
+@media (max-width: 640px) {
+  .ficha {
+    display: grid;
+  }
+
+  .ficha li {
+    margin-right: 0;
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .ficha li:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .capa__grelha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capa__retrato {
+    max-width: 460px;
+  }
+
+  .capa__grelha--tipografica .capa__monograma {
+    max-width: 320px;
+  }
+}
+
+/* ---------- As secções: números, filetes e o ritmo dos fundos ---------- */
+.seccao {
+  padding-block: clamp(64px, 9vw, 118px);
+}
+
+.seccao[data-tom='papel'] {
+  background: var(--superficie);
+}
+
+.seccao[data-tom='tom'] {
+  background: var(--superficie-forte);
+}
+
+.seccao__cabeca {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  padding-top: 16px;
+  border-top: 1.5px solid var(--texto);
+}
+
+.seccao__numero {
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.seccao__cabeca h2 {
+  font-family: var(--letra-titulos);
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.seccao__intro {
+  max-width: 60ch;
+  margin: -12px 0 28px;
+  color: var(--texto-suave);
+  font-size: 18px;
+}
+
+/* Os horários livres: como a agenda de uma revista */
+.agenda {
+  border-top: 1px solid var(--linha);
+}
+
+.agenda__linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 24px;
+  align-items: baseline;
+  gap: 8px 26px;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--linha);
+  color: var(--texto);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.agenda__linha:hover {
+  background: var(--acento-claro);
+}
+
+.agenda__dia {
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+}
+
+.agenda__hora {
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-size: 28px;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda__onde {
+  color: var(--texto-suave);
+}
+
+.agenda__linha svg {
+  width: 20px;
+  align-self: center;
+  color: var(--acento-texto);
+}
+
+@media (max-width: 640px) {
+  .agenda__linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .agenda__onde {
+    grid-column: 1;
+  }
+
+  .agenda__linha svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Para quem: numa frase grande */
+.destaque {
+  max-width: 26ch;
+  font-family: var(--letra-titulos);
+  font-size: clamp(28px, 3.8vw, 46px);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.destaque em {
+  color: var(--acento-texto);
+}
+
+/* As áreas: como o índice de uma revista */
+.indice {
+  columns: 2;
+  column-gap: clamp(32px, 5vw, 72px);
+}
+
+.indice li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+  break-inside: avoid;
+}
+
+.indice__nome {
+  font-family: var(--letra-titulos);
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.2;
+}
+
+.indice__numero {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .indice {
+    columns: 1;
+  }
+}
+
+/* A equipa */
+.equipa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 44px 32px;
+}
+
+.membro img,
+.membro__iniciais {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.membro__iniciais {
+  display: grid;
+  place-items: center;
+  background: var(--superficie-forte);
+  color: var(--texto);
+  font-family: var(--letra-titulos);
+  font-size: 64px;
+}
+
+.membro h3 {
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.membro__titulo {
+  margin-top: 6px;
+  color: var(--acento-texto);
+}
+
+.membro__cedula,
+.membro__areas {
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.membro__sobre {
+  margin-top: 10px;
+}
+
+/* As consultas: uma lista de preços com pontinhos, e a ficha */
+.precario {
+  border-top: 1px solid var(--linha);
+}
+
+.precario li {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.precario__nome {
+  font-family: var(--letra-titulos);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.2;
+}
+
+.precario__pontos {
+  border-bottom: 2px dotted var(--texto-suave);
+  transform: translateY(-6px);
+}
+
+.precario__valor {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.precario__nota {
+  grid-column: 1 / -1;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.ficha-consultas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 26px 32px;
+  margin-top: 44px;
+}
+
+.ficha-consultas div {
+  padding-top: 12px;
+  border-top: 1px solid var(--linha);
+}
+
+.ficha-consultas dt {
+  color: var(--texto-suave);
+}
+
+.ficha-consultas dd {
+  margin-top: 6px;
+}
+
+/* O consultório: uma reportagem com as fotografias legendadas */
+.reportagem {
+  display: grid;
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.reportagem--2 {
+  grid-template-columns: 7fr 5fr;
+}
+
+.reportagem--3 {
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: auto auto;
+}
+
+.reportagem--3 figure:first-child {
+  grid-row: span 2;
+}
+
+.reportagem--4 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.reportagem img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.reportagem--3 figure:first-child img {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.reportagem figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.reportagem figcaption {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-family: var(--letra-titulos);
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .reportagem--2,
+  .reportagem--3,
+  .reportagem--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .reportagem--3 figure:first-child {
+    grid-row: auto;
+  }
+}
+
+/* Como trabalho: em duas colunas, como um artigo */
+.colunas {
+  columns: 2 300px;
+  column-gap: clamp(32px, 5vw, 64px);
+  font-size: 18px;
+}
+
+.colunas p {
+  margin-bottom: 1em;
+  break-inside: avoid;
+}
+
+/* A primeira consulta: uma nota em grande */
+.nota-grande {
+  max-width: 36ch;
+  padding-left: 24px;
+  border-left: 3px solid var(--acento);
+  font-family: var(--letra-titulos);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.38;
+}
+
+/* As consultas online: três passos */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 32px;
+}
+
+.passos li {
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+
+.passos__numero {
+  display: block;
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-size: 64px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.passos h3 {
+  margin-top: 12px;
+  font-family: var(--letra-titulos);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.passos p {
+  margin-top: 6px;
+  color: var(--texto-suave);
+}
+
+/* Sobre: um artigo com capitular e, ao lado, a formação */
+.artigo--com-lado {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.artigo__corpo {
+  max-width: 66ch;
+  font-size: 19px;
+  line-height: 1.72;
+}
+
+.artigo__corpo p {
+  margin-bottom: 1.1em;
+}
+
+.artigo__corpo > p:first-child::first-letter {
+  float: left;
+  margin: 8px 12px 0 0;
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-size: 4.4em;
+  line-height: 0.8;
+}
+
+.artigo__lado {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--texto);
+}
+
+.artigo__lado h3 {
+  margin-bottom: 12px;
+  color: var(--acento-texto);
+}
+
+.artigo__lado li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+@media (max-width: 900px) {
+  .artigo--com-lado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lista-simples li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* Os textos: como os artigos de uma revista */
+.textos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 32px;
+}
+
+.texto-cartao {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--texto);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.texto-cartao__data {
+  color: var(--texto-suave);
+}
+
+.texto-cartao h3 {
+  font-family: var(--letra-titulos);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.texto-cartao p {
+  max-width: 68ch;
+  color: var(--texto-suave);
+}
+
+.texto-cartao__ler {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.texto-cartao__ler svg {
+  width: 18px;
+}
+
+.texto-cartao:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.textos-lista {
+  margin-top: 32px;
+}
+
+.textos-lista li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* As perguntas, com a pergunta em serifa */
+.perguntas summary {
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* ---------- Os contactos: um bloco escuro, como a contracapa ---------- */
+.contactos {
+  padding-block: clamp(72px, 10vw, 128px);
+  background: var(--bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+.contactos__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: end;
+}
+
+.contactos h2 {
+  font-family: var(--letra-titulos);
+  font-size: clamp(40px, 5.6vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contactos__nota,
+.contactos__aviso {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.contactos__aviso {
+  display: flex;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.contactos .botoes {
+  margin-top: 30px;
+}
+
+.contactos__lista div {
+  padding: 14px 0;
+  border-top: 1px solid currentColor;
+}
+
+.contactos__lista dd {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.contactos__lista a,
+.contactos__nota a {
+  color: inherit;
+}
+
+/* O monograma gigante, em contorno, como a assinatura da contracapa */
+.contactos {
+  position: relative;
+  overflow: hidden;
+}
+
+.contactos .contentor {
+  position: relative;
+}
+
+.contactos__monograma {
+  position: absolute;
+  top: 50%;
+  right: -6%;
+  width: min(760px, 70%);
+  color: var(--sobre-bloco-3);
+  opacity: 0.09;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.contactos__monograma svg {
+  width: 100%;
+  height: auto;
+}
+
+.contactos__monograma g {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.contactos__monograma path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 900px) {
+  .contactos__grelha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O rodapé: no Editorial, papel claro e um filete forte por cima */
+.rodape {
+  border-top: 1.5px solid var(--texto);
+  background: var(--fundo);
+}
+
+/* ---------- Páginas interiores ---------- */
+.artigo-pagina__corpo {
+  margin-top: 28px;
+  font-size: 19px;
+  line-height: 1.72;
+}
+
+.artigo-pagina__corpo > p:first-child::first-letter {
+  float: left;
+  margin: 8px 12px 0 0;
+  color: var(--acento-texto);
+  font-family: var(--letra-titulos);
+  font-size: 4.4em;
+  line-height: 0.8;
+}
+
+/* ---------- O movimento "revelar": ao abrir, o título sobe e o retrato descobre-se de cima para baixo (só se a pessoa
+   não pedir menos movimento; sem JavaScript) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .capa__titulo {
+    animation: editorial-subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .capa__retrato picture,
+  .capa__retrato > img,
+  .capa__sala {
+    animation: editorial-descobrir 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
+  }
+}
+
+@keyframes editorial-subir {
+  from {
+    transform: translateY(18px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+@keyframes editorial-descobrir {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

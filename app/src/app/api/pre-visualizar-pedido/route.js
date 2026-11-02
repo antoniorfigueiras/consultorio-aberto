@@ -45,7 +45,7 @@ export async function POST(pedido) {
   try {
     html = paginasCliente(
       { dados, atualizadoEm: new Date().toISOString() },
-      { raizPartilhado: '/recursos/partilhado/', raizModelo: '/recursos/site/', raizFotografia: '', linkInicio: '#', linkPrivacidade: '#', linkContacto: '#', urlRede: '/rede/', semScripts: true },
+      { raizPartilhado: '/recursos/partilhado/', raizModelo: '/recursos/site/', raizSites: '/recursos/sites/', raizFotografia: '', linkInicio: '#', linkPrivacidade: '#', linkContacto: '#', urlRede: '/rede/', semScripts: true },
     ).index;
   } catch {
     return new Response('Não foi possível gerar a pré-visualização', { status: 400 });

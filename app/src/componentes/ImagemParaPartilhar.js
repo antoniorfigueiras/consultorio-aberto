@@ -13,6 +13,8 @@ const MENSAGENS = {
   poucas: 'Tenho as últimas vagas para novos pacientes',
   nao: 'Agenda cheia. A lista de espera está aberta.',
 };
+// Numa clínica, no plural, como no site
+const MENSAGENS_CLINICA = { ...MENSAGENS, sim: 'Temos vagas para novos pacientes', poucas: 'Temos as últimas vagas para novos pacientes' };
 
 // As cores e as letras dos sites dos clientes (modelos/partilhado/base.css)
 const CORES = { tinta: '#1F2A44', areia: '#FAF7F2', grafite: '#5B6170' };
@@ -46,7 +48,7 @@ function fotografiaACobrir(contexto, imagem, x, y, largura, altura) {
   contexto.drawImage(imagem, x + (largura - w) / 2, y + (altura - h) * 0.25, w, h);
 }
 
-async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClara, corTexto, identificacao, endereco }) {
+async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClara, corTexto, identificacao, endereco, clinica }) {
   const { largura, altura, fotoAltura, fundo } = FORMATOS[formato];
   const margem = 80;
   const util = largura - margem * 2;
@@ -94,7 +96,8 @@ async function desenhar(formato, { nome, titulo, fotografia, vagas, cor, corClar
   c.fillStyle = CORES.tinta;
   c.font = '400 92px "Instrument Serif"';
   c.textBaseline = 'alphabetic';
-  for (const linha of linhas(c, MENSAGENS[vagas] ?? MENSAGENS.sim, util)) {
+  const mensagens = clinica ? MENSAGENS_CLINICA : MENSAGENS;
+  for (const linha of linhas(c, mensagens[vagas] ?? mensagens.sim, util)) {
     y += 92;
     c.fillText(linha, margem, y);
   }
