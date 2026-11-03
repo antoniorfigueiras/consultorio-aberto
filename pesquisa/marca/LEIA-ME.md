@@ -23,6 +23,7 @@ O resto da identidade quer passar calma e confiança, como uma sala de consultas
 | `letras` | Instrument Serif (normal e itálico) e Instrument Sans, para programas de desenho. A Fraunces e a Inter são da primeira versão e já não se usam |
 | `gerador` | `marca-v2.cjs` gera o símbolo, os logótipos, os ícones e a paleta. Os `.ps1` são da primeira versão |
 | `aplicacoes` | Exemplos da primeira versão (cartão, publicação para o Instagram). **Por refazer** com a identidade 2 |
+| `mascote` | O Ó, a mascote feita do símbolo, e o chat de apoio com ela: o quadro, o gerador e as regras. Uma ideia para depois do lançamento |
 
 A app usa estes ficheiros a partir de `app/modelos/partilhado/marca/` e `app/public/`.
 
