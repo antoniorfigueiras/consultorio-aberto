@@ -8,20 +8,23 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 | Semana | Stories |
 |---|---|
-| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 1 (pergunta rápida), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
-| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
-| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 9 (quiz do IRS Jovem), 12 (os papéis) |
-| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
-| 5 (29 de março a 4 de abril) | 7 (isto ou aquilo), 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
-| 6 (5 a 11 de abril) | 19 (passa à frente), 20 (cartões e cartaz), 21 (resumo de segunda) |
+| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 31 (que profissão?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
+| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 35 (a quota da tua Ordem) |
+| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 12 (os papéis) |
+| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 14 (diretório), 15 (dica da cédula) |
+| 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 36 (a licença), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
+| 6 (5 a 11 de abril) | 19 (passa à frente), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
 | 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
 | 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
 
-Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste.
+Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16, 17 e 21) ficam para quando houver um dia livre.
+
+**As quatro profissões:** todas as semanas há pelo menos uma story que fala de fisioterapeutas e de terapeutas da fala (31, 35, 33, 34, 15, 36, 12). Os resultados da sondagem 31 dizem-te que profissões seguem a conta: se uma quase não aparecer, reforça os grupos e as parcerias dela (no [plano](plano.md)).
 
 **Destaques do perfil:**
 
 - **"O que inclui":** 28, 4, 5, 8, 11, 12, 14, 17, 20, 21 e 26.
+- **"Profissões":** 32, 33, 34 e 36.
 - **"Lista":** 6, 19 e 22.
 - **"Perguntas":** as respostas às caixas de perguntas.
 
@@ -100,7 +103,7 @@ Duas stories seguidas.
 
 ## 12. Os papéis do consultório
 
-- **Imagem:** `12-papeis-do-consultorio.png`: "Os papéis, já preenchidos." (O consentimento e o contrato.)
+- **Imagem:** `12-papeis-do-consultorio.png`: "Os papéis, já preenchidos." Com os teus dados e as regras da tua profissão. (O consentimento e o contrato.)
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 13. Caixa de perguntas: a primeira consulta
@@ -111,12 +114,12 @@ Duas stories seguidas.
 
 ## 14. O diretório
 
-- **Imagem:** `14-diretorio.png`: "Os pacientes procuram por cidade." (O diretório de Braga, no telemóvel.)
+- **Imagem:** `14-diretorio.png`: "Os pacientes procuram por cidade." No diretório da tua profissão. (O diretório de Braga, no telemóvel.)
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 15. Dica rápida: a cédula
 
-- **Imagem:** `15-dica-cedula.png`: "Põe a tua cédula à vista."
+- **Imagem:** `15-dica-cedula.png`: "Põe a tua cédula à vista." Junto ao nome da tua Ordem (ou da ACSS, na terapia da fala).
 - **Autocolante de ligação:** "Mais dicas", para `consultorioaberto.pt/guias?de=instagram-stories`.
 
 ## 16. Manter o site em dia
@@ -188,10 +191,41 @@ Duas stories seguidas.
 
 ## 29. Acesso antecipado (semana 1, no dia do post 14)
 
-- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 psicólogos para o piloto. O que ganham (o site grátis, pronto em 48 horas, até 30 dias depois do lançamento, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
+- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 profissionais de saúde para o piloto. O que ganham (o site grátis, pronto em 48 horas, até 30 dias depois do lançamento, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
 - **Sem autocolante:** as respostas à story chegam às mensagens. Logo a seguir, partilha também o post 14 nas stories.
 
 ## 30. Piloto: últimos dias (semana 1, no sábado)
 
 - **Imagem:** `30-piloto-ultimos-dias.png`: "Ainda vais a tempo." Escolhemos os 5 no domingo. As três maneiras de entrar (comentar PILOTO no post, responder à story, enviar mensagem) e o campo de resposta já com PILOTO.
 - **Sem autocolante.** Se ainda não chegaram 5 pessoas variadas, deixa-a ficar e partilha o post 14 outra vez.
+
+## 31. Que profissão? (semana 1)
+
+- **Imagem:** `31-que-profissao.png`: "Para que profissão querias o site?" Fazemos sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala.
+- **Autocolante:** sondagem, com "Psicologia", "Nutrição", "Fisioterapia" e "Terapia da fala".
+- **Para quê:** saber quem segue a conta, e mostrar logo que não é só para psicólogos.
+
+## 32. Para nutricionistas (semana 2, no dia do post 15)
+
+- **Imagem:** `32-nutricionistas.png`: "Um site com as regras da nutrição." A cédula com o «N» à vista, as consultas online e os papéis do consultório.
+- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 15 nas stories.
+
+## 33. Para fisioterapeutas (semana 3, no dia do post 16)
+
+- **Imagem:** `33-fisioterapeutas.png`: "Um site com as regras da fisioterapia." «Fisioterapeuta» por extenso, a cédula e a licença à vista, e os preços claros.
+- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 16 nas stories.
+
+## 34. Para terapeutas da fala (semana 4, no dia do post 17)
+
+- **Imagem:** `34-terapeutas-da-fala.png`: "Um site com as regras da terapia da fala." A cédula da ACSS, sem «membro da Ordem», e um site que informa, sem elogios nem promessas.
+- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 17 nas stories.
+
+## 35. A quota da tua Ordem (semana 2)
+
+- **Imagem:** `35-quota-da-ordem.png`: "Quanto cobrar, com a quota da tua Ordem." Escolhe a tua profissão: a calculadora diz o que entra nos custos. (A calculadora, no telemóvel.)
+- **Autocolante de ligação:** "Calculadora", para `consultorioaberto.pt/quanto-cobrar?de=instagram-stories`.
+
+## 36. A licença (semana 5)
+
+- **Imagem:** `36-licenca.png`: "A licença do espaço, no site." Para a fisioterapia e a terapia da fala: com o registo na ERS e o Livro de Reclamações, como a lei pede.
+- **Autocolante de ligação:** "Entra na lista".

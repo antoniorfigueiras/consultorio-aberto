@@ -2,15 +2,24 @@
 
 ## Objetivo
 
-**180 psicólogos confirmados na lista de lançamento, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta do 1.º ano: 12.000 € de faturação (`pesquisa/07-crescimento-e-numeros.md`).
+**180 profissionais confirmados na lista de lançamento, das quatro profissões, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta do 1.º ano: 12.000 € de faturação (`pesquisa/07-crescimento-e-numeros.md`).
 
-Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar.
+Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar. A divisão por profissão vem do tamanho de cada mercado (`pesquisa/07`); o painel mostra os confirmados de cada uma.
 
 ## A quem falamos
 
-Psicólogos em Portugal com consultório privado, ou a abri-lo:
+Profissionais de saúde em Portugal com consultório privado, ou a abri-lo, a trabalhar sozinhos ou numa clínica (também com equipas de várias profissões). Desde 3 de novembro de 2026, quatro profissões (`pesquisa/10-outras-profissoes.md`):
 
-- **Quem está a começar.** Em 2025, 1530 psicólogos começaram o estágio profissional, o número mais alto dos últimos cinco anos. Muitos vão abrir consultório nos próximos anos.
+- **Psicólogos,** o maior grupo e a maior parte das publicações. Mais de 26 mil na Ordem; em 2025, 1530 começaram o estágio profissional, o número mais alto dos últimos cinco anos.
+- **Nutricionistas,** a outra aposta: 5488 com inscrição ativa, muitos por conta própria e online. A Ordem recebe queixas de quem usa o título sem cédula, por isso a cédula à vista conta.
+- **Fisioterapeutas:** 14 485 cédulas, muitos em clínicas e ginásios. Quem tem espaço próprio precisa da licença de funcionamento.
+- **Terapeutas da fala:** sem Ordem (a cédula é da ACSS) e muito trabalho com crianças e famílias. Um site sóbrio, que informa sem vender.
+
+**O peso de cada uma:** psicólogos e nutricionistas têm a maior parte das publicações. Fisioterapeutas e terapeutas da fala aparecem todas as semanas, pelo menos numa publicação ou numa story (ver o calendário), e têm os seus grupos e parcerias desde a semana 1. As publicações gerais falam das quatro.
+
+Quem são, nas quatro:
+
+- **Quem está a começar,** e vai abrir consultório nos próximos anos.
 - **Quem tem consultório e não tem site,** ou tem um que não consegue mudar.
 - **Quem depende de plataformas** (como a Doctoralia) e queria ter um sítio só seu.
 
@@ -18,7 +27,7 @@ O que os preocupa:
 
 - ter pacientes sem depender de plataformas;
 - não saber quanto cobrar;
-- a burocracia: o RGPD, o consentimento informado, as faturas;
+- a burocracia: o RGPD, o consentimento informado, as faturas, a licença;
 - a agenda: dizer que não tem vagas, a lista de espera;
 - aparecer no Google Maps;
 - não ter tempo nem jeito para fazer um site.
@@ -26,31 +35,33 @@ O que os preocupa:
 ## A mensagem
 
 - **A frase principal:** O teu consultório, aberto na internet.
-- **Numa linha:** Um site para psicólogos, pronto em 48 horas, com as vagas sempre certas e feito para as regras da profissão.
+- **Numa linha:** Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, com as vagas sempre certas e feitos para as regras de cada profissão.
+- **Para cada profissão,** o que muda (as publicações 15 a 17): a cédula e quem a emite, o que o código deixa dizer, a licença (na fisioterapia e na terapia da fala) e os papéis do consultório.
 - **O que mostrar, sempre com provas:**
   1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em 48 horas.
   2. Muda-se no telemóvel: as vagas num toque.
-  3. Está dentro das regras: a cédula e o registo na ERS à vista, o aviso de privacidade, sem cookies.
+  3. Está dentro das regras: a cédula e o registo na ERS à vista, o aviso de privacidade, sem testemunhos nem promessas que a Ordem não deixa fazer.
   4. Ajuda a ser encontrado: o Google Maps, o diretório e a rede de colegas.
 - **O pedido, no fim de cada publicação:** "Abrimos em breve. Entra na lista: ligação na bio."
 - **O que não dizer:**
   - Não prometas pacientes nem lugares no topo do Google. A página principal também não promete.
-  - Nada de testemunhos de pacientes. Os testemunhos são de psicólogos, sobre o serviço.
+  - Nada de testemunhos de pacientes. Os testemunhos são de profissionais clientes, sobre o serviço.
+  - Sem jargão técnico ("cookies", "SEO") e nada que mude com o produto (ver `identidade.md`).
   - O preço de fundador combina-se em privado, nas mensagens. Em público, só o preço de lançamento.
 
 ## O perfil
 
 - **Nome de utilizador:** @consultorioaberto (ou o mais parecido que estiver livre).
-- **Nome** (aparece nas pesquisas do Instagram, por isso leva a palavra que as pessoas procuram): Consultório Aberto · Sites para psicólogos
+- **Nome** (aparece nas pesquisas do Instagram, por isso leva as palavras que as pessoas procuram; até 64 caracteres): Consultório Aberto · Sites para psicólogos e nutricionistas. São as duas profissões com mais peso; a bio diz as quatro.
 - **Fotografia:** `imagens/perfil-instagram.png`.
 - **Bio** (até 150 caracteres):
 
-  > Sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas sempre certas. Abrimos em breve: entra na lista 👇
+  > Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas e com as regras da profissão. Abrimos em breve 👇
 
 - **Ligações na bio** (o Instagram deixa pôr até 5):
   1. "Entra na lista": `https://consultorioaberto.pt/?de=instagram`
   2. "Calculadora: quanto cobrar": `https://consultorioaberto.pt/quanto-cobrar?de=instagram`
-- **Destaques:** "Lista" (com a story 6), "O que inclui" (as stories do produto) e "Perguntas" (as respostas à caixa de perguntas).
+- **Destaques:** "Lista" (com a story 6), "O que inclui" (as stories do produto), "Profissões" (as stories 32 a 34 e 36) e "Perguntas" (as respostas à caixa de perguntas).
 - **Conta profissional** (de Criador ou de Empresa), para teres as estatísticas de cada publicação.
 
 ## Ligações para medir
@@ -62,36 +73,37 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 | Bio | `consultorioaberto.pt/?de=instagram` |
 | Autocolante de ligação nas stories | `consultorioaberto.pt/?de=instagram-stories` |
 | Cada parceria | `consultorioaberto.pt/?de=parceria-joana` (com o nome da pessoa) |
-| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo) |
+| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo). Nos grupos das outras profissões, a calculadora abre já com a profissão: `consultorioaberto.pt/quanto-cobrar?profissao=nutricao&de=grupo-nutricionistas-porto` (ou `fisioterapia`, `terapia-da-fala`) |
 | Os convites dos inscritos | Não precisas de fazer nada: cada um tem a sua ligação, e o painel conta-os em "Convites de colegas da lista" |
 
 ## Calendário de 8 semanas
 
 Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do dia) e **stories em 3 ou 4 dias por semana**. Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
-**As datas** (mudadas a 3/11/2026): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, corre 8 semanas seguidas e acaba com o lançamento na terça, 20 de abril de 2027. Na Páscoa, os psicólogos não param como no Natal: na semana 4, a da Sexta-feira Santa (26 de março), publica-se na mesma e só se deixam os grupos para a semana seguinte.
+**As datas** (mudadas a 3/11/2026): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, corre 8 semanas seguidas e acaba com o lançamento na terça, 20 de abril de 2027. Na Páscoa, os consultórios não param como no Natal: na semana 4, a da Sexta-feira Santa (26 de março), publica-se na mesma e só se deixam os grupos para a semana seguinte.
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
 | 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 1, 29 (com o post 14) e 30 (no sábado) | 10 mensagens a psicólogos com seguidores (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
-| 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 2, 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook. Na segunda, os convites do piloto aos 5 escolhidos |
-| 3 | 15 a 21 de março | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| 4 | 22 a 28 de março (Páscoa) | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde. As opiniões do piloto, até ao fim do mês |
-| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 7, 16, 17 e 18 | As primeiras stories das parcerias |
-| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
+| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 31 (que profissão?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria: psicólogos e nutricionistas com seguidores, e uma associação de estudantes de cada profissão (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
+| 2 | 8 a 14 de março | Posts 4 (agenda cheia) e 15 (nutricionistas) | Stories 2, 3a e 3b, 32 (com o post 15) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos |
+| 3 | 15 a 21 de março | Posts 5 (Google Maps) e 16 (fisioterapeutas) | Stories 4, 5, 33 (com o post 16) e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria, das quatro profissões |
+| 4 | 22 a 28 de março (Páscoa) | Posts 7 (plataformas) e 17 (terapeutas da fala) | Stories 8, 34 (com o post 17), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, de onde e de que profissão. As opiniões do piloto, até ao fim do mês |
+| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 1, 36 (a licença), 10 e 18 | As primeiras stories das parcerias. Os grupos de Facebook das profissões que ainda não trouxeram inscritos |
+| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) e o post 8 (a primeira página) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
 | 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 
 ## Mais ideias, para depois
 
 As publicações das semanas 4 a 6 já estão feitas (da 7 à 12). Para as seguintes:
 
-1. IRS Jovem explicado para psicólogos (até aos 35 anos), mais a fundo do que na publicação 2
-2. Bastidores: porque criámos o Consultório Aberto (com a tua história, e uma fotografia tua)
-3. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
-4. O consentimento informado: o que deve ter (com a ligação para o modelo grátis)
-5. Como responder a quem pede consulta e não tens vagas: uma mensagem pronta a copiar
+1. IRS Jovem explicado para profissionais de saúde (até aos 35 anos), mais a fundo do que na publicação 2
+2. Uma publicação para clínicas com várias profissões (a equipa com a Ordem de cada um)
+3. Bastidores: porque criámos o Consultório Aberto (com a tua história, e uma fotografia tua)
+4. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
+5. O consentimento informado: o que deve ter (com a ligação para o modelo grátis)
+6. Como responder a quem pede consulta e não tens vagas: uma mensagem pronta a copiar
 
 ## Crescer sem reuniões: as três ferramentas
 
@@ -103,31 +115,35 @@ Para o arranque do Instagram do zero (os primeiros 100 seguidores e as mensagens
 
 ## Parcerias sem reuniões
 
-Tudo por mensagem direta, a partir do Instagram @consultorioaberto (nunca da tua conta pessoal). Quem procurar:
+Tudo por mensagem direta, a partir do Instagram @consultorioaberto (nunca da tua conta pessoal). Desde a semana 1, em cada profissão:
 
-- psicólogos portugueses com 2 000 a 20 000 seguidores: chegam a colegas e costumam responder;
-- núcleos e associações de estudantes de psicologia;
-- espaços que alugam consultórios à hora: têm dezenas de psicólogos independentes.
+| Profissão | Quem procurar |
+|---|---|
+| Psicologia | Psicólogos portugueses com 2 000 a 20 000 seguidores; núcleos e associações de estudantes de psicologia |
+| Nutrição | Nutricionistas com conteúdo no Instagram (há muitos, e chegam a colegas); núcleos de estudantes de ciências da nutrição |
+| Fisioterapia | Fisioterapeutas com conteúdo sobre exercício e reabilitação; associações de estudantes das escolas superiores de saúde |
+| Terapia da fala | Terapeutas da fala com conteúdo para pais; associações de estudantes; a APTF, a associação da profissão (para divulgar, sem pedir nada em troca) |
+| Todas | Espaços que alugam consultórios à hora (têm profissionais independentes de todas as áreas) e clínicas pequenas com várias profissões |
 
 Mensagem modelo (troca o que está entre parênteses retos):
 
-> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
 
 ## O piloto (decidido a 3/11/2026)
 
-Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
+Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião deles: 2 psicólogos e um nutricionista, um fisioterapeuta e um terapeuta da fala. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
 
 - **Quando:**
   - **a chamada:** na quinta da semana 1 (4 de março), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, a story 30 ("Ainda vais a tempo");
   - **a escolha:** no domingo, 7 de março; os convites saem na segunda, 8;
   - **as opiniões:** chegam até ao fim de março, para haver tempo de corrigir antes do fim da fase 2 do redesenho (2 de abril).
-- **Quem pode entrar:** psicólogos com cédula da Ordem, por três portas:
+- **Quem pode entrar:** psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala com cédula (da Ordem ou, na terapia da fala, da ACSS), por três portas:
   - comentam PILOTO no post 14;
   - respondem às stories 29 e 30 ou enviam mensagem;
   - marcam a caixa "Queres entrar no piloto?" na página de confirmação da lista.
-- **Como escolher os 5:** pela variedade, entre quem não conheces pessoalmente:
+- **Como escolher os 5:** primeiro, a profissão (2 psicólogos e 1 de cada outra; se uma não tiver ninguém, mais um psicólogo ou nutricionista). Depois, pela variedade, entre quem não conheces pessoalmente:
   - um com consultório e fotografias;
   - um só online;
   - um a começar;
@@ -142,7 +158,7 @@ Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles
 
   - **Mensagem a quem comentou ou respondeu:**
 
-    > Olá, [nome]! Obrigado por quereres entrar no piloto. Para escolhermos os 5, diz-nos três coisas: onde dás consultas (a cidade, ou se é só online), há quanto tempo tens consultório (ou se ainda vais abrir) e se já tens site. Escolhemos no domingo e respondemos a todos.
+    > Olá, [nome]! Obrigado por quereres entrar no piloto. Para escolhermos os 5, diz-nos quatro coisas: a tua profissão, onde dás consultas (a cidade, ou se é só online), há quanto tempo tens consultório (ou se ainda vais abrir) e se já tens site. Escolhemos no domingo e respondemos a todos.
 
   - **Aos escolhidos:** no painel, em "Lista de lançamento" → "O piloto", crias o convite com o @ da pessoa e copias a mensagem pronta, com o link só dela. A quem marcou a caixa na lista, carregas em "Enviar o convite por email".
   - **Aos outros:**
@@ -176,7 +192,7 @@ Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles
 
 ## Quando lançar
 
-- **A meta:** 180 psicólogos confirmados. Conta só os confirmados e só os de Psicologia (o painel mostra os dois).
+- **A meta:** 180 profissionais confirmados, das quatro profissões. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
 - **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 12.000 € no 1.º ano. Cabe no que consegues entregar em 48 horas cada, se o email sair em vagas (abaixo).
 - **Os pontos de situação:** na semana 4, ~90 confirmados; na semana 6, ~135. Se a semana 4 ficar abaixo de 60, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
 - **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.

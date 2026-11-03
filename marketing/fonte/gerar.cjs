@@ -1,7 +1,8 @@
 // node marketing/fonte/gerar.cjs: gera as imagens e os vídeos do Instagram em marketing/posts e marketing/stories.
 // Precisa da compilação do npm test (em app/.next-testes: corre antes o npm test) e do Edge ou do Chrome.
 //
-//   --so <texto>          só as peças com este texto no nome (por exemplo, --so 2-quanto-cobrar), sem os vídeos
+//   --so <texto>          só as peças com este texto no nome (por exemplo, --so 2-quanto-cobrar, ou vários separados
+//                         por vírgulas), sem os vídeos
 //   --sem-videos          as imagens, sem os vídeos
 //   --capturas <pasta>    usa as capturas desta pasta (de node marketing/fonte/capturas.cjs <pasta>), em vez de as tirar
 //   --previas <pasta>     em vez de gravar os vídeos, guarda nesta pasta algumas imagens soltas de cada um, para rever
@@ -102,7 +103,7 @@ function servir({ capturas, camadas, pecas, posicoes }) {
     console.log('A desenhar as imagens...');
     for (const peca of pecas) {
       const camada = !peca.destino;
-      if (escolhas.so && !camada && !peca.id.includes(escolhas.so)) continue;
+      if (escolhas.so && !camada && !escolhas.so.split(',').some((nome) => peca.id.includes(nome))) continue;
       if (camada && escolhas.semVideos) continue;
       await navegador.abrir(`${base}/peca/${encodeURIComponent(peca.id)}`, { largura: peca.largura, altura: peca.altura, transparente: peca.transparente });
       const destino = camada ? path.join(camadas, `${peca.id}.png`) : path.join(MARKETING, peca.destino);

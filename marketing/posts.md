@@ -1,4 +1,4 @@
-# 13 publicações para o Instagram
+# 17 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -7,9 +7,12 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 - **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta.
-- **Semanas 4 a 6** (22 de março a 11 de abril): da 7 à 12, duas por semana.
+- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas); na 3, a 16 (fisioterapeutas).
+- **Semanas 4 a 6** (22 de março a 11 de abril): a 7 e a 17 (terapeutas da fala), e da 9 à 12, duas por semana.
+- **Semana 7** (12 a 18 de abril): o anúncio da data e a 8.
 - **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
+
+Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro profissões, e cada uma tem a sua (15 a 17).
 
 ---
 
@@ -17,19 +20,19 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 **Imagens:** [posts/1-abrimos-em-breve/](posts/1-abrimos-em-breve/), 5 slides.
 
-1. **Capa:** O teu consultório, *aberto* na internet. Abrimos em breve.
-2. Um site feito para *psicólogos*. Pronto em 48 horas. Respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
+1. **Capa:** Sites para profissionais de saúde. O teu consultório, *aberto* na internet. Abrimos em breve.
+2. Um site feito para a *tua profissão*. Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em 48 horas: respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
 3. As vagas, *sempre certas*. Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera. (A app e o site sem vagas.)
-4. Feito para as regras da *profissão*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem cookies e domínio em teu nome.
+4. Feito para as regras da *profissão*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem testemunhos nem promessas e domínio em teu nome.
 5. Abrimos em *breve*. Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada. Ligação na bio. (A inscrição na lista, no telemóvel.)
 
 **Legenda:**
 
-> Estamos a construir o Consultório Aberto: sites para psicólogos, prontos em 48 horas, com as vagas sempre certas e feitos para as regras da profissão.
+> Estamos a construir o Consultório Aberto: sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, com as vagas sempre certas e feitos para as regras de cada profissão.
 >
 > Ainda não abrimos. Se queres saber primeiro, entra na lista (ligação na bio): avisamos-te no dia, com um email e mais nada.
 >
-> #psicologia #psicologos #psicologiaportugal #consultorio
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
 
 ---
 
@@ -52,7 +55,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 >
 > Guarda esta publicação para quando fores rever os teus preços.
 >
-> #psicologia #psicologos #recibosverdes #irsjovem
+> #psicologia #nutricao #fisioterapia #terapiadafala #recibosverdes #irsjovem
 
 ---
 
@@ -130,7 +133,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 2. O site, pronto em *48 horas*. Com o estilo e a cor que escolheres, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR. (Os papéis, já preenchidos.)
-5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório de psicólogos e a rede de colegas. (O diretório.)
+5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas. (O diretório.)
 6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
 
 **Legenda:**
@@ -141,7 +144,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
-> #psicologia #psicologos #psicologiaportugal
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
 
 ---
 
@@ -262,7 +265,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
-6. Sites para psicólogos, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
+6. Sites para profissionais de saúde, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -272,7 +275,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
-> #psicologia #psicologos #consultorio #psicologiaportugal
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
 
 ---
 
@@ -281,39 +284,105 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 **Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 4 slides. Para a semana do lançamento, ou logo que haja a primeira clínica interessada.
 
 1. **Capa:** Também para *clínicas*.
-2. A *equipa*, com a cédula de cada um. Cada psicólogo com a fotografia, o título, as áreas e a cédula, como a lei pede. (A equipa, no telemóvel.)
+2. A *equipa*, com a cédula de cada um. Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões. (A equipa, no telemóvel.)
 3. O *estilo* da clínica. O logótipo, as fotografias do espaço, quatro estilos e oito cores. E a app, para mudarem tudo. (O site de uma clínica no computador.)
 4. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> O Consultório Aberto também faz o site de clínicas de psicologia: a equipa com a cédula de cada um, o logótipo, as fotografias do espaço e o estilo da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
+> O Consultório Aberto também faz o site de clínicas, de uma profissão ou de várias (psicologia, nutrição, fisioterapia e terapia da fala): a equipa com a cédula de cada um e a Ordem de cada profissão, o logótipo, as fotografias do espaço e o estilo da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
 >
 > 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais. Só pagam se aprovarem o site.
 >
 > Conheces uma clínica que precise? Partilha com ela.
 >
-> #psicologia #clinicadepsicologia #psicologos #consultorio
+> #clinica #psicologia #nutricao #fisioterapia #terapiadafala
 
 
 ## 14. Piloto: "Queres o teu site antes de todos?"
 
 **Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (4 de março), com a story 29 no mesmo dia. Escolhe-se no domingo, 7 de março (ver "O piloto", no [plano](plano.md)).
 
-1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 psicólogos para o piloto.
-2. Antes de abrirmos, *5 sites*. Fazemos o site a 5 psicólogos, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.
+1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 profissionais de saúde para o piloto.
+2. Antes de abrirmos, *5 sites*. Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.
 3. O teu site, *já*. Pronto em 48 horas, feito para ti. Grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas.
 4. A tua *opinião*. Respostas curtas a 5 perguntas. Ou 15 minutos ao telefone, se preferires. O que mudavas, sem rodeios.
-5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Só para psicólogos com cédula da Ordem.
+5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.
 
 **Legenda:**
 
-> Antes de abrirmos, vamos fazer o site a 5 psicólogos, sem pagarem nada. É o nosso piloto: em troca, pedimos-vos a vossa opinião sincera, em 5 perguntas ou em 15 minutos ao telefone.
+> Antes de abrirmos, vamos fazer o site a 5 profissionais de saúde (2 psicólogos e um nutricionista, um fisioterapeuta e um terapeuta da fala), sem pagarem nada. É o nosso piloto: em troca, pedimos-vos a vossa opinião sincera, em 5 perguntas ou em 15 minutos ao telefone.
 >
 > O site fica pronto em 48 horas e é grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas com ele.
 >
 > Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 7 de março. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
 >
-> Só para psicólogos com cédula da Ordem.
+> Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.
 >
-> #psicologia #psicologos #consultorio #psicologiaclinica
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+
+---
+
+## 15. Para nutricionistas: "Um site com as regras da nutrição"
+
+**Imagens:** [posts/15-nutricionistas/](posts/15-nutricionistas/), 5 slides. Na semana 2. A capa tem o símbolo com o traço na cor da nutrição.
+
+1. **Capa:** Para nutricionistas. Um site com as regras da *nutrição*. Abrimos em breve.
+2. A tua cédula, *à vista*. Com o «N» e o nome da Ordem, como pede o código. E só o que podes dizer: nada de «cura» nem de resultados garantidos. (A cédula, como aparece no site.)
+3. Consultório, online, ou os *dois*. O acompanhamento por videochamada. A primeira avaliação, presencial. As vagas a mudar no telemóvel.
+4. Quanto cobrar, com a *quota* da Ordem. A calculadora grátis já conta com a Segurança Social, o IRS e a quota da Ordem dos Nutricionistas. (A calculadora.)
+5. Abrimos em *breve*. Para nutricionistas, psicólogos, fisioterapeutas e terapeutas da fala. Entra na lista e sabe primeiro. Ligação na bio.
+
+**Legenda:**
+
+> Nutricionista? O Consultório Aberto também é para ti: um site pronto em 48 horas, com a cédula da Ordem à vista e só o que o código deixa dizer. Sem «cura», sem resultados garantidos, sem testemunhos.
+>
+> Consultório, online ou os dois: o acompanhamento por videochamada e a primeira avaliação presencial, como recomenda a Ordem. E a calculadora grátis já conta com a quota da Ordem dos Nutricionistas.
+>
+> Abrimos em breve: entra na lista (ligação na bio).
+>
+> #nutricao #nutricionista #nutricionistas #nutricaoclinica #consultorio
+
+---
+
+## 16. Para fisioterapeutas: "Um site com as regras da fisioterapia"
+
+**Imagens:** [posts/16-fisioterapeutas/](posts/16-fisioterapeutas/), 5 slides. Na semana 3. A capa tem o símbolo com o traço na cor da fisioterapia.
+
+1. **Capa:** Para fisioterapeutas. Um site com as regras da *fisioterapia*. Abrimos em breve.
+2. «Fisioterapeuta», *sempre*. O título por extenso e a cédula da Ordem à vista, como pede o código. Sem garantir resultados. (A cédula, como aparece no site.)
+3. O espaço, *dentro das regras*. A licença de funcionamento. O registo na ERS. O Livro de Reclamações. Os preços à vista.
+4. Os papéis, com o contacto físico *explicado*. O consentimento informado já vem com as regras do código da Ordem: o que vais fazer, explicado antes; o utente pode pedir para parar; outras pessoas, só com o acordo dele.
+5. Abrimos em *breve*. Para fisioterapeutas, psicólogos, nutricionistas e terapeutas da fala. Entra na lista e sabe primeiro. Ligação na bio.
+
+**Legenda:**
+
+> Fisioterapeuta? O Consultório Aberto também é para ti: um site pronto em 48 horas, com «Fisioterapeuta» por extenso, a cédula da Ordem, a licença de funcionamento e o registo na ERS à vista.
+>
+> E os papéis do consultório já vêm com as regras do código: o consentimento explica o contacto físico, que o utente pode pedir para parar e que outras pessoas só assistem com o acordo dele.
+>
+> Abrimos em breve: entra na lista (ligação na bio).
+>
+> #fisioterapia #fisioterapeuta #fisioterapeutas #fisioterapiaportugal #consultorio
+
+---
+
+## 17. Para terapeutas da fala: "Um site com as regras da terapia da fala"
+
+**Imagens:** [posts/17-terapeutas-da-fala/](posts/17-terapeutas-da-fala/), 5 slides. Na semana 4. A capa tem o símbolo com o traço na cor da terapia da fala.
+
+1. **Capa:** Para terapeutas da fala. Um site com as regras da *terapia da fala*. Abrimos em breve.
+2. A cédula da *ACSS*. Sem Ordem, a cédula é emitida pela ACSS, e o site diz isso mesmo. Nunca «membro da Ordem». (A cédula, como aparece no site.)
+3. Um site que *informa*. O que fazes, para quem, onde e quanto custa. Sem elogios nem promessas. Bebés, crianças, adultos e idosos. A fala, a linguagem, a voz e a deglutição. Sessões presenciais e online.
+4. Os papéis, com a *família* por perto. O consentimento informado já diz como trabalhas com as crianças: a família faz parte do trabalho; a escola e o médico, só com autorização; as gravações, só com consentimento escrito.
+5. Abrimos em *breve*. Para terapeutas da fala, psicólogos, nutricionistas e fisioterapeutas. Entra na lista e sabe primeiro. Ligação na bio.
+
+**Legenda:**
+
+> Terapeuta da fala? O Consultório Aberto também é para ti: um site pronto em 48 horas, com a cédula emitida pela ACSS à vista e um tom sóbrio, que informa sem elogios nem promessas.
+>
+> E os papéis do consultório já vêm feitos para a terapia da fala: a família por perto, a escola e o médico só com autorização, as gravações só com consentimento escrito.
+>
+> Abrimos em breve: entra na lista (ligação na bio).
+>
+> #terapiadafala #terapeutadafala #terapeutasdafala #terapiadafalaportugal #consultorio

@@ -1,11 +1,11 @@
 # Marketing do Consultório Aberto
 
-O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lançamento, sem reuniões) e as publicações já feitas, prontas a publicar.
+O plano para o pré-lançamento no Instagram (juntar psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala na lista de lançamento, sem reuniões) e as publicações já feitas, prontas a publicar.
 
 | Pasta ou ficheiro | O que tem |
 |---|---|
-| [posts/](posts/) | As 14 publicações (8 semanas, a novidade das clínicas e o piloto): os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
-| [stories/](stories/) | As 31 stories (1080 × 1920), para 3 ou 4 dias por semana: as imagens e os vídeos (as stories 4, 5, 26 e 28, sem som) |
+| [posts/](posts/) | As 17 publicações (8 semanas, a novidade das clínicas, o piloto e uma para cada uma das outras três profissões): os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
+| [stories/](stories/) | As 37 stories (1080 × 1920), para 3 ou 4 dias por semana: as imagens e os vídeos (as stories 4, 5, 26 e 28, sem som) |
 | [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
 | [stories.md](stories.md) | O calendário das stories, semana a semana, e o autocolante a pôr em cada uma |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |

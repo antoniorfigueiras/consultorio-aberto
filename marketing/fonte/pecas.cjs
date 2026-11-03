@@ -19,8 +19,12 @@ const realcar = (texto, { traco = true } = {}) =>
 
 const ANEL = 'M64.06 41.93A27 27 0 1 1 37.47 33.8';
 const TRACO_DO_SIMBOLO = 'M66.68 25.08L73.74 14.21';
-const simbolo = ({ anel = '#14352D', altura = 46 } = {}) =>
-  `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="#F2A65A" stroke-width="12" stroke-linecap="round"/></svg>`;
+// traco: a cor do traço (o alperce da marca ou, no símbolo de uma profissão, a cor dela)
+const simbolo = ({ anel = '#14352D', traco = '#F2A65A', altura = 46 } = {}) =>
+  `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="${traco}" stroke-width="12" stroke-linecap="round"/></svg>`;
+
+// As cores de cada profissão, as mesmas dos sites e dos logótipos (app/modelos/site/profissoes.json)
+const COR_DA_PROFISSAO = Object.fromEntries(Object.entries(require('../../app/modelos/site/profissoes.json')).map(([chave, { cor }]) => [chave, cor]));
 
 // O símbolo em grande, como fundo, num só tom (o traço alperce, em grande, parece uma mancha)
 const anelGrande = ({ anel = '#1F4A3F', largura = 760, x = 360, y = 640 } = {}) =>
@@ -209,9 +213,13 @@ const papeisNaStory = (y = 860) =>
 const cartoesNaStory = (y = 840) =>
   `<div class="desvanecer" style="left:0;top:${y}px;width:1080px;height:720px">${papel({ captura: 'papel-cartaz-qr', largura: 470, x: 160, y: 40, rodar: -5 })}${papel({ captura: 'papel-cartao', largura: 540, x: 300, y: 350, rodar: 4, z: 2 })}</div>`;
 
-// A cédula como aparece no site
-const cartaoDaCedula = () =>
-  `<div class="cedula-cartao"><span class="lista__icone">${ICONE.certo}</span><p><small>Cédula profissional</small>Ordem dos Psicólogos Portugueses n.º 00000</p></div>`;
+// A cédula como aparece no site: quem a emite e o número de cada profissão
+const cartaoDaCedula = (texto = 'Ordem dos Psicólogos Portugueses n.º 00000') =>
+  `<div class="cedula-cartao"><span class="lista__icone">${ICONE.certo}</span><p><small>Cédula profissional</small>${escapar(texto)}</p></div>`;
+
+// A capa da publicação de uma profissão: o símbolo, com o traço na cor dela, por cima do título
+const capaDaProfissao = ({ profissao, etiqueta, titulo, sub = 'Abrimos em breve.', tamanho = 124 }) =>
+  capa({ etiqueta, titulo, sub, tamanho, antes: `<div class="capa__simbolo">${simbolo({ anel: '#FAF7F2', traco: COR_DA_PROFISSAO[profissao], altura: 132 })}</div>` });
 
 // IRS Jovem: a parte isenta em cada um dos 10 anos
 function graficoIrsJovem() {
@@ -256,12 +264,12 @@ const PUBLICACOES = [
   {
     pasta: '1-abrimos-em-breve',
     slides: [
-      () => capa({ etiqueta: 'Sites para psicólogos', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132, foto: 'sala-de-consulta', foco: 'center 62%' }),
+      () => capa({ etiqueta: 'Sites para profissionais de saúde', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132, foto: 'sala-de-consulta', foco: 'center 62%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
-          titulo: 'Um site feito para *psicólogos*.',
-          texto: 'Pronto em 48 horas. Respondes a umas perguntas, e nós tratamos do resto.',
+          titulo: 'Um site feito para a *tua profissão*.',
+          texto: 'Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em 48 horas: respondes a umas perguntas, e nós tratamos do resto.',
           visual: janela({ captura: 'site-computador', largura: 900, x: 190, y: 660, endereco: 'inesexemplo.pt' }) + telemovel({ captura: 'site', largura: 290, x: 88, y: 800, z: 2 }),
         }),
       (n, t) =>
@@ -275,7 +283,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, fundo: 'linho', centrar: true,
           titulo: 'Feito para as regras da *profissão*.',
-          visual: lista(['Cédula e ERS à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem cookies', 'Domínio em teu nome'], { topo: 72 }),
+          visual: lista(['Cédula e ERS à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem testemunhos nem promessas', 'Domínio em teu nome'], { topo: 72 }),
         }),
       (n, t) =>
         final({
@@ -451,7 +459,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'Ser *encontrado*.',
-          texto: 'O perfil no Google Maps (se tiveres consultório), o diretório de psicólogos e a rede de colegas.',
+          texto: 'O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas.',
           visual: telemovelEmBaixo('diretorio', { y: 640 }),
         }),
       (n, t) =>
@@ -681,7 +689,7 @@ const PUBLICACOES = [
       (n, t) =>
         final({
           numero: n, total: t,
-          titulo: 'Sites para psicólogos, *sem complicações*.',
+          titulo: 'Sites para profissionais de saúde, *sem complicações*.',
           texto: 'Só pagas se aprovares o site. Abrimos em breve.',
         }),
     ],
@@ -696,7 +704,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'A *equipa*, com a cédula de cada um.',
-          texto: 'Cada psicólogo com a fotografia, o título, as áreas e a cédula, como a lei pede.',
+          texto: 'Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões.',
           visual: telemovelEmBaixo('clinica-equipa', { y: 680 }),
         }),
       (n, t) =>
@@ -720,12 +728,12 @@ const PUBLICACOES = [
   {
     pasta: '14-acesso-antecipado',
     slides: [
-      () => capa({ etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', sub: 'Procuramos 5 psicólogos para o piloto.', tamanho: 124, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
+      () => capa({ etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', sub: 'Procuramos 5 profissionais de saúde para o piloto.', tamanho: 124, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t, etiqueta: 'O piloto', centrar: true, tamanho: 112,
           titulo: 'Antes de abrirmos, *5 sites*.',
-          texto: 'Fazemos o site a 5 psicólogos, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.',
+          texto: 'Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.',
         }),
       (n, t) =>
         conteudo({
@@ -745,7 +753,111 @@ const PUBLICACOES = [
           titulo: 'Queres entrar? Comenta *PILOTO*.',
           texto: 'Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos.',
           pedido: 'Comenta PILOTO',
-          nota: 'Só para psicólogos com cédula da Ordem.',
+          nota: 'Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.',
+        }),
+    ],
+  },
+
+  // ---------- Uma publicação por profissão: o que o site faz pelas regras de cada uma (pesquisa/10) ----------
+  {
+    pasta: '15-nutricionistas',
+    slides: [
+      () => capaDaProfissao({ profissao: 'nutricao', etiqueta: 'Para nutricionistas', titulo: 'Um site com as regras da *nutrição*.' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'A tua cédula, *à vista*.',
+          texto: 'Com o «N» e o nome da Ordem, como pede o código. E só o que podes dizer: nada de «cura» nem de resultados garantidos.',
+          visual: cartaoDaCedula('Ordem dos Nutricionistas n.º 1234N'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'Consultório, online, ou os *dois*.',
+          visual: lista(['O acompanhamento por videochamada', 'A primeira avaliação, presencial', 'As vagas a mudar no telemóvel'], { topo: 64 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Quanto cobrar, com a *quota* da Ordem.',
+          texto: 'A calculadora grátis já conta com a Segurança Social, o IRS e a quota da Ordem dos Nutricionistas.',
+          visual: cartao({ captura: 'calculadora-reparticao', largura: 740, x: 170, y: 720 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Abrimos em *breve*.',
+          texto: 'Para nutricionistas, psicólogos, fisioterapeutas e terapeutas da fala. Entra na lista e sabe primeiro.',
+          pedido: 'Ligação na bio',
+        }),
+    ],
+  },
+  {
+    pasta: '16-fisioterapeutas',
+    slides: [
+      () => capaDaProfissao({ profissao: 'fisioterapia', etiqueta: 'Para fisioterapeutas', titulo: 'Um site com as regras da *fisioterapia*.' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: '«Fisioterapeuta», *sempre*.',
+          texto: 'O título por extenso e a cédula da Ordem à vista, como pede o código. Sem garantir resultados.',
+          visual: cartaoDaCedula('Ordem dos Fisioterapeutas n.º 1234'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'O espaço, *dentro das regras*.',
+          visual: lista(['A licença de funcionamento', 'O registo na ERS', 'O Livro de Reclamações', 'Os preços à vista'], { topo: 64 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Os papéis, com o contacto físico *explicado*.',
+          texto: 'O consentimento informado já vem com as regras do código da Ordem:',
+          tamanho: 88,
+          visual: lista(['O que vais fazer, explicado antes', 'O utente pode pedir para parar', 'Outras pessoas, só com o acordo dele'], { topo: 56 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Abrimos em *breve*.',
+          texto: 'Para fisioterapeutas, psicólogos, nutricionistas e terapeutas da fala. Entra na lista e sabe primeiro.',
+          pedido: 'Ligação na bio',
+        }),
+    ],
+  },
+  {
+    pasta: '17-terapeutas-da-fala',
+    slides: [
+      () => capaDaProfissao({ profissao: 'terapia-da-fala', etiqueta: 'Para terapeutas da fala', titulo: 'Um site com as regras da *terapia da fala*.', tamanho: 116 }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'A cédula da *ACSS*.',
+          texto: 'Sem Ordem, a cédula é emitida pela ACSS, e o site diz isso mesmo. Nunca «membro da Ordem».',
+          visual: cartaoDaCedula('C-012345678, emitida pela ACSS'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'Um site que *informa*.',
+          texto: 'O que fazes, para quem, onde e quanto custa. Sem elogios nem promessas.',
+          visual: lista(['Bebés, crianças, adultos e idosos', 'A fala, a linguagem, a voz e a deglutição', 'Sessões presenciais e online'], { topo: 56 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Os papéis, com a *família* por perto.',
+          texto: 'O consentimento informado já diz como trabalhas com as crianças:',
+          tamanho: 88,
+          visual: lista(['A família faz parte do trabalho', 'A escola e o médico, só com autorização', 'As gravações, só com consentimento escrito'], { topo: 56 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Abrimos em *breve*.',
+          texto: 'Para terapeutas da fala, psicólogos, nutricionistas e fisioterapeutas. Entra na lista e sabe primeiro.',
+          pedido: 'Ligação na bio',
         }),
     ],
   },
@@ -805,7 +917,7 @@ const STORIES = [
     ficheiro: '12-papeis-do-consultorio',
     html: story({
       fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Os papéis, já *preenchidos*.', tamanho: 112,
-      texto: 'Consentimento, contrato e aviso de privacidade, com os teus dados.',
+      texto: 'Consentimento, contrato e aviso de privacidade, com os teus dados e as regras da tua profissão.',
       visual: papeisNaStory(),
     }),
   },
@@ -814,7 +926,7 @@ const STORIES = [
     ficheiro: '14-diretorio',
     html: story({
       fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Os pacientes procuram por *cidade*.', tamanho: 112,
-      texto: 'No diretório de psicólogos, apareces com as tuas áreas e as tuas vagas.',
+      texto: 'No diretório da tua profissão, apareces com as tuas áreas e as tuas vagas.',
       visual: telemovelNaStory('diretorio', { y: 960, altura: 560, largura: 480 }),
     }),
   },
@@ -822,7 +934,7 @@ const STORIES = [
     ficheiro: '15-dica-cedula',
     html: story({
       fundo: 'linho', etiqueta: 'Dica rápida', titulo: 'Põe a tua *cédula* à vista.', tamanho: 116,
-      texto: 'No site, junto ao nome da Ordem. Quem procura ajuda quer saber que és mesmo psicólogo.',
+      texto: 'No site, junto ao nome da tua Ordem (ou da ACSS, na terapia da fala). Quem te procura quer saber que tens cédula.',
       visual: cartaoDaCedula(),
     }),
   },
@@ -902,7 +1014,7 @@ const STORIES = [
     ficheiro: '29-acesso-antecipado',
     html: story({
       fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 124, cheia: true,
-      texto: 'Procuramos 5 psicólogos para o piloto.',
+      texto: 'Procuramos 5 profissionais de saúde para o piloto.',
       visual:
         lista(['O site grátis, pronto em 48 horas', 'Até 30 dias depois do lançamento', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
         resposta('PILOTO', 'Responde a esta story com esta palavra'),
@@ -918,6 +1030,54 @@ const STORIES = [
         resposta('PILOTO', 'Responde aqui em baixo'),
     }),
   },
+  // As quatro profissões: uma sondagem, uma story por profissão e as regras que mudam de uma para outra
+  {
+    ficheiro: '31-que-profissao',
+    html: story({
+      fundo: 'papel', etiqueta: 'Sondagem', titulo: 'Para que *profissão* querias o site?', tamanho: 112,
+      texto: 'Fazemos sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala.',
+    }),
+  },
+  {
+    ficheiro: '32-nutricionistas',
+    html: story({
+      fundo: 'linho', etiqueta: 'Para nutricionistas', titulo: 'Um site com as regras da *nutrição*.', tamanho: 112,
+      texto: 'A cédula com o «N» à vista, as consultas online e os papéis do consultório.',
+      visual: cartaoDaCedula('Ordem dos Nutricionistas n.º 1234N'),
+    }),
+  },
+  {
+    ficheiro: '33-fisioterapeutas',
+    html: story({
+      fundo: 'linho', etiqueta: 'Para fisioterapeutas', titulo: 'Um site com as regras da *fisioterapia*.', tamanho: 112,
+      texto: '«Fisioterapeuta» por extenso, a cédula e a licença à vista, e os preços claros.',
+      visual: cartaoDaCedula('Ordem dos Fisioterapeutas n.º 1234'),
+    }),
+  },
+  {
+    ficheiro: '34-terapeutas-da-fala',
+    html: story({
+      fundo: 'linho', etiqueta: 'Para terapeutas da fala', titulo: 'Um site com as regras da *terapia da fala*.', tamanho: 104,
+      texto: 'A cédula da ACSS, sem «membro da Ordem», e um site que informa, sem elogios nem promessas.',
+      visual: cartaoDaCedula('C-012345678, emitida pela ACSS'),
+    }),
+  },
+  {
+    ficheiro: '35-quota-da-ordem',
+    html: story({
+      fundo: 'pinho', etiqueta: 'Ferramenta grátis', titulo: 'Quanto cobrar, com a *quota* da tua Ordem.', tamanho: 108,
+      texto: 'Escolhe a tua profissão: a calculadora diz o que entra nos custos.',
+      visual: telemovelNaStory('calculadora-resultado', { y: 900, altura: 620, largura: 480 }),
+    }),
+  },
+  {
+    ficheiro: '36-licenca',
+    html: story({
+      fundo: 'papel', etiqueta: 'Fisioterapia e terapia da fala', titulo: 'A licença do espaço, *no site*.', tamanho: 112,
+      texto: 'Com o registo na ERS e o Livro de Reclamações, como a lei pede.',
+      visual: lista(['Licença de funcionamento', 'Registo na ERS', 'Livro de Reclamações'], { topo: 56 }),
+    }),
+  },
 ];
 
 // A capa da página de Facebook (1640 × 856): o essencial fica na faixa do meio, que o Facebook mostra no computador e no telemóvel
@@ -925,7 +1085,7 @@ const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
   ${anelGrande({ x: 1240, y: -150, largura: 560 })}
   <div class="facebook__meio">
     ${logotipo({ escuro: true, largura: 500 })}
-    <p class="titulo facebook__frase">${realcar('Sites para psicólogos, prontos em *48 horas*.', { traco: false })}</p>
+    <p class="titulo facebook__frase">${realcar('Sites para profissionais de saúde, prontos em *48 horas*.', { traco: false })}</p>
     <p class="facebook__nota">Abrimos em breve · consultorioaberto.pt</p>
   </div>
 </div>`;
@@ -1047,6 +1207,7 @@ ul { list-style: none; }
 .topo { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
 .contador { font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: #4D5A54; font-variant-numeric: tabular-nums; }
 .simbolo { display: block; }
+.capa__simbolo { margin-bottom: 40px; }
 .etiqueta { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4D5A54; }
 .etiqueta::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #F2A65A; }
 .peca--pinho .etiqueta { color: rgba(250, 247, 242, 0.8); }
@@ -1127,7 +1288,8 @@ ul { list-style: none; }
 .cedula-cartao small { display: block; margin-bottom: 6px; font-size: 26px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4D5A54; }
 .facebook { padding: 0; align-items: center; justify-content: center; text-align: center; }
 .facebook__meio { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 36px; }
-.facebook__frase { font-size: 88px; }
+/* Em duas linhas, dentro da faixa do meio: no telemóvel, o Facebook corta os lados da capa */
+.facebook__frase { font-size: 88px; max-width: 1080px; line-height: 1.1; }
 .facebook__nota { font-size: 30px; font-weight: 600; color: rgba(250, 247, 242, 0.75); }
 .citacao { position: relative; z-index: 2; margin-top: 56px; padding: 44px 50px; border-radius: 32px; font-size: 42px; line-height: 1.42; }
 .citacao--antes { background: #ECEAE6; color: #4A4E59; }
