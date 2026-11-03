@@ -2,34 +2,22 @@
 // Corre no browser e no servidor: não pode importar módulos do Node.
 import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
+import { PROFISSAO_PREDEFINIDA, PROFISSOES, cedulaValida, comMaiuscula, daProfissao, profissaoValida } from './profissao';
 import { erroDoTelefone } from './telefone';
 
-export const TITULOS = ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'];
+// As listas de cada profissão (os títulos, os públicos, as áreas e as durações) estão em lib/profissao.js. Estas são as
+// da psicologia, para quem ainda não escolhe a profissão (o consentimento grátis, por exemplo).
+export const { titulos: TITULOS, paraQuem: PARA_QUEM, areas: AREAS, duracoes: DURACOES, titulosClinica: TITULOS_CLINICA } = PROFISSOES[PROFISSAO_PREDEFINIDA];
+export { cedulaValida };
+
+// As listas da profissão destas respostas
+export const listasDe = (r) => daProfissao(r?.profissao);
 
 export const ONDE = [
   { valor: 'consultorio', nome: 'No consultório' },
   { valor: 'online', nome: 'Online' },
   { valor: 'ambos', nome: 'Nos dois' },
 ];
-
-export const PARA_QUEM = ['Crianças', 'Adolescentes', 'Adultos', 'Casais', 'Famílias', 'Idosos'];
-
-export const AREAS = [
-  'Ansiedade',
-  'Depressão',
-  'Stress e burnout',
-  'Luto',
-  'Autoestima',
-  'Relações',
-  'Trauma',
-  'Sono',
-  'Parentalidade',
-  'Perturbações alimentares',
-  'Dificuldades de aprendizagem',
-  'Orientação vocacional',
-];
-
-export const DURACOES = ['45', '50', '60'];
 
 export const VAGAS = [
   { valor: 'sim', nome: 'Sim, aceito' },
@@ -48,11 +36,12 @@ export const PASSOS_CLINICA = ['nome', 'titulo', 'equipa', 'registo', 'onde', 'p
 export const PASSOS_OPCIONAIS = ['sobre', 'fotografia'];
 export const passosDe = (r) => (r?.tipo === 'clinica' ? PASSOS_CLINICA : PASSOS);
 
-export const TITULOS_CLINICA = ['Clínica de psicologia', 'Centro de psicologia', 'Consultório de psicologia'];
 // Uma clínica pode ter até 30 profissionais no site (o preço conta os que passam de 5: lib/fundadores.js)
 export const MAXIMO_EQUIPA = 30;
 
 export const RESPOSTAS_INICIAIS = {
+  // A profissão (lib/profissao.js). Numa clínica, é a principal: cada pessoa da equipa pode ter a sua
+  profissao: PROFISSAO_PREDEFINIDA,
   tipo: 'individual',
   nome: '',
   titulo: '',
@@ -78,9 +67,10 @@ export const RESPOSTAS_INICIAIS = {
   estilo: ESTILO_PREDEFINIDO,
   cor: '',
   letra: LETRA_PREDEFINIDA,
-  // Só nas clínicas: a equipa ({ nome, titulo, cedula }) e o registo da empresa
+  // Só nas clínicas: a equipa ({ nome, titulo, cedula, profissao }) e o registo da empresa
   equipa: [],
   entidade: '',
+  // A licença de funcionamento: das clínicas e, na fisioterapia e na terapia da fala, também de quem tem espaço próprio
   licenca: '',
 };
 
@@ -94,10 +84,6 @@ function erroDeLista(itens, minimo, maximo) {
   if (itens.some((item) => item.length > 40)) return 'Cada uma pode ter até 40 caracteres.';
   return '';
 }
-
-// A cédula da Ordem dos Psicólogos só tem algarismos, até 6 (o exemplo da Ordem é "Cédula Profissional 000000"), também
-// nos psicólogos júnior. Os espaços não contam. Outras ordens têm outros formatos: rever antes de abrir outra profissão.
-export const cedulaValida = (valor) => /^\d{1,6}$/.test(String(valor ?? '').replace(/\s+/g, ''));
 
 // O erro de um campo só, ou '' se estiver bem: os passos usam estas regras, e os formulários verificam-nas ao vivo,
 // enquanto se escreve (componentes/VerificarFormulario.js)
@@ -113,9 +99,12 @@ export function erroDoCampo(campo, r) {
       if (!titulo) return 'Escolhe ou escreve como te apresentas.';
       return titulo.length > 80 ? 'No máximo 80 caracteres.' : '';
     }
+    // Cada profissão tem o seu formato (lib/profissao.js)
     case 'cedula':
       if (!texto(r.cedula)) return 'Escreve o número da tua cédula.';
-      return cedulaValida(r.cedula) ? '' : 'A cédula da Ordem só tem algarismos (até 6), por exemplo 12345.';
+      return cedulaValida(r.cedula, r.profissao) ? '' : daProfissao(r.profissao).cedula.erro;
+    case 'licenca':
+      return texto(r.licenca).length > 40 ? 'A licença pode ter até 40 caracteres.' : '';
     case 'cidade':
       if (r.onde !== 'online' && !texto(r.cidade)) return 'Escreve a cidade do consultório.';
       return texto(r.cidade).length > 60 ? 'A cidade pode ter até 60 caracteres.' : '';
@@ -149,15 +138,17 @@ export function erroDoPasso(passo, r) {
   switch (passo) {
     case 'nome':
       return erroDoCampo('nome', r);
+    // Numa clínica, cada pessoa da equipa pode ser de outra profissão: a cédula segue o formato da sua
     case 'equipa': {
       const equipa = Array.isArray(r.equipa) ? r.equipa : [];
-      if (!equipa.length) return 'Junta pelo menos um psicólogo da equipa.';
+      if (!equipa.length) return 'Junta pelo menos um profissional da equipa.';
       if (equipa.length > MAXIMO_EQUIPA) return `No máximo ${MAXIMO_EQUIPA} profissionais.`;
       for (const [i, membro] of equipa.entries()) {
-        const quem = `O psicólogo ${i + 1}`;
+        const profissao = profissaoValida(membro?.profissao) ? membro.profissao : r.profissao;
+        const quem = `O profissional ${i + 1}`;
         if (texto(membro?.nome).length < 2) return `${quem} precisa do nome.`;
         if (!texto(membro?.cedula)) return `${quem} precisa do número da cédula.`;
-        if (!cedulaValida(membro?.cedula)) return `A cédula do psicólogo ${i + 1} só tem algarismos (até 6).`;
+        if (!cedulaValida(membro?.cedula, profissao)) return `${quem}: ${daProfissao(profissao).cedula.erro.charAt(0).toLowerCase()}${daProfissao(profissao).cedula.erro.slice(1)}`;
         if (texto(membro?.nome).length > 80 || texto(membro?.titulo).length > 80 || texto(membro?.cedula).length > 20) return `${quem} tem um campo demasiado longo.`;
       }
       return '';
@@ -178,7 +169,7 @@ export function erroDoPasso(passo, r) {
     case 'titulo':
       return erroDoCampo('titulo', r);
     case 'cedula': {
-      const erro = erroDoCampo('cedula', r);
+      const erro = erroDoCampo('cedula', r) || erroDoCampo('licenca', r);
       if (erro) return erro;
       // O registo na ERS e o NIF podem ficar para depois, mas o site só se publica com eles
       if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
@@ -233,8 +224,10 @@ const juntar = (itens) => (itens.length < 2 ? (itens[0] ?? '') : `${itens.slice(
  */
 export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const clinica = r.tipo === 'clinica';
+  const profissao = profissaoValida(r.profissao) ? r.profissao : PROFISSAO_PREDEFINIDA;
+  const daSua = daProfissao(profissao);
   const nome = texto(r.nome) || (rascunho ? (clinica ? 'O nome da clínica' : 'O teu nome') : '');
-  const titulo = texto(r.titulo) || (rascunho ? (clinica ? 'Clínica de psicologia' : 'Psicóloga clínica') : '');
+  const titulo = texto(r.titulo) || (rascunho ? (clinica ? daSua.titulosClinica[0] : daSua.titulos[0]) : '');
   const onde = ONDE.some((opcao) => opcao.valor === r.onde) ? r.onde : rascunho ? 'ambos' : 'online';
   const presencial = onde !== 'online';
   const online = onde !== 'consultorio';
@@ -243,9 +236,9 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const emCidade = texto(r.cidade) || !rascunho ? `em ${cidade}` : 'na tua cidade';
   const paraQuem = lista(r.paraQuem);
   const escolhidas = lista(r.areas);
-  const areas = escolhidas.length || !rascunho ? escolhidas : ['Ansiedade', 'Stress e burnout', 'Autoestima'];
+  const areas = escolhidas.length || !rascunho ? escolhidas : daSua.areas.slice(0, 3);
 
-  const especialidade = /cl[ií]nic/i.test(titulo) ? 'Psicologia clínica' : 'Psicologia';
+  const especialidade = daSua.especialidade(titulo);
   const ondeCurto = presencial && online ? `${emCidade} e online` : presencial ? emCidade : 'online';
   const publico = paraQuem.length ? juntar(paraQuem.map(minusculas)) : '';
   const frase = publico ? `${especialidade} para ${publico}, ${ondeCurto}.` : `${especialidade} ${ondeCurto}.`;
@@ -263,17 +256,35 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const trabalho = clinica ? 'Trabalhamos' : 'Trabalho';
   const apresentacao = areas.length ? `${trabalho} sobretudo com ${juntar(areas.slice(0, 3).map(minusculas))}. ${fraseConsultas}` : fraseConsultas;
 
-  // A equipa de uma clínica: só quem tem nome. Na pré-visualização, sem ninguém ainda, aparece um exemplo.
+  // A equipa de uma clínica: só quem tem nome, cada um com a sua profissão (a da clínica, se não tiver outra). Na
+  // pré-visualização, sem ninguém ainda, aparece um exemplo.
   const equipaEscrita = (Array.isArray(r.equipa) ? r.equipa : [])
-    .map((membro) => ({ nome: texto(membro?.nome), titulo: texto(membro?.titulo), cedula: texto(membro?.cedula) }))
+    .map((membro) => ({
+      nome: texto(membro?.nome),
+      titulo: texto(membro?.titulo),
+      cedula: texto(membro?.cedula),
+      profissao: profissaoValida(membro?.profissao) ? membro.profissao : profissao,
+    }))
     .filter((membro) => membro.nome)
     .slice(0, MAXIMO_EQUIPA)
-    .map((membro, i) => ({ id: `m${i + 1}`, ...membro, titulo: membro.titulo || 'Psicólogo', areas: [], sobre: '', fotografia: '' }));
-  const equipa = equipaEscrita.length || !rascunho ? equipaEscrita : [{ id: 'm1', nome: 'O nome de um psicólogo', titulo: 'Psicólogo clínico', cedula: '00000', areas: [], sobre: '', fotografia: '' }];
+    .map((membro, i) => ({
+      id: `m${i + 1}`,
+      ...membro,
+      titulo: membro.titulo || comMaiuscula(daProfissao(membro.profissao).profissional.masculino),
+      areas: [],
+      sobre: '',
+      fotografia: '',
+    }));
+  const exemplo = { id: 'm1', nome: `O nome de um ${daSua.profissional.masculino}`, titulo: daSua.titulos[0], cedula: daSua.cedula.exemplo, profissao, areas: [], sobre: '', fotografia: '' };
+  const equipa = equipaEscrita.length || !rascunho ? equipaEscrita : [exemplo];
 
+  // "Uma equipa de 3 psicólogos" só se forem todos da mesma profissão; senão, "de 3 profissionais"
+  const umaProfissao = equipa.every((membro) => membro.profissao === profissao);
   const sobreEscrito = String(r.sobre ?? '').replace(/\r\n/g, '\n').split(/\n\s*\n/).map(texto).filter(Boolean);
   const sobreDeExemplo = clinica
-    ? `Somos uma equipa de ${equipa.length === 1 ? 'um psicólogo' : `${equipa.length} psicólogos`} e acompanhamos ${publico || 'pessoas'}, ${ondeCurto}.`
+    ? `Somos uma equipa de ${
+        equipa.length === 1 ? `um ${umaProfissao ? daSua.profissional.masculino : 'profissional'}` : `${equipa.length} ${umaProfissao ? daSua.profissional.plural : 'profissionais'}`
+      } e acompanhamos ${publico || 'pessoas'}, ${ondeCurto}.`
     : `Sou ${minusculas(titulo)} e acompanho ${publico || 'pessoas'}, ${ondeCurto}.`;
   const sobre = sobreEscrito.length ? sobreEscrito : [sobreDeExemplo];
 
@@ -287,13 +298,15 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   };
 
   return {
-    profissao: 'psicologia',
+    profissao,
     tipo: clinica ? 'clinica' : 'individual',
     nome,
     titulo,
     // Numa clínica, a cédula é de cada pessoa da equipa
-    cedula: clinica ? '' : texto(r.cedula) || (rascunho ? '00000' : ''),
+    cedula: clinica ? '' : texto(r.cedula) || (rascunho ? daSua.cedula.exemplo : ''),
     ...(clinica ? { equipa, entidade: texto(r.entidade), licenca: texto(r.licenca) } : {}),
+    // A licença de quem trabalha sozinho, na fisioterapia e na terapia da fala (Portaria 88/2024/1)
+    ...(!clinica && daSua.licenca && texto(r.licenca) ? { licenca: texto(r.licenca) } : {}),
     ...aspeto,
     ers: texto(r.ers),
     nif: String(r.nif ?? '').replace(/\s+/g, ''),
@@ -311,7 +324,7 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     vagasAtualizadoEm: rascunho ? '' : new Date().toISOString(),
     mapa: '',
     horario: [],
-    duracao: `${algarismos(r.duracao) || '50'} minutos`,
+    duracao: `${algarismos(r.duracao) || daSua.duracao} minutos`,
     preco: preco ? `${preco} €` : rascunho ? 'preço a definir' : '',
     desmarcacao: '',
     paraQuem,

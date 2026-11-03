@@ -366,9 +366,11 @@ function valoresDoSite(cliente, ligacoes) {
 
   // A identificação que a lei pede num site de saúde: a ordem que emite a cédula e as regras da profissão (Decreto-Lei
   // n.º 7/2004, artigo 10.º), o registo na ERS e o NIF (Regulamento da ERS n.º 1058/2016). Ver pesquisa/06-revisao-juridica.md.
-  // (As outras profissões de profissoes.json ainda não têm o estatuto e o código: falta juntá-los antes de as usar.)
+  // Sem ordem (a terapia da fala), as regras são a lei que regula a profissão (codigoNome, em profissoes.json).
   // Numa clínica: a empresa (denominação e NIF), o registo na ERS e a licença, se houver; as cédulas estão na equipa.
-  const regras = profissao.codigo ? `Regras da profissão: ${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>.` : '';
+  const regras = profissao.codigo
+    ? `Regras da profissão: ${[profissao.estatuto && escapar(profissao.estatuto), `<a href="${escapar(profissao.codigo)}" rel="noopener">${escapar(profissao.codigoNome ?? 'Código Deontológico')}</a>`].filter(Boolean).join(' e ')}.`
+    : '';
   const identificacao = [
     clinica
       ? `${escapar(dados.entidade || dados.nome)}${dados.entidade && dados.entidade !== dados.nome ? ` (${escapar(dados.nome)})` : ''}, ${escapar(dados.titulo)}. Os psicólogos da equipa são membros da ${escapar(profissao.ordem)} (Portugal): a cédula de cada um está em «A equipa».`

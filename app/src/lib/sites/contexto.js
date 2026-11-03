@@ -169,9 +169,12 @@ export function contextoDoSite(cliente, ligacoes) {
     clinica && dados.licenca && { rotulo: 'Licença de funcionamento', valor: escapar(`N.º ${dados.licenca}`) },
     dados.nif && { rotulo: 'NIF', valor: escapar(dados.nif) },
     (dados.morada || dados.moradaProfissional) && { rotulo: 'Morada', valor: escapar(dados.morada || dados.moradaProfissional) },
+    // Sem ordem (a terapia da fala), as regras são a lei que regula a profissão (codigoNome, em profissoes.json)
     profissao.codigo && {
       rotulo: 'Regras da profissão',
-      valor: `${escapar(profissao.estatuto)} e <a href="${escapar(profissao.codigo)}" rel="noopener">Código Deontológico</a>`,
+      valor: [profissao.estatuto && escapar(profissao.estatuto), `<a href="${escapar(profissao.codigo)}" rel="noopener">${escapar(profissao.codigoNome ?? 'Código Deontológico')}</a>`]
+        .filter(Boolean)
+        .join(' e '),
     },
   ].filter(Boolean);
 

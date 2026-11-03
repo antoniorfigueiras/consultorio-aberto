@@ -6,7 +6,11 @@ import { gerador } from './aleatorio.js';
 
 // Palavras que não contam para as iniciais: as partículas dos nomes e, nas clínicas, as palavras genéricas
 const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'd', 'del', 'van', 'von']);
-const GENERICAS = new Set(['clinica', 'centro', 'consultorio', 'consultorios', 'gabinete', 'espaco', 'psicologia', 'psicologica', 'psicologico', 'instituto', 'casa', 'saude', 'mental', 'clinico']);
+const GENERICAS = new Set([
+  'clinica', 'centro', 'consultorio', 'consultorios', 'gabinete', 'espaco', 'instituto', 'casa', 'saude', 'clinico', 'unidade',
+  // As palavras das profissões (lib/profissao.js)
+  'psicologia', 'psicologica', 'psicologico', 'mental', 'nutricao', 'nutricional', 'dietetica', 'fisioterapia', 'reabilitacao', 'terapia', 'terapias', 'fala',
+]);
 
 const semAcentos = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '');
 

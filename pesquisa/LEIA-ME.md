@@ -17,7 +17,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 
 | Tema | Decisão |
 |---|---|
-| Negócio | Kit de arranque (sites) para psicólogos e, desde 29/10/2026, para clínicas de psicologia, com a equipa. Nutrição, fisioterapia e terapia da fala ficam escondidas por agora |
+| Negócio | Kit de arranque (sites) para psicólogos e, desde 29/10/2026, para clínicas de psicologia, com a equipa. Desde 3/11/2026, também nutrição, fisioterapia e terapia da fala, no lançamento (`10-outras-profissoes.md`); no marketing, mais presença para psicólogos e nutricionistas, sem deixar de fora as outras duas |
 | Nome | Consultório Aberto · consultorioaberto.pt |
 | Marca | Identidade 2, de 27/10/2026: verde-pinho, Instrument Serif e Sans, símbolo «o aberto» (ver `marca/LEIA-ME.md`). O nome fica; registar como marca mista |
 | Preço | 199€ de entrada (com o 1.º ano) + 119€ por ano. Preço de lançamento, para quem está na lista e pede o site nos 30 dias a seguir à abertura (prazo decidido a 30/10/2026, para haver pressa no lançamento): 149€ + 99€ por ano. Clínicas: 499€ + 249€ por ano, até 5 profissionais, mais 30€ por ano por cada um a mais (decidido a 29/10/2026, depois de comparar com agências, construtores de sites e o preço das consultas) |
@@ -43,6 +43,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `07-crescimento-e-numeros.md` | O primeiro ano em três cenários (pessimista, realista e excelente), as renovações do 2.º ano e o plano por fases, até à agenda (em vez da Doctoralia) e à empresa |
 | `08-redesenho-dos-sites.md` | O redesenho dos sites dos clientes (famílias de desenho, identidade gerada, 3 propostas): o que está feito e o que vem a seguir |
 | `09-por-no-ar.md` | Pôr no ar, passo a passo: comprar o domínio e o servidor, o DNS, a caixa de correio, o envio de emails, o servidor, os alertas, o Instagram e a página de Facebook |
+| `10-outras-profissoes.md` | Nutrição, fisioterapia e terapia da fala: o regulador, a cédula, as especialidades, as regras da publicidade, o registo na ERS e a licença, as consultas online e o mercado, com as fontes e o que muda no produto |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca |
 
 O código da aplicação fica na pasta `../app`.

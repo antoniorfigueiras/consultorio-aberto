@@ -6,6 +6,7 @@ import { quemConvida } from '@/lib/convites';
 import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
 import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/lancamento';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
+import { profissoesVisiveis } from '@/lib/modelo';
 import { notificarAdmin } from '@/lib/notificacoes';
 import { conviteDePilotoLivre } from '@/lib/piloto';
 
@@ -39,6 +40,8 @@ export async function POST(pedido) {
   if (!respostas || typeof respostas !== 'object' || Array.isArray(respostas)) return pedidoInvalido();
 
   const erros = errosDasRespostas(respostas);
+  // Só as profissões abertas recebem pedidos (as "oculta" de modelos/site/profissoes.json ainda não)
+  if (respostas.profissao && !Object.hasOwn(profissoesVisiveis(), String(respostas.profissao))) erros.profissao = 'Ainda não fazemos sites para esta profissão.';
   if (formulario.get('consentimento') !== 'sim') erros.enviar = 'Para continuar, confirma que leste os termos do serviço e o aviso de privacidade.';
 
   const ficheiro = formulario.get('fotografia');

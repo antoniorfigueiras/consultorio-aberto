@@ -2,6 +2,7 @@
   "psicologia": {
     "nome": "Psicologia",
     "ordem": "Ordem dos Psicólogos Portugueses",
+    "regulador": "ordem",
     "estatuto": "Estatuto da Ordem (Lei n.º 57/2008, na versão atual)",
     "codigo": "https://www.ordemdospsicologos.pt/pt/cod_deontologico",
     "conservacao": "durante 5 anos depois do fim do acompanhamento, como pede o Código Deontológico da Ordem, e depois destruídos de forma segura",
@@ -40,27 +41,117 @@
     "oculta": true,
     "nome": "Nutrição",
     "ordem": "Ordem dos Nutricionistas",
+    "regulador": "ordem",
+    "estatuto": "Estatuto da Ordem (Lei n.º 51/2010, na versão atual)",
+    "codigo": "https://www.ordemdosnutricionistas.pt/ver.php?cod=0A0O",
+    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Nutricionista",
     "cor": "#557229",
     "corClara": "#E7EEDC",
-    "corTexto": "#3F5520"
+    "corTexto": "#3F5520",
+    "perguntas": [
+      {
+        "pergunta": "Preciso de ter uma doença para marcar?",
+        "resposta": "Não. Pode marcar para melhorar a alimentação no dia a dia, numa fase da vida em que ela muda (a gravidez, o desporto, a idade) ou por indicação do médico. Na primeira consulta, definimos juntos os objetivos."
+      },
+      {
+        "pergunta": "Preciso de encaminhamento do médico?",
+        "resposta": "Não. Pode marcar diretamente. Se tiver análises recentes ou relatórios médicos, traga-os: ajudam a perceber o ponto de partida."
+      },
+      {
+        "pergunta": "Como é a primeira consulta?",
+        "resposta": "Falamos sobre a sua saúde, os seus hábitos e o que quer mudar, e fazemos a avaliação. A partir daí, preparamos um plano alimentar adaptado a si, que vamos ajustando nas consultas seguintes."
+      },
+      {
+        "pergunta": "As consultas online funcionam?",
+        "resposta": "Sim, sobretudo para o acompanhamento. A primeira avaliação é, de preferência, presencial; se não for possível, combinamos a melhor forma de a fazer. Pode sempre escolher uma consulta presencial."
+      },
+      {
+        "pergunta": "Quantas consultas vou precisar?",
+        "resposta": "Depende dos objetivos de cada pessoa. Combinamos o ritmo das consultas na primeira, e pode parar quando quiser."
+      },
+      {
+        "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
+        "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de nutrição, pode usá-la para pedir o reembolso."
+      }
+    ]
   },
   "fisioterapia": {
     "oculta": true,
     "nome": "Fisioterapia",
     "ordem": "Ordem dos Fisioterapeutas",
+    "regulador": "ordem",
+    "estatuto": "Estatuto da Ordem (Lei n.º 122/2019, na versão atual)",
+    "codigo": "https://ordemdosfisioterapeutas.pt/wp-content/uploads/2023/05/codigo-dre.pdf",
+    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Fisioterapeuta",
     "cor": "#2C6E9E",
     "corClara": "#E0ECF5",
-    "corTexto": "#20557C"
+    "corTexto": "#20557C",
+    "perguntas": [
+      {
+        "pergunta": "Preciso de prescrição médica?",
+        "resposta": "Pode marcar diretamente uma avaliação. Se tiver uma prescrição, exames ou relatórios, traga-os. Alguns seguros só reembolsam com prescrição médica: confirme com o seu."
+      },
+      {
+        "pergunta": "Como é a primeira sessão?",
+        "resposta": "Começa com uma avaliação: o que sente, desde quando e o que já fez, e alguns testes ao movimento. No fim, explico o que encontrei e combinamos o plano."
+      },
+      {
+        "pergunta": "Quantas sessões vou precisar?",
+        "resposta": "Depende do problema e de como evolui. Revemos o plano ao longo das sessões, e pode parar quando quiser."
+      },
+      {
+        "pergunta": "O que devo levar?",
+        "resposta": "Roupa confortável, que deixe mexer à vontade a zona a tratar, e os exames ou relatórios que tiver."
+      },
+      {
+        "pergunta": "Também há exercícios para fazer em casa?",
+        "resposta": "Muitas vezes, sim. Os exercícios combinam-se nas sessões, à medida do que pode fazer, e ajustam-se conforme for evoluindo."
+      },
+      {
+        "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
+        "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir fisioterapia, pode usá-la para pedir o reembolso."
+      }
+    ]
   },
   "terapia-da-fala": {
     "oculta": true,
     "nome": "Terapia da fala",
     "ordem": "ACSS",
+    "regulador": "acss",
+    "codigo": "https://www.dges.gov.pt/pt/content/decreto-lei-no-32099-de-11-de-agosto-tecnologias-da-saude",
+    "codigoNome": "Decreto-Lei n.º 320/99, de 11 de agosto (as profissões de diagnóstico e terapêutica)",
+    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Terapeuta da fala",
     "cor": "#B2456E",
     "corClara": "#F5E3EA",
-    "corTexto": "#8C3355"
+    "corTexto": "#8C3355",
+    "perguntas": [
+      {
+        "pergunta": "Com quem trabalha um terapeuta da fala?",
+        "resposta": "Com bebés, crianças, adultos e idosos com dificuldades na comunicação, na linguagem, na fala, na voz ou ao engolir."
+      },
+      {
+        "pergunta": "Preciso de encaminhamento?",
+        "resposta": "Não é obrigatório: pode marcar diretamente. Se tiver relatórios do médico, de outros terapeutas ou da escola, traga-os."
+      },
+      {
+        "pergunta": "Como é a primeira consulta?",
+        "resposta": "Começa com uma avaliação: conversamos sobre as dificuldades e observamos a comunicação. No fim, explico o que vi e combinamos os passos seguintes."
+      },
+      {
+        "pergunta": "A família pode assistir?",
+        "resposta": "Sim. Nas sessões com crianças, a família faz parte do trabalho, e combinamos como pode ajudar em casa."
+      },
+      {
+        "pergunta": "Quantas sessões vou precisar?",
+        "resposta": "Depende de cada caso. Revemos o plano ao longo do acompanhamento, e pode parar quando quiser."
+      },
+      {
+        "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
+        "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir terapia da fala, pode usá-la para pedir o reembolso."
+      }
+    ]
   }
 }
