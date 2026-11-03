@@ -60,7 +60,7 @@ export default async function Metas() {
               <strong>Lista de lançamento:</strong> {ETAPAS_DA_LISTA.map((etapa) => `${etapa.confirmados} confirmados até ${diaLongo(etapa.ate)}`).join(' · ')}.
             </li>
             <li>
-              <strong>Lançamento (3 a 9 de maio):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.
+              <strong>Lançamento (19 a 25 de abril):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.
             </li>
             <li>
               <strong>Depois:</strong> 3 a 4 clientes novos por mês (~{euros(833)}), até {numero(META.clientes)} clientes e {euros(META.faturacao)} em abril de 2028.

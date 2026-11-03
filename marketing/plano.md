@@ -69,7 +69,7 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 
 Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do dia) e **stories em 3 ou 4 dias por semana**. Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
-**As datas** (a 3/11/2026, o calendário todo passou 13 semanas para a frente, para os dias da semana ficarem iguais): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, para nas férias da Páscoa (que não contam para as 8 semanas: muitos psicólogos tiram uns dias e os grupos abrandam) e acaba com o lançamento na primeira semana de maio de 2027.
+**As datas** (mudadas a 3/11/2026): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, corre 8 semanas seguidas e acaba com o lançamento na terça, 20 de abril de 2027. Na Páscoa, os psicólogos não param como no Natal: na semana 4, a da Sexta-feira Santa (26 de março), publica-se na mesma e só se deixam os grupos para a semana seguinte.
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
@@ -77,12 +77,11 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 | 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) | Stories 28 (vídeo: escreve o teu nome), 1, 2 e 7 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
 | 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
 | 3 | 15 a 21 de março | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| Pausa da Páscoa | 22 de março a 4 de abril | Nenhuma | Uma ou duas (uma de boa Páscoa, por exemplo) | Responder às mensagens. Mais nada. |
-| 4 | 5 a 11 de abril | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
-| 5 | 12 a 18 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
-| 6 | 19 a 25 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | 26 de abril a 2 de maio | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
-| 8 | 3 a 9 de maio de 2027 | No dia (por exemplo, terça, 4 de maio): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
+| 4 | 22 a 28 de março (Páscoa) | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
+| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
+| 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 
 ## Mais ideias, para depois
 

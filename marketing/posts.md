@@ -8,9 +8,8 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 - **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
 - **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana.
-- **Pausa da Páscoa** (22 de março a 4 de abril): nenhuma.
-- **Semanas 4 a 6** (5 a 25 de abril): da 7 à 12, duas por semana.
-- **Semana do lançamento** (3 a 9 de maio): a 13, das clínicas.
+- **Semanas 4 a 6** (22 de março a 11 de abril): da 7 à 12, duas por semana.
+- **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
 
 ---
 

@@ -303,9 +303,9 @@ Até 26 de fevereiro de 2027: a publicidade no Instagram começa a 27 (as datas 
 
 ### Fase 2: o dia do lançamento
 
-Na última semana de abril de 2027, para lançar na primeira de maio.
+Na semana de 12 a 18 de abril de 2027, para lançar na terça, 20 de abril.
 
-- [ ] Abrir atividade no Portal das Finanças (é grátis), antes do primeiro pagamento: regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
+- [ ] Abrir atividade no Portal das Finanças (é grátis), antes de aceitares o primeiro pedido pago: a lei pede a declaração antes de começares a trabalhar, e não só antes de receberes (artigo 31.º do Código do IVA; a falta dá coima de 300 a 7.500 €, pelo artigo 117.º do RGIT). Regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
 - [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
@@ -320,7 +320,7 @@ Na última semana de abril de 2027, para lançar na primeira de maio.
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`. O consentimento informado e o contrato terapêutico já foram revistos a 2 de novembro de 2026, por serem os da ferramenta grátis (`pesquisa/06-revisao-juridica.md`); faltam o aviso de privacidade e o registo de tratamentos.
 
   O prazo para guardar os registos das consultas é de 5 anos depois do fim do acompanhamento: é o mínimo do Código Deontológico de 2024 (ponto 5.5).
-- [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-05-04"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).
+- [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-04-20"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
 - [ ] Uns 10 dias depois, no mesmo sítio: o "Lembrete", para quem recebeu o email e ainda não pediu o site. E uns 3 dias antes do fim do preço de lançamento: "Os últimos dias do preço de lançamento". Cada um vai uma vez a cada pessoa, e as ligações têm origens próprias (`lista-lembrete` e `lista-ultimos-dias`), para veres em `/painel/origens` quantos pedidos trouxe cada um.
 

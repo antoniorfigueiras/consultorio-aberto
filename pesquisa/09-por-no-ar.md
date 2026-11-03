@@ -10,7 +10,7 @@ prontas, **até sexta, 26 de fevereiro de 2027**. As primeiras publicações sae
 Os passos estão pela ordem certa: o domínio demora umas horas a "pegar", por isso vem primeiro. Os pormenores técnicos
 do servidor estão em `app/producao/LEIA-ME.md`; aqui fica o caminho todo e o que esse guia não diz.
 
-**O que fica para depois:** as Finanças, os preços e o email à lista fazem-se só no lançamento, a 4 de maio de 2027 (a fase 2 da secção "Antes de ir para produção", em `app/README.md`).
+**O que fica para depois:** as Finanças, os preços e o email à lista fazem-se só no lançamento, a 20 de abril de 2027 (a fase 2 da secção "Antes de ir para produção", em `app/README.md`).
 
 **Regras para todas as contas:**
 - **Usa sempre a conta do projeto,** `consultorioaberto.pt@gmail.com`. Nunca o teu email pessoal, nem nada da empresa onde trabalhas.
@@ -216,10 +216,10 @@ Mesmo assim:
   - mandar as mensagens de parceria, sempre a partir do @consultorioaberto.
 - **Cada ligação leva o seu `?de=`.** No painel, em "Lista de lançamento" e em "Origens", vês de onde vem cada inscrito.
 
-## 9. Depois: o lançamento, a 4 de maio de 2027
+## 9. Depois: o lançamento, a 20 de abril de 2027
 
 Está tudo na fase 2 de "Antes de ir para produção", em `app/README.md`:
-- abrir atividade nas Finanças, antes do primeiro pagamento;
+- abrir atividade nas Finanças, antes de aceitares o primeiro pedido pago (a lei pede-a antes de começares a trabalhar, e não só antes de receberes);
 - o registo no Livro de Reclamações Eletrónico;
 - confirmar os preços;
 - a revisão final dos textos legais, uma semana antes;

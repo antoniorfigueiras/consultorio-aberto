@@ -7,8 +7,8 @@ se confunde com nenhum outro. O desenho junta três camadas:
 - **o conteúdo dela.**
 
 Datas que mandam:
-- o Instagram começa a **27 de fevereiro de 2027** e mostra os sites de exemplo (a 3 de novembro, o calendário todo passou 13 semanas para a frente);
-- o lançamento é na **primeira semana de maio de 2027**.
+- o Instagram começa a **27 de fevereiro de 2027** e mostra os sites de exemplo (o calendário passou para a frente a 3 de novembro);
+- o lançamento é na **terça, 20 de abril de 2027**.
 
 ## Já está feito (2 de novembro)
 
@@ -123,7 +123,7 @@ Datas que mandam:
 
 As 3 famílias e os exemplos não se cortam.
 
-## Fase 2, até sexta, 16 de abril de 2027
+## Fase 2, até sexta, 2 de abril de 2027 (começa assim que a fase 1 acabar)
 
 - A revelação e a aprovação antes de pagar:
   - os estados proposta, alterações e aprovado;
@@ -140,7 +140,7 @@ As 3 famílias e os exemplos não se cortam.
 - A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade.
 - Nas clínicas, uma página por psicólogo e filtros.
 - Os artigos com aspeto de revista.
-- Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 9 de abril para a revisão final.
+- Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 25 de março para a revisão final.
 
 ## Decisões que são tuas
 
