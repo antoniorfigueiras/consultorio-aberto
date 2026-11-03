@@ -25,3 +25,6 @@ Por isso, as caras só aparecem nos psicólogos de exemplo (a equipa da clínica
 | `equipa-ana.jpg` | A equipa da clínica de exemplo (publicação 13) | [Smiling Young Woman Outdoor Portrait](https://www.pexels.com/photo/35555197/) | DΛVΞ GΛRCIΛ |
 | `equipa-bruno.jpg` | A equipa da clínica de exemplo (publicação 13) | [Portrait of a Man with Beautiful Smile](https://www.pexels.com/photo/6670986/) | Kampus Production |
 | `equipa-carla.jpg` | A equipa da clínica de exemplo (publicação 13) | [A Woman in Teal Scoop Neck Shirt Wearing Eyeglasses](https://www.pexels.com/photo/7799612/) | Kampus Production |
+| `fruta-e-legumes.jpg` | Stories 32 e 38a (nutrição) | [Fruta, legumes, pão e flores numa mesa de madeira](https://www.pexels.com/photo/1334131/) | Ella Olsson |
+| `sala-de-fisioterapia.jpg` | Stories 33, 36 e 39a (fisioterapia) | [Sala clara com uma marquesa azul](https://www.pexels.com/photo/7789603/) | Ivan Babydov |
+| `letras-de-brincar.jpg` | Stories 34 e 40a (terapia da fala) | [Letras coloridas de brincar](https://www.pexels.com/photo/7335412/) | MART PRODUCTION |

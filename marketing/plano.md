@@ -78,19 +78,19 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 
 ## Calendário de 8 semanas
 
-Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do dia) e **stories em 3 ou 4 dias por semana**. Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
+Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábado, ao fim do dia) e **stories em 4 ou 5 dias por semana**, com pelo menos um autocolante (quiz, sondagem ou emoji) em cada dia. Nem tudo é sobre a app: em cada semana há uma peça de factos ou do dia a dia do consultório (as publicações 18 e 19, os quizzes e as sondagens). Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
 **As datas** (mudadas a 3/11/2026): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, corre 8 semanas seguidas e acaba com o lançamento na terça, 20 de abril de 2027. Na Páscoa, os consultórios não param como no Natal: na semana 4, a da Sexta-feira Santa (26 de março), publica-se na mesma e só se deixam os grupos para a semana seguinte.
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
 | 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 31 (que profissão?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria: psicólogos e nutricionistas com seguidores, e uma associação de estudantes de cada profissão (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
-| 2 | 8 a 14 de março | Posts 4 (agenda cheia) e 15 (nutricionistas) | Stories 2, 3a e 3b, 32 (com o post 15) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos |
-| 3 | 15 a 21 de março | Posts 5 (Google Maps) e 16 (fisioterapeutas) | Stories 4, 5, 33 (com o post 16) e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria, das quatro profissões |
-| 4 | 22 a 28 de março (Páscoa) | Posts 7 (plataformas) e 17 (terapeutas da fala) | Stories 8, 34 (com o post 17), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, de onde e de que profissão. As opiniões do piloto, até ao fim do mês |
-| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 1, 36 (a licença), 10 e 18 | As primeiras stories das parcerias. Os grupos de Facebook das profissões que ainda não trouxeram inscritos |
-| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
+| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 31 (que profissão?), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria: psicólogos e nutricionistas com seguidores, e uma associação de estudantes de cada profissão (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
+| 2 | 8 a 14 de março | Posts 4 (agenda cheia), 15 (nutricionistas) e 18 (sabias que?) | Stories 2, 3a e 3b, 32 (com o post 15), 37a e 37b (quiz) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos |
+| 3 | 15 a 21 de março | Posts 5 (Google Maps) e 16 (fisioterapeutas) | Stories 4, 5, 33 (com o post 16), 39a e 39b (quiz) e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria, das quatro profissões |
+| 4 | 22 a 28 de março (Páscoa) | Posts 7 (plataformas), 17 (terapeutas da fala) e 19 (só quem tem consultório) | Stories 8, 34 (com o post 17), 40a e 40b (quiz), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, de onde e de que profissão. As opiniões do piloto, até ao fim do mês |
+| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 1, 38a e 38b (quiz), 36 (a licença), 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Os grupos de Facebook das profissões que ainda não trouxeram inscritos |
+| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 43 (consultório ou online?), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) e o post 8 (a primeira página) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
 | 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
 

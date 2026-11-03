@@ -8,23 +8,26 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 | Semana | Stories |
 |---|---|
-| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 31 (que profissão?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
-| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 35 (a quota da tua Ordem) |
-| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 12 (os papéis) |
-| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 14 (diretório), 15 (dica da cédula) |
-| 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 36 (a licença), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
-| 6 (5 a 11 de abril) | 19 (passa à frente), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
+| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 31 (que profissão?), 41 (qual é a tua cor?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
+| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 37a e 37b (quiz dos psicólogos), 35 (a quota da tua Ordem) |
+| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 39a e 39b (quiz dos fisioterapeutas), 12 (os papéis) |
+| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 40a e 40b (quiz da terapia da fala), 14 (diretório), 15 (dica da cédula) |
+| 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 38a e 38b (quiz dos nutricionistas), 36 (a licença), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
+| 6 (5 a 11 de abril) | 19 (passa à frente), 43 (consultório ou online?), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
 | 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
 | 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
 
 Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16, 17 e 21) ficam para quando houver um dia livre.
 
-**As quatro profissões:** todas as semanas há pelo menos uma story que fala de fisioterapeutas e de terapeutas da fala (31, 35, 33, 34, 15, 36, 12). Os resultados da sondagem 31 dizem-te que profissões seguem a conta: se uma quase não aparecer, reforça os grupos e as parcerias dela (no [plano](plano.md)).
+**As quatro profissões:** todas as semanas há pelo menos uma story que fala de fisioterapeutas e de terapeutas da fala (31, 35, 33, 34, 15, 36, 12).
+
+**O que traz interações:** as stories com autocolante (quiz, sondagem, deslizar com emoji, caixa de perguntas) pedem um só toque, e o Instagram mostra mais as contas com quem as pessoas interagem. Os quizzes vêm aos pares: a pergunta (com o autocolante de quiz, a resposta certa marcada) e, logo a seguir, a resposta, na cor da profissão. As stories de uma só profissão são nas cores dela. Os resultados da sondagem 31 dizem-te que profissões seguem a conta: se uma quase não aparecer, reforça os grupos e as parcerias dela (no [plano](plano.md)).
 
 **Destaques do perfil:**
 
 - **"O que inclui":** 28, 4, 5, 8, 11, 12, 14, 17, 20, 21 e 26.
 - **"Profissões":** 32, 33, 34 e 36.
+- **"Sabias que?":** os quizzes 37 a 40, com as respostas.
 - **"Lista":** 6, 19 e 22.
 - **"Perguntas":** as respostas às caixas de perguntas.
 
@@ -207,18 +210,18 @@ Duas stories seguidas.
 
 ## 32. Para nutricionistas (semana 2, no dia do post 15)
 
-- **Imagem:** `32-nutricionistas.png`: "Um site com as regras da nutrição." A cédula com o «N» à vista, as consultas online e os papéis do consultório.
-- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 15 nas stories.
+- **Imagem:** `32-nutricionistas.png`, no verde da nutrição: "Nutricionista? Isto é para ti." A fotografia da fruta e dos legumes num arco, e as pílulas "A cédula com o «N»", "Consultas online" e "Pronto em 48 horas".
+- **Autocolante:** sondagem, "És nutricionista?", com "Sou!" e "Conheço um 👀" (quem conhece um, partilha). Logo a seguir, partilha o post 15 nas stories, com a ligação "Entra na lista".
 
 ## 33. Para fisioterapeutas (semana 3, no dia do post 16)
 
-- **Imagem:** `33-fisioterapeutas.png`: "Um site com as regras da fisioterapia." «Fisioterapeuta» por extenso, a cédula e a licença à vista, e os preços claros.
-- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 16 nas stories.
+- **Imagem:** `33-fisioterapeutas.png`, no azul da fisioterapia: "Fisioterapeuta? Isto é para ti." A sala com a marquesa num arco, e as pílulas "A cédula da Ordem", "A licença à vista" e "Pronto em 48 horas".
+- **Autocolante:** sondagem, "És fisioterapeuta?", com "Sou!" e "Conheço um 👀". Logo a seguir, partilha o post 16 nas stories, com a ligação "Entra na lista".
 
 ## 34. Para terapeutas da fala (semana 4, no dia do post 17)
 
-- **Imagem:** `34-terapeutas-da-fala.png`: "Um site com as regras da terapia da fala." A cédula da ACSS, sem «membro da Ordem», e um site que informa, sem elogios nem promessas.
-- **Autocolante de ligação:** "Entra na lista". Logo a seguir, partilha o post 17 nas stories.
+- **Imagem:** `34-terapeutas-da-fala.png`, no framboesa da terapia da fala: "Terapeuta da fala? Isto é para ti." As letras de brincar num arco, e as pílulas "A cédula da ACSS", "Sem promessas" e "Pronto em 48 horas".
+- **Autocolante:** sondagem, "És terapeuta da fala?", com "Sou!" e "Conheço um 👀". Logo a seguir, partilha o post 17 nas stories, com a ligação "Entra na lista".
 
 ## 35. A quota da tua Ordem (semana 2)
 
@@ -227,5 +230,40 @@ Duas stories seguidas.
 
 ## 36. A licença (semana 5)
 
-- **Imagem:** `36-licenca.png`: "A licença do espaço, no site." Para a fisioterapia e a terapia da fala: com o registo na ERS e o Livro de Reclamações, como a lei pede.
+- **Imagem:** `36-licenca.png`: "A licença do espaço, no site." Para a fisioterapia e a terapia da fala: a sala num arco, e as pílulas "Licença", "Registo na ERS" e "Livro de Reclamações".
 - **Autocolante de ligação:** "Entra na lista".
+
+## 37a e 37b. Quiz: os psicólogos (semana 2)
+
+- **37a:** `37a-quiz-psicologos.png`, a sala com um véu lilás: "Quantos psicólogos começaram o estágio em 2025?" Autocolante de quiz: "800", "1530" (a certa) e "3000".
+- **37b**, logo a seguir: `37b-resposta-psicologos.png`, no lilás da psicologia: "1530". O número mais alto dos últimos cinco anos. Muitos vão abrir consultório em breve. (Fonte: Renascença.)
+
+## 38a e 38b. Quiz: os nutricionistas (semana 5)
+
+- **38a:** `38a-quiz-nutricionistas.png`, a fruta e os legumes com um véu verde: "Um nutricionista pode dizer que é especialista?" Autocolante de quiz: "Sim, sempre" e "Só com o título da Ordem" (a certa).
+- **38b:** `38b-resposta-nutricionistas.png`, no verde da nutrição: "Só com o título da Ordem." As três especialidades: Nutrição Clínica, Alimentação Coletiva e Saúde Pública.
+
+## 39a e 39b. Quiz: os fisioterapeutas (semana 3)
+
+- **39a:** `39a-quiz-fisioterapeutas.png`, a sala com um véu azul: "Quantos fisioterapeutas há em Portugal?" Autocolante de quiz: "5 mil", "14 mil" (a certa) e "30 mil".
+- **39b:** `39b-resposta-fisioterapeutas.png`, no azul da fisioterapia: "14 485". Com cédula, em setembro de 2025. Mais 42% do que em 2023.
+
+## 40a e 40b. Quiz: a terapia da fala (semana 4)
+
+- **40a:** `40a-quiz-terapeutas-da-fala.png`, as letras com um véu framboesa: "A terapia da fala tem Ordem?" Autocolante de quiz: "Tem" e "Não tem" (a certa).
+- **40b:** `40b-resposta-terapeutas-da-fala.png`, no framboesa: "Não tem." A cédula é emitida pelo Estado, através da ACSS, desde a lei de 1999. No site, nunca «membro da Ordem».
+
+## 41. Qual é a tua cor? (semana 1)
+
+- **Imagem:** `41-qual-e-a-tua-cor.png`: "Qual é a tua cor?" Os quatro símbolos, cada um com a cor da profissão.
+- **Autocolante:** sondagem, com "Lilás", "Verde", "Azul" e "Framboesa".
+
+## 42. Recibos verdes (semana 5)
+
+- **Imagem:** `42-recibos-verdes.png`, a calculadora e as notas: "Quanto adoras passar recibos verdes?"
+- **Autocolante:** o de deslizar, com o emoji 🫠. No dia seguinte, a story 35 (a calculadora) outra vez, para quem respondeu.
+
+## 43. Consultório ou online? (semana 6)
+
+- **Imagem:** `43-consultorio-ou-online.png`: a sala em cima, o portátil em baixo, e ao meio "Onde preferes dar consultas?"
+- **Autocolante:** sondagem, com "Consultório" e "Online" (ou "Os dois", se usares o quiz com três opções).

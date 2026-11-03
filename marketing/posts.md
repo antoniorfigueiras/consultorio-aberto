@@ -1,4 +1,4 @@
-# 17 publicações para o Instagram
+# 19 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -7,12 +7,16 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 - **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas); na 3, a 16 (fisioterapeutas).
-- **Semanas 4 a 6** (22 de março a 11 de abril): a 7 e a 17 (terapeutas da fala), e da 9 à 12, duas por semana.
+- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas) e a 18 (sabias que?); na 3, a 16 (fisioterapeutas).
+- **Semanas 4 a 6** (22 de março a 11 de abril): a 7, a 17 (terapeutas da fala) e a 19 (só quem tem consultório), e da 9 à 12, duas por semana.
 - **Semana 7** (12 a 18 de abril): o anúncio da data e a 8.
 - **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
 
 Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro profissões, e cada uma tem a sua (15 a 17).
+
+**As cores:** as publicações de uma só profissão (15 a 17, e os slides de cada profissão na 18) são nas cores dela: a capa na cor da profissão, os slides de dentro no tom claro dela, e o sublinhado, os ícones e o botão na cor dela. As outras são nas cores da marca. O traço do símbolo nunca desaparece: alperce em fundo de cor, a cor da profissão em fundo claro.
+
+**Nem tudo é sobre a app:** as publicações 18 e 19 são factos e o dia a dia de quem tem consultório. São as que mais se guardam e partilham; o pedido no fim é um comentário ou marcar um colega.
 
 ---
 
@@ -386,3 +390,47 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 > Abrimos em breve: entra na lista (ligação na bio).
 >
 > #terapiadafala #terapeutadafala #terapeutasdafala #terapiadafalaportugal #consultorio
+
+---
+
+## 18. Sabias que? "6 factos sobre as profissões de saúde em Portugal"
+
+**Imagens:** [posts/18-sabias-que/](posts/18-sabias-que/), 8 slides. Na semana 2. Cada facto nas cores da sua profissão, com o número em grande e a fonte em baixo (`pesquisa/10-outras-profissoes.md`).
+
+1. **Capa:** Sabias que? 6 factos sobre as *profissões de saúde* em Portugal. Guarda para ler com calma. (Os quatro símbolos, cada um com o traço na cor da profissão.)
+2. **Psicologia:** 1530 psicólogos começaram o *estágio* em 2025. O número mais alto dos últimos cinco anos. Fonte: Renascença, junho de 2026.
+3. **Fisioterapia:** +42% de *fisioterapeutas* em dois anos e meio. Eram 10 208 em fevereiro de 2023 e 14 485 em setembro de 2025. Fonte: Ordem dos Fisioterapeutas.
+4. **Nutrição:** 86 queixas, num ano, por uso do título de *nutricionista* sem cédula. Sobretudo nas redes sociais. Usar o título sem estar inscrito na Ordem é crime. Fonte: Ordem dos Nutricionistas, via DNoticias, maio de 2026.
+5. **Terapia da fala:** 1999, o ano da lei que regula a *terapia da fala*. Ainda não há Ordem: a cédula é emitida pelo Estado, através da ACSS. Fonte: Decreto-Lei n.º 320/99.
+6. **Fisioterapia:** 3 especialidades na *fisioterapia*, criadas em 2025. Ainda ninguém tem o título: por agora, nenhum fisioterapeuta pode dizer que é «especialista». Fonte: Regulamento n.º 491/2025.
+7. 0% de IVA nas consultas das *quatro* profissões. Psicologia, nutrição, fisioterapia e terapia da fala estão isentas. Fonte: Código do IVA, artigo 9.º.
+8. Qual destes *não sabias*? Diz-nos nos comentários. E envia a um colega que vai gostar de saber. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> 6 factos sobre as profissões de saúde em Portugal, com as fontes. Qual destes não sabias?
+>
+> Guarda para ler com calma, e envia a um colega psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala.
+>
+> #psicologia #nutricao #fisioterapia #terapiadafala #saude #sabiasque
+
+---
+
+## 19. "Coisas que só quem tem consultório percebe"
+
+**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 6 slides. Na semana 4. Leve, para comentar e marcar colegas; nunca sobre pacientes concretos.
+
+1. **Capa:** Coisas que só quem tem *consultório* percebe. Marca um colega. (Fotografia: café e caderno.)
+2. As mensagens às *23h47*. (A conversa: «Olá! Desculpe a hora. Tem vaga amanhã?», às 23:47; «Olá! Amanhã não, mas tenho quinta às 18h.», às 08:02.)
+3. O primeiro IRS a *recibos verdes*. A Segurança Social, o IRS, o IRS Jovem… e a pergunta de sempre. («Afinal, quanto é que fica para mim?»)
+4. Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
+5. Atualizar o *Instagram*, o Google, o site… E ainda dar consultas. Se tens vagas, quem te procura tem de as ver.
+6. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> Coisas que só quem tem consultório percebe. Qual é a tua? Conta-nos nos comentários, e marca um colega que também passa por isto.
+>
+> (A do IRS tem solução: a nossa calculadora grátis faz as contas por ti. Ligação na bio.)
+>
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio #recibosverdes

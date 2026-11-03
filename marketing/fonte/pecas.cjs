@@ -24,7 +24,24 @@ const simbolo = ({ anel = '#14352D', traco = '#F2A65A', altura = 46 } = {}) =>
   `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="${traco}" stroke-width="12" stroke-linecap="round"/></svg>`;
 
 // As cores de cada profissão, as mesmas dos sites e dos logótipos (app/modelos/site/profissoes.json)
-const COR_DA_PROFISSAO = Object.fromEntries(Object.entries(require('../../app/modelos/site/profissoes.json')).map(([chave, { cor }]) => [chave, cor]));
+const PROFISSOES = require('../../app/modelos/site/profissoes.json');
+
+/**
+ * Uma peça na paleta de uma profissão (as que são para uma só): o pinho passa à cor dela, com o texto branco (as cores
+ * das profissões têm pelo menos 4,5:1 com branco), o linho passa ao tom claro dela, e os destaques (o sublinhado, os
+ * ícones, o botão e, em fundo claro, o traço do símbolo) ficam na cor dela. Sem profissão, a peça fica como está.
+ */
+const naCorDa = (profissao, html) => {
+  // Sem profissão, ou já pintada, fica como está
+  if (!profissao || html.includes('peca--profissao')) return html;
+  const { cor, corClara, corTexto } = PROFISSOES[profissao];
+  let fundo = '';
+  const pintada = html.replace(/<div class="peca peca--(\w+)/, (_, antes) => {
+    fundo = { pinho: 'cor', linho: 'clara' }[antes] ?? antes;
+    return `<div style="--cor:${cor};--cor-clara:${corClara};--cor-texto:${corTexto}" class="peca peca--profissao peca--${fundo}`;
+  });
+  return fundo === 'cor' ? pintada : pintada.replaceAll('stroke="#F2A65A"', `stroke="${cor}"`);
+};
 
 // O símbolo em grande, como fundo, num só tom (o traço alperce, em grande, parece uma mancha)
 const anelGrande = ({ anel = '#1F4A3F', largura = 760, x = 360, y = 640 } = {}) =>
@@ -217,9 +234,57 @@ const cartoesNaStory = (y = 840) =>
 const cartaoDaCedula = (texto = 'Ordem dos Psicólogos Portugueses n.º 00000') =>
   `<div class="cedula-cartao"><span class="lista__icone">${ICONE.certo}</span><p><small>Cédula profissional</small>${escapar(texto)}</p></div>`;
 
-// A capa da publicação de uma profissão: o símbolo, com o traço na cor dela, por cima do título
+// A capa da publicação de uma profissão: o símbolo por cima do título (a publicação toda fica na cor dela: naCorDa)
 const capaDaProfissao = ({ profissao, etiqueta, titulo, sub = 'Abrimos em breve.', tamanho = 124 }) =>
-  capa({ etiqueta, titulo, sub, tamanho, antes: `<div class="capa__simbolo">${simbolo({ anel: '#FAF7F2', traco: COR_DA_PROFISSAO[profissao], altura: 132 })}</div>` });
+  capa({ etiqueta, titulo, sub, tamanho, antes: `<div class="capa__simbolo">${simbolo({ anel: '#FAF7F2', altura: 132 })}</div>` });
+
+// Pílulas: frases curtas, em fila (por baixo do arco, nas stories das profissões, ou soltas)
+const pilulas = (itens, { soltas = false } = {}) => `<ul class="pilulas${soltas ? ' pilulas--soltas' : ''}">${itens.map((item) => `<li>${textoHtml(item)}</li>`).join('')}</ul>`;
+
+// Uma fotografia dentro de um arco, a forma de uma porta (a da marca), com pílulas por baixo
+const arcoComFoto = ({ foto, foco = 'center', itens = [] }) => `<div class="arco"><div class="arco__foto">${fotografia(foto, foco)}</div>${itens.length ? pilulas(itens) : ''}</div>`;
+
+// As quatro profissões, cada uma com o seu símbolo (o traço na cor dela) e o nome, numa grelha de 2 × 2
+const quatroCores = () =>
+  `<div class="cores-grelha">${Object.values(PROFISSOES)
+    .map(({ nome, cor, corClara, corTexto }) => `<div class="cores-grelha__item" style="background:${corClara};color:${corTexto}">${simbolo({ traco: cor, altura: 96 })}<span>${escapar(nome)}</span></div>`)
+    .join('')}</div>`;
+
+// Uma conversa de mensagens: [texto, hora, eu]
+const conversa = (mensagens) =>
+  `<div class="conversa">${mensagens.map(([texto, hora, eu]) => `<p class="bolha${eu ? ' bolha--eu' : ''}">${textoHtml(texto)}<small>${escapar(hora)}</small></p>`).join('')}</div>`;
+
+// Um facto com um número grande, na paleta da profissão (sem profissão, no pinho ou no linho da marca)
+function facto({ numero, total, profissao = '', valor, titulo, texto = '', fonte, fundo = 'linho' }) {
+  return naCorDa(
+    profissao,
+    `<div class="peca peca--${fundo} facto">
+    <div class="topo">${contador(numero, total)}${simbolo(fundo === 'pinho' ? { anel: '#FAF7F2' } : {})}</div>
+    <div class="facto__corpo">
+      ${profissao ? `<span class="etiqueta">${escapar(PROFISSOES[profissao].nome)}</span>` : ''}
+      <p class="facto__valor">${escapar(valor)}</p>
+      <h2 class="titulo facto__titulo">${realcar(titulo, { traco: fundo !== 'pinho' })}</h2>
+      ${texto ? `<p class="texto facto__texto">${textoHtml(texto)}</p>` : ''}
+    </div>
+    <p class="facto__fonte">Fonte: ${textoHtml(fonte)}</p>
+    <svg class="facto__arco" viewBox="0 0 200 260" aria-hidden="true"><path d="M12 262V100a88 88 0 0 1 176 0v162" fill="none" stroke="currentColor" stroke-width="12"/></svg>
+  </div>`,
+  );
+}
+
+// A story de uma profissão: a cor dela, um título curto, a fotografia num arco e pílulas por baixo. O espaço entre as
+// pílulas e o endereço é para o autocolante (a ligação ou a sondagem).
+const storyDaProfissao = ({ profissao = '', etiqueta, titulo, foto, foco = 'center', itens = [], tamanho = 140 }) =>
+  naCorDa(
+    profissao,
+    `<div class="peca peca--pinho story story--arco">
+    ${anelGrande({ x: 560, y: -170, largura: 620 })}
+    <span class="etiqueta">${escapar(etiqueta)}</span>
+    <h1 class="titulo story__titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: false })}</h1>
+    ${arcoComFoto({ foto, foco, itens })}
+    <div class="story__marca">${simbolo({ anel: '#FAF7F2', altura: 40 })}<span>consultorioaberto.pt</span></div>
+  </div>`,
+  );
 
 // IRS Jovem: a parte isenta em cada um dos 10 anos
 function graficoIrsJovem() {
@@ -761,6 +826,7 @@ const PUBLICACOES = [
   // ---------- Uma publicação por profissão: o que o site faz pelas regras de cada uma (pesquisa/10) ----------
   {
     pasta: '15-nutricionistas',
+    profissao: 'nutricao',
     slides: [
       () => capaDaProfissao({ profissao: 'nutricao', etiqueta: 'Para nutricionistas', titulo: 'Um site com as regras da *nutrição*.' }),
       (n, t) =>
@@ -794,6 +860,7 @@ const PUBLICACOES = [
   },
   {
     pasta: '16-fisioterapeutas',
+    profissao: 'fisioterapia',
     slides: [
       () => capaDaProfissao({ profissao: 'fisioterapia', etiqueta: 'Para fisioterapeutas', titulo: 'Um site com as regras da *fisioterapia*.' }),
       (n, t) =>
@@ -828,6 +895,7 @@ const PUBLICACOES = [
   },
   {
     pasta: '17-terapeutas-da-fala',
+    profissao: 'terapia-da-fala',
     slides: [
       () => capaDaProfissao({ profissao: 'terapia-da-fala', etiqueta: 'Para terapeutas da fala', titulo: 'Um site com as regras da *terapia da fala*.', tamanho: 116 }),
       (n, t) =>
@@ -858,6 +926,68 @@ const PUBLICACOES = [
           titulo: 'Abrimos em *breve*.',
           texto: 'Para terapeutas da fala, psicólogos, nutricionistas e fisioterapeutas. Entra na lista e sabe primeiro.',
           pedido: 'Ligação na bio',
+        }),
+    ],
+  },
+
+  // ---------- Fora da app: factos, a marca e o dia a dia do consultório ----------
+  {
+    pasta: '18-sabias-que',
+    slides: [
+      () =>
+        capa({
+          etiqueta: 'Sabias que?', titulo: '6 factos sobre as *profissões de saúde* em Portugal.', sub: 'Guarda para ler com calma.', tamanho: 116,
+          antes: `<div class="capa__simbolos">${Object.values(PROFISSOES).map(({ cor }) => simbolo({ anel: '#FAF7F2', traco: cor, altura: 86 })).join('')}</div>`,
+        }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '1530', titulo: 'psicólogos começaram o *estágio* em 2025.', texto: 'O número mais alto dos últimos cinco anos.', fonte: 'Renascença, junho de 2026' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'fisioterapia', fundo: 'pinho', valor: '+42%', titulo: 'de *fisioterapeutas* em dois anos e meio.', texto: 'Eram 10 208 em fevereiro de 2023 e 14 485 em setembro de 2025.', fonte: 'Ordem dos Fisioterapeutas' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'nutricao', valor: '86', titulo: 'queixas, num ano, por uso do título de *nutricionista* sem cédula.', texto: 'Sobretudo nas redes sociais. Usar o título sem estar inscrito na Ordem é crime.', fonte: 'Ordem dos Nutricionistas, via DNoticias, maio de 2026' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'terapia-da-fala', fundo: 'pinho', valor: '1999', titulo: 'o ano da lei que regula a *terapia da fala*.', texto: 'Ainda não há Ordem: a cédula é emitida pelo Estado, através da ACSS.', fonte: 'Decreto-Lei n.º 320/99' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'fisioterapia', valor: '3', titulo: 'especialidades na *fisioterapia*, criadas em 2025.', texto: 'Ainda ninguém tem o título: por agora, nenhum fisioterapeuta pode dizer que é «especialista».', fonte: 'Regulamento n.º 491/2025' }),
+      (n, t) => facto({ numero: n, total: t, fundo: 'pinho', valor: '0%', titulo: 'de IVA nas consultas das *quatro* profissões.', texto: 'Psicologia, nutrição, fisioterapia e terapia da fala estão isentas.', fonte: 'Código do IVA, artigo 9.º' }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Qual destes *não sabias*?',
+          texto: 'Diz-nos nos comentários. E envia a um colega que vai gostar de saber.',
+        }),
+    ],
+  },
+  {
+    pasta: '19-so-quem-tem-consultorio',
+    slides: [
+      () => capa({ etiqueta: 'Só quem tem consultório', titulo: 'Coisas que só quem tem *consultório* percebe.', sub: 'Marca um colega.', tamanho: 120, foto: 'cafe-e-caderno', foco: 'center 40%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'As mensagens às *23h47*.',
+          visual: conversa([['Olá! Desculpe a hora. Tem vaga amanhã?', '23:47'], ['Olá! Amanhã não, mas tenho quinta às 18h.', '08:02', true]]),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'O primeiro IRS a *recibos verdes*.',
+          visual: conversa([['Afinal, quanto é que fica para mim?', 'Abril, todos os anos', true]]),
+          texto: 'A Segurança Social, o IRS, o IRS Jovem… e a pergunta de sempre.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Explicar outra vez que *sim*, passas fatura.',
+          visual: conversa([['Boa tarde! Passa fatura?', '14:10'], ['Sim, sempre, com o seu contribuinte 🙂', '14:12', true]]),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'Atualizar o *Instagram*, o Google, o site…',
+          texto: 'E ainda dar consultas. Se tens vagas, quem te procura tem de as ver.',
+          visual: lista(['Instagram', 'Google Maps', 'O site', 'O WhatsApp'], { topo: 56 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Qual é a tua? *Conta-nos*.',
+          texto: 'E marca um colega que também passa por isto.',
         }),
     ],
   },
@@ -1040,27 +1170,15 @@ const STORIES = [
   },
   {
     ficheiro: '32-nutricionistas',
-    html: story({
-      fundo: 'linho', etiqueta: 'Para nutricionistas', titulo: 'Um site com as regras da *nutrição*.', tamanho: 112,
-      texto: 'A cédula com o «N» à vista, as consultas online e os papéis do consultório.',
-      visual: cartaoDaCedula('Ordem dos Nutricionistas n.º 1234N'),
-    }),
+    html: storyDaProfissao({ profissao: 'nutricao', etiqueta: 'Para nutricionistas', titulo: 'Nutricionista? Isto é *para ti*.', foto: 'fruta-e-legumes', foco: 'center', itens: ['A cédula com o «N»', 'Consultas online', 'Pronto em 48 horas'] }),
   },
   {
     ficheiro: '33-fisioterapeutas',
-    html: story({
-      fundo: 'linho', etiqueta: 'Para fisioterapeutas', titulo: 'Um site com as regras da *fisioterapia*.', tamanho: 112,
-      texto: '«Fisioterapeuta» por extenso, a cédula e a licença à vista, e os preços claros.',
-      visual: cartaoDaCedula('Ordem dos Fisioterapeutas n.º 1234'),
-    }),
+    html: storyDaProfissao({ profissao: 'fisioterapia', etiqueta: 'Para fisioterapeutas', titulo: 'Fisioterapeuta? Isto é *para ti*.', foto: 'sala-de-fisioterapia', foco: '40% center', itens: ['A cédula da Ordem', 'A licença à vista', 'Pronto em 48 horas'] }),
   },
   {
     ficheiro: '34-terapeutas-da-fala',
-    html: story({
-      fundo: 'linho', etiqueta: 'Para terapeutas da fala', titulo: 'Um site com as regras da *terapia da fala*.', tamanho: 104,
-      texto: 'A cédula da ACSS, sem «membro da Ordem», e um site que informa, sem elogios nem promessas.',
-      visual: cartaoDaCedula('C-012345678, emitida pela ACSS'),
-    }),
+    html: storyDaProfissao({ profissao: 'terapia-da-fala', etiqueta: 'Para terapeutas da fala', titulo: 'Terapeuta da fala? Isto é *para ti*.', tamanho: 128, foto: 'letras-de-brincar', foco: 'center', itens: ['A cédula da ACSS', 'Sem promessas', 'Pronto em 48 horas'] }),
   },
   {
     ficheiro: '35-quota-da-ordem',
@@ -1072,13 +1190,45 @@ const STORIES = [
   },
   {
     ficheiro: '36-licenca',
-    html: story({
-      fundo: 'papel', etiqueta: 'Fisioterapia e terapia da fala', titulo: 'A licença do espaço, *no site*.', tamanho: 112,
-      texto: 'Com o registo na ERS e o Livro de Reclamações, como a lei pede.',
-      visual: lista(['Licença de funcionamento', 'Registo na ERS', 'Livro de Reclamações'], { topo: 56 }),
-    }),
+    html: storyDaProfissao({ etiqueta: 'Fisioterapia e terapia da fala', titulo: 'A licença do espaço, *no site*.', tamanho: 128, foto: 'sala-de-fisioterapia', foco: '40% center', itens: ['Licença', 'Registo na ERS', 'Livro de Reclamações'] }),
   },
 ];
+
+// Quiz e resposta, uma profissão de cada vez: a pergunta com a fotografia (o espaço do meio é para o autocolante de quiz)
+// e, na story seguinte, a resposta com o número grande, na cor da profissão
+STORIES.push(
+  { ficheiro: '37a-quiz-psicologos', html: naCorDa('psicologia', story({ etiqueta: 'Quiz', titulo: 'Quantos psicólogos começaram o *estágio* em 2025?', tamanho: 108, foto: 'sala-de-consulta', foco: 'center 62%' })) },
+  {
+    ficheiro: '37b-resposta-psicologos',
+    html: naCorDa('psicologia', story({ fundo: 'pinho', etiqueta: 'A resposta', titulo: '1530', tamanho: 300, texto: 'O número mais alto dos últimos cinco anos. Muitos vão abrir consultório em breve.', visual: pilulas(['Fonte: Renascença'], { soltas: true }) })),
+  },
+  { ficheiro: '38a-quiz-nutricionistas', html: naCorDa('nutricao', story({ etiqueta: 'Quiz', titulo: 'Um nutricionista pode dizer que é *especialista*?', tamanho: 108, foto: 'fruta-e-legumes', foco: '30% center' })) },
+  {
+    ficheiro: '38b-resposta-nutricionistas',
+    html: naCorDa('nutricao', story({ fundo: 'pinho', etiqueta: 'A resposta', titulo: 'Só com o *título* da Ordem.', tamanho: 132, texto: 'Há três especialidades, atribuídas pela Ordem dos Nutricionistas. Sem o título, o site não diz «especialista».', visual: pilulas(['Nutrição Clínica', 'Alimentação Coletiva', 'Saúde Pública'], { soltas: true }) })),
+  },
+  { ficheiro: '39a-quiz-fisioterapeutas', html: naCorDa('fisioterapia', story({ etiqueta: 'Quiz', titulo: 'Quantos fisioterapeutas há em *Portugal*?', tamanho: 112, foto: 'sala-de-fisioterapia', foco: '40% center' })) },
+  {
+    ficheiro: '39b-resposta-fisioterapeutas',
+    html: naCorDa('fisioterapia', story({ fundo: 'pinho', etiqueta: 'A resposta', titulo: '14 485', tamanho: 260, texto: 'Com cédula, em setembro de 2025. Mais 42% do que em 2023.', visual: pilulas(['Fonte: Ordem dos Fisioterapeutas'], { soltas: true }) })),
+  },
+  { ficheiro: '40a-quiz-terapeutas-da-fala', html: naCorDa('terapia-da-fala', story({ etiqueta: 'Quiz', titulo: 'A terapia da fala tem *Ordem*?', tamanho: 120, foto: 'letras-de-brincar', foco: 'center' })) },
+  {
+    ficheiro: '40b-resposta-terapeutas-da-fala',
+    html: naCorDa('terapia-da-fala', story({ fundo: 'pinho', etiqueta: 'A resposta', titulo: 'Não *tem*.', tamanho: 200, texto: 'A cédula é emitida pelo Estado, através da ACSS, desde a lei de 1999. No site, nunca «membro da Ordem».', visual: pilulas(['Decreto-Lei n.º 320/99'], { soltas: true }) })),
+  },
+  // A sondagem das cores (o autocolante tem até 4 opções) e o emoji dos recibos verdes
+  { ficheiro: '41-qual-e-a-tua-cor', html: story({ fundo: 'papel', etiqueta: 'Sondagem', titulo: 'Qual é a *tua* cor?', tamanho: 140, visual: quatroCores() }) },
+  { ficheiro: '42-recibos-verdes', html: story({ etiqueta: 'Diz-nos', titulo: 'Quanto *adoras* passar recibos verdes?', tamanho: 116, foto: 'calculadora-e-euros', foco: 'center 30%' }) },
+  {
+    ficheiro: '43-consultorio-ou-online',
+    html: `<div class="peca peca--pinho story story--dupla">
+    <div class="dupla__foto dupla__foto--cima">${fotografia('sala-de-consulta', 'center 62%')}<span class="dupla__rotulo">Consultório</span></div>
+    <div class="dupla__foto dupla__foto--baixo">${fotografia('portatil-em-casa', 'center 45%')}<span class="dupla__rotulo">Online</span></div>
+    <div class="dupla__meio"><span class="etiqueta">Isto ou aquilo</span><h1 class="titulo" style="font-size:110px">${realcar('Onde preferes *dar consultas*?', { traco: false })}</h1></div>
+  </div>`,
+  },
+);
 
 // A capa da página de Facebook (1640 × 856): o essencial fica na faixa do meio, que o Facebook mostra no computador e no telemóvel
 const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
@@ -1206,8 +1356,71 @@ ul { list-style: none; }
 
 .topo { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
 .contador { font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: #4D5A54; font-variant-numeric: tabular-nums; }
+.peca--pinho .contador { color: rgba(250, 247, 242, 0.8); }
 .simbolo { display: block; }
 .capa__simbolo { margin-bottom: 40px; }
+.capa__simbolos { display: flex; gap: 34px; margin-bottom: 56px; }
+
+/* As peças de uma profissão (naCorDa): a cor dela no lugar do pinho, o tom claro no lugar do linho, os destaques na cor dela */
+.peca--cor { background: var(--cor); color: #fff; }
+.peca--clara { background: var(--cor-clara); }
+.peca--cor .etiqueta, .peca--cor .contador { color: rgba(255, 255, 255, 0.88); }
+.peca--cor .etiqueta::before { background: #fff; }
+.peca--profissao:not(.peca--cor) .etiqueta::before { background: var(--cor); }
+.peca--cor .titulo em { color: var(--cor-clara); }
+.peca--cor .texto, .peca--cor .capa__sub { color: rgba(255, 255, 255, 0.9); }
+.peca--cor .anel path { stroke: rgba(255, 255, 255, 0.14); }
+.peca--cor .story__marca { color: rgba(255, 255, 255, 0.88); }
+.peca--profissao .sublinhado svg { color: var(--cor); }
+.peca--profissao .lista__icone { background: var(--cor-clara); color: var(--cor-texto); }
+.peca--clara .lista__icone { background: var(--cor); color: #fff; }
+.peca--profissao .botao { background: var(--cor-texto); }
+.peca--profissao .deslizar { background: #fff; color: var(--cor-texto); }
+.peca--cor .story__foto .veu { background: linear-gradient(to bottom, color-mix(in srgb, var(--cor) 96%, transparent) 0%, color-mix(in srgb, var(--cor) 86%, transparent) 30%, color-mix(in srgb, var(--cor) 30%, transparent) 58%, color-mix(in srgb, var(--cor) 20%, transparent) 78%, color-mix(in srgb, var(--cor) 60%, transparent) 100%); }
+
+/* Pílulas e o arco com a fotografia (stories das profissões) */
+.pilulas { position: absolute; left: 50%; bottom: -46px; z-index: 3; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 940px; margin: 0; padding: 0; list-style: none; }
+.pilulas li { padding: 20px 32px; border-radius: 999px; background: #fff; color: var(--cor-texto, #14352D); font-size: 34px; font-weight: 600; box-shadow: 0 18px 34px -20px rgba(0, 0, 0, 0.5); }
+.pilulas--soltas { position: relative; left: auto; bottom: auto; transform: none; justify-content: flex-start; width: auto; margin-top: 56px; }
+.arco { position: absolute; left: 170px; top: 800px; z-index: 1; width: 740px; height: 640px; }
+.arco__foto { position: absolute; inset: 0; overflow: hidden; border-radius: 370px 370px 44px 44px; box-shadow: 0 60px 100px -50px rgba(0, 0, 0, 0.55); }
+.story--arco .story__marca { top: 1640px; }
+
+/* As quatro cores (a sondagem da story 41) */
+.cores-grelha { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 64px; }
+.cores-grelha__item { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 44px; min-height: 290px; padding: 40px 42px; border-radius: 40px; }
+.cores-grelha__item span { font-size: 40px; font-weight: 600; }
+
+/* Uma conversa de mensagens */
+.conversa { position: relative; z-index: 2; display: grid; gap: 24px; margin-top: 70px; }
+.bolha { justify-self: start; max-width: 720px; margin: 0; padding: 30px 38px 22px; border-radius: 44px 44px 44px 12px; background: #fff; border: 1px solid #E5DFD4; font-size: 42px; line-height: 1.3; color: #14352D; box-shadow: 0 24px 40px -28px rgba(20, 53, 45, 0.35); }
+.bolha small { display: block; margin-top: 10px; font-size: 26px; color: #4D5A54; text-align: right; }
+.bolha--eu { justify-self: end; border-radius: 44px 44px 12px 44px; background: #DCE6D5; border-color: transparent; }
+
+/* Um facto: o número grande, a frase e a fonte, com um arco por trás */
+.facto__corpo { position: relative; z-index: 2; margin: auto 0; }
+.facto__valor { margin: 30px 0 18px; font-family: 'Instrument Serif', Georgia, serif; font-size: 290px; line-height: 0.9; letter-spacing: -0.03em; color: #14352D; }
+.peca--profissao .facto__valor { color: var(--cor-texto); }
+.peca--pinho .facto__valor { color: #F2A65A; }
+.peca--cor .facto__valor { color: #fff; }
+.facto__titulo { font-size: 82px; max-width: 880px; }
+.facto__texto { margin-top: 30px; max-width: 860px; }
+.facto__fonte { position: relative; z-index: 2; margin: 0; font-size: 26px; color: #4D5A54; }
+.peca--pinho .facto__fonte, .peca--cor .facto__fonte { color: rgba(255, 255, 255, 0.78); }
+.facto__arco { position: absolute; right: -50px; bottom: -40px; z-index: 0; width: 440px; color: var(--cor, #14352D); opacity: 0.16; }
+.peca--pinho .facto__arco, .peca--cor .facto__arco { color: #fff; opacity: 0.12; }
+
+/* Isto ou aquilo: duas fotografias, uma em cima e outra em baixo, com a pergunta ao meio */
+.story--dupla { padding: 0; }
+.dupla__foto { position: absolute; left: 0; right: 0; height: 960px; overflow: hidden; }
+.dupla__foto--cima { top: 0; }
+.dupla__foto--baixo { bottom: 0; }
+.dupla__rotulo { position: absolute; left: 88px; padding: 18px 34px; border-radius: 999px; background: #FAF7F2; color: #14352D; font-size: 40px; font-weight: 600; }
+.dupla__foto--cima .dupla__rotulo { top: 280px; }
+.dupla__foto--baixo .dupla__rotulo { bottom: 300px; }
+.dupla__meio { position: absolute; left: 60px; right: 60px; top: 50%; z-index: 2; transform: translateY(-50%); padding: 54px 60px; border-radius: 48px; background: #14352D; text-align: center; }
+.dupla__meio .etiqueta { justify-content: center; }
+.dupla__meio .titulo { margin-top: 22px; }
 .etiqueta { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4D5A54; }
 .etiqueta::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #F2A65A; }
 .peca--pinho .etiqueta { color: rgba(250, 247, 242, 0.8); }
@@ -1398,8 +1611,8 @@ html, body, .peca { width: ${largura}px; height: ${altura}px; }</style></head><b
 /** Todas as peças: { id, largura, altura, transparente, destino, html }. O destino das camadas dos vídeos é null. */
 function todasAsPecas() {
   const pecas = [];
-  for (const { pasta, slides } of PUBLICACOES) {
-    slides.forEach((slide, i) => pecas.push({ id: `${pasta}-${i + 1}`, ...POST, destino: `posts/${pasta}/${i + 1}.png`, html: slide(i + 1, slides.length) }));
+  for (const { pasta, slides, profissao } of PUBLICACOES) {
+    slides.forEach((slide, i) => pecas.push({ id: `${pasta}-${i + 1}`, ...POST, destino: `posts/${pasta}/${i + 1}.png`, html: naCorDa(profissao, slide(i + 1, slides.length)) }));
   }
   pecas.push({ id: 'capa-do-video', ...STORY, destino: 'posts/3-um-site-em-3-minutos/capa.png', html: CAPA_DO_VIDEO });
   pecas.push({ id: 'capa-facebook', largura: 1640, altura: 856, destino: 'imagens/capa-facebook.png', html: CAPA_FACEBOOK });
