@@ -50,7 +50,7 @@ export const linkDeMensagem = (config, mensagem) =>
     : `mailto:${config.email}?subject=${encodeURIComponent('Consultório Aberto')}&body=${encodeURIComponent(mensagem)}`;
 
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
-// As que se podem escolher: as "oculta" (nutrição, fisioterapia e terapia da fala) ficam escondidas até abrirmos para elas
+// As que se podem escolher: uma com "oculta": true fica escondida (desde 3 de novembro de 2026, as quatro estão abertas)
 export const profissoesVisiveis = () => Object.fromEntries(Object.entries(profissoes()).filter(([, profissao]) => !profissao.oculta));
 
 // ---------- As profissões de um site, para os dois desenhos (este e o de lib/sites) ----------
@@ -66,9 +66,14 @@ export function profissoesDoSite(dados) {
 // O selo de uma clínica: "Um psicólogo", "Equipa de 3 nutricionistas" ou, com várias profissões, "Equipa de 3 profissionais"
 export function seloDaEquipa(dados) {
   const quantos = (dados.equipa ?? []).length;
-  const chaves = profissoesDoSite(dados);
-  const nomes = chaves.length === 1 ? daProfissao(chaves[0]).profissional : { masculino: 'profissional', plural: 'profissionais' };
+  const nomes = nomesDaEquipa(dados);
   return quantos === 1 ? `Um ${nomes.masculino}` : `Equipa de ${quantos} ${nomes.plural}`;
+}
+
+// "psicólogo" e "psicólogos" numa equipa de uma profissão; "profissional" e "profissionais" numa de várias
+export function nomesDaEquipa(dados) {
+  const chaves = profissoesDoSite(dados);
+  return chaves.length === 1 ? daProfissao(chaves[0]).profissional : { masculino: 'profissional', plural: 'profissionais' };
 }
 
 // Quem emite as cédulas da equipa de uma clínica, numa frase: "Na equipa, os psicólogos são membros da Ordem dos
@@ -412,11 +417,12 @@ function valoresDoSite(cliente, ligacoes) {
     : '';
 
   const equipa = clinica ? dados.equipa ?? [] : [];
+  const { sessoes } = daProfissao(dados.profissao);
   const selos = [
     clinica ? seloDaEquipa(dados) : `Cédula profissional n.º ${dados.cedula}`,
-    online ? 'Consultas online' : null,
-    `Consultas de ${dados.duracao}`,
-    outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
+    online ? `${sessoes} online` : null,
+    `${sessoes} de ${dados.duracao}`,
+    outrasLinguas.length ? `${sessoes} em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
   ].filter(Boolean);
   const selosHtml = `<ul class="selos">${selos.map((selo) => `<li>${CERTO}${escapar(selo)}</li>`).join('')}</ul>`;
 
@@ -693,7 +699,7 @@ export function paginaTexto(cliente, slug, ligacoes) {
 }
 
 // Em pré-lançamento (preLancamento em config.json), está fechado tudo o que pressupõe o serviço aberto: o /comecar
-// (e os pedidos), o diretório de psicólogos e os botões que levavam lá. A página principal mostra a lista.
+// (e os pedidos), os diretórios de cada profissão e os botões que levavam lá. A página principal mostra a lista.
 // CONSULTORIO_PRE_LANCAMENTO (sim ou nao) sobrepõe-se ao config.json: serve para experimentar os dois modos.
 // Fica aqui, e não em lib/lancamento.js (que a reexporta), porque o cabeçalho das páginas abaixo também a usa.
 export function preLancamento() {

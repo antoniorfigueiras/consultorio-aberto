@@ -3,6 +3,7 @@ import Cabecalho from '@/componentes/Cabecalho';
 import CartaoColega from '@/componentes/CartaoColega';
 import { obterClientePorSlug } from '@/lib/bd';
 import { linkWhatsapp } from '@/lib/modelo';
+import { palavrasDoDiretorio } from '@/lib/diretorio';
 import { colegasComVagas } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,8 @@ export default async function ColegasComVagas({ params }) {
   const colegas = colegasComVagas(origem);
   const nome = origem.dados.nome;
   const primeiroNome = nome.split(/\s+/)[0];
+  // O diretório da profissão de quem enviou o paciente
+  const diretorio = palavrasDoDiretorio(origem.dados.profissao);
   const contacto = origem.dados.whatsapp || origem.dados.telefone;
 
   return (
@@ -53,7 +56,7 @@ export default async function ColegasComVagas({ params }) {
 
         <p className="nota-rede">
           A rede Consultório Aberto junta profissionais que se recomendam uns aos outros quando não têm vagas. Ninguém paga nem recebe por isso.{' '}
-          <a href="/psicologos">Ver todos os psicólogos</a>.
+          <a href={diretorio.caminho}>Ver todos os {diretorio.varios}</a>.
         </p>
       </main>
     </>

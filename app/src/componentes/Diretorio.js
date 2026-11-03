@@ -1,6 +1,5 @@
+import { palavrasDoDiretorio } from '@/lib/diretorio';
 import CartaoColega from './CartaoColega';
-
-const total = (n) => (n === 1 ? '1 psicólogo' : `${n} psicólogos`);
 
 // Um endereço do diretório com os filtros escolhidos (os vazios ficam de fora)
 const comFiltros = (destino, filtros) => {
@@ -8,12 +7,12 @@ const comFiltros = (destino, filtros) => {
   return pesquisa ? `${destino}?${pesquisa}` : destino;
 };
 
-function Lista({ titulo, psicologos }) {
+function Lista({ titulo, profissionais }) {
   return (
     <>
       <h2 className="diretorio__titulo">{titulo}</h2>
       <ul className="colegas">
-        {psicologos.map((cliente) => (
+        {profissionais.map((cliente) => (
           <CartaoColega key={cliente.id} cliente={cliente} de="diretorio" Titulo="h3" />
         ))}
       </ul>
@@ -22,28 +21,29 @@ function Lista({ titulo, psicologos }) {
 }
 
 /**
- * Filtros (onde, área e língua) e lista do diretório público.
+ * Filtros (onde, área e língua) e lista do diretório público de uma profissão.
  * atual: o filtro de onde ('' para todos, o slug da cidade ou 'online'). caminho: a página atual, para os outros filtros.
  * maisOnline: noutras cidades, mas com consultas online (só nas páginas de cada cidade).
  * linguas: as línguas além do português que alguém da lista fala; lingua: a escolhida.
  */
-export default function Diretorio({ psicologos, maisOnline = [], cidades, temOnline, areas, area, linguas = [], lingua = '', atual, caminho }) {
+export default function Diretorio({ profissao, profissionais, maisOnline = [], cidades, temOnline, areas, area, linguas = [], lingua = '', atual, caminho }) {
+  const p = palavrasDoDiretorio(profissao);
   const filtroOnde = (destino) => comFiltros(destino, { area, lingua });
   const filtrado = area ? `com a área «${area}» ` : lingua ? `com consultas em ${lingua.toLowerCase()} ` : '';
 
   return (
     <>
       <nav className="diretorio__filtro" aria-label="Onde">
-        <a className="ficha" href={filtroOnde('/psicologos')} aria-current={atual === '' ? 'page' : undefined}>
+        <a className="ficha" href={filtroOnde(p.caminho)} aria-current={atual === '' ? 'page' : undefined}>
           Todos
         </a>
         {cidades.map((cidade) => (
-          <a key={cidade.slug} className="ficha" href={filtroOnde(`/psicologos/${cidade.slug}`)} aria-current={atual === cidade.slug ? 'page' : undefined}>
+          <a key={cidade.slug} className="ficha" href={filtroOnde(`${p.caminho}/${cidade.slug}`)} aria-current={atual === cidade.slug ? 'page' : undefined}>
             {cidade.nome}
           </a>
         ))}
         {temOnline && (
-          <a className="ficha" href={filtroOnde('/psicologos/online')} aria-current={atual === 'online' ? 'page' : undefined}>
+          <a className="ficha" href={filtroOnde(`${p.caminho}/online`)} aria-current={atual === 'online' ? 'page' : undefined}>
             Online
           </a>
         )}
@@ -75,19 +75,19 @@ export default function Diretorio({ psicologos, maisOnline = [], cidades, temOnl
         </nav>
       )}
 
-      {psicologos.length ? (
-        <Lista titulo={total(psicologos.length)} psicologos={psicologos} />
+      {profissionais.length ? (
+        <Lista titulo={p.total(profissionais.length)} profissionais={profissionais} />
       ) : (
         <p className="grupo">
-          Ainda não há psicólogos {filtrado}aqui.{' '}
+          Ainda não há {p.varios} {filtrado}aqui.{' '}
           {area ? <a href={comFiltros(caminho, { lingua })}>Ver todas as áreas</a> : lingua && <a href={caminho}>Ver todas as línguas</a>}
         </p>
       )}
 
-      {maisOnline.length > 0 && <Lista titulo="Também dão consultas online" psicologos={maisOnline} />}
+      {maisOnline.length > 0 && <Lista titulo="Também dão consultas online" profissionais={maisOnline} />}
 
       <p className="nota-rede">
-        Ninguém paga para aparecer nem para subir na lista: quem tem vagas aparece primeiro. As vagas são atualizadas pelos próprios psicólogos.
+        Ninguém paga para aparecer nem para subir na lista: quem tem vagas aparece primeiro. As vagas são atualizadas pelos próprios {p.varios}.
       </p>
     </>
   );

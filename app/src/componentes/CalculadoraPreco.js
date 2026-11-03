@@ -411,7 +411,7 @@ function Chamada({ preLancamento, oferta, origem, colega, profissoes }) {
       {preLancamento ? (
         <>
           <p className="campo__ajuda">
-            O Consultório Aberto faz sites para psicólogos, prontos em 48 horas. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de
+            O Consultório Aberto faz sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de
             newsletters.
           </p>
           {oferta && (

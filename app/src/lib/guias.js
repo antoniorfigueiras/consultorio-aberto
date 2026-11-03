@@ -3,8 +3,8 @@ import { preLancamento } from './lancamento';
 import { dataPorExtenso, escapar, ler, paginaPrincipal } from './modelo';
 import { scriptOrigem } from './origens';
 
-// Os guias para psicólogos (/guias): textos para quem pesquisa no Google, com o que publicamos no Instagram.
-// A lista, os títulos e as descrições estão em modelos/guias/guias.json; o texto de cada guia, em modelos/guias/<endereço>.html.
+// Os guias para profissionais de saúde (/guias): textos para quem pesquisa no Google, com o que publicamos no Instagram.
+// A lista, os títulos, para quem é cada um e as descrições estão em modelos/guias/guias.json; o texto de cada guia, em modelos/guias/<endereço>.html.
 
 export const listaDeGuias = () => JSON.parse(ler('guias/guias.json'));
 export const guiaPorEndereco = (endereco) => listaDeGuias().find((guia) => guia.slug === endereco) ?? null;
@@ -30,14 +30,15 @@ export function paginaDoGuia(guia, { origem, de }) {
   const antesDeAbrir = preLancamento();
   return paginaPrincipal('guia', {
     titulo: guia.titulo,
+    para: guia.para,
     descricao: guia.descricao,
     canonico,
     atualizado: dataPorExtenso(`${guia.atualizado}T12:00:00Z`),
     corpo: comSeccoes(ler(`guias/${guia.slug}.html`)),
     chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 48 horas',
     chamadaTexto: antesDeAbrir
-      ? 'Sites para psicólogos, com as vagas sempre certas e feitos para as regras da profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'
-      : 'Sites para psicólogos, com as vagas sempre certas e feitos para as regras da profissão. Só pagas se aprovares o site.',
+      ? 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'
+      : 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Só pagas se aprovares o site.',
     chamadaLigacao: antesDeAbrir ? '/#lista' : '/comecar',
     chamadaBotao: antesDeAbrir ? 'Avisa-me no lançamento' : 'Vê o teu site em 3 minutos',
     outrosHtml: listaDeGuias()

@@ -20,7 +20,7 @@ const PERIODOS = [
 
 const numero = (valor) => new Intl.NumberFormat('pt-PT').format(valor);
 
-// De onde vêm os psicólogos: as visitas às páginas para psicólogos e os pedidos, por origem (lib/origens.js)
+// De onde vêm os profissionais: as visitas às páginas do Consultório Aberto e os pedidos, por origem (lib/origens.js)
 export default async function Origens({ searchParams }) {
   if (!(await eAdmin())) redirect('/painel/entrar');
   const { dias } = await searchParams;
@@ -37,7 +37,7 @@ export default async function Origens({ searchParams }) {
       <main className="contentor">
         <h1 className="titulo-pagina">De onde vêm os pedidos</h1>
         <p className="intro">
-          As visitas às páginas para psicólogos e os pedidos de site, por origem. Sem cookies: ficam só os totais de cada dia, e os pedidos guardam de onde vieram.
+          As visitas às páginas do Consultório Aberto e os pedidos de site, por origem. Sem cookies: ficam só os totais de cada dia, e os pedidos guardam de onde vieram.
         </p>
         <nav className="diretorio__filtro" aria-label="Período">
           {PERIODOS.map((opcao) => (

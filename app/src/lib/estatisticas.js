@@ -3,6 +3,7 @@ import { contarEstatistica, contarVisitaPrincipal, estatisticasDesde, obterClien
 import { PAGINAS_PRINCIPAIS, limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
+import { profissaoDoDiretorio } from './profissao';
 
 // Estatísticas dos sites: quantas visitas, quantos toques nos contactos e de onde vêm as visitas.
 // Só se guardam os totais de cada dia. Nada identifica quem visita: nem cookies, nem o IP.
@@ -47,7 +48,7 @@ export function origemDaVisita(de) {
   if (MARCADAS.has(de)) return de;
   const [dominio, caminho = ''] = String(de).toLowerCase().split('/');
   const nosso = urlPublico() ? new URL(urlPublico()).hostname : 'consultorioaberto.pt';
-  if (dominio === nosso || dominio === `www.${nosso}`) return caminho === 'psicologos' ? 'diretorio' : caminho === 'rede' ? 'rede' : 'outros';
+  if (dominio === nosso || dominio === `www.${nosso}`) return profissaoDoDiretorio(caminho) ? 'diretorio' : caminho === 'rede' ? 'rede' : 'outros';
   if (/(^|\.)google\.[a-z.]+$/.test(dominio)) return 'google';
   if (/(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(dominio)) return 'pesquisa';
   if (/(^|\.)instagram\.com$/.test(dominio)) return 'instagram';

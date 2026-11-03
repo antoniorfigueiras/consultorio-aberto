@@ -103,7 +103,7 @@ export const CAMPOS = {
       { valor: 'sim', nome: 'Aparece no diretório' },
       { valor: 'nao', nome: 'Não aparece' },
     ],
-    ajuda: 'A página /psicologos, onde os pacientes procuram por cidade e por área. Só aparecem sites publicados. O cliente também muda isto na app.',
+    ajuda: 'O diretório da profissão (/psicologos, /nutricionistas, /fisioterapeutas ou /terapeutas-da-fala), onde os pacientes procuram por cidade e por área. Só aparecem sites publicados. O cliente também muda isto na app.',
   },
   cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona e para o diretório.' },
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },

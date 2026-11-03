@@ -16,6 +16,7 @@ export const PROFISSOES = {
   psicologia: {
     nome: 'Psicologia',
     profissional: { feminino: 'psicóloga', masculino: 'psicólogo', plural: 'psicólogos' },
+    diretorio: 'psicologos',
     titulos: ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'],
     titulosClinica: ['Clínica de psicologia', 'Centro de psicologia', 'Consultório de psicologia'],
     // Os exemplos dos campos de escrever o título
@@ -39,6 +40,8 @@ export const PROFISSOES = {
     duracoes: ['45', '50', '60'],
     duracao: '50',
     servico: 'Consulta de psicologia',
+    // "Consultas de 50 minutos" no selo do site e no cartão do diretório
+    sessoes: 'Consultas',
     // O tipo no JSON-LD dos sites (schema.org): LocalBusiness, para o Google
     jsonLd: { tipo: 'ProfessionalService' },
     // A frase do topo do site: "Psicologia clínica para adultos, em Braga e online."
@@ -58,6 +61,7 @@ export const PROFISSOES = {
   nutricao: {
     nome: 'Nutrição',
     profissional: { feminino: 'nutricionista', masculino: 'nutricionista', plural: 'nutricionistas' },
+    diretorio: 'nutricionistas',
     // Os dietistas também estão na Ordem dos Nutricionistas, com a cédula em D
     titulos: ['Nutricionista', 'Dietista'],
     titulosClinica: ['Clínica de nutrição', 'Consultório de nutrição', 'Centro de nutrição'],
@@ -81,6 +85,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Consulta de nutrição',
+    sessoes: 'Consultas',
     jsonLd: { tipo: 'MedicalBusiness', especialidade: 'DietNutrition' },
     especialidade: () => 'Nutrição',
     cedula: {
@@ -97,6 +102,7 @@ export const PROFISSOES = {
   fisioterapia: {
     nome: 'Fisioterapia',
     profissional: { feminino: 'fisioterapeuta', masculino: 'fisioterapeuta', plural: 'fisioterapeutas' },
+    diretorio: 'fisioterapeutas',
     // O código pede sempre o termo "Fisioterapeuta" (Regulamento 457/2023, artigo 19.º)
     titulos: ['Fisioterapeuta'],
     // "Clínica" fica de fora: a Portaria 88/2024/1 pede às unidades de fisioterapia nomes que não enganem
@@ -123,6 +129,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Sessão de fisioterapia',
+    sessoes: 'Sessões',
     jsonLd: { tipo: 'Physiotherapy' },
     especialidade: () => 'Fisioterapia',
     cedula: {
@@ -141,6 +148,7 @@ export const PROFISSOES = {
   'terapia-da-fala': {
     nome: 'Terapia da fala',
     profissional: { feminino: 'terapeuta da fala', masculino: 'terapeuta da fala', plural: 'terapeutas da fala' },
+    diretorio: 'terapeutas-da-fala',
     titulos: ['Terapeuta da fala'],
     titulosClinica: ['Gabinete de terapia da fala', 'Centro de terapia da fala', 'Unidade de terapia da fala'],
     exemploTitulo: 'Terapeuta da fala',
@@ -163,6 +171,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Sessão de terapia da fala',
+    sessoes: 'Sessões',
     jsonLd: { tipo: 'MedicalBusiness', especialidade: 'SpeechPathology' },
     especialidade: () => 'Terapia da fala',
     cedula: {
@@ -181,6 +190,8 @@ export const PROFISSOES = {
 // Os dados de uma profissão; uma que não existe conta como a predefinida
 export const daProfissao = (chave) => PROFISSOES[chave] ?? PROFISSOES[PROFISSAO_PREDEFINIDA];
 export const profissaoValida = (chave) => Object.hasOwn(PROFISSOES, String(chave ?? ''));
+// A profissão de um diretório público (psicologos, nutricionistas, ...), ou undefined
+export const profissaoDoDiretorio = (slug) => Object.keys(PROFISSOES).find((chave) => PROFISSOES[chave].diretorio === slug);
 
 export const cedulaValida = (valor, profissao = PROFISSAO_PREDEFINIDA) => daProfissao(profissao).cedula.formato.test(String(valor ?? '').replace(/\s+/g, ''));
 

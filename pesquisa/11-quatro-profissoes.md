@@ -14,7 +14,7 @@ fisioterapeutas e terapeutas da fala.
 | T2 | Os dados de cada profissão: listas, cédula, especialidades (`app/src/lib/profissao.js`), estatuto, regras, conservação e perguntas (`profissoes.json`) | Feita a 3/11 |
 | T3 | O `/comecar` (o passo "A tua profissão"), a equipa multidisciplinar, a licença e a ERS, os textos do painel e da app, a lista e o piloto para as quatro | Feita a 3/11 |
 | T4 | Os sites, nos dois desenhos: crachás, ordem ou ACSS de cada pessoa da equipa, regras de cada profissão, serviço, licença no rodapé, caixa de crise só com psicologia, tipo para o Google; na fisioterapia, o lembrete do preçário à vista | Feita a 3/11 |
-| T5 | A página principal, a lista e os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) | Por fazer |
+| T5 | A página principal (as quatro na abertura, os números, as perguntas, o rodapé), a lista e os emails, os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) e o sitemap, os termos e a privacidade, os guias (o de quanto cobrar serve às quatro); "Sessões" na fisioterapia e na terapia da fala | Feita a 3/11 |
 | T6 | Os documentos para os pacientes de cada profissão | Até 25/3/2027 |
 | T7 | A calculadora para as quatro (a quota de cada ordem) | Por fazer |
 | T8 | O marketing: a mensagem, a bio, um post por profissão, os grupos e as parcerias | Por fazer |
@@ -43,6 +43,9 @@ fisioterapeutas e terapeutas da fala.
 
 - **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. O tom de cada profissão entra na biblioteca de textos (T9).
 - **O aviso de privacidade de uma clínica com várias profissões:** usa a conservação da profissão principal. Vê-se na T6.
+- **Uma clínica com várias profissões no diretório:** aparece só no da profissão principal.
+- **O consentimento grátis e os documentos:** a página principal diz que o consentimento e o contrato são, para já, só para psicólogos (T6).
+- **A calculadora:** o título e a ajuda do IVA ainda falam de psicologia (T7).
 
 ## O que falta perguntar (opcional)
 

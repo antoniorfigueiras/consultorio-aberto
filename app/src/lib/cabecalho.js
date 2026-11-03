@@ -1,4 +1,4 @@
-// O cabeçalho do Consultório Aberto, o mesmo em todas as páginas para psicólogos: a página principal, os guias e os
+// O cabeçalho do Consultório Aberto, o mesmo em todas as páginas para profissionais: a página principal, os guias e os
 // textos legais (modelos/principal, por paginaPrincipal em lib/modelo.js) e as ferramentas grátis do Next (a calculadora
 // e o consentimento, por componentes/CabecalhoDoSite.js). O estilo está em modelos/partilhado/cabecalho.css, e o menu
 // funciona com modelos/partilhado/cabecalho.js, que lhe junta as secções da página (os elementos com data-seccao).
@@ -9,7 +9,7 @@ const escapar = (texto) => String(texto).replace(/&/g, '&amp;').replace(/</g, '&
 // As ferramentas grátis, no menu de todas as páginas
 const FERRAMENTAS = [
   { chave: 'calculadora', ligacao: '/quanto-cobrar', nome: 'Quanto cobrar', descricao: 'A calculadora do preço da consulta' },
-  { chave: 'consentimento', ligacao: '/consentimento-informado', nome: 'Consentimento informado', descricao: 'Pronto a imprimir, com os teus dados' },
+  { chave: 'consentimento', ligacao: '/consentimento-informado', nome: 'Consentimento informado', descricao: 'Para psicólogos, pronto a imprimir' },
   { chave: 'guias', ligacao: '/guias', nome: 'Guias', descricao: 'Para quem abre consultório' },
 ];
 
@@ -57,7 +57,7 @@ export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
         <div class="topo__menu-conteudo">
           <ol class="topo__menu-seccoes" hidden></ol>
           <div class="topo__menu-lado">
-            <p class="topo__menu-titulo">Grátis para psicólogos</p>
+            <p class="topo__menu-titulo">Ferramentas grátis</p>
             <ul class="topo__menu-ferramentas">${ferramentas}</ul>
             <div class="topo__menu-acoes">
               <a class="topo__menu-acao topo__menu-acao--principal" href="${escapar(botaoDoMenu.ligacao)}">${escapar(botaoDoMenu.texto)}${SETA}</a>${voltar}

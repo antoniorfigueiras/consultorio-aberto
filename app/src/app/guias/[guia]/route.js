@@ -5,7 +5,7 @@ import { naoEncontrado, origemDoPedido } from '@/lib/vistas';
 
 export const dynamic = 'force-dynamic';
 
-// Um guia para psicólogos (lib/guias.js), por exemplo /guias/quanto-cobrar-por-consulta-de-psicologia
+// Um guia (lib/guias.js), por exemplo /guias/quanto-cobrar-por-consulta-de-psicologia
 export async function GET(pedido, { params }) {
   const guia = guiaPorEndereco((await params).guia);
   if (!guia) return naoEncontrado();

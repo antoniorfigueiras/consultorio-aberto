@@ -7,6 +7,7 @@ import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, diaPorExtenso, somarDias } from './disponibilidade';
 import { enviarEmail } from './email';
+import { diretorios } from './diretorio';
 import { configPrincipal, escapar, preLancamento, profissoes, profissoesVisiveis } from './modelo';
 
 // A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
@@ -218,7 +219,7 @@ function pilotoHtml(inscrito) {
 
 // O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
 const mensagemDoConvite = (ligacao) =>
-  `Conheces o Consultório Aberto? São sites para psicólogos, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
+  `Conheces o Consultório Aberto? São sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
 
 /**
  * A página de confirmação (o link do email), para quem está na lista: o lugar na fila e a ligação para convidar colegas,
@@ -237,7 +238,7 @@ export function mensagemDaFila(inscrito, origem) {
       : naFila.colegas === 1
         ? 'Já entrou 1 colega pela tua ligação.'
         : `Já entraram ${naFila.colegas} colegas pela tua ligação.`;
-  const assunto = 'Sites para psicólogos: o Consultório Aberto';
+  const assunto = 'Sites para profissionais de saúde: o Consultório Aberto';
   return `<p class="fila__lugar">Estás em <strong>${naFila.lugar}.º lugar</strong> na fila.</p>
     <p>No dia do lançamento, o email sai pela ordem da fila: quem está à frente pode começar primeiro. Em cada email há uma ligação para saíres da lista, se mudares de ideias.</p>
     <h2>Passa à frente</h2>
@@ -414,7 +415,7 @@ function precosDaPaginaPrincipal(antesDeAbrir) {
     };
   }
   return {
-    precoEtiqueta: 'Psicólogos',
+    precoEtiqueta: 'Um profissional',
     precoValor: config.preco,
     precoAnualTexto: `E depois ${config.anuidade} € por ano, o que dá ${porMes(config.anuidade)} € por mês.`,
     precoComparar: `${config.preco} €, com o primeiro ano`,
@@ -427,7 +428,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
   if (!preLancamento()) {
     return {
       ...precosDaPaginaPrincipal(false),
-      seloTexto: 'Sites para psicólogos, prontos em 48 horas',
+      seloTexto: 'Sites prontos em 48 horas',
       topoLigacao: '/comecar',
       topoBotao: 'Experimentar grátis',
       principalLigacao: '/comecar',
@@ -438,9 +439,13 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       chamadaTexto: 'Grátis para experimentar. Só pagas se aprovares o site.',
       chamadaLigacao: '/comecar',
       chamadaBotao: 'Vê o teu site em 3 minutos',
-      diretorioHtml: '<a href="/psicologos">diretório do Consultório Aberto</a>',
-      rodapePacientesHtml:
-        '<nav class="rodape__coluna" aria-label="Para pacientes">\n      <p>Para pacientes</p>\n      <a href="/psicologos">Encontrar um psicólogo</a>\n    </nav>',
+      // Um diretório por profissão (lib/diretorio.js)
+      diretorioHtml: `diretório da tua profissão (${diretorios()
+        .map(({ caminho, varios }) => `<a href="${caminho}">${varios}</a>`)
+        .join(', ')})`,
+      rodapePacientesHtml: `<nav class="rodape__coluna" aria-label="Para pacientes">\n      <p>Para pacientes</p>${diretorios()
+        .map(({ caminho, um }) => `\n      <a href="${caminho}">Encontrar um ${um}</a>`)
+        .join('')}\n    </nav>`,
       listaLancamentoHtml: '',
     };
   }
@@ -449,7 +454,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     .join('');
   return {
     ...precosDaPaginaPrincipal(true),
-    seloTexto: 'Abrimos em breve · Sites para psicólogos',
+    seloTexto: 'Abrimos em breve · Sites em 48 horas',
     topoLigacao: '#lista',
     topoBotao: 'Avisa-me',
     principalLigacao: '#lista',
@@ -461,7 +466,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     chamadaTexto: 'Inscreve-te na lista e avisamos-te no dia em que abrirmos.',
     chamadaLigacao: '#lista',
     chamadaBotao: 'Avisa-me no lançamento',
-    diretorioHtml: 'diretório do Consultório Aberto',
+    diretorioHtml: 'diretório da tua profissão',
     rodapePacientesHtml: '',
     listaLancamentoHtml: `<section class="seccao seccao--linho" id="lista" aria-labelledby="t-lista">
     <div class="contentor lista">

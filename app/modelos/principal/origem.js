@@ -1,4 +1,4 @@
-// Vai nas páginas do Consultório Aberto para psicólogos: a principal, a calculadora e o /comecar (lib/origens.js troca o null).
+// Vai nas páginas do Consultório Aberto para profissionais: a principal, a calculadora e o /comecar (lib/origens.js troca o null).
 // Conta a visita e de onde veio, sem cookies e sem nada que identifique quem visita.
 // As ligações para a calculadora, para o /comecar e de volta à página principal levam a origem (e o convite de um cliente
 // ou de um colega da lista), para o pedido ou a inscrição saberem de onde vieram: vão no próprio endereço, sem guardar

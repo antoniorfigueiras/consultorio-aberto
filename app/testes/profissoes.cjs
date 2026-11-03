@@ -153,6 +153,46 @@ executar(async () => {
     );
     base.fechar();
 
+    // ---------- Um diretório por profissão ----------
+    html = await texto('/fisioterapeutas');
+    verificar(
+      '/fisioterapeutas mostra a fisioterapeuta publicada, com sessões (não consultas) e o tipo dela para o Google',
+      html.includes('<h1 class="titulo-pagina">Encontrar um fisioterapeuta</h1>') && html.includes('Rita Fisio') && html.includes('Sessões de 50 minutos') && html.includes('"@type":"Physiotherapy"') && !html.includes('Clínica Equilíbrio'),
+    );
+    verificar(
+      'com as cidades dentro do diretório dela',
+      html.includes('href="/fisioterapeutas/braga"') && (await texto('/fisioterapeutas/braga')).includes('<h1 class="titulo-pagina">Fisioterapeutas em Braga</h1>') && (await obter('/psicologos/braga')).status === 200,
+    );
+    html = await texto('/psicologos');
+    verificar(
+      'o dos psicólogos não a mostra, e a clínica com duas profissões diz quantos profissionais tem',
+      !html.includes('Rita Fisio') && html.includes('Clínica Equilíbrio') && html.includes('Clínica com 2 profissionais'),
+    );
+    html = await texto('/terapeutas-da-fala');
+    verificar('/terapeutas-da-fala tem o terapeuta da fala', html.includes('Encontrar um terapeuta da fala') && html.includes('Rui Fala') && html.includes('1 terapeuta da fala'));
+    verificar('/nutricionistas existe mesmo sem ninguém publicado', (await texto('/nutricionistas')).includes('Ainda não há nutricionistas'));
+    const sitemap = await texto('/sitemap.xml');
+    verificar(
+      'o sitemap tem os diretórios com gente, e deixa de fora o que está vazio',
+      sitemap.includes('/fisioterapeutas</loc>') && sitemap.includes('/terapeutas-da-fala</loc>') && sitemap.includes('/psicologos</loc>') && !sitemap.includes('/nutricionistas'),
+    );
+
+    // ---------- A página principal e os guias, para as quatro ----------
+    html = await texto('/');
+    verificar(
+      'a página principal é para profissionais de saúde, com as quatro profissões logo na abertura',
+      html.includes('<title>Consultório Aberto · Sites para profissionais de saúde, prontos em 48 horas</title>') &&
+        html.includes('Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala.') &&
+        html.includes('Para que profissões é?') && !html.includes('só para psicólogos'),
+    );
+    verificar(
+      'e o rodapé leva aos quatro diretórios',
+      ['href="/psicologos">Encontrar um psicólogo', 'href="/nutricionistas">Encontrar um nutricionista', 'href="/fisioterapeutas">Encontrar um fisioterapeuta', 'href="/terapeutas-da-fala">Encontrar um terapeuta da fala'].every((ligacao) => html.includes(ligacao)),
+    );
+    html = await texto('/guias/quanto-cobrar-por-consulta-de-psicologia');
+    verificar('o guia de quanto cobrar serve às quatro', html.includes('Guia para profissionais de saúde') && html.includes('Nutrição, fisioterapia e terapia da fala') && html.includes('5013'));
+    verificar('o do Google Maps continua a ser para psicólogos', (await texto('/guias/google-maps-para-psicologos')).includes('Guia para psicólogos'));
+
     // ---------- A lista de lançamento aceita as quatro ----------
     r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'fisio@exemplo.test', profissao: 'fisioterapia', consentimento: true }) });
     verificar('a lista de lançamento aceita uma fisioterapeuta', r.status === 200, String(r.status));

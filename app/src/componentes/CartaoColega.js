@@ -1,5 +1,6 @@
 import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
-import { profissoes } from '@/lib/modelo';
+import { nomesDaEquipa, profissoes } from '@/lib/modelo';
+import { daProfissao } from '@/lib/profissao';
 import { ligacaoComOrigem, urlDoSite } from '@/lib/rede';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
@@ -12,12 +13,12 @@ const ondeAtende = (dados) => {
 
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 
-// Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e no diretório (/psicologos).
+// Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e nos diretórios (/psicologos, /nutricionistas, ...).
 // de: de que lista vem a visita (rede ou diretorio), para as estatísticas do site dele.
 export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
   const { dados } = cliente;
   const vagas = VAGAS[dados.vagas] ? dados.vagas : 'sim';
-  const consulta = [dados.duracao && `Consultas de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
+  const consulta = [dados.duracao && `${daProfissao(dados.profissao).sessoes} de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
   const linguas = outrasLinguas(dados);
   const [proximo] = vagas === 'nao' ? [] : horariosFuturos(dados.horariosLivres);
   // Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS
@@ -26,8 +27,9 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
   // Numa clínica, as cédulas são da equipa (estão no site dela): o cartão diz quantos são e o registo na ERS
   const clinica = dados.tipo === 'clinica';
   const quantos = dados.equipa?.length ?? 0;
+  const nomes = clinica ? nomesDaEquipa(dados) : null;
   const identificacao = [
-    clinica ? (quantos === 1 ? 'Clínica com 1 psicólogo' : `Clínica com ${quantos} psicólogos`) : `Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`,
+    clinica ? `Clínica com ${quantos} ${quantos === 1 ? nomes.masculino : nomes.plural}` : `Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`,
     dados.ers && `Registo na ERS n.º ${dados.ers}`,
   ]
     .filter(Boolean)

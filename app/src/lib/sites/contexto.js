@@ -143,11 +143,12 @@ export function contextoDoSite(cliente, ligacoes) {
     : [{ nome: clinica ? daProfissao(dados.profissao).servico : daProfissao(dados.profissao).servico.split(' ')[0], duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
+  const { sessoes } = daProfissao(dados.profissao);
   const selos = [
     clinica ? seloDaEquipa(dados) : `Cédula profissional n.º ${dados.cedula}`,
-    online ? 'Consultas online' : null,
-    `Consultas de ${dados.duracao}`,
-    outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
+    online ? `${sessoes} online` : null,
+    `${sessoes} de ${dados.duracao}`,
+    outrasLinguas.length ? `${sessoes} em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
   ].filter(Boolean);
 
   // ---------- Textos (artigos) e perguntas ----------
