@@ -1,0 +1,64 @@
+{
+  "imagens": "exemplo",
+  "dados": {
+    "profissao": "fisioterapia",
+    "nome": "Rita Exemplo",
+    "titulo": "Fisioterapeuta",
+    "cedula": "0000",
+    "ers": "E000000",
+    "licenca": "L-000/2024",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "atelier",
+      "semente": "rita-exemplo",
+      "matiz": 205,
+      "croma": 0.09,
+      "estrategia": "complementar",
+      "intensidade": "suave",
+      "variantes": { "inicio": "tipografico" }
+    },
+    "frase": "Fisioterapia para voltar a mexer-se com confiança, em Lisboa.",
+    "apresentacao": "Acompanho adultos e desportistas com dor nas costas, lesões e na recuperação depois de uma cirurgia. Sessões no consultório, em Arroios.",
+    "consultasOnde": "No consultório, em Lisboa (Arroios).",
+    "online": "nao",
+    "cidade": "Lisboa",
+    "vagas": "poucas",
+    "horario": ["Segunda a sexta, das 8h às 20h"],
+    "duracao": "45 minutos",
+    "preco": "40 €",
+    "servicos": [
+      { "nome": "Primeira sessão", "duracao": "60 minutos", "preco": "45 €", "nota": "Avaliação e plano: o que sente, desde quando, e alguns testes ao movimento" },
+      { "nome": "Sessão de fisioterapia", "duracao": "45 minutos", "preco": "40 €" },
+      { "nome": "Plano de exercícios para casa", "preco": "Incluído", "nota": "Revisto ao longo das sessões" }
+    ],
+    "formacao": ["Licenciatura em Fisioterapia", "Formação em terapia manual", "Membro efetivo da Ordem dos Fisioterapeutas"],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": ["Adultos", "Desportistas", "Idosos"],
+    "areas": ["Dor nas costas e no pescoço", "Lesões desportivas", "Recuperação depois de cirurgia", "Ombro, joelho e anca", "Postura e ergonomia"],
+    "comoTrabalho": [
+      "Cada plano começa por uma avaliação: o que sente, o que já fez e o que quer voltar a fazer. A partir daí, combinamos os objetivos e a frequência das sessões.",
+      "As sessões juntam técnicas manuais e exercício. Antes de cada técnica, explico o que vou fazer, e pode pedir para parar a qualquer momento."
+    ],
+    "primeiraConsulta": "Na primeira sessão conversamos sobre o que o traz cá, faço uma avaliação e explico o que encontrei. No fim, combinamos juntos o plano. Traga roupa confortável e os exames que tiver.",
+    "sobre": [
+      "Sou fisioterapeuta e trabalho com adultos e desportistas, sobretudo com dor nas costas, lesões e recuperação depois de cirurgias.",
+      "Gosto de explicar o que se passa e de dar exercícios simples para fazer em casa, para que cada sessão conte também entre as sessões."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 20, 1150-000 Lisboa",
+    "mapa": "",
+    "telefone": "+351 900 000 001",
+    "whatsapp": "+351 900 000 001",
+    "email": "rita@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "dor-nas-costas-no-trabalho",
+        "titulo": "Dor nas costas no trabalho: três hábitos simples",
+        "corpo": "Passar muitas horas sentado é uma das razões mais comuns para a dor nas costas e no pescoço. Não há uma postura perfeita: o que ajuda é mudar de posição com frequência.\n\n## Três hábitos simples\n\n- Levante-se a cada 30 a 45 minutos, nem que seja para ir buscar água.\n- Ponha o ecrã à altura dos olhos e os pés bem assentes no chão.\n- Faça pequenas pausas para mexer os ombros e o pescoço.\n\nSe a dor durar mais do que algumas semanas, piorar ou vier com formigueiros, vale a pena fazer uma avaliação.",
+        "criadoEm": "2026-10-20T10:00:00.000Z"
+      }
+    ]
+  }
+}

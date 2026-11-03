@@ -26,8 +26,9 @@ export function onda(semente, { largura = 1440, altura = 64, classe = 'p1' } = {
 /** Uma forma orgânica (Atelier), à volta de um centro, com 7 a 9 pontos */
 export function forma(semente, { largura = 100, altura = 100, classe = 'p2' } = {}) {
   const aleatorio = gerador(`${semente}|forma-grande`);
-  const pontos = Array.from({ length: 7 + Math.floor(aleatorio() * 3) }, (_, i, lista) => {
-    const angulo = (i / lista.length) * Math.PI * 2 + aleatorio() * 0.25;
+  const quantos = 7 + Math.floor(aleatorio() * 3);
+  const pontos = Array.from({ length: quantos }, (_, i) => {
+    const angulo = (i / quantos) * Math.PI * 2 + aleatorio() * 0.25;
     const raio = 0.78 + aleatorio() * 0.2;
     return [largura / 2 + Math.cos(angulo) * (largura / 2) * raio, altura / 2 + Math.sin(angulo) * (altura / 2) * raio];
   });

@@ -1,0 +1,76 @@
+{
+  "aberturas": {
+    "individual": {
+      "proximo": ["Um espaço para falar do que pesa, {onde}.", "Psicologia para os dias em que tudo parece demais, {onde}."],
+      "sereno": ["Consultas de psicologia com tempo para ouvir, {onde}.", "Acompanhamento psicológico ao seu ritmo, {onde}."],
+      "sobrio": ["Consultas de psicologia {onde}.", "Avaliação e acompanhamento psicológico {onde}."]
+    },
+    "clinica": {
+      "proximo": ["Uma equipa de psicólogos para falar do que pesa, {onde}.", "Psicologia para cada fase da vida, {onde}."],
+      "sereno": ["Uma clínica de psicologia com tempo para ouvir, {onde}.", "Acompanhamento psicológico em equipa, {onde}."],
+      "sobrio": ["Clínica de psicologia {onde}.", "Consultas de psicologia, com uma equipa de psicólogos, {onde}."]
+    }
+  },
+  "areas": {
+    "Ansiedade": {
+      "proximo": "Quando a preocupação não dá descanso e começa a decidir o que faz e o que evita.",
+      "sereno": "Compreender a ansiedade, reconhecer os pensamentos que a alimentam e aprender a responder-lhes de outra forma.",
+      "sobrio": "Avaliação e intervenção psicológica na ansiedade, nas fobias e no pânico."
+    },
+    "Depressão": {
+      "proximo": "Quando falta a energia, as coisas perdem a graça e custa começar o dia.",
+      "sereno": "Um espaço para perceber o que mantém o desânimo e retomar, aos poucos, o que dá sentido aos dias.",
+      "sobrio": "Avaliação e intervenção psicológica nas perturbações depressivas."
+    },
+    "Stress e burnout": {
+      "proximo": "Quando o trabalho ou a vida pedem mais do que há para dar, e o cansaço já não passa com um fim de semana.",
+      "sereno": "Identificar o que está a gerar desgaste e encontrar formas de recuperar o equilíbrio.",
+      "sobrio": "Intervenção psicológica no stress crónico e no esgotamento profissional."
+    },
+    "Luto": {
+      "proximo": "Depois de uma perda, um lugar para falar de quem partiu e do que ficou diferente.",
+      "sereno": "Acompanhar o processo de luto ao ritmo de cada pessoa, sem pressa para seguir em frente.",
+      "sobrio": "Acompanhamento psicológico no luto e noutras perdas significativas."
+    },
+    "Autoestima": {
+      "proximo": "Para quando a voz mais crítica é a sua e custa reconhecer o próprio valor.",
+      "sereno": "Olhar para a forma como se vê e construir uma relação mais justa consigo.",
+      "sobrio": "Intervenção psicológica na autoestima e no autoconceito."
+    },
+    "Relações": {
+      "proximo": "Quando as relações com o par, a família ou os amigos se tornam fonte de conflito ou de solidão.",
+      "sereno": "Perceber os padrões que se repetem nas relações e experimentar outras formas de comunicar.",
+      "sobrio": "Intervenção psicológica nas dificuldades relacionais e de comunicação."
+    },
+    "Trauma": {
+      "proximo": "Quando algo que aconteceu continua a voltar, no corpo ou na memória, como se não tivesse acabado.",
+      "sereno": "Trabalhar as experiências traumáticas em segurança, ao ritmo de cada pessoa.",
+      "sobrio": "Avaliação e intervenção psicológica após experiências traumáticas."
+    },
+    "Sono": {
+      "proximo": "Noites a dar voltas na cama, manhãs sem descanso e o receio da hora de deitar.",
+      "sereno": "Compreender o que está a dificultar o sono e mudar, aos poucos, os hábitos e os pensamentos que o mantêm.",
+      "sobrio": "Intervenção psicológica nas dificuldades de sono e na insónia."
+    },
+    "Parentalidade": {
+      "proximo": "Para mães e pais com dúvidas, cansaço ou a sensação de que nada está a correr como esperavam.",
+      "sereno": "Apoio aos pais nos desafios de cada fase do crescimento dos filhos.",
+      "sobrio": "Aconselhamento parental e apoio à parentalidade."
+    },
+    "Perturbações alimentares": {
+      "proximo": "Quando a comida, o peso ou o corpo ocupam demasiado espaço nos pensamentos do dia a dia.",
+      "sereno": "Um acompanhamento cuidadoso da relação com a comida e com o corpo, em articulação com outros profissionais quando é preciso.",
+      "sobrio": "Avaliação e intervenção psicológica nas perturbações do comportamento alimentar."
+    },
+    "Dificuldades de aprendizagem": {
+      "proximo": "Para crianças e jovens a quem a escola custa mais, e para as famílias que os querem ajudar.",
+      "sereno": "Perceber como cada criança aprende e encontrar estratégias para a escola e para casa.",
+      "sobrio": "Avaliação psicológica e intervenção nas dificuldades de aprendizagem."
+    },
+    "Orientação vocacional": {
+      "proximo": "Para quem está numa encruzilhada: que curso escolher, que caminho seguir, o que fazer a seguir.",
+      "sereno": "Conhecer os interesses e as capacidades de cada pessoa, para escolher com mais clareza.",
+      "sobrio": "Avaliação e orientação vocacional e de carreira."
+    }
+  }
+}

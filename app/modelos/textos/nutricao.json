@@ -1,0 +1,76 @@
+{
+  "aberturas": {
+    "individual": {
+      "proximo": ["Nutrição para comer bem sem complicar, {onde}.", "Uma alimentação que cabe na sua rotina, {onde}."],
+      "sereno": ["Consultas de nutrição com planos feitos para a sua vida, {onde}.", "Nutrição com tempo para ouvir e explicar, {onde}."],
+      "sobrio": ["Consultas de nutrição {onde}.", "Avaliação e acompanhamento nutricional {onde}."]
+    },
+    "clinica": {
+      "proximo": ["Uma equipa de nutricionistas para comer bem sem complicar, {onde}.", "Nutrição para toda a família, {onde}."],
+      "sereno": ["Uma clínica de nutrição com planos feitos para cada pessoa, {onde}.", "Acompanhamento nutricional em equipa, {onde}."],
+      "sobrio": ["Clínica de nutrição {onde}.", "Consultas de nutrição, com uma equipa de nutricionistas, {onde}."]
+    }
+  },
+  "areas": {
+    "Alimentação saudável": {
+      "proximo": "Para comer bem sem dietas complicadas nem alimentos proibidos.",
+      "sereno": "Rever a alimentação do dia a dia e fazer mudanças simples, que se mantenham no tempo.",
+      "sobrio": "Avaliação alimentar e plano alimentar personalizado."
+    },
+    "Gestão do peso": {
+      "proximo": "Para quem já tentou várias dietas e quer uma forma de comer que caiba na vida real.",
+      "sereno": "Um acompanhamento centrado nos hábitos, sem promessas de quilos nem regras impossíveis.",
+      "sobrio": "Acompanhamento nutricional na gestão do peso, no excesso de peso e na obesidade."
+    },
+    "Nutrição desportiva": {
+      "proximo": "Para quem treina, do ginásio à competição, e quer comer de acordo com o esforço.",
+      "sereno": "Ajustar a alimentação e a hidratação aos treinos, às provas e à recuperação.",
+      "sobrio": "Planeamento alimentar para a prática desportiva."
+    },
+    "Gravidez e amamentação": {
+      "proximo": "Para comer bem durante a gravidez e a amamentação, sem medos nem mitos.",
+      "sereno": "Orientação alimentar em cada fase da gravidez e na amamentação, com as necessidades de cada mulher.",
+      "sobrio": "Nutrição na gravidez, no pós-parto e na amamentação."
+    },
+    "Alimentação infantil": {
+      "proximo": "Das primeiras papas às refeições da escola, para as famílias com dúvidas e as crianças que comem pouco.",
+      "sereno": "Apoiar as famílias na diversificação alimentar e nos hábitos à mesa, ao ritmo de cada criança.",
+      "sobrio": "Nutrição pediátrica: diversificação alimentar, crescimento e alimentação escolar."
+    },
+    "Diabetes": {
+      "proximo": "Para comer bem com diabetes, sem passar o dia a contar o que pode e não pode comer.",
+      "sereno": "Um plano alimentar ajustado à diabetes, em articulação com o médico e com a medicação.",
+      "sobrio": "Acompanhamento nutricional na diabetes tipo 1, tipo 2 e gestacional."
+    },
+    "Colesterol e tensão arterial": {
+      "proximo": "Para quando as análises mostram valores altos e é preciso mudar o que se come.",
+      "sereno": "Ajustar a alimentação ao colesterol e à tensão arterial, em articulação com o médico.",
+      "sobrio": "Acompanhamento nutricional na dislipidemia e na hipertensão arterial."
+    },
+    "Saúde digestiva": {
+      "proximo": "Para a barriga inchada, o intestino preso ou o desconforto depois das refeições.",
+      "sereno": "Perceber a relação entre a alimentação e os sintomas digestivos, e ajustar o plano passo a passo.",
+      "sobrio": "Acompanhamento nutricional nas perturbações gastrointestinais."
+    },
+    "Alergias e intolerâncias": {
+      "proximo": "Para comer com variedade e tranquilidade quando há alimentos que fazem mal.",
+      "sereno": "Planear uma alimentação completa com as restrições de cada pessoa, sem cortar mais do que é preciso.",
+      "sobrio": "Planeamento alimentar nas alergias e intolerâncias alimentares."
+    },
+    "Alimentação vegetariana": {
+      "proximo": "Para quem quer comer menos carne, ou nenhuma, sem que falte nada.",
+      "sereno": "Planear uma alimentação vegetariana ou vegana equilibrada, em qualquer fase da vida.",
+      "sobrio": "Planeamento alimentar vegetariano e vegano."
+    },
+    "Perturbações alimentares": {
+      "proximo": "Quando a comida deixa de ser simples e passa a ser fonte de ansiedade ou de culpa.",
+      "sereno": "Um acompanhamento cuidadoso da relação com a comida, em articulação com a psicologia e a medicina.",
+      "sobrio": "Acompanhamento nutricional nas perturbações do comportamento alimentar, em equipa multidisciplinar."
+    },
+    "Envelhecimento": {
+      "proximo": "Para comer bem com a idade e manter a força e o gosto pelas refeições.",
+      "sereno": "Ajustar a alimentação às mudanças da idade, com atenção à força muscular, à hidratação e ao apetite.",
+      "sobrio": "Nutrição no envelhecimento: prevenção da desnutrição e da perda de massa muscular."
+    }
+  }
+}

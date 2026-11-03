@@ -44,6 +44,57 @@ executar(async () => {
     verificar('os serviços como lista de preços', html.includes('class="precario"') && html.includes('Primeira consulta') && html.includes('60 minutos · 55 €'));
     verificar('a formação ao lado do "sobre"', html.includes('class="artigo__lado"') && html.includes('Mestrado em Psicologia Clínica'));
 
+    // ---------- A Rita, fisioterapeuta, em Atelier, e a clínica de nutrição em Mosaico ----------
+    const paginas = { editorial: html };
+    const comuns = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'como-trabalho', 'primeira-consulta', 'sobre', 'textos', 'perguntas', 'contactos'];
+    for (const [nome, familia, letra, seccoes] of [
+      ['rita', 'atelier', 'fraunces-suave-v1.woff2', comuns],
+      ['nutricao', 'mosaico', 'bricolage-v1.woff2', [...comuns, 'equipa', 'online']],
+    ]) {
+      html = await texto(`/exemplos/${nome}`);
+      paginas[familia] = html;
+      verificar(`${nome}: desenha-se com a família ${familia}`, html.includes(`data-familia="${familia}"`) && html.includes(`href="/recursos/sites/familias/${familia}.css"`));
+      const faltam = seccoes.filter((id) => !html.includes(`id="${id}"`) || !html.includes(`id="t-${id}"`));
+      verificar(`${nome}: todas as secções, cada uma com o título ligado`, faltam.length === 0, faltam.join(', '));
+      verificar(`${nome}: as letras da família são pré-carregadas`, html.includes(`href="/recursos/sites/letras/${letra}" as="font"`));
+      verificar(`${nome}: o pedido de marcação, o monograma e nada carregado de fora`, html.includes('<dialog class="pedido" id="pedido"') && html.includes('class="topo__monograma"><svg') && !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')));
+      verificar(`${nome}: sem a caixa de crise (só nos sites de psicologia)`, !html.includes('class="urgencias"') && !html.includes('ligue 112'));
+      verificar(`${nome}: o aviso de privacidade no mesmo desenho`, (await texto(`/exemplos/${nome}/privacidade`)).includes(`data-familia="${familia}"`));
+    }
+    html = paginas.atelier;
+    verificar(
+      'rita: a cédula da Ordem dos Fisioterapeutas e a licença de funcionamento',
+      html.includes('<dt>Cédula profissional</dt><dd>N.º 0000, emitida pela Ordem dos Fisioterapeutas (Portugal)</dd>') && html.includes('<dt>Licença de funcionamento</dt><dd>N.º L-000/2024</dd>'),
+    );
+    verificar('rita: o arco com o monograma, o sublinhado e as ondas, gerados', html.includes('class="arco__monograma"') && html.includes('class="sublinhado"') && html.includes('padrao--onda') && html.includes('padrao--forma'));
+    verificar(
+      'rita: na fisioterapia, "sessão" nos títulos, no menu e nos contactos (e não "consulta")',
+      html.includes('>A primeira sessão</h2>') && html.includes('>Marque a sua primeira sessão</h2>') && html.includes('href="#consultas">Sessões</a>') && !html.includes('>A primeira consulta<'),
+    );
+    verificar('rita: sem consultas online, os horários livres são todos no consultório', !html.includes('id="online"') && !/data-quando="[^"]+"><a[^>]*>(?:(?!<\/a>).)*Online/.test(html));
+    html = paginas.mosaico;
+    verificar('nutricao: a equipa, cada um com a cédula da Ordem dos Nutricionistas', (html.match(/class="cartao-pessoa"/g) ?? []).length === 3 && html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'));
+    verificar('nutricao: na identificação legal, a ordem da equipa e a ERS', html.includes('os nutricionistas são membros da Ordem dos Nutricionistas') && html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>'));
+    verificar('nutricao: a sala no azulejo redondo, sobre azulejos gerados, e a faixa nos contactos', html.includes('class="redondo"><img') && (html.match(/padrao--azulejos/g) ?? []).length >= 2);
+    verificar('nutricao: na nutrição, "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('>Consultas online</h2>') && html.includes('As consultas online são feitas por videochamada'));
+    verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha)', html.includes('class="grelha-areas" style="--colunas:3"'));
+
+    // "Não são peles": as famílias partilham menos de 35% das classes do conteúdo (o topo, o rodapé e a parte legal são
+    // comuns de propósito, por isso só conta o que está entre a abertura e os contactos)
+    const classesDe = (pagina) => {
+      const conteudo = pagina.slice(pagina.indexOf('id="inicio"'), pagina.indexOf('id="contactos"'));
+      return new Set([...conteudo.matchAll(/class="([^"]+)"/g)].flatMap((achado) => achado[1].split(/\s+/)));
+    };
+    const familias = Object.keys(paginas);
+    for (const [i, uma] of familias.entries()) {
+      for (const outra of familias.slice(i + 1)) {
+        const [a, b] = [classesDe(paginas[uma]), classesDe(paginas[outra])];
+        const partilhadas = [...a].filter((classe) => b.has(classe));
+        const parte = partilhadas.length / new Set([...a, ...b]).size;
+        verificar(`${uma} e ${outra} não são peles uma da outra (${Math.round(parte * 100)}% das classes em comum)`, parte < 0.35, partilhadas.join(' '));
+      }
+    }
+
     // ---------- Os ficheiros do desenho: o CSS e as letras servem-se; os glifos e as licenças não ----------
     let r = await obter('/recursos/sites/familias/editorial.css');
     verificar('o CSS da família serve-se', r.status === 200 && (r.headers.get('content-type') ?? '').startsWith('text/css'));
@@ -83,6 +134,20 @@ executar(async () => {
         !fs.existsSync(path.join(pasta, 'estilos.css')),
     );
     verificar('e a privacidade também', fs.readFileSync(path.join(pasta, 'privacidade.html'), 'utf8').includes('data-familia="editorial"'));
+
+    // A mesma pessoa em Mosaico: trocam o CSS e as letras, e as da família anterior saem
+    base.bd
+      .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+      .run(JSON.stringify({ familia: 'mosaico', semente: 'marta', matiz: 200, croma: 0.1, estrategia: 'analoga' }), marta.id);
+    r = await publicar(admin, marta.id);
+    const emMosaico = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+    verificar(
+      'em Mosaico, publica-se com o CSS e as letras do Mosaico, e sem as da Editorial',
+      r.status === 200 &&
+        emMosaico.includes('href="familias/mosaico.css"') &&
+        ['bricolage-v1.woff2', 'instrument-sans-v1.woff2', 'LICENCA-bricolagegrotesque.txt'].every((ficheiro) => fs.existsSync(path.join(pasta, 'letras', ficheiro))) &&
+        !fs.existsSync(path.join(pasta, 'letras', 'newsreader-v1.woff2')),
+    );
 
     // Uma identidade com valores estranhos não parte nada: fica com o que é válido
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'editorial', matiz: 'azul', croma: 9, estrategia: '<b>' }), marta.id);

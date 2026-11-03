@@ -1,0 +1,97 @@
+{
+  "imagens": "exemplo-nutricao",
+  "dados": {
+    "profissao": "nutricao",
+    "tipo": "clinica",
+    "nome": "Clínica de Nutrição Exemplo",
+    "titulo": "Clínica de nutrição",
+    "entidade": "Nutrição Exemplo, Lda.",
+    "cedula": "",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "mosaico",
+      "semente": "nutricao-exemplo",
+      "matiz": 160,
+      "croma": 0.08,
+      "estrategia": "analoga",
+      "intensidade": "viva",
+      "variantes": { "inicio": "sala" }
+    },
+    "galeria": ["nutricao-exemplo-1.jpg"],
+    "frase": "Nutrição para comer bem sem complicar, no Porto e online.",
+    "apresentacao": "Uma equipa de três nutricionistas para crianças, adultos e desportistas. Consultas na clínica, no Bonfim, e online por videochamada.",
+    "consultasOnde": "Na clínica, no Porto (Bonfim), e online por videochamada.",
+    "online": "sim",
+    "cidade": "Porto",
+    "vagas": "sim",
+    "horario": ["Segunda a sexta, das 9h às 20h", "Sábado de manhã"],
+    "duracao": "45 minutos",
+    "preco": "40 €",
+    "servicos": [
+      { "nome": "Primeira consulta", "duracao": "60 minutos", "preco": "50 €", "nota": "A história clínica, a avaliação da composição corporal e um plano feito consigo" },
+      { "nome": "Consulta de seguimento", "duracao": "45 minutos", "preco": "40 €", "modo": "Na clínica e online" },
+      { "nome": "Consulta de nutrição desportiva", "duracao": "45 minutos", "preco": "45 €", "nota": "Para quem treina ou compete" }
+    ],
+    "equipa": [
+      {
+        "id": "mjoana",
+        "nome": "Joana Exemplo",
+        "profissao": "nutricao",
+        "titulo": "Nutricionista",
+        "cedula": "0000N",
+        "areas": ["Alimentação saudável", "Gestão do peso", "Diabetes"],
+        "sobre": "Acompanha adultos que querem mudar a forma como comem, com planos realistas para a rotina de cada um.",
+        "fotografia": ""
+      },
+      {
+        "id": "mpedro",
+        "nome": "Pedro Exemplo",
+        "profissao": "nutricao",
+        "titulo": "Nutricionista",
+        "cedula": "0001N",
+        "areas": ["Nutrição desportiva", "Alimentação vegetariana"],
+        "sobre": "Trabalha com quem treina, do ginásio à competição, e com quem quer fazer uma alimentação vegetariana equilibrada.",
+        "fotografia": ""
+      },
+      {
+        "id": "msofia",
+        "nome": "Sofia Exemplo",
+        "profissao": "nutricao",
+        "titulo": "Nutricionista",
+        "cedula": "0002N",
+        "areas": ["Alimentação infantil", "Gravidez e amamentação"],
+        "sobre": "Acompanha grávidas, mães a amamentar e famílias com crianças, das primeiras papas às refeições da escola.",
+        "fotografia": ""
+      }
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": ["Crianças", "Adultos", "Grávidas", "Desportistas"],
+    "areas": ["Alimentação saudável", "Gestão do peso", "Nutrição desportiva", "Alimentação infantil", "Gravidez e amamentação", "Diabetes"],
+    "comoTrabalho": [
+      "Cada acompanhamento começa por ouvir: o que come num dia normal, os horários, os gostos e o que quer mudar. Os planos são feitos a partir daí, sem listas de alimentos proibidos.",
+      "Nas consultas de seguimento revemos o que correu bem e o que foi difícil, e ajustamos o plano à vida real."
+    ],
+    "primeiraConsulta": "Na primeira consulta conversamos sobre a sua alimentação e a sua saúde, fazemos a avaliação da composição corporal e combinamos os objetivos. Se tiver análises recentes, traga-as.",
+    "sobre": [
+      "Somos uma clínica de nutrição no Porto, com três nutricionistas, cada um com as suas áreas.",
+      "Gostamos de planos simples, que caibam na rotina de cada pessoa e da família, e de explicar o porquê de cada mudança."
+    ],
+    "notaContacto": "Respondemos às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 30, 4000-000 Porto",
+    "mapa": "",
+    "telefone": "+351 900 000 002",
+    "whatsapp": "+351 900 000 002",
+    "email": "nutricao@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "pequeno-almoco-ideias-para-a-semana",
+        "titulo": "Pequeno-almoço: cinco ideias simples para a semana",
+        "corpo": "O pequeno-almoço não tem de ser elaborado. O que ajuda é ter uma base que se repete e algumas variações, para não decidir tudo de manhã.\n\n## Cinco ideias\n\n- Iogurte natural com fruta e uma mão-cheia de frutos secos.\n- Pão de mistura com queijo fresco e tomate.\n- Papas de aveia com canela e maçã.\n- Ovos mexidos com pão e uma peça de fruta.\n- Uma tosta com húmus e pepino.\n\nCada pessoa tem necessidades diferentes. Se tiver uma doença, estiver grávida ou treinar muito, vale a pena falar com um nutricionista.",
+        "criadoEm": "2026-10-21T10:00:00.000Z"
+      }
+    ]
+  }
+}

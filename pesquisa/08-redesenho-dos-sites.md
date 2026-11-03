@@ -44,28 +44,54 @@ Datas que mandam:
   - as barras de scroll finas, também na janela "Marcar consulta".
 - **Testes:** `identidade` (15) e `familias` (29). Os testes antigos continuam a passar.
 
+## Feito a 3 de novembro (a T9 de `11-quatro-profissoes.md`)
+
+- **A família Atelier** (`familias/atelier.js` e `atelier.css`), "sala acolhedora, papel recortado":
+  - Fraunces suave e Figtree;
+  - a abertura num arco sobre uma forma orgânica gerada, com o fim da frase sublinhado à mão;
+  - as áreas em seixos, cada um com a sua forma;
+  - os serviços em etiquetas com sombra;
+  - o consultório num percurso de arcos;
+  - a primeira consulta num balão;
+  - ondas entre a abertura e as secções, e por cima dos contactos.
+- **A família Mosaico** (`familias/mosaico.js` e `mosaico.css`), "azulejo contemporâneo":
+  - Bricolage (700) e Instrument Sans;
+  - a abertura num bloco de cor, ao lado de azulejos de Truchet gerados, com a fotografia (ou o monograma) num azulejo redondo;
+  - os horários, as áreas e os preços em azulejos das três cores da paleta; as colunas das áreas fecham a grelha;
+  - a equipa em azulejos redondos;
+  - uma faixa de azulejos por cima dos contactos.
+- **Os exemplos, um por profissão:**
+  - a Inês, psicóloga em Braga, em Editorial (`/exemplos/ines`);
+  - a Rita, fisioterapeuta em Lisboa, só no consultório e sem fotografias, em Atelier (`/exemplos/rita`);
+  - a Clínica de Nutrição Exemplo, no Porto, com três nutricionistas (as iniciais em vez de retratos) e a fotografia da sala, em Mosaico (`/exemplos/nutricao`, fotografia em `app/modelos/exemplo-nutricao/`, com os créditos).
+  
+  A Clínica Mente Serena, com 3 psicólogos, deu lugar à clínica de nutrição: assim há um exemplo de cada profissão.
+- **A biblioteca v0** (`app/modelos/textos/<profissão>.json`), para as quatro profissões:
+  - as frases de abertura, para quem trabalha sozinho e para clínicas, 2 em cada tom (próximo, sereno, sóbrio);
+  - um texto de cada uma das 12 áreas em cada tom.
+  
+  `app/src/lib/biblioteca.js` escolhe a versão menos usada na cidade e preenche o "onde". Ainda nenhuma página a usa: entra nas propostas do `/comecar` (ponto 5).
+- **O verificador** (`app/src/lib/verificador.js`):
+  - **bloqueia** as promessas e as comparações ("garantir", "cura", "eficaz", "o melhor", "o único", "inovador", "pioneiro", "sem efeitos secundários", "100%", "milagroso", na nutrição "perder 10 kg"), "especialista" sem o título e, na psicologia, "psicoterapia" sem o título;
+  - **avisa** com "grátis", "desconto", "promoção", testemunhos, elogios à competência, "especializado" e, na fisioterapia, "fisio" abreviado;
+  - não apanha as palavras parecidas ("procura", "segura", "curso", "garantimos a confidencialidade", "uma única consulta").
+  
+  Ainda não está nos editores da app (ponto 6).
+- **Testes:**
+  - `textos` (51): a biblioteca completa e aprovada pelo verificador, e os exemplos também;
+  - `familias` (54): as três famílias, "sessão" na fisioterapia e na terapia da fala, e "não são peles" (as famílias partilham entre 17% e 25% das classes; o limite é 35%);
+  - `test:larguras`: os três exemplos;
+  - `test:contraste`: as três famílias com tons difíceis (amarelo, ciano, quase cinzento, vermelho) e os três exemplos.
+
 ## A seguir: fase 1, até sexta, 26 de fevereiro de 2027
 
 **Pontos de controlo** (tu vês o resultado):
 - **12 de fevereiro:** a Editorial completa.
 - **19 de fevereiro:** as 3 famílias.
 
-1. **A família Atelier.** "Sala acolhedora, papel recortado":
-   - letras Fraunces suave e Figtree;
-   - o retrato num arco sobre uma forma orgânica, e um sublinhado como que feito à mão;
-   - as áreas como seixos e os serviços como etiquetas com sombra;
-   - o caminho até à consulta como um percurso (porta → sala → tu);
-   - divisórias em onda.
-2. **A família Mosaico.** "Azulejo contemporâneo":
-   - letras Bricolage e Instrument Sans;
-   - 2 ou 3 cores fortes, em blocos de cor;
-   - azulejos de Truchet gerados;
-   - o retrato num azulejo redondo; as áreas e os preços também em azulejos.
-3. **Os outros dois exemplos:**
-   - a Rita, em Atelier, só online e sem fotografias (monograma e padrão);
-   - a Clínica Mente Serena, no Porto, em Mosaico, com 3 psicólogos.
-
-   Precisam das fotografias do Pexels: ver as decisões abaixo.
+1. ~~A família Atelier~~: feita a 3/11 (acima).
+2. ~~A família Mosaico~~: feita a 3/11.
+3. ~~Os outros dois exemplos~~: feitos a 3/11 (a Rita e a clínica de nutrição).
 4. **As 3 propostas e a unicidade:**
    - `identidade/propostas.js` e `identidade/unicidade.js`, e a rota `/api/propostas`, que devolve as 3 de uma vez;
    - cada proposta com uma estratégia de cor diferente;
@@ -90,14 +116,8 @@ Datas que mandam:
    - o tratamento em duas cores;
    - o texto alternativo gerado;
    - no browser, reduzir a 2400 px antes de enviar.
-8. **A biblioteca v0 e o verificador de textos:**
-   - as frases de abertura, as 12 áreas em 3 tons e as perguntas de base, em `app/modelos/textos/`;
-   - as palavras proibidas ("garantir", "cura", "eficaz", "o melhor", "único", "inovador", "pioneiro");
-   - "especialista" só com o título declarado;
-   - o teste `textos`.
-9. **Os testes do aspeto:**
-   - `test:contraste` e `test:larguras` para cada família, com 12 sementes;
-   - o teste "não são peles" (a estrutura de duas famílias partilha menos de 35%);
+8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. Falta pô-los a trabalhar: a biblioteca nas propostas (ponto 5) e o verificador nos editores (ponto 6). As perguntas de base de cada profissão já estão em `profissoes.json`.
+9. **Os testes do aspeto** (o contraste e as larguras das três famílias e o "não são peles" já estão feitos):
    - os limites de peso;
    - atualizar `personalizar`, `legal` e os outros que verificam o desenho antigo.
 10. **O painel e a app:**
@@ -145,7 +165,7 @@ As 3 famílias e os exemplos não se cortam.
 ## Decisões que são tuas
 
 - **Primeira semana:**
-  - escolher no Pexels as fotografias dos exemplos: a porta e a sala, os retratos da Rita e a equipa e o espaço da clínica;
+  - as fotografias dos exemplos (opcional): a Rita mostra o site sem fotografias, e a clínica de nutrição usa uma sala do Pexels e as iniciais da equipa; se quiseres, escolhe mais fotografias do espaço da clínica (sem ecrãs nem documentos à vista), para a secção "A clínica" aparecer;
   - confirmar os nomes exatos das especialidades da Ordem.
 - **Até ao fim de fevereiro:** o preço e as regras do desenho à medida (proposta: 49 €, clínicas 79 €, até 5 alterações, 5 dias úteis, uma volta de acertos).
 - **Até março:**
@@ -154,8 +174,8 @@ As 3 famílias e os exemplos não se cortam.
 
 ## Como ver e testar
 
-- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines, mais `/exemplos/ines/privacidade` e `/exemplos/ines/textos/ansiedade-quando-pedir-ajuda.html`.
-- **Testes do desenho novo:** `npm test -- identidade familias`. Antes de mexer no aspeto, `npm run test:larguras` e `npm run test:contraste`.
+- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines (Editorial), `/exemplos/rita` (Atelier) e `/exemplos/nutricao` (Mosaico), mais `/privacidade` e `/textos/<texto>.html` de cada um.
+- **Testes do desenho novo:** `npm test -- identidade textos familias`. Antes de mexer no aspeto, `npm run test:larguras` e `npm run test:contraste`.
 - **Regras que todas as famílias cumprem**, e os testes vão verificando:
   - os mesmos ids de secção (`inicio horarios para-quem ajuda equipa consultas caminho como-trabalho primeira-consulta online sobre quando-nao textos perguntas contactos`), cada um com o título `t-<id>`;
   - cores só pelas variáveis da paleta;

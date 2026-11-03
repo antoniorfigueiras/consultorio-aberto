@@ -34,6 +34,11 @@ const AUDITAR = `(() => {
     tela.fillStyle = cor;
     const v = tela.fillStyle;
     if (v.startsWith('#')) return { r: parseInt(v.slice(1, 3), 16), g: parseInt(v.slice(3, 5), 16), b: parseInt(v.slice(5, 7), 16), a: 1 };
+    // As cores feitas com color-mix() vêm como color(srgb r g b / a), com os canais entre 0 e 1
+    if (v.startsWith('color(')) {
+      const [r, g, b, a = 1] = v.slice(v.indexOf(' ')).match(/[\\d.]+/g).map(Number);
+      return { r: r * 255, g: g * 255, b: b * 255, a };
+    }
     const p = v.match(/\\(([^)]+)\\)/)[1].split(',').map(Number);
     return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 };
   };
@@ -84,8 +89,10 @@ const AUDITAR = `(() => {
   // Os símbolos e ícones das ligações e dos botões (o símbolo do "Site feito por", as setas, o WhatsApp): a forma maior
   // de cada um tem de se ver contra o fundo, a 3:1, como pedem as regras para o que não é texto. Só a maior, porque as
   // pequenas podem ser de enfeite (o ponto cor de alperce do símbolo) ou estar desenhadas por cima dela.
+  // O monograma do cabeçalho fica de fora: é o logótipo do site (as regras não o abrangem), e as letras sobre o azulejo
+  // (Mosaico) ou sobre a forma (Atelier) usam pares da paleta que o teste identidade já verifica
   for (const desenho of document.body.querySelectorAll('a svg, button svg, label svg')) {
-    if (desenho.closest('dialog:not([open]), [hidden], .escondido, .heroi--fotografia') || !desenho.getClientRects().length) continue;
+    if (desenho.closest('dialog:not([open]), [hidden], .escondido, .heroi--fotografia, .topo__monograma') || !desenho.getClientRects().length) continue;
     const fundo = fundoDe(desenho);
     if (!fundo) continue;
     let maior = null;
@@ -214,6 +221,39 @@ executar(async () => {
       }
     }
     verificar('os sites publicados leem-se em todos os estilos: o aviso, os horários, os textos, a equipa e sem vagas', publicados.length === 0, publicados.slice(0, 8).join('\n'));
+
+    // ---------- O novo desenho: as 3 famílias com os tons difíceis (amarelo, ciano, quase cinzento, vermelho vivo) ----------
+    // A Joana (com o aviso, os horários e um texto) e a clínica (com a equipa), e os três exemplos de /exemplos
+    const comIdentidade = (nome, identidade) =>
+      base.bd
+        .prepare(`UPDATE clientes SET dados = ${identidade ? "json_set(dados, '$.identidade', json(?))" : "json_remove(dados, '$.identidade')"} WHERE id = ?`)
+        .run(...(identidade ? [JSON.stringify(identidade)] : []), base.cliente(nome).id);
+    const TONS_DIFICEIS = [[95, 0.14, 'analoga', 'viva'], [195, 0.1, 'complementar', 'suave'], [30, 0.01, 'neutra', 'suave'], [25, 0.16, 'analoga', 'viva']];
+    const novoDesenho = [];
+    for (const familia of ['editorial', 'atelier', 'mosaico']) {
+      for (const [k, [matiz, croma, estrategia, intensidade]] of TONS_DIFICEIS.entries()) {
+        const nome = k % 2 ? 'Clínica Contrastes' : 'Joana Contrastes';
+        comIdentidade(nome, { familia, semente: `contraste-${familia}-${k}`, matiz, croma, estrategia, intensidade });
+        const cliente = base.cliente(nome);
+        await publicar(admin, cliente.id);
+        for (const largura of LARGURAS) {
+          await navegador.abrir(`${BASE}/${cliente.slug}/`, { largura, altura: 900, movel: largura < 800 });
+          novoDesenho.push(...(await medir(`${familia}, ${matiz}° ${estrategia} ${intensidade}, ${nome}, ${largura} px`)));
+        }
+      }
+    }
+    for (const exemplo of ['ines', 'rita', 'nutricao']) {
+      for (const largura of LARGURAS) {
+        await navegador.abrir(`${BASE}/exemplos/${exemplo}`, { largura, altura: 900, movel: largura < 800 });
+        novoDesenho.push(...(await medir(`o exemplo ${exemplo}, ${largura} px`)));
+      }
+    }
+    verificar('o novo desenho lê-se nas 3 famílias, com tons difíceis, e nos 3 exemplos', novoDesenho.length === 0, novoDesenho.slice(0, 8).join('\n'));
+    // De volta ao desenho antigo, para o resto do teste
+    for (const nome of ['Joana Contrastes', 'Clínica Contrastes']) {
+      comIdentidade(nome, null);
+      await publicar(admin, base.cliente(nome).id);
+    }
 
     // ---------- O logótipo num cabeçalho do mesmo tom fica numa placa (lib/aspeto.js, tomDoLogotipo) ----------
     // Um logótipo com um símbolo e duas linhas de texto, transparente à volta e pelo meio

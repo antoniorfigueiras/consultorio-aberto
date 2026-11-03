@@ -1,0 +1,76 @@
+{
+  "aberturas": {
+    "individual": {
+      "proximo": ["Fisioterapia para se mexer com mais confiança, {onde}.", "Fisioterapia ao seu ritmo, {onde}."],
+      "sereno": ["Sessões de fisioterapia com tempo para explicar cada passo, {onde}.", "Fisioterapia com um plano feito para si, {onde}."],
+      "sobrio": ["Sessões de fisioterapia {onde}.", "Avaliação e tratamento em fisioterapia {onde}."]
+    },
+    "clinica": {
+      "proximo": ["Uma equipa de fisioterapeutas para se mexer com mais confiança, {onde}.", "Fisioterapia para cada fase da vida, {onde}."],
+      "sereno": ["Uma clínica de fisioterapia com tempo para cada pessoa, {onde}.", "Fisioterapia em equipa, com um plano para cada pessoa, {onde}."],
+      "sobrio": ["Clínica de fisioterapia {onde}.", "Sessões de fisioterapia, com uma equipa de fisioterapeutas, {onde}."]
+    }
+  },
+  "areas": {
+    "Dor nas costas e no pescoço": {
+      "proximo": "Para quando a dor nas costas ou no pescoço começa a mandar no dia: no trabalho, no carro, a dormir.",
+      "sereno": "Avaliar a origem da dor e combinar técnicas manuais e exercício para recuperar o movimento.",
+      "sobrio": "Avaliação e fisioterapia nas dores da coluna lombar, dorsal e cervical."
+    },
+    "Lesões desportivas": {
+      "proximo": "Para voltar a treinar depois de uma lesão, com um plano para cada fase.",
+      "sereno": "Da fase inicial da lesão ao regresso ao treino, com exercícios ajustados ao desporto de cada pessoa.",
+      "sobrio": "Fisioterapia nas lesões musculares, articulares e dos tendões ligadas ao desporto."
+    },
+    "Recuperação depois de cirurgia": {
+      "proximo": "Depois de uma cirurgia, para recuperar a força e a confiança nos movimentos de todos os dias.",
+      "sereno": "Um plano de reabilitação feito a partir da cirurgia e das indicações do médico, revisto em cada fase.",
+      "sobrio": "Reabilitação no pós-operatório ortopédico."
+    },
+    "Ombro, joelho e anca": {
+      "proximo": "Para o ombro que não deixa levantar o braço, o joelho que custa nas escadas ou a anca que acorda de noite.",
+      "sereno": "Avaliar cada articulação e trabalhar a mobilidade, a força e o controlo do movimento.",
+      "sobrio": "Fisioterapia nas disfunções do ombro, do joelho e da anca."
+    },
+    "Dor crónica": {
+      "proximo": "Quando a dor dura há meses e já faz parte da rotina, para a perceber e voltar a fazer mais.",
+      "sereno": "Compreender a dor persistente e aumentar a atividade aos poucos, com exercício e informação sobre a dor.",
+      "sobrio": "Fisioterapia na dor crónica, com exercício terapêutico e educação sobre a dor."
+    },
+    "Postura e ergonomia": {
+      "proximo": "Para quem passa o dia sentado, ao computador ou ao volante, e sente o corpo a reclamar.",
+      "sereno": "Rever a forma como trabalha e se mexe, e criar pausas e exercícios que caibam no dia.",
+      "sobrio": "Avaliação postural e aconselhamento ergonómico."
+    },
+    "Reabilitação neurológica": {
+      "proximo": "Depois de um AVC ou com uma doença neurológica, para ganhar autonomia nas tarefas do dia a dia.",
+      "sereno": "Trabalhar o equilíbrio, a marcha e os movimentos do dia a dia, com objetivos definidos com a pessoa e a família.",
+      "sobrio": "Fisioterapia em condições neurológicas, como o AVC, a doença de Parkinson e a esclerose múltipla."
+    },
+    "Fisioterapia respiratória": {
+      "proximo": "Para respirar com mais à-vontade, em crianças e adultos com doenças respiratórias.",
+      "sereno": "Técnicas para limpar as vias respiratórias e exercícios para aumentar a tolerância ao esforço.",
+      "sobrio": "Fisioterapia respiratória em idade pediátrica e adulta."
+    },
+    "Pavimento pélvico": {
+      "proximo": "Para perdas de urina, dor pélvica ou desconfortos de que custa falar, num espaço reservado.",
+      "sereno": "Avaliação e treino dos músculos do pavimento pélvico, com explicações claras em cada passo.",
+      "sobrio": "Fisioterapia nas disfunções do pavimento pélvico."
+    },
+    "Pós-parto": {
+      "proximo": "Depois do parto, para recuperar o corpo com tempo e sem pressas.",
+      "sereno": "Avaliar o abdómen e o pavimento pélvico e voltar com segurança ao exercício e às rotinas.",
+      "sobrio": "Fisioterapia no pós-parto: pavimento pélvico, abdómen e regresso ao exercício."
+    },
+    "Prevenção de quedas": {
+      "proximo": "Para quem tem receio de cair e quer andar com mais firmeza e confiança.",
+      "sereno": "Exercícios de equilíbrio, força e marcha, e conselhos para tornar a casa mais segura.",
+      "sobrio": "Avaliação do risco de queda e programas de exercício para o equilíbrio."
+    },
+    "Desenvolvimento infantil": {
+      "proximo": "Para bebés e crianças que precisam de ajuda a sentar-se, gatinhar ou andar.",
+      "sereno": "Acompanhar o desenvolvimento motor de cada criança através do brincar, com a família por perto.",
+      "sobrio": "Fisioterapia pediátrica no desenvolvimento motor."
+    }
+  }
+}

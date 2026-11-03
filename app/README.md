@@ -20,6 +20,7 @@ Abre http://localhost:3000.
 | `/` | Página principal. Antes de abrir, com a lista de lançamento (ver abaixo) |
 | `/lancamento/...` | As páginas da lista de lançamento: obrigado, confirmar a inscrição e sair da lista |
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
+| `/exemplos/<nome>` | Os exemplos do novo desenho: `ines` (psicologia, Editorial), `rita` (fisioterapia, Atelier) e `nutricao` (clínica de nutrição, Mosaico), com `/privacidade` e os textos de cada um |
 | `/#experimenta` | Na página principal, "Experimenta aqui": escreve-se o nome, escolhe-se o estilo e a cor e vê-se o site a sério num telemóvel (`lib/experimenta.js` e `modelos/principal/experimenta.js`). "Continuar o meu site" leva ao `/comecar` com isso já respondido |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado (no telemóvel, numa janela por cima das perguntas). O site muda sem recarregar e o que mudou brilha um instante; no modo "Computador", vê-se como num ecrã grande |
 | `/quanto-cobrar` | Calculadora grátis: o preço mínimo da consulta, ou quanto fica por mês a um preço, com a Segurança Social, o IRS, o IRS Jovem, as faltas e os custos. Serve para atrair psicólogos e leva ao `/comecar` |
@@ -241,6 +242,9 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Tirar o aviso "Modelo por rever" dos documentos para os pacientes | `modelos/imprimir/config.json` (`documentosRevistos`: `true` para todos, ou a lista dos já revistos; hoje, o consentimento e o contrato) |
 | As regras da calculadora: escalões de IRS, IAS, mínimo de existência, IRS Jovem e Segurança Social. **Atualizar todos os anos, com o Orçamento do Estado** | `modelos/fiscal.json` |
 | Site de exemplo | `modelos/exemplo.json`, com as fotografias em `modelos/exemplo/` (volta a ser lido quando o servidor arranca e sempre que o ficheiro muda) |
+| Os exemplos do novo desenho, um por profissão e família (`/exemplos/ines`, `/exemplos/rita`, `/exemplos/nutricao`) | `modelos/exemplos/<nome>.json`; as fotografias na pasta indicada em `"imagens"` (`modelos/exemplo/`, `modelos/exemplo-nutricao/`), com os créditos |
+| A biblioteca de textos: as frases de abertura e os textos das áreas de cada profissão, em três tons | `modelos/textos/<profissão>.json` (o teste `textos` confirma que estão completos e que passam no verificador) |
+| As palavras que os códigos das profissões não deixam usar (bloqueios e avisos) | `src/lib/verificador.js` |
 | Ícone do separador do browser (favicon) | `node scripts/icones.cjs`: refaz `public/icone.svg` (claro e escuro, como o browser) e o `favicon.ico` a partir de `modelos/partilhado/marca/simbolo.svg` |
 
 As mudanças nos modelos aparecem logo, sem reiniciar.

@@ -1,0 +1,243 @@
+// Família Mosaico: azulejo contemporâneo. Duas ou três cores fortes em blocos (os blocos da paleta), uma grelha
+// quadrada e azulejos de Truchet gerados a partir da semente; títulos em Bricolage Grotesque e texto em Instrument
+// Sans. A abertura é um bloco de cor com um azulejo redondo (o retrato, a sala ou o monograma); as áreas, os preços e
+// os horários são azulejos; os contactos fecham com uma faixa de azulejos.
+import { atributos, cru, html } from '../html.js';
+import { azulejos } from '../identidade/padroes.js';
+import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
+import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
+
+const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+
+// Uma faixa de 30 azulejos gerados (decoração), mais larga do que o ecrã e cortada ao centro (mosaico.css)
+const faixa = (semente) => html`<div class="faixa" aria-hidden="true">${cru(azulejos(`${semente}|faixa`, { colunas: 30, linhas: 1 }))}</div>`;
+
+function cabecalho(ctx, opcoes = {}) {
+  const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
+  const marca = ctx.imagens.logotipo
+    ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+  return html`<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
+    ${menuHtml(ctx, prefixo)}
+    ${botao('botao--acento topo__marcar', ctx.botoes.principal)}
+  </div>
+</header>`;
+}
+
+// O título de cada secção: um quadrado de cor e o texto, em grotesca
+const titulo = (id, texto) => html`<h2 class="titulo" id="t-${id}"><span class="titulo__quadrado" aria-hidden="true"></span>${texto}</h2>`;
+
+function renderizar(ctx) {
+  const { voz } = ctx;
+  const semente = ctx.identidade.semente;
+  const inicio = inicioPossivel(ctx);
+
+  // ---------- A abertura: um bloco de cor com o texto, e o azulejo redondo ----------
+  let azulejo;
+  if (inicio === 'retrato') azulejo = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
+  else if (inicio === 'sala') azulejo = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
+  else azulejo = html`<div class="redondo__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
+  const partes = [
+    html`<section class="abertura abertura--${inicio}" id="inicio" aria-labelledby="t-inicio">
+  <div class="contentor abertura__grelha">
+    <div class="abertura__bloco">
+      <p class="abertura__quem">${ctx.titulo}${ctx.cidade ? html`<span>${ctx.cidade}</span>` : ctx.online ? html`<span>Online</span>` : ''}</p>
+      <h1 id="t-inicio" class="abertura__titulo">${ctx.frase}</h1>
+      <p class="abertura__entrada">${ctx.apresentacao}</p>
+      ${linguas}
+      <div class="abertura__estado">
+        <p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>
+        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
+      </div>
+      <div class="botoes">${botao('botao--escuro', ctx.botoes.principal)}${botao('botao--linha-escura', ctx.botoes.secundario)}</div>
+    </div>
+    <div class="abertura__lado">
+      <div class="abertura__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|abertura`, { colunas: 4, linhas: 4 }))}</div>
+      <figure class="redondo">${azulejo}</figure>
+    </div>
+  </div>
+  <div class="contentor"><ul class="selos">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul></div>
+</section>`,
+  ];
+
+  // ---------- Os horários livres: azulejos com o dia e a hora ----------
+  if (ctx.horarios.length) {
+    partes.push(
+      seccao(
+        'horarios',
+        html`<div class="contentor">${titulo('horarios', 'Horários livres')}
+      <p class="intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
+      <ol class="grelha-horas">${ctx.horarios.map(
+        (horario, i) => html`<li data-quando="${horario.quando}"><a class="azulejo azulejo--${(i % 3) + 1}" href="${horario.link}" data-contacto="horario"><span class="azulejo__pequeno">${horario.dia}</span><span class="azulejo__grande">${horario.hora}</span><span class="azulejo__pequeno">${horario.onde}</span></a></li>`,
+      )}</ol></div>`,
+        { extra: { 'data-com-horarios': true } },
+      ),
+    );
+  }
+
+  // ---------- Para quem: uma frase num bloco de cor ----------
+  if (ctx.paraQuem.length) {
+    partes.push(
+      seccao(
+        'para-quem',
+        html`<div class="contentor"><div class="bloco-frase">${titulo('para-quem', 'Para quem')}<p>${ctx.clinica ? 'Acompanhamos' : 'Acompanho'} ${listaEmTexto(ctx.paraQuem)}.</p></div></div>`,
+      ),
+    );
+  }
+
+  // ---------- As áreas: uma grelha de azulejos, com as colunas que a fecham (6 áreas: 3 e 3; 8: 4 e 4) ----------
+  if (ctx.areas.length) {
+    const n = ctx.areas.length;
+    const colunas = n <= 5 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : 4;
+    partes.push(
+      seccao(
+        'ajuda',
+        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="grelha-areas" style="--colunas:${colunas}">${ctx.areas.map(
+          (area, i) => html`<li class="azulejo azulejo--${((i + 1) % 3) + 1}"><span class="azulejo__canto" aria-hidden="true"></span><span class="azulejo__texto">${area}</span></li>`,
+        )}</ul></div>`,
+      ),
+    );
+  }
+
+  // ---------- A equipa: cada pessoa num azulejo redondo ----------
+  if (ctx.equipa.length) {
+    partes.push(
+      seccao(
+        'equipa',
+        html`<div class="contentor">${titulo('equipa', 'A equipa')}<ul class="grelha-equipa">${ctx.equipa.map(
+          (membro, i) => html`<li class="cartao-pessoa"><div class="cartao-pessoa__redondo azulejo--${(i % 3) + 1}">${
+            membro.imagem ? imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 240px, 60vw', largura: 600, altura: 600 }) : html`<span class="cartao-pessoa__iniciais" aria-hidden="true">${membro.iniciais}</span>`
+          }</div><h3>${membro.nome}</h3><p class="cartao-pessoa__titulo">${membro.titulo}</p><p class="cartao-pessoa__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
+            membro.sobre ? html`<p>${membro.sobre}</p>` : ''
+          }${membro.areas?.length ? html`<p class="cartao-pessoa__areas">${membro.areas.join(' · ')}</p>` : ''}</li>`,
+        )}</ul></div>`,
+      ),
+    );
+  }
+
+  // ---------- As consultas: azulejos com o preço em grande, e a ficha em grelha ----------
+  partes.push(
+    seccao(
+      'consultas',
+      html`<div class="contentor">${titulo('consultas', voz.sessoes)}
+      <ul class="grelha-precos">${ctx.servicos.map(
+        (servico, i) => html`<li class="preco-azulejo${i === 0 ? ' preco-azulejo--primeiro' : ''}"><h3>${servico.nome}</h3><p class="preco-azulejo__valor">${servico.preco ?? ''}</p><p class="preco-azulejo__duracao">${servico.duracao ?? ''}</p>${
+          servico.modo || servico.nota ? html`<p class="preco-azulejo__nota">${[servico.modo, servico.nota].filter(Boolean).join('. ')}</p>` : ''
+        }</li>`,
+      )}</ul>
+      <dl class="grelha-ficha">
+        <div><dt>Onde</dt><dd>${ctx.consultasOnde}</dd></div>
+        ${ctx.horario.length ? html`<div><dt>Horário</dt><dd>${ctx.horario.map((linha) => html`${linha}<br>`)}</dd></div>` : ''}
+        ${ctx.linguas.outras.length ? html`<div><dt>Línguas</dt><dd>${ctx.linguas.texto}</dd></div>` : ''}
+        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, n.º ${ctx.dados.cedula}</dd></div>`}
+      </dl></div>`,
+    ),
+  );
+
+  // ---------- O espaço: as fotografias numa grelha quadrada (com um número ímpar, os azulejos fecham a grelha) ----------
+  const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
+  if (galeria.length) {
+    partes.push(
+      seccao(
+        'caminho',
+        html`<div class="contentor">${titulo('caminho', voz.espaco)}<div class="grelha-fotos grelha-fotos--${galeria.length}">${galeria.map(
+          (foto) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 40vw, 100vw', largura: 900, altura: 900 })}</figure>`,
+        )}${galeria.length % 2 ? html`<div class="grelha-fotos__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|galeria`, { colunas: 3, linhas: 3 }))}</div>` : ''}</div></div>`,
+      ),
+    );
+  }
+
+  // ---------- Como trabalho, a primeira consulta e as consultas online ----------
+  if (ctx.comoTrabalho.length) {
+    partes.push(
+      seccao(
+        'como-trabalho',
+        html`<div class="contentor duas-colunas">${titulo('como-trabalho', voz.comoTrabalho)}<div class="duas-colunas__texto">${ctx.comoTrabalho.map((p) => html`<p>${p}</p>`)}</div></div>`,
+      ),
+    );
+  }
+  partes.push(
+    seccao(
+      'primeira-consulta',
+      html`<div class="contentor"><div class="bloco-cor">${titulo('primeira-consulta', voz.primeira)}<p>${ctx.primeiraConsulta}</p></div></div>`,
+    ),
+  );
+  if (ctx.passosOnline.length) {
+    partes.push(
+      seccao(
+        'online',
+        html`<div class="contentor">${titulo('online', voz.online)}<p class="intro">${voz.introOnline}</p><ol class="grelha-passos">${ctx.passosOnline.map(
+          (passo, i) => html`<li><span class="grelha-passos__numero azulejo--${(i % 3) + 1}" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
+        )}</ol></div>`,
+      ),
+    );
+  }
+
+  // ---------- Sobre: o texto, e a formação num azulejo ----------
+  if (ctx.sobre.length) {
+    partes.push(
+      seccao(
+        'sobre',
+        html`<div class="contentor">${titulo('sobre', voz.sobre)}<div class="sobre-grelha"><div class="sobre-grelha__texto">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
+          ctx.formacao.length ? html`<aside class="sobre-grelha__formacao"><h3>Formação</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
+        }</div></div>`,
+      ),
+    );
+  }
+
+  if (ctx.quandoNao.length) {
+    partes.push(seccao('quando-nao', html`<div class="contentor">${titulo('quando-nao', voz.quandoNao)}<ul class="lista-quadrados">${ctx.quandoNao.map((linha) => html`<li>${linha}</li>`)}</ul></div>`));
+  }
+
+  // ---------- Os textos: cartões quadrados, com uma barra de cor ----------
+  if (ctx.textos.length) {
+    partes.push(
+      seccao(
+        'textos',
+        html`<div class="contentor">${titulo('textos', 'Textos')}<ul class="grelha-textos">${ctx.textos.slice(0, 3).map(
+          (texto, i) => html`<li><a class="cartao-texto cartao-texto--${(i % 3) + 1}" href="${texto.link}"><span class="cartao-texto__data">${texto.data}</span><h3>${texto.titulo}</h3><p>${texto.resumo}</p><span class="cartao-texto__ler">Ler ${SETA}</span></a></li>`,
+        )}</ul>${
+          ctx.textos.length > 3 ? html`<ul class="textos-lista">${ctx.textos.slice(3).map((texto) => html`<li><a href="${texto.link}">${texto.titulo}</a></li>`)}</ul>` : ''
+        }</div>`,
+      ),
+    );
+  }
+
+  if (ctx.perguntas.length) {
+    partes.push(seccao('perguntas', html`<div class="contentor estreito">${titulo('perguntas', 'Perguntas frequentes')}${perguntasHtml(ctx.perguntas)}</div>`));
+  }
+
+  // ---------- Os contactos: um bloco escuro, com uma faixa de azulejos por cima ----------
+  partes.push(
+    html`<section class="contactos" id="contactos" aria-labelledby="t-contactos">${faixa(semente)}<div class="contentor contactos__grelha">
+      <div>
+        <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
+        <p class="contactos__nota">${ctx.botoes.notaContactos}</p>
+        ${ctx.aviso ? html`<p class="contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
+        <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--claro' : 'botao--linha-clara', opcao))}</div>
+        ${ctx.urgencias ? urgenciasHtml() : ''}
+      </div>
+      <dl class="contactos__lista">
+        ${ctx.contactos.morada ? html`<div><dt>Morada</dt><dd>${ctx.contactos.morada}${ctx.contactos.mapa ? html`<br><a href="${ctx.contactos.mapa}" rel="noopener">Ver no mapa</a>` : ''}</dd></div>` : ''}
+        <div><dt>Telefone</dt><dd><a href="${ctx.contactos.telLink}" data-contacto="telefone">${ctx.contactos.telefone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:${ctx.contactos.email}" data-contacto="email">${ctx.contactos.email}</a></dd></div>
+      </dl>
+    </div></section>`,
+  );
+  return html`${partes}`;
+}
+
+export default {
+  nome: 'mosaico',
+  titulo: 'Mosaico',
+  palavras: ['Viva', 'Geométrica', 'Alegre'],
+  preload: ['bricolage-v1.woff2', 'instrument-sans-v1.woff2'],
+  letras: ['bricolage-v1.woff2', 'bricolage-v1-ext.woff2', 'instrument-sans-v1.woff2'],
+  licencas: ['LICENCA-bricolagegrotesque.txt', 'LICENCA-instrument.txt'],
+  ritmo: ['claro', 'papel'],
+  cabecalho,
+  renderizar,
+};

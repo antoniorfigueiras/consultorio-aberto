@@ -128,7 +128,7 @@ function renderizar(ctx) {
   partes.push(
     seccao(
       'consultas',
-      html`<div class="contentor">${cabeca(numero(), 'consultas', 'Consultas')}
+      html`<div class="contentor">${cabeca(numero(), 'consultas', voz.sessoes)}
       <ul class="precario">${ctx.servicos.map(
         (servico) => html`<li><span class="precario__nome">${servico.nome}</span><span class="precario__pontos" aria-hidden="true"></span><span class="precario__valor">${[servico.duracao, servico.preco].filter(Boolean).join(' · ')}</span>${
           servico.modo || servico.nota ? html`<span class="precario__nota">${[servico.modo, servico.nota].filter(Boolean).join('. ')}</span>` : ''
@@ -163,14 +163,14 @@ function renderizar(ctx) {
   partes.push(
     seccao(
       'primeira-consulta',
-      html`<div class="contentor">${cabeca(numero(), 'primeira-consulta', 'A primeira consulta')}<p class="nota-grande">${ctx.primeiraConsulta}</p></div>`,
+      html`<div class="contentor">${cabeca(numero(), 'primeira-consulta', voz.primeira)}<p class="nota-grande">${ctx.primeiraConsulta}</p></div>`,
     ),
   );
   if (ctx.passosOnline.length) {
     partes.push(
       seccao(
         'online',
-        html`<div class="contentor">${cabeca(numero(), 'online', 'Consultas online')}<p class="seccao__intro">As consultas online são feitas por videochamada, no computador ou no telemóvel.</p><ol class="passos">${ctx.passosOnline.map(
+        html`<div class="contentor">${cabeca(numero(), 'online', voz.online)}<p class="seccao__intro">${voz.introOnline}</p><ol class="passos">${ctx.passosOnline.map(
           (passo, i) => html`<li><span class="passos__numero" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
         )}</ol></div>`,
       ),

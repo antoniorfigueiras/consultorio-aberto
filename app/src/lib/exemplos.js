@@ -32,7 +32,9 @@ export function clienteDeExemploNovo(nome) {
     const diaDaSemana = new Date(`${dia}T12:00:00Z`).getUTCDay();
     if (diaDaSemana !== 0 && diaDaSemana !== 6) diasUteis.push(dia);
   }
-  const horariosLivres = exemplo.dados.vagas === 'nao' ? [] : HORARIOS_DE_EXEMPLO.map((horario, i) => ({ dia: diasUteis[i], ...horario }));
+  // Só onde a pessoa dá consultas: sem online, tudo no consultório; sem morada, tudo online
+  const ondePode = (onde) => (exemplo.dados.online === 'nao' ? 'consultorio' : !exemplo.dados.morada ? 'online' : onde);
+  const horariosLivres = exemplo.dados.vagas === 'nao' ? [] : HORARIOS_DE_EXEMPLO.map((horario, i) => ({ dia: diasUteis[i], ...horario, onde: ondePode(horario.onde) }));
   return {
     id: 0,
     slug: `exemplo-${nome}`,

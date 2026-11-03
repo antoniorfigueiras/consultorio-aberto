@@ -34,7 +34,7 @@ export function menuHtml(ctx, prefixo = '') {
   const ligacoes = [
     ctx.areas.length && ['#ajuda', ctx.voz.ajuda],
     ctx.equipa.length && ['#equipa', 'A equipa'],
-    ['#consultas', 'Consultas'],
+    ['#consultas', ctx.voz.sessoes],
     ctx.sobre.length && ['#sobre', ctx.voz.sobre],
     ctx.textos.length && ['#textos', 'Textos'],
     ['#contactos', 'Contactos'],

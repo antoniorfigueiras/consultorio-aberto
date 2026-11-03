@@ -1,0 +1,76 @@
+{
+  "aberturas": {
+    "individual": {
+      "proximo": ["Terapia da fala para comunicar com mais à-vontade, {onde}.", "Terapia da fala ao ritmo de cada pessoa, {onde}."],
+      "sereno": ["Sessões de terapia da fala com tempo para cada pessoa, {onde}.", "Terapia da fala, passo a passo, {onde}."],
+      "sobrio": ["Sessões de terapia da fala {onde}.", "Avaliação e intervenção em terapia da fala {onde}."]
+    },
+    "clinica": {
+      "proximo": ["Uma equipa de terapeutas da fala para comunicar com mais à-vontade, {onde}.", "Terapia da fala para cada fase da vida, {onde}."],
+      "sereno": ["Terapia da fala em equipa, com tempo para cada pessoa, {onde}.", "Sessões de terapia da fala, passo a passo, {onde}."],
+      "sobrio": ["Sessões de terapia da fala, com uma equipa de terapeutas da fala, {onde}.", "Avaliação e intervenção em terapia da fala, em equipa, {onde}."]
+    }
+  },
+  "areas": {
+    "Atraso de linguagem": {
+      "proximo": "Para crianças que dizem poucas palavras ou ainda não juntam frases, e para as famílias que as acompanham.",
+      "sereno": "Estimular a compreensão e a expressão da linguagem através do brincar, com orientações para casa.",
+      "sobrio": "Avaliação e intervenção no atraso do desenvolvimento da linguagem."
+    },
+    "Dificuldades na fala": {
+      "proximo": "Para crianças que trocam ou não dizem alguns sons, e que nem sempre se fazem entender.",
+      "sereno": "Trabalhar a produção dos sons da fala, passo a passo, com jogos e exercícios para casa.",
+      "sobrio": "Avaliação e intervenção nas perturbações dos sons da fala."
+    },
+    "Gaguez": {
+      "proximo": "Para crianças e adultos que gaguejam e querem falar com mais à-vontade.",
+      "sereno": "Compreender a gaguez e trabalhar a fluência e a comunicação, sem pressas.",
+      "sobrio": "Avaliação e intervenção nas perturbações da fluência."
+    },
+    "Voz": {
+      "proximo": "Para quem fica rouco com frequência ou usa muito a voz no trabalho, como professores e cantores.",
+      "sereno": "Cuidar da voz, com exercícios e hábitos que reduzem o esforço ao falar.",
+      "sobrio": "Avaliação e intervenção nas perturbações da voz."
+    },
+    "Deglutição": {
+      "proximo": "Para quem se engasga ou tem dificuldade em engolir, depois de uma doença ou com a idade.",
+      "sereno": "Avaliar a deglutição e ajustar exercícios, posturas e texturas para comer com mais segurança.",
+      "sobrio": "Avaliação e intervenção nas perturbações da deglutição (disfagia)."
+    },
+    "Leitura e escrita": {
+      "proximo": "Para crianças a quem ler e escrever custa mais do que aos colegas.",
+      "sereno": "Trabalhar as competências em que assentam a leitura e a escrita, em articulação com a escola.",
+      "sobrio": "Avaliação e intervenção nas perturbações da leitura e da escrita."
+    },
+    "Perturbação do espetro do autismo": {
+      "proximo": "Para crianças no espetro do autismo, para comunicar de formas que funcionem para elas e para a família.",
+      "sereno": "Apoiar a comunicação e a interação, partindo dos interesses de cada criança.",
+      "sobrio": "Intervenção na comunicação e na linguagem na perturbação do espetro do autismo."
+    },
+    "Comunicação depois de um AVC": {
+      "proximo": "Depois de um AVC, para voltar a encontrar as palavras e a comunicar com quem está perto.",
+      "sereno": "Trabalhar a linguagem, a fala e a compreensão, com objetivos ligados ao dia a dia de cada pessoa.",
+      "sobrio": "Avaliação e intervenção na afasia e na disartria."
+    },
+    "Motricidade orofacial": {
+      "proximo": "Para dificuldades a mastigar, a respirar pelo nariz ou com a posição da língua.",
+      "sereno": "Trabalhar a respiração, a mastigação e os músculos da face e da boca.",
+      "sobrio": "Avaliação e intervenção em motricidade orofacial."
+    },
+    "Comunicação aumentativa": {
+      "proximo": "Para quem não consegue comunicar só pela fala: com imagens, gestos ou aparelhos que dão voz.",
+      "sereno": "Escolher e ensinar formas de comunicação que complementam a fala, com a família e a escola.",
+      "sobrio": "Avaliação e implementação de sistemas de comunicação aumentativa e alternativa."
+    },
+    "Bilinguismo": {
+      "proximo": "Para famílias que falam mais do que uma língua e têm dúvidas sobre a linguagem dos filhos.",
+      "sereno": "Avaliar a linguagem nas várias línguas da criança e orientar a família.",
+      "sobrio": "Avaliação e intervenção na linguagem em crianças bilingues."
+    },
+    "Perturbações da linguagem": {
+      "proximo": "Para crianças e adultos a quem custa compreender o que ouvem ou organizar o que querem dizer.",
+      "sereno": "Trabalhar a compreensão e a expressão da linguagem, com estratégias para casa e para a escola.",
+      "sobrio": "Avaliação e intervenção nas perturbações da linguagem."
+    }
+  }
+}

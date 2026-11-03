@@ -18,7 +18,7 @@ fisioterapeutas e terapeutas da fala.
 | T6 | Os documentos para os pacientes de cada profissão: o consentimento, o contrato, o aviso de privacidade e o registo de tratamentos com as regras de cada uma (as fontes em `10-outras-profissoes.md`), os de cada pessoa da equipa numa clínica, a ferramenta grátis para as quatro; os documentos cabem em 2 folhas, com as margens em todas | Feita a 3/11 (falta a revisão dos textos das outras três) |
 | T7 | A calculadora para as quatro: a escolha da profissão (também na ligação, `?profissao=nutricao`), "consulta" ou "sessão", o IVA e a quota de cada Ordem nos custos; as contas são as mesmas | Feita a 3/11 |
 | T8 | O marketing (`marketing/`): o público, a mensagem, o nome e a bio para as quatro; os posts 15 a 17 (nutricionistas, fisioterapeutas, terapeutas da fala) e as stories 31 a 36; os posts 1, 6, 12, 13 e 14, as stories 12, 14, 15 e 29 e a capa do Facebook refeitos; o calendário com todas as semanas a falar de fisioterapeutas e de terapeutas da fala; os grupos e as parcerias de cada profissão; o piloto com 2 psicólogos e 1 de cada outra; sem "cookies". Na segunda volta: as peças de cada profissão nas cores dela, os posts 18 (sabias que?) e 19 (só quem tem consultório), as stories com quiz e resposta, sondagens e emoji (37 a 43) e as stories das profissões refeitas, com fotografias num arco. Na terceira: formatos de criador (posts 19 a 22: só quem tem consultório percebe, POV, as notas do telemóvel, a opinião impopular; stories 44 a 47: o bingo, "Adiciona o teu", termina a frase, a agenda) | Feita a 3/11 |
-| T9 | Os modelos (Atelier, Mosaico, os exemplos, um por profissão, a biblioteca de textos) | Por fazer |
+| T9 | As famílias Atelier e Mosaico (`app/src/lib/sites/familias/`, `app/modelos/sites/familias/`); os exemplos, um por profissão: a Inês, psicóloga, em Editorial (`/exemplos/ines`), a Rita, fisioterapeuta, em Atelier (`/exemplos/rita`), e a Clínica de Nutrição Exemplo, no Porto, em Mosaico (`/exemplos/nutricao`); a biblioteca v0 (`app/modelos/textos/`: as frases de abertura e as 12 áreas de cada profissão em 3 tons, próximo, sereno e sóbrio) e o verificador das palavras proibidas de cada código (`app/src/lib/verificador.js`); os testes `textos` e `familias` (as três famílias, "não são peles") e as três famílias nas larguras e no contraste | Feita a 3/11 (a biblioteca entra nas propostas do `/comecar` e o verificador nos editores da app, `08-redesenho-dos-sites.md`, pontos 5 e 6) |
 | T10 | Os números (`07-crescimento-e-numeros.md`): o mercado de cada profissão (~46.000, mais os terapeutas da fala), a meta da lista por profissão (110, 40, 20 e 10, com as semanas 4 e 6) e os ~63 clientes do 1.º ano por profissão; os 12.000 € e os 180 confirmados ficam | Feita a 3/11 |
 | T11 | O fecho: os testes todos, as larguras, o contraste, o README | Por fazer |
 
@@ -41,7 +41,8 @@ fisioterapeutas e terapeutas da fala.
 
 ## Ficou para mais tarde
 
-- **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. O tom de cada profissão entra na biblioteca de textos (T9).
+- **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. A biblioteca (T9) tem o tom sóbrio em todas as profissões; quando entrar nas propostas do `/comecar`, a terapia da fala começa nele.
+- **A revisão da biblioteca:** os textos das áreas foram escritos por nós; antes do lançamento, um profissional de cada área revê os da sua (o rigor científico que os códigos pedem).
 - **Uma clínica com várias profissões no diretório:** aparece só no da profissão principal.
 - **As quotas na calculadora:** os valores de cada Ordem estão no texto da ajuda (`CalculadoraPreco.js`). Confirmar todos os anos, com os valores do IRS.
 

@@ -33,7 +33,7 @@ import { iniciaisDe } from './identidade/monograma.js';
 // Os passos das consultas online, que se repetem em todos os sites até haver o caminho até à consulta de cada um
 const passosOnline = (voz) => [
   { titulo: 'Marque por mensagem', texto: 'Combinamos o dia e a hora.' },
-  { titulo: 'Receba o link', texto: `Antes da consulta, ${voz.envio} o link da videochamada.` },
+  { titulo: 'Receba o link', texto: `Antes da ${voz.sessao}, ${voz.envio} o link da videochamada.` },
   { titulo: 'Escolha um sítio calmo', texto: 'Com boa ligação à internet e, se possível, auriculares.' },
 ];
 
@@ -52,8 +52,18 @@ export function contextoDoSite(cliente, ligacoes) {
   const clinica = dados.tipo === 'clinica';
   const whatsapp = dados.whatsapp || dados.telefone;
   const online = dados.online !== 'nao';
+  // "Consulta" ou "sessão", como cada profissão diz (lib/profissao.js): na fisioterapia e na terapia da fala, sessões
+  const { sessao, sessoes } = daProfissao(dados.profissao);
+  const palavras = {
+    sessao,
+    sessoes,
+    primeira: `A primeira ${sessao}`,
+    online: `${sessoes} online`,
+    introOnline: `As ${sessoes.toLowerCase()} online são feitas por videochamada, no computador ou no telemóvel.`,
+  };
   const voz = clinica
     ? {
+        ...palavras,
         semVagas: 'Neste momento não temos vagas. Deixe o seu contacto e avisamos quando abrir uma vaga.',
         confirmo: 'Confirmamos assim que pudermos.',
         ajuda: 'Como podemos ajudar',
@@ -65,6 +75,7 @@ export function contextoDoSite(cliente, ligacoes) {
         espaco: 'A clínica',
       }
     : {
+        ...palavras,
         semVagas: 'Neste momento não tenho vagas. Deixe o seu contacto e aviso quando abrir uma vaga.',
         confirmo: 'Confirmo assim que puder.',
         ajuda: 'Como posso ajudar',
@@ -143,7 +154,6 @@ export function contextoDoSite(cliente, ligacoes) {
     : [{ nome: clinica ? daProfissao(dados.profissao).servico : daProfissao(dados.profissao).servico.split(' ')[0], duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
-  const { sessoes } = daProfissao(dados.profissao);
   const selos = [
     clinica ? seloDaEquipa(dados) : `Cédula profissional n.º ${dados.cedula}`,
     online ? `${sessoes} online` : null,
@@ -240,7 +250,7 @@ export function contextoDoSite(cliente, ligacoes) {
       principal,
       secundario,
       contactos,
-      tituloContactos: semVagas ? 'Lista de espera' : 'Marque a sua primeira consulta',
+      tituloContactos: semVagas ? 'Lista de espera' : `Marque a sua primeira ${sessao}`,
       notaContactos: semVagas ? voz.semVagas : clinica && !cliente.dados.notaContacto ? 'Respondemos às mensagens no próprio dia útil.' : dados.notaContacto,
     },
     aviso,

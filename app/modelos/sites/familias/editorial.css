@@ -380,6 +380,13 @@
   text-wrap: balance;
 }
 
+/* Nos telemóveis mais estreitos, "O consultório" e "Perguntas frequentes" ainda cabem na linha */
+@media (max-width: 340px) {
+  .seccao__cabeca h2 {
+    font-size: 29px;
+  }
+}
+
 .seccao__intro {
   max-width: 60ch;
   margin: -12px 0 28px;
