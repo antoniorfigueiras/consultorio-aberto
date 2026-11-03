@@ -418,17 +418,17 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 ## 19. "Coisas que só quem tem consultório percebe"
 
-**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 10 slides. Na semana 4. Situações que acontecem sempre, para rir, comentar e marcar colegas; nunca sobre um paciente concreto. As de uma só profissão vão nas cores dela.
+**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 10 slides. Na semana 4. Situações que acontecem sempre, para rir, comentar e marcar colegas; nunca sobre um paciente concreto. Cada uma tem um ícone da marca num arco (ver `identidade.md`); as de uma só profissão vão nas cores dela.
 
-1. **Capa:** Coisas que só quem tem *consultório* percebe. Qual é a mais real? (Fotografia: café e caderno; o autocolante "Marca um colega 👀".)
-2. 🚪 «Só mais *uma coisa*…» Já com a mão na porta, no último minuto da consulta.
-3. 📱 As mensagens às *23h47*. («Olá! Desculpe a hora 🙈 Tem vaga amanhã?»)
-4. 🍰 **Só quem é nutricionista percebe:** No jantar de família, toda a gente justifica o que tem *no prato*.
-5. 🙋 **Só quem é fisioterapeuta percebe:** «Já agora, podes ver-me só uma *coisinha* nas costas?» Num casamento. Ao jantar. Na fila do supermercado.
-6. 👂 **Só quem é terapeuta da fala percebe:** Corriges a pronúncia de toda a gente. *Só na tua cabeça*.
-7. 🛋️ **Só quem é psicólogo percebe:** «Estás a *analisar-me*, não estás?» Sempre que dizes a tua profissão numa festa.
-8. 🧾 Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
-9. 🤯 Abril. O IRS a *recibos verdes*. E a pergunta de sempre: «afinal, quanto fica para mim?»
+1. **Capa:** Coisas que só quem tem *consultório* percebe. Qual é a mais real? (Fotografia: café e caderno; o autocolante "Marca um colega".)
+2. (A porta.) «Só mais *uma coisa*…» Já com a mão na porta, no último minuto da consulta.
+3. (O telemóvel com a lua.) As mensagens às *23h47*. («Olá! Desculpe a hora 🙈 Tem vaga amanhã?»)
+4. (O prato com a folha.) **Só quem é nutricionista percebe:** No jantar de família, toda a gente justifica o que tem *no prato*.
+5. (A coluna.) **Só quem é fisioterapeuta percebe:** «Já agora, podes ver-me só uma *coisinha* nas costas?» Num casamento. Ao jantar. Na fila do supermercado.
+6. (A orelha com as ondas.) **Só quem é terapeuta da fala percebe:** Corriges a pronúncia de toda a gente. *Só na tua cabeça*.
+7. (O cadeirão com a lupa.) **Só quem é psicólogo percebe:** «Estás a *analisar-me*, não estás?» Sempre que dizes a tua profissão numa festa.
+8. (A fatura com o visto.) Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
+9. (O calendário com o ponto de exclamação.) Abril. O IRS a *recibos verdes*. E a pergunta de sempre: «afinal, quanto fica para mim?»
 10. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
 
 **Legenda:**
@@ -445,8 +445,8 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **Imagens:** [posts/20-pov-abriste-consultorio/](posts/20-pov-abriste-consultorio/), 5 slides. Na semana 3.
 
-1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "😅 é real".)
-2. Agora também tratas *de*… 🧾 As contas e os recibos. 📱 As mensagens às 23h. 🎨 O site. 📸 O Instagram. 🤯 O IRS em abril. (Em etiquetas tortas.)
+1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "É real.")
+2. Agora também tratas *de*… As contas e os recibos. As mensagens às 23h. O site. O Instagram. O IRS em abril. (Em etiquetas tortas, cada uma com o seu ícone: a calculadora, o balão, a janela, a máquina fotográfica e o calendário.)
 3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
 4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em 48 horas, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Só pagas se aprovares.
 5. Marca quem vive *isto*. Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos. Entra na lista: ligação na bio.
@@ -465,7 +465,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **Imagens:** [posts/21-ninguem-me-disse/](posts/21-ninguem-me-disse/), 7 slides. Na semana 5. A nota vai-se escrevendo de slide para slide: em cada um, mais um item, realçado. Valores de 2026, do guia de quanto cobrar.
 
-1. **Capa:** Guarda isto. Coisas que *ninguém* me disse quando abri atividade. Nas notas do telemóvel, às 23h12. (O autocolante "📌 Guarda".)
+1. **Capa:** Guarda isto. Coisas que *ninguém* me disse quando abri atividade. Nas notas do telemóvel, às 23h12. (O autocolante "Guarda isto".)
 2. Nos primeiros 12 meses, não se paga Segurança Social (se é a primeira vez a recibos verdes).
 3. No 1.º ano, o IRS só conta 37,5% do que se fatura; no 2.º, 56,25% (sem salário).
 4. Até aos 35 anos, o IRS Jovem isenta 100% no 1.º ano de trabalho.

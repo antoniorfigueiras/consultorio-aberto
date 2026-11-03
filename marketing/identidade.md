@@ -107,5 +107,10 @@ As peças feitas seguem estes 5 modelos. Uma peça nova encaixa num deles.
 - **No máximo um emoji** por legenda, e nenhum nos slides.
 - **Factos em vez de adjetivos:** "48 horas", "num toque", "a cédula à vista".
 - **Sem jargão técnico:** nada de "cookies", "domínio DNS" ou "SEO". Diz-se o efeito: "o teu endereço", "aparecer no Google".
+- **Ícones da marca, não emojis,** no desenho das peças (os emojis ficam só nos balões de mensagem e nas legendas). Estão em `fonte/pecas.cjs` (`ICONES_DA_MARCA`), com as regras do símbolo:
+  - traço redondo e fino (6 numa grelha de 100), para os pormenores não se embrulharem;
+  - formas abertas e poucas linhas, bem afastadas umas das outras: se duas linhas quase se tocam, tira-se uma;
+  - um só pormenor de cor, como o acento do «ó»: alperce, ou a cor da profissão nas peças dela;
+  - num arco branco (a porta da marca) quando aparecem sozinhos.
 - **O traço do símbolo nunca desaparece:** nunca o pôr sobre alperce nem sobre a cor da sua própria profissão. Em fundo alperce, o símbolo vai num quadrado ou círculo pinho, na versão escura (anel claro, traço alperce); em fundo de profissão, o traço fica alperce.
 - **Nada que mude com o produto:** não se promete o que pode deixar de ser verdade (por exemplo, que o site não guarda dados, quando um dia houver marcações online).

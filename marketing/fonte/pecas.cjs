@@ -72,6 +72,10 @@ const ICONE = {
   placa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M12 15v6M8 21h8"/></svg>',
   sala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 18v-6a3 3 0 0 1 6 0v1h2v-1a3 3 0 0 1 6 0v6M3 18h18M7 18v2M17 18v2"/></svg>',
   porta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>',
+  // O rodapé do tweet: responder, partilhar e guardar, em linha fina
+  responder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5c0 4-3.6 7-8 7c-1.1 0-2.2-.2-3.2-.6L4 19.5l1.3-3.6C4.5 14.6 4 13.1 4 11.5c0-4 3.6-7 8-7s8 3 8 7z"/></svg>',
+  partilhar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4 7l3 3M4 7h12a3 3 0 0 1 3 3v2M17 20l3-3-3-3M20 17H8a3 3 0 0 1-3-3v-2"/></svg>',
+  guardar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg>',
   papel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
 };
 
@@ -286,6 +290,46 @@ const storyDaProfissao = ({ profissao = '', etiqueta, titulo, foto, foco = 'cent
   </div>`,
   );
 
+/**
+ * Os ícones da marca, com as regras do símbolo: traço redondo (6, para os pormenores não se embrulharem), formas abertas, e um só pormenor de cor (como o
+ * acento do «ó"): alperce, ou a cor da profissão nas peças dela (naCorDa troca o alperce). O resto do traço segue a cor
+ * do texto. Grelha de 100 × 100. Nunca o pormenor sobre um fundo da mesma cor.
+ */
+const ICONES_DA_MARCA = {
+  // «Só mais uma coisa…»: a porta em arco, e o puxador
+  porta: { linha: 'M26 90V40a24 24 0 0 1 48 0v50M12 90h76', pormenor: 'M62 58v8' },
+  // As mensagens às 23h47: o telemóvel, aberto num canto, e a lua
+  telemovel: { linha: 'M74 34V20a6 6 0 0 0-6-6H32a6 6 0 0 0-6 6v60a6 6 0 0 0 6 6h36a6 6 0 0 0 6-6V58M44 76h12', pormenor: 'M60 50a11 11 0 1 1-12-15' },
+  // A nutrição: o garfo, o prato aberto como o anel, e uma folha
+  prato: { linha: 'M16 18v16a6 6 0 0 0 12 0V18M22 40v44M86 54a26 26 0 1 1-8-18.5', pormenor: 'M50 66c0-12 8-20 20-20c0 12-8 20-20 20zM50 66l11-11' },
+  // A fisioterapia: a coluna, e o ponto que dói
+  coluna: { linha: 'M42 10c-9 14 9 26 0 40s9 26 0 40M36 24h12M34 50h16M36 76h12', pormenor: 'M70 38l7-7M73 50h11M70 62l7 7' },
+  // A terapia da fala: a orelha, e as ondas do som
+  orelha: { linha: 'M48 88c-8 0-10-10-16-14c-7-5-12-12-12-24a22 22 0 0 1 44 0c0 9-5 13-9 18M36 48a7 7 0 0 1 12-3', pormenor: 'M74 38a16 16 0 0 1 0 22M84 30a28 28 0 0 1 0 38' },
+  // A psicologia: o cadeirão, e a lupa
+  cadeirao: { linha: 'M22 50V34a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16M12 52a5 5 0 0 1 10 0v8h40v-8a5 5 0 0 1 10 0v16H12zM18 68v10M66 68v10', pormenor: 'M90 30a10 10 0 1 1-10-10M87 37l6 6' },
+  // A fatura: o recibo com a ponta em ziguezague, e o visto
+  fatura: { linha: 'M30 88V12h40v76l-8-6-6 6-6-6-6 6-6-6-8 6M40 30h20', pormenor: 'M40 56l8 8 14-14' },
+  // O IRS em abril: o calendário, e o ponto de exclamação
+  calendario: { linha: 'M82 40v40a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6h52M18 42h50M34 16v14M66 16v14', pormenor: 'M50 54v14M50 78v.5' },
+  // As contas: a calculadora, e a tecla do igual
+  calculadora: { linha: 'M74 40V18a6 6 0 0 0-6-6H32a6 6 0 0 0-6 6v64a6 6 0 0 0 6 6h36a6 6 0 0 0 6-6v-4M38 24h24v10H38zM38 52v.5M50 52v.5M38 70v.5M50 70v.5', pormenor: 'M63 52v18' },
+  // As mensagens: o balão, aberto, e os três pontos
+  balao: { linha: 'M82 48c0-17-14-29-32-29S18 31 18 48c0 8 3 15 8 20l-4 14l14-6c4 2 9 3 14 3c10 0 19-4 25-10', pormenor: 'M38 48v.5M50 48v.5M62 48v.5' },
+  // O site: a janela do browser, e o cursor
+  janela: { linha: 'M86 46V26a6 6 0 0 0-6-6H20a6 6 0 0 0-6 6v48a6 6 0 0 0 6 6h28M14 36h72M24 28v.5M32 28v.5', pormenor: 'M58 52l24 10-11 4-4 11z' },
+  // O Instagram: a máquina fotográfica, a objetiva aberta, e o flash
+  camara: { linha: 'M50 30h12l6-8h-24l-6 8H20a6 6 0 0 0-6 6v38a6 6 0 0 0 6 6h60a6 6 0 0 0 6-6V36a6 6 0 0 0-6-6h-4M62 56a12 12 0 1 1-12-12', pormenor: 'M74 42h4' },
+  // A agenda: cheia, a meio e com vagas (as casas ocupadas são barras, no pormenor; as livres, pontos)
+  agendaCheia: { linha: 'M82 40v40a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6h52M18 42h50M34 16v14M66 16v14', pormenor: 'M30 56h8M46 56h8M62 56h8M30 72h8M46 72h8M62 72h8' },
+  agendaMeio: { linha: 'M82 40v40a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6h52M18 42h50M34 16v14M66 16v14M66 56v.5M50 72v.5M66 72v.5', pormenor: 'M30 56h8M46 56h8M30 72h8' },
+  agendaVagas: { linha: 'M82 40v40a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6h52M18 42h50M34 16v14M66 16v14M50 56v.5M66 56v.5M34 72v.5M50 72v.5M66 72v.5', pormenor: 'M30 56h8' },
+};
+const iconeDaMarca = (nome, { tamanho = 120 } = {}) => {
+  const { linha, pormenor } = ICONES_DA_MARCA[nome];
+  return `<svg class="icone-marca" style="width:${tamanho}px;height:${tamanho}px" viewBox="0 0 100 100" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${linha}" stroke="currentColor"/><path d="${pormenor}" stroke="#F2A65A"/></svg>`;
+};
+
 // Um autocolante rodado, como os do Instagram (x ou direita, e y: onde fica; rodar: em graus). Preso à direita, não sai
 // da peça, seja qual for o comprimento do texto.
 const autocolante = (texto, { x, direita, y, rodar = -6, claro = false } = {}) =>
@@ -300,17 +344,17 @@ const notas = ({ titulo, data, itens, ate = itens.length }) =>
     .map((item, i) => `<li class="${i === ate - 1 ? 'notas__novo' : ''}"><span class="notas__bola">${i < ate - 1 ? CERTO_DA_NOTA : ''}</span><span>${textoHtml(item)}</span></li>`)
     .join('')}</ul></div>`;
 
-// Um cartão de tweet, da conta do Consultório Aberto
-const tweet = (texto, { rodape = ['💬 Responde', '🔁 Partilha', '♡ Guarda'] } = {}) =>
-  `<div class="tweet"><div class="tweet__topo"><span class="tweet__avatar">${simbolo({ anel: '#FAF7F2', altura: 56 })}</span><p class="tweet__nome">Consultório Aberto<small>@consultorioaberto</small></p></div><p class="tweet__texto">${textoHtml(texto)}</p><p class="tweet__rodape">${rodape.map((parte) => `<span>${escapar(parte)}</span>`).join('')}</p></div>`;
+// Um cartão de tweet, da conta do Consultório Aberto; o rodapé com ícones de linha (não emojis): [ícone, texto]
+const tweet = (texto, { rodape = [['responder', 'Responde'], ['partilhar', 'Partilha'], ['guardar', 'Guarda']] } = {}) =>
+  `<div class="tweet"><div class="tweet__topo"><span class="tweet__avatar">${simbolo({ anel: '#FAF7F2', altura: 56 })}</span><p class="tweet__nome">Consultório Aberto<small>@consultorioaberto</small></p></div><p class="tweet__texto">${textoHtml(texto)}</p><p class="tweet__rodape">${rodape.map(([icone, parte]) => `<span>${ICONE[icone]}${escapar(parte)}</span>`).join('')}</p></div>`;
 
 // O bingo: 9 casas, a do meio é a livre, em pinho, com o símbolo da versão escura (o traço alperce nunca vai sobre alperce)
 const bingo = (casas) =>
   `<div class="bingo">${casas.map((casa) => (casa ? `<span class="bingo__casa">${textoHtml(casa)}</span>` : `<span class="bingo__casa bingo__casa--livre">${simbolo({ anel: '#FAF7F2', altura: 70 })}<small>Livre</small></span>`)).join('')}</div>`;
 
-// "Agora também tratas de…": cada coisa numa etiqueta com um emoji, umas por cima das outras, tortas
+// "Agora também tratas de…": cada coisa numa etiqueta com o ícone dela, umas por cima das outras, tortas
 const etiquetas = (itens) =>
-  `<div class="etiquetas">${itens.map(([emoji, texto], i) => `<span class="etiquetas__item" style="transform:rotate(${[-3, 2, -1.5, 3, -2][i % 5]}deg)"><b>${emoji}</b>${textoHtml(texto)}</span>`).join('')}</div>`;
+  `<div class="etiquetas">${itens.map(([icone, texto], i) => `<span class="etiquetas__item" style="transform:rotate(${[-3, 2, -1.5, 3, -2][i % 5]}deg)">${iconeDaMarca(icone, { tamanho: 66 })}${textoHtml(texto)}</span>`).join('')}</div>`;
 
 // IRS Jovem: a parte isenta em cada um dos 10 anos
 function graficoIrsJovem() {
@@ -349,16 +393,16 @@ function fichaDoMapa() {
   </div>`;
 }
 
-// Uma situação do dia a dia de quem tem consultório (o post 19): um emoji grande e a frase. As de uma só profissão
+// Uma situação do dia a dia de quem tem consultório (o post 19): o ícone da marca num arco e a frase. As de uma só profissão
 // ficam nas cores dela, com a etiqueta "Só quem é … percebe".
-const situacao = ({ numero, total, emoji, titulo, texto = '', profissao = '', quem = '', fundo = 'papel', visual = '' }) =>
+const situacao = ({ numero, total, icone, titulo, texto = '', profissao = '', quem = '', fundo = 'papel', visual = '' }) =>
   naCorDa(
     profissao,
     `<div class="peca peca--${fundo} situacao">
     <div class="topo">${contador(numero, total)}${simbolo()}</div>
     <div class="situacao__corpo">
       ${quem ? `<span class="etiqueta">Só quem é ${escapar(quem)} percebe</span>` : ''}
-      <span class="situacao__emoji">${emoji}</span>
+      <span class="situacao__icone">${iconeDaMarca(icone, { tamanho: 124 })}</span>
       <h2 class="titulo situacao__titulo">${realcar(titulo)}</h2>
       ${texto ? `<p class="texto situacao__texto">${textoHtml(texto)}</p>` : ''}
       ${visual}
@@ -1016,24 +1060,24 @@ const PUBLICACOES = [
       () =>
         capa({
           etiqueta: 'Só quem tem consultório', titulo: 'Coisas que só quem tem *consultório* percebe.', sub: 'Qual é a mais real?', tamanho: 120, foto: 'cafe-e-caderno', foco: 'center 40%',
-          antes: autocolante('Marca um colega 👀', { direita: 80, y: 120, rodar: 6 }),
+          antes: autocolante('Marca um colega', { direita: 80, y: 120, rodar: 6 }),
         }),
-      (n, t) => situacao({ numero: n, total: t, emoji: '🚪', titulo: '«Só mais *uma coisa*…»', texto: 'Já com a mão na porta, no último minuto da consulta.' }),
+      (n, t) => situacao({ numero: n, total: t, icone: 'porta', titulo: '«Só mais *uma coisa*…»', texto: 'Já com a mão na porta, no último minuto da consulta.' }),
       (n, t) =>
         situacao({
-          numero: n, total: t, fundo: 'linho', emoji: '📱', titulo: 'As mensagens às *23h47*.',
+          numero: n, total: t, fundo: 'linho', icone: 'telemovel', titulo: 'As mensagens às *23h47*.',
           visual: conversa([['Olá! Desculpe a hora 🙈 Tem vaga amanhã?', '23:47']]),
         }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'nutricao', quem: 'nutricionista', fundo: 'linho', emoji: '🍰', titulo: 'No jantar de família, toda a gente justifica o que tem *no prato*.' }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'fisioterapia', quem: 'fisioterapeuta', fundo: 'linho', emoji: '🙋', titulo: '«Já agora, podes ver-me só uma *coisinha* nas costas?»', texto: 'Num casamento. Ao jantar. Na fila do supermercado.' }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'terapia-da-fala', quem: 'terapeuta da fala', fundo: 'linho', emoji: '👂', titulo: 'Corriges a pronúncia de toda a gente. *Só na tua cabeça*.' }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'psicologia', quem: 'psicólogo', fundo: 'linho', emoji: '🛋️', titulo: '«Estás a *analisar-me*, não estás?»', texto: 'Sempre que dizes a tua profissão numa festa.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'nutricao', quem: 'nutricionista', fundo: 'linho', icone: 'prato', titulo: 'No jantar de família, toda a gente justifica o que tem *no prato*.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'fisioterapia', quem: 'fisioterapeuta', fundo: 'linho', icone: 'coluna', titulo: '«Já agora, podes ver-me só uma *coisinha* nas costas?»', texto: 'Num casamento. Ao jantar. Na fila do supermercado.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'terapia-da-fala', quem: 'terapeuta da fala', fundo: 'linho', icone: 'orelha', titulo: 'Corriges a pronúncia de toda a gente. *Só na tua cabeça*.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'psicologia', quem: 'psicólogo', fundo: 'linho', icone: 'cadeirao', titulo: '«Estás a *analisar-me*, não estás?»', texto: 'Sempre que dizes a tua profissão numa festa.' }),
       (n, t) =>
         situacao({
-          numero: n, total: t, emoji: '🧾', titulo: 'Explicar outra vez que *sim*, passas fatura.',
+          numero: n, total: t, icone: 'fatura', titulo: 'Explicar outra vez que *sim*, passas fatura.',
           visual: conversa([['Boa tarde! Passa fatura?', '14:10'], ['Sim, sempre, com o seu contribuinte 🙂', '14:12', true]]),
         }),
-      (n, t) => situacao({ numero: n, total: t, emoji: '🤯', titulo: 'Abril. O IRS a *recibos verdes*.', texto: 'E a pergunta de sempre: «afinal, quanto fica para mim?»' }),
+      (n, t) => situacao({ numero: n, total: t, icone: 'calendario', titulo: 'Abril. O IRS a *recibos verdes*.', texto: 'E a pergunta de sempre: «afinal, quanto fica para mim?»' }),
       (n, t) =>
         final({
           numero: n, total: t,
@@ -1050,13 +1094,13 @@ const PUBLICACOES = [
       () =>
         capa({
           etiqueta: 'POV', titulo: 'Abriste *consultório*.', sub: 'E ninguém te avisou do resto.', tamanho: 150, foto: 'sala-branca', foco: 'center 55%',
-          antes: autocolante('😅 é real', { direita: 90, y: 120, rodar: 8 }),
+          antes: autocolante('É real.', { direita: 90, y: 120, rodar: 8 }),
         }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
           titulo: 'Agora também tratas *de*…',
-          visual: etiquetas([['🧾', 'As contas e os recibos'], ['📱', 'As mensagens às 23h'], ['🎨', 'O site'], ['📸', 'O Instagram'], ['🤯', 'O IRS em abril']]),
+          visual: etiquetas([['calculadora', 'As contas e os recibos'], ['balao', 'As mensagens às 23h'], ['janela', 'O site'], ['camara', 'O Instagram'], ['calendario', 'O IRS em abril']]),
         }),
       (n, t) =>
         conteudo({
@@ -1086,7 +1130,7 @@ const PUBLICACOES = [
       () =>
         capa({
           etiqueta: 'Guarda isto', titulo: 'Coisas que *ninguém* me disse quando abri atividade.', sub: 'Nas notas do telemóvel, às 23h12.', tamanho: 112,
-          antes: autocolante('📌 Guarda', { direita: 90, y: 110, rodar: 7 }),
+          antes: autocolante('Guarda isto', { direita: 90, y: 110, rodar: 7 }),
         }),
       ...NOTA.itens.map((_, i) => (n, t) => `<div class="peca peca--linho nota-slide"><div class="topo">${contador(n, t)}${simbolo()}</div>${notas({ ...NOTA, ate: i + 1 })}</div>`),
       (n, t) =>
@@ -1103,7 +1147,7 @@ const PUBLICACOES = [
     slides: [
       () => `<div class="peca peca--papel tweet-slide">${autocolante('Opinião impopular', { x: 88, y: 120, rodar: -4 })}${tweet('Um site com as vagas erradas é pior do que não ter site.')}<span class="deslizar deslizar--solto">${ICONE.seta}</span></div>`,
       (n, t) =>
-        `<div class="peca peca--linho tweet-slide"><div class="topo">${contador(n, t)}${simbolo()}</div>${tweet('Quem te procura quer saber três coisas: se tens vaga, quanto custa e como marcar. Se o site diz «aceito novos pacientes» e a agenda está cheia desde março, a primeira impressão já correu mal.', { rodape: ['💬 12', '🔁 4', '♡ 38'] })}</div>`,
+        `<div class="peca peca--linho tweet-slide"><div class="topo">${contador(n, t)}${simbolo()}</div>${tweet('Quem te procura quer saber três coisas: se tens vaga, quanto custa e como marcar. Se o site diz «aceito novos pacientes» e a agenda está cheia desde março, a primeira impressão já correu mal.', { rodape: [['responder', '12'], ['partilhar', '4'], ['guardar', '38']] })}</div>`,
       (n, t) =>
         final({
           numero: n, total: t,
@@ -1364,7 +1408,7 @@ STORIES.push(
   },
   {
     ficheiro: '45-mostra-o-teu-consultorio',
-    html: story({ etiqueta: 'Adiciona o teu', titulo: 'Mostra-nos o teu *consultório* 📸', tamanho: 120, foto: 'sala-com-sol', texto: 'Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.' }),
+    html: story({ etiqueta: 'Adiciona o teu', titulo: 'Mostra-nos o teu *consultório*.', tamanho: 120, foto: 'sala-com-sol', texto: 'Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.' }),
   },
   {
     ficheiro: '46-termina-a-frase',
@@ -1374,7 +1418,7 @@ STORIES.push(
     ficheiro: '47-a-tua-agenda',
     html: story({
       fundo: 'linho', etiqueta: 'Diz-nos', titulo: 'Como está a tua *agenda* esta semana?', tamanho: 112,
-      visual: `<div class="agenda-emoji"><span>🔥<small>Cheia</small></span><span>🙂<small>Equilibrada</small></span><span>🦗<small>Com vagas</small></span></div>`,
+      visual: `<div class="agenda-icones">${[['agendaCheia', 'Cheia'], ['agendaMeio', 'Equilibrada'], ['agendaVagas', 'Com vagas']].map(([icone, nome]) => `<span>${iconeDaMarca(icone, { tamanho: 150 })}<small>${nome}</small></span>`).join('')}</div>`,
     }),
   },
 );
@@ -1542,7 +1586,8 @@ ul { list-style: none; }
 
 /* Uma situação: o emoji num círculo, a frase grande */
 .situacao__corpo { position: relative; z-index: 2; margin: auto 0; }
-.situacao__emoji { display: grid; place-items: center; width: 210px; height: 210px; margin-top: 34px; border-radius: 50%; background: #fff; font-size: 120px; line-height: 1; box-shadow: 0 30px 50px -30px rgba(20, 53, 45, 0.45); }
+/* O ícone num arco branco, a forma da porta da marca */
+.situacao__icone { display: grid; place-items: center; width: 200px; height: 236px; margin-top: 34px; padding-top: 14px; border-radius: 100px 100px 30px 30px; background: #fff; color: #14352D; box-shadow: 0 30px 50px -30px rgba(20, 53, 45, 0.45); }
 .situacao__titulo { margin-top: 48px; font-size: 96px; max-width: 900px; }
 .situacao__texto { margin-top: 30px; max-width: 860px; }
 
@@ -1572,14 +1617,17 @@ ul { list-style: none; }
 .tweet__nome small { display: block; font-size: 30px; font-weight: 500; color: #4D5A54; }
 .tweet__texto { margin: 40px 0 0; font-size: 60px; font-weight: 500; line-height: 1.24; color: #14352D; text-wrap: pretty; }
 .tweet-slide .tweet__texto:only-of-type { font-size: 60px; }
-.tweet__rodape { display: flex; gap: 44px; margin: 44px 0 0; padding-top: 30px; border-top: 1px solid #ECE6DB; font-size: 30px; color: #4D5A54; }
+.tweet__rodape { display: flex; gap: 52px; margin: 44px 0 0; padding-top: 30px; border-top: 1px solid #ECE6DB; font-size: 30px; color: #4D5A54; }
+.tweet__rodape span { display: inline-flex; align-items: center; gap: 12px; }
+.tweet__rodape svg { width: 36px; height: 36px; }
 .deslizar--solto { position: absolute; right: 88px; bottom: 88px; }
 
 /* POV: as etiquetas tortas */
 .etiquetas { position: relative; z-index: 2; display: grid; justify-items: start; gap: 22px; margin-top: 60px; }
 .etiquetas__item { display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px; border-radius: 999px; background: #fff; border: 2px solid #14352D; font-size: 46px; font-weight: 600; color: #14352D; box-shadow: 0 18px 30px -22px rgba(20, 53, 45, 0.5); }
-.etiquetas__item:nth-child(2n) { margin-left: 120px; background: #F2A65A; border-color: #F2A65A; }
-.etiquetas__item b { font-size: 50px; }
+/* Em pinho, não em alperce: o pormenor alperce dos ícones nunca vai sobre alperce */
+.etiquetas__item:nth-child(2n) { margin-left: 120px; background: #14352D; border-color: #14352D; color: #FAF7F2; }
+.icone-marca { flex: none; display: block; }
 
 /* O bingo */
 .bingo { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
@@ -1588,11 +1636,11 @@ ul { list-style: none; }
 .bingo__casa--livre small { font-size: 28px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .bingo__pedido { margin-top: 40px; text-align: center; }
 
-/* Termina a frase: as aspas em grande; a agenda em emoji */
+/* Termina a frase: as aspas em grande; a agenda com os ícones da marca */
 .aspas { position: relative; z-index: 1; margin: 30px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 520px; line-height: 0.7; color: #F2A65A; }
-.agenda-emoji { position: relative; z-index: 2; display: flex; gap: 22px; margin-top: 70px; }
-.agenda-emoji span { flex: 1; display: grid; justify-items: center; gap: 16px; padding: 40px 10px; border-radius: 40px; background: #fff; border: 1px solid #E5DFD4; font-size: 110px; line-height: 1; }
-.agenda-emoji small { font-size: 32px; font-weight: 600; color: #14352D; }
+.agenda-icones { position: relative; z-index: 2; display: flex; gap: 22px; margin-top: 70px; }
+.agenda-icones span { flex: 1; display: grid; justify-items: center; gap: 14px; padding: 40px 10px 34px; border-radius: 110px 110px 36px 36px; background: #fff; border: 1px solid #E5DFD4; color: #14352D; }
+.agenda-icones small { font-size: 32px; font-weight: 600; }
 
 /* Uma conversa de mensagens */
 .conversa { position: relative; z-index: 2; display: grid; gap: 24px; margin-top: 70px; }

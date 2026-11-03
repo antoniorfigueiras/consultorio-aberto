@@ -275,7 +275,7 @@ Duas stories seguidas.
 
 ## 45. Mostra-nos o teu consultório (semana 3)
 
-- **Imagem:** `45-mostra-o-teu-consultorio.png`, a sala com sol: "Mostra-nos o teu consultório 📸" Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.
+- **Imagem:** `45-mostra-o-teu-consultorio.png`, a sala com sol: "Mostra-nos o teu consultório." Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.
 - **Autocolante:** "Adiciona o teu", com "O meu consultório 📸". Cada pessoa que adiciona a sua leva a corrente aos seguidores dela.
 
 ## 46. Termina a frase (semana 4)
@@ -285,5 +285,5 @@ Duas stories seguidas.
 
 ## 47. A tua agenda (semana 6)
 
-- **Imagem:** `47-a-tua-agenda.png`: "Como está a tua agenda esta semana?" 🔥 Cheia, 🙂 Equilibrada, 🦗 Com vagas.
+- **Imagem:** `47-a-tua-agenda.png`: "Como está a tua agenda esta semana?" Três agendas, com os ícones da marca: cheia, equilibrada e com vagas.
 - **Autocolante:** sondagem, com as três. A quem responder "Com vagas", a story 19 (passa à frente) ou a 21 (o resumo de segunda) no dia seguinte.
