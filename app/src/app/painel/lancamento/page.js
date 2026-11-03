@@ -5,9 +5,8 @@ import Cabecalho from '@/componentes/Cabecalho';
 import ConvitesDoPiloto from '@/componentes/ConvitesDoPiloto';
 import EnvioLancamento from '@/componentes/EnvioLancamento';
 import MenuPainel from '@/componentes/MenuPainel';
-import { contarPorAvisar, convitesPiloto, envioLancamento, listaDeLancamento, obterCliente, respostasDaLista } from '@/lib/bd';
+import { contarPorAvisar, convitesPiloto, envioLancamento, listaDeLancamento, obterCliente, pedidosDoPiloto, respostasDaLista } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
-import { urlPublico } from '@/lib/caminhos';
 import { emailConfigurado } from '@/lib/email';
 import { diaPorExtenso } from '@/lib/disponibilidade';
 import {
@@ -16,7 +15,7 @@ import {
 } from '@/lib/lancamento';
 import { configPrincipal } from '@/lib/modelo';
 import { dataCompleta } from '@/lib/pagamentos';
-import { MAXIMO_NOTA_PILOTO, ateQuandoEGratis, mensagemDoPiloto } from '@/lib/piloto';
+import { MAXIMO_NOTA_PILOTO, ateQuandoEGratis, ligacaoDoPiloto, mensagemDoPiloto } from '@/lib/piloto';
 import { eAdmin } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
@@ -55,19 +54,28 @@ export default async function Lancamento() {
     : preLancamento()
       ? 'A página principal e o /comecar ainda estão em pré-lançamento. No dia do lançamento, muda "preLancamento" para false em modelos/principal/config.json e volta aqui para enviar.'
       : '';
-  // Os convites do piloto (lib/piloto.js), com a ligação e a mensagem prontas a copiar
+  // Os convites do piloto (lib/piloto.js), com a ligação e a mensagem prontas a copiar, e quem pediu para entrar
   const doPiloto = convitesPiloto().map((convite) => {
-    const ligacao = `${urlPublico() || origem}/comecar?piloto=${convite.codigo}&de=piloto`;
+    const ligacao = ligacaoDoPiloto(convite.codigo, origem);
     const cliente = convite.clienteId ? obterCliente(convite.clienteId) : null;
     return {
       codigo: convite.codigo,
       nota: convite.nota,
       ligacao,
       mensagem: mensagemDoPiloto(ligacao),
-      cliente: cliente ? { id: cliente.id, nome: cliente.dados.nome } : null,
+      cliente: cliente ? { id: cliente.id, nome: cliente.dados.nome, publicado: cliente.estado === 'publicado' } : null,
       usado: convite.clienteId !== null,
+      enviadoEm: convite.enviadoEm,
+      opiniaoEm: convite.opiniaoEm,
+      fimEm: convite.fimEm,
     };
   });
+  const pediramPiloto = pedidosDoPiloto().map((inscrito) => ({
+    id: inscrito.id,
+    email: inscrito.email,
+    origem: nomeDaOrigem(inscrito.origem),
+    pediuEm: inscrito.pilotoEm,
+  }));
 
   return (
     <>
@@ -93,7 +101,14 @@ export default async function Lancamento() {
 
         <p className="nota-app">{prazo}</p>
 
-        <ConvitesDoPiloto convites={doPiloto} ate={ateQuandoEGratis()} aberto={aberto} maximoNota={MAXIMO_NOTA_PILOTO} />
+        <ConvitesDoPiloto
+          convites={doPiloto}
+          pediram={pediramPiloto}
+          ate={ateQuandoEGratis()}
+          aberto={aberto}
+          maximoNota={MAXIMO_NOTA_PILOTO}
+          semEmail={!emailConfigurado()}
+        />
 
         <EnvioLancamento
           inicial={emCurso && emCurso.etapa === 0 ? { assunto: emCurso.assunto, texto: emCurso.texto } : mensagemSugerida(origem)}

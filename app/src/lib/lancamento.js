@@ -196,6 +196,25 @@ function perguntaHtml(inscrito) {
   </section>`;
 }
 
+// O pedido para entrar no piloto (lib/piloto.js), na página de confirmação: só para psicólogos, e sem JavaScript. A caixa
+// é o consentimento para o email do convite, porque a inscrição na lista só promete o email do lançamento.
+function pilotoHtml(inscrito) {
+  if (inscrito.profissao !== 'psicologia') return '';
+  if (inscrito.pilotoEm) {
+    return '<section class="pergunta" id="piloto"><p class="pergunta__obrigado"><strong>Pediste para entrar no piloto.</strong> Se fores um dos escolhidos, recebes o convite por email.</p></section>';
+  }
+  const dias = Number(configPrincipal().diasPrecoLancamento) || 30;
+  return `<section class="pergunta" id="piloto" aria-labelledby="t-piloto">
+    <h2 id="t-piloto">Queres entrar no piloto?</h2>
+    <p>Antes de abrirmos, vamos fazer o site a 3 a 5 psicólogos da lista sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
+    <form method="post" action="/api/lancamento/piloto">
+      <input type="hidden" name="t" value="${escapar(inscrito.token)}">
+      <label class="pergunta__opcao"><input type="checkbox" name="piloto" value="sim" required> Quero ser convidado. Aceito receber um email com o convite, se for um dos escolhidos.</label>
+      <button class="botao botao--primario" type="submit">Quero entrar no piloto</button>
+    </form>
+  </section>`;
+}
+
 // O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
 const mensagemDoConvite = (ligacao) =>
   `Conheces o Consultório Aberto? São sites para psicólogos, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
@@ -233,6 +252,7 @@ export function mensagemDaFila(inscrito, origem) {
     </p>
     <p class="fila__nota">Para voltares a ver o teu lugar, abre outra vez o link do email de confirmação.</p>
     ${perguntaHtml(inscrito)}
+    ${pilotoHtml(inscrito)}
     <script>
     (() => {
       const mensagem = ${JSON.stringify(mensagem).replace(/</g, '\\u003c')};

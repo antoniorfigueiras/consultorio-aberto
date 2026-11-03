@@ -132,8 +132,14 @@ function bd() {
   // Em JSON, também fora dos dados do site: em que passo está o perfil no Google Maps e o acordo de fundador
   if (!colunas.includes('google')) ligacao.exec("ALTER TABLE clientes ADD COLUMN google TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('fundador')) ligacao.exec("ALTER TABLE clientes ADD COLUMN fundador TEXT NOT NULL DEFAULT ''");
-  // Os convites para o piloto (lib/piloto.js): cada código serve para um pedido, antes de abrirmos (cliente_id: quem o usou)
+  // Os convites para o piloto (lib/piloto.js): cada código serve para um pedido, antes de abrirmos (cliente_id: quem o
+  // usou). inscrito_id: a inscrição da lista que pediu para entrar, se o convite foi por email; os _em: quando saiu o
+  // email do convite, o que pede a opinião e o do fim do piloto.
   ligacao.exec('CREATE TABLE IF NOT EXISTS convites_piloto (codigo TEXT PRIMARY KEY, nota TEXT NOT NULL, criado_em TEXT NOT NULL, cliente_id INTEGER)');
+  const colunasDoPiloto = ligacao.prepare('PRAGMA table_info(convites_piloto)').all().map((coluna) => coluna.name);
+  for (const coluna of ['inscrito_id INTEGER', 'enviado_em TEXT', 'opiniao_em TEXT', 'fim_em TEXT']) {
+    if (!colunasDoPiloto.includes(coluna.split(' ')[0])) ligacao.exec(`ALTER TABLE convites_piloto ADD COLUMN ${coluna}`);
+  }
   // De onde veio o pedido (por exemplo, instagram) e quem o convidou
   if (!colunas.includes('origem')) ligacao.exec("ALTER TABLE clientes ADD COLUMN origem TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
@@ -147,6 +153,8 @@ function bd() {
   // Os lembretes depois do email do lançamento (lib/lancamento.js, LEMBRETES): quantos recebeu e quando foi o último
   if (!colunasDaLista.includes('lembretes')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN lembretes INTEGER NOT NULL DEFAULT 0');
   if (!colunasDaLista.includes('lembrado_em')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN lembrado_em TEXT');
+  // Quando pediu, na página de confirmação, para ser convidado para o piloto (lib/piloto.js): o consentimento para esse email
+  if (!colunasDaLista.includes('piloto_em')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN piloto_em TEXT');
   // O envio que está a meio: 0 é o email do lançamento; 1 e 2, os lembretes
   const colunasDoEnvio = ligacao.prepare('PRAGMA table_info(envio_lancamento)').all().map((coluna) => coluna.name);
   if (!colunasDoEnvio.includes('etapa')) ligacao.exec('ALTER TABLE envio_lancamento ADD COLUMN etapa INTEGER NOT NULL DEFAULT 0');
@@ -406,6 +414,7 @@ const paraInscrito = (linha) =>
     emailBase: linha.email_base || linha.email,
     respondeu: Boolean(linha.respondeu),
     lembretes: Number(linha.lembretes ?? 0),
+    pilotoEm: linha.piloto_em ?? null,
   };
 
 // O email sem as variantes que vão dar à mesma caixa (as maiúsculas, a +etiqueta e, no Gmail, os pontos):
@@ -426,6 +435,11 @@ export function inscreverNaLista({ email, profissao, origem, token, convidadoPor
 }
 
 export const inscritoPorToken = (token) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE token = ?').get(String(token ?? '')));
+export const inscritoPorId = (id) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE id = ?').get(Number(id)));
+
+// Marca que pediu para entrar no piloto (lib/piloto.js). Só a primeira vez conta.
+export const pedirPiloto = (id) =>
+  bd().prepare('UPDATE lista_lancamento SET piloto_em = ? WHERE id = ? AND piloto_em IS NULL').run(new Date().toISOString(), Number(id)).changes > 0;
 export const inscritoPorCodigo = (codigo) => paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE codigo = ?').get(String(codigo ?? '')));
 
 // Se este email (sem variantes) já está na lista, noutra inscrição
@@ -590,7 +604,25 @@ const paraConvitePiloto = (linha) => ({
   nota: linha.nota,
   criadoEm: linha.criado_em,
   clienteId: linha.cliente_id == null ? null : Number(linha.cliente_id),
+  inscritoId: linha.inscrito_id == null ? null : Number(linha.inscrito_id),
+  enviadoEm: linha.enviado_em ?? null,
+  opiniaoEm: linha.opiniao_em ?? null,
+  fimEm: linha.fim_em ?? null,
 });
+
+// O convite que já foi criado para esta inscrição da lista, se houver
+export function convitePilotoDoInscrito(inscritoId) {
+  const linha = bd().prepare('SELECT * FROM convites_piloto WHERE inscrito_id = ?').get(Number(inscritoId));
+  return linha ? paraConvitePiloto(linha) : null;
+}
+
+// Quando saiu cada email do piloto: enviado (o convite), opiniao ou fim
+const COLUNAS_DOS_EMAILS = { enviado: 'enviado_em', opiniao: 'opiniao_em', fim: 'fim_em' };
+export function marcarEmailDoPiloto(codigo, email) {
+  const coluna = COLUNAS_DOS_EMAILS[email];
+  if (!coluna) throw new Error(`Email do piloto desconhecido: ${email}`);
+  bd().prepare(`UPDATE convites_piloto SET ${coluna} = ? WHERE codigo = ?`).run(new Date().toISOString(), String(codigo));
+}
 
 export function convitePiloto(codigo) {
   const linha = bd().prepare('SELECT * FROM convites_piloto WHERE codigo = ?').get(String(codigo));
@@ -599,10 +631,21 @@ export function convitePiloto(codigo) {
 
 export const convitesPiloto = () => bd().prepare('SELECT * FROM convites_piloto ORDER BY criado_em').all().map(paraConvitePiloto);
 
-export function criarConvitePiloto(codigo, nota) {
-  bd().prepare('INSERT INTO convites_piloto (codigo, nota, criado_em) VALUES (?, ?, ?)').run(codigo, nota, new Date().toISOString());
+export function criarConvitePiloto(codigo, nota, inscritoId = null) {
+  bd()
+    .prepare('INSERT INTO convites_piloto (codigo, nota, criado_em, inscrito_id) VALUES (?, ?, ?, ?)')
+    .run(codigo, nota, new Date().toISOString(), inscritoId == null ? null : Number(inscritoId));
   return convitePiloto(codigo);
 }
+
+// As inscrições confirmadas que pediram para entrar no piloto e ainda não têm convite, pela ordem do pedido
+export const pedidosDoPiloto = () =>
+  bd()
+    .prepare(
+      'SELECT * FROM lista_lancamento WHERE piloto_em IS NOT NULL AND confirmado_em IS NOT NULL AND id NOT IN (SELECT inscrito_id FROM convites_piloto WHERE inscrito_id IS NOT NULL) ORDER BY piloto_em',
+    )
+    .all()
+    .map(paraInscrito);
 
 // Marca o convite como usado por este cliente. Devolve false se já tinha sido usado.
 export const usarConvitePiloto = (codigo, clienteId) =>

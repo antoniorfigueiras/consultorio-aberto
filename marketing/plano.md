@@ -128,9 +128,11 @@ Antes de abrir, 3 a 5 psicólogos da lista fazem o site sem pagar, em troca da o
   - um recém-formado;
   - se aparecer, uma clínica pequena.
 - **Como:**
-  - no painel, em "Lista de lançamento" → "O piloto", crias um convite para cada pessoa (serve para um pedido) e copias a mensagem pronta;
-  - envias do `ola@` ou do Instagram do projeto;
-  - quem entra pelo convite faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em 48 horas.
+  - quem confirma a inscrição na lista vê a pergunta "Queres entrar no piloto?" e, se marcar a caixa, aceita receber o convite por email (a lista só promete o email do lançamento: sem esta caixa, não se escreve a ninguém);
+  - no painel, em "Lista de lançamento" → "O piloto", aparecem em "Pediram para entrar": escolhes os mais variados e carregas em "Enviar o convite por email";
+  - para quem chegar por mensagem no Instagram, crias lá um convite à mão e copias a mensagem pronta;
+  - cada convite serve para um pedido: a pessoa faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em 48 horas;
+  - com o site publicado, carregas em "Pedir a opinião" (o email com as cinco perguntas abaixo) e, uma semana antes do fim, em "Avisar do fim do piloto". As respostas chegam ao `ola@`.
 - **O que pedes em troca:** respostas curtas, por escrito, a cinco perguntas (ou 15 minutos de chamada, se a pessoa preferir):
   1. O que foi mais difícil ou confuso no `/comecar`?
   2. O site parece teu? O que mudavas?
