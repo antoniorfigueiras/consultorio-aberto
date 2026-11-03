@@ -9,11 +9,11 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 | Semana | Stories |
 |---|---|
 | 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 31 (que profissão?), 41 (qual é a tua cor?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
-| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 37a e 37b (quiz dos psicólogos), 35 (a quota da tua Ordem) |
-| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 39a e 39b (quiz dos fisioterapeutas), 12 (os papéis) |
-| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 40a e 40b (quiz da terapia da fala), 14 (diretório), 15 (dica da cédula) |
+| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 37a e 37b (quiz dos psicólogos), 44 (bingo), 35 (a quota da tua Ordem) |
+| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 39a e 39b (quiz dos fisioterapeutas), 45 (mostra o teu consultório), 12 (os papéis) |
+| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 40a e 40b (quiz da terapia da fala), 46 (termina a frase), 14 (diretório), 15 (dica da cédula) |
 | 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 38a e 38b (quiz dos nutricionistas), 36 (a licença), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
-| 6 (5 a 11 de abril) | 19 (passa à frente), 43 (consultório ou online?), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
+| 6 (5 a 11 de abril) | 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
 | 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
 | 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
 
@@ -267,3 +267,23 @@ Duas stories seguidas.
 
 - **Imagem:** `43-consultorio-ou-online.png`: a sala em cima, o portátil em baixo, e ao meio "Onde preferes dar consultas?"
 - **Autocolante:** sondagem, com "Consultório" e "Online" (ou "Os dois", se usares o quiz com três opções).
+
+## 44. Bingo de quem tem consultório (semana 2)
+
+- **Imagem:** `44-bingo.png`: "Bingo de quem tem consultório." Tira print e marca as tuas. As casas: mensagem às 23h, «Passa fatura?», desmarcação 10 minutos antes, o IRS em abril, a livre (com o símbolo), o café frio entre consultas, «Tem vaga para ontem?», a agenda num caderno, o site com o horário antigo.
+- **Sem autocolante:** quem joga tira print, marca as suas e partilha (e marca-nos). Responde às respostas e partilha as melhores, com autorização.
+
+## 45. Mostra-nos o teu consultório (semana 3)
+
+- **Imagem:** `45-mostra-o-teu-consultorio.png`, a sala com sol: "Mostra-nos o teu consultório 📸" Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.
+- **Autocolante:** "Adiciona o teu", com "O meu consultório 📸". Cada pessoa que adiciona a sua leva a corrente aos seguidores dela.
+
+## 46. Termina a frase (semana 4)
+
+- **Imagem:** `46-termina-a-frase.png`, no pinho: "Ter consultório é…" (com as aspas em grande).
+- **Autocolante:** caixa de perguntas, "Termina a frase". As melhores respostas (sem nomes, com autorização) dão uma story de seguida.
+
+## 47. A tua agenda (semana 6)
+
+- **Imagem:** `47-a-tua-agenda.png`: "Como está a tua agenda esta semana?" 🔥 Cheia, 🙂 Equilibrada, 🦗 Com vagas.
+- **Autocolante:** sondagem, com as três. A quem responder "Com vagas", a story 19 (passa à frente) ou a 21 (o resumo de segunda) no dia seguinte.

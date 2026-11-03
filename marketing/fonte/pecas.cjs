@@ -286,6 +286,32 @@ const storyDaProfissao = ({ profissao = '', etiqueta, titulo, foto, foco = 'cent
   </div>`,
   );
 
+// Um autocolante rodado, como os do Instagram (x ou direita, e y: onde fica; rodar: em graus). Preso à direita, não sai
+// da peça, seja qual for o comprimento do texto.
+const autocolante = (texto, { x, direita, y, rodar = -6, claro = false } = {}) =>
+  `<span class="autocolante${claro ? ' autocolante--claro' : ''}" style="${direita !== undefined ? `right:${direita}px` : `left:${x}px`};top:${y}px;transform:rotate(${rodar}deg)">${textoHtml(texto)}</span>`;
+
+// As notas do telemóvel: o título, a data e a lista. ate: quantos itens já se veem (a nota vai-se escrevendo de slide
+// para slide); o último que se vê fica realçado.
+const CERTO_DA_NOTA = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4L18 8"/></svg>';
+const notas = ({ titulo, data, itens, ate = itens.length }) =>
+  `<div class="notas"><p class="notas__barra"><span>‹ Notas</span><span>Feito</span></p><p class="notas__titulo">${textoHtml(titulo)}</p><p class="notas__data">${escapar(data)}</p><ul>${itens
+    .slice(0, ate)
+    .map((item, i) => `<li class="${i === ate - 1 ? 'notas__novo' : ''}"><span class="notas__bola">${i < ate - 1 ? CERTO_DA_NOTA : ''}</span><span>${textoHtml(item)}</span></li>`)
+    .join('')}</ul></div>`;
+
+// Um cartão de tweet, da conta do Consultório Aberto
+const tweet = (texto, { rodape = ['💬 Responde', '🔁 Partilha', '♡ Guarda'] } = {}) =>
+  `<div class="tweet"><div class="tweet__topo"><span class="tweet__avatar">${simbolo({ anel: '#FAF7F2', altura: 56 })}</span><p class="tweet__nome">Consultório Aberto<small>@consultorioaberto</small></p></div><p class="tweet__texto">${textoHtml(texto)}</p><p class="tweet__rodape">${rodape.map((parte) => `<span>${escapar(parte)}</span>`).join('')}</p></div>`;
+
+// O bingo: 9 casas, a do meio é a livre, em pinho, com o símbolo da versão escura (o traço alperce nunca vai sobre alperce)
+const bingo = (casas) =>
+  `<div class="bingo">${casas.map((casa) => (casa ? `<span class="bingo__casa">${textoHtml(casa)}</span>` : `<span class="bingo__casa bingo__casa--livre">${simbolo({ anel: '#FAF7F2', altura: 70 })}<small>Livre</small></span>`)).join('')}</div>`;
+
+// "Agora também tratas de…": cada coisa numa etiqueta com um emoji, umas por cima das outras, tortas
+const etiquetas = (itens) =>
+  `<div class="etiquetas">${itens.map(([emoji, texto], i) => `<span class="etiquetas__item" style="transform:rotate(${[-3, 2, -1.5, 3, -2][i % 5]}deg)"><b>${emoji}</b>${textoHtml(texto)}</span>`).join('')}</div>`;
+
 // IRS Jovem: a parte isenta em cada um dos 10 anos
 function graficoIrsJovem() {
   const grupos = [
@@ -322,6 +348,37 @@ function fichaDoMapa() {
     <ul>${linhas.map(([icone, rotulo, valor]) => `<li><span class="ficha-mapa__icone">${ICONE[icone]}</span><span><small>${rotulo}</small>${escapar(valor)}</span><span class="ficha-mapa__certo">${ICONE.certo}</span></li>`).join('')}</ul>
   </div>`;
 }
+
+// Uma situação do dia a dia de quem tem consultório (o post 19): um emoji grande e a frase. As de uma só profissão
+// ficam nas cores dela, com a etiqueta "Só quem é … percebe".
+const situacao = ({ numero, total, emoji, titulo, texto = '', profissao = '', quem = '', fundo = 'papel', visual = '' }) =>
+  naCorDa(
+    profissao,
+    `<div class="peca peca--${fundo} situacao">
+    <div class="topo">${contador(numero, total)}${simbolo()}</div>
+    <div class="situacao__corpo">
+      ${quem ? `<span class="etiqueta">Só quem é ${escapar(quem)} percebe</span>` : ''}
+      <span class="situacao__emoji">${emoji}</span>
+      <h2 class="titulo situacao__titulo">${realcar(titulo)}</h2>
+      ${texto ? `<p class="texto situacao__texto">${textoHtml(texto)}</p>` : ''}
+      ${visual}
+    </div>
+  </div>`,
+  );
+
+// A nota do telemóvel do post 21: o que muda no 1.º e no 2.º ano a recibos verdes (valores de 2026, como no guia de
+// quanto cobrar e na calculadora)
+const NOTA = {
+  titulo: 'Coisas que ninguém me disse quando abri atividade',
+  data: '12 de março de 2027 às 23:12',
+  itens: [
+    'Nos primeiros 12 meses, não se paga Segurança Social (se é a primeira vez a recibos verdes).',
+    'No 1.º ano, o IRS só conta 37,5% do que se fatura; no 2.º, 56,25% (sem salário).',
+    'Até aos 35 anos, o IRS Jovem isenta 100% no 1.º ano de trabalho.',
+    'Só com recibos verdes, até cerca de 12 000 € por ano, não há IRS a pagar.',
+    'Com um salário de pelo menos 537,13 €, a Segurança Social dos recibos verdes muitas vezes é zero.',
+  ],
+};
 
 // ---------- As publicações ----------
 
@@ -956,38 +1013,102 @@ const PUBLICACOES = [
   {
     pasta: '19-so-quem-tem-consultorio',
     slides: [
-      () => capa({ etiqueta: 'Só quem tem consultório', titulo: 'Coisas que só quem tem *consultório* percebe.', sub: 'Marca um colega.', tamanho: 120, foto: 'cafe-e-caderno', foco: 'center 40%' }),
-      (n, t) =>
-        conteudo({
-          numero: n, total: t, centrar: true,
-          titulo: 'As mensagens às *23h47*.',
-          visual: conversa([['Olá! Desculpe a hora. Tem vaga amanhã?', '23:47'], ['Olá! Amanhã não, mas tenho quinta às 18h.', '08:02', true]]),
+      () =>
+        capa({
+          etiqueta: 'Só quem tem consultório', titulo: 'Coisas que só quem tem *consultório* percebe.', sub: 'Qual é a mais real?', tamanho: 120, foto: 'cafe-e-caderno', foco: 'center 40%',
+          antes: autocolante('Marca um colega 👀', { direita: 80, y: 120, rodar: 6 }),
         }),
+      (n, t) => situacao({ numero: n, total: t, emoji: '🚪', titulo: '«Só mais *uma coisa*…»', texto: 'Já com a mão na porta, no último minuto da consulta.' }),
       (n, t) =>
-        conteudo({
-          numero: n, total: t, fundo: 'linho', centrar: true,
-          titulo: 'O primeiro IRS a *recibos verdes*.',
-          visual: conversa([['Afinal, quanto é que fica para mim?', 'Abril, todos os anos', true]]),
-          texto: 'A Segurança Social, o IRS, o IRS Jovem… e a pergunta de sempre.',
+        situacao({
+          numero: n, total: t, fundo: 'linho', emoji: '📱', titulo: 'As mensagens às *23h47*.',
+          visual: conversa([['Olá! Desculpe a hora 🙈 Tem vaga amanhã?', '23:47']]),
         }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'nutricao', quem: 'nutricionista', fundo: 'linho', emoji: '🍰', titulo: 'No jantar de família, toda a gente justifica o que tem *no prato*.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'fisioterapia', quem: 'fisioterapeuta', fundo: 'linho', emoji: '🙋', titulo: '«Já agora, podes ver-me só uma *coisinha* nas costas?»', texto: 'Num casamento. Ao jantar. Na fila do supermercado.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'terapia-da-fala', quem: 'terapeuta da fala', fundo: 'linho', emoji: '👂', titulo: 'Corriges a pronúncia de toda a gente. *Só na tua cabeça*.' }),
+      (n, t) => situacao({ numero: n, total: t, profissao: 'psicologia', quem: 'psicólogo', fundo: 'linho', emoji: '🛋️', titulo: '«Estás a *analisar-me*, não estás?»', texto: 'Sempre que dizes a tua profissão numa festa.' }),
       (n, t) =>
-        conteudo({
-          numero: n, total: t, centrar: true,
-          titulo: 'Explicar outra vez que *sim*, passas fatura.',
+        situacao({
+          numero: n, total: t, emoji: '🧾', titulo: 'Explicar outra vez que *sim*, passas fatura.',
           visual: conversa([['Boa tarde! Passa fatura?', '14:10'], ['Sim, sempre, com o seu contribuinte 🙂', '14:12', true]]),
         }),
-      (n, t) =>
-        conteudo({
-          numero: n, total: t, fundo: 'linho', centrar: true,
-          titulo: 'Atualizar o *Instagram*, o Google, o site…',
-          texto: 'E ainda dar consultas. Se tens vagas, quem te procura tem de as ver.',
-          visual: lista(['Instagram', 'Google Maps', 'O site', 'O WhatsApp'], { topo: 56 }),
-        }),
+      (n, t) => situacao({ numero: n, total: t, emoji: '🤯', titulo: 'Abril. O IRS a *recibos verdes*.', texto: 'E a pergunta de sempre: «afinal, quanto fica para mim?»' }),
       (n, t) =>
         final({
           numero: n, total: t,
           titulo: 'Qual é a tua? *Conta-nos*.',
           texto: 'E marca um colega que também passa por isto.',
+        }),
+    ],
+  },
+
+  // ---------- Formatos de criador: POV, as notas do telemóvel, a opinião impopular ----------
+  {
+    pasta: '20-pov-abriste-consultorio',
+    slides: [
+      () =>
+        capa({
+          etiqueta: 'POV', titulo: 'Abriste *consultório*.', sub: 'E ninguém te avisou do resto.', tamanho: 150, foto: 'sala-branca', foco: 'center 55%',
+          antes: autocolante('😅 é real', { direita: 90, y: 120, rodar: 8 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'Agora também tratas *de*…',
+          visual: etiquetas([['🧾', 'As contas e os recibos'], ['📱', 'As mensagens às 23h'], ['🎨', 'O site'], ['📸', 'O Instagram'], ['🤯', 'O IRS em abril']]),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'E as consultas? *Também*.',
+          visual: conversa([['Olá! Ainda tem vaga para hoje?', '13:58'], ['Tenho às 18h! Envio já a morada 🙂', '14:01', true]]),
+          texto: 'Entre duas consultas, ainda respondes a três mensagens.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Uma coisa a menos: *o site*.',
+          texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em 48 horas, com as regras da tua profissão.',
+          visual: lista(['As vagas mudam no telemóvel', 'A cédula e a ERS à vista', 'Só pagas se aprovares'], { topo: 56 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Marca quem vive *isto*.',
+          texto: 'Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos.',
+        }),
+    ],
+  },
+  {
+    pasta: '21-ninguem-me-disse',
+    slides: [
+      () =>
+        capa({
+          etiqueta: 'Guarda isto', titulo: 'Coisas que *ninguém* me disse quando abri atividade.', sub: 'Nas notas do telemóvel, às 23h12.', tamanho: 112,
+          antes: autocolante('📌 Guarda', { direita: 90, y: 110, rodar: 7 }),
+        }),
+      ...NOTA.itens.map((_, i) => (n, t) => `<div class="peca peca--linho nota-slide"><div class="topo">${contador(n, t)}${simbolo()}</div>${notas({ ...NOTA, ate: i + 1 })}</div>`),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Qual *não* sabias?',
+          texto: 'Valores de 2026, para quem trabalha sozinho. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti.',
+          pedido: 'A calculadora: ligação na bio',
+        }),
+    ],
+  },
+  {
+    pasta: '22-opiniao-impopular',
+    slides: [
+      () => `<div class="peca peca--papel tweet-slide">${autocolante('Opinião impopular', { x: 88, y: 120, rodar: -4 })}${tweet('Um site com as vagas erradas é pior do que não ter site.')}<span class="deslizar deslizar--solto">${ICONE.seta}</span></div>`,
+      (n, t) =>
+        `<div class="peca peca--linho tweet-slide"><div class="topo">${contador(n, t)}${simbolo()}</div>${tweet('Quem te procura quer saber três coisas: se tens vaga, quanto custa e como marcar. Se o site diz «aceito novos pacientes» e a agenda está cheia desde março, a primeira impressão já correu mal.', { rodape: ['💬 12', '🔁 4', '♡ 38'] })}</div>`,
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Concordas? *Comenta*.',
+          texto: 'Nos nossos sites, as vagas mudam num toque, no telemóvel. Sem vagas, o site oferece a lista de espera.',
         }),
     ],
   },
@@ -1230,6 +1351,34 @@ STORIES.push(
   },
 );
 
+// Formatos de criador nas stories: o bingo (print e marca), "Adiciona o teu", "termina a frase" e a agenda
+STORIES.push(
+  {
+    ficheiro: '44-bingo',
+    html: story({
+      fundo: 'papel', etiqueta: 'Tira print e marca as tuas', titulo: 'Bingo de quem tem *consultório*.', tamanho: 104, cheia: true,
+      visual:
+        bingo(['Mensagem às 23h', '«Passa fatura?»', 'Desmarcação 10 minutos antes', 'O IRS em abril', null, 'O café frio entre consultas', '«Tem vaga para ontem?»', 'A agenda num caderno', 'O site com o horário antigo']) +
+        `<p class="texto bingo__pedido">Quantas fizeste? Responde a esta story.</p>`,
+    }),
+  },
+  {
+    ficheiro: '45-mostra-o-teu-consultorio',
+    html: story({ etiqueta: 'Adiciona o teu', titulo: 'Mostra-nos o teu *consultório* 📸', tamanho: 120, foto: 'sala-com-sol', texto: 'Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.' }),
+  },
+  {
+    ficheiro: '46-termina-a-frase',
+    html: story({ fundo: 'pinho', etiqueta: 'Termina a frase', titulo: 'Ter consultório é…', tamanho: 168, visual: `<p class="aspas" aria-hidden="true">“</p>` }),
+  },
+  {
+    ficheiro: '47-a-tua-agenda',
+    html: story({
+      fundo: 'linho', etiqueta: 'Diz-nos', titulo: 'Como está a tua *agenda* esta semana?', tamanho: 112,
+      visual: `<div class="agenda-emoji"><span>🔥<small>Cheia</small></span><span>🙂<small>Equilibrada</small></span><span>🦗<small>Com vagas</small></span></div>`,
+    }),
+  },
+);
+
 // A capa da página de Facebook (1640 × 856): o essencial fica na faixa do meio, que o Facebook mostra no computador e no telemóvel
 const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
   ${anelGrande({ x: 1240, y: -150, largura: 560 })}
@@ -1390,6 +1539,60 @@ ul { list-style: none; }
 .cores-grelha { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 64px; }
 .cores-grelha__item { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 44px; min-height: 290px; padding: 40px 42px; border-radius: 40px; }
 .cores-grelha__item span { font-size: 40px; font-weight: 600; }
+
+/* Uma situação: o emoji num círculo, a frase grande */
+.situacao__corpo { position: relative; z-index: 2; margin: auto 0; }
+.situacao__emoji { display: grid; place-items: center; width: 210px; height: 210px; margin-top: 34px; border-radius: 50%; background: #fff; font-size: 120px; line-height: 1; box-shadow: 0 30px 50px -30px rgba(20, 53, 45, 0.45); }
+.situacao__titulo { margin-top: 48px; font-size: 96px; max-width: 900px; }
+.situacao__texto { margin-top: 30px; max-width: 860px; }
+
+/* Um autocolante rodado */
+.autocolante { position: absolute; z-index: 4; padding: 22px 38px; border-radius: 999px; background: #F2A65A; color: #14352D; font-size: 40px; font-weight: 700; white-space: nowrap; box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.55); }
+.autocolante--claro { background: #FAF7F2; }
+
+/* As notas do telemóvel */
+.nota-slide { justify-content: flex-start; }
+.notas { position: relative; z-index: 2; margin-top: 36px; overflow: hidden; border-radius: 44px; background: #fff; box-shadow: 0 50px 90px -50px rgba(20, 53, 45, 0.5); }
+.notas__barra { display: flex; justify-content: space-between; margin: 0; padding: 34px 44px 10px; font-size: 34px; font-weight: 600; color: #D99A06; }
+.notas__titulo { margin: 14px 0 0; padding: 0 48px; font-size: 50px; font-weight: 700; line-height: 1.12; color: #111; }
+.notas__data { margin: 12px 0 0; padding: 0 48px; font-size: 26px; color: #8A8F9C; }
+.notas ul { display: grid; gap: 8px; margin: 24px 0 36px; padding: 0 28px; list-style: none; }
+.notas li { display: flex; align-items: flex-start; gap: 22px; padding: 12px 20px; border-radius: 24px; font-size: 35px; line-height: 1.3; color: #111; }
+.notas__bola { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 3px; border-radius: 50%; background: #E0A40B; }
+.notas__bola svg { width: 28px; height: 28px; }
+.notas__novo { background: #FFF4D2; }
+.notas__novo .notas__bola { background: transparent; border: 3px solid #C7C7CC; }
+
+/* O tweet */
+.tweet-slide { justify-content: center; }
+.tweet { position: relative; z-index: 2; padding: 60px; border-radius: 48px; background: #fff; border: 1px solid #E5DFD4; box-shadow: 0 50px 90px -50px rgba(20, 53, 45, 0.45); }
+.tweet__topo { display: flex; align-items: center; gap: 26px; }
+.tweet__avatar { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: #14352D; }
+.tweet__nome { margin: 0; font-size: 40px; font-weight: 700; color: #14352D; }
+.tweet__nome small { display: block; font-size: 30px; font-weight: 500; color: #4D5A54; }
+.tweet__texto { margin: 40px 0 0; font-size: 60px; font-weight: 500; line-height: 1.24; color: #14352D; text-wrap: pretty; }
+.tweet-slide .tweet__texto:only-of-type { font-size: 60px; }
+.tweet__rodape { display: flex; gap: 44px; margin: 44px 0 0; padding-top: 30px; border-top: 1px solid #ECE6DB; font-size: 30px; color: #4D5A54; }
+.deslizar--solto { position: absolute; right: 88px; bottom: 88px; }
+
+/* POV: as etiquetas tortas */
+.etiquetas { position: relative; z-index: 2; display: grid; justify-items: start; gap: 22px; margin-top: 60px; }
+.etiquetas__item { display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px; border-radius: 999px; background: #fff; border: 2px solid #14352D; font-size: 46px; font-weight: 600; color: #14352D; box-shadow: 0 18px 30px -22px rgba(20, 53, 45, 0.5); }
+.etiquetas__item:nth-child(2n) { margin-left: 120px; background: #F2A65A; border-color: #F2A65A; }
+.etiquetas__item b { font-size: 50px; }
+
+/* O bingo */
+.bingo { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
+.bingo__casa { display: grid; place-items: center; aspect-ratio: 1; padding: 18px; border-radius: 30px; background: #fff; border: 4px solid #14352D; text-align: center; font-size: 33px; font-weight: 600; line-height: 1.18; color: #14352D; }
+.bingo__casa--livre { gap: 8px; background: #14352D; border-color: #14352D; color: #FAF7F2; }
+.bingo__casa--livre small { font-size: 28px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.bingo__pedido { margin-top: 40px; text-align: center; }
+
+/* Termina a frase: as aspas em grande; a agenda em emoji */
+.aspas { position: relative; z-index: 1; margin: 30px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 520px; line-height: 0.7; color: #F2A65A; }
+.agenda-emoji { position: relative; z-index: 2; display: flex; gap: 22px; margin-top: 70px; }
+.agenda-emoji span { flex: 1; display: grid; justify-items: center; gap: 16px; padding: 40px 10px; border-radius: 40px; background: #fff; border: 1px solid #E5DFD4; font-size: 110px; line-height: 1; }
+.agenda-emoji small { font-size: 32px; font-weight: 600; color: #14352D; }
 
 /* Uma conversa de mensagens */
 .conversa { position: relative; z-index: 2; display: grid; gap: 24px; margin-top: 70px; }

@@ -4,8 +4,8 @@ O plano para o pré-lançamento no Instagram (juntar psicólogos, nutricionistas
 
 | Pasta ou ficheiro | O que tem |
 |---|---|
-| [posts/](posts/) | As 19 publicações (8 semanas, a novidade das clínicas, o piloto, uma para cada uma das outras três profissões, os factos e o dia a dia do consultório): os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
-| [stories/](stories/) | As 47 stories (1080 × 1920), para 3 ou 4 dias por semana: as imagens e os vídeos (as stories 4, 5, 26 e 28, sem som) |
+| [posts/](posts/) | As 22 publicações (8 semanas, a novidade das clínicas, o piloto, uma para cada uma das outras três profissões, e os formatos de criador: os factos, o dia a dia do consultório, o POV, as notas do telemóvel e a opinião impopular): os slides de cada carrossel (1080 × 1350) e o vídeo da publicação 3, com a capa |
+| [stories/](stories/) | As 51 stories (1080 × 1920), para 3 ou 4 dias por semana: as imagens e os vídeos (as stories 4, 5, 26 e 28, sem som) |
 | [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
 | [stories.md](stories.md) | O calendário das stories, semana a semana, e o autocolante a pôr em cada uma |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |

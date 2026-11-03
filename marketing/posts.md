@@ -1,4 +1,4 @@
-# 19 publicações para o Instagram
+# 22 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -7,8 +7,8 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 - **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas) e a 18 (sabias que?); na 3, a 16 (fisioterapeutas).
-- **Semanas 4 a 6** (22 de março a 11 de abril): a 7, a 17 (terapeutas da fala) e a 19 (só quem tem consultório), e da 9 à 12, duas por semana.
+- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas) e a 18 (sabias que?); na 3, a 16 (fisioterapeutas) e a 20 (POV).
+- **Semanas 4 a 6** (22 de março a 11 de abril): a 7, a 17 (terapeutas da fala) e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
 - **Semana 7** (12 a 18 de abril): o anúncio da data e a 8.
 - **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
 
@@ -16,7 +16,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **As cores:** as publicações de uma só profissão (15 a 17, e os slides de cada profissão na 18) são nas cores dela: a capa na cor da profissão, os slides de dentro no tom claro dela, e o sublinhado, os ícones e o botão na cor dela. As outras são nas cores da marca. O traço do símbolo nunca desaparece: alperce em fundo de cor, a cor da profissão em fundo claro.
 
-**Nem tudo é sobre a app:** as publicações 18 e 19 são factos e o dia a dia de quem tem consultório. São as que mais se guardam e partilham; o pedido no fim é um comentário ou marcar um colega.
+**Nem tudo é sobre a app:** as publicações 18 a 22 usam formatos de criador de conteúdo (factos, "só quem tem consultório percebe", POV, as notas do telemóvel, a opinião impopular). São as que mais se guardam e partilham; o pedido no fim é um comentário, marcar um colega ou guardar.
 
 ---
 
@@ -418,19 +418,81 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 ## 19. "Coisas que só quem tem consultório percebe"
 
-**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 6 slides. Na semana 4. Leve, para comentar e marcar colegas; nunca sobre pacientes concretos.
+**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 10 slides. Na semana 4. Situações que acontecem sempre, para rir, comentar e marcar colegas; nunca sobre um paciente concreto. As de uma só profissão vão nas cores dela.
 
-1. **Capa:** Coisas que só quem tem *consultório* percebe. Marca um colega. (Fotografia: café e caderno.)
-2. As mensagens às *23h47*. (A conversa: «Olá! Desculpe a hora. Tem vaga amanhã?», às 23:47; «Olá! Amanhã não, mas tenho quinta às 18h.», às 08:02.)
-3. O primeiro IRS a *recibos verdes*. A Segurança Social, o IRS, o IRS Jovem… e a pergunta de sempre. («Afinal, quanto é que fica para mim?»)
-4. Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
-5. Atualizar o *Instagram*, o Google, o site… E ainda dar consultas. Se tens vagas, quem te procura tem de as ver.
-6. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
+1. **Capa:** Coisas que só quem tem *consultório* percebe. Qual é a mais real? (Fotografia: café e caderno; o autocolante "Marca um colega 👀".)
+2. 🚪 «Só mais *uma coisa*…» Já com a mão na porta, no último minuto da consulta.
+3. 📱 As mensagens às *23h47*. («Olá! Desculpe a hora 🙈 Tem vaga amanhã?»)
+4. 🍰 **Só quem é nutricionista percebe:** No jantar de família, toda a gente justifica o que tem *no prato*.
+5. 🙋 **Só quem é fisioterapeuta percebe:** «Já agora, podes ver-me só uma *coisinha* nas costas?» Num casamento. Ao jantar. Na fila do supermercado.
+6. 👂 **Só quem é terapeuta da fala percebe:** Corriges a pronúncia de toda a gente. *Só na tua cabeça*.
+7. 🛋️ **Só quem é psicólogo percebe:** «Estás a *analisar-me*, não estás?» Sempre que dizes a tua profissão numa festa.
+8. 🧾 Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
+9. 🤯 Abril. O IRS a *recibos verdes*. E a pergunta de sempre: «afinal, quanto fica para mim?»
+10. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> Coisas que só quem tem consultório percebe. Qual é a tua? Conta-nos nos comentários, e marca um colega que também passa por isto.
+> Coisas que só quem tem consultório percebe 😅 Qual é a mais real? A 4, a 5, a 6 ou a 7 são da tua profissão?
 >
-> (A do IRS tem solução: a nossa calculadora grátis faz as contas por ti. Ligação na bio.)
+> Conta-nos nos comentários e marca um colega que também passa por isto.
 >
 > #psicologia #nutricao #fisioterapia #terapiadafala #consultorio #recibosverdes
+
+---
+
+## 20. POV: "Abriste consultório"
+
+**Imagens:** [posts/20-pov-abriste-consultorio/](posts/20-pov-abriste-consultorio/), 5 slides. Na semana 3.
+
+1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "😅 é real".)
+2. Agora também tratas *de*… 🧾 As contas e os recibos. 📱 As mensagens às 23h. 🎨 O site. 📸 O Instagram. 🤯 O IRS em abril. (Em etiquetas tortas.)
+3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
+4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em 48 horas, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Só pagas se aprovares.
+5. Marca quem vive *isto*. Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> POV: abriste consultório e passaste a ser também contabilista, secretária às 23h, designer e gestor de redes 😅
+>
+> Marca quem vive isto. E se o site é uma das coisas que te tira o sono, entra na lista (ligação na bio).
+>
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio #pov
+
+---
+
+## 21. Notas do telemóvel: "Coisas que ninguém me disse quando abri atividade"
+
+**Imagens:** [posts/21-ninguem-me-disse/](posts/21-ninguem-me-disse/), 7 slides. Na semana 5. A nota vai-se escrevendo de slide para slide: em cada um, mais um item, realçado. Valores de 2026, do guia de quanto cobrar.
+
+1. **Capa:** Guarda isto. Coisas que *ninguém* me disse quando abri atividade. Nas notas do telemóvel, às 23h12. (O autocolante "📌 Guarda".)
+2. Nos primeiros 12 meses, não se paga Segurança Social (se é a primeira vez a recibos verdes).
+3. No 1.º ano, o IRS só conta 37,5% do que se fatura; no 2.º, 56,25% (sem salário).
+4. Até aos 35 anos, o IRS Jovem isenta 100% no 1.º ano de trabalho.
+5. Só com recibos verdes, até cerca de 12 000 € por ano, não há IRS a pagar.
+6. Com um salário de pelo menos 537,13 €, a Segurança Social dos recibos verdes muitas vezes é zero.
+7. Qual *não* sabias? Valores de 2026, para quem trabalha sozinho. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti. A calculadora: ligação na bio.
+
+**Legenda:**
+
+> Coisas que ninguém me disse quando abri atividade 📌 Guarda para quando abrires (ou envia a quem vai abrir).
+>
+> Valores de 2026, para quem trabalha sozinho. Cada caso é um caso: confirma com um contabilista. A nossa calculadora grátis faz as contas por ti (ligação na bio).
+>
+> #recibosverdes #irsjovem #psicologia #nutricao #fisioterapia #terapiadafala
+
+---
+
+## 22. Opinião impopular: "Um site com as vagas erradas é pior do que não ter site"
+
+**Imagens:** [posts/22-opiniao-impopular/](posts/22-opiniao-impopular/), 3 slides. Na semana 6. Em forma de tweet, para comentar.
+
+1. (O autocolante "Opinião impopular".) Um site com as vagas erradas é pior do que não ter site.
+2. Quem te procura quer saber três coisas: se tens vaga, quanto custa e como marcar. Se o site diz «aceito novos pacientes» e a agenda está cheia desde março, a primeira impressão já correu mal.
+3. Concordas? *Comenta*. Nos nossos sites, as vagas mudam num toque, no telemóvel. Sem vagas, o site oferece a lista de espera. Entra na lista: ligação na bio.
+
+**Legenda:**
+
+> Opinião impopular: um site com as vagas erradas é pior do que não ter site. Concordas? 👇
+>
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
