@@ -75,7 +75,7 @@ executar(async () => {
     );
     r = await emailDoPiloto('fim');
     verificar('o do fim do piloto também', r.status === 200 && (await chegaram(antes + 3)) && ultimo().texto.includes('Obrigado por teres entrado no piloto'));
-    verificar('com o preço de fundador e o que acontece se não ficar', ultimo().texto.includes('99 € de entrada') && ultimo().texto.includes('79 € por ano') && ultimo().texto.includes('enviamos-te os ficheiros'));
+    verificar('com o preço de fundador e o que acontece se não ficar', ultimo().texto.includes('99 € de entrada') && ultimo().texto.includes('79 € por ano') && ultimo().texto.includes('enviamos-te os teus textos e fotografias'));
     html = await texto('/painel/lancamento', admin);
     verificar('o painel diz quando saiu cada um', html.includes('Opinião pedida a') && html.includes('Fim avisado a') && html.includes('Pedir a opinião outra vez'));
   } finally {

@@ -180,7 +180,7 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
 - **Depois:**
   - o site é grátis até 30 dias depois do lançamento (20 de maio);
   - **para ficar com ele, a pessoa passa a fundador:** no painel, registas o acordo de fundador (99 € de entrada, com o 1.º ano, e 79 € por ano) e a entrada, já com a atividade aberta;
-  - **se não quiser,** cancelas o serviço no painel: o site sai e a pessoa recebe os ficheiros;
+  - **se não quiser,** cancelas o serviço no painel: o site sai e a pessoa recebe os textos, as fotografias e os dados ("Descarregar o conteúdo");
   - no dia a seguir ao fim, o painel avisa-te de quem ainda não decidiu.
 - **A frase de fundador** na página principal só aparece com autorização escrita, como para os outros fundadores.
 

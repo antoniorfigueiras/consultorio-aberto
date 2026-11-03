@@ -45,6 +45,10 @@ fisioterapeutas e terapeutas da fala.
 - **Uma clínica com várias profissões no diretório:** aparece só no da profissão principal.
 - **As quotas na calculadora:** os valores de cada Ordem estão no texto da ajuda (`CalculadoraPreco.js`). Confirmar todos os anos, com os valores do IRS.
 
+## A seguir à T9: o domínio tratado por nós (pedido a 3/11/2026)
+
+O cliente escolhe o domínio que quer (no `/comecar` ou na app), o nosso site diz se está livre, e nós registamo-lo em nome dele, apontamos o DNS e publicamos. Cobra-se o domínio e um valor pelo serviço (a decidir). Hoje, o cliente compra-o sozinho e não tem explicação nenhuma (`app/producao/LEIA-ME.md`, "Quando um cliente tem domínio próprio"). Ver: como verificar se está livre (a API do registador ou o whois do .pt), que dados o registo em nome do cliente pede, e o preço.
+
 ## O que falta perguntar (opcional)
 
 À ERS (`geral@ers.pt`), se quem arrenda uma sala numa clínica licenciada, ou só faz domicílios, precisa da sua licença. Até lá, o `/comecar` pede a licença a quem tem espaço próprio e manda os outros confirmar com a ERS.

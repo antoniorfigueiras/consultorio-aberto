@@ -25,7 +25,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | Meta do 1.º ano | 12.000 € de faturação no ano a seguir ao lançamento (20/04/2027 a abril de 2028): ~63 clientes, com 180 confirmados na lista ao lançar (decidida a 30/10/2026; as metas de cada etapa estão em `07-crescimento-e-numeros.md`) |
 | Pagamento | A entrada só se paga depois de o cliente aprovar o site |
 | Piloto e atividade | Antes de abrir, 5 psicólogos fazem o site grátis, escolhidos pelo Instagram ("Comenta PILOTO", post 14) e pela lista, em troca da opinião, até 30 dias depois do lançamento; para ficar, passam a fundadores. A atividade abre-se no lançamento, antes do primeiro pedido pago, porque a lei a pede antes de começar a trabalhar (decidido a 3/11/2026; `marketing/plano.md`, "O piloto") |
-| Cancelamento | O cliente recebe os ficheiros do site. O domínio já é dele |
+| Cancelamento | O cliente leva o que é dele: o domínio (já está no nome dele), os textos, as fotografias e os dados. O desenho e o código do site ficam nossos (3/11/2026) |
 | Alterações | O cliente muda o site sozinho na app. O nome, o título, a cédula, o registo na ERS e o NIF passam por nós. 2 alterações por ano feitas por nós, para quem preferir |
 | Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal |
 | Produto seguinte | PsicoMétrica, na versão tranquila |

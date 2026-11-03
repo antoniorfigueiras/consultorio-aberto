@@ -53,7 +53,7 @@ export function ateQuandoEGratis() {
 export const ligacaoDoPiloto = (codigo, origem = '') => `${urlPublico() || origem}/comecar?piloto=${codigo}&de=piloto`;
 
 const condicoes = () =>
-  `O site fica grátis ${ateQuandoEGratis()}, sem compromisso. Se depois quiseres ficar com ele, passas a fundador, com um preço só para os primeiros. Se não, não pagas nada e enviamos-te os ficheiros do site.`;
+  `O site fica grátis ${ateQuandoEGratis()}, sem compromisso. Se depois quiseres ficar com ele, passas a fundador, com um preço só para os primeiros. Se não, não pagas nada e enviamos-te os teus textos e fotografias.`;
 
 // A mensagem pronta para mandar à mão, do Instagram do projeto (a quem comentou PILOTO ou mandou mensagem) ou do ola@
 export const mensagemDoPiloto = (ligacao) =>
@@ -127,7 +127,7 @@ export function emailDoFim(cliente) {
       saudacao(cliente),
       `Obrigado por teres entrado no piloto. O teu site é grátis ${ateQuandoEGratis()}.`,
       `Para ficares com ele, ${preco}. Responde a este email e tratamos de tudo.`,
-      'Se não quiseres, não precisas de fazer nada: nesse dia, o site sai do ar e enviamos-te os ficheiros dele.',
+      'Se não quiseres, não precisas de fazer nada: nesse dia, o site sai do ar e enviamos-te os teus textos e fotografias.',
       'Consultório Aberto',
     ].join('\n\n'),
     RODAPE_CLIENTE,

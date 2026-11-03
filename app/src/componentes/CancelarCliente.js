@@ -33,12 +33,12 @@ export default function CancelarCliente({ clienteId, nome, slug }) {
     <section className="grupo zona-perigo" aria-labelledby="t-cancelar">
       <h2 id="t-cancelar">Cancelar o serviço</h2>
       <p className="campo__ajuda">
-        Quando um cliente sai, descarrega primeiro o site e envia-lho: são os ficheiros todos, prontos para outro alojamento, sem a contagem de visitas
-        nem a rede. Depois, apaga. As cópias de segurança ainda guardam os dados durante 14 dias.
+        Quando um cliente sai, descarrega primeiro o conteúdo e envia-lho: os textos, os artigos, as fotografias e os dados. O desenho e o código
+        do site são nossos e não vão. Depois, apaga. As cópias de segurança ainda guardam os dados durante 14 dias.
       </p>
       <div className="acoes">
-        <a className="botao botao--contorno botao--pequeno" href={`/api/clientes/${clienteId}/zip`} download={`site-${slug}.zip`}>
-          Descarregar o site (zip)
+        <a className="botao botao--contorno botao--pequeno" href={`/api/clientes/${clienteId}/zip`} download={`conteudo-${slug}.zip`}>
+          Descarregar o conteúdo (zip)
         </a>
         <button className="botao botao--perigo botao--pequeno" type="button" onClick={apagar} disabled={ocupado}>
           {ocupado ? 'A apagar…' : 'Apagar o cliente'}

@@ -1,5 +1,4 @@
-import { mkdir, mkdtemp, writeFile, cp, rm, readdir, readFile } from 'node:fs/promises';
-import os from 'node:os';
+import { mkdir, writeFile, cp, rm, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
@@ -132,46 +131,85 @@ export async function retirarSite(cliente) {
   await apagarCopiasDeDominio(cliente);
 }
 
-const LEIA_ME = (dominio) => `O teu site, para levares para onde quiseres
-==========================================
+// ---------- Quando o cliente sai: leva o que é dele ----------
+// O domínio já está no nome dele. Os textos, as fotografias e os dados vão num zip. O desenho e o código do site são
+// nossos (termos, "Propriedade") e não vão: quem sai leva o conteúdo, não o site.
 
-Esta pasta tem o teu site completo, em ficheiros simples (HTML e CSS). Funciona em qualquer alojamento:
-envia todos os ficheiros e pastas, tal como estão, para a pasta principal do alojamento.${dominio ? `\nDepois, aponta o domínio ${dominio} para lá.` : ''}
+const LEIA_ME = (dominio) => `O que é teu, para levares para onde quiseres
+=============================================
 
-Para o veres no computador, abre o index.html.
-
-O que mudou em relação ao site que tinhas connosco:
-- As visitas deixaram de ser contadas.
-- A ligação para os colegas com vagas saiu, porque a rede é do Consultório Aberto.
-
-As letras (pasta letras) têm a licença SIL Open Font License: podes usá-las à vontade.
+Esta pasta tem o conteúdo do teu site:
+- textos.md: os teus dados e os textos do site (abre-se em qualquer editor de texto);
+- artigos/: os textos que publicaste, um por ficheiro;
+- fotografias/: as tuas fotografias e o logótipo;
+- dados.json: os mesmos dados, num formato que outros serviços conseguem ler.
+${dominio ? `\nO domínio ${dominio} é teu. Para o usares noutro site, muda os registos DNS no sítio onde o compraste.\n` : ''}
+O desenho e o código do site são do Consultório Aberto e não vão nesta pasta (ver os termos do serviço).
 `;
 
-/**
- * O site do cliente para levar, quando cancela o serviço: os ficheiros todos, sem contar visitas nem ligações à rede,
- * e um LEIA-ME. Devolve [{ nome, dados }], para pôr num zip.
- */
-export async function siteParaLevar(cliente) {
-  const pasta = await mkdtemp(path.join(os.tmpdir(), 'site-para-levar-'));
-  try {
-    const semRede = { ...cliente, dados: { ...cliente.dados, rede: 'nao' } };
-    await escreverSite(semRede, pasta, {
-      urlSite: cliente.dados.dominio ? `https://${cliente.dados.dominio}/` : '',
-      urlRede: '',
-      urlEstatisticas: '',
-    });
-    await writeFile(path.join(pasta, 'LEIA-ME.txt'), LEIA_ME(cliente.dados.dominio));
+// Os campos que são conteúdo do cliente; o resto (a identidade do desenho, as escolhas do serviço) fica connosco
+const CONTEUDO = [
+  'tipo', 'profissao', 'nome', 'entidade', 'nif', 'titulo', 'cedula', 'ers', 'licenca', 'sobre', 'abordagem', 'formacao',
+  'paraQuem', 'areas', 'linguas', 'consultasOnde', 'online', 'cidade', 'morada', 'moradaProfissional', 'horario', 'duracao',
+  'preco', 'desmarcacao', 'servicos', 'perguntas', 'equipa', 'telefone', 'whatsapp', 'email', 'marcacaoOnline', 'dominio',
+];
+const comValor = (valor) => (Array.isArray(valor) ? valor.length > 0 : valor !== undefined && valor !== null && String(valor).trim() !== '');
 
-    const ficheiros = [];
-    for (const nome of await readdir(pasta, { recursive: true, withFileTypes: false })) {
-      const dados = await readFile(path.join(pasta, nome)).catch(() => null);
-      // As pastas também aparecem na lista: só os ficheiros têm conteúdo
-      if (dados) ficheiros.push({ nome: nome.split(path.sep).join('/'), dados });
-    }
-    return ficheiros.sort((a, b) => a.nome.localeCompare(b.nome));
-  } finally {
-    await rm(pasta, { recursive: true, force: true });
+// Os dados e os textos numa página que se lê em qualquer lado (Markdown)
+function textosEmMarkdown(dados) {
+  const linhas = [`# ${dados.nome}`, ''];
+  const identificacao = [dados.titulo, dados.cedula && `Cédula profissional n.º ${dados.cedula}`, dados.ers && `Registo na ERS n.º ${dados.ers}`, dados.licenca && `Licença de funcionamento n.º ${dados.licenca}`]
+    .filter(Boolean)
+    .join(' · ');
+  if (identificacao) linhas.push(identificacao, '');
+  const seccao = (titulo, conteudo) => {
+    if (comValor(conteudo)) linhas.push(`## ${titulo}`, '', Array.isArray(conteudo) ? conteudo.map((item) => `- ${item}`).join('\n') : String(conteudo), '');
+  };
+  seccao('Sobre', dados.sobre);
+  seccao('Abordagem', dados.abordagem);
+  seccao('Formação', dados.formacao);
+  seccao('Com quem trabalho', dados.paraQuem);
+  seccao('Áreas', dados.areas);
+  seccao('Línguas', dados.linguas);
+  seccao(
+    'Consultas',
+    [dados.consultasOnde, dados.duracao && `Duração: ${dados.duracao}`, dados.preco && `Preço: ${dados.preco}`, dados.horario && `Horário: ${dados.horario}`, dados.morada && `Morada: ${dados.morada}`, dados.desmarcacao]
+      .filter(Boolean),
+  );
+  seccao('Contactos', [dados.telefone && `Telefone: ${dados.telefone}`, dados.whatsapp && `WhatsApp: ${dados.whatsapp}`, dados.email && `Email: ${dados.email}`, dados.dominio && `Site: ${dados.dominio}`].filter(Boolean));
+  if (comValor(dados.perguntas)) {
+    linhas.push('## Perguntas frequentes', '');
+    for (const { pergunta, resposta } of dados.perguntas) linhas.push(`### ${pergunta}`, '', resposta, '');
   }
+  if (comValor(dados.equipa)) {
+    linhas.push('## A equipa', '');
+    for (const membro of dados.equipa) {
+      linhas.push(`### ${membro.nome}`, '', [membro.titulo, membro.cedula && `Cédula profissional n.º ${membro.cedula}`].filter(Boolean).join(' · '), '');
+      if (membro.sobre) linhas.push(membro.sobre, '');
+    }
+  }
+  return `${linhas.join('\n').trim()}\n`;
+}
+
+/**
+ * O que o cliente leva quando cancela o serviço: os textos, os artigos, as fotografias e os dados (em JSON), com um
+ * LEIA-ME. Sem o desenho nem o código do site. Devolve [{ nome, dados }], para pôr num zip.
+ */
+export async function conteudoParaLevar(cliente) {
+  const { dados } = cliente;
+  const ficheiros = [
+    { nome: 'LEIA-ME.txt', dados: Buffer.from(LEIA_ME(dados.dominio)) },
+    { nome: 'textos.md', dados: Buffer.from(textosEmMarkdown(dados)) },
+    { nome: 'dados.json', dados: Buffer.from(`${JSON.stringify(Object.fromEntries(CONTEUDO.filter((campo) => comValor(dados[campo])).map((campo) => [campo, dados[campo]])), null, 2)}\n`) },
+  ];
+  for (const texto of textosOrdenados(dados.textos)) {
+    ficheiros.push({ nome: `artigos/${texto.slug}.md`, dados: Buffer.from(`# ${texto.titulo}\n\n${texto.corpo}\n`) });
+  }
+  for (const nome of imagensDoCliente(dados)) {
+    const imagem = await readFile(path.join(FOTOGRAFIAS, nome)).catch(() => null);
+    if (imagem) ficheiros.push({ nome: `fotografias/${nome}`, dados: imagem });
+  }
+  return ficheiros;
 }
 
 // Depois de uma mudança feita pelo cliente na app: o site publicado é estático e volta a ser gerado.

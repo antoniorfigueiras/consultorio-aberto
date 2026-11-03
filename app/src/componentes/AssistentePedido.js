@@ -1511,8 +1511,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </p>
             {piloto ? (
               <p className="passo__ajuda">
-                É o piloto: não pagas nada {piloto.ate}. Depois, se quiseres ficar com o site, passas a fundador; se não, enviamos-te os ficheiros e não
-                pagas nada.
+                É o piloto: não pagas nada {piloto.ate}. Depois, se quiseres ficar com o site, passas a fundador; se não, enviamos-te os teus textos e
+                fotografias e não pagas nada.
               </p>
             ) : (
               <p className="passo__ajuda">

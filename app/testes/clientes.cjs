@@ -65,24 +65,27 @@ executar(async () => {
     const publicado = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
     verificar('o site publicado tem a rede e conta as visitas', publicado.includes('Colegas com vagas') && publicado.includes('/api/estatisticas'));
 
-    // ---------- Descarregar o site (zip) ----------
+    // ---------- Descarregar o conteúdo (zip): o que é do cliente, não o desenho nem o código do site ----------
     verificar('descarregar sem sessão é recusado', (await obter(`/api/clientes/${joana.id}/zip`)).status === 401);
     let r = await obter(`/api/clientes/${joana.id}/zip`, { headers: { cookie: admin } });
-    verificar('o zip descarrega-se', r.status === 200 && r.headers.get('content-type') === 'application/zip' && r.headers.get('content-disposition') === 'attachment; filename="site-joana-silva.zip"');
+    verificar('o zip descarrega-se', r.status === 200 && r.headers.get('content-type') === 'application/zip' && r.headers.get('content-disposition') === 'attachment; filename="conteudo-joana-silva.zip"');
     const zip = lerZip(Buffer.from(await r.arrayBuffer()));
     const nomes = [...zip.keys()];
-    verificar('com o site todo', ['index.html', 'privacidade.html', 'contacto.vcf', 'base.css', 'estilos.css', 'letras/instrument-serif.woff2', 'textos/ansiedade-nos-exames.html', 'sitemap.xml', 'robots.txt', 'LEIA-ME.txt'].every((nome) => nomes.includes(nome)), nomes.join(', '));
-    verificar('com a fotografia', nomes.some((nome) => /^joana-silva-\d+\.jpg$/.test(nome)));
+    verificar('com os textos, os artigos, os dados e o LEIA-ME', ['LEIA-ME.txt', 'textos.md', 'dados.json', 'artigos/ansiedade-nos-exames.md'].every((nome) => nomes.includes(nome)), nomes.join(', '));
+    verificar('com a fotografia', nomes.some((nome) => /^fotografias\/joana-silva-\d+\.jpg$/.test(nome)), nomes.join(', '));
+    verificar('sem o desenho nem o código do site', !nomes.some((nome) => /\.(html|css|js|woff2)$/.test(nome)), nomes.join(', '));
     verificar('todos os ficheiros com o CRC certo', [...zip.values()].every((ficheiro) => ficheiro.crcCerto));
-    const indice = zip.get('index.html').dados.toString('utf8');
-    verificar('o site levado não conta visitas nem leva à rede', !indice.includes('/api/estatisticas') && !indice.includes('Colegas com vagas') && indice.includes('Lista de espera'));
-    verificar('e continua a apontar para o domínio', indice.includes('<link rel="canonical" href="https://joana.test/">'));
-    verificar('o LEIA-ME explica o que fazer, com o domínio', zip.get('LEIA-ME.txt').dados.toString('utf8').includes('aponta o domínio joana.test para lá'));
+    const textos = zip.get('textos.md').dados.toString('utf8');
+    verificar('os textos levam o nome, a cédula e os contactos', textos.startsWith('# Joana Silva') && textos.includes('Cédula profissional n.º') && textos.includes('## Contactos'));
+    const dados = JSON.parse(zip.get('dados.json').dados.toString('utf8'));
+    verificar('os dados levam o conteúdo, sem o que é do serviço', dados.nome === 'Joana Silva' && !('identidade' in dados) && !('rede' in dados) && !('diretorio' in dados), Object.keys(dados).join(', '));
+    const leiaMe = zip.get('LEIA-ME.txt').dados.toString('utf8');
+    verificar('o LEIA-ME diz que o domínio é dele e que o desenho fica connosco', leiaMe.includes('O domínio joana.test é teu') && leiaMe.includes('O desenho e o código do site são do Consultório Aberto'));
     verificar('descarregar não muda o site publicado', fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8') === publicado);
 
     // ---------- O painel mostra as secções ----------
     let pagina = await texto(`/painel/${rui.id}`, admin);
-    verificar('o painel de um cliente tem "Cancelar o serviço" e "Pagamentos"', pagina.includes('Cancelar o serviço') && pagina.includes('Descarregar o site (zip)') && pagina.includes('Registar pagamento'));
+    verificar('o painel de um cliente tem "Cancelar o serviço" e "Pagamentos"', pagina.includes('Cancelar o serviço') && pagina.includes('Descarregar o conteúdo (zip)') && pagina.includes('Registar pagamento'));
     const exemplo = base.bd.prepare("SELECT id FROM clientes WHERE estado = 'exemplo'").get();
     pagina = await texto(`/painel/${exemplo.id}`, admin);
     verificar('o exemplo não se cancela nem paga', !pagina.includes('Cancelar o serviço') && !pagina.includes('Registar pagamento'));

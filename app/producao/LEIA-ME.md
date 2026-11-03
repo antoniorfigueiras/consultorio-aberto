@@ -222,7 +222,7 @@ A app envia três tipos de email: a confirmação de quem se inscreve na lista d
 
 ## Quando um cliente tem domínio próprio
 
-1. O cliente compra o domínio, de preferência em nome dele: se um dia sair, leva o domínio e os ficheiros do site.
+1. O cliente compra o domínio, de preferência em nome dele: se um dia sair, leva o domínio, os textos e as fotografias (o desenho do site fica connosco).
 2. No DNS desse domínio, cria os mesmos registos do passo 1: A (e AAAA) para `@` e para `www`, com o IP do servidor. Apaga os outros registos A e AAAA de `@` e de `www`.
 3. No painel, abre o cliente, escreve o domínio em "Domínio do site" (por exemplo `joanasilva.pt`), guarda e carrega em **Publicar**.
 4. Abre `https://joanasilva.pt`. A primeira visita demora uns segundos, enquanto o Caddy pede o certificado. O `www.joanasilva.pt` também funciona e leva ao mesmo site.
