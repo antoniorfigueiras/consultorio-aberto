@@ -38,6 +38,7 @@ const fotografiaEmCartao = ({ nome, x, y, largura, altura, foco = 'center' }) =>
 const ICONE = {
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   ligacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  enviar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
   certo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   nao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
   lupa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
@@ -105,9 +106,15 @@ const lista = (itens, { topo = 64, icones = {} } = {}) =>
     .map((item) => {
       const nao = item.startsWith('!');
       const texto = nao ? item.slice(1) : item;
-      return `<li class="lista__item${nao ? ' lista__item--nao' : ''}"><span class="lista__icone">${icones[texto] ?? (nao ? ICONE.nao : ICONE.certo)}</span>${textoHtml(texto)}</li>`;
+      // O texto num só elemento: as palavras com hífen vão num <span> à parte, e o "gap" do item afastava-as
+      return `<li class="lista__item${nao ? ' lista__item--nao' : ''}"><span class="lista__icone">${icones[texto] ?? (nao ? ICONE.nao : ICONE.certo)}</span><span>${textoHtml(texto)}</span></li>`;
     })
     .join('')}</ul>`;
+
+// Nas stories sem autocolante: o campo de resposta, com a palavra já escrita, a apontar para o "Enviar mensagem" do
+// Instagram, que fica por baixo. Ocupa o espaço que nas outras fica livre para o autocolante.
+const resposta = (palavra, legenda) =>
+  `<div class="resposta"><p class="resposta__legenda">${textoHtml(legenda)}${ICONE.seta}</p><p class="resposta__campo"><span>${escapar(palavra)}<i class="resposta__cursor"></i></span><span class="resposta__enviar">${ICONE.enviar}</span></p></div>`;
 
 // Uma frase de exemplo num cartão: tom antes (cinza) ou depois (salva)
 const citacao = (tom, texto) => `<blockquote class="citacao citacao--${tom}">${textoHtml(texto)}</blockquote>`;
@@ -167,14 +174,15 @@ function final({ numero, total, titulo, texto = '', pedido = 'Entra na lista: li
 // Story: o texto em cima, longe dos 250 px de cima e de baixo, e espaço livre para os autocolantes do Instagram.
 // Com uma fotografia, ela enche a story, com um véu pinho por cima (mais escuro onde está o texto).
 // marca: false tira o símbolo e o endereço de baixo (quando tapariam o que a fotografia tem lá).
-function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true, foto = '', foco = 'center', marca = true }) {
+// cheia: para as stories sem autocolante, o conteúdo fica ao meio da zona útil, em vez de deixar o espaço livre em baixo.
+function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true, foto = '', foco = 'center', marca = true, cheia = false }) {
   const escuro = fundo === 'pinho' || Boolean(foto);
   const decoracao = foto
     ? `<div class="story__foto">${fotografia(foto, foco)}<i class="veu"></i></div>`
     : anel
       ? anelGrande(escuro ? { x: 560, y: -170, largura: 620 } : { anel: fundo === 'linho' ? '#E6DED0' : '#EEE8DE', x: 560, y: -170, largura: 620 })
       : '';
-  return `<div class="peca peca--${escuro ? 'pinho' : fundo} story">
+  return `<div class="peca peca--${escuro ? 'pinho' : fundo} story${cheia ? ' story--cheia' : ''}">
     ${decoracao}
     ${etiqueta ? `<span class="etiqueta">${escapar(etiqueta)}</span>` : ''}
     <h1 class="titulo story__titulo" style="font-size:${tamanho}px">${realcar(titulo, { traco: !escuro })}</h1>
@@ -888,19 +896,26 @@ const STORIES = [
       visual: telemovelNaStory('clinica', { y: 940, altura: 600, largura: 470 }),
     }),
   },
-  // O piloto (o post 14): as respostas a uma story chegam às mensagens, por isso não precisa de autocolante
+  // O piloto (o post 14): as respostas a uma story chegam às mensagens, por isso não levam autocolante, e o espaço dele
+  // fica com o que a pessoa ganha e o campo de resposta, já com a palavra
   {
     ficheiro: '29-acesso-antecipado',
     html: story({
-      fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 116,
-      texto: 'Procuramos 5 psicólogos para o piloto: o site grátis, em troca da tua opinião. Responde a esta story com PILOTO.',
+      fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 124, cheia: true,
+      texto: 'Procuramos 5 psicólogos para o piloto.',
+      visual:
+        lista(['O site grátis, pronto em 48 horas', 'Até 30 dias depois do lançamento', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
+        resposta('PILOTO', 'Responde a esta story com esta palavra'),
     }),
   },
   {
     ficheiro: '30-piloto-ultimos-dias',
     html: story({
-      fundo: 'linho', etiqueta: 'Piloto', titulo: 'Ainda vais *a tempo*.', tamanho: 140,
-      texto: 'Comenta PILOTO no último post, ou responde a esta story. Escolhemos no domingo.',
+      fundo: 'linho', etiqueta: 'Piloto', titulo: 'Ainda vais *a tempo*.', tamanho: 150, cheia: true,
+      texto: 'Escolhemos os 5 no domingo. Para entrares:',
+      visual:
+        lista(['Comenta PILOTO no post do piloto', 'Responde PILOTO a esta story', 'Ou envia-nos mensagem'], { topo: 56 }) +
+        resposta('PILOTO', 'Responde aqui em baixo'),
     }),
   },
 ];
@@ -1184,6 +1199,16 @@ ul { list-style: none; }
 .story__texto { margin-top: 40px; font-size: 44px; }
 .story__marca { position: absolute; left: 0; right: 0; top: 1590px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 28px; font-weight: 600; color: #4D5A54; }
 .peca--pinho .story__marca { color: rgba(250, 247, 242, 0.75); }
+.story--cheia { justify-content: center; padding-top: 250px; padding-bottom: 380px; }
+.resposta { position: relative; z-index: 2; display: grid; gap: 22px; margin-top: 96px; }
+.resposta__legenda { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 32px; font-weight: 600; color: #4D5A54; }
+.peca--pinho .resposta__legenda { color: rgba(250, 247, 242, 0.78); }
+.resposta__legenda svg { width: 34px; height: 34px; transform: rotate(90deg); color: #F2A65A; }
+.resposta__campo { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 28px 40px 28px 48px; border-radius: 999px; border: 3px solid #14352D; background: #fff; font-size: 52px; font-weight: 700; letter-spacing: 0.04em; color: #14352D; }
+.peca--pinho .resposta__campo { border-color: rgba(250, 247, 242, 0.85); background: rgba(250, 247, 242, 0.06); color: #FAF7F2; }
+.resposta__cursor { display: inline-block; width: 4px; height: 58px; margin-left: 8px; vertical-align: -10px; background: #F2A65A; }
+.resposta__enviar { display: grid; place-items: center; }
+.resposta__enviar svg { width: 50px; height: 50px; }
 .desvanecer { position: absolute; z-index: 1; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
 .capa-video .titulo { margin-top: 36px; }
 
