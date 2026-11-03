@@ -7,8 +7,8 @@ se confunde com nenhum outro. O desenho junta três camadas:
 - **o conteúdo dela.**
 
 Datas que mandam:
-- o Instagram começa a **30 de novembro** e mostra os sites de exemplo;
-- o lançamento é na **primeira semana de fevereiro de 2027**.
+- o Instagram começa a **27 de fevereiro de 2027** e mostra os sites de exemplo (a 3 de novembro, o calendário todo passou 13 semanas para a frente);
+- o lançamento é na **primeira semana de maio de 2027**.
 
 ## Já está feito (2 de novembro)
 
@@ -44,11 +44,11 @@ Datas que mandam:
   - as barras de scroll finas, também na janela "Marcar consulta".
 - **Testes:** `identidade` (15) e `familias` (29). Os testes antigos continuam a passar.
 
-## A seguir: fase 1, até sexta, 27 de novembro
+## A seguir: fase 1, até sexta, 26 de fevereiro de 2027
 
 **Pontos de controlo** (tu vês o resultado):
-- **13 de novembro:** a Editorial completa.
-- **20 de novembro:** as 3 famílias.
+- **12 de fevereiro:** a Editorial completa.
+- **19 de fevereiro:** as 3 famílias.
 
 1. **A família Atelier.** "Sala acolhedora, papel recortado":
    - letras Fraunces suave e Figtree;
@@ -113,7 +113,7 @@ Datas que mandam:
     - refazer os posts 1, 3 e 6 e a story 28;
     - tirar "quatro estilos, oito cores" de `pecas.cjs`, `posts.md` e `stories.md`.
 
-**Se o tempo apertar, passa para fevereiro, por esta ordem:**
+**Se o tempo apertar, passa para depois do lançamento, em maio, por esta ordem:**
 1. a troca de proposta na app (fica só no painel);
 2. os desenhos de enquadramento da câmara;
 3. os segundos pares de letras;
@@ -123,7 +123,7 @@ Datas que mandam:
 
 As 3 famílias e os exemplos não se cortam.
 
-## Fase 2, até sexta, 15 de janeiro
+## Fase 2, até sexta, 16 de abril de 2027
 
 - A revelação e a aprovação antes de pagar:
   - os estados proposta, alterações e aprovado;
@@ -140,15 +140,15 @@ As 3 famílias e os exemplos não se cortam.
 - A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade.
 - Nas clínicas, uma página por psicólogo e filtros.
 - Os artigos com aspeto de revista.
-- Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 8 de janeiro para a revisão final.
+- Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 9 de abril para a revisão final.
 
 ## Decisões que são tuas
 
 - **Primeira semana:**
   - escolher no Pexels as fotografias dos exemplos: a porta e a sala, os retratos da Rita e a equipa e o espaço da clínica;
   - confirmar os nomes exatos das especialidades da Ordem.
-- **Até ao fim de novembro:** o preço e as regras do desenho à medida (proposta: 49 €, clínicas 79 €, até 5 alterações, 5 dias úteis, uma volta de acertos).
-- **Até dezembro:**
+- **Até ao fim de fevereiro:** o preço e as regras do desenho à medida (proposta: 49 €, clínicas 79 €, até 5 alterações, 5 dias úteis, uma volta de acertos).
+- **Até março:**
   - se o fim de semana conta nas 48 horas;
   - as formas de pagamento (IBAN, MB Way).
 

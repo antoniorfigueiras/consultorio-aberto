@@ -283,7 +283,7 @@ Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 € a
 
 ### Fase 1: pôr a página no ar com a lista de lançamento
 
-Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas estão no calendário de `marketing/plano.md`). Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
+Até 26 de fevereiro de 2027: a publicidade no Instagram começa a 27 (as datas estão no calendário de `marketing/plano.md`). Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 
 - [ ] Registar `consultorioaberto.pt` num registador `.pt`.
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
@@ -299,11 +299,11 @@ Até 27 de novembro de 2026: a publicidade no Instagram começa a 28 (as datas e
 - [ ] Confirmar que `"preLancamento": true` está em `config.json` (já está): a página principal mostra a lista, e o `/comecar`, os pedidos e o diretório estão fechados.
 - [ ] Inscrever-te tu na lista, no site já no ar, e confirmar que o email chega à caixa de entrada (e não ao spam).
 - [ ] Confirmar no GitHub, no separador Actions, que os testes passam a cada `git push`.
-- [ ] Confirmar no Diário da República que saiu o decreto-lei com a descida das taxas de IRS de 2026 (autorizada pela Lei n.º 64-B/2026 e aprovada pelo Governo a 29/10/2026). A calculadora já usa as taxas novas: se as publicadas forem outras, corrige `irs.escaloes` e `verificado` em `modelos/fiscal.json`. Se ainda não tiver saído, volta a ver antes de 7 de dezembro, quando a calculadora vai aos grupos do Facebook.
+- [ ] Antes de 8 de março de 2027, quando a calculadora vai aos grupos do Facebook: pôr em `modelos/fiscal.json` os valores de 2027 (as taxas de IRS do Orçamento do Estado para 2027, em `irs.escaloes`, e o que mais mudar com o ano) e atualizar `verificado`. Hoje a calculadora usa as taxas de 2026, com a descida aprovada pelo Governo a 29/10/2026 (autorizada pela Lei n.º 64-B/2026). Pede ao Claude a verificação, com as fontes; o guia de quanto cobrar também a usa.
 
 ### Fase 2: o dia do lançamento
 
-Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
+Na última semana de abril de 2027, para lançar na primeira de maio.
 
 - [ ] Abrir atividade no Portal das Finanças (é grátis), antes do primeiro pagamento: regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
 - [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).
@@ -320,7 +320,7 @@ Na última semana de janeiro de 2027, para lançar na primeira de fevereiro.
   - documentos para os pacientes: `documentosRevistos` em `modelos/imprimir/config.json`. O consentimento informado e o contrato terapêutico já foram revistos a 2 de novembro de 2026, por serem os da ferramenta grátis (`pesquisa/06-revisao-juridica.md`); faltam o aviso de privacidade e o registo de tratamentos.
 
   O prazo para guardar os registos das consultas é de 5 anos depois do fim do acompanhamento: é o mínimo do Código Deontológico de 2024 (ponto 5.5).
-- [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-02-02"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).
+- [ ] Mudar `"preLancamento"` para `false` em `config.json`, e pôr o dia de hoje em `"dataDoLancamento"` (por exemplo, `"2027-05-04"`): a página principal deixa a lista, abrem-se o `/comecar`, os pedidos e o diretório, e o preço de lançamento passa a acabar 30 dias depois (o painel diz o dia).
 - [ ] No painel, em "Lista de lançamento": enviar um teste para ti e, depois, o email a toda a lista.
 - [ ] Uns 10 dias depois, no mesmo sítio: o "Lembrete", para quem recebeu o email e ainda não pediu o site. E uns 3 dias antes do fim do preço de lançamento: "Os últimos dias do preço de lançamento". Cada um vai uma vez a cada pessoa, e as ligações têm origens próprias (`lista-lembrete` e `lista-ultimos-dias`), para veres em `/painel/origens` quantos pedidos trouxe cada um.
 

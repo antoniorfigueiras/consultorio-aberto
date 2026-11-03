@@ -14,12 +14,12 @@ executar(async () => {
   // ---------- As contas do plano ----------
   const { euros, faturacaoEsperada, clientesEsperados, listaEsperada } = await import(pathToFileURL(path.join(APP, 'src/lib/meta.js')).href);
   verificar(
-    'o caminho da lista: 0 a 28 de novembro, 68 antes do Natal, parado na pausa e as etapas de janeiro',
-    [['2026-11-28', 0], ['2026-12-20', 68], ['2027-01-03', 68], ['2027-01-10', 90], ['2027-01-24', 135], ['2027-01-31', 180], ['2027-03-01', 180]].every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
+    'o caminho da lista: 0 a 27 de fevereiro, 68 antes da Páscoa, parado na pausa e as etapas de abril',
+    [['2027-02-27', 0], ['2027-03-21', 68], ['2027-04-04', 68], ['2027-04-11', 90], ['2027-04-25', 135], ['2027-05-02', 180], ['2027-06-01', 180]].every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
   );
   verificar(
     'a faturação e os clientes do plano: o lançamento nas duas primeiras semanas e o ano inteiro',
-    faturacaoEsperada('2027-02-01', '2027-02-15') === 2978 && faturacaoEsperada('2027-02-01', '2028-02-01') === 12000 && Math.round(clientesEsperados('2027-02-01', '2027-02-15')) === 22,
+    faturacaoEsperada('2027-05-03', '2027-05-17') === 2978 && faturacaoEsperada('2027-05-03', '2028-05-03') === 12000 && Math.round(clientesEsperados('2027-05-03', '2027-05-17')) === 22,
   );
   verificar('os euros têm sempre o separador dos milhares', /^3\s804\s€$/u.test(euros(3804)) && /^12\s000\s€$/u.test(euros(12000)), euros(3804));
 
@@ -76,7 +76,7 @@ executar(async () => {
       html.includes(`<strong>${noMes}</strong> de 1`) && html.includes('✓</span> Cumprida') && /▼<\/span> Atrás|•<\/span> Ainda é cedo/.test(html) && !html.includes('Pedidos de site</span>'),
     );
     html = await pagina('/painel/metas', admin);
-    verificar('a página das metas tem o formulário dos próximos meses e o plano', html.includes('Guardar as metas de') && html.includes('O plano') && html.includes('90 confirmados até 10 de janeiro'));
+    verificar('a página das metas tem o formulário dos próximos meses e o plano', html.includes('Guardar as metas de') && html.includes('O plano') && html.includes('90 confirmados até 11 de abril'));
     await guardar({ inscritos: '1', visitas: '' , pedidos: '0', clientes: '0', faturacao: '0' });
     verificar('em branco, a meta marcada sai (volta a valer a sugerida pelo plano)', !('visitas' in guardadas()));
     base.fechar();

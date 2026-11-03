@@ -60,10 +60,10 @@ export default async function Metas() {
               <strong>Lista de lançamento:</strong> {ETAPAS_DA_LISTA.map((etapa) => `${etapa.confirmados} confirmados até ${diaLongo(etapa.ate)}`).join(' · ')}.
             </li>
             <li>
-              <strong>Lançamento (1 a 7 de fevereiro):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.
+              <strong>Lançamento (3 a 9 de maio):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.
             </li>
             <li>
-              <strong>Depois:</strong> 3 a 4 clientes novos por mês (~{euros(833)}), até {numero(META.clientes)} clientes e {euros(META.faturacao)} em janeiro de 2028.
+              <strong>Depois:</strong> 3 a 4 clientes novos por mês (~{euros(833)}), até {numero(META.clientes)} clientes e {euros(META.faturacao)} em abril de 2028.
             </li>
           </ul>
           <p className="campo__ajuda">As metas sugeridas saem daqui. As contas estão em pesquisa/07-crescimento-e-numeros.md.</p>

@@ -6,11 +6,11 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
-- **No primeiro dia** (28 ou 29 de novembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (30 de novembro a 20 de dezembro): a 3, a 4 e a 5, uma por semana.
-- **Pausa do Natal** (21 de dezembro a 3 de janeiro): nenhuma.
-- **Semanas 4 a 6** (4 a 24 de janeiro): da 7 à 12, duas por semana.
-- **Semana do lançamento** (1 a 7 de fevereiro): a 13, das clínicas.
+- **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana.
+- **Pausa da Páscoa** (22 de março a 4 de abril): nenhuma.
+- **Semanas 4 a 6** (5 a 25 de abril): da 7 à 12, duas por semana.
+- **Semana do lançamento** (3 a 9 de maio): a 13, das clínicas.
 
 ---
 

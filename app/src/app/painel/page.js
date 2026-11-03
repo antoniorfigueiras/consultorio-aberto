@@ -80,7 +80,7 @@ function AntesDeAbrir({ hoje }) {
   const lista = numerosDaLista(hoje);
   const { etapa } = lista;
   const ritmo = lista.ultimos7 / 7;
-  // Antes de o plano começar (o Instagram, a 28 de novembro), ainda não há "à frente" nem "atrás"
+  // Antes de o plano começar (o Instagram, a 27 de fevereiro), ainda não há "à frente" nem "atrás"
   const comecou = lista.esperadoHoje > 0;
   const doPlano = comecou
     ? faceAoPlano(lista.confirmados - lista.esperadoHoje, numero)
@@ -129,7 +129,7 @@ function AntesDeAbrir({ hoje }) {
           titulo={`A caminho dos ${META.lista} confirmados`}
           pontos={lista.pontos}
           unidade={['confirmado', 'confirmados']}
-          vazio="O Instagram começa a 28 de novembro: a linha real aparece com o primeiro confirmado."
+          vazio="O Instagram começa a 27 de fevereiro: a linha real aparece com o primeiro confirmado."
         />
       </section>
 

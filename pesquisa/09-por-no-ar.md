@@ -1,13 +1,16 @@
 # Pôr no ar, passo a passo: domínio, servidor, emails e redes sociais
 
 Tudo o que é preciso para a página principal estar no ar com a lista de lançamento, e para as redes sociais estarem
-prontas, **até sexta, 27 de novembro de 2026**. As primeiras publicações saem a 28 (o calendário está em
+prontas, **até sexta, 26 de fevereiro de 2027**. As primeiras publicações saem a 27 de fevereiro (o calendário está em
 `marketing/plano.md`).
+
+**Podes fazer já duas coisas,** para ninguém as levar: registar o domínio (passo 1) e criar o Instagram com o nome
+`consultorioaberto` (passo 8), sem publicar nada. O resto faz-se em fevereiro: o servidor só começa a custar quando o compras.
 
 Os passos estão pela ordem certa: o domínio demora umas horas a "pegar", por isso vem primeiro. Os pormenores técnicos
 do servidor estão em `app/producao/LEIA-ME.md`; aqui fica o caminho todo e o que esse guia não diz.
 
-**O que fica para depois:** as Finanças, os preços e o email à lista fazem-se só no lançamento, a 2 de fevereiro de 2027 (a fase 2 da secção "Antes de ir para produção", em `app/README.md`).
+**O que fica para depois:** as Finanças, os preços e o email à lista fazem-se só no lançamento, a 4 de maio de 2027 (a fase 2 da secção "Antes de ir para produção", em `app/README.md`).
 
 **Regras para todas as contas:**
 - **Usa sempre a conta do projeto,** `consultorioaberto.pt@gmail.com`. Nunca o teu email pessoal, nem nada da empresa onde trabalhas.
@@ -139,7 +142,7 @@ A app envia a confirmação da inscrição na lista. Sem isto, ninguém consegue
 - [ ] O painel (`/painel`) entra com a palavra-passe nova.
 - [ ] A calculadora (`/quanto-cobrar`), o consentimento grátis e o site de exemplo abrem no telemóvel.
 - [ ] No GitHub, no separador Actions, os testes passam.
-- [ ] Antes de 7 de dezembro, quando a calculadora vai aos grupos: confirma no Diário da República que saiu o decreto-lei das taxas de IRS de 2026 (está na fase 1 de `app/README.md`).
+- [ ] Antes de 8 de março, quando a calculadora vai aos grupos: a calculadora já tem os valores de 2027, com as taxas de IRS do Orçamento do Estado para 2027 (está na fase 1 de `app/README.md`).
 - [ ] O alerta funciona: no UptimeRobot, carrega em "Testar notificação".
 
 ## 8. As redes sociais (a "semana 0" de `marketing/plano.md`)
@@ -167,9 +170,9 @@ Tudo com as contas do projeto. Nunca a partir da tua conta pessoal, e nunca escr
    - **Ligações:** "Entra na lista", com `https://consultorioaberto.pt/?de=instagram`, e "Calculadora: quanto cobrar", com `https://consultorioaberto.pt/quanto-cobrar?de=instagram`.
 6. **Ativa a verificação em 2 passos:** Definições e atividade → Centro de Contas → Palavra-passe e segurança → Autenticação de dois fatores.
 7. **Os destaques** ("Lista", "O que inclui" e "Perguntas") só se criam com stories já publicadas.
-   - No dia 28, publica a story 6 (a contagem decrescente) e guarda-a no destaque "Lista".
+   - A 27 de fevereiro, publica a story 6 (a contagem decrescente) e guarda-a no destaque "Lista".
    - Os outros dois enchem-se com as stories das semanas seguintes.
-8. **Antes de 28 de novembro, prepara** a lista de 30 contas para seguir:
+8. **Antes de 27 de fevereiro, prepara** a lista de 30 contas para seguir:
    - psicólogos portugueses com 2 000 a 20 000 seguidores;
    - núcleos de estudantes de psicologia;
    - espaços que alugam consultórios à hora;
@@ -205,7 +208,7 @@ Mesmo assim:
 
 ### O primeiro dia e os seguintes
 
-- **A 28 de novembro,** publica os posts 1, 2 e 6, de seguida: quem chega encontra um perfil com conteúdo. As imagens estão em `marketing/posts/` e os textos em `marketing/posts.md`.
+- **A 27 de fevereiro,** publica os posts 1, 2 e 6, de seguida: quem chega encontra um perfil com conteúdo. As imagens estão em `marketing/posts/` e os textos em `marketing/posts.md`.
 - **A partir daí,** 15 minutos por dia, como em `marketing/primeiros-100.md`:
   - seguir, até 20 contas por dia (o Instagram trava as contas novas que seguem muita gente de repente);
   - comentar com utilidade;
@@ -213,7 +216,7 @@ Mesmo assim:
   - mandar as mensagens de parceria, sempre a partir do @consultorioaberto.
 - **Cada ligação leva o seu `?de=`.** No painel, em "Lista de lançamento" e em "Origens", vês de onde vem cada inscrito.
 
-## 9. Depois: o lançamento, a 2 de fevereiro de 2027
+## 9. Depois: o lançamento, a 4 de maio de 2027
 
 Está tudo na fase 2 de "Antes de ir para produção", em `app/README.md`:
 - abrir atividade nas Finanças, antes do primeiro pagamento;

@@ -18,13 +18,13 @@ Estimativas, não promessas. Ao fim de 2 semanas, o painel e as estatísticas do
 
 Sem a ajuda das pessoas que conheces, o arranque é mais lento nos primeiros dias: as parcerias passam a ser o que mais pesa, por isso as 10 mensagens da semana 1 são para mandar mesmo todas.
 
-## Antes do dia 28 (semana 0)
+## Antes de 27 de fevereiro (semana 0)
 
 - [ ] O perfil completo, como em `plano.md` ("O perfil"), e a conta profissional.
 - [ ] Uma página de Facebook "Consultório Aberto", com a mesma fotografia e a mesma descrição. O Facebook pede um perfil pessoal para criar a página, mas quem a gere não aparece a ninguém, e o que a página publica não chega aos teus amigos.
 - [ ] A página no ar com a lista (a fase 1 do `app/README.md`).
 - [ ] Uma lista de 30 contas para seguir nos primeiros dias: psicólogos portugueses com 2 000 a 20 000 seguidores, núcleos de estudantes de psicologia, espaços que alugam consultórios à hora e a Ordem dos Psicólogos.
-- [ ] No dia 28, os posts 1, 2 e 6 publicados de seguida: quem chega encontra um perfil com conteúdo.
+- [ ] A 27 de fevereiro, os posts 1, 2 e 6 publicados de seguida: quem chega encontra um perfil com conteúdo.
 
 ## Todos os dias, 15 minutos
 

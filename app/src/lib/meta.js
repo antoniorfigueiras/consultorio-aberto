@@ -8,21 +8,21 @@ export const euros = (valor) =>
 // que devia haver a esta altura, se o ano corresse como o plano.
 export const META = { faturacao: 12000, clientes: 63, lista: 180 };
 
-// O dia do lançamento que o plano prevê (1 a 7 de fevereiro de 2027): conta para as metas sugeridas enquanto
-// "dataDoLancamento" (modelos/principal/config.json) está em branco
-export const LANCAMENTO_PREVISTO = '2027-02-01';
+// O dia do lançamento que o plano prevê (3 a 9 de maio de 2027; o calendário passou 13 semanas para a frente a
+// 3/11/2026): conta para as metas sugeridas enquanto "dataDoLancamento" (modelos/principal/config.json) está em branco
+export const LANCAMENTO_PREVISTO = '2027-05-03';
 
 // Antes de abrir: as metas da lista em cada etapa do calendário do Instagram (marketing/plano.md)
 export const ETAPAS_DA_LISTA = [
-  { ate: '2027-01-10', confirmados: 90, nome: 'da semana 4 (até 10 de janeiro)' },
-  { ate: '2027-01-24', confirmados: 135, nome: 'da semana 6 (até 24 de janeiro)' },
-  { ate: '2027-01-31', confirmados: 180, nome: 'de antes de abrir (até 31 de janeiro)' },
+  { ate: '2027-04-11', confirmados: 90, nome: 'da semana 4 (até 11 de abril)' },
+  { ate: '2027-04-25', confirmados: 135, nome: 'da semana 6 (até 25 de abril)' },
+  { ate: '2027-05-02', confirmados: 180, nome: 'de antes de abrir (até 2 de maio)' },
 ];
 
-// O caminho da lista até aos 180, para o gráfico do Início e as metas de cada mês: o Instagram começa a 28 de
-// novembro, as três primeiras semanas levam-na a ~68 (três quartos das 90 da semana 4), a pausa do Natal (21 de
-// dezembro a 3 de janeiro) quase não traz inscrições, e depois vêm as etapas.
-export const CAMINHO_DA_LISTA = [['2026-11-28', 0], ['2026-12-20', 68], ['2027-01-03', 68], ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados])];
+// O caminho da lista até aos 180, para o gráfico do Início e as metas de cada mês: o Instagram começa a 27 de
+// fevereiro, as três primeiras semanas levam-na a ~68 (três quartos das 90 da semana 4), a pausa da Páscoa (22 de
+// março a 4 de abril) quase não traz inscrições, e depois vêm as etapas.
+export const CAMINHO_DA_LISTA = [['2027-02-27', 0], ['2027-03-21', 68], ['2027-04-04', 68], ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados])];
 
 const dias = (de, ate) => (Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86_400_000;
 

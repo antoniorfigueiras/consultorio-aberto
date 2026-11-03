@@ -4,18 +4,20 @@ Escrito a 30/10/2026. São estimativas, para decidir com os pés no chão: confi
 
 ## A meta: 12.000 € no 1.º ano
 
-Decidida a 30/10/2026: faturar 12.000 € entre fevereiro de 2027 e janeiro de 2028, com uns 63 clientes. As contas estão mais abaixo, em "Para faturar 12.000 € no 1.º ano". As metas de cada etapa, para saber a tempo se vamos no caminho:
+Decidida a 30/10/2026: faturar 12.000 € no ano a seguir ao lançamento, com uns 63 clientes. A 3/11/2026, o calendário todo passou 13 semanas para a frente, para os dias da semana ficarem iguais: o ano vai de maio de 2027 a abril de 2028. As contas estão mais abaixo, em "Para faturar 12.000 € no 1.º ano". As metas de cada etapa, para saber a tempo se vamos no caminho:
 
 | Quando | Meta | Onde se vê |
 |---|---|---|
-| Semana 4 do Instagram (4 a 10 de janeiro de 2027, depois da pausa do Natal) | 90 confirmados na lista | `/painel/lancamento` |
-| Semana 6 (18 a 24 de janeiro) | 135 confirmados | `/painel/lancamento` |
-| Antes de lançar (fim de janeiro) | 180 confirmados | `/painel/lancamento` |
-| Semana do lançamento (1 a 7 de fevereiro) | 22 vendas (das quais 6 fundadores) | Painel, nos pagamentos |
-| Fim de maio de 2027 | ~5.500 € faturados | Painel, nos pagamentos |
-| Fim de agosto de 2027 | ~8.000 € | Painel, nos pagamentos |
-| Fim de outubro de 2027 | ~10.000 € (e 3 clínicas no ano) | Painel, nos pagamentos |
-| Fim de janeiro de 2028 | ~12.000 € | Painel, nos pagamentos |
+| Semana 4 do Instagram (5 a 11 de abril de 2027, depois da pausa da Páscoa) | 90 confirmados na lista | `/painel/lancamento` |
+| Semana 6 (19 a 25 de abril) | 135 confirmados | `/painel/lancamento` |
+| Antes de lançar (até 2 de maio) | 180 confirmados | `/painel/lancamento` |
+| Semana do lançamento (3 a 9 de maio) | 22 vendas (das quais 6 fundadores) | Painel, nos pagamentos |
+| Fim de agosto de 2027 | ~5.500 € faturados | Painel, nos pagamentos |
+| Fim de novembro de 2027 | ~8.000 € | Painel, nos pagamentos |
+| Fim de janeiro de 2028 | ~10.000 € (e 3 clínicas no ano) | Painel, nos pagamentos |
+| Fim de abril de 2028 | ~12.000 € | Painel, nos pagamentos |
+
+**Com o lançamento em maio, o verão chega cedo:** julho e sobretudo agosto são meses fracos para os psicólogos, e calham nos meses 3 e 4 depois de abrir. Se a etapa de agosto ficar abaixo, conta com isso antes de mudar a mensagem; setembro costuma compensar.
 
 Depois do lançamento, o ritmo é de 3 a 4 clientes novos por mês: cerca de 1 por semana. Se uma etapa falhar por pouco, compensa-se na seguinte; se falhar por muito (por exemplo, menos de 60 confirmados na semana 4), muda-se a mensagem, o canal ou a oferta, como diz o `marketing/plano.md`.
 
@@ -23,7 +25,7 @@ A "semana do lançamento" conta as vendas, mas cada site só se paga depois de a
 
 ## O primeiro ano, em três cenários
 
-O primeiro ano conta-se a partir do lançamento: de fevereiro de 2027 a janeiro de 2028. A entrada já inclui o 1.º ano, por isso, neste ano, só entram entradas; as anuidades começam no 2.º.
+O primeiro ano conta-se a partir do lançamento: de maio de 2027 a abril de 2028. A entrada já inclui o 1.º ano, por isso, neste ano, só entram entradas; as anuidades começam no 2.º.
 
 ### O que se assume em cada cenário
 
@@ -120,19 +122,19 @@ Fica entre o realista e o excelente. Uma combinação que lá chega:
 
 Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se constrói nada que o mercado ainda não pediu.
 
-### Fase 0 · Até ao lançamento (novembro de 2026 a janeiro de 2027)
+### Fase 0 · Até ao lançamento (novembro de 2026 a abril de 2027)
 
 - A lista de lançamento no Instagram (`marketing/plano.md`) e a fase 1 da produção (`app/README.md`).
 - Melhorar o que existe, sem dados de pacientes. Por exemplo, o pedido de marcação em 3 toques: o paciente escolhe primeira consulta ou não, para quem, presencial ou online e a altura do dia, e o WhatsApp abre com a mensagem completa.
-- **Sinal para lançar:** 180 confirmados (a meta), ou a data marcada (1 a 7 de fevereiro).
+- **Sinal para lançar:** 180 confirmados (a meta), ou a data marcada (3 a 9 de maio).
 
-### Fase 1 · Lançar e validar (fevereiro a abril de 2027)
+### Fase 1 · Lançar e validar (maio a julho de 2027)
 
 - Abrir atividade, enviar o email à lista, cumprir as 48 horas.
 - Ler as respostas à pergunta da lista ("O que te tira mais tempo no consultório?", em `/painel/lancamento`).
 - **Sinal para crescer:** 10 clientes pagantes nas primeiras 6 semanas.
 
-### Fase 2 · Crescer com o que já existe (maio a setembro de 2027)
+### Fase 2 · Crescer com o que já existe (agosto a dezembro de 2027)
 
 - Pagamentos por referência Multibanco e MB Way automáticos e um programa de faturação certificado, quando passar de uns 10 clientes por mês.
 - O diretório e os guias a trazer psicólogos e pacientes pelo Google; parcerias; clínicas.
@@ -140,7 +142,7 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 - Registar a marca no INPI (pouco mais de 100 €), antes de o nome valer dinheiro.
 - **Sinal para a agenda:** 40 a 60 clientes, e as marcações e as faltas no topo das respostas.
 
-### Fase 3 · A agenda: em vez da Doctoralia (a partir do fim de 2027)
+### Fase 3 · A agenda: em vez da Doctoralia (a partir do início de 2028)
 
 É o passo que faz do Consultório Aberto uma alternativa à Doctoralia, e o único que guarda dados de pacientes. Por isso começa pelo jurídico, e não pelo código:
 
