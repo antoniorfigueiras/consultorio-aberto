@@ -9,6 +9,7 @@ import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { profissoesVisiveis } from '@/lib/modelo';
 import { notificarAdmin } from '@/lib/notificacoes';
 import { conviteDePilotoLivre } from '@/lib/piloto';
+import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
@@ -73,6 +74,10 @@ export async function POST(pedido) {
   // Quem confirmou a inscrição na lista de lançamento com este email, e pede o site no prazo (os 30 dias a seguir à
   // abertura), fica com o preço de lançamento (lib/fundadores.js)
   const dados = dadosDoAssistente(respostas);
+  // A proposta escolhida, validada aqui (sem confiar no browser): sem uma válida, o site fica no desenho antigo
+  const identidade = normalizarIdentidade(dados.identidade);
+  if (identidade) dados.identidade = identidade;
+  else delete dados.identidade;
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   if (piloto) dados.piloto = 'sim';
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });

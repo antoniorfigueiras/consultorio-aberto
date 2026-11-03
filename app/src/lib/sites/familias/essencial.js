@@ -213,8 +213,6 @@ function renderizar(ctx) {
 
 export default {
   nome: 'essencial',
-  titulo: 'Essencial',
-  palavras: ['Clara', 'Simples', 'Profissional'],
   preload: ['figtree-v1.woff2'],
   letras: ['figtree-v1.woff2', 'figtree-v1-ext.woff2'],
   licencas: ['LICENCA-figtree.txt'],

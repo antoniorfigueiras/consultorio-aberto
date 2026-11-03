@@ -93,16 +93,28 @@ Datas que mandam:
 2. ~~A família Mosaico~~: feita a 3/11.
 3. ~~Os outros dois exemplos~~: feitos a 3/11 (a Rita e a clínica de nutrição).
 4. **As 3 propostas e a unicidade:**
-   - `identidade/propostas.js` e `identidade/unicidade.js`, e a rota `/api/propostas`, que devolve as 3 de uma vez;
-   - cada proposta com uma estratégia de cor diferente;
-   - nunca a mesma assinatura na mesma cidade;
-   - um teste com 300 clientes.
-5. **O `/comecar`:**
-   - os passos novos "O teu gosto", "Fotografias" (com o guia) e "As tuas propostas";
-   - a paleta tirada no browser, sem as fotografias saírem antes de "Enviar";
+   - **feito a 3/11:** `identidade/propostas.js`, que dá as 3 no browser (sem rota):
+     - famílias diferentes, pela ordem do "sentir";
+     - com cores quentes, frias ou da natureza, as três ficam nesses tons; com as das fotografias ou "Surpreende-me", as três estratégias (análoga, complementar, neutra);
+     - acentos bem diferentes (o teste `identidade` verifica 90 gostos);
+     - "Outra cor", "Outro padrão" e "Ver outras três";
+   - **falta:** `identidade/unicidade.js` (nunca a mesma assinatura na mesma cidade), que precisa dos sites publicados, e o teste com 300 clientes.
+5. **O `/comecar`, feito a 3/11:**
+   - os passos novos, a seguir às vagas:
+     - "O teu gosto" (três perguntas de tocar);
+     - "Fotografias", com o guia: tu ou a equipa, o espaço e o logótipo, "Tirar agora" no telemóvel e a confirmação de que não aparece nenhum paciente, documento ou ecrã;
+     - "As tuas propostas", com o nome na letra de cada família;
+   - a cor tirada das fotografias no browser (uma amostra de 64×64), sem as fotografias saírem antes de "Enviar";
+   - a pré-visualização mostra sempre a proposta escolhida (sem escolha, a primeira): troca de família recarregando o quadro, e de cor sem recarregar;
+   - saem os passos "aspeto" e "sobre" (o "sobre" escreve-se na app);
    - as respostas antigas retomam;
-   - a pré-visualização passa a mostrar a proposta escolhida;
-   - sai o passo "aspeto".
+   - o pedido leva a identidade, que o servidor valida (`normalizarIdentidade`); uma família que não existe é recusada;
+   - a verificação ao vivo, como no consentimento:
+     - o erro debaixo de cada campo ao sair dele e, ao continuar, o foco no primeiro campo com erro;
+     - o visto nos campos certos;
+     - o NIF verificado (9 algarismos e o de controlo);
+     - só algarismos no NIF, na duração e no preço, e na cédula os caracteres da profissão.
+   - **Falta:** o tempo do caminho essencial medido a sério (a conta dá menos de 3 minutos), e o marketing que guia o `/comecar` pelo número do passo (ponto 13).
 6. **O conteúdo novo**, no painel e na app:
    - serviços (`lib/servicos.js` e `EditarServicos.js`, feitos como a equipa);
    - abordagem e formação;

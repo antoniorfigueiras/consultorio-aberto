@@ -3,6 +3,7 @@
 import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
 import { PROFISSAO_PREDEFINIDA, PROFISSOES, cedulaValida, comMaiuscula, daProfissao, profissaoValida } from './profissao';
+import { CORES_DO_GOSTO, FAMILIAS_DAS_PROPOSTAS, SENTIR } from './sites/identidade/propostas.js';
 import { erroDoTelefone } from './telefone';
 
 // As listas de cada profissão (os títulos, os públicos, as áreas e as durações) estão em lib/profissao.js. Estas são as
@@ -32,9 +33,11 @@ export const REDE = [
 
 // Os passos de quem trabalha sozinho e os de uma clínica (que, em vez da cédula, tem a equipa e o registo da empresa). O
 // primeiro é a profissão (lib/profissao.js), que decide as listas, a cédula e os textos dos passos seguintes.
-export const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
-export const PASSOS_CLINICA = ['profissao', 'nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
-export const PASSOS_OPCIONAIS = ['sobre', 'fotografia'];
+// O aspeto escolhe-se em três passos: o gosto, as fotografias (de onde saem as cores) e as três propostas
+// (lib/sites/identidade/propostas.js). O "sobre" escreve-se depois, na app.
+export const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'gosto', 'fotografia', 'propostas', 'enviar'];
+export const PASSOS_CLINICA = ['profissao', 'nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'gosto', 'fotografia', 'propostas', 'enviar'];
+export const PASSOS_OPCIONAIS = ['fotografia'];
 export const passosDe = (r) => (r?.tipo === 'clinica' ? PASSOS_CLINICA : PASSOS);
 
 // Uma clínica pode ter até 30 profissionais no site (o preço conta os que passam de 5: lib/fundadores.js)
@@ -64,10 +67,15 @@ export const RESPOSTAS_INICIAIS = {
   vagas: '',
   rede: '',
   sobre: '',
-  // O aspeto do site (lib/aspeto.js): a cor em branco é a da profissão
+  // O aspeto do desenho antigo (lib/aspeto.js): só para os sites sem identidade
   estilo: ESTILO_PREDEFINIDO,
   cor: '',
   letra: LETRA_PREDEFINIDA,
+  // O gosto (as perguntas de lib/sites/identidade/propostas.js), a semente sorteada ao abrir o /comecar e a proposta
+  // escolhida (uma identidade: família, cores e semente). Sem escolha, fica a primeira proposta.
+  gosto: { sentir: '', cores: '', intensidade: '' },
+  semente: '',
+  identidade: null,
   // Só nas clínicas: a equipa ({ nome, titulo, cedula, profissao }) e o registo da empresa
   equipa: [],
   entidade: '',
@@ -132,10 +140,35 @@ export function erroDoCampo(campo, r) {
     }
     case 'email':
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(r.email)) ? '' : 'O email não parece válido.';
+    // O NIF, o registo na ERS e a denominação podem ficar para depois (o site só se publica com eles), mas o que se
+    // escreve tem de estar certo: o NIF com 9 algarismos e o de controlo
+    case 'nif': {
+      const nif = String(r.nif ?? '').replace(/\s+/g, '');
+      if (!nif) return '';
+      if (!/^\d{9}$/.test(nif)) return 'O NIF tem 9 algarismos.';
+      return nifValido(nif) ? '' : 'O NIF não parece válido: confirma os algarismos.';
+    }
+    case 'ers':
+      return texto(r.ers).length > 20 ? 'O registo na ERS pode ter até 20 caracteres.' : '';
+    case 'entidade':
+      return texto(r.entidade).length > 120 ? 'A denominação pode ter até 120 caracteres.' : '';
+    case 'moradaProfissional':
+      return texto(r.moradaProfissional).length > 200 ? 'A morada profissional pode ter até 200 caracteres.' : '';
     default:
       return '';
   }
 }
+
+// Os campos de escrever de cada passo, pela ordem em que aparecem: o /comecar mostra o erro de cada um debaixo dele
+export const CAMPOS_DO_PASSO = {
+  nome: ['nome'],
+  titulo: ['titulo'],
+  cedula: ['cedula', 'ers', 'licenca', 'nif'],
+  registo: ['entidade', 'nif', 'ers', 'licenca'],
+  onde: ['cidade', 'morada', 'moradaProfissional'],
+  consulta: ['duracao', 'preco'],
+  contactos: ['telefone', 'whatsapp', 'email'],
+};
 
 // Devolve o erro de um passo, ou '' se estiver tudo bem
 export function erroDoPasso(passo, r) {
@@ -160,36 +193,24 @@ export function erroDoPasso(passo, r) {
       }
       return '';
     }
-    case 'registo': {
-      if (texto(r.entidade).length > 120) return 'A denominação pode ter até 120 caracteres.';
-      if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
-      if (texto(r.licenca).length > 40) return 'A licença pode ter até 40 caracteres.';
-      const nif = String(r.nif ?? '').replace(/\s+/g, '');
-      return nif && !nifValido(nif) ? 'O NIF não parece válido: confirma os 9 algarismos.' : '';
+    case 'registo':
+      return CAMPOS_DO_PASSO.registo.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
+    // O gosto pode ficar em branco (as propostas usam o predefinido); uma escolha que não existe é um erro
+    case 'gosto': {
+      const gosto = r.gosto ?? {};
+      if (gosto.sentir && !SENTIR.some((opcao) => opcao.valor === gosto.sentir)) return 'Escolhe como as pessoas se sentem.';
+      if (gosto.cores && !CORES_DO_GOSTO.some((opcao) => opcao.valor === gosto.cores)) return 'Escolhe as cores.';
+      return !gosto.intensidade || ['suave', 'viva'].includes(gosto.intensidade) ? '' : 'Escolhe se as cores são suaves ou vivas.';
     }
-    case 'aspeto': {
-      // Sem escolha, ficam os predefinidos (lib/aspeto.js); uma escolha que não existe é um erro
-      if (r.estilo && !ESTILOS.some((opcao) => opcao.valor === r.estilo)) return 'Escolhe um estilo.';
-      if (r.cor && !CORES.some((opcao) => opcao.valor === r.cor)) return 'Escolhe uma cor.';
-      return !r.letra || LETRAS.some((opcao) => opcao.valor === r.letra) ? '' : 'Escolhe a letra dos títulos.';
-    }
+    case 'propostas':
+      return !r.identidade || identidadeDasRespostas(r.identidade) ? '' : 'Escolhe uma das propostas.';
     case 'titulo':
       return erroDoCampo('titulo', r);
-    case 'cedula': {
-      const erro = erroDoCampo('cedula', r) || erroDoCampo('licenca', r);
-      if (erro) return erro;
-      // O registo na ERS e o NIF podem ficar para depois, mas o site só se publica com eles
-      if (texto(r.ers).length > 20) return 'O registo na ERS pode ter até 20 caracteres.';
-      const nif = String(r.nif ?? '').replace(/\s+/g, '');
-      return nif && !nifValido(nif) ? 'O NIF não parece válido: confirma os 9 algarismos.' : '';
-    }
-    case 'onde': {
+    case 'cedula':
+      return CAMPOS_DO_PASSO.cedula.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
+    case 'onde':
       if (!ONDE.some((opcao) => opcao.valor === r.onde)) return 'Escolhe uma opção.';
-      const cidade = erroDoCampo('cidade', r);
-      if (cidade) return cidade;
-      if (texto(r.moradaProfissional).length > 200) return 'A morada profissional pode ter até 200 caracteres.';
-      return erroDoCampo('morada', r);
-    }
+      return CAMPOS_DO_PASSO.onde.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
     case 'paraQuem':
       return erroDeLista(lista(r.paraQuem), 1, 8);
     case 'areas':
@@ -218,6 +239,16 @@ export function errosDasRespostas(r) {
     if (erro) erros[passo] = erro;
   }
   return erros;
+}
+
+/**
+ * A proposta escolhida nas respostas, só com os campos de uma identidade e de uma família das propostas, ou null. O
+ * servidor volta a validá-la ao desenhar e ao guardar (lib/sites/identidade/index.js, normalizarIdentidade).
+ */
+export function identidadeDasRespostas(identidade) {
+  if (!identidade || typeof identidade !== 'object' || !FAMILIAS_DAS_PROPOSTAS.includes(identidade.familia)) return null;
+  const { familia, semente, matiz, croma, estrategia, intensidade } = identidade;
+  return { familia, semente: String(semente ?? ''), matiz: Number(matiz), croma: Number(croma), estrategia, intensidade, variantes: { inicio: String(identidade.variantes?.inicio ?? '') } };
 }
 
 // "Stress e burnout" passa a "stress e burnout"; siglas como "PHDA" ficam como estão
@@ -297,14 +328,17 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
 
   const preco = String(r.preco ?? '').trim().replace('.', ',');
 
-  // O aspeto: o que não for uma das opções fica com o predefinido
+  // O aspeto do desenho antigo: o que não for uma das opções fica com o predefinido
   const aspeto = {
     estilo: ESTILOS.some((opcao) => opcao.valor === r.estilo) ? r.estilo : ESTILO_PREDEFINIDO,
     cor: CORES.some((opcao) => opcao.valor === r.cor) ? r.cor : '',
     letra: LETRAS.some((opcao) => opcao.valor === r.letra) ? r.letra : LETRA_PREDEFINIDA,
   };
+  // A proposta escolhida: com ela, o site desenha-se no novo desenho
+  const identidade = identidadeDasRespostas(r.identidade);
 
   return {
+    ...(identidade ? { identidade } : {}),
     profissao,
     tipo: clinica ? 'clinica' : 'individual',
     nome,

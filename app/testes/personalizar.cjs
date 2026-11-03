@@ -57,7 +57,7 @@ executar(async () => {
     verificar('a pré-visualização tem o estilo, a letra e a cor escolhidos', html.includes('data-estilo="escuro"') && html.includes('data-letra="suave"') && html.includes('--acento: #2F6B57'));
     r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', estilo: 'inventado' } }) });
     verificar('um estilo que não existe fica o claro', (await r.text()).includes('data-estilo="claro"'));
-    verificar('e o pedido não o aceita', (await pedido({ nome: 'Estilo Errado', estilo: 'inventado' })).status === 400);
+    verificar('e o pedido também fica com o claro (o estilo já não se escolhe no /comecar: são as propostas)', (await pedido({ nome: 'Estilo Errado', estilo: 'inventado' })).status === 200);
 
     // ---------- A secção "Experimenta" da página principal ----------
     html = await texto('/');

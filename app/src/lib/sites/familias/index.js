@@ -1,5 +1,5 @@
-// As famílias de desenho que já existem. Cada uma: { nome, titulo, palavras, preload, letras, licencas, ritmo,
-// cabecalho(ctx, opcoes), renderizar(ctx) }.
+// As famílias de desenho que já existem. Cada uma: { nome, preload, letras, licencas, ritmo,
+// cabecalho(ctx, opcoes), renderizar(ctx) }. Como se apresentam nas propostas: identidade/propostas.js (APRESENTACAO).
 import atelier from './atelier.js';
 import editorial from './editorial.js';
 import essencial from './essencial.js';

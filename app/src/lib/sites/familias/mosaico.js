@@ -230,8 +230,6 @@ function renderizar(ctx) {
 
 export default {
   nome: 'mosaico',
-  titulo: 'Mosaico',
-  palavras: ['Viva', 'Geométrica', 'Alegre'],
   preload: ['bricolage-v1.woff2', 'instrument-sans-v1.woff2'],
   letras: ['bricolage-v1.woff2', 'bricolage-v1-ext.woff2', 'instrument-sans-v1.woff2'],
   licencas: ['LICENCA-bricolagegrotesque.txt', 'LICENCA-instrument.txt'],

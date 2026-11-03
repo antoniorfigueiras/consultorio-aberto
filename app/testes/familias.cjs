@@ -144,6 +144,17 @@ executar(async () => {
     );
     verificar('e a privacidade também', fs.readFileSync(path.join(pasta, 'privacidade.html'), 'utf8').includes('data-familia="editorial"'));
 
+    // ---------- O pedido do /comecar leva a proposta escolhida; o servidor valida-a ----------
+    r = await fazerPedido({ nome: 'Sara Proposta', cedula: '12346', email: 'sara@example.com', identidade: { familia: 'atelier', semente: 'sara<b>', matiz: 210, croma: 0.1, estrategia: '<b>', intensidade: 'viva', variantes: { inicio: 'retrato' } } });
+    const sara = base.cliente('Sara Proposta');
+    verificar(
+      'o pedido com uma proposta guarda a identidade, já validada (a semente limpa, uma estratégia inventada passa à predefinida)',
+      r.status === 200 && sara.dados.identidade?.familia === 'atelier' && sara.dados.identidade.matiz === 210 && sara.dados.identidade.semente === 'sarab' && sara.dados.identidade.estrategia === 'analoga',
+      JSON.stringify(sara.dados.identidade),
+    );
+    r = await fazerPedido({ nome: 'Rui Inventado', cedula: '12347', email: 'rui@example.com', identidade: { familia: 'inventada', matiz: 10 } });
+    verificar('uma família que não existe é recusada, no passo das propostas', r.status === 400 && Boolean(r.corpo.erros?.propostas) && !base.cliente('Rui Inventado'));
+
     // A mesma pessoa em Mosaico: trocam o CSS e as letras, e as da família anterior saem
     base.bd
       .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")

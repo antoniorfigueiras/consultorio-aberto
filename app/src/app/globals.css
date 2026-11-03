@@ -836,6 +836,20 @@ a {
   font-size: 20px;
 }
 
+/* A verificação ao vivo no /comecar, como no consentimento: a borda do erro e o visto num campo certo */
+.passo :is(input, select)[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.passo input[data-certo] {
+  padding-right: 42px;
+  background: var(--branco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%231E7F55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 18px 18px;
+}
+
+.passo .campo__erro:not([hidden]) {
+  margin-top: 6px;
+}
+
 .passo__erro {
   margin-top: 14px;
 }
@@ -3934,6 +3948,217 @@ a {
   height: 26px;
   border-radius: 50%;
   background: var(--amostra);
+}
+
+/* ---------- O /comecar: o guia das fotografias e as três propostas ---------- */
+/* As letras dos títulos de cada família, para o nome nas amostras das propostas (os mesmos ficheiros dos sites) */
+@font-face {
+  font-family: 'Proposta Newsreader';
+  src: url('/recursos/sites/letras/newsreader-v1.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Fraunces';
+  src: url('/recursos/sites/letras/fraunces-suave-v1.woff2') format('woff2');
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Bricolage';
+  src: url('/recursos/sites/letras/bricolage-v1.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Figtree';
+  src: url('/recursos/sites/letras/figtree-v1.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+.guia-fotografias {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.guia-fotografia {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+.guia-fotografia > :not(.guia-fotografia__esboco) {
+  grid-column: 2;
+}
+
+.guia-fotografia--logotipo > * {
+  grid-column: 1 / -1;
+}
+
+.guia-fotografia__esboco {
+  grid-row: span 3;
+  width: 48px;
+  height: 48px;
+  color: var(--grafite);
+}
+
+.guia-fotografia h2 {
+  margin: 0;
+  font-family: var(--letra-texto, inherit);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.guia-fotografia p {
+  margin: 0 0 6px;
+  color: var(--grafite);
+  font-size: 15px;
+}
+
+.guia-fotografia .zona-largar {
+  margin-top: 6px;
+}
+
+.guia-fotografia label.botao {
+  cursor: pointer;
+}
+
+.propostas {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proposta {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 18px;
+  background: var(--branco);
+}
+
+.proposta[data-escolhida='sim'] {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+/* A amostra: as cores de cada proposta vêm em variáveis (--p-…), calculadas com a paleta da proposta */
+.proposta__amostra {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--p-fundo);
+  color: var(--p-texto);
+}
+
+.proposta__nome {
+  overflow-wrap: anywhere;
+  font-family: var(--p-letra);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.proposta__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.proposta__botao {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--p-acento);
+  color: var(--p-sobre-acento);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.proposta__cores {
+  display: flex;
+  gap: 4px;
+}
+
+.proposta__cores span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.proposta__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+}
+
+.proposta__titulo strong {
+  font-size: 17px;
+}
+
+.proposta__titulo span {
+  color: var(--grafite);
+  font-size: 14px;
+}
+
+.proposta__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.proposta__acoes .botao svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* "Ver outras três" e, no telemóvel, "Ver em grande": lado a lado e do mesmo tamanho. No computador, o site já está ao
+   lado e fica só o primeiro, com a largura do texto. */
+.propostas__mais {
+  display: flex;
+  gap: 10px;
+}
+
+.propostas__mais .botao {
+  flex: 1 1 0;
+  gap: 8px;
+  padding-inline: 14px;
+}
+
+.propostas__mais svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1000px) {
+  .propostas__mais .botao {
+    flex: 0 1 auto;
+  }
+}
+
+/* Nos telemóveis mais estreitos, um por linha (lado a lado, o texto partia-se em duas) */
+@media (max-width: 359px) {
+  .propostas__mais {
+    flex-direction: column;
+  }
 }
 
 .equipa-pedido {

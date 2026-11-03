@@ -28,8 +28,9 @@ const emGrupos = (indicativo, numero) => (indicativo === '+351' && /^\d{9}$/.tes
  * formulário, vão o indicativo (nomeIndicativo) e o número (nome), que o servidor junta (juntarTelefone); no /comecar,
  * aoMudar recebe o telefone já junto, como se guarda.
  */
-// principal: no /comecar, o campo que recebe o foco quando o passo abre (data-principal)
-export default function CampoTelefone({ id, nome, nomeIndicativo, valorInicial = '', aoMudar, required, describedBy, autoComplete = 'tel-national', principal }) {
+// principal: no /comecar, o campo que recebe o foco quando o passo abre (data-principal). invalido e certo: no /comecar,
+// a verificação ao vivo (no consentimento, quem marca o campo é o componentes/VerificarFormulario.js)
+export default function CampoTelefone({ id, nome, nomeIndicativo, valorInicial = '', aoMudar, required, describedBy, autoComplete = 'tel-national', principal, invalido, certo }) {
   const lista = useRef(null);
   const numero = useRef(null);
   const inicial = separarTelefone(valorInicial);
@@ -266,6 +267,8 @@ export default function CampoTelefone({ id, nome, nomeIndicativo, valorInicial =
         defaultValue={emGrupos(indicativoInicial, inicial.numero)}
         required={required}
         aria-describedby={describedBy}
+        aria-invalid={invalido ? 'true' : undefined}
+        data-certo={certo ? '' : undefined}
         data-principal={principal ? '' : undefined}
       />
     </div>

@@ -29,11 +29,17 @@ const ORDEM = {
 };
 export const FAMILIAS_DAS_PROPOSTAS = ORDEM.maos;
 
-// As famílias com padrões gerados a partir da semente: só nelas "Outro padrão" muda alguma coisa
-export const COM_PADRAO = ['editorial', 'atelier', 'mosaico'];
+// Como cada família se apresenta nas propostas: o nome, três palavras e a letra dos títulos (as @font-face estão no
+// globals.css, com os ficheiros dos sites). Só nas que têm padrão (gerado a partir da semente) há "Outro padrão".
+export const APRESENTACAO = {
+  editorial: { titulo: 'Editorial', palavras: ['Revista', 'Serena', 'Elegante'], letra: "'Proposta Newsreader', Georgia, serif", padrao: true },
+  atelier: { titulo: 'Atelier', palavras: ['Acolhedora', 'Calorosa', 'Próxima'], letra: "'Proposta Fraunces', Georgia, serif", padrao: true },
+  mosaico: { titulo: 'Mosaico', palavras: ['Viva', 'Geométrica', 'Alegre'], letra: "'Proposta Bricolage', system-ui, sans-serif", padrao: true },
+  essencial: { titulo: 'Essencial', palavras: ['Clara', 'Simples', 'Profissional'], letra: "'Proposta Figtree', system-ui, sans-serif", padrao: false },
+};
 
 // Os tons de cada gosto de cor, em graus de OKLCH: a semente tira um tom do intervalo
-const TONS = { quentes: [20, 75], frias: [195, 265], natureza: [105, 165] };
+export const TONS = { quentes: [15, 85], frias: [190, 270], natureza: [100, 170] };
 const ESTRATEGIAS = ['analoga', 'complementar', 'neutra'];
 // O ângulo de ouro: cada passo cai longe dos anteriores, por isso "Outra cor" nunca repete uma cor já vista
 const ANGULO_DE_OURO = 137.508;
@@ -60,19 +66,27 @@ export function propostasPara({ semente, gosto = {}, inicio = 'tipografico', ron
   const ordem = ORDEM[gosto.sentir] ?? ORDEM.maos;
   const base = corDoGosto(gosto, semente, ronda);
   const intensidade = gosto.intensidade === 'viva' ? 'viva' : 'suave';
+  // Com cores quentes, frias ou da natureza, as três ficam nesses tons, espalhadas pelo intervalo e sem acento do lado
+  // oposto (o complementar). Num intervalo estreito, os acentos ficam mais perto: a família já os distingue.
+  const intervalo = TONS[gosto.cores];
+  const estrategias = intervalo ? ['analoga', 'neutra', 'analoga'] : ESTRATEGIAS;
+  // No intervalo: perto do início, a meio e perto do fim (a semente afasta-as um pouco das pontas)
+  const afastamento = intervalo ? gerador(`${semente}|tons|${ronda}`)() * 0.12 : 0;
+  const tomNoIntervalo = (i) => arredondar(intervalo[0] + (intervalo[1] - intervalo[0]) * [afastamento, 0.5, 1 - afastamento][(i + ronda) % 3]);
   const propostas = [];
   for (let i = 0; i < 3; i++) {
     const proposta = {
       familia: ordem[(ronda * 3 + i) % ordem.length],
       semente: `${semente}-${ronda}${i}`.slice(0, 40),
-      matiz: base.matiz,
+      matiz: intervalo ? tomNoIntervalo(i) : base.matiz,
       croma: base.croma,
-      estrategia: ESTRATEGIAS[(i + ronda) % ESTRATEGIAS.length],
+      estrategia: estrategias[(i + ronda) % estrategias.length],
       intensidade,
       variantes: { inicio },
     };
-    // Cada acento bem diferente dos das propostas anteriores: se ficar perto, roda o tom (no máximo 8 vezes)
-    for (let tentativa = 1; tentativa <= 8 && propostas.some((outra) => distancia(acentoDe(outra), acentoDe(proposta)) < DISTANCIA_MINIMA); tentativa++) {
+    // Fora de um intervalo, cada acento bem diferente dos das propostas anteriores: se ficar perto, roda o tom (no
+    // máximo 8 vezes)
+    for (let tentativa = 1; !intervalo && tentativa <= 8 && propostas.some((outra) => distancia(acentoDe(outra), acentoDe(proposta)) < DISTANCIA_MINIMA); tentativa++) {
       proposta.matiz = arredondar(tom(base.matiz + tentativa * 47));
     }
     propostas.push(proposta);

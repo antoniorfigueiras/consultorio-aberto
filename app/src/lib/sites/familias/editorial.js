@@ -233,8 +233,6 @@ function renderizar(ctx) {
 
 export default {
   nome: 'editorial',
-  titulo: 'Editorial',
-  palavras: ['Revista', 'Serena', 'Elegante'],
   // As letras a pré-carregar (as do primeiro ecrã) e todas as que o site usa (para publicar só essas)
   preload: ['newsreader-v1.woff2', 'instrument-sans-v1.woff2'],
   letras: ['newsreader-v1.woff2', 'newsreader-v1-ext.woff2', 'newsreader-italico-v1.woff2', 'newsreader-italico-v1-ext.woff2', 'instrument-sans-v1.woff2'],

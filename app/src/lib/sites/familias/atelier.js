@@ -243,8 +243,6 @@ function renderizar(ctx) {
 
 export default {
   nome: 'atelier',
-  titulo: 'Atelier',
-  palavras: ['Acolhedora', 'Calorosa', 'Próxima'],
   preload: ['fraunces-suave-v1.woff2', 'figtree-v1.woff2'],
   letras: ['fraunces-suave-v1.woff2', 'fraunces-suave-v1-ext.woff2', 'figtree-v1.woff2', 'figtree-v1-ext.woff2'],
   licencas: ['LICENCA-fraunces.txt', 'LICENCA-figtree.txt'],
