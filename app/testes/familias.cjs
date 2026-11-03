@@ -50,6 +50,7 @@ executar(async () => {
     for (const [nome, familia, letra, seccoes] of [
       ['rita', 'atelier', 'fraunces-suave-v1.woff2', comuns],
       ['nutricao', 'mosaico', 'bricolage-v1.woff2', [...comuns, 'equipa', 'online']],
+      ['teresa', 'essencial', 'figtree-v1.woff2', [...comuns, 'online']],
     ]) {
       html = await texto(`/exemplos/${nome}`);
       paginas[familia] = html;
@@ -78,6 +79,14 @@ executar(async () => {
     verificar('nutricao: a sala no azulejo redondo, sobre azulejos gerados, e a faixa nos contactos', html.includes('class="redondo"><img') && (html.match(/padrao--azulejos/g) ?? []).length >= 2);
     verificar('nutricao: na nutrição, "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('>Consultas online</h2>') && html.includes('As consultas online são feitas por videochamada'));
     verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha)', html.includes('class="grelha-areas" style="--colunas:3"'));
+
+    html = paginas.essencial;
+    verificar(
+      'teresa: a cédula da ACSS, a licença e as regras da terapia da fala',
+      html.includes('<dt>Cédula profissional</dt><dd>N.º C-000000000, emitida pela ') && html.includes('<dt>Licença de funcionamento</dt><dd>N.º L-000/2025</dd>') && html.includes('Regras da profissão'),
+    );
+    verificar('teresa: o monograma num quadrado do acento, a fotografia ao lado do texto e a faixa de confiança', html.includes('<rect width="100" height="100" rx="22" fill="var(--acento)"/>') && html.includes('class="destaque__imagem"><img') && html.includes('class="confianca"'));
+    verificar('teresa: "sessão" e a tabela de preços', html.includes('>Marque a sua primeira sessão</h2>') && html.includes('class="tabela-precos"'));
 
     // "Não são peles": as famílias partilham menos de 35% das classes do conteúdo (o topo, o rodapé e a parte legal são
     // comuns de propósito, por isso só conta o que está entre a abertura e os contactos)

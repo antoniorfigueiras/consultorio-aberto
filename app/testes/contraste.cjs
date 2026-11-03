@@ -230,7 +230,7 @@ executar(async () => {
         .run(...(identidade ? [JSON.stringify(identidade)] : []), base.cliente(nome).id);
     const TONS_DIFICEIS = [[95, 0.14, 'analoga', 'viva'], [195, 0.1, 'complementar', 'suave'], [30, 0.01, 'neutra', 'suave'], [25, 0.16, 'analoga', 'viva']];
     const novoDesenho = [];
-    for (const familia of ['editorial', 'atelier', 'mosaico']) {
+    for (const familia of ['editorial', 'atelier', 'mosaico', 'essencial']) {
       for (const [k, [matiz, croma, estrategia, intensidade]] of TONS_DIFICEIS.entries()) {
         const nome = k % 2 ? 'Clínica Contrastes' : 'Joana Contrastes';
         comIdentidade(nome, { familia, semente: `contraste-${familia}-${k}`, matiz, croma, estrategia, intensidade });
@@ -242,13 +242,13 @@ executar(async () => {
         }
       }
     }
-    for (const exemplo of ['ines', 'rita', 'nutricao']) {
+    for (const exemplo of ['ines', 'rita', 'nutricao', 'teresa']) {
       for (const largura of LARGURAS) {
         await navegador.abrir(`${BASE}/exemplos/${exemplo}`, { largura, altura: 900, movel: largura < 800 });
         novoDesenho.push(...(await medir(`o exemplo ${exemplo}, ${largura} px`)));
       }
     }
-    verificar('o novo desenho lê-se nas 3 famílias, com tons difíceis, e nos 3 exemplos', novoDesenho.length === 0, novoDesenho.slice(0, 8).join('\n'));
+    verificar('o novo desenho lê-se nas 4 famílias, com tons difíceis, e nos 4 exemplos', novoDesenho.length === 0, novoDesenho.slice(0, 8).join('\n'));
     // De volta ao desenho antigo, para o resto do teste
     for (const nome of ['Joana Contrastes', 'Clínica Contrastes']) {
       comIdentidade(nome, null);

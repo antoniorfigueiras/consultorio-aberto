@@ -5,7 +5,7 @@
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
+import { colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -88,14 +88,12 @@ function renderizar(ctx) {
     );
   }
 
-  // ---------- As áreas: uma grelha de azulejos, com as colunas que a fecham (6 áreas: 3 e 3; 8: 4 e 4) ----------
+  // ---------- As áreas: uma grelha de azulejos, com as colunas que a fecham ----------
   if (ctx.areas.length) {
-    const n = ctx.areas.length;
-    const colunas = n <= 5 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : 4;
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="grelha-areas" style="--colunas:${colunas}">${ctx.areas.map(
+        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="grelha-areas" style="--colunas:${colunasPara(ctx.areas.length)}">${ctx.areas.map(
           (area, i) => html`<li class="azulejo azulejo--${((i + 1) % 3) + 1}"><span class="azulejo__canto" aria-hidden="true"></span><span class="azulejo__texto">${area}</span></li>`,
         )}</ul></div>`,
       ),

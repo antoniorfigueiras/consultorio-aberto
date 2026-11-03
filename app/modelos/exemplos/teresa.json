@@ -1,0 +1,65 @@
+{
+  "imagens": "exemplo-terapia-da-fala",
+  "dados": {
+    "profissao": "terapia-da-fala",
+    "nome": "Teresa Exemplo",
+    "titulo": "Terapeuta da fala",
+    "cedula": "C-000000000",
+    "ers": "E000000",
+    "licenca": "L-000/2025",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "essencial",
+      "semente": "teresa-exemplo",
+      "matiz": 255,
+      "croma": 0.1,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": { "inicio": "sala" }
+    },
+    "galeria": ["terapia-da-fala-exemplo-1.jpg"],
+    "frase": "Terapia da fala para crianças e adultos, em Coimbra e online.",
+    "apresentacao": "Sessões de avaliação e intervenção na linguagem, na fala, na gaguez e na leitura e escrita. No consultório, em Celas, e online por videochamada.",
+    "consultasOnde": "No consultório, em Coimbra (Celas), e online por videochamada.",
+    "online": "sim",
+    "cidade": "Coimbra",
+    "vagas": "sim",
+    "horario": ["Segunda a sexta, das 9h às 19h"],
+    "duracao": "45 minutos",
+    "preco": "35 €",
+    "servicos": [
+      { "nome": "Avaliação", "duracao": "60 minutos", "preco": "45 €", "nota": "Inclui o relatório escrito, entregue na sessão seguinte" },
+      { "nome": "Sessão de terapia da fala", "duracao": "45 minutos", "preco": "35 €", "modo": "No consultório e online" },
+      { "nome": "Reunião com a família ou a escola", "duracao": "30 minutos", "preco": "25 €" }
+    ],
+    "formacao": ["Licenciatura em Terapia da Fala", "Formação em perturbações da fluência", "Cédula profissional emitida pela ACSS"],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": ["Crianças", "Adolescentes", "Adultos", "Famílias"],
+    "areas": ["Atraso de linguagem", "Dificuldades na fala", "Gaguez", "Leitura e escrita", "Voz", "Perturbações da linguagem"],
+    "comoTrabalho": [
+      "O acompanhamento começa por uma avaliação, com testes adequados à idade e uma conversa com a família. A partir daí, combinamos os objetivos e a frequência das sessões.",
+      "Nas sessões com crianças, o trabalho é feito através de jogos e atividades. No fim de cada sessão, a família recebe orientações para casa."
+    ],
+    "primeiraConsulta": "Na primeira sessão conversamos sobre o que motivou o pedido e começa a avaliação. Se tiver relatórios da escola ou de outros profissionais, traga-os.",
+    "sobre": [
+      "Sou terapeuta da fala e trabalho com crianças, adolescentes e adultos, sobretudo na linguagem, na fala, na gaguez e na leitura e escrita.",
+      "Trabalho em articulação com as famílias, as escolas e outros profissionais de saúde."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 40, 3000-000 Coimbra",
+    "mapa": "",
+    "telefone": "+351 900 000 003",
+    "whatsapp": "+351 900 000 003",
+    "email": "teresa@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "quando-procurar-um-terapeuta-da-fala",
+        "titulo": "Quando procurar um terapeuta da fala",
+        "corpo": "Cada criança tem o seu ritmo, e é normal haver diferenças entre crianças da mesma idade. Há, ainda assim, alguns sinais a que vale a pena dar atenção.\n\n## Alguns sinais\n\n- Aos 2 anos, diz menos de 50 palavras ou ainda não junta duas palavras.\n- Aos 3 anos, as pessoas de fora da família têm dificuldade em perceber o que diz.\n- Repete sons ou sílabas com esforço, ou evita falar.\n- Na escola, tem mais dificuldade do que os colegas a ler ou a escrever.\n\nNos adultos, a rouquidão que dura mais de duas semanas, a dificuldade em engolir ou as mudanças na fala depois de um AVC também justificam uma avaliação.\n\nSe tiver dúvidas, uma avaliação ajuda a perceber se é preciso acompanhamento.",
+        "criadoEm": "2026-10-22T10:00:00.000Z"
+      }
+    ]
+  }
+}

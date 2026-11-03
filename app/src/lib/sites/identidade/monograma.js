@@ -43,7 +43,8 @@ const larguraDe = (glifos, caracter, escala) => {
 
 /**
  * O monograma em SVG. estilo: 'editorial' (a segunda letra em itálico, a sobrepor ligeiramente a primeira),
- * 'atelier' (as letras sobre uma forma orgânica gerada pela semente) ou 'mosaico' (cada letra num azulejo).
+ * 'atelier' (as letras sobre uma forma orgânica gerada pela semente), 'mosaico' (cada letra num azulejo) ou
+ * 'essencial' (as letras num quadrado de cantos redondos).
  * glifos: { normal, italico? } com os objetos de modelos/sites/glifos/. cores: { letras, fundo, fundo2 } em
  * hexadecimal (para o favicon) ou em var(--…) (no site). semente: para a forma do Atelier.
  * Devolve { svg, largura, altura } com o SVG sem tamanho fixo (viewBox), escondido dos leitores de ecrã.
@@ -74,6 +75,29 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
     });
     const largura = lado * caracteres.length;
     return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${lado}"${acessivel}>${pecas.join('')}</svg>`, largura, altura: lado };
+  }
+
+  if (estilo === 'essencial') {
+    // As letras juntas, ao centro de um quadrado de cantos redondos (como o ícone de uma aplicação); duas letras largas
+    // (WM) encolhem para caberem
+    const lado = 100;
+    const espaco = 3;
+    let escalaLetra = 44 / normal.alturaMaiusculas;
+    const larguraTotal = (escala) => caracteres.reduce((soma, caracter) => soma + larguraDe(normal, caracter, escala), 0) + espaco * (caracteres.length - 1);
+    if (larguraTotal(escalaLetra) > 76) escalaLetra *= 76 / larguraTotal(escalaLetra);
+    let x = (lado - larguraTotal(escalaLetra)) / 2;
+    const partes = caracteres.map((caracter) => {
+      const [x1, y1] = (normal.letras[caracter] ?? normal.letras.A).caixa;
+      const parte = letra(normal, caracter, x - x1 * escalaLetra, (lado - normal.alturaMaiusculas * escalaLetra) / 2 - y1 * escalaLetra, escalaLetra).svg;
+      x += larguraDe(normal, caracter, escalaLetra) + espaco;
+      return parte;
+    });
+    const fundo = `<rect width="${lado}" height="${lado}" rx="22" fill="${cores.fundo ?? 'var(--acento)'}"/>`;
+    return {
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}>${fundo}<g fill="${cores.letras ?? 'var(--sobre-acento)'}">${partes.join('')}</g></svg>`,
+      largura: lado,
+      altura: lado,
+    };
   }
 
   // Editorial e Atelier: as letras numa linha. No Editorial, a segunda vem em itálico e sobrepõe-se um pouco.

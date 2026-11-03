@@ -66,4 +66,35 @@ executar(async () => {
   verificar('a mesma semente dá a mesma sequência', [a(), a(), a()].join() === [b(), b(), b()].join());
   verificar('sementes diferentes dão sequências diferentes', gerador('ines')() !== gerador('rita')());
   verificar('o resumo de um texto é estável', resumo('Consultório Aberto') === resumo('Consultório Aberto') && resumo('a') !== resumo('b'));
+
+  // ---------- As propostas do /comecar ----------
+  const { propostasPara, outraCor, outroPadrao, corDoGosto, SENTIR, CORES_DO_GOSTO } = await modulo('propostas');
+  const { distancia } = await modulo('cor');
+  const acento = (identidade) => paletaDe(identidade).cores.acento;
+  const casos = [];
+  for (const sentir of SENTIR.map((opcao) => opcao.valor))
+    for (const cores of CORES_DO_GOSTO.map((opcao) => opcao.valor))
+      for (const intensidade of ['suave', 'viva'])
+        for (let ronda = 0; ronda < 3; ronda++)
+          casos.push({ semente: `teste-${casos.length}`, gosto: { sentir, cores, intensidade, corDasFotografias: { matiz: (casos.length * 37) % 360, croma: 0.09 } }, ronda });
+  const repetidas = [];
+  const parecidas = [];
+  for (const caso of casos) {
+    const tres = propostasPara(caso);
+    if (new Set(tres.map((proposta) => proposta.familia)).size !== 3 || new Set(tres.map((proposta) => proposta.estrategia)).size !== 3) repetidas.push(JSON.stringify(caso.gosto));
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (distancia(acento(tres[i]), acento(tres[j])) < 0.1) parecidas.push(`${caso.gosto.sentir}/${caso.gosto.cores} ${tres[i].familia}-${tres[j].familia}`);
+  }
+  verificar(`as 3 propostas têm sempre famílias e estratégias diferentes (${casos.length} gostos)`, repetidas.length === 0, repetidas.slice(0, 3).join('; '));
+  verificar('e acentos bem diferentes uns dos outros', parecidas.length === 0, parecidas.slice(0, 5).join('; '));
+  const caso = { semente: 'marta', gosto: { sentir: 'casa', cores: 'quentes' } };
+  verificar('o mesmo gosto e a mesma semente dão as mesmas propostas', JSON.stringify(propostasPara(caso)) === JSON.stringify(propostasPara(caso)));
+  verificar('"em casa" começa pelo Atelier, "com energia" pelo Mosaico', propostasPara(caso)[0].familia === 'atelier' && propostasPara({ ...caso, gosto: { sentir: 'energia' } })[0].familia === 'mosaico');
+  const rondas = [0, 1, 2].map((ronda) => propostasPara({ ...caso, ronda }).map((proposta) => proposta.familia).join());
+  verificar('"Ver outras três" muda as famílias da primeira posição', new Set(rondas.map((lista) => lista.split(',')[0])).size === 3, rondas.join(' | '));
+  verificar('as cores quentes ficam nos tons quentes', [0, 1, 2, 3].every((ronda) => { const { matiz } = corDoGosto({ cores: 'quentes' }, 'x', ronda); return matiz >= 20 && matiz <= 75; }));
+  verificar('a cor das fotografias passa para as propostas', corDoGosto({ cores: 'fotografias', corDasFotografias: { matiz: 210, croma: 0.08 } }).matiz === 210);
+  const [primeira] = propostasPara(caso);
+  verificar('"Outra cor" muda a cor e mais nada', outraCor(primeira).matiz !== primeira.matiz && outraCor(primeira).familia === primeira.familia && outraCor(primeira).semente === primeira.semente);
+  const comOutroPadrao = outroPadrao(outroPadrao(primeira), 2);
+  verificar('"Outro padrão" muda a semente (sem a ir alongando) e mais nada', comOutroPadrao.semente === `${primeira.semente}-p2` && comOutroPadrao.matiz === primeira.matiz);
 });

@@ -13,6 +13,7 @@ export const FAMILIAS = {
   editorial: { glifos: { normal: 'newsreader', italico: 'newsreader-italico' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   atelier: { glifos: { normal: 'fraunces-suave' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   mosaico: { glifos: { normal: 'bricolage' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
+  essencial: { glifos: { normal: 'figtree' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] } },
 };
 export const ESTRATEGIAS = ['analoga', 'complementar', 'neutra'];
 export const INTENSIDADES = ['suave', 'viva'];
@@ -64,17 +65,18 @@ export function identidadeDoSite(dados) {
   const iniciais = iniciaisDe(dados.nome, { clinica });
   const glifos = glifosDaFamilia(identidade.familia);
   const estilo = identidade.familia;
-  const comVariaveis =
-    estilo === 'mosaico'
-      ? { letras: 'var(--sobre-bloco-1)', letras2: 'var(--sobre-bloco-2)', fundo: 'var(--bloco-1)', fundo2: 'var(--bloco-2)' }
-      : { letras: 'currentColor', fundo: 'var(--acento-claro)' };
+  const comVariaveis = {
+    mosaico: { letras: 'var(--sobre-bloco-1)', letras2: 'var(--sobre-bloco-2)', fundo: 'var(--bloco-1)', fundo2: 'var(--bloco-2)' },
+    essencial: { letras: 'var(--sobre-acento)', fundo: 'var(--acento)' },
+  }[estilo] ?? { letras: 'currentColor', fundo: 'var(--acento-claro)' };
   const monograma = monogramaSvg({ iniciais, estilo, glifos, cores: comVariaveis, semente: identidade.semente }).svg;
 
-  // O favicon: o monograma sobre o acento (no Mosaico, os próprios azulejos), com as cores escritas
-  const favicon =
-    estilo === 'mosaico'
-      ? monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 }, semente: identidade.semente }).svg
-      : faviconSobreAcento(monogramaSvg({ iniciais, estilo: 'editorial', glifos, cores: { letras: cores.sobreAcento }, semente: identidade.semente }), cores.acento);
+  // O favicon: o monograma sobre o acento (no Mosaico, os próprios azulejos; na Essencial, o próprio quadrado), com as
+  // cores escritas
+  let favicon;
+  if (estilo === 'mosaico') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 }, semente: identidade.semente }).svg;
+  else if (estilo === 'essencial') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreAcento, fundo: cores.acento } }).svg;
+  else favicon = faviconSobreAcento(monogramaSvg({ iniciais, estilo: 'editorial', glifos, cores: { letras: cores.sobreAcento }, semente: identidade.semente }), cores.acento);
 
   return { ...identidade, cores, css: cssDaPaleta(cores), iniciais, monograma, favicon };
 }

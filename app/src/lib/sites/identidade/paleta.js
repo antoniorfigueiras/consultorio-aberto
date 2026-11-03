@@ -42,6 +42,16 @@ const FAMILIAS = {
     segundoBloco: { analoga: 40, complementar: 180, neutra: 120, croma: 0.09, luz: 0.86 },
     blocoEscuro: { tom: 'base+220', croma: 0.07, luz: 0.3 },
   },
+  // A Essencial: branco quase puro, cinzentos com um toque do tom da pessoa e um acento sério (como num site de saúde)
+  essencial: {
+    fundo: { tom: 'base', croma: [0.002, 0.004, 0.006], luz: 0.99 },
+    superficie: { tom: 'base', croma: [0.006, 0.01, 0.014], luz: 0.965 },
+    superficieForte: { tom: 'base', croma: [0.01, 0.018, 0.024], luz: 0.925 },
+    texto: { tom: 'base', croma: 0.03, luz: 0.22 },
+    textoSuave: { tom: 'base', croma: 0.02, luz: 0.45 },
+    acento: { suave: 0.11, viva: 0.15, neutra: 0.14 },
+    blocoEscuro: { tom: 'base', croma: 0.05, luz: 0.27 },
+  },
 };
 
 export const FAMILIAS_COM_PALETA = Object.keys(FAMILIAS);

@@ -1,0 +1,825 @@
+/* Família Essencial (src/lib/sites/familias/essencial.js): o site de saúde que as pessoas esperam encontrar. Uma só
+   letra (Figtree), fundo branco, cartões com uma linha fina e cantos redondos discretos, e o acento nos botões, nos
+   vistos e no monograma. Sem padrões gerados. As cores vêm da paleta de cada site (variáveis em <style id="identidade">). */
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../letras/figtree-v1.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../letras/figtree-v1-ext.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --letra-titulos: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --letra-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --largura: 1160px;
+  --raio-botao: 10px;
+  --raio: 14px;
+  --sombra-leve: 0 1px 2px color-mix(in srgb, var(--texto) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--texto) 18%, transparent);
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--letra-titulos);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Os cartões têm o fundo da página; numa secção desse mesmo fundo, passam ao da superfície, para se verem */
+.seccao[data-tom='papel'] :is(.hora-livre, .cartoes-areas li, .profissional, .tabela-precos, .passos-numerados li, .cartao-formacao, .artigo-cartao, .perguntas details) {
+  background: var(--fundo);
+}
+
+.seccao[data-tom='claro'] :is(.hora-livre, .cartoes-areas li, .profissional, .tabela-precos, .passos-numerados li, .cartao-formacao, .artigo-cartao, .perguntas details) {
+  background: var(--superficie);
+}
+
+/* ---------- O cabeçalho: branco, com uma linha fina por baixo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  border-bottom: 1px solid var(--linha);
+  background: var(--fundo);
+}
+
+.topo__linha {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+}
+
+.topo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo__monograma svg {
+  width: 40px;
+  height: 40px;
+}
+
+.topo__nome {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.topo__logotipo {
+  width: auto;
+  max-width: 200px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.topo__nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topo__nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.topo__nav a:hover {
+  background: var(--superficie);
+}
+
+.topo__marcar {
+  min-height: 44px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .topo__nav {
+    display: none;
+  }
+}
+
+/* No telemóvel, o botão de marcar fica na barra de baixo (base.css, .barra-movel) */
+@media (max-width: 760px) {
+  .topo__marcar {
+    display: none;
+  }
+}
+
+/* ---------- O destaque: o texto e a fotografia lado a lado ---------- */
+.destaque {
+  padding-top: clamp(32px, 6vw, 80px);
+}
+
+.destaque__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.destaque__rotulo {
+  margin-bottom: 14px;
+  color: var(--acento-texto);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.destaque__titulo {
+  font-size: clamp(34px, 4.8vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.destaque__resumo {
+  max-width: 50ch;
+  margin-top: 20px;
+  color: var(--texto-suave);
+  font-size: 19px;
+}
+
+.destaque .linguas {
+  margin-top: 10px;
+}
+
+.destaque__estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 24px;
+}
+
+.ver-horarios {
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.destaque .botoes {
+  margin-top: 28px;
+}
+
+.destaque__imagem {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--raio) * 1.5);
+  background: var(--superficie);
+}
+
+.destaque__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destaque__monograma {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.destaque__monograma svg {
+  width: 46%;
+  height: auto;
+}
+
+/* A faixa de confiança: os selos com um visto, numa linha de fundo claro */
+.confianca {
+  margin-top: clamp(40px, 6vw, 80px);
+  border-block: 1px solid var(--linha);
+  background: var(--superficie);
+}
+
+.confianca__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 36px;
+  padding-block: 18px;
+  list-style: none;
+}
+
+.confianca__lista li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.confianca__lista svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--acento-texto);
+}
+
+@media (max-width: 860px) {
+  .destaque__grelha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .destaque__imagem {
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 3;
+  }
+
+  .destaque--retrato .destaque__imagem {
+    aspect-ratio: 4 / 5;
+  }
+
+  .confianca__lista {
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---------- As secções ---------- */
+.seccao {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.seccao[data-tom='papel'] {
+  background: var(--superficie);
+}
+
+.titulo-seccao {
+  max-width: 60ch;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.titulo-seccao h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.titulo-seccao p {
+  margin-top: 10px;
+  color: var(--texto-suave);
+}
+
+/* Os horários livres: cartões com o dia, a hora e onde */
+.lista-horas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.hora-livre {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.hora-livre:hover {
+  border-color: var(--acento);
+  box-shadow: var(--sombra-leve);
+}
+
+.hora-livre__dia {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.hora-livre__hora {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hora-livre__onde {
+  color: var(--acento-texto);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Para quem: etiquetas */
+.publicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.publicos li {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
+  font-weight: 600;
+}
+
+/* As áreas: cartões com um visto. As colunas vêm do número de áreas (essencial.js), para a grelha fechar */
+.cartoes-areas {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 860px) {
+  .cartoes-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cartoes-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cartoes-areas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cartoes-areas__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.cartoes-areas__icone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* A equipa: cartões com a fotografia redonda ao lado */
+.cartoes-equipa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.profissional {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.profissional__foto {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.profissional__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profissional h3 {
+  font-size: 20px;
+}
+
+.profissional__titulo {
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.profissional__cedula,
+.profissional__areas {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.profissional__sobre {
+  margin-top: 8px;
+}
+
+/* As consultas: uma tabela de preços, com o nome à esquerda e o preço à direita */
+.tabela-precos {
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  list-style: none;
+}
+
+.tabela-precos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px 24px;
+}
+
+.tabela-precos li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.tabela-precos__nome {
+  flex: 1 1 260px;
+}
+
+.tabela-precos h3 {
+  font-size: 19px;
+}
+
+.tabela-precos__nome p {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.tabela-precos__valor {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.tabela-precos__valor span {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.tabela-precos__valor strong {
+  font-size: 24px;
+}
+
+.dados-praticos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 18px 28px;
+}
+
+.dados-praticos dt {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dados-praticos dd {
+  margin-top: 4px;
+}
+
+/* O espaço: as fotografias numa grelha de cantos redondos */
+.fotografias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fotografias figure {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+}
+
+.fotografias img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fotografias--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fotografias--1 figure {
+  aspect-ratio: 16 / 9;
+}
+
+.fotografias--2,
+.fotografias--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  .fotografias {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Como trabalho e o "sobre": texto corrido */
+.texto-corrido {
+  display: grid;
+  gap: 16px;
+  max-width: 64ch;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* A primeira consulta: numa caixa com uma barra do acento à esquerda */
+.caixa-nota {
+  padding: 24px 28px;
+  border-left: 5px solid var(--acento);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* As consultas online: passos numerados em cartões */
+.passos-numerados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.passos-numerados li {
+  padding: 24px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.passos-numerados__numero {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 700;
+}
+
+.passos-numerados h3 {
+  font-size: 19px;
+}
+
+.passos-numerados p {
+  margin-top: 6px;
+  color: var(--texto-suave);
+}
+
+/* Sobre: o texto e a formação num cartão ao lado */
+.sobre-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.cartao-formacao {
+  padding: 24px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.cartao-formacao h3 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.cartao-formacao ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao-formacao li {
+  display: flex;
+  gap: 10px;
+}
+
+.cartao-formacao svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--acento-texto);
+}
+
+@media (max-width: 860px) {
+  .sobre-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Quando não sou a pessoa certa: uma lista simples */
+.lista-pontos {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+}
+
+.lista-pontos li::marker {
+  color: var(--acento-texto);
+}
+
+/* Os textos: cartões com uma linha fina */
+.artigos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.artigo-cartao {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.artigo-cartao:hover {
+  border-color: var(--acento);
+  box-shadow: var(--sombra-leve);
+}
+
+.artigo-cartao__data {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.artigo-cartao h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.artigo-cartao p {
+  color: var(--texto-suave);
+}
+
+.artigo-cartao__ler {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.artigo-cartao__ler svg {
+  width: 18px;
+}
+
+.textos-lista {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding-left: 20px;
+}
+
+.textos-lista a {
+  color: var(--acento-texto);
+}
+
+/* As perguntas: caixas com uma linha fina */
+.perguntas details {
+  margin-bottom: 10px;
+  padding: 0 22px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.perguntas summary {
+  font-size: 18px;
+}
+
+/* ---------- Os contactos: um cartão branco sobre o tom claro do acento ---------- */
+.contactos {
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
+}
+
+.cartao-contactos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: calc(var(--raio) * 1.5);
+  background: var(--fundo);
+  color: var(--texto);
+  box-shadow: var(--sombra-leve);
+}
+
+.cartao-contactos h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1;
+}
+
+.cartao-contactos__nota {
+  margin-top: 12px;
+  color: var(--texto-suave);
+}
+
+.cartao-contactos .botoes {
+  margin-top: 24px;
+}
+
+.cartao-contactos__lista {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.cartao-contactos__lista dt {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cartao-contactos__lista dd {
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.cartao-contactos__lista a {
+  color: var(--texto);
+}
+
+@media (max-width: 860px) {
+  .cartao-contactos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Páginas interiores (aviso de privacidade, textos) ---------- */
+.seccao--legal h1,
+.artigo-pagina h1 {
+  font-weight: 700;
+}
+
+/* ---------- Movimento: só com "reduzir movimento" desligado, e só em CSS ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .destaque__imagem {
+    animation: essencial-aparecer 0.7s ease-out both;
+  }
+
+  @keyframes essencial-aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

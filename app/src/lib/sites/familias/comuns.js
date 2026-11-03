@@ -29,6 +29,9 @@ export function inicioPossivel(ctx) {
 const minuscula = (texto) => (texto.length > 1 && texto[1] === texto[1].toLowerCase() ? texto[0].toLowerCase() + texto.slice(1) : texto);
 export const listaEmTexto = (itens) => new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(itens.map(minuscula));
 
+/** As colunas que fecham uma grelha de n cartões sem um sozinho na última linha (6: 3 e 3; 8: 4 e 4; 7: 4 e 3) */
+export const colunasPara = (n) => (n <= 5 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : 4);
+
 /** O menu do cabeçalho: só as secções que existem. prefixo: a página inicial, nas páginas interiores */
 export function menuHtml(ctx, prefixo = '') {
   const ligacoes = [

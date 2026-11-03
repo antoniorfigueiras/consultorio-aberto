@@ -202,7 +202,7 @@ executar(async () => {
     const { admin, cliente, maria, slugTexto, codigo } = await prepararDados(app);
     const PAGINAS = [
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
-      '/exemplos/ines', '/exemplos/rita', '/exemplos/nutricao', '/exemplos/nutricao/privacidade', '/exemplos/nutricao/textos/pequeno-almoco-ideias-para-a-semana.html',
+      '/exemplos/ines', '/exemplos/rita', '/exemplos/nutricao', '/exemplos/teresa', '/exemplos/nutricao/privacidade', '/exemplos/nutricao/textos/pequeno-almoco-ideias-para-a-semana.html',
       '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/site', '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
       '/painel/clientes', '/painel/metas', '/painel/definicoes', `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',

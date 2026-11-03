@@ -1,0 +1,224 @@
+// Família Essencial: o site de saúde que as pessoas esperam encontrar. Fundo branco, uma só letra (Figtree), o texto
+// ao lado da fotografia de cantos redondos, uma faixa de confiança com vistos, cartões simples com uma linha fina, a
+// lista de preços como uma tabela e os contactos num cartão. Sem padrões gerados: a identidade está nas cores e no
+// monograma (as iniciais num quadrado da cor do acento).
+import { atributos, cru, html } from '../html.js';
+import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
+import { colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml } from './comuns.js';
+
+const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+
+function cabecalho(ctx, opcoes = {}) {
+  const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
+  const marca = ctx.imagens.logotipo
+    ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+  return html`<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
+    ${menuHtml(ctx, prefixo)}
+    ${botao('botao--acento topo__marcar', ctx.botoes.principal)}
+  </div>
+</header>`;
+}
+
+// O título de cada secção, com uma linha de introdução opcional
+const titulo = (id, texto, introducao = '') => html`<div class="titulo-seccao"><h2 id="t-${id}">${texto}</h2>${introducao ? html`<p>${introducao}</p>` : ''}</div>`;
+
+function renderizar(ctx) {
+  const { voz } = ctx;
+  const inicio = inicioPossivel(ctx);
+
+  // ---------- O destaque: o texto e a fotografia lado a lado, e a faixa de confiança por baixo ----------
+  let imagem;
+  if (inicio === 'retrato') imagem = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
+  else if (inicio === 'sala') imagem = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
+  else imagem = html`<div class="destaque__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
+  const partes = [
+    html`<section class="destaque destaque--${inicio}" id="inicio" aria-labelledby="t-inicio">
+  <div class="contentor destaque__grelha">
+    <div class="destaque__texto">
+      <p class="destaque__rotulo">${ctx.titulo}${ctx.cidade ? html` · ${ctx.cidade}` : ctx.online ? ' · Online' : ''}</p>
+      <h1 id="t-inicio" class="destaque__titulo">${ctx.frase}</h1>
+      <p class="destaque__resumo">${ctx.apresentacao}</p>
+      ${linguas}
+      <div class="destaque__estado">
+        <p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>
+        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
+      </div>
+      <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
+    </div>
+    <figure class="destaque__imagem">${imagem}</figure>
+  </div>
+  <div class="confianca"><ul class="contentor confianca__lista">${ctx.selos.map((selo) => html`<li>${VISTO}<span>${selo}</span></li>`)}</ul></div>
+</section>`,
+  ];
+
+  // ---------- Os horários livres: cartões com o dia, a hora e onde ----------
+  if (ctx.horarios.length) {
+    partes.push(
+      seccao(
+        'horarios',
+        html`<div class="contentor">${titulo('horarios', 'Horários livres', `Toque num horário para o pedir por mensagem. ${voz.confirmo}`)}
+      <ol class="lista-horas">${ctx.horarios.map(
+        (horario) => html`<li data-quando="${horario.quando}"><a class="hora-livre" href="${horario.link}" data-contacto="horario"><span class="hora-livre__dia">${horario.dia}</span><span class="hora-livre__hora">${horario.hora}</span><span class="hora-livre__onde">${horario.onde}</span></a></li>`,
+      )}</ol></div>`,
+        { extra: { 'data-com-horarios': true } },
+      ),
+    );
+  }
+
+  // ---------- Para quem: etiquetas; as áreas: cartões com um visto ----------
+  if (ctx.paraQuem.length) {
+    partes.push(
+      seccao(
+        'para-quem',
+        html`<div class="contentor">${titulo('para-quem', 'Para quem', ctx.clinica ? 'Acompanhamos:' : 'Acompanho:')}<ul class="publicos">${ctx.paraQuem.map((publico) => html`<li>${publico}</li>`)}</ul></div>`,
+      ),
+    );
+  }
+  if (ctx.areas.length) {
+    partes.push(
+      seccao(
+        'ajuda',
+        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="cartoes-areas" style="--colunas:${colunasPara(ctx.areas.length)}">${ctx.areas.map((area) => html`<li><span class="cartoes-areas__icone">${VISTO}</span>${area}</li>`)}</ul></div>`,
+      ),
+    );
+  }
+
+  // ---------- A equipa: cartões com a fotografia redonda ----------
+  if (ctx.equipa.length) {
+    partes.push(
+      seccao(
+        'equipa',
+        html`<div class="contentor">${titulo('equipa', 'A equipa')}<ul class="cartoes-equipa">${ctx.equipa.map(
+          (membro) => html`<li class="profissional"><div class="profissional__foto">${
+            membro.imagem ? imagemHtml(membro.imagem, { tamanhos: '120px', largura: 240, altura: 240 }) : html`<span aria-hidden="true">${membro.iniciais}</span>`
+          }</div><div><h3>${membro.nome}</h3><p class="profissional__titulo">${membro.titulo}</p><p class="profissional__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
+            membro.sobre ? html`<p class="profissional__sobre">${membro.sobre}</p>` : ''
+          }${membro.areas?.length ? html`<p class="profissional__areas">${membro.areas.join(' · ')}</p>` : ''}</div></li>`,
+        )}</ul></div>`,
+      ),
+    );
+  }
+
+  // ---------- As consultas: uma tabela de preços e os dados práticos ----------
+  partes.push(
+    seccao(
+      'consultas',
+      html`<div class="contentor">${titulo('consultas', voz.sessoes)}
+      <ul class="tabela-precos">${ctx.servicos.map(
+        (servico) => html`<li><div class="tabela-precos__nome"><h3>${servico.nome}</h3>${
+          servico.modo || servico.nota ? html`<p>${[servico.modo, servico.nota].filter(Boolean).join('. ')}</p>` : ''
+        }</div><p class="tabela-precos__valor">${servico.duracao ? html`<span>${servico.duracao}</span>` : ''}<strong>${servico.preco ?? ''}</strong></p></li>`,
+      )}</ul>
+      <dl class="dados-praticos">
+        <div><dt>Onde</dt><dd>${ctx.consultasOnde}</dd></div>
+        ${ctx.horario.length ? html`<div><dt>Horário</dt><dd>${ctx.horario.map((linha) => html`${linha}<br>`)}</dd></div>` : ''}
+        ${ctx.linguas.outras.length ? html`<div><dt>Línguas</dt><dd>${ctx.linguas.texto}</dd></div>` : ''}
+        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, n.º ${ctx.dados.cedula}</dd></div>`}
+      </dl></div>`,
+    ),
+  );
+
+  // ---------- O espaço: as fotografias numa grelha ----------
+  const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
+  if (galeria.length) {
+    partes.push(
+      seccao(
+        'caminho',
+        html`<div class="contentor">${titulo('caminho', voz.espaco)}<div class="fotografias fotografias--${galeria.length}">${galeria.map(
+          (foto) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 33vw, 100vw', largura: 900, altura: 675 })}</figure>`,
+        )}</div></div>`,
+      ),
+    );
+  }
+
+  // ---------- Como trabalho, a primeira consulta e as consultas online ----------
+  if (ctx.comoTrabalho.length) {
+    partes.push(seccao('como-trabalho', html`<div class="contentor estreito">${titulo('como-trabalho', voz.comoTrabalho)}<div class="texto-corrido">${ctx.comoTrabalho.map((p) => html`<p>${p}</p>`)}</div></div>`));
+  }
+  partes.push(
+    seccao(
+      'primeira-consulta',
+      html`<div class="contentor estreito">${titulo('primeira-consulta', voz.primeira)}<p class="caixa-nota">${ctx.primeiraConsulta}</p></div>`,
+    ),
+  );
+  if (ctx.passosOnline.length) {
+    partes.push(
+      seccao(
+        'online',
+        html`<div class="contentor">${titulo('online', voz.online, voz.introOnline)}<ol class="passos-numerados">${ctx.passosOnline.map(
+          (passo, i) => html`<li><span class="passos-numerados__numero" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
+        )}</ol></div>`,
+      ),
+    );
+  }
+
+  // ---------- Sobre: o texto e a formação num cartão ao lado ----------
+  if (ctx.sobre.length) {
+    partes.push(
+      seccao(
+        'sobre',
+        html`<div class="contentor">${titulo('sobre', voz.sobre)}<div class="sobre-colunas"><div class="texto-corrido">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
+          ctx.formacao.length ? html`<aside class="cartao-formacao"><h3>Formação</h3><ul>${ctx.formacao.map((linha) => html`<li>${VISTO}<span>${linha}</span></li>`)}</ul></aside>` : ''
+        }</div></div>`,
+      ),
+    );
+  }
+
+  if (ctx.quandoNao.length) {
+    partes.push(seccao('quando-nao', html`<div class="contentor estreito">${titulo('quando-nao', voz.quandoNao)}<ul class="lista-pontos">${ctx.quandoNao.map((linha) => html`<li>${linha}</li>`)}</ul></div>`));
+  }
+
+  // ---------- Os textos: cartões com uma linha fina ----------
+  if (ctx.textos.length) {
+    partes.push(
+      seccao(
+        'textos',
+        html`<div class="contentor">${titulo('textos', 'Textos')}<ul class="artigos">${ctx.textos.slice(0, 3).map(
+          (texto) => html`<li><a class="artigo-cartao" href="${texto.link}"><span class="artigo-cartao__data">${texto.data}</span><h3>${texto.titulo}</h3><p>${texto.resumo}</p><span class="artigo-cartao__ler">Ler ${SETA}</span></a></li>`,
+        )}</ul>${
+          ctx.textos.length > 3 ? html`<ul class="textos-lista">${ctx.textos.slice(3).map((texto) => html`<li><a href="${texto.link}">${texto.titulo}</a></li>`)}</ul>` : ''
+        }</div>`,
+      ),
+    );
+  }
+
+  if (ctx.perguntas.length) {
+    partes.push(seccao('perguntas', html`<div class="contentor estreito">${titulo('perguntas', 'Perguntas frequentes')}${perguntasHtml(ctx.perguntas)}</div>`));
+  }
+
+  // ---------- Os contactos: um cartão branco sobre o tom claro do acento ----------
+  partes.push(
+    html`<section class="contactos" id="contactos" aria-labelledby="t-contactos"><div class="contentor"><div class="cartao-contactos">
+      <div>
+        <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
+        <p class="cartao-contactos__nota">${ctx.botoes.notaContactos}</p>
+        ${ctx.aviso ? html`<p class="cartao-contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
+        <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--acento' : 'botao--linha', opcao))}</div>
+        ${ctx.urgencias ? urgenciasHtml() : ''}
+      </div>
+      <dl class="cartao-contactos__lista">
+        ${ctx.contactos.morada ? html`<div><dt>Morada</dt><dd>${ctx.contactos.morada}${ctx.contactos.mapa ? html`<br><a href="${ctx.contactos.mapa}" rel="noopener">Ver no mapa</a>` : ''}</dd></div>` : ''}
+        <div><dt>Telefone</dt><dd><a href="${ctx.contactos.telLink}" data-contacto="telefone">${ctx.contactos.telefone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:${ctx.contactos.email}" data-contacto="email">${ctx.contactos.email}</a></dd></div>
+      </dl>
+    </div></div></section>`,
+  );
+  return html`${partes}`;
+}
+
+export default {
+  nome: 'essencial',
+  titulo: 'Essencial',
+  palavras: ['Clara', 'Simples', 'Profissional'],
+  preload: ['figtree-v1.woff2'],
+  letras: ['figtree-v1.woff2', 'figtree-v1-ext.woff2'],
+  licencas: ['LICENCA-figtree.txt'],
+  ritmo: ['claro', 'papel'],
+  cabecalho,
+  renderizar,
+};

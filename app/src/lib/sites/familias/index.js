@@ -2,8 +2,9 @@
 // cabecalho(ctx, opcoes), renderizar(ctx) }.
 import atelier from './atelier.js';
 import editorial from './editorial.js';
+import essencial from './essencial.js';
 import mosaico from './mosaico.js';
 
-export const FAMILIAS_DE_DESENHO = { editorial, atelier, mosaico };
+export const FAMILIAS_DE_DESENHO = { editorial, atelier, mosaico, essencial };
 
 export const familiaDe = (nome) => FAMILIAS_DE_DESENHO[nome] ?? null;

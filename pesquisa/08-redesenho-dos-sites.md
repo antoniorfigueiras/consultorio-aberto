@@ -79,9 +79,9 @@ Datas que mandam:
   Ainda não está nos editores da app (ponto 6).
 - **Testes:**
   - `textos` (51): a biblioteca completa e aprovada pelo verificador, e os exemplos também;
-  - `familias` (54): as três famílias, "sessão" na fisioterapia e na terapia da fala, e "não são peles" (as famílias partilham entre 17% e 25% das classes; o limite é 35%);
-  - `test:larguras`: os três exemplos;
-  - `test:contraste`: as três famílias com tons difíceis (amarelo, ciano, quase cinzento, vermelho) e os três exemplos.
+  - `familias` (66, com a Essencial): as quatro famílias, "sessão" na fisioterapia e na terapia da fala, e "não são peles" (as famílias partilham entre 17% e 25% das classes; o limite é 35%);
+  - `test:larguras`: os quatro exemplos;
+  - `test:contraste`: as quatro famílias com tons difíceis (amarelo, ciano, quase cinzento, vermelho) e os quatro exemplos.
 
 ## A seguir: fase 1, até sexta, 26 de fevereiro de 2027
 
@@ -150,7 +150,7 @@ As 3 famílias e os exemplos não se cortam.
   - o link privado e a apresentação animada;
   - "Aprovar" e "Pedir alterações";
   - "Registar pagamento e publicar".
-- As famílias Carta, Noite e Luz.
+- As famílias novas saem desta fase: ficam para mais tarde (ver "Até 10 famílias", abaixo).
 - A biblioteca v1 (cerca de 210 blocos, revistos por psicólogos) e o passo "A tua forma de trabalhar".
 - O desenho à medida pago:
   - o formulário na app e a fila no painel;
@@ -161,6 +161,30 @@ As 3 famílias e os exemplos não se cortam.
 - Nas clínicas, uma página por psicólogo e filtros.
 - Os artigos com aspeto de revista.
 - Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 25 de março para a revisão final.
+
+## Até 10 famílias (decidido a 3 de novembro de 2026)
+
+A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara): com mais escolha, há menos pedidos de desenho à medida e menos trabalho depois.
+- **A família "normal", a Essencial, feita a 3 de novembro** (`familias/essencial.js` e `essencial.css`): o aspeto que as pessoas esperam de um site de saúde.
+  - fundo branco e uma só letra (Figtree);
+  - o texto ao lado da fotografia de cantos redondos;
+  - uma faixa de confiança com vistos;
+  - as áreas em cartões com um visto;
+  - os preços numa tabela;
+  - os contactos num cartão branco sobre o tom claro do acento;
+  - o monograma nas iniciais, num quadrado da cor do acento;
+  - sem padrões gerados.
+  
+  O exemplo é a Teresa, terapeuta da fala em Coimbra (`/exemplos/teresa`). Assim há quatro famílias e um exemplo de cada profissão.
+- **As outras, bem diferentes umas das outras** e das que já existem, uma de cada vez e quando os dados mostrarem o que falta (por exemplo, uma pensada para crianças). As ideias da Carta, da Noite e da Luz servem de ponto de partida.
+- **Quando:** mais tarde, sem data.
+- **Como se junta uma família** (o motor já está pronto para isso):
+  - um ficheiro em `app/src/lib/sites/familias/` e um CSS em `app/modelos/sites/familias/`;
+  - o registo em `familias/index.js`;
+  - o perfil da paleta em `identidade/paleta.js` e os glifos do monograma em `identidade/index.js` (para uma letra nova, `node scripts/glifos.cjs <ttf> <nome>`; o estilo do monograma em `identidade/monograma.js`);
+  - um exemplo em `app/modelos/exemplos/`;
+  - juntá-la às listas dos testes `familias` (os ids das secções, a parte legal, "não são peles"), `test:larguras` e `test:contraste`.
+- **No `/comecar`:** continuam a aparecer 3 propostas, escolhidas entre todas as famílias pelas respostas do gosto, sempre variadas.
 
 ## Decisões que são tuas
 
@@ -174,7 +198,7 @@ As 3 famílias e os exemplos não se cortam.
 
 ## Como ver e testar
 
-- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines (Editorial), `/exemplos/rita` (Atelier) e `/exemplos/nutricao` (Mosaico), mais `/privacidade` e `/textos/<texto>.html` de cada um.
+- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines (Editorial), `/exemplos/rita` (Atelier), `/exemplos/nutricao` (Mosaico) e `/exemplos/teresa` (Essencial), mais `/privacidade` e `/textos/<texto>.html` de cada um.
 - **Testes do desenho novo:** `npm test -- identidade textos familias`. Antes de mexer no aspeto, `npm run test:larguras` e `npm run test:contraste`.
 - **Regras que todas as famílias cumprem**, e os testes vão verificando:
   - os mesmos ids de secção (`inicio horarios para-quem ajuda equipa consultas caminho como-trabalho primeira-consulta online sobre quando-nao textos perguntas contactos`), cada um com o título `t-<id>`;
