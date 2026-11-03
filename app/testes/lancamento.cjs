@@ -24,7 +24,7 @@ executar(async () => {
       html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149 €</strong>') && html.includes('o preço normal é 199 € e 119 € por ano'),
     );
     verificar('e as clínicas também se inscrevem na lista', html.includes('id="clinicas"') && html.includes('<strong>499 €</strong>'));
-    verificar('e sem as profissões escondidas', ['Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => !html.includes(`>${nome}</option>`)) && !html.includes('nutricionistas'));
+    verificar('com as quatro profissões, desde 3/11/2026', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => html.includes(`>${nome}</option>`)));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
     verificar('e o assistente fica para experimentar', html.includes('href="/comecar">Experimenta: vê o teu site a nascer</a>') && !html.includes('Experimentar grátis'));
@@ -91,8 +91,6 @@ executar(async () => {
     // ---------- Pelo fim do /comecar (JSON), e outras profissões ----------
     r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'bruno@exemplo.test', profissao: 'psicologia', origem: 'grupo-fb', consentimento: true }) });
     verificar('o /comecar inscreve em JSON', r.status === 200 && (await r.json()).ok === true);
-    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'escondida@exemplo.test', profissao: 'fisioterapia', consentimento: true }) });
-    verificar('uma profissão escondida não se escolhe', r.status === 400);
     await obter('/api/lancamento', { method: 'POST', ...json({ email: 'carla@exemplo.test', profissao: 'outra', origem: 'instagram', consentimento: true }) });
     await obter('/api/lancamento', { method: 'POST', ...json({ email: 'duarte@exemplo.test', profissao: 'outra', consentimento: true }) });
     await chegaram(4);

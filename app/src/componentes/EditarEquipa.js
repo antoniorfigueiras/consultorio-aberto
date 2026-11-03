@@ -2,22 +2,24 @@
 
 import { useState } from 'react';
 import { idNovo } from '@/lib/equipa';
+import { PROFISSOES } from '@/lib/profissao';
 
 const FORMATOS = 'image/jpeg,image/png,image/webp';
 
 /**
- * A equipa de uma clínica, no painel e na app: cada profissional com nome, título, cédula, áreas e uma frase.
+ * A equipa de uma clínica, no painel e na app: cada profissional com nome, profissão, título, cédula, áreas e uma frase.
+ * profissao: a da clínica, para os profissionais novos (numa clínica multidisciplinar, cada um escolhe a sua).
  * Vai para o servidor num campo escondido ("equipa", em JSON), quando se guarda o formulário (lib/equipa.js).
  * A fotografia de cada um muda logo, pela rota das imagens (api), mas só depois de o profissional estar guardado.
  */
-export default function EditarEquipa({ inicial = [], api, erro, profissionaisIncluidos, anuidadeExtra }) {
+export default function EditarEquipa({ inicial = [], api, erro, profissionaisIncluidos, anuidadeExtra, profissao = 'psicologia' }) {
   const [membros, setMembros] = useState(() => inicial.map((membro) => ({ ...membro, areas: (membro.areas ?? []).join(', ') })));
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   const guardados = new Set(inicial.map((membro) => membro.id));
 
   const mudar = (i, campo, valor) => setMembros((atuais) => atuais.map((membro, j) => (j === i ? { ...membro, [campo]: valor } : membro)));
-  const juntar = () => setMembros((atuais) => [...atuais, { id: idNovo(), nome: '', titulo: '', cedula: '', areas: '', sobre: '', fotografia: '' }]);
+  const juntar = () => setMembros((atuais) => [...atuais, { id: idNovo(), nome: '', profissao, titulo: '', cedula: '', areas: '', sobre: '', fotografia: '' }]);
   const tirar = (i) => setMembros((atuais) => atuais.filter((_, j) => j !== i));
   const mover = (i, passo) =>
     setMembros((atuais) => {
@@ -72,6 +74,16 @@ export default function EditarEquipa({ inicial = [], api, erro, profissionaisInc
               <div className="campo">
                 <label htmlFor={`equipa-${membro.id}-nome`}>Nome</label>
                 <input id={`equipa-${membro.id}-nome`} type="text" maxLength={80} value={membro.nome} onChange={(evento) => mudar(i, 'nome', evento.target.value)} />
+              </div>
+              <div className="campo">
+                <label htmlFor={`equipa-${membro.id}-profissao`}>Profissão</label>
+                <select id={`equipa-${membro.id}-profissao`} value={membro.profissao || profissao} onChange={(evento) => mudar(i, 'profissao', evento.target.value)}>
+                  {Object.entries(PROFISSOES).map(([valor, { nome }]) => (
+                    <option key={valor} value={valor}>
+                      {nome}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="campo">
                 <label htmlFor={`equipa-${membro.id}-titulo`}>Título</label>

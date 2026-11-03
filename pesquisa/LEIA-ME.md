@@ -44,6 +44,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `08-redesenho-dos-sites.md` | O redesenho dos sites dos clientes (famílias de desenho, identidade gerada, 3 propostas): o que está feito e o que vem a seguir |
 | `09-por-no-ar.md` | Pôr no ar, passo a passo: comprar o domínio e o servidor, o DNS, a caixa de correio, o envio de emails, o servidor, os alertas, o Instagram e a página de Facebook |
 | `10-outras-profissoes.md` | Nutrição, fisioterapia e terapia da fala: o regulador, a cédula, as especialidades, as regras da publicidade, o registo na ERS e a licença, as consultas online e o mercado, com as fontes e o que muda no produto |
+| `11-quatro-profissoes.md` | Abrir a quatro profissões: as tarefas (T1 a T11), o estado de cada uma, as datas e as decisões seguidas |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca |
 
 O código da aplicação fica na pasta `../app`.

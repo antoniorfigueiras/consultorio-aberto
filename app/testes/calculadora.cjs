@@ -100,8 +100,9 @@ executar(async () => {
         ['numeros', 'situacao', 'resultado', 'reparticao', 'avisa-me', 'contas', 'como-fazemos'].every((id) => html.includes(`id="${id}" data-seccao="`)),
     );
     verificar(
-      'e inscreve na lista ali mesmo, com a origem',
-      html.includes('action="/api/lancamento"') && html.includes('name="profissao" value="psicologia"') && html.includes('name="origem" value="grupo-psicologos"') && !html.includes('href="/comecar"'),
+      'e inscreve na lista ali mesmo, com a origem e a profissão (as quatro, com psicologia escolhida)',
+      html.includes('action="/api/lancamento"') && html.includes('name="profissao"') && html.includes('>Terapia da fala</option>') && /value="psicologia" selected/.test(html) &&
+        html.includes('name="origem" value="grupo-psicologos"') && !html.includes('href="/comecar"'),
     );
     verificar('logo a seguir ao resultado, antes das contas', html.indexOf('action="/api/lancamento"') < html.indexOf('id="t-contas"'));
     verificar('com o preço de lançamento de quem está na lista', html.includes(`${CONFIG.precoLancamento} € em vez de ${CONFIG.preco} €`) && html.includes(`nos ${CONFIG.diasPrecoLancamento} dias a seguir à abertura`));

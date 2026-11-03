@@ -5,15 +5,19 @@ export const CAMPOS = {
   tipo: {
     rotulo: 'Tipo de site',
     opcoes: [
-      { valor: 'individual', nome: 'Um psicólogo' },
+      { valor: 'individual', nome: 'Um profissional' },
       { valor: 'clinica', nome: 'Uma clínica, com equipa' },
     ],
     ajuda: 'Numa clínica, a cédula é de cada pessoa da equipa (mais abaixo), e o site fala no plural.',
   },
   entidade: { rotulo: 'Denominação social (clínicas)', max: 120, ajuda: 'O nome da empresa, por exemplo Mente Serena, Lda. Aparece no fundo do site e no aviso de privacidade.' },
-  licenca: { rotulo: 'Licença de funcionamento (clínicas)', max: 40, ajuda: 'Só se a clínica tiver uma. Aparece no fundo do site.' },
+  licenca: {
+    rotulo: 'Licença de funcionamento',
+    max: 40,
+    ajuda: 'Das clínicas e, na fisioterapia e na terapia da fala, de quem tem espaço próprio (Portaria 88/2024/1). Aparece no fundo do site.',
+  },
   nome: { rotulo: 'Nome profissional', obrigatorio: true, max: 80, ajuda: 'Como queres aparecer no site. Por exemplo, Joana Silva.', autocomplete: 'name' },
-  titulo: { rotulo: 'Título', obrigatorio: true, max: 80, ajuda: 'Por exemplo, Psicóloga clínica.' },
+  titulo: { rotulo: 'Título', obrigatorio: true, max: 80, ajuda: 'Por exemplo, Psicóloga clínica, Nutricionista ou Fisioterapeuta.' },
   cedula: { rotulo: 'Número da cédula profissional', obrigatorio: true, max: 20 },
   // A lei pede-os no site (ver pesquisa/06-revisao-juridica.md): sem eles, o painel avisa ao publicar
   ers: {

@@ -26,7 +26,7 @@ export async function PUT(pedido) {
   }
   // Numa clínica, a equipa também se muda aqui (sem as fotografias, que vão pela rota das imagens)
   if (cliente.dados.tipo === 'clinica' && corpo.equipa !== undefined) {
-    const lida = normalizarEquipa(corpo.equipa, cliente.dados.equipa ?? []);
+    const lida = normalizarEquipa(corpo.equipa, cliente.dados.equipa ?? [], cliente.dados.profissao);
     if (lida.erro) erros.equipa = lida.erro;
     else if (!lida.equipa.length) erros.equipa = 'A equipa precisa de pelo menos um profissional.';
     else dados.equipa = lida.equipa;

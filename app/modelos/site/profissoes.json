@@ -38,7 +38,6 @@
     ]
   },
   "nutricao": {
-    "oculta": true,
     "nome": "Nutrição",
     "ordem": "Ordem dos Nutricionistas",
     "regulador": "ordem",
@@ -77,7 +76,6 @@
     ]
   },
   "fisioterapia": {
-    "oculta": true,
     "nome": "Fisioterapia",
     "ordem": "Ordem dos Fisioterapeutas",
     "regulador": "ordem",
@@ -116,7 +114,6 @@
     ]
   },
   "terapia-da-fala": {
-    "oculta": true,
     "nome": "Terapia da fala",
     "ordem": "ACSS",
     "regulador": "acss",

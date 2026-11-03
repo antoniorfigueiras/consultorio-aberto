@@ -108,7 +108,7 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
     <section className="grupo" aria-labelledby="t-piloto">
       <h2 id="t-piloto">O piloto</h2>
       <p className="campo__ajuda">
-        Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles, escolhidos pelo post 14 (&quot;Comenta PILOTO&quot;) e pela lista. Cada convite serve para um pedido, mesmo com o /comecar
+        Antes de abrir, 5 profissionais (2 psicólogos e 1 de cada uma das outras profissões) fazem o site sem pagar, em troca da opinião deles, escolhidos pelo post 14 (&quot;Comenta PILOTO&quot;) e pela lista. Cada convite serve para um pedido, mesmo com o /comecar
         fechado. O site fica grátis {ate}; para ficar com ele, a pessoa passa a fundador. Só a quem não conheces pessoalmente (marketing/plano.md, &quot;O
         piloto&quot;).
       </p>

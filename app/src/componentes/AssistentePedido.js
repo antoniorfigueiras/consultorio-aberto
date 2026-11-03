@@ -2,22 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  AREAS,
-  DURACOES,
   MAXIMO_EQUIPA,
   ONDE,
-  PARA_QUEM,
   PASSOS_OPCIONAIS,
   REDE,
   RESPOSTAS_INICIAIS,
-  TITULOS,
-  TITULOS_CLINICA,
   VAGAS,
   erroDoPasso,
   errosDasRespostas,
+  listasDe,
   passosDe,
 } from '@/lib/assistente';
 import { CORES, ESTILOS, LETRAS, tomDoLogotipo } from '@/lib/aspeto';
+import { daProfissao } from '@/lib/profissao';
 import CampoTelefone from '@/componentes/CampoTelefone';
 
 const CHAVE_GUARDADA = 'consultorio-aberto:pedido';
@@ -38,7 +35,7 @@ const LARGURA_VIRTUAL = { telemovel: 390, computador: 1280 };
 
 // Os passos em partes, para a barra de progresso dizer em que parte se vai
 const PARTES = [
-  { nome: 'Quem és', nomeClinica: 'A clínica', passos: ['nome', 'titulo', 'cedula', 'equipa', 'registo'] },
+  { nome: 'Quem és', nomeClinica: 'A clínica', passos: ['profissao', 'nome', 'titulo', 'cedula', 'equipa', 'registo'] },
   { nome: 'As consultas', passos: ['onde', 'paraQuem', 'areas', 'consulta'] },
   { nome: 'Contactos e vagas', passos: ['contactos', 'vagas'] },
   { nome: 'O aspeto', passos: ['aspeto', 'sobre', 'fotografia'] },
@@ -46,8 +43,8 @@ const PARTES = [
 ];
 
 // Quanto demora cada passo, em segundos: os de escolher são rápidos, os de escrever e de fotografias nem tanto. Os 13
-// passos de um psicólogo dão os 3 minutos que a página principal promete.
-const SEGUNDOS_DO_PASSO = { equipa: 45, aspeto: 25, sobre: 30, fotografia: 25 };
+// passos de quem trabalha sozinho dão os 3 minutos que a página principal promete.
+const SEGUNDOS_DO_PASSO = { profissao: 5, equipa: 45, aspeto: 25, sobre: 30, fotografia: 25 };
 
 function tempoEmFalta(passosEmFalta) {
   if (!passosEmFalta.length) return 'Último passo';
@@ -199,6 +196,14 @@ const CADEADO = (
   </svg>
 );
 
+// O símbolo da marca com o acento na cor da profissão, como em pesquisa/marca/logotipo (a mesma geometria)
+const SimboloProfissao = ({ cor }) => (
+  <svg className="opcao-profissao__simbolo" viewBox="11 8.21 68.74 84.79" aria-hidden="true">
+    <path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="#14352D" strokeWidth="12" strokeLinecap="round" />
+    <path d="M66.68 25.08L73.74 14.21" fill="none" stroke={cor} strokeWidth="12" strokeLinecap="round" />
+  </svg>
+);
+
 const FECHAR = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
     <path d="M6 6l12 12M18 6L6 18" />
@@ -331,8 +336,9 @@ function ZonaDeLargar({ aoLargar, children }) {
 // enviar o pedido: as respostas ficam neste browser para o dia em que abrirmos. colega: o código da ligação de um colega
 // da lista que convidou (lib/lancamento.js). piloto: { codigo, ate } de um convite do piloto ainda por usar (lib/piloto.js),
 // que deixa enviar o pedido antes de abrir; pilotoUsado: veio com um convite que já foi usado ou não existe.
-// para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica)
-export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '' }) {
+// para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica). profissoes: [{ valor, nome, cor }], as
+// que se podem escolher (as de modelos/site/profissoes.json que não estão escondidas).
+export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '', profissoes = [] }) {
   // Fechado: antes de abrir e sem convite do piloto, o último passo inscreve na lista em vez de enviar o pedido
   const fechado = preLancamento && !piloto;
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
@@ -361,6 +367,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
 
   const PASSOS = passosDe(respostas);
   const clinica = respostas.tipo === 'clinica';
+  // Os títulos, os públicos, as áreas, as durações e a cédula da profissão escolhida (lib/profissao.js)
+  const listas = listasDe(respostas);
   const passo = PASSOS[indice];
   const total = PASSOS.length;
   const opcional = PASSOS_OPCIONAIS.includes(passo);
@@ -426,7 +434,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
 
   // Na equipa de uma clínica, a primeira linha aparece já aberta
   useEffect(() => {
-    if (passo === 'equipa' && !respostas.equipa.length) setRespostas((atuais) => ({ ...atuais, equipa: [{ nome: '', titulo: '', cedula: '' }] }));
+    if (passo === 'equipa' && !respostas.equipa.length) setRespostas((atuais) => ({ ...atuais, equipa: [{ nome: '', titulo: '', cedula: '', profissao: atuais.profissao }] }));
   }, [passo]);
 
   // Em cada passo: a página volta ao topo, o foco vai para a resposta (ou para o título) e o site mostra a secção certa
@@ -448,7 +456,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     if (seccao) {
       const topo = documento.querySelector('.topo')?.offsetHeight ?? 0;
       janela.scrollTo({ top: seccao.getBoundingClientRect().top + janela.scrollY - topo, behavior: comportamento });
-    } else if (['nome', 'titulo', 'cedula', 'registo', 'vagas', 'aspeto', 'fotografia', 'enviar'].includes(passo)) {
+    } else if (['profissao', 'nome', 'titulo', 'cedula', 'registo', 'vagas', 'aspeto', 'fotografia', 'enviar'].includes(passo)) {
       janela.scrollTo({ top: 0, behavior: comportamento });
     }
   }
@@ -470,6 +478,26 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
 
   const mudar = (campo, valor) => {
     setRespostas((atuais) => ({ ...atuais, [campo]: valor }));
+    setErro('');
+  };
+
+  // Outra profissão: sai o que veio das listas da anterior (o título sugerido, os públicos e as áreas que esta não tem, a
+  // duração por omissão); o que a pessoa escreveu fica
+  const mudarProfissao = (valor) => {
+    setRespostas((atuais) => {
+      if (atuais.profissao === valor) return atuais;
+      const antes = daProfissao(atuais.profissao);
+      const depois = daProfissao(valor);
+      const daAnterior = (lista, item) => antes[lista].includes(item) && !depois[lista].includes(item);
+      return {
+        ...atuais,
+        profissao: valor,
+        titulo: [...antes.titulos, ...antes.titulosClinica].includes(atuais.titulo) ? '' : atuais.titulo,
+        paraQuem: atuais.paraQuem.filter((item) => !daAnterior('paraQuem', item)),
+        areas: atuais.areas.filter((item) => !daAnterior('areas', item)),
+        duracao: !atuais.duracao || atuais.duracao === antes.duracao ? depois.duracao : atuais.duracao,
+      };
+    });
     setErro('');
   };
 
@@ -576,7 +604,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     setRespostas((atuais) => ({ ...atuais, equipa: atuais.equipa.map((membro, j) => (j === i ? { ...membro, [campo]: valor } : membro)) }));
     setErro('');
   };
-  const juntarMembro = () => setRespostas((atuais) => ({ ...atuais, equipa: [...atuais.equipa, { nome: '', titulo: '', cedula: '' }].slice(0, MAXIMO_EQUIPA) }));
+  const juntarMembro = () =>
+    setRespostas((atuais) => ({ ...atuais, equipa: [...atuais.equipa, { nome: '', titulo: '', cedula: '', profissao: atuais.profissao }].slice(0, MAXIMO_EQUIPA) }));
   const tirarMembro = (i) => setRespostas((atuais) => ({ ...atuais, equipa: atuais.equipa.filter((_, j) => j !== i) }));
 
   // Antes de abrir: inscreve na lista de lançamento (as respostas ficam guardadas neste browser)
@@ -592,7 +621,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
       const resposta = await fetch('/api/lancamento', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: emailLista ?? respostas.email, profissao: 'psicologia', consentimento: true, origem, colega }),
+        body: JSON.stringify({ email: emailLista ?? respostas.email, profissao: respostas.profissao, consentimento: true, origem, colega }),
       });
       const resultado = await resposta.json().catch(() => ({}));
       if (resultado.ok) {
@@ -830,12 +859,47 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         )}
       </aside>
 
-      <form className={`passo passo--${sentido}`} key={passo} onSubmit={passo !== 'enviar' ? avancar : fechado ? inscrever : enviar} noValidate>
-        {passo === 'nome' && (
+      <form className={`passo passo--${sentido}`} key={passo} data-passo={passo} onSubmit={passo !== 'enviar' ? avancar : fechado ? inscrever : enviar} noValidate>
+        {passo === 'profissao' && (
           <>
             <Fichas rotulo="Para quem é o site" opcoes={TIPOS} escolhidas={[respostas.tipo]} aoEscolher={(valor) => mudar('tipo', valor)} classe="fichas--alternar" />
             <h1 ref={titulo} tabIndex={-1}>
-              {clinica ? 'Como se chama a clínica?' : 'Olá! Como te chamas?'}
+              {clinica ? 'Olá! Que consultas dá a clínica?' : 'Olá! Qual é a tua profissão?'}
+            </h1>
+            <p className="passo__ajuda">
+              {clinica
+                ? 'Escolhe a principal. Na equipa, cada pessoa pode ser de outra profissão.'
+                : 'O site segue as regras da tua profissão, e as perguntas a seguir são as dela.'}
+            </p>
+            <div className="opcoes-aspeto opcoes-profissao" role="group" aria-label="Profissão">
+              {profissoes.map((profissao) => (
+                <button
+                  key={profissao.valor}
+                  type="button"
+                  className="opcao-aspeto opcao-profissao"
+                  aria-pressed={respostas.profissao === profissao.valor}
+                  onClick={() => mudarProfissao(profissao.valor)}
+                >
+                  <SimboloProfissao cor={profissao.cor} />
+                  <strong>
+                    {respostas.profissao === profissao.valor && CERTO}
+                    {profissao.nome}
+                  </strong>
+                </button>
+              ))}
+            </div>
+            <ul className="passo__garantias">
+              <li>{CERTO}Uns 3 minutos</li>
+              <li>{CERTO}Não precisas de nada preparado</li>
+              <li>{CERTO}Fica guardado neste browser</li>
+            </ul>
+          </>
+        )}
+
+        {passo === 'nome' && (
+          <>
+            <h1 ref={titulo} tabIndex={-1}>
+              {clinica ? 'Como se chama a clínica?' : 'Como te chamas?'}
             </h1>
             <p className="passo__ajuda">
               {clinica ? 'É assim que a clínica vai aparecer no site. A equipa vem a seguir.' : 'É assim que vais aparecer no teu site. Escreve e vê-o a mudar.'}
@@ -854,11 +918,6 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               value={respostas.nome}
               onChange={(evento) => mudar('nome', evento.target.value)}
             />
-            <ul className="passo__garantias">
-              <li>{CERTO}Uns 3 minutos</li>
-              <li>{CERTO}Não precisas de nada preparado</li>
-              <li>{CERTO}Fica guardado neste browser</li>
-            </ul>
           </>
         )}
 
@@ -868,18 +927,24 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               {clinica ? 'Como se apresenta a clínica?' : primeiroNome ? `Prazer, ${primeiroNome}. Como te apresentas?` : 'Como te apresentas?'}
             </h1>
             <p className="passo__ajuda">Escolhe uma opção ou escreve a tua.</p>
-            <Fichas rotulo="Como te apresentas" opcoes={clinica ? TITULOS_CLINICA : TITULOS} escolhidas={[respostas.titulo]} aoEscolher={(valor) => mudar('titulo', valor)} />
+            <Fichas
+              rotulo="Como te apresentas"
+              opcoes={clinica ? listas.titulosClinica : listas.titulos}
+              escolhidas={[respostas.titulo]}
+              aoEscolher={(valor) => mudar('titulo', valor)}
+            />
             <div className="acrescentar">
               <label htmlFor="r-titulo">Ou escreve como preferes</label>
               <input
                 id="r-titulo"
                 type="text"
                 maxLength={80}
-                placeholder={clinica ? 'Por exemplo, Clínica de psicologia e terapia familiar' : 'Por exemplo, Psicóloga educacional'}
-                value={(clinica ? TITULOS_CLINICA : TITULOS).includes(respostas.titulo) ? '' : respostas.titulo}
+                placeholder={`Por exemplo, ${clinica ? listas.exemploTituloClinica : listas.exemploTitulo}`}
+                value={(clinica ? listas.titulosClinica : listas.titulos).includes(respostas.titulo) ? '' : respostas.titulo}
                 onChange={(evento) => mudar('titulo', evento.target.value)}
               />
             </div>
+            {listas.termoNoTitulo && !clinica && <p className="passo__ajuda passo__ajuda--nota">O código da Ordem pede que o título diga sempre «Fisioterapeuta».</p>}
           </>
         )}
 
@@ -888,7 +953,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <h1 ref={titulo} tabIndex={-1}>
               Qual é o número da tua cédula profissional?
             </h1>
-            <p className="passo__ajuda">Aparece no site, junto ao nome da Ordem. Dá confiança a quem te procura.</p>
+            <p className="passo__ajuda">{listas.cedula.ajuda}</p>
             <label className="escondido" htmlFor="r-cedula">
               Número da cédula
             </label>
@@ -897,8 +962,10 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               data-principal
               className="entrada-grande"
               type="text"
-              inputMode="numeric"
+              inputMode={listas.cedula.numerica ? 'numeric' : 'text'}
+              autoCapitalize="characters"
               maxLength={20}
+              placeholder={`Por exemplo, ${listas.cedula.exemplo}`}
               value={respostas.cedula}
               onChange={(evento) => mudar('cedula', evento.target.value)}
             />
@@ -911,8 +978,30 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 <label htmlFor="r-ers">
                   Número de registo na ERS <span className="campo__opcional">(opcional, podes juntar depois)</span>
                 </label>
-                <input id="r-ers" type="text" maxLength={20} value={respostas.ers ?? ''} onChange={(evento) => mudar('ers', evento.target.value)} />
+                <input id="r-ers" type="text" maxLength={20} aria-describedby="r-ers-ajuda" value={respostas.ers ?? ''} onChange={(evento) => mudar('ers', evento.target.value)} />
+                <p className="campo__ajuda" id="r-ers-ajuda">
+                  Também para quem dá só consultas online ou ao domicílio. A tempo parcial (menos de 28 horas por semana), custa 200 € e depois 25 € por ano.
+                </p>
               </div>
+              {listas.licenca && (
+                <div className="acrescentar">
+                  <label htmlFor="r-licenca-propria">
+                    Licença de funcionamento <span className="campo__opcional">(se tiveres espaço próprio)</span>
+                  </label>
+                  <input
+                    id="r-licenca-propria"
+                    type="text"
+                    maxLength={40}
+                    aria-describedby="r-licenca-propria-ajuda"
+                    value={respostas.licenca ?? ''}
+                    onChange={(evento) => mudar('licenca', evento.target.value)}
+                  />
+                  <p className="campo__ajuda" id="r-licenca-propria-ajuda">
+                    Um espaço de {listas.nome.toLowerCase()} precisa de licença da ERS, além do registo (Portaria 88/2024/1). Se trabalhas numa sala de uma clínica,
+                    confirma com a clínica e com a ERS se a licença dela te cobre.
+                  </p>
+                </div>
+              )}
               <div className="acrescentar">
                 <label htmlFor="r-nif">
                   NIF <span className="campo__opcional">(opcional, podes juntar depois)</span>
@@ -937,55 +1026,76 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               Quem faz parte da equipa?
             </h1>
             <p className="passo__ajuda">
-              O nome, o título e a cédula de cada psicólogo: a lei pede a cédula de cada um no site. As fotografias e as áreas de cada um juntam-se depois, na
-              app. O preço inclui até 5 profissionais.
+              O nome, a profissão, o título e a cédula de cada pessoa: a lei pede a cédula de cada um no site. As fotografias e as áreas de cada um juntam-se
+              depois, na app. O preço inclui até 5 profissionais.
             </p>
             <ol className="equipa-pedido">
-              {respostas.equipa.map((membro, i) => (
-                <li key={i} className="equipa-pedido__membro">
-                  <div className="acrescentar">
-                    <label htmlFor={`r-equipa-${i}-nome`}>Nome</label>
-                    <input id={`r-equipa-${i}-nome`} type="text" maxLength={80} value={membro.nome} onChange={(evento) => mudarMembro(i, 'nome', evento.target.value)} />
-                  </div>
-                  <div className="acrescentar">
-                    <label htmlFor={`r-equipa-${i}-titulo`}>Título</label>
-                    <input
-                      id={`r-equipa-${i}-titulo`}
-                      type="text"
-                      maxLength={80}
-                      list="titulos-equipa"
-                      placeholder="Por exemplo, Psicóloga clínica"
-                      value={membro.titulo}
-                      onChange={(evento) => mudarMembro(i, 'titulo', evento.target.value)}
-                    />
-                  </div>
-                  <div className="acrescentar">
-                    <label htmlFor={`r-equipa-${i}-cedula`}>Cédula profissional n.º</label>
-                    <input
-                      id={`r-equipa-${i}-cedula`}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={20}
-                      value={membro.cedula}
-                      onChange={(evento) => mudarMembro(i, 'cedula', evento.target.value)}
-                    />
-                  </div>
-                  {respostas.equipa.length > 1 && (
-                    <button type="button" className="botao botao--texto" onClick={() => tirarMembro(i)}>
-                      Tirar<span className="escondido"> {membro.nome || `o psicólogo ${i + 1}`}</span>
-                    </button>
-                  )}
-                </li>
-              ))}
+              {respostas.equipa.map((membro, i) => {
+                const doMembro = daProfissao(membro.profissao || respostas.profissao);
+                return (
+                  <li key={i} className="equipa-pedido__membro">
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-nome`}>Nome</label>
+                      <input id={`r-equipa-${i}-nome`} type="text" maxLength={80} value={membro.nome} onChange={(evento) => mudarMembro(i, 'nome', evento.target.value)} />
+                    </div>
+                    {profissoes.length > 1 && (
+                      <div className="acrescentar">
+                        <label htmlFor={`r-equipa-${i}-profissao`}>Profissão</label>
+                        <select
+                          id={`r-equipa-${i}-profissao`}
+                          value={membro.profissao || respostas.profissao}
+                          onChange={(evento) => mudarMembro(i, 'profissao', evento.target.value)}
+                        >
+                          {profissoes.map((profissao) => (
+                            <option key={profissao.valor} value={profissao.valor}>
+                              {profissao.nome}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-titulo`}>Título</label>
+                      <input
+                        id={`r-equipa-${i}-titulo`}
+                        type="text"
+                        maxLength={80}
+                        list={`titulos-equipa-${i}`}
+                        placeholder={`Por exemplo, ${doMembro.titulos[0]}`}
+                        value={membro.titulo}
+                        onChange={(evento) => mudarMembro(i, 'titulo', evento.target.value)}
+                      />
+                      <datalist id={`titulos-equipa-${i}`}>
+                        {doMembro.titulos.map((opcao) => (
+                          <option key={opcao} value={opcao} />
+                        ))}
+                      </datalist>
+                    </div>
+                    <div className="acrescentar">
+                      <label htmlFor={`r-equipa-${i}-cedula`}>Cédula profissional n.º</label>
+                      <input
+                        id={`r-equipa-${i}-cedula`}
+                        type="text"
+                        inputMode={doMembro.cedula.numerica ? 'numeric' : 'text'}
+                        autoCapitalize="characters"
+                        maxLength={20}
+                        placeholder={`Por exemplo, ${doMembro.cedula.exemplo}`}
+                        value={membro.cedula}
+                        onChange={(evento) => mudarMembro(i, 'cedula', evento.target.value)}
+                      />
+                    </div>
+                    {respostas.equipa.length > 1 && (
+                      <button type="button" className="botao botao--texto" onClick={() => tirarMembro(i)}>
+                        Tirar<span className="escondido"> {membro.nome || `o profissional ${i + 1}`}</span>
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
-            <datalist id="titulos-equipa">
-              {TITULOS.map((opcao) => (
-                <option key={opcao} value={opcao} />
-              ))}
-            </datalist>
             {respostas.equipa.length < MAXIMO_EQUIPA && (
               <button type="button" className="botao botao--contorno" onClick={juntarMembro}>
-                Juntar outro psicólogo
+                Juntar outra pessoa
               </button>
             )}
           </>
@@ -1130,7 +1240,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <p className="passo__ajuda">Escolhe todas as que se aplicam.</p>
             <Fichas
               rotulo="Com quem trabalhas"
-              opcoes={extras(respostas.paraQuem, PARA_QUEM)}
+              opcoes={extras(respostas.paraQuem, listas.paraQuem)}
               escolhidas={respostas.paraQuem}
               aoEscolher={(valor) => alternar('paraQuem', valor)}
             />
@@ -1144,7 +1254,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               {clinica ? 'Em que áreas trabalham?' : 'Em que áreas trabalhas?'}
             </h1>
             <p className="passo__ajuda">Escolhe até 8. No site aparecem em «Como posso ajudar».</p>
-            <Fichas rotulo="Áreas" opcoes={extras(respostas.areas, AREAS)} escolhidas={respostas.areas} aoEscolher={(valor) => alternar('areas', valor)} />
+            <Fichas rotulo="Áreas" opcoes={extras(respostas.areas, listas.areas)} escolhidas={respostas.areas} aoEscolher={(valor) => alternar('areas', valor)} />
             <Acrescentar id="r-areas" rotulo="Outra área" aoAcrescentar={(valor) => !respostas.areas.includes(valor) && alternar('areas', valor)} />
           </>
         )}
@@ -1159,7 +1269,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </p>
             <Fichas
               rotulo="Duração"
-              opcoes={DURACOES.map((minutos) => ({ valor: minutos, nome: `${minutos} minutos` }))}
+              opcoes={listas.duracoes.map((minutos) => ({ valor: minutos, nome: `${minutos} minutos` }))}
               escolhidas={[respostas.duracao]}
               aoEscolher={(valor) => mudar('duracao', valor)}
             />
@@ -1171,12 +1281,12 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                   type="text"
                   inputMode="numeric"
                   maxLength={3}
-                  value={DURACOES.includes(respostas.duracao) ? '' : respostas.duracao}
+                  value={listas.duracoes.includes(respostas.duracao) ? '' : respostas.duracao}
                   onChange={(evento) => mudar('duracao', evento.target.value.replace(/\D/g, ''))}
                 />
               </div>
               <div className="acrescentar">
-                <label htmlFor="r-preco">Preço por consulta</label>
+                <label htmlFor="r-preco">Preço por {listas.servico.split(' ')[0].toLowerCase()}</label>
                 <div className="com-unidade">
                   <input
                     id="r-preco"
@@ -1276,7 +1386,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </h1>
             <p className="passo__ajuda">
               {clinica
-                ? 'Uma fotografia da equipa, o logótipo e fotografias do espaço. As de cada psicólogo juntam-se depois, na app. Tudo opcional: também podes enviar depois.'
+                ? 'Uma fotografia da equipa, o logótipo e fotografias do espaço. As de cada pessoa juntam-se depois, na app. Tudo opcional: também podes enviar depois.'
                 : 'Vertical, com boa luz. Uma fotografia tua dá confiança a quem procura ajuda. Também a podes enviar depois.'}
             </p>
             <ZonaDeLargar aoLargar={escolherFotografia}>
@@ -1406,7 +1516,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               </p>
             ) : (
               <p className="passo__ajuda">
-                Quando o site for publicado, apareces também no <a href="/psicologos" target="_blank" rel="noopener">diretório de psicólogos</a>. Podes sair quando quiseres, na tua app.
+                Quando o site for publicado, apareces também no diretório do Consultório Aberto, onde os pacientes procuram por cidade. Podes sair quando quiseres, na tua app.
               </p>
             )}
             {verEmGrande}

@@ -1,10 +1,11 @@
 // As quatro profissões (lib/profissao.js e modelos/site/profissoes.json): cada uma tem tudo o que o assistente, a validação
 // e os sites precisam, a cédula de cada uma segue o formato da sua ordem, e as perguntas frequentes não prometem nada.
-// Depois, na app: a pré-visualização sai com a ordem e as regras certas, e as profissões escondidas não recebem pedidos.
+// Depois, na app: a pré-visualização sai com a ordem e as regras certas, o /comecar começa pela profissão, e os pedidos de
+// cada profissão (e de uma clínica com duas) seguem as regras de cada uma.
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { APP, arrancarApp, executar, fazerPedido, json, obter, verificar } = require('./ajudas.cjs');
+const { APP, abrirBaseDeDados, arrancarApp, executar, fazerPedido, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const PROIBIDAS = /\b(cura|curar|garant\w*|eficaz|o melhor|únic[oa]|milagr\w*|sem efeitos secundários)\b/i;
 
@@ -52,7 +53,8 @@ executar(async () => {
   verificar('uma profissão que não existe conta como psicologia', daProfissao('inventada') === PROFISSOES[PROFISSAO_PREDEFINIDA] && cedulaValida('12345', 'inventada'));
 
   // ---------- Na app ----------
-  const app = await arrancarApp();
+  const correio = await servicoDeEmail();
+  const app = await arrancarApp({ env: correio.env });
   try {
     const previa = async (respostas) => (await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas }) })).text();
     let html = await previa({ profissao: 'nutricao', nome: 'Marta Nutri', cedula: '1092N', paraQuem: ['Adultos'], onde: 'online' });
@@ -69,12 +71,56 @@ executar(async () => {
     html = await previa({ nome: 'Inês Psi', cedula: '12345', onde: 'online' });
     verificar('sem profissão, continua a ser psicologia', html.includes('Ordem dos Psicólogos Portugueses') && html.includes('Lei n.º 57/2008'));
 
-    // As profissões escondidas ainda não recebem pedidos; a cédula segue o formato de cada uma
-    let r = await fazerPedido({ profissao: 'nutricao', nome: 'Marta Nutri', cedula: '1092N' });
-    verificar('uma profissão escondida ainda não recebe pedidos', r.status === 400 && Boolean(r.corpo.erros?.profissao), JSON.stringify(r.corpo));
-    r = await fazerPedido({ nome: 'Inês Psi', cedula: '1092N' });
+    // ---------- O /comecar começa pela profissão ----------
+    html = await texto('/comecar');
+    verificar(
+      'o /comecar começa pela profissão, com as quatro',
+      html.includes('Qual é a tua profissão?') && ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => html.includes(nome)) && html.includes('data-passo="profissao"'),
+    );
+
+    // ---------- Pedidos de cada profissão, com a cédula e as regras de cada uma ----------
+    let r = await fazerPedido({ nome: 'Inês Psi', cedula: '1092N' });
     verificar('a cédula de um psicólogo com letra é recusada, com o formato da Ordem', r.status === 400 && /só tem algarismos/.test(r.corpo.erros?.cedula ?? ''), JSON.stringify(r.corpo.erros));
+    r = await fazerPedido({ profissao: 'nutricao', nome: 'Marta Nutri', titulo: 'Nutricionista', cedula: '1092N', paraQuem: ['Grávidas'], areas: ['Gestão do peso'] });
+    const base = abrirBaseDeDados(app);
+    const marta = base.cliente('Marta Nutri');
+    verificar('uma nutricionista faz o pedido, com a cédula da Ordem dos Nutricionistas', r.status === 200 && marta?.dados.profissao === 'nutricao' && marta.dados.cedula === '1092N', JSON.stringify(r.corpo));
+    r = await fazerPedido({ profissao: 'fisioterapia', nome: 'Rita Fisio', titulo: 'Terapeuta', cedula: '1059' });
+    verificar('na fisioterapia, o título tem de dizer "Fisioterapeuta"', r.status === 400 && /Fisioterapeuta/.test(r.corpo.erros?.titulo ?? ''), JSON.stringify(r.corpo.erros));
+    r = await fazerPedido({ profissao: 'fisioterapia', nome: 'Rita Fisio', titulo: 'Fisioterapeuta', cedula: '1059', licenca: 'L-123/2024' });
+    const rita = base.cliente('Rita Fisio');
+    verificar(
+      'uma fisioterapeuta faz o pedido, com a licença do espaço',
+      r.status === 200 && rita?.dados.profissao === 'fisioterapia' && rita.dados.licenca === 'L-123/2024',
+      JSON.stringify(r.corpo),
+    );
+    r = await fazerPedido({ nome: 'Joana Psi', cedula: '12345', licenca: 'L-999' });
+    verificar('a licença só se guarda nas profissões que a pedem', r.status === 200 && !base.cliente('Joana Psi')?.dados.licenca);
+    r = await fazerPedido({ profissao: 'terapia-da-fala', nome: 'Rui Fala', titulo: 'Terapeuta da fala', cedula: 'C-046349170' });
+    verificar('um terapeuta da fala faz o pedido, com a cédula da ACSS', r.status === 200 && base.cliente('Rui Fala')?.dados.profissao === 'terapia-da-fala');
+
+    // ---------- Uma clínica com duas profissões ----------
+    const equipa = [
+      { nome: 'Ana Psi', titulo: 'Psicóloga', cedula: '12345', profissao: 'psicologia' },
+      { nome: 'Nuno Nutri', titulo: 'Nutricionista', cedula: '12345', profissao: 'nutricao' },
+    ];
+    r = await fazerPedido({ tipo: 'clinica', nome: 'Clínica Equilíbrio', titulo: 'Clínica de psicologia', equipa });
+    verificar('na clínica, a cédula de cada pessoa segue a sua profissão', r.status === 400 && /profissional 2/.test(r.corpo.erros?.equipa ?? ''), JSON.stringify(r.corpo.erros));
+    equipa[1].cedula = '1234N';
+    r = await fazerPedido({ tipo: 'clinica', nome: 'Clínica Equilíbrio', titulo: 'Clínica de psicologia', equipa });
+    const clinica = base.cliente('Clínica Equilíbrio');
+    verificar(
+      'e a clínica multidisciplinar fica com a profissão de cada um',
+      r.status === 200 && clinica?.dados.equipa.map((membro) => membro.profissao).join() === 'psicologia,nutricao',
+      JSON.stringify(r.corpo),
+    );
+    base.fechar();
+
+    // ---------- A lista de lançamento aceita as quatro ----------
+    r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'fisio@exemplo.test', profissao: 'fisioterapia', consentimento: true }) });
+    verificar('a lista de lançamento aceita uma fisioterapeuta', r.status === 200, String(r.status));
   } finally {
     await app.parar();
+    await correio.fechar();
   }
 });

@@ -3,6 +3,7 @@ import AssistentePedido from '@/componentes/AssistentePedido';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { quemConvida, valorDoConvite } from '@/lib/convites';
 import { colegaQueConvida, preLancamento } from '@/lib/lancamento';
+import { profissoesVisiveis } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 import { ateQuandoEGratis, conviteDePilotoLivre } from '@/lib/piloto';
 
@@ -29,6 +30,7 @@ export default async function Comecar({ searchParams }) {
         pilotoUsado={Boolean(piloto) && !doPiloto && preLancamento()}
         colega={codigoDoColega}
         para={para === 'clinica' ? 'clinica' : ''}
+        profissoes={Object.entries(profissoesVisiveis()).map(([valor, { nome, cor }]) => ({ valor, nome, cor }))}
       />
       <ScriptOrigem pagina="comecar" de={origem} convite={codigo} colega={codigoDoColega} />
     </>

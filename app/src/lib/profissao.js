@@ -18,6 +18,9 @@ export const PROFISSOES = {
     profissional: { feminino: 'psicóloga', masculino: 'psicólogo', plural: 'psicólogos' },
     titulos: ['Psicóloga clínica', 'Psicólogo clínico', 'Psicóloga', 'Psicólogo'],
     titulosClinica: ['Clínica de psicologia', 'Centro de psicologia', 'Consultório de psicologia'],
+    // Os exemplos dos campos de escrever o título
+    exemploTitulo: 'Psicóloga educacional',
+    exemploTituloClinica: 'Clínica de psicologia e terapia familiar',
     paraQuem: ['Crianças', 'Adolescentes', 'Adultos', 'Casais', 'Famílias', 'Idosos'],
     areas: [
       'Ansiedade',
@@ -42,6 +45,8 @@ export const PROFISSOES = {
       formato: /^\d{1,6}$/,
       exemplo: '12345',
       erro: 'A cédula da Ordem dos Psicólogos só tem algarismos (até 6), por exemplo 12345.',
+      ajuda: 'Aparece no site, junto ao nome da Ordem. Dá confiança a quem te procura.',
+      numerica: true,
     },
     // Os títulos de especialidade da Ordem entram com a pergunta da especialidade (pesquisa/08)
     especialidades: [],
@@ -54,6 +59,8 @@ export const PROFISSOES = {
     // Os dietistas também estão na Ordem dos Nutricionistas, com a cédula em D
     titulos: ['Nutricionista', 'Dietista'],
     titulosClinica: ['Clínica de nutrição', 'Consultório de nutrição', 'Centro de nutrição'],
+    exemploTitulo: 'Nutricionista',
+    exemploTituloClinica: 'Clínica de nutrição e bem-estar',
     paraQuem: ['Crianças', 'Adolescentes', 'Adultos', 'Grávidas', 'Desportistas', 'Idosos'],
     areas: [
       'Alimentação saudável',
@@ -77,6 +84,8 @@ export const PROFISSOES = {
       formato: /^\d{1,5}[ND]$/i,
       exemplo: '1234N',
       erro: 'A cédula da Ordem dos Nutricionistas tem algarismos e uma letra no fim (N ou D), por exemplo 1234N.',
+      ajuda: 'Aparece no site, junto ao nome da Ordem, com a letra do fim (N ou D). Dá confiança a quem te procura.',
+      numerica: false,
     },
     // As três especialidades da Ordem (Regulamento 1361/2024): só quem tem o título as pode usar
     especialidades: ['Alimentação Coletiva e Restauração', 'Nutrição Clínica', 'Nutrição Comunitária e Saúde Pública'],
@@ -89,6 +98,10 @@ export const PROFISSOES = {
     titulos: ['Fisioterapeuta'],
     // "Clínica" fica de fora: a Portaria 88/2024/1 pede às unidades de fisioterapia nomes que não enganem
     titulosClinica: ['Gabinete de fisioterapia', 'Unidade de fisioterapia', 'Espaço de fisioterapia'],
+    exemploTitulo: 'Fisioterapeuta',
+    exemploTituloClinica: 'Gabinete de fisioterapia e reabilitação',
+    // O título de quem trabalha sozinho tem de ter este termo (Regulamento 457/2023, artigo 19.º)
+    termoNoTitulo: { formato: /fisioterapeuta/i, erro: 'O código da Ordem pede que o título diga sempre «Fisioterapeuta».' },
     paraQuem: ['Crianças', 'Adolescentes', 'Adultos', 'Desportistas', 'Grávidas', 'Idosos'],
     areas: [
       'Dor nas costas e no pescoço',
@@ -112,6 +125,8 @@ export const PROFISSOES = {
       formato: /^\d{1,6}$/,
       exemplo: '1234',
       erro: 'A cédula da Ordem dos Fisioterapeutas só tem algarismos, por exemplo 1234.',
+      ajuda: 'Aparece no site, junto ao nome da Ordem. Dá confiança a quem te procura.',
+      numerica: true,
     },
     // O Regulamento 491/2025 criou três áreas de especialidade, mas ainda ninguém tem o título
     especialidades: [],
@@ -122,6 +137,8 @@ export const PROFISSOES = {
     profissional: { feminino: 'terapeuta da fala', masculino: 'terapeuta da fala', plural: 'terapeutas da fala' },
     titulos: ['Terapeuta da fala'],
     titulosClinica: ['Gabinete de terapia da fala', 'Centro de terapia da fala', 'Unidade de terapia da fala'],
+    exemploTitulo: 'Terapeuta da fala',
+    exemploTituloClinica: 'Centro de terapia da fala e desenvolvimento',
     paraQuem: ['Bebés', 'Crianças', 'Adolescentes', 'Adultos', 'Idosos', 'Famílias'],
     areas: [
       'Atraso de linguagem',
@@ -145,6 +162,8 @@ export const PROFISSOES = {
       formato: /^C?-?\d{6,9}$/i,
       exemplo: 'C-012345678',
       erro: 'A cédula profissional da ACSS tem um C e algarismos, por exemplo C-012345678.',
+      ajuda: 'É a cédula profissional emitida pela ACSS. Aparece no site e dá confiança a quem te procura.',
+      numerica: false,
     },
     // Não há especialidades oficiais na terapia da fala
     especialidades: [],

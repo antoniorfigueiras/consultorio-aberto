@@ -47,7 +47,7 @@ export const aindaNaoAbrimos = () =>
 // Os nomes das profissões da lista, para o painel (também as escondidas, de quem se inscreveu antes) e "outra"
 export const profissoesDaLista = () => ({ ...Object.fromEntries(Object.entries(profissoes()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
 // As que o formulário oferece: só as visíveis e "outra", que mede a procura das restantes
-const profissoesParaEscolher = () => ({ ...Object.fromEntries(Object.entries(profissoesVisiveis()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
+export const profissoesParaEscolher = () => ({ ...Object.fromEntries(Object.entries(profissoesVisiveis()).map(([valor, { nome }]) => [valor, nome])), outra: 'Outra' });
 
 // Valida a inscrição. Devolve { inscricao } ou { erro }.
 export function normalizarInscricao(corpo) {
@@ -196,17 +196,18 @@ function perguntaHtml(inscrito) {
   </section>`;
 }
 
-// O pedido para entrar no piloto (lib/piloto.js), na página de confirmação: só para psicólogos, e sem JavaScript. A caixa
+// O pedido para entrar no piloto (lib/piloto.js), na página de confirmação: para as profissões que fazemos (não para
+// "outra"), e sem JavaScript. A caixa
 // é o consentimento para o email do convite, porque a inscrição na lista só promete o email do lançamento.
 function pilotoHtml(inscrito) {
-  if (inscrito.profissao !== 'psicologia') return '';
+  if (!Object.hasOwn(profissoesVisiveis(), inscrito.profissao)) return '';
   if (inscrito.pilotoEm) {
     return '<section class="pergunta" id="piloto"><p class="pergunta__obrigado"><strong>Pediste para entrar no piloto.</strong> Se fores um dos escolhidos, recebes o convite por email.</p></section>';
   }
   const dias = Number(configPrincipal().diasPrecoLancamento) || 30;
   return `<section class="pergunta" id="piloto" aria-labelledby="t-piloto">
     <h2 id="t-piloto">Queres entrar no piloto?</h2>
-    <p>Antes de abrirmos, vamos fazer o site a 5 psicólogos sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
+    <p>Antes de abrirmos, vamos fazer o site a 5 profissionais da lista sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
     <form method="post" action="/api/lancamento/piloto">
       <input type="hidden" name="t" value="${escapar(inscrito.token)}">
       <label class="pergunta__opcao"><input type="checkbox" name="piloto" value="sim" required> Quero ser convidado. Aceito receber um email com o convite, se for um dos escolhidos.</label>

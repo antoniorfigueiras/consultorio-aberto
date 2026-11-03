@@ -4,7 +4,7 @@ import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { valoresDaLigacao } from '@/lib/calculadora';
 import { quemConvida } from '@/lib/convites';
-import { colegaQueConvida, preLancamento } from '@/lib/lancamento';
+import { colegaQueConvida, preLancamento, profissoesParaEscolher } from '@/lib/lancamento';
 import { configPrincipal, dadosFiscais } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 import { enderecoDaApp } from '@/lib/rede';
@@ -82,7 +82,7 @@ export default async function QuantoCobrar({ searchParams }) {
             Não guardamos nada do que escreves
           </li>
         </ul>
-        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={antesDeAbrir} oferta={oferta} origem={origem} colega={codigoDoColega} />
+        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={antesDeAbrir} oferta={oferta} origem={origem} colega={codigoDoColega} profissoes={profissoesParaEscolher()} />
       </main>
       <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} colega={codigoDoColega} />
     </>

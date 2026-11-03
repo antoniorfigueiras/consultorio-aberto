@@ -14,10 +14,10 @@ export const slugCidade = (cidade) =>
 // Quem tem vagas aparece primeiro. Ninguém paga para subir.
 const ORDEM_VAGAS = { sim: 0, poucas: 1, nao: 2 };
 
-// Sites publicados que não pediram para sair do diretório
-export function noDiretorio() {
+// Sites publicados de uma profissão que não pediram para sair do diretório (por agora, só há o diretório dos psicólogos)
+export function noDiretorio(profissao = 'psicologia') {
   return listarClientes()
-    .filter((cliente) => cliente.estado === 'publicado' && cliente.dados.diretorio !== 'nao')
+    .filter((cliente) => cliente.estado === 'publicado' && cliente.dados.diretorio !== 'nao' && (cliente.dados.profissao ?? 'psicologia') === profissao)
     .sort(
       (a, b) =>
         (ORDEM_VAGAS[a.dados.vagas] ?? 0) - (ORDEM_VAGAS[b.dados.vagas] ?? 0) || a.dados.nome.localeCompare(b.dados.nome, 'pt'),

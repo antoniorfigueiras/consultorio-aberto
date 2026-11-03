@@ -109,6 +109,7 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
           erro={erros.equipa}
           profissionaisIncluidos={precos?.profissionaisIncluidos}
           anuidadeExtra={precos?.anuidadeExtra}
+          profissao={dados.profissao}
         />
       )}
 

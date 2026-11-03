@@ -37,7 +37,7 @@ export async function PUT(pedido, { params }) {
   if (clinica) delete erros.cedula;
   let equipa = cliente.dados.equipa;
   if (corpo.equipa !== undefined) {
-    const lida = normalizarEquipa(corpo.equipa, cliente.dados.equipa ?? []);
+    const lida = normalizarEquipa(corpo.equipa, cliente.dados.equipa ?? [], corpo.profissao ?? cliente.dados.profissao);
     if (lida.erro) erros.equipa = lida.erro;
     else equipa = lida.equipa;
   }

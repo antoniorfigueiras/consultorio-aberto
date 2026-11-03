@@ -223,6 +223,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
           erro={erros.equipa}
           profissionaisIncluidos={precos?.profissionaisIncluidos}
           anuidadeExtra={precos?.anuidadeExtra}
+          profissao={cliente.dados.profissao}
         />
       )}
 

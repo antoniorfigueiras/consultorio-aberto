@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import DadosParaCopiar from './DadosParaCopiar';
+import { daProfissao } from '@/lib/profissao';
 
 /**
  * O Google Maps na app do cliente. Na vez dele: os passos que só ele pode dar (criar o perfil, confirmar que o consultório
@@ -36,7 +37,7 @@ export default function GoogleMapsMeu({ inicial, dados, emailGoogle, linkAjuda }
       {estado === 'cliente' && (
         <>
           <p className="campo__ajuda">
-            Para apareceres no Google Maps quando alguém procura um psicólogo perto, a Google precisa que confirmes que o consultório é teu. Só tu o podes
+            Para apareceres no Google Maps quando alguém procura um {daProfissao(dados?.profissao).profissional.masculino} perto, a Google precisa que confirmes que o consultório é teu. Só tu o podes
             fazer. Depois, tratamos nós do resto.
           </p>
           <ol className="passos-app">

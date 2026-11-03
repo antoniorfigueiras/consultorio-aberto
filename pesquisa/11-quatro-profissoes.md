@@ -1,0 +1,44 @@
+# Abrir a quatro profissões: as tarefas
+
+Decidido a 3 de novembro de 2026: o lançamento (terça, 20 de abril de 2027) passa a ser para psicólogos, nutricionistas,
+fisioterapeutas e terapeutas da fala.
+- No marketing, psicólogos e nutricionistas têm mais presença; as outras duas também têm publicações, grupos e parcerias todas as semanas.
+- As regras de cada profissão, com as fontes, estão em `10-outras-profissoes.md`.
+- O redesenho dos sites continua em `08-redesenho-dos-sites.md` (a T9 desta lista).
+
+## Estado
+
+| Tarefa | O quê | Estado |
+|---|---|---|
+| T1 | As regras de cada profissão (`10-outras-profissoes.md`) | Feita a 3/11 |
+| T2 | Os dados de cada profissão: listas, cédula, especialidades (`app/src/lib/profissao.js`), estatuto, regras, conservação e perguntas (`profissoes.json`) | Feita a 3/11 |
+| T3 | O `/comecar` (o passo "A tua profissão"), a equipa multidisciplinar, a licença e a ERS, os textos do painel e da app, a lista e o piloto para as quatro | Feita a 3/11 |
+| T4 | Os sites: crachás, ordem ou ACSS, serviço, licença no rodapé, caixa de crise só em psicologia, tom sóbrio na terapia da fala | Por fazer |
+| T5 | A página principal, a lista e os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) | Por fazer |
+| T6 | Os documentos para os pacientes de cada profissão | Até 25/3/2027 |
+| T7 | A calculadora para as quatro (a quota de cada ordem) | Por fazer |
+| T8 | O marketing: a mensagem, a bio, um post por profissão, os grupos e as parcerias | Por fazer |
+| T9 | Os modelos (Atelier, Mosaico, os exemplos, um por profissão, a biblioteca de textos) | Por fazer |
+| T10 | Os números: o mercado de cada profissão e as metas da lista | Por fazer |
+| T11 | O fecho: os testes todos, as larguras, o contraste, o README | Por fazer |
+
+**As datas:**
+- **até 12 de fevereiro:** da T1 à T5. Ponto de controlo: vês uma fisioterapeuta e uma nutricionista em Editorial;
+- **até 19 de fevereiro:** T9, com as três famílias;
+- **até 26 de fevereiro:** T7, T8, T10 e T11. A página vai para o ar;
+- **até 25 de março:** T6.
+
+## As decisões seguidas (as recomendações, sem objeção)
+
+- **A mensagem:** "Sites para profissionais de saúde", com as quatro escritas por baixo.
+- **Os documentos dos pacientes das outras três:** no lançamento, só o aviso de privacidade e o registo de tratamentos; o consentimento e o contrato depois.
+- **O piloto:** 2 psicólogos e 1 de cada profissão.
+- **Os preços:** iguais para todas.
+- **Os diretórios:** um por profissão.
+- **A caixa de crise:** só nos sites de psicologia.
+- **As metas:** os mesmos 180 confirmados na lista e os 12.000 € do 1.º ano.
+- **A nutrição:** em verde-folha (#4C7D09), em vez do verde-oliva. Os logótipos de cada profissão estão em `marca/logotipo/`.
+
+## O que falta perguntar (opcional)
+
+À ERS (`geral@ers.pt`), se quem arrenda uma sala numa clínica licenciada, ou só faz domicílios, precisa da sua licença. Até lá, o `/comecar` pede a licença a quem tem espaço próprio e manda os outros confirmar com a ERS.

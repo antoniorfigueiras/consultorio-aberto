@@ -807,6 +807,7 @@ a {
 .passo input[type='text'],
 .passo input[type='tel'],
 .passo input[type='email'],
+.passo select,
 .passo textarea {
   width: 100%;
   padding: 12px 14px;
@@ -823,6 +824,7 @@ a {
 }
 
 .passo input:focus,
+.passo select:focus,
 .passo textarea:focus {
   border-color: var(--tinta);
   outline: 3px solid var(--luz);
@@ -4089,6 +4091,35 @@ a {
 /* Os estilos, com um esboço de cada um na cor escolhida (--amostra) */
 .opcoes-aspeto--estilos {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* A profissão, no primeiro passo do /comecar: quatro cartões com o símbolo na cor de cada uma */
+.opcoes-profissao {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.opcao-profissao {
+  justify-items: start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.opcao-profissao__simbolo {
+  width: auto;
+  height: 40px;
+}
+
+.opcao-profissao strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+}
+
+.opcao-profissao strong svg {
+  width: 18px;
+  height: 18px;
 }
 
 .opcoes-aspeto--estilos .opcao-aspeto {

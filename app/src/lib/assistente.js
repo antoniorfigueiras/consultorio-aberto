@@ -30,9 +30,10 @@ export const REDE = [
   { valor: 'nao', nome: 'Agora não' },
 ];
 
-// Os passos de um psicólogo e os de uma clínica (que, em vez da cédula, tem a equipa e o registo da empresa)
-export const PASSOS = ['nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
-export const PASSOS_CLINICA = ['nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
+// Os passos de quem trabalha sozinho e os de uma clínica (que, em vez da cédula, tem a equipa e o registo da empresa). O
+// primeiro é a profissão (lib/profissao.js), que decide as listas, a cédula e os textos dos passos seguintes.
+export const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
+export const PASSOS_CLINICA = ['profissao', 'nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'aspeto', 'sobre', 'fotografia', 'enviar'];
 export const PASSOS_OPCIONAIS = ['sobre', 'fotografia'];
 export const passosDe = (r) => (r?.tipo === 'clinica' ? PASSOS_CLINICA : PASSOS);
 
@@ -97,7 +98,10 @@ export function erroDoCampo(campo, r) {
     case 'titulo': {
       const titulo = texto(r.titulo);
       if (!titulo) return 'Escolhe ou escreve como te apresentas.';
-      return titulo.length > 80 ? 'No máximo 80 caracteres.' : '';
+      if (titulo.length > 80) return 'No máximo 80 caracteres.';
+      // Na fisioterapia, o título de quem trabalha sozinho diz sempre "Fisioterapeuta" (lib/profissao.js)
+      const termo = daProfissao(r.profissao).termoNoTitulo;
+      return termo && r.tipo !== 'clinica' && !termo.formato.test(titulo) ? termo.erro : '';
     }
     // Cada profissão tem o seu formato (lib/profissao.js)
     case 'cedula':
@@ -136,6 +140,9 @@ export function erroDoCampo(campo, r) {
 // Devolve o erro de um passo, ou '' se estiver tudo bem
 export function erroDoPasso(passo, r) {
   switch (passo) {
+    // Sem profissão (as respostas de antes de 3/11/2026), conta como psicologia
+    case 'profissao':
+      return !r.profissao || profissaoValida(r.profissao) ? '' : 'Escolhe a tua profissão.';
     case 'nome':
       return erroDoCampo('nome', r);
     // Numa clínica, cada pessoa da equipa pode ser de outra profissão: a cédula segue o formato da sua

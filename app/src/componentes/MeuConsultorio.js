@@ -11,7 +11,7 @@ import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
 import PaginaPrincipalMeu from './PaginaPrincipalMeu';
 import { pedirMeu } from './pedirMeu';
 
-// Os textos de um psicólogo e os de uma clínica. Numa clínica, quem usa a app gere-a: fala-se com essa pessoa (tu), mas
+// Os textos de quem trabalha sozinho e os de uma clínica. Numa clínica, quem usa a app gere-a: fala-se com essa pessoa (tu), mas
 // o nome, o site e as vagas são da clínica, e o que a clínica diz aos pacientes vai no plural (como no site).
 const TEXTOS = {
   individual: {
@@ -31,7 +31,7 @@ const TEXTOS = {
     osTextos: 'Os meus textos',
     rede: 'Quando estiveres sem vagas, o teu site sugere colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
     diretorio:
-      'No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as vagas, com a ligação para o teu site.',
+      'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as vagas, com a ligação para o teu site.',
   },
   clinica: {
     ola: (nome) => nome,
@@ -50,7 +50,7 @@ const TEXTOS = {
     osTextos: 'Os textos',
     rede: 'Quando a clínica estiver sem vagas, o site sugere colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
     diretorio:
-      'No diretório do Consultório Aberto, os pacientes procuram psicólogos por cidade e por área. Aparecem o nome da clínica, o título, a cidade, as áreas e as vagas, com a ligação para o site.',
+      'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o nome da clínica, o título, a cidade, as áreas e as vagas, com a ligação para o site.',
   },
 };
 

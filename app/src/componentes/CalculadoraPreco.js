@@ -404,7 +404,7 @@ function ComoFazemos({ fiscal }) {
 // Logo a seguir ao resultado: antes de abrir, a inscrição na lista de lançamento ali mesmo (o formulário da página
 // principal, que funciona sem JavaScript, com a origem e o código do colega que convidou), com o preço de lançamento de
 // quem está na lista; depois, o /comecar. O resultado nunca fica atrás do email: o consentimento tem de ser livre.
-function Chamada({ preLancamento, oferta, origem, colega }) {
+function Chamada({ preLancamento, oferta, origem, colega, profissoes }) {
   return (
     <section className="grupo calculadora__chamada" id="avisa-me" data-seccao={preLancamento ? 'Avisa-me no lançamento' : 'O teu site'} aria-labelledby="t-site">
       <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
@@ -423,12 +423,21 @@ function Chamada({ preLancamento, oferta, origem, colega }) {
           <form className="calculadora__lista" method="post" action="/api/lancamento">
             <input type="hidden" name="origem" value={origem} />
             {colega && <input type="hidden" name="colega" value={colega} />}
-            <input type="hidden" name="profissao" value="psicologia" />
             <p className="escondido-robos" aria-hidden="true">
               <label>
                 Empresa <input name="empresa" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
+            <div className="campo">
+              <label htmlFor="calc-profissao">A tua profissão</label>
+              <select id="calc-profissao" name="profissao" required defaultValue="psicologia">
+                {Object.entries(profissoes).map(([valor, nome]) => (
+                  <option key={valor} value={valor}>
+                    {nome}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="campo">
               <label htmlFor="calc-email">O teu email</label>
               <input id="calc-email" name="email" type="email" autoComplete="email" maxLength={200} required />
@@ -473,7 +482,7 @@ function Chamada({ preLancamento, oferta, origem, colega }) {
 // iniciais: os valores de uma ligação partilhada (lib/calculadora.js, valoresDaLigacao).
 // preLancamento: antes de abrir, a calculadora inscreve na lista de lançamento, com a origem e o colega, e mostra a
 // oferta ({ preco, precoLancamento, anuidade, anuidadeLancamento, dias }); depois, leva ao /comecar.
-export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false, oferta = null, origem = '', colega = '' }) {
+export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento = false, oferta = null, origem = '', colega = '', profissoes = { psicologia: 'Psicologia' } }) {
   const [valores, setValores] = useState(() => ({ ...INICIAIS, ...iniciais }));
   const [mensagemPartilha, setMensagemPartilha] = useState('');
   const mudar = (nome, valor) => {
@@ -686,7 +695,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         </section>
       )}
 
-      <Chamada preLancamento={preLancamento} oferta={oferta} origem={origem} colega={colega} />
+      <Chamada preLancamento={preLancamento} oferta={oferta} origem={origem} colega={colega} profissoes={profissoes} />
 
       {contas && <ContasDoAno contas={contas} situacao={situacao} fiscal={fiscal} />}
 
