@@ -9,7 +9,7 @@ const escapar = (texto) => String(texto).replace(/&/g, '&amp;').replace(/</g, '&
 // As ferramentas grátis, no menu de todas as páginas
 const FERRAMENTAS = [
   { chave: 'calculadora', ligacao: '/quanto-cobrar', nome: 'Quanto cobrar', descricao: 'A calculadora do preço da consulta' },
-  { chave: 'consentimento', ligacao: '/consentimento-informado', nome: 'Consentimento informado', descricao: 'Para psicólogos, pronto a imprimir' },
+  { chave: 'consentimento', ligacao: '/consentimento-informado', nome: 'Consentimento informado', descricao: 'Pronto a imprimir, com os teus dados' },
   { chave: 'guias', ligacao: '/guias', nome: 'Guias', descricao: 'Para quem abre consultório' },
 ];
 

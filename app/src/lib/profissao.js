@@ -40,8 +40,9 @@ export const PROFISSOES = {
     duracoes: ['45', '50', '60'],
     duracao: '50',
     servico: 'Consulta de psicologia',
-    // "Consultas de 50 minutos" no selo do site e no cartão do diretório
+    // "Consultas de 50 minutos" no selo do site e no cartão do diretório; "Cada consulta custa" nos documentos
     sessoes: 'Consultas',
+    sessao: 'consulta',
     // O tipo no JSON-LD dos sites (schema.org): LocalBusiness, para o Google
     jsonLd: { tipo: 'ProfessionalService' },
     // A frase do topo do site: "Psicologia clínica para adultos, em Braga e online."
@@ -86,6 +87,7 @@ export const PROFISSOES = {
     duracao: '45',
     servico: 'Consulta de nutrição',
     sessoes: 'Consultas',
+    sessao: 'consulta',
     jsonLd: { tipo: 'MedicalBusiness', especialidade: 'DietNutrition' },
     especialidade: () => 'Nutrição',
     cedula: {
@@ -130,6 +132,7 @@ export const PROFISSOES = {
     duracao: '45',
     servico: 'Sessão de fisioterapia',
     sessoes: 'Sessões',
+    sessao: 'sessão',
     jsonLd: { tipo: 'Physiotherapy' },
     especialidade: () => 'Fisioterapia',
     cedula: {
@@ -172,6 +175,7 @@ export const PROFISSOES = {
     duracao: '45',
     servico: 'Sessão de terapia da fala',
     sessoes: 'Sessões',
+    sessao: 'sessão',
     jsonLd: { tipo: 'MedicalBusiness', especialidade: 'SpeechPathology' },
     especialidade: () => 'Terapia da fala',
     cedula: {

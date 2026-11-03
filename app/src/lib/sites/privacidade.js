@@ -1,6 +1,6 @@
 // O aviso de privacidade do site de cada cliente, no novo desenho: o mesmo texto do desenho antigo
 // (modelos/site/privacidade.html), mas com a voz certa numa clínica também nos títulos (o antigo trocava frases soltas).
-import { dataPorExtenso } from '../modelo';
+import { conservacaoDoSite, dataPorExtenso } from '../modelo';
 import { html, cru } from './html.js';
 
 export function avisoDePrivacidade(ctx) {
@@ -10,7 +10,7 @@ export function avisoDePrivacidade(ctx) {
   const responsavel = clinica
     ? html`${dados.entidade || dados.nome}${dados.nif ? `, NIF ${dados.nif}` : ''}. ${contacto}`
     : html`${dados.nome}, ${dados.titulo}, com cédula profissional n.º ${dados.cedula} (${profissao.ordem}). ${contacto}`;
-  const conservacao = profissao.conservacao ?? 'pelo prazo exigido pela lei e pelas regras da profissão';
+  const conservacao = conservacaoDoSite(dados);
   return html`<section class="seccao seccao--legal" aria-labelledby="t-privacidade"><div class="contentor estreito legal">
     <h1 id="t-privacidade">Aviso de privacidade</h1>
     <p class="legal__data">Última atualização: ${dataPorExtenso(ctx.cliente.atualizadoEm ?? new Date().toISOString())}</p>

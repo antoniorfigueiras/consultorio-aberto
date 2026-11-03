@@ -8,7 +8,7 @@ textos legais finais (T6, até 25 de março).
 
 | | Nutrição | Fisioterapia | Terapia da fala |
 |---|---|---|---|
-| Regulador | Ordem dos Nutricionistas (Lei 51/2010) | Ordem dos Fisioterapeutas (Lei 122/2019) | Sem Ordem: cédula da ACSS (DL 320/99 e DL 564/99) |
+| Regulador | Ordem dos Nutricionistas (Lei 51/2010) | Ordem dos Fisioterapeutas (Lei 122/2019) | Sem Ordem: cédula da ACSS (DL 320/99) |
 | Cédula | 4 algarismos e "N" (nutricionistas, por exemplo 1092N) ou "D" (dietistas, por exemplo 0383D); registo público online | Número; registo público online | "C-" e 9 algarismos (por exemplo C-046349170), visto em perfis de hospitais; sem pesquisa online |
 | Especialidades | 3, atribuídas pela Ordem | Criadas em 2025, ainda sem ninguém com o título | Não há |
 | Regras da publicidade | Regulamento 587/2016 e guia GO 05/2020 | Regulamento 457/2023 | Código da APTF, só para os sócios |
@@ -126,7 +126,7 @@ Os psicólogos são cerca de 26.000. Com as outras três (cerca de 20 a 23 mil),
 
 ## Terapeutas da fala
 
-- **Regulador:** não há Ordem. O Estado regula a profissão através da ACSS, pelo Decreto-Lei 320/99 (as profissões de diagnóstico e terapêutica) e pelo Decreto-Lei 564/99.
+- **Regulador:** não há Ordem. O Estado regula a profissão através da ACSS, pelo Decreto-Lei 320/99 (as profissões de diagnóstico e terapêutica). O Decreto-Lei 564/99 era o da carreira no setor público e foi revogado pelo Decreto-Lei 111/2017 (artigo 22.º): não se cita.
   - A APTF e a SPTF juntaram-se numa comissão pró-Ordem e estão a preparar uma iniciativa legislativa de cidadãos, ainda sem projeto entregue ([APTF](https://www.aptf.org/ordemtf)).
 - **Cédula:** é emitida pela ACSS, e sem ela não se pode exercer ([ACSS, perguntas frequentes](https://www.acss.min-saude.pt/2020/02/14/perguntas-frequentes-profissoes-diagnostico-e-terapeutica/)).
   - A ACSS fala num registo público ([ACSS](https://www.acss.min-saude.pt/2016/09/20/cedulas-profissionais-2/)), mas não encontrei pesquisa online.
@@ -146,7 +146,7 @@ Os psicólogos são cerca de 26.000. Com as outras três (cerca de 20 a 23 mil),
 
 **No produto:**
 - "Cédula profissional n.º …, emitida pela ACSS", nunca "membro da Ordem";
-- na linha das regras da profissão, o DL 320/99 e o DL 564/99 e, para os sócios, o código da APTF;
+- na linha das regras da profissão, o DL 320/99 e, para os sócios, o código da APTF;
 - os textos no tom sóbrio, sem elogios à competência (o site informa, não "vende"), sem "especialista" e sem garantir resultados;
 - a licença de funcionamento no rodapé legal;
 - a cédula aceita "C-" e 9 algarismos, também sem o hífen ou sem o C.
@@ -177,7 +177,36 @@ Os psicólogos são cerca de 26.000. Com as outras três (cerca de 20 a 23 mil),
   - **fisioterapeutas:** o código manda "reter e eliminar os registos do utente respeitando a legislação em vigor", sem prazo (Regulamento 457/2023, artigo 10.º, n.º 4, alínea a));
   - **terapeutas da fala:** o código da APTF não fala nisso.
 - **A lei portuguesa é dispersa:** não há um prazo geral, e a Portaria 247/2000 só se aplica aos hospitais e serviços do Ministério da Saúde ([estudo de 2016](https://www.cadernos.prodisa.fiocruz.br/index.php/cadernos/article/download/317/404)).
-- **A recomendação** (é prática, não lei): **pelo menos 5 anos depois do último contacto**, como nos psicólogos (onde é regra da Ordem). Nos textos destas três, escreve-se "pelo menos 5 anos", sem dizer que é um mínimo da lei. O prazo civil comum de 20 anos (artigo 309.º do Código Civil) pode justificar guardar mais tempo (**a confirmar** na T6).
+- **O que se escreve (desde a T6):** **5 anos depois do fim do acompanhamento**, um prazo certo, como nos psicólogos (onde é regra da Ordem), sem dizer que é um mínimo da lei. Os códigos pedem que o paciente saiba o prazo (nutrição, artigo 7.º, n.º 3; fisioterapia, estatuto, artigo 109.º, n.º 3), por isso não se escreve "pelo menos".
+- **Pode-se guardar até 20 anos:** a Lei 58/2019, artigo 21.º, n.º 3, deixa conservar os dados enquanto não prescrever o que se pode reclamar, e a prescrição comum é de 20 anos (artigo 309.º do Código Civil). Permite, não obriga. O registo de tratamentos explica-o ao profissional.
+
+## Os documentos para os pacientes (T6)
+
+O consentimento, o contrato, o aviso de privacidade e o registo de tratamentos de cada profissão (`app/modelos/site/profissoes.json`, em `documentos`). Os de psicologia ficaram iguais (revistos, `06-revisao-juridica.md`); os das outras três mostram "Modelo por rever" até serem revistos (`app/modelos/imprimir/config.json`).
+
+**A lei geral, para as três:**
+- **O consentimento:** livre e esclarecido, e pode ser retirado a qualquer momento (Lei 15/2014, artigo 3.º); só vale a partir dos 16 anos, com discernimento (Código Penal, artigo 38.º, n.º 3). Os artigos 156.º e 157.º do Código Penal aplicam-se a "outra pessoa legalmente autorizada" (artigo 150.º), não só aos médicos ([Código Penal](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=109&tabela=leis)).
+- **O sigilo:** só cede perante a lei ou uma decisão judicial (Lei 15/2014, artigo 6.º, n.º 2) e obriga todos os profissionais de saúde (Lei 58/2019, artigo 29.º, n.º 4). Perante perigo para uma criança, comunicar é obrigatório para qualquer pessoa (Lei 147/99, artigo 66.º, n.º 2).
+- **O processo:** a informação de saúde é da pessoa, que a pode ver toda ou mandar comunicar a quem indicar (Lei 12/2005, artigo 3.º) ([Lei 15/2014](https://pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2292&tabela=leis), [Lei 12/2005](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1660&tabela=leis), [Lei 58/2019](https://pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3118&tabela=leis)).
+- **Não se escreve:** a "defesa num processo" como exceção ao sigilo (nenhum dos códigos a prevê); a pessoa que acompanha como um direito (Lei 15/2014, artigo 12.º, só no SNS); os 5 anos como um mínimo da lei.
+
+**Nutricionistas** (Regulamento 587/2016, em vigor; [Ordem](https://www.ordemdosnutricionistas.pt/ver.php?cod=0A0O)):
+- informação para o cliente poder consentir ou recusar (artigo 4.º, alínea e)) e os honorários antes de começar (artigo 10.º);
+- o sigilo cobre a própria relação (artigo 7.º, n.º 1) e cede perante perigo ou maus-tratos (artigo 7.º, n.º 6);
+- registos só com o necessário (artigo 7.º, n.º 2), acesso do cliente (n.º 5) e destruição confidencial (n.º 4);
+- online, o diagnóstico nutricional é presencial (guia GO 05/2020);
+- nada sobre o consentimento escrito, os menores, as gravações ou o fim do acompanhamento: o documento não os atribui ao código.
+
+**Fisioterapeutas** (Regulamento 457/2023 e estatuto, artigo 109.º; [código](https://ordemdosfisioterapeutas.pt/wp-content/uploads/2023/05/codigo-dre.pdf)):
+- o consentimento (artigo 11.º): sobre a avaliação, o plano, as opções, os riscos, os benefícios e os custos; escrito na maior parte dos casos; para cada intervenção nova; outras pessoas (estudantes, acompanhantes) só com o acordo do utente;
+- o processo (artigo 10.º): é do utente, sem as "anotações subjetivas"; envio a outro profissional com autorização escrita; apagar só a pedido escrito, que pode ser recusado (n.º 8);
+- o sigilo (artigo 12.º e estatuto, artigo 109.º, n.º 6): perante perigo ou maus-tratos, e o que a lei exige;
+- fotografias e vídeos com consentimento específico (artigo 10.º, n.º 4, alínea b));
+- online, a telessaúde é possível (Regulamento 490/2023, artigo 6.º, n.º 6), avisando dos riscos para a privacidade;
+- o preçário à vista (artigo 21.º).
+- **A confirmar** (só vistos em excertos): os artigos 2.º, 18.º e 21.º e o número do artigo da recusa fundamentada.
+
+**Terapeutas da fala:** só a lei geral. Não se leu o texto completo do DL 320/99 nem o código da APTF (o PDF não se abre): o documento não lhes atribui nada.
 
 ## Perguntas para fazer (opcional)
 

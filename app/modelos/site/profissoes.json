@@ -35,7 +35,22 @@
         "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
         "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de psicologia, pode usá-la para pedir o reembolso."
       }
-    ]
+    ],
+    "documentos": {
+      "acompanhamento": "acompanhamento psicológico",
+      "cuidados": "cuidados de saúde psicológica",
+      "comoHtml": "<p>O acompanhamento psicológico é feito em consultas de {{duracao}}. Nas primeiras consultas, conversamos sobre o motivo da consulta, faço uma avaliação inicial e definimos juntos os objetivos e a forma de trabalhar. Se for útil aplicar testes ou questionários, explico antes para que servem. A frequência e a duração do acompanhamento dependem dos objetivos e são revistas ao longo do processo.</p>\n  <p>O acompanhamento pode ajudar a compreender melhor as dificuldades e a lidar com elas. Falar de assuntos difíceis pode, por vezes, ser desconfortável: faz parte do processo, e falamos sobre isso quando acontecer. Não é possível garantir resultados, mas avaliamos juntos, regularmente, se o acompanhamento está a ajudar.</p>",
+      "sigiloHtml": "<p>O sigilo tem limites, previstos na lei e no Código Deontológico da Ordem dos Psicólogos Portugueses. Posso ter de partilhar informação:</p>\n  <ul>\n    <li>perante um perigo grave para a sua vida ou integridade, física ou psíquica, ou para as de outra pessoa;</li>\n    <li>perante a suspeita de maus-tratos a uma criança ou a um jovem, ou a um adulto particularmente vulnerável;</li>\n    <li>quando um tribunal o exigir;</li>\n    <li>na minha defesa, num processo judicial ou disciplinar.</li>\n  </ul>\n  <p>Nestes casos, partilho só a informação estritamente necessária, apenas com quem a deve receber, e, sempre que possível, falo consigo antes.</p>\n  <p>Posso discutir o meu trabalho em supervisão ou com outros psicólogos, sempre sem dados que permitam a sua identificação. Não uso informação sobre si das redes sociais ou de outras fontes públicas sem lhe dizer de onde vem.</p>",
+      "registosHtml": "<p>Guardo um processo com os registos do acompanhamento (a informação necessária sobre a situação, as avaliações e o resumo das consultas), em lugar seguro e só acessível a mim, durante 5 anos depois do fim do acompanhamento, o prazo mínimo do Código Deontológico.</p>\n  <p>O processo é seu: pode consultá-lo a qualquer momento, com as explicações de que precisar, e pedir que seja enviado a outro psicólogo. Se quiser que seja apagado antes do fim do prazo, falamos sobre o que isso implica e o pedido fica num consentimento escrito.</p>",
+      "gravacoesTexto": "As consultas não são gravadas, nem por mim nem por si. Uma gravação, de som ou de imagem, só se faz com o seu consentimento escrito, num documento à parte que diz para que serve e o que lhe acontece depois.",
+      "onlineHtml": "<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada e seguem as mesmas regras das presenciais. Têm, no entanto, limites: a ligação pode falhar, perde-se parte do que se vê numa conversa ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone.</p>\n  <p>Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade, sem outras pessoas a ouvir. No início de cada consulta, posso perguntar-lhe onde está, para poder pedir ajuda se for preciso. Se em algum momento for necessário, combinamos uma consulta presencial.</p>",
+      "urgenciasTexto": "Em situação de crise ou de urgência, ligue 112. O SNS 24 (808 24 24 24) tem aconselhamento psicológico a qualquer hora.",
+      "notaMenores": "No caso de menores de idade, o consentimento é dado por quem exerce as responsabilidades parentais (em regra, os dois pais, mesmo que estejam separados). A criança ou o jovem participa na decisão, conforme a sua maturidade, e, a partir dos 16 anos, dá também o seu consentimento e assina. Segue o Código Deontológico da Ordem dos Psicólogos Portugueses (Regulamento n.º 898/2024).",
+      "dadosDeSaude": "o que partilha nas consultas e as notas que tomo no seu processo",
+      "conservacaoAviso": "Guardo o processo durante 5 anos depois do fim do acompanhamento, o mínimo que o Código Deontológico da Ordem dos Psicólogos Portugueses pede, e depois destruo-o de forma segura.",
+      "conservacaoRegisto": "5 anos depois do fim do acompanhamento, o mínimo do Código Deontológico da Ordem dos Psicólogos Portugueses (ponto 5.5). Depois, destruição segura.",
+      "precarioTexto": ""
+    }
   },
   "nutricao": {
     "nome": "Nutrição",
@@ -43,7 +58,7 @@
     "regulador": "ordem",
     "estatuto": "Estatuto da Ordem (Lei n.º 51/2010, na versão atual)",
     "codigo": "https://www.ordemdosnutricionistas.pt/ver.php?cod=0A0O",
-    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
+    "conservacao": "durante 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Nutricionista",
     "cor": "#4C7D09",
     "corClara": "#E3F3D8",
@@ -73,7 +88,22 @@
         "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
         "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de nutrição, pode usá-la para pedir o reembolso."
       }
-    ]
+    ],
+    "documentos": {
+      "acompanhamento": "acompanhamento nutricional",
+      "cuidados": "cuidados de nutrição",
+      "comoHtml": "<p>O acompanhamento nutricional é feito em consultas de {{duracao}}. Na primeira, conversamos sobre a sua saúde, os seus hábitos e o que quer mudar, e faço a avaliação do estado nutricional, que pode incluir medições como o peso, a altura, os perímetros e a composição corporal. Antes de cada medição, explico como é feita, e pode recusar qualquer uma. A partir daí, definimos juntos os objetivos e o plano alimentar, que revemos nas consultas seguintes.</p>\n  <p>O plano é feito para si, à medida da sua rotina, dos seus gostos e da sua saúde. Mudar hábitos leva tempo e nem sempre é fácil: falamos sobre isso quando acontecer. Não é possível garantir resultados, mas avaliamos juntos, regularmente, se o acompanhamento está a ajudar. Se tiver uma doença, tomar medicação ou estiver grávida, diga-me: com o seu consentimento, posso falar com o seu médico.</p>",
+      "sigiloHtml": "<p>O sigilo tem limites, previstos na lei e no Código Deontológico da Ordem dos Nutricionistas. Posso ter de partilhar informação:</p>\n  <ul>\n    <li>perante um perigo grave para a sua vida ou integridade, ou para as de outra pessoa;</li>\n    <li>perante a suspeita de maus-tratos a uma criança ou a um jovem, ou a um adulto particularmente vulnerável;</li>\n    <li>quando a lei ou um tribunal o exigir.</li>\n  </ul>\n  <p>Nestes casos, partilho só a informação estritamente necessária, apenas com quem a deve receber, e, sempre que possível, falo consigo antes.</p>\n  <p>Posso discutir o meu trabalho com outros nutricionistas, sempre sem dados que permitam a sua identificação.</p>",
+      "registosHtml": "<p>Guardo um processo com os registos do acompanhamento (só a informação necessária: a sua saúde e os seus hábitos, as avaliações, os planos alimentares e o resumo das consultas), em lugar seguro e só acessível a mim, durante 5 anos depois do fim do acompanhamento. Depois, destruo-o de forma segura.</p>\n  <p>A informação do processo é sua: pode consultá-la a qualquer momento, com as explicações de que precisar, e pedir que seja enviada a quem indicar.</p>",
+      "gravacoesTexto": "As consultas não são gravadas, nem por mim nem por si. Uma gravação ou uma fotografia só se faz com o seu consentimento escrito, num documento à parte que diz para que serve e o que lhe acontece depois.",
+      "onlineHtml": "<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada e seguem as mesmas regras das presenciais. Servem sobretudo para o acompanhamento: a primeira avaliação, em que se faz o diagnóstico nutricional, é presencial, como recomenda a Ordem dos Nutricionistas. Nas consultas online, as medições são as que fizer em casa, com a minha orientação.</p>\n  <p>A ligação pode falhar e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone. Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade. Pode sempre pedir uma consulta presencial.</p>",
+      "precarioTexto": "",
+      "urgenciasTexto": "Em caso de urgência, ligue 112. O SNS 24 (808 24 24 24) dá aconselhamento de saúde a qualquer hora.",
+      "notaMenores": "No caso de menores de idade, o consentimento é dado por quem exerce as responsabilidades parentais. A criança ou o jovem participa na decisão, conforme a sua maturidade, e, a partir dos 16 anos, dá também o seu consentimento e assina (artigo 38.º do Código Penal). Este documento segue o Código Deontológico da Ordem dos Nutricionistas (Regulamento n.º 587/2016) e a lei geral.",
+      "dadosDeSaude": "o que partilha nas consultas, as avaliações e as notas que tomo no seu processo",
+      "conservacaoAviso": "Guardo o processo durante 5 anos depois do fim do acompanhamento e depois destruo-o de forma segura.",
+      "conservacaoRegisto": "5 anos depois do fim do acompanhamento. O Código Deontológico da Ordem dos Nutricionistas não fixa um prazo, mas pede que o cliente o conheça (artigo 7.º, n.º 3). A lei permite guardar até 20 anos, o prazo de prescrição, para defesa numa reclamação (artigo 21.º, n.º 3, da Lei n.º 58/2019): se o fizer, mude o prazo aqui e no aviso de privacidade. Depois, destruição segura."
+    }
   },
   "fisioterapia": {
     "nome": "Fisioterapia",
@@ -81,7 +111,7 @@
     "regulador": "ordem",
     "estatuto": "Estatuto da Ordem (Lei n.º 122/2019, na versão atual)",
     "codigo": "https://ordemdosfisioterapeutas.pt/wp-content/uploads/2023/05/codigo-dre.pdf",
-    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
+    "conservacao": "durante 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Fisioterapeuta",
     "cor": "#2C6E9E",
     "corClara": "#E0ECF5",
@@ -111,7 +141,22 @@
         "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
         "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir fisioterapia, pode usá-la para pedir o reembolso."
       }
-    ]
+    ],
+    "documentos": {
+      "acompanhamento": "acompanhamento de fisioterapia",
+      "cuidados": "cuidados de fisioterapia",
+      "comoHtml": "<p>A fisioterapia é feita em sessões de {{duracao}}. Na primeira, faço a avaliação: conversamos sobre o que sente, desde quando e o que já fez, e faço alguns testes ao movimento e à força. No fim, explico o que encontrei, as opções, os benefícios e os riscos, e combinamos os objetivos e o plano, com a frequência das sessões. Se o plano mudar, falamos antes, e uma intervenção nova precisa do seu acordo.</p>\n  <p>A avaliação e o tratamento podem incluir contacto físico, exercícios e técnicas manuais. Antes de cada técnica, explico o que vou fazer e porquê, e pode pedir para parar a qualquer momento. Pode ser preciso descobrir a zona a tratar: traga roupa confortável e, se preferir, venha acompanhado. Outras pessoas, como estudantes, só assistem com o seu acordo. Depois de algumas sessões, pode sentir um desconforto passageiro: diga-me sempre como se sentiu. Não é possível garantir resultados, mas avaliamos juntos, regularmente, se o tratamento está a ajudar.</p>",
+      "sigiloHtml": "<p>O sigilo tem limites, previstos na lei e no Estatuto e no Código Deontológico da Ordem dos Fisioterapeutas. Posso ter de partilhar informação:</p>\n  <ul>\n    <li>perante um perigo grave para a sua vida ou integridade, ou para as de outra pessoa;</li>\n    <li>perante a suspeita de maus-tratos a uma criança ou a um jovem, ou a um adulto particularmente vulnerável;</li>\n    <li>quando a lei ou um tribunal o exigir.</li>\n  </ul>\n  <p>Nestes casos, partilho só a informação estritamente necessária, apenas com quem a deve receber, e, sempre que possível, falo consigo antes.</p>\n  <p>Posso discutir o meu trabalho com outros fisioterapeutas, sempre sem dados que permitam a sua identificação.</p>",
+      "registosHtml": "<p>Guardo um processo com os registos do acompanhamento (a informação sobre a sua situação, os exames e relatórios que trouxer, as avaliações, o plano e o resumo das sessões), em lugar seguro e só acessível a mim, durante 5 anos depois do fim do acompanhamento. Depois, destruo-o de forma segura.</p>\n  <p>A informação do processo é sua: pode consultá-la a qualquer momento, com as explicações de que precisar (à exceção das minhas anotações pessoais de trabalho), e pedir um relatório. Só a envio a outro profissional com a sua autorização escrita. Se quiser que seja apagada antes do fim do prazo, o pedido é feito por escrito, e explico-lhe antes o que isso implica.</p>",
+      "gravacoesTexto": "As sessões não são gravadas, nem por mim nem por si. Uma fotografia ou um vídeo, por exemplo para avaliar o movimento, só se faz com o seu consentimento escrito, num documento à parte que diz para que serve e o que lhe acontece depois.",
+      "onlineHtml": "<h2>Sessões online</h2>\n  <p>Algumas sessões podem ser feitas por videochamada, por exemplo para acompanhar os exercícios que faz em casa. Seguem as mesmas regras das presenciais, mas têm limites: não há técnicas manuais, perde-se parte da avaliação, a ligação pode falhar e nenhum meio digital é totalmente seguro.</p>\n  <p>Para sua segurança, faça os exercícios num espaço livre, e pare se sentir dor ou tonturas. Se a ligação cair, tentamos outra vez ou continuamos por telefone. Se em algum momento for necessário, combinamos uma sessão presencial.</p>",
+      "precarioTexto": " O preçário está à vista no consultório.",
+      "urgenciasTexto": "Em caso de urgência, ligue 112. O SNS 24 (808 24 24 24) dá aconselhamento de saúde a qualquer hora.",
+      "notaMenores": "No caso de menores de idade, o consentimento é dado por quem exerce as responsabilidades parentais. A criança ou o jovem participa na decisão, conforme a sua maturidade, e, a partir dos 16 anos, dá também o seu consentimento e assina (artigo 38.º do Código Penal). Este documento segue o Código Deontológico da Ordem dos Fisioterapeutas (Regulamento n.º 457/2023) e a lei geral.",
+      "dadosDeSaude": "o que partilha nas sessões, os exames e as avaliações, e as notas que tomo no seu processo",
+      "conservacaoAviso": "Guardo o processo durante 5 anos depois do fim do acompanhamento e depois destruo-o de forma segura.",
+      "conservacaoRegisto": "5 anos depois do fim do acompanhamento. O Código Deontológico da Ordem dos Fisioterapeutas manda seguir a lei, que não fixa um prazo (artigo 10.º, n.º 4), e o estatuto pede que o utente o conheça (artigo 109.º, n.º 3). A lei permite guardar até 20 anos, o prazo de prescrição, para defesa numa reclamação (artigo 21.º, n.º 3, da Lei n.º 58/2019): se o fizer, mude o prazo aqui e no aviso de privacidade. Depois, destruição segura."
+    }
   },
   "terapia-da-fala": {
     "nome": "Terapia da fala",
@@ -119,7 +164,7 @@
     "regulador": "acss",
     "codigo": "https://www.dges.gov.pt/pt/content/decreto-lei-no-32099-de-11-de-agosto-tecnologias-da-saude",
     "codigoNome": "Decreto-Lei n.º 320/99, de 11 de agosto (as profissões de diagnóstico e terapêutica)",
-    "conservacao": "durante pelo menos 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
+    "conservacao": "durante 5 anos depois do fim do acompanhamento, e depois destruídos de forma segura",
     "categoriaGoogle": "Terapeuta da fala",
     "cor": "#B2456E",
     "corClara": "#F5E3EA",
@@ -149,6 +194,21 @@
         "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",
         "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir terapia da fala, pode usá-la para pedir o reembolso."
       }
-    ]
+    ],
+    "documentos": {
+      "acompanhamento": "acompanhamento de terapia da fala",
+      "cuidados": "cuidados de terapia da fala",
+      "comoHtml": "<p>A terapia da fala é feita em sessões de {{duracao}}. Nas primeiras, faço a avaliação: conversamos sobre as dificuldades e observo a comunicação, a linguagem, a fala, a voz ou a deglutição, conforme o caso, por vezes com provas próprias. No fim, explico o que vi e combinamos os objetivos e o plano, que revemos ao longo do acompanhamento.</p>\n  <p>Com crianças, a família faz parte do trabalho: combinamos como pode ajudar em casa e, com o seu consentimento, posso falar com a escola, com o médico ou com outros terapeutas. Não é possível garantir resultados, mas avaliamos juntos, regularmente, se o acompanhamento está a ajudar.</p>",
+      "sigiloHtml": "<p>O sigilo tem limites, previstos na lei. Posso ter de partilhar informação:</p>\n  <ul>\n    <li>perante um perigo grave para a sua vida ou integridade, ou para as de outra pessoa;</li>\n    <li>perante a suspeita de maus-tratos a uma criança ou a um jovem, ou a um adulto particularmente vulnerável;</li>\n    <li>quando a lei ou um tribunal o exigir.</li>\n  </ul>\n  <p>Nestes casos, partilho só a informação estritamente necessária, apenas com quem a deve receber, e, sempre que possível, falo consigo antes.</p>\n  <p>Posso discutir o meu trabalho com outros terapeutas da fala, sempre sem dados que permitam a sua identificação.</p>",
+      "registosHtml": "<p>Guardo um processo com os registos do acompanhamento (a informação sobre as dificuldades, os relatórios que trouxer, as avaliações, o plano e o resumo das sessões), em lugar seguro e só acessível a mim, durante 5 anos depois do fim do acompanhamento. Depois, destruo-o de forma segura.</p>\n  <p>A informação do processo é sua: pode consultá-la a qualquer momento, com as explicações de que precisar, e pedir que seja enviada a quem indicar.</p>",
+      "gravacoesTexto": "As sessões não são gravadas, nem por mim nem por si. Uma gravação de som ou de vídeo, por exemplo da fala, para comparar a evolução, só se faz com o seu consentimento escrito, num documento à parte que diz para que serve e o que lhe acontece depois.",
+      "onlineHtml": "<h2>Sessões online</h2>\n  <p>As sessões online são feitas por videochamada e seguem as mesmas regras das presenciais. Têm, no entanto, limites: a ligação pode falhar, perde-se parte do que se vê e se ouve numa sessão ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone.</p>\n  <p>Escolha um sítio calmo, com pouco ruído. Com crianças, um adulto acompanha a sessão. Se em algum momento for necessário, combinamos uma sessão presencial.</p>",
+      "precarioTexto": "",
+      "urgenciasTexto": "Em caso de urgência, ligue 112. O SNS 24 (808 24 24 24) dá aconselhamento de saúde a qualquer hora.",
+      "notaMenores": "No caso de menores de idade, o consentimento é dado por quem exerce as responsabilidades parentais. A criança ou o jovem participa na decisão, conforme a sua maturidade, e, a partir dos 16 anos, dá também o seu consentimento e assina (artigo 38.º do Código Penal). A terapia da fala não tem Ordem nem código na lei: este documento segue a lei geral.",
+      "dadosDeSaude": "o que partilha nas sessões, os relatórios e as avaliações, e as notas que tomo no seu processo",
+      "conservacaoAviso": "Guardo o processo durante 5 anos depois do fim do acompanhamento e depois destruo-o de forma segura.",
+      "conservacaoRegisto": "5 anos depois do fim do acompanhamento. A lei não fixa um prazo para a terapia da fala. A lei permite guardar até 20 anos, o prazo de prescrição, para defesa numa reclamação (artigo 21.º, n.º 3, da Lei n.º 58/2019): se o fizer, mude o prazo aqui e no aviso de privacidade. Depois, destruição segura."
+    }
   }
 }

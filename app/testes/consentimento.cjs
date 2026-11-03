@@ -62,7 +62,7 @@ executar(async () => {
     // ---------- Os erros ----------
     r = await pedirDocumento({ ...DADOS, cedula: '', peca: 'consentimento' });
     verificar('sem a cédula, volta ao formulário', r.status === 303 && r.headers.get('location') === '/consentimento-informado?erro=cedula#formulario', r.headers.get('location'));
-    verificar('a dizer o que falta', (await texto('/consentimento-informado?erro=cedula')).includes('Escreve o número da tua cédula profissional, só com algarismos'));
+    verificar('a dizer o que falta', (await texto('/consentimento-informado?erro=cedula')).includes('Escreve o número da tua cédula profissional, como está no cartão da Ordem ou da ACSS'));
     r = await pedirDocumento({ ...DADOS, cedula: 'OPP 12A', peca: 'consentimento' });
     verificar('uma cédula que não é da Ordem (letras) também volta', r.headers.get('location')?.includes('erro=cedula'));
     r = await pedirDocumento({ ...DADOS, cedula: '1234567', peca: 'consentimento' });

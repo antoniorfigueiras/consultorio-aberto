@@ -2,20 +2,21 @@ import { RESPOSTAS_INICIAIS, dadosDoAssistente, erroDoPasso } from './assistente
 import { paginaParaImprimir } from './imprimir';
 import { juntarTelefone } from './telefone';
 
-// A ferramenta grátis do consentimento informado (/consentimento-informado), para atrair psicólogos, como a calculadora:
+// A ferramenta grátis do consentimento informado (/consentimento-informado), para atrair profissionais, como a calculadora:
 // o consentimento informado e o contrato terapêutico que os clientes têm na app, preenchidos com o que se escreve no
-// formulário. Não guarda nada: o documento monta-se no momento e vai direto para o browser.
+// formulário, com os textos da profissão escolhida. Não guarda nada: o documento monta-se no momento e vai direto para o browser.
 export const DOCUMENTOS_GRATIS = { consentimento: 'Consentimento informado', contrato: 'Contrato terapêutico' };
 
 // Os passos do assistente com os dados destes documentos: as regras são as mesmas
-const PASSOS = ['nome', 'titulo', 'cedula', 'onde', 'consulta', 'contactos'];
-const CAMPOS = ['nome', 'titulo', 'cedula', 'onde', 'cidade', 'morada', 'duracao', 'preco', 'telefone', 'email'];
+const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'consulta', 'contactos'];
+const CAMPOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'cidade', 'morada', 'duracao', 'preco', 'telefone', 'email'];
 
 // O que dizer quando falta um passo (o formulário volta com ?erro=<passo>)
 export const ERROS_DO_FORMULARIO = {
+  profissao: 'Escolhe a tua profissão.',
   nome: 'Escreve o teu nome.',
-  titulo: 'Escreve como te apresentas, por exemplo Psicóloga clínica.',
-  cedula: 'Escreve o número da tua cédula profissional, só com algarismos (até 6), por exemplo 12345.',
+  titulo: 'Escreve como te apresentas, por exemplo Psicóloga clínica ou Nutricionista. Na fisioterapia, o título diz sempre «Fisioterapeuta».',
+  cedula: 'Escreve o número da tua cédula profissional, como está no cartão da Ordem ou da ACSS: por exemplo, 12345 na psicologia ou 1234N na nutrição.',
   onde: 'Escolhe onde dás consultas e, se tiveres consultório, escreve a cidade.',
   consulta: 'Escreve a duração da consulta em minutos e o preço em euros, só com algarismos (por exemplo, 55 ou 47,50).',
   contactos: 'Escreve um telefone completo (em Portugal, 9 algarismos, a começar por 2, 3 ou 9) e um email válido.',

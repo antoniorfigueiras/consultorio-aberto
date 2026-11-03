@@ -1,3 +1,8 @@
 {
-  "documentosRevistos": ["consentimento", "contrato"]
+  "documentosRevistos": {
+    "psicologia": [
+      "consentimento",
+      "contrato"
+    ]
+  }
 }

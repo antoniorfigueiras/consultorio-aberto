@@ -76,6 +76,18 @@ export function nomesDaEquipa(dados) {
   return chaves.length === 1 ? daProfissao(chaves[0]).profissional : { masculino: 'profissional', plural: 'profissionais' };
 }
 
+// Quanto tempo se guardam os registos das consultas, no aviso de privacidade do site: o prazo da profissão ou, numa
+// clínica com profissões de prazos diferentes, o de cada uma ("na psicologia, durante 5 anos ...; na nutrição, ...")
+export function conservacaoDoSite(dados) {
+  const porTexto = new Map();
+  for (const chave of profissoesDoSite(dados)) {
+    const texto = profissoes()[chave].conservacao ?? 'pelo prazo exigido pela lei e pelas regras da profissão';
+    porTexto.set(texto, [...(porTexto.get(texto) ?? []), `na ${daProfissao(chave).nome.toLowerCase()}`]);
+  }
+  if (porTexto.size <= 1) return [...porTexto.keys()][0] ?? 'pelo prazo exigido pela lei e pelas regras da profissão';
+  return [...porTexto].map(([texto, onde]) => `${porExtenso(onde)}, ${texto}`).join('; ');
+}
+
 // Quem emite as cédulas da equipa de uma clínica, numa frase: "Na equipa, os psicólogos são membros da Ordem dos
 // Psicólogos Portugueses e os terapeutas da fala têm cédula profissional emitida pela ACSS (Portugal)."
 export function cedulasDaEquipa(dados) {
@@ -591,8 +603,8 @@ function valoresDoSite(cliente, ligacoes) {
     heroiFotoHtml,
     heroiGrelhaClasse,
     galeriaHtml,
-    // Quanto tempo ficam os registos das consultas: cada ordem tem a sua regra (o aviso de privacidade do site)
-    conservacaoRegistos: profissao.conservacao ?? 'pelo prazo exigido pela lei e pelas regras da profissão',
+    // Quanto tempo ficam os registos das consultas: cada profissão tem a sua regra (o aviso de privacidade do site)
+    conservacaoRegistos: conservacaoDoSite(dados),
     cor: aspeto.cor,
     corClara: aspeto.corClara,
     corTexto: aspeto.corTexto,

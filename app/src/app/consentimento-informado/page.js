@@ -1,21 +1,23 @@
 import { headers } from 'next/headers';
 import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
 import CampoTelefone from '@/componentes/CampoTelefone';
+import CamposDaProfissao from '@/componentes/CamposDaProfissao';
 import LembrarDados from '@/componentes/LembrarDados';
 import SugestoesDoCampo from '@/componentes/SugestoesDoCampo';
 import VerificarFormulario from '@/componentes/VerificarFormulario';
 import PreVisualizacaoDocumento from '@/componentes/PreVisualizacaoDocumento';
 import ScriptOrigem from '@/componentes/ScriptOrigem';
 import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
+import { PROFISSOES } from '@/lib/profissao';
 import { ERROS_DO_FORMULARIO } from '@/lib/consentimento';
 import { preLancamento } from '@/lib/lancamento';
-import { profissoes } from '@/lib/modelo';
+import { profissoesVisiveis } from '@/lib/modelo';
 import { origemPrincipal } from '@/lib/origens';
 
 export const metadata = {
-  title: 'Consentimento informado para psicólogos: modelo grátis · Consultório Aberto',
+  title: 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis · Consultório Aberto',
   description:
-    'Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de psicologia. Também o contrato terapêutico. Grátis e sem registo.',
+    'Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de psicologia, nutrição, fisioterapia ou terapia da fala. Também o contrato terapêutico. Grátis e sem registo.',
 };
 
 export const dynamic = 'force-dynamic';
@@ -34,7 +36,8 @@ const DOCUMENTOS = [
   },
 ];
 
-// O que o consentimento cobre, com os pontos do Código Deontológico de 2024 (pesquisa/06-revisao-juridica.md)
+// O que o consentimento cobre, com os pontos do Código Deontológico dos psicólogos de 2024 (pesquisa/06-revisao-juridica.md);
+// nas outras profissões, segue o código de cada uma (pesquisa/10-outras-profissoes.md)
 const COBRE = [
   ['Quem és e como te contactar'],
   ['Como funciona o acompanhamento, e o que esperar', '1.2'],
@@ -53,7 +56,7 @@ const Certo = () => (
   </svg>
 );
 
-// Ferramenta grátis para atrair psicólogos (lib/consentimento.js): escolhe-se o documento, escrevem-se os dados e o
+// Ferramenta grátis para atrair profissionais (lib/consentimento.js): escolhe-se o documento, escrevem-se os dados e o
 // documento abre num separador novo, para o formulário ficar preenchido. Funciona sem JavaScript; com ele, a folha ao
 // lado (no computador) preenche-se enquanto se escreve. No fim, leva à lista ou ao /comecar.
 export default async function ConsentimentoInformado({ searchParams }) {
@@ -70,12 +73,15 @@ export default async function ConsentimentoInformado({ searchParams }) {
       <main className="contentor">
         <div className="ferramenta">
           <div className="ferramenta__principal">
-            <h1 className="titulo-pagina">Consentimento informado para psicólogos</h1>
-            <p className="intro">O consentimento informado, ou o contrato terapêutico, com os teus dados e pronto a imprimir ou a guardar em PDF.</p>
+            <h1 className="titulo-pagina">Consentimento informado</h1>
+            <p className="intro">
+              O consentimento informado, ou o contrato terapêutico, com os teus dados e pronto a imprimir ou a guardar em PDF. Para psicólogos, nutricionistas,
+              fisioterapeutas e terapeutas da fala.
+            </p>
             <ul className="selos">
               <li>
                 <Certo />
-                Segue o Código Deontológico de 2024
+                Segue o código da tua profissão
               </li>
               <li>
                 <Certo />
@@ -131,20 +137,37 @@ export default async function ConsentimentoInformado({ searchParams }) {
                   <legend>Quem és</legend>
                   <div className="campos-documento">
                     <div className="campo">
+                      <label htmlFor="d-profissao">Profissão</label>
+                      <select id="d-profissao" name="profissao" defaultValue="psicologia">
+                        {Object.entries(profissoesVisiveis()).map(([valor, { nome }]) => (
+                          <option key={valor} value={valor}>
+                            {nome}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="campo">
                       <label htmlFor="d-nome">Nome</label>
                       <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required aria-describedby="d-nome-erro" />
                       <p className="campo__erro" id="d-nome-erro" aria-live="polite" hidden />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-titulo">Como te apresentas</label>
-                      <input id="d-titulo" name="titulo" type="text" maxLength={80} placeholder="Por exemplo, Psicóloga clínica" required aria-describedby="d-titulo-erro" />
+                      <input id="d-titulo" name="titulo" type="text" maxLength={80} placeholder={`Por exemplo, ${PROFISSOES.psicologia.exemploTitulo}`} required aria-describedby="d-titulo-erro" />
                       <p className="campo__erro" id="d-titulo-erro" aria-live="polite" hidden />
-                      <SugestoesDoCampo campo="d-titulo" opcoes={TITULOS} rotulo="Sugestões para como te apresentas" />
+                      <SugestoesDoCampo
+                        campo="d-titulo"
+                        opcoes={TITULOS}
+                        grupo="d-profissao"
+                        opcoesPorGrupo={Object.fromEntries(Object.entries(PROFISSOES).map(([chave, { titulos }]) => [chave, titulos]))}
+                        rotulo="Sugestões para como te apresentas"
+                      />
                     </div>
                     <div className="campo">
                       <label htmlFor="d-cedula">Cédula profissional n.º</label>
                       <input id="d-cedula" name="cedula" type="text" inputMode="numeric" maxLength={20} placeholder="Por exemplo, 12345" required aria-describedby="d-cedula-erro" />
                       <p className="campo__erro" id="d-cedula-erro" aria-live="polite" hidden />
+                      <CamposDaProfissao grupo="d-profissao" titulo="d-titulo" cedula="d-cedula" />
                     </div>
                   </div>
                 </fieldset>
@@ -240,13 +263,13 @@ export default async function ConsentimentoInformado({ searchParams }) {
                     <Certo />
                     <span>
                       {texto}
-                      {pontos && <span className="documento-cobre__pontos">Código Deontológico, {pontos}</span>}
+                      {pontos && <span className="documento-cobre__pontos">Código dos psicólogos, {pontos}</span>}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="campo__ajuda">
-                É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
+                Na nutrição, na fisioterapia e na terapia da fala, o documento segue o código de cada profissão. É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
                 <a href="/guias/consentimento-informado-o-que-deve-ter">o que deve ter um consentimento informado</a>.
               </p>
             </section>
@@ -270,7 +293,15 @@ export default async function ConsentimentoInformado({ searchParams }) {
           </div>
 
           <aside className="ferramenta__lado">
-            <PreVisualizacaoDocumento formulario="formulario" cor={profissoes().psicologia.corTexto} />
+            <PreVisualizacaoDocumento
+              formulario="formulario"
+              profissoes={Object.fromEntries(
+                Object.entries(profissoesVisiveis()).map(([chave, { ordem, regulador, corTexto, documentos }]) => [
+                  chave,
+                  { ordem, regulador, cor: corTexto, acompanhamento: documentos.acompanhamento, sessoes: PROFISSOES[chave].sessoes, exemploTitulo: PROFISSOES[chave].exemploTitulo },
+                ]),
+              )}
+            />
           </aside>
         </div>
       </main>

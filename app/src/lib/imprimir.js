@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { comPredefinicoes, dataPorExtenso, escapar, ler, preencher, profissoes } from './modelo';
+import { comMaiuscula, daProfissao } from './profissao';
 import { enderecoCompleto, enderecoCurto } from './rede';
 
 // Documentos, cartões e cartaz que o cliente imprime ou guarda em PDF (/meu/imprimir/[peca]). Os modelos estão em modelos/imprimir/.
@@ -51,7 +52,7 @@ export const pecaExiste = (peca) => Object.hasOwn(PECAS, peca);
 // Os documentos (não os cartões nem o cartaz) editam-se com a barra, e na app guardam-se (lib/documentos.js)
 export const pecaEditavel = (peca) => pecaExiste(peca) && PECAS[peca].tipo === 'documento';
 
-// Numa clínica, o psicólogo para quem são os documentos (por omissão, o primeiro da equipa); fora delas, ''
+// Numa clínica, o profissional para quem são os documentos (por omissão, o primeiro da equipa); fora delas, ''
 export function membroDosDocumentos(cliente, membro) {
   const equipa = cliente.dados.tipo === 'clinica' ? cliente.dados.equipa ?? [] : [];
   return equipa.some((pessoa) => pessoa.id === membro) ? String(membro) : equipa[0]?.id ?? '';
@@ -65,23 +66,38 @@ const CARTOES_POR_FOLHA = 10;
  * edicao: quem edita os documentos (app, gratis ou painel: INSTRUCOES_DOS_DOCUMENTOS); na app, as mudanças guardam-se.
  * guardado: o HTML da versão que o cliente guardou (lib/documentos.js), no lugar do modelo.
  */
-// membro: numa clínica, o id do psicólogo para quem são os documentos (por omissão, o primeiro da equipa)
+// membro: numa clínica, o id do profissional para quem são os documentos (por omissão, o primeiro da equipa)
 export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro = '', edicao = 'painel', guardado = null }) {
   const { titulo: tituloPeca, tipo, pagina = 'size: A4; margin: 0;' } = PECAS[peca];
   const daClinica = comPredefinicoes(cliente.dados);
   const clinica = daClinica.tipo === 'clinica';
   const equipa = clinica ? daClinica.equipa ?? [] : [];
   const escolhido = equipa.find((pessoa) => pessoa.id === membro) ?? equipa[0];
-  // Numa clínica, os documentos são do psicólogo escolhido (nome, título e cédula), com os contactos da clínica;
-  // os cartões e o cartaz são da clínica
-  const dados = clinica && tipo === 'documento' && escolhido ? { ...daClinica, nome: escolhido.nome, titulo: escolhido.titulo, cedula: escolhido.cedula } : daClinica;
+  // Numa clínica, os documentos são do profissional escolhido (nome, título, cédula e profissão), com os contactos da
+  // clínica; os cartões e o cartaz são da clínica
+  const dados =
+    clinica && tipo === 'documento' && escolhido
+      ? { ...daClinica, nome: escolhido.nome, titulo: escolhido.titulo, cedula: escolhido.cedula, profissao: escolhido.profissao || daClinica.profissao }
+      : daClinica;
   const profissao = profissoes()[dados.profissao] ?? profissoes().psicologia;
+  // "consulta" ou "sessão", "psicólogo" ou "fisioterapeuta", nos documentos
+  const { profissional, sessao, sessoes } = daProfissao(dados.profissao);
+  const consultas = sessoes.toLowerCase();
   const endereco = enderecoCompleto(cliente, origem);
   const online = dados.online !== 'nao';
 
   const valores = {
     ...dados,
     ordem: profissao.ordem,
+    // A identificação nos documentos: membro da Ordem ou, na terapia da fala, a cédula emitida pela ACSS
+    membroTexto:
+      profissao.regulador === 'acss'
+        ? `com a cédula profissional n.º ${dados.cedula}, emitida pela ${profissao.ordem}`
+        : `membro da ${profissao.ordem} com a cédula profissional n.º ${dados.cedula}`,
+    consulta: sessao,
+    consultas,
+    Consultas: sessoes,
+    outroProfissional: `outro ${profissional.masculino}`,
     cor: profissao.cor,
     corClara: profissao.corClara,
     corTexto: profissao.corTexto,
@@ -101,11 +117,14 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     hoje: dataPorExtenso(new Date().toISOString()),
     enderecoCurto: enderecoCurto(endereco),
     servicosTexto: online ? 'por exemplo, de email, de faturação e de videochamada' : 'por exemplo, de email e de faturação',
-    blocoOnline: online
-      ? `<h2>Consultas online</h2>\n  <p>As consultas online são feitas por videochamada e seguem as mesmas regras das presenciais. Têm, no entanto, limites: a ligação pode falhar, perde-se parte do que se vê numa conversa ao vivo e nenhum meio digital é totalmente seguro. Se a ligação cair, tentamos outra vez ou continuamos por telefone.</p>\n  <p>Para proteger a sua privacidade, deve estar num sítio onde possa falar à vontade, sem outras pessoas a ouvir. No início de cada consulta, posso perguntar-lhe onde está, para poder pedir ajuda se for preciso. Se em algum momento for necessário, combinamos uma consulta presencial.</p>`
-      : '',
     qrSvg: await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } }),
   };
+  // Os textos de cada profissão nos documentos (o acompanhamento, o sigilo, a conservação, os menores), em
+  // modelos/site/profissoes.json; podem usar os outros campos, como {{duracao}}
+  for (const [chave, texto] of Object.entries(profissao.documentos ?? {})) valores[chave] = preencher(texto, valores, `documentos.${chave} de ${dados.profissao}`);
+  valores.Acompanhamento = comMaiuscula(valores.acompanhamento ?? '');
+  // A secção das consultas online (o texto de cada profissão), só para quem as dá
+  valores.blocoOnline = online ? valores.onlineHtml ?? '' : '';
   const modelo = (ficheiro) => preencher(ler(`imprimir/${ficheiro}`), valores, `modelos/imprimir/${ficheiro}`);
 
   let corpo;
@@ -118,8 +137,9 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     corpo = guardado ?? modelo(`${peca}.html`);
   }
 
-  // documentosRevistos: true (todos) ou a lista dos documentos já revistos, que deixam de ter o aviso "Modelo por rever"
-  const revistos = JSON.parse(ler('imprimir/config.json')).documentosRevistos;
+  // documentosRevistos: para cada profissão, true (todos) ou a lista dos documentos já revistos, que deixam de ter o
+  // aviso "Modelo por rever"
+  const revistos = JSON.parse(ler('imprimir/config.json')).documentosRevistos?.[dados.profissao] ?? [];
   const revisto = revistos === true || (Array.isArray(revistos) && revistos.includes(peca));
   return preencher(
     ler('imprimir/pagina.html'),
@@ -139,7 +159,7 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
         (tipo === 'documento' && !revisto
           ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
           : '') +
-        // Numa clínica, escolhe-se para que psicólogo são os documentos
+        // Numa clínica, escolhe-se para que profissional são os documentos
         (tipo === 'documento' && equipa.length > 1
           ? `<p class="aviso-revisao nao-imprimir"><strong>Para quem:</strong> ${equipa
               .map((pessoa) => (pessoa.id === escolhido.id ? `<strong>${escapar(pessoa.nome)}</strong>` : `<a href="?membro=${escapar(pessoa.id)}${voltar.startsWith('/painel/') ? `&amp;cliente=${cliente.id}` : ''}">${escapar(pessoa.nome)}</a>`))

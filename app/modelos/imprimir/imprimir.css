@@ -244,10 +244,15 @@ body.peca {
     break-after: page;
   }
 
-  /* Nos documentos, margens de 2 cm dos lados e um pouco menos em cima e em baixo, para as assinaturas não saltarem
-     sozinhas para outra folha */
+  /* Nos documentos, margens de 2 cm dos lados e menos em cima e em baixo, com as linhas um pouco mais juntas: o
+     consentimento, com consultas online, cabe em 2 folhas. A página não tem margens (@page, para o browser não imprimir
+     o endereço e a data): as margens são o espaço da folha, repetido em todas as páginas (clone) quando o documento
+     passa de uma */
   .documento.folha {
-    padding: 17mm 20mm 14mm;
+    padding: 14mm 20mm 12mm;
+    line-height: 1.42;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .folha:last-child {
@@ -314,6 +319,12 @@ body.peca {
   border-radius: 1.5mm;
   break-inside: avoid;
   break-after: avoid;
+}
+
+/* O fim do consentimento (a declaração, as assinaturas e a nota dos menores) nunca se parte: se não couber, passa
+   inteiro para a folha seguinte, e a última folha nunca fica com uma nota solta */
+.documento__fim {
+  break-inside: avoid;
 }
 
 .documento .declaracao h2 {

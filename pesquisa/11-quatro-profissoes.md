@@ -15,7 +15,7 @@ fisioterapeutas e terapeutas da fala.
 | T3 | O `/comecar` (o passo "A tua profissão"), a equipa multidisciplinar, a licença e a ERS, os textos do painel e da app, a lista e o piloto para as quatro | Feita a 3/11 |
 | T4 | Os sites, nos dois desenhos: crachás, ordem ou ACSS de cada pessoa da equipa, regras de cada profissão, serviço, licença no rodapé, caixa de crise só com psicologia, tipo para o Google; na fisioterapia, o lembrete do preçário à vista | Feita a 3/11 |
 | T5 | A página principal (as quatro na abertura, os números, as perguntas, o rodapé), a lista e os emails, os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) e o sitemap, os termos e a privacidade, os guias (o de quanto cobrar serve às quatro); "Sessões" na fisioterapia e na terapia da fala | Feita a 3/11 |
-| T6 | Os documentos para os pacientes de cada profissão | Até 25/3/2027 |
+| T6 | Os documentos para os pacientes de cada profissão: o consentimento, o contrato, o aviso de privacidade e o registo de tratamentos com as regras de cada uma (as fontes em `10-outras-profissoes.md`), os de cada pessoa da equipa numa clínica, a ferramenta grátis para as quatro; os documentos cabem em 2 folhas, com as margens em todas | Feita a 3/11 (falta a revisão dos textos das outras três) |
 | T7 | A calculadora para as quatro (a quota de cada ordem) | Por fazer |
 | T8 | O marketing: a mensagem, a bio, um post por profissão, os grupos e as parcerias | Por fazer |
 | T9 | Os modelos (Atelier, Mosaico, os exemplos, um por profissão, a biblioteca de textos) | Por fazer |
@@ -26,12 +26,12 @@ fisioterapeutas e terapeutas da fala.
 - **até 12 de fevereiro:** da T1 à T5. Ponto de controlo: vês uma fisioterapeuta e uma nutricionista em Editorial;
 - **até 19 de fevereiro:** T9, com as três famílias;
 - **até 26 de fevereiro:** T7, T8, T10 e T11. A página vai para o ar;
-- **até 25 de março:** T6.
+- **até 25 de março:** a revisão dos documentos das outras três profissões (a T6 está feita; mostram "Modelo por rever" até lá).
 
 ## As decisões seguidas (as recomendações, sem objeção)
 
 - **A mensagem:** "Sites para profissionais de saúde", com as quatro escritas por baixo.
-- **Os documentos dos pacientes das outras três:** no lançamento, só o aviso de privacidade e o registo de tratamentos; o consentimento e o contrato depois.
+- **Os documentos dos pacientes das outras três:** feitos todos já (3/11), com o consentimento e o contrato; a revisão dos textos até 25 de março.
 - **O piloto:** 2 psicólogos e 1 de cada profissão.
 - **Os preços:** iguais para todas.
 - **Os diretórios:** um por profissão.
@@ -42,9 +42,7 @@ fisioterapeutas e terapeutas da fala.
 ## Ficou para mais tarde
 
 - **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. O tom de cada profissão entra na biblioteca de textos (T9).
-- **O aviso de privacidade de uma clínica com várias profissões:** usa a conservação da profissão principal. Vê-se na T6.
 - **Uma clínica com várias profissões no diretório:** aparece só no da profissão principal.
-- **O consentimento grátis e os documentos:** a página principal diz que o consentimento e o contrato são, para já, só para psicólogos (T6).
 - **A calculadora:** o título e a ajuda do IVA ainda falam de psicologia (T7).
 
 ## O que falta perguntar (opcional)

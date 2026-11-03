@@ -193,6 +193,50 @@ executar(async () => {
     verificar('o guia de quanto cobrar serve às quatro', html.includes('Guia para profissionais de saúde') && html.includes('Nutrição, fisioterapia e terapia da fala') && html.includes('5013'));
     verificar('o do Google Maps continua a ser para psicólogos', (await texto('/guias/google-maps-para-psicologos')).includes('Guia para psicólogos'));
 
+    // ---------- Os documentos para os pacientes de cada profissão ----------
+    const documento = (cliente, peca, membro = '') => texto(`/meu/imprimir/${peca}?cliente=${cliente.id}${membro ? `&membro=${membro}` : ''}`, admin);
+    const semPsicologia = (doc) => !/psicológ|Psicólogos Portugueses/.test(doc) && !/{{/.test(doc);
+    let doc = await documento(marta, 'consentimento');
+    verificar(
+      'o consentimento da nutricionista: o acompanhamento nutricional, a Ordem dela e nada de psicologia',
+      doc.includes('Acompanhamento nutricional') && doc.includes('membro da Ordem dos Nutricionistas com a cédula profissional n.º 1092N') && semPsicologia(doc),
+    );
+    verificar('e, por ainda não ter sido revisto, o aviso "Modelo por rever"', doc.includes('Modelo por rever'));
+    verificar('sem a defesa num processo nos limites do sigilo, que o código dela não prevê', doc.includes('quando a lei ou um tribunal o exigir') && !doc.includes('na minha defesa'));
+    doc = await documento(rita, 'consentimento');
+    verificar(
+      'o da fisioterapeuta fala em sessões, explica o contacto físico e diz que o preçário está à vista',
+      doc.includes('Cada sessão custa') && doc.includes('contacto físico') && doc.includes('O preçário está à vista no consultório.') && doc.includes('Ordem dos Fisioterapeutas') && semPsicologia(doc),
+    );
+    const outraVez = abrirBaseDeDados(app);
+    const rui = outraVez.cliente('Rui Fala');
+    outraVez.fechar();
+    doc = await documento(rui, 'contrato');
+    verificar('o contrato do terapeuta da fala tem a cédula da ACSS, sem Ordem', doc.includes('emitida pela ACSS') && !doc.includes('membro da') && semPsicologia(doc));
+    for (const peca of ['privacidade-pacientes', 'registo-tratamentos']) {
+      doc = await documento(rita, peca);
+      verificar(`o ${peca} da fisioterapeuta, sem psicologia e com o prazo dela (sem dizer que é um mínimo)`, /5 anos depois do fim do acompanhamento/i.test(doc) && !doc.includes('mínimo') && semPsicologia(doc));
+    }
+    const nuno = clinica.dados.equipa.find((membro) => membro.profissao === 'nutricao');
+    doc = await documento(clinica, 'consentimento', nuno.id);
+    verificar('na clínica, os documentos do nutricionista da equipa seguem a profissão dele', doc.includes('Nuno Nutri') && doc.includes('Ordem dos Nutricionistas') && semPsicologia(doc));
+    doc = await documento(clinica, 'consentimento');
+    verificar('e os da psicóloga continuam os de psicologia, já revistos', doc.includes('Acompanhamento psicológico') && !doc.includes('Modelo por rever'));
+    verificar(
+      'o aviso de privacidade do site da clínica diz o prazo de cada profissão',
+      /na psicologia, durante 5 anos[^;]*Código Deontológico[^;]*; na nutrição, durante 5 anos depois do fim do acompanhamento/.test(fs.readFileSync(path.join(app.publicar, clinica.slug, 'privacidade.html'), 'utf8')),
+    );
+
+    // ---------- A ferramenta grátis do consentimento, para as quatro ----------
+    html = await texto('/consentimento-informado');
+    verificar('a ferramenta grátis pergunta a profissão', html.includes('name="profissao"') && html.includes('value="terapia-da-fala"'));
+    const gratis = { peca: 'consentimento', profissao: 'nutricao', nome: 'Inês Gratis', titulo: 'Nutricionista', cedula: '1092N', onde: 'consultorio', cidade: 'Porto', duracao: '45', preco: '50', telefone: '912345678', email: 'ines@exemplo.test' };
+    r = await obter('/consentimento-informado/documento', { method: 'POST', body: new URLSearchParams(gratis) });
+    doc = await r.text();
+    verificar('e faz o consentimento de uma nutricionista', r.status === 200 && doc.includes('Acompanhamento nutricional') && doc.includes('1092N') && semPsicologia(doc), String(r.status));
+    r = await obter('/consentimento-informado/documento', { method: 'POST', body: new URLSearchParams({ ...gratis, cedula: '12345' }) });
+    verificar('com a cédula no formato da Ordem dela', r.status === 303 && /erro=cedula/.test(r.headers.get('location') ?? ''), `${r.status} ${r.headers.get('location')}`);
+
     // ---------- A lista de lançamento aceita as quatro ----------
     r = await obter('/api/lancamento', { method: 'POST', ...json({ email: 'fisio@exemplo.test', profissao: 'fisioterapia', consentimento: true }) });
     verificar('a lista de lançamento aceita uma fisioterapeuta', r.status === 200, String(r.status));
