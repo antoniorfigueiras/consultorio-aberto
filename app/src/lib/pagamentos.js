@@ -34,6 +34,9 @@ export function pagoAte(pagamentos) {
 export function estadoDoPagamento(cliente, pagamentos, hoje = agoraEmLisboa().dia) {
   if (cliente.estado !== 'publicado') return null;
   const ate = pagoAte(pagamentos);
+  // Um site do piloto (lib/piloto.js) não paga até ao fim do preço de lançamento: não fica "a cobrar" sem pagamentos.
+  // Quando a pessoa passar a fundador, a entrada regista-se como sempre e conta o resto.
+  if (!ate && cliente.dados?.piloto === 'sim') return { estado: 'piloto', ate: null, dias: null, texto: 'Piloto: grátis até ao fim do preço de lançamento' };
   if (!ate) return { estado: 'sem', ate: null, dias: null, texto: 'Sem pagamentos registados' };
   const dias = diasEntre(hoje, ate);
   if (dias < 0) return { estado: 'atraso', ate, dias, texto: `Em atraso desde ${dataCompleta(ate)}` };

@@ -74,10 +74,10 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
 | 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) | Stories 28 (vídeo: escreve o teu nome), 1, 2 e 7 | 10 mensagens a psicólogos com seguidores (ver "Parcerias") |
-| 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook |
+| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) | Stories 28 (vídeo: escreve o teu nome), 1, 2 e 7 | 10 mensagens a psicólogos com seguidores (ver "Parcerias"). Os primeiros convites do piloto (ver "O piloto") |
+| 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook. Os últimos convites do piloto |
 | 3 | 15 a 21 de março | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
-| 4 | 22 a 28 de março (Páscoa) | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde |
+| 4 | 22 a 28 de março (Páscoa) | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde. As opiniões do piloto, até ao fim do mês |
 | 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
 | 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
@@ -114,6 +114,37 @@ Mensagem modelo (troca o que está entre parênteses retos):
 > Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
+
+## O piloto (decidido a 3/11/2026)
+
+Antes de abrir, 3 a 5 psicólogos da lista fazem o site sem pagar, em troca da opinião deles. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
+
+- **Quando:**
+  - os convites saem nas semanas 1 e 2 (1 a 14 de março);
+  - as opiniões chegam até ao fim de março, para haver tempo de corrigir antes do fim da fase 2 do redesenho (2 de abril).
+- **Quem:** confirmados da lista que não conheças pessoalmente, o mais variados possível:
+  - um com consultório e fotografias;
+  - um só online;
+  - um recém-formado;
+  - se aparecer, uma clínica pequena.
+- **Como:**
+  - no painel, em "Lista de lançamento" → "O piloto", crias um convite para cada pessoa (serve para um pedido) e copias a mensagem pronta;
+  - envias do `ola@` ou do Instagram do projeto;
+  - quem entra pelo convite faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em 48 horas.
+- **O que pedes em troca:** respostas curtas, por escrito, a cinco perguntas (ou 15 minutos de chamada, se a pessoa preferir):
+  1. O que foi mais difícil ou confuso no `/comecar`?
+  2. O site parece teu? O que mudavas?
+  3. Mostravas este site a um paciente? Porquê?
+  4. Pagavas 149 € por ele, e 99 € por ano? O que faltava para dizeres que sim?
+  5. Na app, o que usaste e o que ficou por perceber?
+
+  Guarda as respostas nas notas do cliente, no painel. Não peças testemunhos nem estrelas.
+- **Depois:**
+  - o site é grátis até 30 dias depois do lançamento (20 de maio);
+  - **para ficar com ele, a pessoa passa a fundador:** no painel, registas o acordo de fundador (99 € de entrada, com o 1.º ano, e 79 € por ano) e a entrada, já com a atividade aberta;
+  - **se não quiser,** cancelas o serviço no painel: o site sai e a pessoa recebe os ficheiros;
+  - no dia a seguir ao fim, o painel avisa-te de quem ainda não decidiu.
+- **A frase de fundador** na página principal só aparece com autorização escrita, como para os outros fundadores.
 
 ## Como medir (15 minutos por semana)
 

@@ -2611,6 +2611,11 @@ a {
   color: var(--grafite);
 }
 
+.estado-pagamento--piloto {
+  background: var(--salva);
+  color: var(--grafite);
+}
+
 /* Numa linha só sua, por baixo da informação do cliente (que já ocupa a linha toda) */
 .cartao-cliente__pagamento {
   margin-top: 2px;
@@ -2643,6 +2648,41 @@ a {
 .lista-pagamentos li > span span {
   font-size: 14px;
   color: var(--grafite);
+}
+
+/* ---------- Os convites do piloto (componentes/ConvitesDoPiloto.js): os botões numa linha por baixo de quem é ---------- */
+.convites-piloto {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.convite-piloto {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.convite-piloto__quem {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.convite-piloto__estado {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.convite-piloto__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
 }
 
 /* ---------- O menu do painel (componentes/MenuPainel.js e MenuDeslizante.js): quando não cabe, desliza ---------- */

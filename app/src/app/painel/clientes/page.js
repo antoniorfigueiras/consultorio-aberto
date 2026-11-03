@@ -21,6 +21,7 @@ const dataCurta = (dia) => `${Number(dia.slice(8))} ${MESES[Number(dia.slice(5, 
 // O pagamento de cada cliente publicado, em poucas palavras, para a lista
 const PAGAMENTO_CURTO = {
   sem: () => 'Sem pagamentos registados',
+  piloto: () => 'Grátis, no piloto',
   pago: (estado) => `Pago até ${dataCurta(estado.ate)}`,
   renova: (estado) => `Renova a ${dataCurta(estado.ate)}`,
   atraso: (estado) => `Em atraso desde ${dataCurta(estado.ate)}`,
@@ -118,6 +119,7 @@ export default async function Clientes({ searchParams }) {
                 <Link className="cartao-cliente" href={`/painel/${cliente.id}`}>
                   <span className="cartao-cliente__nome">{cliente.dados.nome}</span>
                   {fundadores.get(cliente.id) && <span className="cartao-cliente__fundador">Fundador</span>}
+                  {cliente.dados.piloto === 'sim' && <span className="cartao-cliente__fundador">Piloto</span>}
                   <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
                   <span className="cartao-cliente__info">
                     {cliente.dados.titulo} · {lista[cliente.dados.profissao]?.nome ?? cliente.dados.profissao} · Pedido a{' '}

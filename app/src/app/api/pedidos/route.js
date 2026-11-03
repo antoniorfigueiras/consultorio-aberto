@@ -1,18 +1,19 @@
 import { after } from 'next/server';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
-import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista } from '@/lib/bd';
+import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, usarConvitePiloto } from '@/lib/bd';
 import { limparOrigem } from '@/lib/campanhas';
 import { quemConvida } from '@/lib/convites';
 import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
 import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/lancamento';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { notificarAdmin } from '@/lib/notificacoes';
+import { conviteDePilotoLivre } from '@/lib/piloto';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
-// Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever". Antes de abrir, não aceita pedidos.
+// Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever". Antes de abrir, só aceita pedidos
+// com um convite do piloto ainda por usar (lib/piloto.js).
 export async function POST(pedido) {
-  if (preLancamento()) return aindaNaoAbrimos();
   // Quem pede um site manda um pedido, ou poucos: 20 por hora, em cada IP, chegam e sobram
   const espera = excedeLimite('pedidos', pedido, 20, 60 * 60);
   if (espera) return demasiadosPedidos(espera);
@@ -21,8 +22,10 @@ export async function POST(pedido) {
   try {
     formulario = await pedido.formData();
   } catch {
-    return pedidoInvalido();
+    return preLancamento() ? aindaNaoAbrimos() : pedidoInvalido();
   }
+  const piloto = conviteDePilotoLivre(formulario.get('piloto'));
+  if (preLancamento() && !piloto) return aindaNaoAbrimos();
 
   // Campo escondido: só os robôs o preenchem. Responde como se corresse bem, sem guardar nada.
   if (formulario.get('empresa')) return Response.json({ ok: true });
@@ -68,7 +71,9 @@ export async function POST(pedido) {
   // abertura), fica com o preço de lançamento (lib/fundadores.js)
   const dados = dadosDoAssistente(respostas);
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
+  if (piloto) dados.piloto = 'sim';
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
+  if (piloto) usarConvitePiloto(piloto.codigo, cliente.id);
   if (fotografia || logotipo || galeria.length) {
     const imagens = {};
     if (fotografia) imagens.fotografia = await guardarFotografia(cliente.slug, fotografia);

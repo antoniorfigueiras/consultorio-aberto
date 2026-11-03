@@ -13,7 +13,7 @@ import { urlPublico } from './caminhos';
 import { agoraEmLisboa, horariosFuturos, somarDias } from './disponibilidade';
 import { resumoEstatisticas } from './estatisticas';
 import { apagarFotografias } from './fotografias';
-import { enviarLote } from './lancamento';
+import { enviarLote, fimDoPrecoDeLancamento } from './lancamento';
 import { notificarAdmin, notificarCliente } from './notificacoes';
 import { estadoDoPagamento } from './pagamentos';
 
@@ -65,12 +65,24 @@ export async function enviarResumosDaSemana() {
   return enviadas;
 }
 
-// Avisa-te das renovações: quando faltam 30 dias e quando o pagamento passa a estar em atraso. Cada aviso só sai uma vez.
+// Avisa-te das renovações: quando faltam 30 dias e quando o pagamento passa a estar em atraso. E dos sites do piloto
+// (lib/piloto.js) ainda sem pagamentos quando o preço de lançamento acaba. Cada aviso só sai uma vez.
 export async function avisarRenovacoes(hoje = agoraEmLisboa().dia) {
   const pagamentos = pagamentosPorCliente();
+  const fimDoPiloto = fimDoPrecoDeLancamento();
   let avisos = 0;
   for (const cliente of listarClientes()) {
     const estado = estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [], hoje);
+    if (estado?.estado === 'piloto' && fimDoPiloto && hoje > fimDoPiloto && marcarTarefa(`piloto-${cliente.id}`)) {
+      await notificarAdmin({
+        titulo: 'O piloto acabou',
+        texto: `${cliente.dados.nome}: passa a fundador (regista o acordo e a entrada) ou cancela o serviço.`,
+        url: `/painel/${cliente.id}`,
+        tag: `piloto-${cliente.id}`,
+      });
+      avisos++;
+      continue;
+    }
     if (!estado || !['renova', 'atraso'].includes(estado.estado)) continue;
     if (!marcarTarefa(`renovacao-${cliente.id}-${estado.ate}-${estado.estado}`)) continue;
     await notificarAdmin({

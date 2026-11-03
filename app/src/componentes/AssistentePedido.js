@@ -329,9 +329,12 @@ function ZonaDeLargar({ aoLargar, children }) {
 // origem: de onde veio quem está a responder (lib/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null.
 // Antes de abrir (preLancamento), dá para experimentar tudo, mas o último passo inscreve na lista de lançamento em vez de
 // enviar o pedido: as respostas ficam neste browser para o dia em que abrirmos. colega: o código da ligação de um colega
-// da lista que convidou (lib/lancamento.js).
+// da lista que convidou (lib/lancamento.js). piloto: { codigo, ate } de um convite do piloto ainda por usar (lib/piloto.js),
+// que deixa enviar o pedido antes de abrir; pilotoUsado: veio com um convite que já foi usado ou não existe.
 // para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica)
-export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, colega = '', para = '' }) {
+export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '' }) {
+  // Fechado: antes de abrir e sem convite do piloto, o último passo inscreve na lista em vez de enviar o pedido
+  const fechado = preLancamento && !piloto;
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
   const [indice, setIndice] = useState(0);
   // Para onde vai o passo novo ao entrar: para a frente ou para trás
@@ -636,6 +639,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     corpo.append('consentimento', 'sim');
     corpo.append('origem', origem);
     if (convite) corpo.append('convite', convite.codigo);
+    if (piloto) corpo.append('piloto', piloto.codigo);
     if (fotografia) corpo.append('fotografia', fotografia.ficheiro);
     if (logotipo) corpo.append('logotipo', logotipo.ficheiro);
     for (const foto of galeria) corpo.append('galeria', foto.ficheiro);
@@ -645,7 +649,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
       const resultado = await resposta.json();
       if (resultado.ok) {
         esquecer();
-        window.location.href = '/comecar/obrigado';
+        window.location.href = piloto ? '/comecar/obrigado?piloto=1' : '/comecar/obrigado';
         return;
       }
       const passoComErro = PASSOS.find((nome) => resultado.erros?.[nome]);
@@ -748,9 +752,15 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <strong>Convite de {convite.nome}.</strong> Se fizeres o teu site connosco, tens {convite.desconto} € de desconto na primeira anuidade.
           </p>
         )}
-        {preLancamento && (
+        {piloto && (
           <p className="assistente__convite">
-            <strong>Ainda não abrimos.</strong> Experimenta à vontade e, no fim, deixa o email para te avisarmos.
+            <strong>Convite para o piloto.</strong> O teu site é grátis {piloto.ate}, sem compromisso. Em troca, pedimos-te a tua opinião sincera.
+          </p>
+        )}
+        {fechado && (
+          <p className="assistente__convite">
+            <strong>{pilotoUsado ? 'Este convite para o piloto já não é válido.' : 'Ainda não abrimos.'}</strong>{' '}
+            {pilotoUsado ? 'Cada convite serve para um pedido. Se achas que é engano, escreve-nos; entretanto, podes experimentar à vontade.' : 'Experimenta à vontade e, no fim, deixa o email para te avisarmos.'}
           </p>
         )}
 
@@ -820,7 +830,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         )}
       </aside>
 
-      <form className={`passo passo--${sentido}`} key={passo} onSubmit={passo !== 'enviar' ? avancar : preLancamento ? inscrever : enviar} noValidate>
+      <form className={`passo passo--${sentido}`} key={passo} onSubmit={passo !== 'enviar' ? avancar : fechado ? inscrever : enviar} noValidate>
         {passo === 'nome' && (
           <>
             <Fichas rotulo="Para quem é o site" opcoes={TIPOS} escolhidas={[respostas.tipo]} aoEscolher={(valor) => mudar('tipo', valor)} classe="fichas--alternar" />
@@ -1336,7 +1346,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           </>
         )}
 
-        {passo === 'enviar' && preLancamento && (
+        {passo === 'enviar' && fechado && (
           <>
             <h1 ref={titulo} tabIndex={-1}>
               {primeiroNome ? `Gostas do que vês, ${primeiroNome}?` : 'Gostas do que vês?'}
@@ -1381,7 +1391,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           </>
         )}
 
-        {passo === 'enviar' && !preLancamento && (
+        {passo === 'enviar' && !fechado && (
           <>
             <h1 ref={titulo} tabIndex={-1}>
               {primeiroNome ? `Está quase, ${primeiroNome}!` : 'Está quase!'}
@@ -1389,9 +1399,16 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <p className="passo__ajuda">
               Revê as tuas respostas. Depois de enviares, preparamos o teu site e mostramos-te o resultado em 48 horas. O percurso, a abordagem e o horário juntam-se depois.
             </p>
-            <p className="passo__ajuda">
-              Quando o site for publicado, apareces também no <a href="/psicologos" target="_blank" rel="noopener">diretório de psicólogos</a>. Podes sair quando quiseres, na tua app.
-            </p>
+            {piloto ? (
+              <p className="passo__ajuda">
+                É o piloto: não pagas nada {piloto.ate}. Depois, se quiseres ficar com o site, passas a fundador; se não, enviamos-te os ficheiros e não
+                pagas nada.
+              </p>
+            ) : (
+              <p className="passo__ajuda">
+                Quando o site for publicado, apareces também no <a href="/psicologos" target="_blank" rel="noopener">diretório de psicólogos</a>. Podes sair quando quiseres, na tua app.
+              </p>
+            )}
             {verEmGrande}
             {listaDoResumo}
             <div className="caixa-verificacao">
@@ -1429,7 +1446,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </button>
           )}
           <button type="submit" className="botao botao--luz navegacao__seguinte" disabled={aEnviar}>
-            {passo !== 'enviar' ? 'Continuar' : aEnviar ? 'A enviar…' : preLancamento ? 'Avisa-me no lançamento' : 'Enviar'}
+            {passo !== 'enviar' ? 'Continuar' : aEnviar ? 'A enviar…' : fechado ? 'Avisa-me no lançamento' : 'Enviar'}
           </button>
         </div>
       </form>

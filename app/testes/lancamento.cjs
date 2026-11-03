@@ -1,7 +1,7 @@
 // A lista de lançamento: antes de abrir, está fechado tudo o que pressupõe o serviço aberto (o /comecar, os pedidos e o
 // diretório) e a página principal recolhe emails. A inscrição confirma-se por email e, no dia do lançamento, o painel
 // envia a todos os confirmados, aos poucos, dentro do limite do serviço de email
-const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, json, obter, publicar, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const ligacao = (mensagem, caminho) => mensagem?.texto.match(new RegExp(`https?://[^\\s"<]+${caminho}\\?t=[A-Za-z0-9_-]+`))?.[0];
 const relativo = (link) => new URL(link).pathname + new URL(link).search;
@@ -135,6 +135,45 @@ executar(async () => {
     r = await obter('/api/lancamento/teste', { method: 'POST', ...json(MENSAGEM, admin) });
     verificar('mas o teste vai para o teu email', r.status === 200 && (await chegaram(5)) && correio.recebidos[4].para.includes('ola@consultorioaberto.pt'));
     verificar('com "[Teste]" no assunto e o rodapé da lista', correio.recebidos[4].cabecalhos.includes('[Teste] Abrimos!') && correio.recebidos[4].texto.includes('Para saíres da lista'));
+
+    // ---------- O piloto: um convite deixa fazer o pedido antes de abrir (lib/piloto.js) ----------
+    const criarConvite = (nota, cookie = admin) => obter('/api/piloto', { method: 'POST', ...json({ nota }, cookie) });
+    const apagarConvite = (codigo) => obter(`/api/piloto/${codigo}`, { method: 'DELETE', headers: { cookie: admin } });
+    verificar('os convites do piloto só se criam com sessão', (await criarConvite('Rita', '')).status === 401);
+    verificar('e dizem para quem são', (await criarConvite('   ')).status === 400);
+    r = await criarConvite('Rita Piloto (rita@exemplo.test)');
+    const convite = (await r.json()).convite;
+    verificar('cada convite tem um código de 10 letras e números', r.status === 200 && /^[a-z0-9]{10}$/.test(convite?.codigo ?? ''));
+    html = await texto('/painel/lancamento', admin);
+    verificar('o painel mostra o convite, ainda sem pedido, com a ligação', html.includes('Rita Piloto (rita@exemplo.test)') && html.includes('Ainda sem pedido') && html.includes(`piloto=${convite.codigo}`));
+    html = await texto(`/comecar?piloto=${convite.codigo}&de=piloto`);
+    verificar(
+      'com o convite, o /comecar é o do piloto: grátis e sem a lista',
+      html.includes('Convite para o piloto') && html.includes('30 dias depois do lançamento') && !html.includes('Ainda não abrimos'),
+    );
+    const pedirComConvite = (nome, codigo) => fazerPedido({ nome, email: `${nome.split(' ')[0].toLowerCase()}.piloto@exemplo.test` }, { campos: { piloto: codigo } });
+    verificar('um código inventado não abre os pedidos', (await pedirComConvite('Rita Piloto', 'inventado0')).status === 409 && !base.cliente('Rita Piloto'));
+    const pedidoPiloto = await pedirComConvite('Rita Piloto', convite.codigo);
+    const rita = base.cliente('Rita Piloto');
+    verificar('com o convite, o pedido entra antes de abrir, marcado como piloto', pedidoPiloto.status === 200 && rita?.dados.piloto === 'sim', JSON.stringify(pedidoPiloto));
+    verificar('o convite só serve uma vez', (await pedirComConvite('Outra Pessoa', convite.codigo)).status === 409 && !base.cliente('Outra Pessoa'));
+    verificar('o obrigado do piloto não manda para a lista', (await obter('/comecar/obrigado?piloto=1')).status === 200);
+    html = await texto(`/comecar?piloto=${convite.codigo}`);
+    verificar('um convite usado volta a ser só para experimentar', html.includes('Este convite para o piloto já não é válido') && !html.includes('Convite para o piloto.'));
+    html = await texto('/painel/lancamento', admin);
+    verificar('o painel liga o convite ao pedido', html.includes('Pedido feito') && html.includes(`href="/painel/${rita.id}"`));
+    verificar('e um convite usado já não se apaga', (await apagarConvite(convite.codigo)).status === 404);
+    const paraApagar = (await (await criarConvite('Para apagar')).json()).convite;
+    verificar('um convite por usar apaga-se', (await apagarConvite(paraApagar.codigo)).status === 200 && (await texto(`/comecar?piloto=${paraApagar.codigo}`)).includes('já não é válido'));
+    await publicar(admin, rita.id);
+    html = await texto(`/painel/${rita.id}`, admin);
+    verificar('publicado, o site do piloto não fica "a cobrar"', html.includes('Piloto: grátis até ao fim do preço de lançamento') && !html.includes('Sem pagamentos registados'));
+    verificar('nem aparece no filtro', !(await texto('/painel/clientes?ver=a_cobrar', admin)).includes('Rita Piloto'));
+    html = await texto('/painel/clientes', admin);
+    verificar('e a lista de clientes marca-o', html.includes('cartao-cliente__fundador">Piloto</span>') && html.includes('Grátis, no piloto'));
+    // Sai, para não mexer nas contas do lançamento, mais abaixo
+    base.bd.prepare('DELETE FROM clientes WHERE id = ?').run(rita.id);
+    verificar('sem o pedido, o convite fica como usado', (await texto('/painel/lancamento', admin)).includes('Usado (o pedido já foi apagado)'));
     base.fechar();
     base = null;
   } finally {
@@ -158,6 +197,7 @@ executar(async () => {
     verificar('o pedido de quem estava na lista fica com o preço de lançamento', base.cliente('Bruno Da Lista').dados.precoLancamento === 'sim');
     verificar('e o de quem não estava, não', !base.cliente('Zé Sem Lista').dados.precoLancamento);
     const admin = await entrarNoPainel();
+    verificar('depois de abrir, já não se criam convites do piloto', (await texto('/painel/lancamento', admin)).includes('os convites do piloto deixaram de funcionar'));
     let r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
     let resultado = await r.json();
     verificar('o envio respeita o limite diário do serviço de email', r.status === 200 && resultado.enviados === 2 && resultado.faltam === 1, JSON.stringify(resultado));

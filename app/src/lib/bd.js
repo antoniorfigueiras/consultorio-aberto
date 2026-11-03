@@ -132,6 +132,8 @@ function bd() {
   // Em JSON, também fora dos dados do site: em que passo está o perfil no Google Maps e o acordo de fundador
   if (!colunas.includes('google')) ligacao.exec("ALTER TABLE clientes ADD COLUMN google TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('fundador')) ligacao.exec("ALTER TABLE clientes ADD COLUMN fundador TEXT NOT NULL DEFAULT ''");
+  // Os convites para o piloto (lib/piloto.js): cada código serve para um pedido, antes de abrirmos (cliente_id: quem o usou)
+  ligacao.exec('CREATE TABLE IF NOT EXISTS convites_piloto (codigo TEXT PRIMARY KEY, nota TEXT NOT NULL, criado_em TEXT NOT NULL, cliente_id INTEGER)');
   // De onde veio o pedido (por exemplo, instagram) e quem o convidou
   if (!colunas.includes('origem')) ligacao.exec("ALTER TABLE clientes ADD COLUMN origem TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
@@ -580,6 +582,34 @@ export function guardarNoCliente(coluna, id, valor) {
 // De todos os clientes (Map id → valor), para a lista do painel e para a página principal
 export const lerDeTodos = (coluna) =>
   new Map(bd().prepare(`SELECT id, ${colunaJson(coluna)} AS valor FROM clientes`).all().map((linha) => [Number(linha.id), lerJson(linha.valor)]));
+
+// ---------- Os convites do piloto (lib/piloto.js) ----------
+
+const paraConvitePiloto = (linha) => ({
+  codigo: linha.codigo,
+  nota: linha.nota,
+  criadoEm: linha.criado_em,
+  clienteId: linha.cliente_id == null ? null : Number(linha.cliente_id),
+});
+
+export function convitePiloto(codigo) {
+  const linha = bd().prepare('SELECT * FROM convites_piloto WHERE codigo = ?').get(String(codigo));
+  return linha ? paraConvitePiloto(linha) : null;
+}
+
+export const convitesPiloto = () => bd().prepare('SELECT * FROM convites_piloto ORDER BY criado_em').all().map(paraConvitePiloto);
+
+export function criarConvitePiloto(codigo, nota) {
+  bd().prepare('INSERT INTO convites_piloto (codigo, nota, criado_em) VALUES (?, ?, ?)').run(codigo, nota, new Date().toISOString());
+  return convitePiloto(codigo);
+}
+
+// Marca o convite como usado por este cliente. Devolve false se já tinha sido usado.
+export const usarConvitePiloto = (codigo, clienteId) =>
+  bd().prepare('UPDATE convites_piloto SET cliente_id = ? WHERE codigo = ? AND cliente_id IS NULL').run(Number(clienteId), String(codigo)).changes > 0;
+
+// Só se apagam os que ainda não foram usados
+export const apagarConvitePiloto = (codigo) => bd().prepare('DELETE FROM convites_piloto WHERE codigo = ? AND cliente_id IS NULL').run(String(codigo)).changes > 0;
 
 // ---------- Pagamentos ----------
 

@@ -120,6 +120,14 @@ export const CAMPOS = {
     ],
     ajuda: 'Fica sozinho em "Sim" quando o pedido chega com o email de uma inscrição confirmada na lista. Muda aqui se a pessoa usou outro email.',
   },
+  piloto: {
+    rotulo: 'Piloto',
+    opcoes: [
+      { valor: 'nao', nome: 'Não' },
+      { valor: 'sim', nome: 'Sim, entrou por um convite do piloto' },
+    ],
+    ajuda: 'Fica sozinho em "Sim" quando o pedido chega por um convite do piloto. Sem pagamentos, o site não fica "A cobrar". Se passar a fundador, regista a entrada como sempre.',
+  },
 };
 
 export const GRUPOS_PEDIDO = [
@@ -135,7 +143,7 @@ export const GRUPOS_EDITOR = [
   ...GRUPOS_PEDIDO,
   { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
   { titulo: 'Vagas, rede e diretório', campos: ['vagas', 'rede', 'diretorio', 'cidade'] },
-  { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos', 'precoLancamento'] },
+  { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos', 'precoLancamento', 'piloto'] },
 ];
 
 // O que o cliente muda sozinho na app "O meu consultório" (/meu/site). Ficam de fora o nome, o título, a cédula, o registo
