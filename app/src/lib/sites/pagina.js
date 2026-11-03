@@ -24,7 +24,8 @@ export const seccao = (id, conteudo, { classe = '', extra = {} } = {}) =>
 
 // O que se diz sobre urgências: igual em todos os sites, sem interruptor, nunca escrito pela biblioteca nem por IA.
 // Fica junto dos botões de contacto (todas as famílias o põem nos contactos; o teste familias verifica): é aí que
-// alguém em crise escreveria uma mensagem, e protege também o psicólogo, que não lê mensagens a toda a hora.
+// alguém em crise escreveria uma mensagem, e protege também o psicólogo, que não lê mensagens a toda a hora. Só nos
+// sites com psicologia (ctx.urgencias, desde 3/11/2026): nas outras profissões não faz sentido.
 export const TEXTO_DAS_URGENCIAS = 'As mensagens não são lidas a toda a hora. Em situação de crise ou de urgência, ligue 112 ou o SNS 24 (808 24 24 24).';
 export const urgenciasHtml = () => html`<p class="urgencias">${TEXTO_DAS_URGENCIAS}</p>`;
 

@@ -116,7 +116,7 @@ function renderizar(ctx) {
         html`<div class="contentor">${cabeca(numero(), 'equipa', 'A equipa')}<ul class="equipa">${ctx.equipa.map(
           (membro) => html`<li class="membro">${
             membro.imagem ? imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 300px, 100vw', largura: 600, altura: 750 }) : html`<div class="membro__iniciais" aria-hidden="true">${membro.iniciais}</div>`
-          }<h3>${membro.nome}</h3><p class="membro__titulo">${membro.titulo}</p><p class="membro__cedula">Cédula profissional n.º ${membro.cedula}, ${ctx.profissao.ordem}</p>${
+          }<h3>${membro.nome}</h3><p class="membro__titulo">${membro.titulo}</p><p class="membro__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
             membro.sobre ? html`<p class="membro__sobre">${membro.sobre}</p>` : ''
           }${membro.areas?.length ? html`<p class="membro__areas">${membro.areas.join(' · ')}</p>` : ''}</li>`,
         )}</ul></div>`,
@@ -219,7 +219,7 @@ function renderizar(ctx) {
         <p class="contactos__nota">${ctx.botoes.notaContactos}</p>
         ${ctx.aviso ? html`<p class="contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
         <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--claro' : 'botao--linha-clara', opcao))}</div>
-        ${urgenciasHtml()}
+        ${ctx.urgencias ? urgenciasHtml() : ''}
       </div>
       <dl class="contactos__lista">
         ${ctx.contactos.morada ? html`<div><dt>Morada</dt><dd>${ctx.contactos.morada}${ctx.contactos.mapa ? html`<br><a href="${ctx.contactos.mapa}" rel="noopener">Ver no mapa</a>` : ''}</dd></div>` : ''}

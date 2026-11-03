@@ -13,11 +13,18 @@ import {
   nomeDaLingua,
   numeroInternacional,
   pedidoDeMarcacaoHtml,
+  cedulasDaEquipa,
+  ordemDoMembro,
   porExtenso,
   profissoes,
+  profissoesDoSite,
+  regrasDoSite,
   scriptHtml,
+  seloDaEquipa,
   simboloDecorativo,
+  tipoDoJsonLd,
 } from '../modelo';
+import { daProfissao } from '../profissao';
 import { resumo, textosOrdenados } from '../textos';
 import { escapar } from './html.js';
 import { identidadeDoSite } from './identidade/index.js';
@@ -82,10 +89,15 @@ export function contextoDoSite(cliente, ligacoes) {
   const retrato = imagem(dados.fotografia, `Fotografia de ${dados.nome}`);
   const galeria = (dados.galeria ?? []).slice(0, 4).map((nome, i, lista) => imagem(nome, `${voz.espaco}, fotografia ${i + 1} de ${lista.length}`));
   const logotipo = dados.logotipo ? { src: srcDe(dados.logotipo), alt: dados.nome, tom: ['escuro', 'claro'].includes(dados.logotipoTom) ? dados.logotipoTom : '' } : null;
-  // A equipa de uma clínica: cada um com a fotografia (ou as iniciais), a cédula e quem a emite (a ERS pede-a para
-  // cada profissional que aparece na publicidade)
+  // A equipa de uma clínica: cada um com a fotografia (ou as iniciais), a cédula e quem a emite, a ordem da sua profissão
+  // ou a ACSS (a ERS pede-a para cada profissional que aparece na publicidade)
   const equipa = clinica
-    ? (dados.equipa ?? []).map((membro) => ({ ...membro, imagem: imagem(membro.fotografia, `Fotografia de ${membro.nome}`), iniciais: iniciaisDe(membro.nome) }))
+    ? (dados.equipa ?? []).map((membro) => ({
+        ...membro,
+        ordem: ordemDoMembro(membro, dados),
+        imagem: imagem(membro.fotografia, `Fotografia de ${membro.nome}`),
+        iniciais: iniciaisDe(membro.nome),
+      }))
     : [];
 
   // ---------- Vagas e botões (as regras do desenho antigo) ----------
@@ -128,11 +140,11 @@ export function contextoDoSite(cliente, ligacoes) {
   // ---------- Serviços: os que houver, ou um só feito da duração e do preço ----------
   const servicos = Array.isArray(dados.servicos) && dados.servicos.length
     ? dados.servicos
-    : [{ nome: clinica ? 'Consulta de psicologia' : 'Consulta', duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
+    : [{ nome: clinica ? daProfissao(dados.profissao).servico : daProfissao(dados.profissao).servico.split(' ')[0], duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
   const selos = [
-    clinica ? (equipa.length === 1 ? 'Um psicólogo' : `Equipa de ${equipa.length} psicólogos`) : `Cédula profissional n.º ${dados.cedula}`,
+    clinica ? seloDaEquipa(dados) : `Cédula profissional n.º ${dados.cedula}`,
     online ? 'Consultas online' : null,
     `Consultas de ${dados.duracao}`,
     outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
@@ -158,24 +170,21 @@ export function contextoDoSite(cliente, ligacoes) {
   // ---------- A parte legal (nenhuma família a muda): a identificação que a lei pede num site de saúde ----------
   // Decreto-Lei n.º 7/2004, artigo 10.º, e Regulamento da ERS n.º 1058/2016 (ver pesquisa/06-revisao-juridica.md)
   // Em ficha: quem é e, em cada linha, um rótulo e o valor (o rodapé desenha-a; ver pagina.js, rodapeHtml)
+  const regras = regrasDoSite(dados);
   const titular = clinica
     ? `${dados.entidade || dados.nome}${dados.entidade && dados.entidade !== dados.nome ? ` (${dados.nome})` : ''} · ${dados.titulo}`
     : `${dados.nome} · ${dados.titulo}`;
   const identificacao = [
     clinica
-      ? { rotulo: 'Profissionais', valor: escapar(`Membros da ${profissao.ordem} (Portugal). A cédula de cada um está em «A equipa».`) }
+      ? { rotulo: 'Profissionais', valor: escapar(cedulasDaEquipa(dados)) }
       : { rotulo: 'Cédula profissional', valor: escapar(`N.º ${dados.cedula}, emitida pela ${profissao.ordem} (Portugal)`) },
     dados.ers && { rotulo: 'Registo na Entidade Reguladora da Saúde', valor: escapar(`N.º ${dados.ers}`) },
-    clinica && dados.licenca && { rotulo: 'Licença de funcionamento', valor: escapar(`N.º ${dados.licenca}`) },
+    // A licença das clínicas e, na fisioterapia e na terapia da fala, de quem tem espaço próprio (Portaria 88/2024/1)
+    dados.licenca && { rotulo: 'Licença de funcionamento', valor: escapar(`N.º ${dados.licenca}`) },
     dados.nif && { rotulo: 'NIF', valor: escapar(dados.nif) },
     (dados.morada || dados.moradaProfissional) && { rotulo: 'Morada', valor: escapar(dados.morada || dados.moradaProfissional) },
-    // Sem ordem (a terapia da fala), as regras são a lei que regula a profissão (codigoNome, em profissoes.json)
-    profissao.codigo && {
-      rotulo: 'Regras da profissão',
-      valor: [profissao.estatuto && escapar(profissao.estatuto), `<a href="${escapar(profissao.codigo)}" rel="noopener">${escapar(profissao.codigoNome ?? 'Código Deontológico')}</a>`]
-        .filter(Boolean)
-        .join(' e '),
-    },
+    // As regras de cada profissão do site; sem ordem (a terapia da fala), a lei que a regula (lib/modelo.js, regrasDoSite)
+    regras.length > 0 && { rotulo: regras.length > 1 ? 'Regras das profissões' : 'Regras da profissão', valor: regras.join('<br>') },
   ].filter(Boolean);
 
   // ---------- Metadados, partilha e o pedido de marcação ----------
@@ -190,7 +199,7 @@ export function contextoDoSite(cliente, ligacoes) {
     : '';
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    ...tipoDoJsonLd(dados),
     name: `${dados.nome} · ${dados.titulo}`,
     description: dados.apresentacao,
     telephone: `+${numeroInternacional(dados.telefone)}`,
@@ -213,6 +222,8 @@ export function contextoDoSite(cliente, ligacoes) {
     profissao,
     clinica,
     equipa,
+    // A caixa de crise (112 e SNS 24) só nos sites com psicologia (decidido a 3/11/2026; pesquisa/11-quatro-profissoes.md)
+    urgencias: profissoesDoSite(dados).includes('psicologia'),
     voz,
     identidade,
     ligacoes,

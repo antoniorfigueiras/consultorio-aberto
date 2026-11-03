@@ -998,7 +998,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                   />
                   <p className="campo__ajuda" id="r-licenca-propria-ajuda">
                     Um espaço de {listas.nome.toLowerCase()} precisa de licença da ERS, além do registo (Portaria 88/2024/1). Se trabalhas numa sala de uma clínica,
-                    confirma com a clínica e com a ERS se a licença dela te cobre.
+                    confirma com a clínica e com a ERS se a licença dela te cobre.{listas.notaDoEspaco && ` ${listas.notaDoEspaco}`}
                   </p>
                 </div>
               )}

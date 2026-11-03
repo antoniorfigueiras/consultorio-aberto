@@ -39,6 +39,8 @@ export const PROFISSOES = {
     duracoes: ['45', '50', '60'],
     duracao: '50',
     servico: 'Consulta de psicologia',
+    // O tipo no JSON-LD dos sites (schema.org): LocalBusiness, para o Google
+    jsonLd: { tipo: 'ProfessionalService' },
     // A frase do topo do site: "Psicologia clínica para adultos, em Braga e online."
     especialidade: (titulo) => (/cl[ií]nic/i.test(titulo) ? 'Psicologia clínica' : 'Psicologia'),
     cedula: {
@@ -79,6 +81,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Consulta de nutrição',
+    jsonLd: { tipo: 'MedicalBusiness', especialidade: 'DietNutrition' },
     especialidade: () => 'Nutrição',
     cedula: {
       formato: /^\d{1,5}[ND]$/i,
@@ -120,6 +123,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Sessão de fisioterapia',
+    jsonLd: { tipo: 'Physiotherapy' },
     especialidade: () => 'Fisioterapia',
     cedula: {
       formato: /^\d{1,6}$/,
@@ -131,6 +135,8 @@ export const PROFISSOES = {
     // O Regulamento 491/2025 criou três áreas de especialidade, mas ainda ninguém tem o título
     especialidades: [],
     licenca: true,
+    // Código Deontológico, artigo 21.º: o preçário fica à vista no espaço (o site não o substitui)
+    notaDoEspaco: 'O código da Ordem também pede um preçário à vista no consultório, além dos preços no site.',
   },
   'terapia-da-fala': {
     nome: 'Terapia da fala',
@@ -157,6 +163,7 @@ export const PROFISSOES = {
     duracoes: ['30', '45', '60'],
     duracao: '45',
     servico: 'Sessão de terapia da fala',
+    jsonLd: { tipo: 'MedicalBusiness', especialidade: 'SpeechPathology' },
     especialidade: () => 'Terapia da fala',
     cedula: {
       formato: /^C?-?\d{6,9}$/i,

@@ -13,7 +13,7 @@ fisioterapeutas e terapeutas da fala.
 | T1 | As regras de cada profissão (`10-outras-profissoes.md`) | Feita a 3/11 |
 | T2 | Os dados de cada profissão: listas, cédula, especialidades (`app/src/lib/profissao.js`), estatuto, regras, conservação e perguntas (`profissoes.json`) | Feita a 3/11 |
 | T3 | O `/comecar` (o passo "A tua profissão"), a equipa multidisciplinar, a licença e a ERS, os textos do painel e da app, a lista e o piloto para as quatro | Feita a 3/11 |
-| T4 | Os sites: crachás, ordem ou ACSS, serviço, licença no rodapé, caixa de crise só em psicologia, tom sóbrio na terapia da fala | Por fazer |
+| T4 | Os sites, nos dois desenhos: crachás, ordem ou ACSS de cada pessoa da equipa, regras de cada profissão, serviço, licença no rodapé, caixa de crise só com psicologia, tipo para o Google; na fisioterapia, o lembrete do preçário à vista | Feita a 3/11 |
 | T5 | A página principal, a lista e os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) | Por fazer |
 | T6 | Os documentos para os pacientes de cada profissão | Até 25/3/2027 |
 | T7 | A calculadora para as quatro (a quota de cada ordem) | Por fazer |
@@ -38,6 +38,11 @@ fisioterapeutas e terapeutas da fala.
 - **A caixa de crise:** só nos sites de psicologia.
 - **As metas:** os mesmos 180 confirmados na lista e os 12.000 € do 1.º ano.
 - **A nutrição:** em verde-folha (#4C7D09), em vez do verde-oliva. Os logótipos de cada profissão estão em `marca/logotipo/`.
+
+## Ficou para mais tarde
+
+- **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. O tom de cada profissão entra na biblioteca de textos (T9).
+- **O aviso de privacidade de uma clínica com várias profissões:** usa a conservação da profissão principal. Vê-se na T6.
 
 ## O que falta perguntar (opcional)
 

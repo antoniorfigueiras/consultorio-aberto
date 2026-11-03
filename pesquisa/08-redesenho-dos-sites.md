@@ -39,7 +39,7 @@ Datas que mandam:
 - **A publicação** só copia o CSS e as letras da família. A rota `/recursos/sites/` só serve CSS e letras.
 - **Decidido com o dono a 2 de novembro:**
   - sem "Guardar nos contactos";
-  - as urgências (112 e SNS 24) numa linha junto dos botões de contacto, em todos os sites e sem interruptor;
+  - as urgências (112 e SNS 24) numa linha junto dos botões de contacto, sem interruptor, em todos os sites com psicologia (desde 3/11, as outras profissões não a têm);
   - a identificação legal em ficha;
   - as barras de scroll finas, também na janela "Marcar consulta".
 - **Testes:** `identidade` (15) e `familias` (29). Os testes antigos continuam a passar.

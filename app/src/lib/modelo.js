@@ -6,6 +6,7 @@ import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensa
 import { LARGURAS_WEBP, nomeWebp } from './fotografias';
 import { blocos, resumo, textosOrdenados } from './textos';
 import { aspetoDe } from './aspeto';
+import { daProfissao } from './profissao';
 import { cabecalhoDoSite } from './cabecalho';
 import { paginaTextoNova, paginasClienteNovo, usaNovoDesenho } from './sites/index.js';
 
@@ -51,6 +52,57 @@ export const linkDeMensagem = (config, mensagem) =>
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
 // As que se podem escolher: as "oculta" (nutrição, fisioterapia e terapia da fala) ficam escondidas até abrirmos para elas
 export const profissoesVisiveis = () => Object.fromEntries(Object.entries(profissoes()).filter(([, profissao]) => !profissao.oculta));
+
+// ---------- As profissões de um site, para os dois desenhos (este e o de lib/sites) ----------
+
+// As profissões que o site mostra: a de quem trabalha sozinho ou, numa clínica, as da equipa (cada pessoa pode ter a
+// sua; sem profissão, a da clínica). A principal vem primeiro.
+export function profissoesDoSite(dados) {
+  const daEquipa = dados.tipo === 'clinica' ? (dados.equipa ?? []).map((membro) => membro.profissao || dados.profissao) : [];
+  const chaves = daEquipa.length ? daEquipa : [dados.profissao];
+  return [...new Set([dados.profissao, ...chaves].filter((chave) => chaves.includes(chave) && profissoes()[chave]))];
+}
+
+// O selo de uma clínica: "Um psicólogo", "Equipa de 3 nutricionistas" ou, com várias profissões, "Equipa de 3 profissionais"
+export function seloDaEquipa(dados) {
+  const quantos = (dados.equipa ?? []).length;
+  const chaves = profissoesDoSite(dados);
+  const nomes = chaves.length === 1 ? daProfissao(chaves[0]).profissional : { masculino: 'profissional', plural: 'profissionais' };
+  return quantos === 1 ? `Um ${nomes.masculino}` : `Equipa de ${quantos} ${nomes.plural}`;
+}
+
+// Quem emite as cédulas da equipa de uma clínica, numa frase: "Na equipa, os psicólogos são membros da Ordem dos
+// Psicólogos Portugueses e os terapeutas da fala têm cédula profissional emitida pela ACSS (Portugal)."
+export function cedulasDaEquipa(dados) {
+  const partes = profissoesDoSite(dados).map((chave) => {
+    const { ordem, regulador } = profissoes()[chave];
+    const { plural } = daProfissao(chave).profissional;
+    return regulador === 'acss' ? `os ${plural} têm cédula profissional emitida pela ${ordem}` : `os ${plural} são membros da ${ordem}`;
+  });
+  return `Na equipa, ${porExtenso(partes)} (Portugal). A cédula de cada um está em «A equipa».`;
+}
+
+// As regras de cada profissão do site, em HTML, para o rodapé legal: o estatuto da ordem e o código ou, sem ordem (a
+// terapia da fala), a lei que a regula (codigoNome). Com várias profissões, cada uma leva o nome à frente.
+export function regrasDoSite(dados) {
+  const chaves = profissoesDoSite(dados).filter((chave) => profissoes()[chave].codigo);
+  return chaves.map((chave) => {
+    const profissao = profissoes()[chave];
+    const ligacao = `<a href="${escapar(profissao.codigo)}" rel="noopener">${escapar(profissao.codigoNome ?? 'Código Deontológico')}</a>`;
+    const regras = [profissao.estatuto && escapar(profissao.estatuto), ligacao].filter(Boolean).join(' e ');
+    return chaves.length > 1 ? `${escapar(profissao.nome)}: ${regras}` : regras;
+  });
+}
+
+// O tipo no JSON-LD (schema.org) da profissão principal: ProfessionalService, Physiotherapy ou MedicalBusiness, com a
+// especialidade (lib/profissao.js)
+export function tipoDoJsonLd(dados) {
+  const { tipo, especialidade } = daProfissao(dados.profissao).jsonLd;
+  return { '@type': tipo, ...(especialidade ? { medicalSpecialty: `https://schema.org/${especialidade}` } : {}) };
+}
+
+// A ordem (ou a ACSS) de uma pessoa da equipa, para a linha da cédula
+export const ordemDoMembro = (membro, dados) => (profissoes()[membro.profissao] ?? profissoes()[dados.profissao])?.ordem ?? '';
 export const configPrincipal = () => JSON.parse(ler('principal/config.json'));
 export const dadosFiscais = () => JSON.parse(ler('fiscal.json'));
 
@@ -127,6 +179,10 @@ const PARA_QUEM_DO_PEDIDO = {
   Casais: ['Para o casal', 'para o casal'],
   Famílias: ['Para a família', 'para a família'],
   Idosos: ['Para uma pessoa mais velha', 'para uma pessoa mais velha'],
+  // Os grupos das outras profissões (lib/profissao.js): a grávida e o desportista marcam para si
+  Bebés: ['Para um bebé', 'para um bebé'],
+  Grávidas: ['Para mim', 'para mim'],
+  Desportistas: ['Para mim', 'para mim'],
 };
 
 const HORAS_DO_PEDIDO = [
@@ -158,7 +214,7 @@ export function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp,
       ['Já tive consultas', `uma nova consulta (já tive consultas ${clinica ? 'convosco' : 'consigo'})`],
     ]),
     clinica && equipa.length > 1 ? perguntaDoPedido('com', 'Com quem?', [...equipa.map((membro) => [membro.nome, `com ${membro.nome}`]), ['Tanto faz', '']]) : '',
-    perguntaDoPedido('para', 'Para quem é?', (dados.paraQuem ?? []).filter((grupo) => PARA_QUEM_DO_PEDIDO[grupo]).map((grupo) => PARA_QUEM_DO_PEDIDO[grupo])),
+    perguntaDoPedido('para', 'Para quem é?', [...new Map((dados.paraQuem ?? []).filter((grupo) => PARA_QUEM_DO_PEDIDO[grupo]).map((grupo) => [PARA_QUEM_DO_PEDIDO[grupo][0], PARA_QUEM_DO_PEDIDO[grupo]])).values()]),
     presencial && online ? perguntaDoPedido('onde', 'Onde?', [['No consultório', 'no consultório'], ['Online', 'online']]) : '',
     perguntaDoPedido('horas', 'Que horas lhe dão mais jeito?', HORAS_DO_PEDIDO),
   ].join('');
@@ -357,7 +413,7 @@ function valoresDoSite(cliente, ligacoes) {
 
   const equipa = clinica ? dados.equipa ?? [] : [];
   const selos = [
-    clinica ? (equipa.length === 1 ? 'Um psicólogo' : `Equipa de ${equipa.length} psicólogos`) : `Cédula profissional n.º ${dados.cedula}`,
+    clinica ? seloDaEquipa(dados) : `Cédula profissional n.º ${dados.cedula}`,
     online ? 'Consultas online' : null,
     `Consultas de ${dados.duracao}`,
     outrasLinguas.length ? `Consultas em ${porExtenso(linguas.map(nomeDaLingua))}` : null,
@@ -367,17 +423,18 @@ function valoresDoSite(cliente, ligacoes) {
   // A identificação que a lei pede num site de saúde: a ordem que emite a cédula e as regras da profissão (Decreto-Lei
   // n.º 7/2004, artigo 10.º), o registo na ERS e o NIF (Regulamento da ERS n.º 1058/2016). Ver pesquisa/06-revisao-juridica.md.
   // Sem ordem (a terapia da fala), as regras são a lei que regula a profissão (codigoNome, em profissoes.json).
-  // Numa clínica: a empresa (denominação e NIF), o registo na ERS e a licença, se houver; as cédulas estão na equipa.
-  const regras = profissao.codigo
-    ? `Regras da profissão: ${[profissao.estatuto && escapar(profissao.estatuto), `<a href="${escapar(profissao.codigo)}" rel="noopener">${escapar(profissao.codigoNome ?? 'Código Deontológico')}</a>`].filter(Boolean).join(' e ')}.`
-    : '';
+  // Numa clínica: a empresa (denominação e NIF), o registo na ERS e a licença, se houver; as cédulas estão na equipa, cada
+  // uma com a sua ordem (ou a ACSS), e as regras são as de cada profissão da equipa (regrasDoSite).
+  const listaDeRegras = regrasDoSite(dados);
+  const regras = listaDeRegras.length ? `Regras ${listaDeRegras.length > 1 ? 'das profissões' : 'da profissão'}: ${listaDeRegras.join('; ')}.` : '';
   const identificacao = [
     clinica
-      ? `${escapar(dados.entidade || dados.nome)}${dados.entidade && dados.entidade !== dados.nome ? ` (${escapar(dados.nome)})` : ''}, ${escapar(dados.titulo)}. Os psicólogos da equipa são membros da ${escapar(profissao.ordem)} (Portugal): a cédula de cada um está em «A equipa».`
+      ? `${escapar(dados.entidade || dados.nome)}${dados.entidade && dados.entidade !== dados.nome ? ` (${escapar(dados.nome)})` : ''}, ${escapar(dados.titulo)}. ${escapar(cedulasDaEquipa(dados))}`
       : `${escapar(dados.nome)}, ${escapar(dados.titulo)}. Cédula profissional n.º ${escapar(dados.cedula)}, emitida pela ${escapar(profissao.ordem)} (Portugal).`,
     regras,
     dados.ers ? `Registo na Entidade Reguladora da Saúde n.º ${escapar(dados.ers)}.` : '',
-    clinica && dados.licenca ? `Licença de funcionamento n.º ${escapar(dados.licenca)}.` : '',
+    // A licença das clínicas e, na fisioterapia e na terapia da fala, de quem tem espaço próprio (Portaria 88/2024/1)
+    dados.licenca ? `Licença de funcionamento n.º ${escapar(dados.licenca)}.` : '',
     dados.nif ? `NIF ${escapar(dados.nif)}.` : '',
     // A morada onde está estabelecido: a do consultório ou, só com consultas online, a morada profissional
     dados.morada || dados.moradaProfissional ? `Morada: ${escapar(dados.morada || dados.moradaProfissional)}.` : '',
@@ -399,7 +456,7 @@ function valoresDoSite(cliente, ligacoes) {
               : `<div class="iniciais" aria-hidden="true">${escapar(iniciaisDoMembro)}</div>`;
             const areas = membro.areas?.length ? `<ul class="membro__areas">${membro.areas.map((area) => `<li>${escapar(area)}</li>`).join('')}</ul>` : '';
             return `
-          <li class="membro">${foto}<h3>${escapar(membro.nome)}</h3><p class="membro__titulo">${escapar(membro.titulo)}</p><p class="membro__cedula">Cédula profissional n.º ${escapar(membro.cedula)}, ${escapar(profissao.ordem)}</p>${membro.sobre ? `<p class="membro__sobre">${escapar(membro.sobre)}</p>` : ''}${areas}</li>`;
+          <li class="membro">${foto}<h3>${escapar(membro.nome)}</h3><p class="membro__titulo">${escapar(membro.titulo)}</p><p class="membro__cedula">Cédula profissional n.º ${escapar(membro.cedula)}, ${escapar(ordemDoMembro(membro, dados))}</p>${membro.sobre ? `<p class="membro__sobre">${escapar(membro.sobre)}</p>` : ''}${areas}</li>`;
           })
           .join('')}
         </ul>`,
@@ -495,7 +552,7 @@ function valoresDoSite(cliente, ligacoes) {
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    ...tipoDoJsonLd(dados),
     name: `${dados.nome} · ${dados.titulo}`,
     description: dados.apresentacao,
     telephone: `+${numeroInternacional(dados.telefone)}`,

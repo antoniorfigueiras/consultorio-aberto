@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { APP, abrirBaseDeDados, arrancarApp, executar, fazerPedido, json, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+const { APP, abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, json, obter, publicar, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const PROIBIDAS = /\b(cura|curar|garant\w*|eficaz|o melhor|únic[oa]|milagr\w*|sem efeitos secundários)\b/i;
 
@@ -49,6 +49,7 @@ executar(async () => {
   }
   verificar('"especialista" só com as especialidades que existem: as 3 da nutrição', PROFISSOES.nutricao.especialidades.length === 3 && PROFISSOES.fisioterapia.especialidades.length === 0 && PROFISSOES['terapia-da-fala'].especialidades.length === 0);
   verificar('a fisioterapia e a terapia da fala precisam de licença, a nutrição não', PROFISSOES.fisioterapia.licenca && PROFISSOES['terapia-da-fala'].licenca && !PROFISSOES.nutricao.licenca);
+  verificar('na fisioterapia, a ajuda da licença lembra o preçário à vista no consultório', /preçário à vista/.test(PROFISSOES.fisioterapia.notaDoEspaco) && !PROFISSOES['terapia-da-fala'].notaDoEspaco);
   verificar('na fisioterapia, sempre "Fisioterapeuta" e nenhuma "clínica" nos títulos', PROFISSOES.fisioterapia.titulos.join() === 'Fisioterapeuta' && !PROFISSOES.fisioterapia.titulosClinica.some((titulo) => /cl[ií]nica/i.test(titulo)));
   verificar('uma profissão que não existe conta como psicologia', daProfissao('inventada') === PROFISSOES[PROFISSAO_PREDEFINIDA] && cedulaValida('12345', 'inventada'));
 
@@ -113,6 +114,42 @@ executar(async () => {
       'e a clínica multidisciplinar fica com a profissão de cada um',
       r.status === 200 && clinica?.dados.equipa.map((membro) => membro.profissao).join() === 'psicologia,nutricao',
       JSON.stringify(r.corpo),
+    );
+    // ---------- Os sites de cada profissão, nos dois desenhos ----------
+    const admin = await entrarNoPainel();
+    const publicado = async (cliente) => {
+      await publicar(admin, cliente.id);
+      return fs.readFileSync(path.join(app.publicar, cliente.slug, 'index.html'), 'utf8');
+    };
+    const comIdentidade = (cliente) =>
+      base.bd
+        .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+        .run(JSON.stringify({ familia: 'editorial', semente: cliente.slug, matiz: 200, croma: 0.1, estrategia: 'complementar' }), cliente.id);
+    let site = await publicado(rita);
+    verificar(
+      'o site da fisioterapeuta: a Ordem dela, a licença do espaço e o tipo para o Google',
+      site.includes('emitida pela Ordem dos Fisioterapeutas') && site.includes('Licença de funcionamento n.º L-123/2024') && site.includes('"@type":"Physiotherapy"'),
+    );
+    site = await publicado(base.cliente('Rui Fala'));
+    verificar('o do terapeuta da fala: a cédula da ACSS e a lei que regula a profissão', site.includes('emitida pela ACSS') && site.includes('Decreto-Lei n.º 320/99') && site.includes('SpeechPathology'));
+    site = await publicado(clinica);
+    verificar(
+      'o da clínica com duas profissões: o selo, quem emite cada cédula e as regras de cada uma',
+      site.includes('Equipa de 2 profissionais') &&
+        site.includes('os psicólogos são membros da Ordem dos Psicólogos Portugueses e os nutricionistas são membros da Ordem dos Nutricionistas') &&
+        site.includes('Regras das profissões') && site.includes('1234N, Ordem dos Nutricionistas'),
+    );
+    comIdentidade(rita);
+    site = await publicado(base.cliente('Rita Fisio'));
+    verificar(
+      'no desenho novo, a fisioterapeuta tem a licença, o serviço "Sessão" e não tem a caixa de crise',
+      site.includes('data-familia="editorial"') && site.includes('Licença de funcionamento') && site.includes('Sessão') && !site.includes('808 24 24 24'),
+    );
+    comIdentidade(clinica);
+    site = await publicado(base.cliente('Clínica Equilíbrio'));
+    verificar(
+      'e a clínica com psicologia tem-na, com a ordem de cada pessoa e as regras das duas profissões',
+      site.includes('808 24 24 24') && site.includes('1234N, Ordem dos Nutricionistas') && site.includes('Regras das profissões') && site.includes('Equipa de 2 profissionais'),
     );
     base.fechar();
 
