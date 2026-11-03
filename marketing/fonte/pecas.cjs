@@ -707,6 +707,40 @@ const PUBLICACOES = [
         }),
     ],
   },
+
+  // ---------- O piloto: quem quer o site antes de todos (plano.md, "O piloto") ----------
+  {
+    pasta: '14-acesso-antecipado',
+    slides: [
+      () => capa({ etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', sub: 'Procuramos 5 psicólogos para o piloto.', tamanho: 124, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'O piloto', centrar: true, tamanho: 112,
+          titulo: 'Antes de abrirmos, *5 sites*.',
+          texto: 'Fazemos o site a 5 psicólogos, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.',
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'O que ganhas', centrar: true, fundo: 'linho',
+          titulo: 'O teu site, *já*.',
+          visual: lista(['Pronto em 48 horas, feito para ti', 'Grátis até 30 dias depois do lançamento', 'Sem compromisso: no fim, decides se ficas'], { topo: 64 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, etiqueta: 'O que pedimos', centrar: true,
+          titulo: 'A tua *opinião*.',
+          visual: lista(['Respostas curtas a 5 perguntas', 'Ou 15 minutos ao telefone, se preferires', 'O que mudavas, sem rodeios'], { topo: 64 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Queres entrar? Comenta *PILOTO*.',
+          texto: 'Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos.',
+          pedido: 'Comenta PILOTO',
+          nota: 'Só para psicólogos com cédula da Ordem.',
+        }),
+    ],
+  },
 ];
 
 // ---------- As stories ----------
@@ -852,6 +886,21 @@ const STORIES = [
       fundo: 'linho', etiqueta: 'Novidade', titulo: 'Tens uma *clínica*?', tamanho: 124,
       texto: 'O site da equipa, com a cédula de cada um. 499 € de entrada, com o primeiro ano.',
       visual: telemovelNaStory('clinica', { y: 940, altura: 600, largura: 470 }),
+    }),
+  },
+  // O piloto (o post 14): as respostas a uma story chegam às mensagens, por isso não precisa de autocolante
+  {
+    ficheiro: '29-acesso-antecipado',
+    html: story({
+      fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 116,
+      texto: 'Procuramos 5 psicólogos para o piloto: o site grátis, em troca da tua opinião. Responde a esta story com PILOTO.',
+    }),
+  },
+  {
+    ficheiro: '30-piloto-ultimos-dias',
+    html: story({
+      fundo: 'linho', etiqueta: 'Piloto', titulo: 'Ainda vais *a tempo*.', tamanho: 140,
+      texto: 'Comenta PILOTO no último post, ou responde a esta story. Escolhemos no domingo.',
     }),
   },
 ];

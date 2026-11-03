@@ -108,7 +108,7 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
     <section className="grupo" aria-labelledby="t-piloto">
       <h2 id="t-piloto">O piloto</h2>
       <p className="campo__ajuda">
-        Antes de abrir, 3 a 5 psicólogos da lista fazem o site sem pagar, em troca da opinião deles. Cada convite serve para um pedido, mesmo com o /comecar
+        Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles, escolhidos pelo post 14 (&quot;Comenta PILOTO&quot;) e pela lista. Cada convite serve para um pedido, mesmo com o /comecar
         fechado. O site fica grátis {ate}; para ficar com ele, a pessoa passa a fundador. Só a quem não conheces pessoalmente (marketing/plano.md, &quot;O
         piloto&quot;).
       </p>
@@ -184,7 +184,7 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
           <div className="campo">
             <label htmlFor="piloto-nota">Um convite para mandares à mão</label>
             <p className="campo__ajuda" id="piloto-nota-ajuda">
-              Para quem chegou pelo Instagram, por exemplo. Escreve o nome ou o email, só para saberes aqui de quem é cada ligação.
+              Para os escolhidos do Instagram (comentaram PILOTO ou mandaram mensagem). Escreve o @ ou o nome, só para saberes aqui de quem é cada ligação.
             </p>
             <input
               id="piloto-nota"

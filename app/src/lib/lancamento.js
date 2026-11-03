@@ -206,7 +206,7 @@ function pilotoHtml(inscrito) {
   const dias = Number(configPrincipal().diasPrecoLancamento) || 30;
   return `<section class="pergunta" id="piloto" aria-labelledby="t-piloto">
     <h2 id="t-piloto">Queres entrar no piloto?</h2>
-    <p>Antes de abrirmos, vamos fazer o site a 3 a 5 psicólogos da lista sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
+    <p>Antes de abrirmos, vamos fazer o site a 5 psicólogos sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
     <form method="post" action="/api/lancamento/piloto">
       <input type="hidden" name="t" value="${escapar(inscrito.token)}">
       <label class="pergunta__opcao"><input type="checkbox" name="piloto" value="sim" required> Quero ser convidado. Aceito receber um email com o convite, se for um dos escolhidos.</label>

@@ -7,7 +7,7 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 - **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana.
+- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta.
 - **Semanas 4 a 6** (22 de março a 11 de abril): da 7 à 12, duas por semana.
 - **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
 
@@ -294,3 +294,26 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 > Conheces uma clínica que precise? Partilha com ela.
 >
 > #psicologia #clinicadepsicologia #psicologos #consultorio
+
+
+## 14. Piloto: "Queres o teu site antes de todos?"
+
+**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (4 de março), com a story 29 no mesmo dia. Escolhe-se no domingo, 7 de março (ver "O piloto", no [plano](plano.md)).
+
+1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 psicólogos para o piloto.
+2. Antes de abrirmos, *5 sites*. Fazemos o site a 5 psicólogos, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.
+3. O teu site, *já*. Pronto em 48 horas, feito para ti. Grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas.
+4. A tua *opinião*. Respostas curtas a 5 perguntas. Ou 15 minutos ao telefone, se preferires. O que mudavas, sem rodeios.
+5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Só para psicólogos com cédula da Ordem.
+
+**Legenda:**
+
+> Antes de abrirmos, vamos fazer o site a 5 psicólogos, sem pagarem nada. É o nosso piloto: em troca, pedimos-vos a vossa opinião sincera, em 5 perguntas ou em 15 minutos ao telefone.
+>
+> O site fica pronto em 48 horas e é grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas com ele.
+>
+> Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 7 de março. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
+>
+> Só para psicólogos com cédula da Ordem.
+>
+> #psicologia #psicologos #consultorio #psicologiaclinica

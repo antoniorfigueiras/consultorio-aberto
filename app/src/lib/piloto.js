@@ -7,11 +7,12 @@ import { fimDoPrecoDeLancamento, preLancamento } from './lancamento';
 import { configPrincipal, escapar } from './modelo';
 import { urlDoSite } from './rede';
 
-// O piloto (decidido a 3/11/2026): antes de abrirmos, 3 a 5 psicólogos da lista fazem o site sem pagar, em troca da
-// opinião deles, para a app ser testada por pessoas reais antes de haver vendas. Cada um recebe um convite
-// (/comecar?piloto=<código>) que serve para um pedido. O site fica grátis até ao fim do preço de lançamento; para ficar
-// com ele, a pessoa passa a fundador, já com a atividade aberta. O pedido fica com "piloto": "sim" (lib/campos.js), e
-// os pagamentos não o contam como "a cobrar" enquanto não houver nenhum (lib/pagamentos.js).
+// O piloto (decidido a 3/11/2026): antes de abrirmos, 5 psicólogos fazem o site sem pagar, em troca da opinião deles,
+// para a app ser testada por pessoas reais antes de haver vendas. Escolhem-se pelo Instagram (o post 14, "Comenta
+// PILOTO") e pela lista. Cada um recebe um convite (/comecar?piloto=<código>) que serve para um pedido. O site fica
+// grátis até ao fim do preço de lançamento; para ficar com ele, a pessoa passa a fundador, já com a atividade aberta.
+// O pedido fica com "piloto": "sim" (lib/campos.js), e os pagamentos não o contam como "a cobrar" enquanto não houver
+// nenhum (lib/pagamentos.js).
 //
 // Os emails: a lista de lançamento só promete o email do lançamento, por isso o convite só vai por email a quem pediu
 // para entrar no piloto, na página de confirmação (lib/lancamento.js). Os outros recebem-no à mão, pela mensagem pronta.
@@ -54,10 +55,10 @@ export const ligacaoDoPiloto = (codigo, origem = '') => `${urlPublico() || orige
 const condicoes = () =>
   `O site fica grátis ${ateQuandoEGratis()}, sem compromisso. Se depois quiseres ficar com ele, passas a fundador, com um preço só para os primeiros. Se não, não pagas nada e enviamos-te os ficheiros do site.`;
 
-// A mensagem pronta para mandar à mão, do ola@ ou do Instagram do projeto
+// A mensagem pronta para mandar à mão, do Instagram do projeto (a quem comentou PILOTO ou mandou mensagem) ou do ola@
 export const mensagemDoPiloto = (ligacao) =>
   [
-    'Olá! Estás na lista do Consultório Aberto e, antes de abrirmos, estamos a convidar uns poucos psicólogos para um piloto: fazemos o teu site sem pagares nada e, em troca, pedimos-te a tua opinião sincera.',
+    'Olá! Obrigado por quereres entrar no piloto do Consultório Aberto: és um dos escolhidos. Fazemos o teu site sem pagares nada e, em troca, pedimos-te a tua opinião sincera.',
     condicoes(),
     `Este link é só teu e serve para um pedido: ${ligacao}`,
   ].join('\n\n');

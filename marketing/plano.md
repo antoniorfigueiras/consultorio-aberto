@@ -74,11 +74,11 @@ Ritmo: **2 publicações por semana** (por exemplo, terça e quinta, ao fim do d
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
 | 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) | Stories 28 (vídeo: escreve o teu nome), 1, 2 e 7 | 10 mensagens a psicólogos com seguidores (ver "Parcerias"). Os primeiros convites do piloto (ver "O piloto") |
-| 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook. Os últimos convites do piloto |
+| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 1, 29 (com o post 14) e 30 (no sábado) | 10 mensagens a psicólogos com seguidores (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
+| 2 | 8 a 14 de março | Post 4 (agenda cheia) | Stories 2, 3a e 3b, 10 e 11 | Partilhar a calculadora e o consentimento informado grátis em 2 ou 3 grupos de psicólogos no Facebook. Na segunda, os convites do piloto aos 5 escolhidos |
 | 3 | 15 a 21 de março | Post 5 (Google Maps) | Stories 4, 5, 9 e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria |
 | 4 | 22 a 28 de março (Páscoa) | Posts 7 e 8 (plataformas; a primeira página) | Stories 8, 13, 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, e de onde. As opiniões do piloto, até ao fim do mês |
-| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 16, 17 e 18 | As primeiras stories das parcerias |
+| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) | Stories 7, 16, 17 e 18 | As primeiras stories das parcerias |
 | 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) | Stories 19 (passa à frente), 20 e 21 | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
 | 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
@@ -117,22 +117,42 @@ Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel q
 
 ## O piloto (decidido a 3/11/2026)
 
-Antes de abrir, 3 a 5 psicólogos da lista fazem o site sem pagar, em troca da opinião deles. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
+Antes de abrir, 5 psicólogos fazem o site sem pagar, em troca da opinião deles. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
 
 - **Quando:**
-  - os convites saem nas semanas 1 e 2 (1 a 14 de março);
-  - as opiniões chegam até ao fim de março, para haver tempo de corrigir antes do fim da fase 2 do redesenho (2 de abril).
-- **Quem:** confirmados da lista que não conheças pessoalmente, o mais variados possível:
+  - **a chamada:** na quinta da semana 1 (4 de março), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, a story 30 ("Ainda vais a tempo");
+  - **a escolha:** no domingo, 7 de março; os convites saem na segunda, 8;
+  - **as opiniões:** chegam até ao fim de março, para haver tempo de corrigir antes do fim da fase 2 do redesenho (2 de abril).
+- **Quem pode entrar:** psicólogos com cédula da Ordem, por três portas:
+  - comentam PILOTO no post 14;
+  - respondem às stories 29 e 30 ou enviam mensagem;
+  - marcam a caixa "Queres entrar no piloto?" na página de confirmação da lista.
+- **Como escolher os 5:** pela variedade, entre quem não conheces pessoalmente:
   - um com consultório e fotografias;
   - um só online;
-  - um recém-formado;
+  - um a começar;
+  - um noutra cidade;
   - se aparecer, uma clínica pequena.
-- **Como:**
-  - quem confirma a inscrição na lista vê a pergunta "Queres entrar no piloto?" e, se marcar a caixa, aceita receber o convite por email (a lista só promete o email do lançamento: sem esta caixa, não se escreve a ninguém);
-  - no painel, em "Lista de lançamento" → "O piloto", aparecem em "Pediram para entrar": escolhes os mais variados e carregas em "Enviar o convite por email";
-  - para quem chegar por mensagem no Instagram, crias lá um convite à mão e copias a mensagem pronta;
+
+  Escolhe sempre por estes critérios, nunca à sorte. Não lhe chames sorteio nem passatempo: um sorteio com prémio precisa de autorização prévia.
+- **As mensagens, sempre do Instagram do projeto:**
+  - **Resposta pública a cada comentário:**
+
+    > Obrigado! Enviámos-te mensagem (vê nos pedidos de mensagem).
+
+  - **Mensagem a quem comentou ou respondeu:**
+
+    > Olá, [nome]! Obrigado por quereres entrar no piloto. Para escolhermos os 5, diz-nos três coisas: onde dás consultas (a cidade, ou se é só online), há quanto tempo tens consultório (ou se ainda vais abrir) e se já tens site. Escolhemos no domingo e respondemos a todos.
+
+  - **Aos escolhidos:** no painel, em "Lista de lançamento" → "O piloto", crias o convite com o @ da pessoa e copias a mensagem pronta, com o link só dela. A quem marcou a caixa na lista, carregas em "Enviar o convite por email".
+  - **Aos outros:**
+
+    > Obrigado por quereres entrar! Desta vez escolhemos outros colegas, para termos casos variados. Entra na lista (ligação na bio): no dia em que abrirmos, tens o preço de lançamento.
+- **Depois do convite:**
   - cada convite serve para um pedido: a pessoa faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em 48 horas;
-  - com o site publicado, carregas em "Pedir a opinião" (o email com as cinco perguntas abaixo) e, uma semana antes do fim, em "Avisar do fim do piloto". As respostas chegam ao `ola@`.
+  - com o site publicado, carregas em "Pedir a opinião" (o email com as cinco perguntas abaixo);
+  - uma semana antes do fim, carregas em "Avisar do fim do piloto";
+  - as respostas chegam ao `ola@`.
 - **O que pedes em troca:** respostas curtas, por escrito, a cinco perguntas (ou 15 minutos de chamada, se a pessoa preferir):
   1. O que foi mais difícil ou confuso no `/comecar`?
   2. O site parece teu? O que mudavas?

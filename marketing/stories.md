@@ -8,11 +8,11 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 | Semana | Stories |
 |---|---|
-| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 1 (pergunta rápida), 2 (caixa de perguntas), 7 (isto ou aquilo) |
-| 2 (8 a 14 de março) | 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
+| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 1 (pergunta rápida), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
+| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 10 (consentimento grátis), 11 (horários livres) |
 | 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 9 (quiz do IRS Jovem), 12 (os papéis) |
 | 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 13 (caixa de perguntas), 14 (diretório), 15 (dica da cédula) |
-| 5 (29 de março a 4 de abril) | 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
+| 5 (29 de março a 4 de abril) | 7 (isto ou aquilo), 16 (manter o site em dia), 17 (aviso de férias), 18 (guia de quanto cobrar) |
 | 6 (5 a 11 de abril) | 19 (passa à frente), 20 (cartões e cartaz), 21 (resumo de segunda) |
 | 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
 | 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
@@ -185,3 +185,13 @@ Duas stories seguidas.
 
 - **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), muda de estilo e de cor, e acaba em "Experimenta com o teu nome".
 - **Autocolante de ligação:** "Experimentar", para `consultorioaberto.pt/?de=instagram-stories#experimenta` (a secção "Experimenta aqui" da página principal).
+
+## 29. Acesso antecipado (semana 1, no dia do post 14)
+
+- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 psicólogos para o piloto. Responde a esta story com PILOTO.
+- **Sem autocolante:** as respostas à story chegam às mensagens. Logo a seguir, partilha também o post 14 nas stories.
+
+## 30. Piloto: últimos dias (semana 1, no sábado)
+
+- **Imagem:** `30-piloto-ultimos-dias.png`: "Ainda vais a tempo." Comenta PILOTO no último post, ou responde a esta story. Escolhemos no domingo.
+- **Sem autocolante.** Se ainda não chegaram 5 pessoas variadas, deixa-a ficar e partilha o post 14 outra vez.
