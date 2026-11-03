@@ -19,13 +19,13 @@ fisioterapeutas e terapeutas da fala.
 | T7 | A calculadora para as quatro: a escolha da profissão (também na ligação, `?profissao=nutricao`), "consulta" ou "sessão", o IVA e a quota de cada Ordem nos custos; as contas são as mesmas | Feita a 3/11 |
 | T8 | O marketing (`marketing/`): o público, a mensagem, o nome e a bio para as quatro; os posts 15 a 17 (nutricionistas, fisioterapeutas, terapeutas da fala) e as stories 31 a 36; os posts 1, 6, 12, 13 e 14, as stories 12, 14, 15 e 29 e a capa do Facebook refeitos; o calendário com todas as semanas a falar de fisioterapeutas e de terapeutas da fala; os grupos e as parcerias de cada profissão; o piloto com 2 psicólogos e 1 de cada outra; sem "cookies". Na segunda volta: as peças de cada profissão nas cores dela, os posts 18 (sabias que?) e 19 (só quem tem consultório), as stories com quiz e resposta, sondagens e emoji (37 a 43) e as stories das profissões refeitas, com fotografias num arco. Na terceira: formatos de criador (posts 19 a 22: só quem tem consultório percebe, POV, as notas do telemóvel, a opinião impopular; stories 44 a 47: o bingo, "Adiciona o teu", termina a frase, a agenda) | Feita a 3/11 |
 | T9 | Os modelos (Atelier, Mosaico, os exemplos, um por profissão, a biblioteca de textos) | Por fazer |
-| T10 | Os números: o mercado de cada profissão e as metas da lista | Por fazer |
+| T10 | Os números (`07-crescimento-e-numeros.md`): o mercado de cada profissão (~46.000, mais os terapeutas da fala), a meta da lista por profissão (110, 40, 20 e 10, com as semanas 4 e 6) e os ~63 clientes do 1.º ano por profissão; os 12.000 € e os 180 confirmados ficam | Feita a 3/11 |
 | T11 | O fecho: os testes todos, as larguras, o contraste, o README | Por fazer |
 
 **As datas:**
 - **até 12 de fevereiro:** da T1 à T5. Ponto de controlo: vês uma fisioterapeuta e uma nutricionista em Editorial;
 - **até 19 de fevereiro:** T9, com as três famílias;
-- **até 26 de fevereiro:** T10 e T11. A página vai para o ar;
+- **até 26 de fevereiro:** T11. A página vai para o ar;
 - **até 25 de março:** a revisão dos documentos das outras três profissões (a T6 está feita; mostram "Modelo por rever" até lá).
 
 ## As decisões seguidas (as recomendações, sem objeção)

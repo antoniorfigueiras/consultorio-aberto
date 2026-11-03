@@ -1,6 +1,6 @@
 # Crescimento e números · Consultório Aberto
 
-Escrito a 30/10/2026. São estimativas, para decidir com os pés no chão: confirma os impostos com um contabilista antes de contares com eles.
+Escrito a 30/10/2026 e revisto a 3/11/2026, com as quatro profissões (psicologia, nutrição, fisioterapia e terapia da fala). São estimativas, para decidir com os pés no chão: confirma os impostos com um contabilista antes de contares com eles.
 
 ## A meta: 12.000 € no 1.º ano
 
@@ -17,15 +17,41 @@ Decidida a 30/10/2026: faturar 12.000 € no ano a seguir ao lançamento, com un
 | Meados de janeiro de 2028 | ~10.000 € (e 3 clínicas no ano) | Painel, nos pagamentos |
 | Meados de abril de 2028 (o ano completo) | ~12.000 € | Painel, nos pagamentos |
 
-**Com o lançamento em abril, o verão chega cedo:** julho e sobretudo agosto são meses fracos para os psicólogos, e chegam logo depois dos dois primeiros meses. Se a etapa de agosto ficar abaixo, conta com isso antes de mudar a mensagem; setembro costuma compensar.
+**A lista por profissão** (`/painel/lancamento` mostra os confirmados de cada uma; uma clínica conta na profissão principal):
+
+| | Psicologia | Nutrição | Fisioterapia | Terapia da fala | Total |
+|---|---|---|---|---|---|
+| Semana 4 | 55 | 20 | 10 | 5 | 90 |
+| Semana 6 | 83 | 30 | 15 | 7 | 135 |
+| Antes de lançar | 110 | 40 | 20 | 10 | 180 |
+
+A divisão vem do tamanho de cada mercado, de quanto cada profissão encaixa no produto e do peso que tem no marketing (ver "O mercado das quatro profissões", abaixo). O que conta é o total: se uma profissão ficar muito abaixo (por exemplo, menos de metade na semana 4), reforçam-se os grupos e as parcerias dela antes de mudar a mensagem toda.
+
+**Com o lançamento em abril, o verão chega cedo:** julho e sobretudo agosto são meses fracos para os consultórios, e chegam logo depois dos dois primeiros meses. Se a etapa de agosto ficar abaixo, conta com isso antes de mudar a mensagem; setembro costuma compensar.
 
 Depois do lançamento, o ritmo é de 3 a 4 clientes novos por mês: cerca de 1 por semana. Se uma etapa falhar por pouco, compensa-se na seguinte; se falhar por muito (por exemplo, menos de 60 confirmados na semana 4), muda-se a mensagem, o canal ou a oferta, como diz o `marketing/plano.md`.
 
 A "semana do lançamento" conta as vendas, mas cada site só se paga depois de aprovado (48 horas depois do pedido): os 22 pedidos da semana entram na faturação ao longo das duas semanas seguintes.
 
+## O mercado das quatro profissões
+
+Desde 3/11/2026, o lançamento é para quatro profissões (`11-quatro-profissoes.md`). As fontes estão em `10-outras-profissoes.md` e em `02-plano-consultorio-aberto.md`.
+
+| | Profissionais | Quanto encaixam no produto |
+|---|---|---|
+| **Psicologia** | Mais de 26.000 membros da Ordem; 1530 começaram o estágio em 2025 | Muito: muitos têm consultório próprio ou trabalham a recibos verdes, e é para eles que o produto nasceu |
+| **Nutrição** | 5.488 com inscrição ativa (6.412 membros efetivos), no fim de 2025 | Muito: muito trabalho por conta própria e online, e a cédula à vista conta (a Ordem recebe queixas de quem usa o título sem ela) |
+| **Fisioterapia** | 14.485 cédulas em setembro de 2025 (eram 10.208 em 2023; a Ordem prevê ~16.000 no fim de 2026) | Menos: muitos estão empregados em clínicas e ginásios. Encaixam sobretudo as clínicas e quem tem espaço próprio (com licença) |
+| **Terapia da fala** | Sem número oficial (1.564 cédulas em 2011, hoje mais) | Pequeno: muito trabalho com crianças, em clínicas, escolas e no SNS. Encaixa quem tem gabinete |
+| **Total** | **Cerca de 46.000, mais os terapeutas da fala: uns 80% mais do que só os psicólogos** | |
+
+- **O que muda:** o mercado quase duplica, e as clínicas com várias profissões passam a contar. O esforço de marketing é o mesmo (um só perfil, o mesmo calendário), por isso a lista não cresce 80%: cresce o alcance de cada publicação e o número de grupos e parcerias.
+- **A meta continua a ser 180 confirmados e 12.000 € no 1.º ano** (decidido a 3/11/2026): o mercado maior torna-a mais segura, não maior.
+- **A divisão da lista** (a tabela da meta): os psicólogos são mais de metade do mercado e o produto nasceu para eles (61%). Os nutricionistas são poucos, mas encaixam muito e têm peso no marketing (22%). Os fisioterapeutas são muitos, mas encaixam menos (11%). Os terapeutas da fala são poucos (6%).
+
 ## O primeiro ano, em três cenários
 
-O primeiro ano conta-se a partir do lançamento: de 20 de abril de 2027 a abril de 2028. A entrada já inclui o 1.º ano, por isso, neste ano, só entram entradas; as anuidades começam no 2.º.
+O primeiro ano conta-se a partir do lançamento: de 20 de abril de 2027 a abril de 2028. A entrada já inclui o 1.º ano, por isso, neste ano, só entram entradas; as anuidades começam no 2.º. Os cenários contam as quatro profissões juntas: os preços são iguais para todas.
 
 ### O que se assume em cada cenário
 
@@ -81,7 +107,7 @@ Notas:
 
 No cenário realista, dos ~7.000 € saem ~200 € de custos fixos, ~150 € de extras e ~1.750 € guardados para o IRS. O IRS é a parte que mais pesa e a mais incerta:
 
-- **Ninguém o desconta por ti.** A empresa onde trabalhas só retém sobre o salário. Os psicólogos que te pagam, quase todos sem contabilidade organizada, não têm de reter; e, abaixo dos 15.000 € por ano, estás provavelmente dispensado de retenção mesmo com as clínicas que forem empresas.
+- **Ninguém o desconta por ti.** A empresa onde trabalhas só retém sobre o salário. Os profissionais que te pagam, quase todos sem contabilidade organizada, não têm de reter; e, abaixo dos 15.000 € por ano, estás provavelmente dispensado de retenção mesmo com as clínicas que forem empresas.
 - **Paga-se no ano seguinte**, na declaração de IRS: o de 2027 entra no IRS entregue em 2028, somado ao salário. A partir do 2.º ano podem pedir-te pagamentos por conta (adiantamentos a meio do ano).
 - **Deve ser menos do que um quarto:** no regime simplificado, só 75% ou 35% da faturação contam como rendimento (conforme o código da atividade); no ano em que abres atividade e no seguinte, essa parte ainda é reduzida (em 50% e 25%, se cumprires as condições); e, até aos 35 anos, o IRS Jovem pode isentar uma boa parte. Com 12.000 € faturados, a conta pode ir de algumas centenas a uns 2.500 €.
 - **Por isso guarda-se um quarto numa conta à parte**, como teto prudente, e acerta-se o valor com uma simulação (contabilista ou simulador do Portal das Finanças, com o teu salário) antes de abrires atividade. Se a conta for mais baixa, sobra mais: no realista, perto de 6.000 €.
@@ -100,6 +126,17 @@ Fica entre o realista e o excelente. Uma combinação que lá chega:
 | Clínicas | 3 (a 499 €) = 1.497 € |
 | **Total** | **~63 clientes, ~12.000 €** |
 
+Por profissão, com a mesma divisão da lista:
+
+| | Psicologia | Nutrição | Fisioterapia | Terapia da fala | Total |
+|---|---|---|---|---|---|
+| Compram no lançamento | 13 | 5 | 3 | 1 | 22 |
+| Clientes novos no resto do ano | 23 | 8 | 5 | 2 | 38 |
+| Clínicas (por exemplo, 2 de psicologia e 1 com várias profissões) | 2 | | | | 3 |
+| **Ao fim do ano** | **~38** | **~13** | **~8** | **~3** | **~63** |
+
+Se as clínicas com várias profissões pegarem, são elas que mais sobem a faturação: cada uma vale o mesmo que 2,5 sites individuais na entrada e mais de 2 nas anuidades.
+
 - Ficam ~8.700 € para ti (12.000 € menos ~350 € de custos e ~3.000 € guardados para o IRS), com umas 70 horas no ano. Não passa o limite do IVA.
 - **O que tem de correr bem:** a lista chegar aos 180 confirmados nas 8 semanas (mais 30 do que o objetivo de 150), e depois 3 a 4 clientes por mês, que vêm do boca a boca, das parcerias, dos guias no Google e das clínicas.
 - **Os sinais a seguir:** ao fim de 4 semanas de Instagram, ~90 confirmados (é o ponto de situação 1 do plano de marketing); no lançamento, mais de 20 vendas na primeira semana; depois, 1 cliente novo por semana.
@@ -113,8 +150,8 @@ Fica entre o realista e o excelente. Uma combinação que lá chega:
 | Só sites | ~1.100 (1.100 × 110 € = 121.000 €) | ~120 (× 199 € = 24.000 €) | ~145.000 € |
 | Sites e a agenda (+80 € por ano, em metade dos clientes) | ~800 (88.000 € + 32.000 €) | ~120 (24.000 €) | ~144.000 € |
 
-- **É possível, mas não no 1.º nem no 2.º ano.** No cenário realista, chega-se a ~36 clientes no fim do 1.º ano; a 800 ou 1.100 só ao fim de 4 a 6 anos, e só se o boca a boca e o Google funcionarem, com as clínicas, as outras profissões (nutrição, fisioterapia, terapia da fala) e a agenda a ajudar.
-- **O mercado chega:** a Ordem tem mais de 26.000 membros e entram ~1.500 por ano. 1.000 clientes são uns 4% dos membros (nem todos têm consultório, por isso a fatia real dos que têm é maior).
+- **É possível, mas não no 1.º nem no 2.º ano.** No cenário realista, chega-se a ~36 clientes no fim do 1.º ano; a 800 ou 1.100 só ao fim de 4 a 6 anos, e só se o boca a boca e o Google funcionarem, com as clínicas (também as de várias profissões) e a agenda a ajudar.
+- **O mercado chega:** as quatro profissões somam cerca de 46.000 profissionais, mais os terapeutas da fala, e só na psicologia entram ~1.500 por ano. 1.000 clientes são uns 2% (nem todos têm consultório, por isso a fatia real dos que têm é maior).
 - **A esse nível, já não é um projeto paralelo:** 1.000 clientes pedem 1.000 a 2.000 horas de trabalho por ano (pessoas a ajudar), uma empresa e contabilista. E o IVA: com preços finais, quase um quinto do que se fatura é IVA, por isso dos 144.000 € ficam ~117.000 € antes dos custos e dos impostos da empresa.
 - **O que mais faz subir a média por cliente:** as clínicas (249 € por ano, mais 30 € por profissional a mais) e a agenda. É por isso que estão no plano.
 
@@ -137,8 +174,8 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 ### Fase 2 · Crescer com o que já existe (agosto a dezembro de 2027)
 
 - Pagamentos por referência Multibanco e MB Way automáticos e um programa de faturação certificado, quando passar de uns 10 clientes por mês.
-- O diretório e os guias a trazer psicólogos e pacientes pelo Google; parcerias; clínicas.
-- Abrir as outras profissões (nutrição, fisioterapia, terapia da fala) se a opção "Outra" da lista o justificar.
+- Os diretórios das quatro profissões e os guias a trazer profissionais e pacientes pelo Google; parcerias; clínicas.
+- Ver que profissões trazem clientes (o painel conta-os) e reforçar as que ficam abaixo; abrir outras se a opção "Outra" da lista o justificar.
 - Registar a marca no INPI (pouco mais de 100 €), antes de o nome valer dinheiro.
 - **Sinal para a agenda:** 40 a 60 clientes, e as marcações e as faltas no topo das respostas.
 
@@ -146,9 +183,9 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 
 É o passo que faz do Consultório Aberto uma alternativa à Doctoralia, e o único que guarda dados de pacientes. Por isso começa pelo jurídico, e não pelo código:
 
-1. **Jurídico:** uma consulta com um advogado de proteção de dados, um acordo de dados novo com os psicólogos, a avaliação de impacto, o aviso aos pacientes e um serviço de SMS na União Europeia.
+1. **Jurídico:** uma consulta com um advogado de proteção de dados, um acordo de dados novo com os profissionais, a avaliação de impacto, o aviso aos pacientes e um serviço de SMS na União Europeia.
 2. **Técnico:** os dados da agenda numa base à parte e cifrada, entrada com dois passos no painel, registo de quem vê o quê, cópias cifradas e apagamento automático das marcações antigas.
-3. **Produto:** o paciente escolhe a hora, recebe a confirmação e os lembretes (email e SMS), e desmarca sozinho; a agenda liga-se ao Google Calendar do psicólogo.
+3. **Produto:** o paciente escolhe a hora, recebe a confirmação e os lembretes (email e SMS), e desmarca sozinho; a agenda liga-se ao Google Calendar do profissional.
 4. **Preço (a testar):** a agenda como extra, por exemplo mais 60 a 90 € por ano. Mesmo assim, o total fica muito abaixo dos ~800 € por ano da Doctoralia.
 
 ### Fase 4 · Empresa (quando a faturação passar de ~3.000 € por mês em média, ou seja ~36.000 € por ano, ou com a agenda)
@@ -159,6 +196,6 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 ## O que já está pronto para crescer
 
 - **A aplicação aguenta centenas de clientes num servidor de 5 a 8 € por mês:** os sites são estáticos, a base de dados é pequena e há cópias de segurança.
-- **Medir já está feito:** de onde vêm os inscritos e os pedidos (`/painel/origens`), os pagamentos e as renovações (painel de cada cliente) e o que os psicólogos querem (a pergunta da lista).
+- **Medir já está feito:** de onde vêm os inscritos e os pedidos (`/painel/origens`), os pagamentos e as renovações (painel de cada cliente) e o que os profissionais querem (a pergunta da lista).
 - **Sem dados de pacientes**, não há nada a reconstruir quando a agenda chegar: entra ao lado, com a sua base à parte.
-- **Outras profissões e clínicas** já existem na aplicação: abrem-se, não se fazem de novo.
+- **As quatro profissões e as clínicas com várias profissões** já estão na aplicação desde 3/11/2026; outras abrem-se da mesma forma (`app/src/lib/profissao.js` e `app/modelos/site/profissoes.json`).

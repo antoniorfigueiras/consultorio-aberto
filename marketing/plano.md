@@ -4,7 +4,7 @@
 
 **180 profissionais confirmados na lista de lançamento, das quatro profissões, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta do 1.º ano: 12.000 € de faturação (`pesquisa/07-crescimento-e-numeros.md`).
 
-Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar. A divisão por profissão vem do tamanho de cada mercado (`pesquisa/07`); o painel mostra os confirmados de cada uma.
+Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar. Por profissão (`pesquisa/07`, "A lista por profissão"): **110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala**; na semana 4, 55, 20, 10 e 5. O painel mostra os confirmados de cada uma. O que conta é o total: se uma ficar muito abaixo, reforçam-se os grupos e as parcerias dela.
 
 ## A quem falamos
 
