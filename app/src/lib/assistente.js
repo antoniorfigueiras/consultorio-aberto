@@ -1,10 +1,10 @@
 // Perguntas do assistente de pedido (/comecar) e como as respostas se transformam nos dados do site.
 // Corre no browser e no servidor: não pode importar módulos do Node.
-import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
 import { PROFISSAO_PREDEFINIDA, PROFISSOES, cedulaValida, comMaiuscula, daProfissao, profissaoValida } from './profissao';
 import { arrumarDominio, erroDoDominio } from './dominio';
-import { CORES_DO_GOSTO, FAMILIAS_DAS_PROPOSTAS, SENTIR } from './sites/identidade/propostas.js';
+import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
+import { CORES_DO_GOSTO, FAMILIAS_DAS_PROPOSTAS, SENTIR, propostasPara } from './sites/identidade/propostas.js';
 import { erroDoTelefone } from './telefone';
 
 // As listas de cada profissão (os títulos, os públicos, as áreas e as durações) estão em lib/profissao.js. Estas são as
@@ -68,10 +68,6 @@ export const RESPOSTAS_INICIAIS = {
   vagas: '',
   rede: '',
   sobre: '',
-  // O aspeto do desenho antigo (lib/aspeto.js): só para os sites sem identidade
-  estilo: ESTILO_PREDEFINIDO,
-  cor: '',
-  letra: LETRA_PREDEFINIDA,
   // O gosto (as perguntas de lib/sites/identidade/propostas.js), a semente sorteada ao abrir o /comecar e a proposta
   // escolhida (uma identidade: família, cores e semente). Sem escolha, fica a primeira proposta.
   gosto: { sentir: '', cores: '', intensidade: '' },
@@ -333,14 +329,12 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
 
   const preco = String(r.preco ?? '').trim().replace('.', ',');
 
-  // O aspeto do desenho antigo: o que não for uma das opções fica com o predefinido
-  const aspeto = {
-    estilo: ESTILOS.some((opcao) => opcao.valor === r.estilo) ? r.estilo : ESTILO_PREDEFINIDO,
-    cor: CORES.some((opcao) => opcao.valor === r.cor) ? r.cor : '',
-    letra: LETRAS.some((opcao) => opcao.valor === r.letra) ? r.letra : LETRA_PREDEFINIDA,
-  };
-  // A proposta escolhida: com ela, o site desenha-se no novo desenho
-  const identidade = identidadeDasRespostas(r.identidade);
+  // A proposta escolhida; sem ela (respostas de antes das propostas, ou um pedido feito pela API), o aspeto mais parecido
+  // com o estilo e a cor antigos, se os houver, ou a primeira proposta (como o /comecar mostraria). A abertura com o
+  // retrato muda sozinha para o monograma se não houver fotografia (sites/familias/comuns.js, inicioPossivel).
+  const identidade =
+    identidadeDasRespostas(r.identidade) ??
+    (r.estilo || r.cor ? identidadeDoAspetoAntigo(r, { semente: nome }) : { ...propostasPara({ semente: nome || 'site', gosto: {} })[0], variantes: { inicio: 'retrato' } });
   // O domínio pedido, por registar (lib/dominiosPedidos.js); na pré-visualização não conta
   const dominioPedido = arrumarDominio(r.dominioPedido);
   const dominioPorNos = !rascunho && dominioPedido && !erroDoDominio(dominioPedido) ? { dominio: dominioPedido, estado: 'pedido', pedidoEm: new Date().toISOString(), registadoEm: '' } : null;
@@ -357,7 +351,6 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     ...(clinica ? { equipa, entidade: texto(r.entidade), licenca: texto(r.licenca) } : {}),
     // A licença de quem trabalha sozinho, na fisioterapia e na terapia da fala (Portaria 88/2024/1)
     ...(!clinica && daSua.licenca && texto(r.licenca) ? { licenca: texto(r.licenca) } : {}),
-    ...aspeto,
     ers: texto(r.ers),
     nif: String(r.nif ?? '').replace(/\s+/g, ''),
     frase,

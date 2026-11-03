@@ -1,4 +1,5 @@
 import { after } from 'next/server';
+import { comIdentidadeNova } from '@/lib/aspetoDoSite';
 import { atualizarCliente } from '@/lib/bd';
 import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/campos';
 import { normalizarEquipa } from '@/lib/equipa';
@@ -31,19 +32,30 @@ export async function PUT(pedido) {
     else if (!lida.equipa.length) erros.equipa = 'A equipa precisa de pelo menos um profissional.';
     else dados.equipa = lida.equipa;
   }
-  if (Object.keys(erros).length) return Response.json({ ok: false, erro: 'Há campos por corrigir.', erros }, { status: 400 });
+  // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem
+  // isto, o "Guardar" deixava-o para trás
+  let aspeto = null;
+  if (corpo.identidade != null) {
+    const nova = comIdentidadeNova(cliente.dados, corpo.identidade);
+    if (nova.erro) erros.identidade = nova.erro;
+    else aspeto = { identidade: nova.dados.identidade, identidadesAnteriores: nova.dados.identidadesAnteriores };
+  }
+  if (Object.keys(erros).length) return Response.json({ ok: false, erro: erros.identidade ?? 'Há campos por corrigir.', erros }, { status: 400 });
 
   const mudados = NOMES_CLIENTE.filter((nome) => valorComparavel(dados[nome]) !== valorComparavel(cliente.dados[nome]));
   if (dados.equipa && valorComparavel(dados.equipa) !== valorComparavel(cliente.dados.equipa)) mudados.push('equipa');
-  if (!mudados.length) return Response.json({ ok: true, dados });
+  if (aspeto && valorComparavel(aspeto.identidade) !== valorComparavel(cliente.dados.identidade)) mudados.push('identidade');
+  const respostaDoAspeto = aspeto ? { aspeto: { identidade: aspeto.identidade, anteriores: aspeto.identidadesAnteriores } } : {};
+  if (!mudados.length) return Response.json({ ok: true, dados, ...respostaDoAspeto });
 
-  let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados } });
-  after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map((nome) => (nome === 'equipa' ? 'a equipa' : CAMPOS[nome].rotulo)).join(', ')}.`));
+  let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto } });
+  const nomeDoMudado = (nome) => (nome === 'equipa' ? 'a equipa' : nome === 'identidade' ? 'o aspeto do site' : CAMPOS[nome].rotulo);
+  after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map(nomeDoMudado).join(', ')}.`));
 
   try {
     atualizado = await republicarSePublicado(atualizado);
   } catch {
     return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
-  return Response.json({ ok: true, dados });
+  return Response.json({ ok: true, dados, ...respostaDoAspeto });
 }

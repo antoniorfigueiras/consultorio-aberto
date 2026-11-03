@@ -1,11 +1,13 @@
-// O contraste dos sites dos clientes (desde 30/10/2026, quando as áreas desapareceram no estilo escuro): em cada estilo
-// e cor, no telemóvel e no computador, cada texto tem de se ler contra o fundo que fica mesmo por trás dele (4,5:1, ou
-// 3:1 no texto grande, como pedem as regras de acessibilidade), e os símbolos e ícones das ligações e dos botões também
-// (3:1; desde que o símbolo do "Site feito por" desapareceu no escuro). Mede-se a pré-visualização do /comecar, em todas as
-// combinações, e sites publicados com tudo ligado: o aviso, os horários livres, um texto, a equipa de uma clínica e um
-// site sem vagas. O logótipo do psicólogo fica numa placa quando o cabeçalho é do mesmo tom dele. E o pedido de marcação
-// em 3 toques funciona num browser: abre, escolhe-se e o WhatsApp abre com a mensagem certa. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>) e da compilação do npm test.
+// O contraste dos sites dos clientes (desde 30/10/2026, quando as áreas desapareceram no estilo escuro do desenho
+// antigo): em cada família e com os tons difíceis, no telemóvel e no computador, cada texto tem de se ler contra o fundo
+// que fica mesmo por trás dele (4,5:1, ou 3:1 no texto grande, como pedem as regras de acessibilidade), e os símbolos e
+// ícones das ligações e dos botões também (3:1). Mede-se a pré-visualização do /comecar, com as propostas de cada gosto,
+// e sites publicados com tudo ligado: o aviso, os horários livres, um texto, a equipa de uma clínica e um site sem vagas.
+// Um logótipo branco fica numa placa (os cabeçalhos são claros). E o pedido de marcação em 3 toques funciona num browser:
+// abre, escolhe-se e o WhatsApp abre com a mensagem certa. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>) e da
+// compilação do npm test.
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const sharp = require('sharp');
 const {
   APP, BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, guardarNoPainel, json, obter, publicar, verificar,
@@ -17,12 +19,15 @@ const { abrirNavegador, esperar } = require(path.join(APP, '..', 'marketing', 'f
 const RESPOSTAS_DA_PREVIA = {
   tipo: 'individual', nome: 'Joana Contrastes', titulo: 'Psicóloga clínica', cedula: '12345', onde: 'ambos', cidade: 'Braga',
   paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Stress e burnout', 'Autoestima', 'Luto'], duracao: '50', preco: '55',
-  telefone: '912345678', mesmoWhatsapp: true, email: 'ola@example.com', vagas: 'sim', rede: 'sim', letra: 'classica', ers: 'E123456', nif: '123456789',
+  telefone: '912345678', mesmoWhatsapp: true, email: 'ola@example.com', vagas: 'sim', rede: 'sim', ers: 'E123456', nif: '123456789',
 };
 
-const ESTILOS = ['claro', 'fotografia', 'minimal', 'escuro'];
-const CORES = ['violeta', 'pinho', 'azul', 'petroleo', 'terracota', 'framboesa', 'oliva', 'noite'];
 const LARGURAS = [390, 1280];
+const FAMILIAS = ['editorial', 'atelier', 'mosaico', 'essencial'];
+// Os gostos do /comecar a medir: as cores de cada um, suaves e vivas (o "sentir" muda a ordem das famílias)
+const GOSTOS = ['quentes', 'frias', 'natureza', 'surpresa'].flatMap((cores, i) =>
+  ['suave', 'viva'].map((intensidade, j) => ({ sentir: ['casa', 'maos', 'energia'][(i + j) % 3], cores, intensidade })),
+);
 
 // Corre na página: os textos visíveis que não se leem bem. O fundo de cada um são as cores de fundo dele e dos
 // antepassados, misturadas de baixo para cima; a cor da letra mistura-se com a opacidade. Com uma imagem ou um gradiente
@@ -70,7 +75,7 @@ const AUDITAR = `(() => {
     if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION', 'TITLE'].includes(elemento.tagName)) continue;
     const texto = [...elemento.childNodes].filter((no) => no.nodeType === 3).map((no) => no.nodeValue).join('').trim();
     if (!texto) continue;
-    if (elemento.closest('dialog:not([open]), [hidden], .escondido, .heroi--fotografia')) continue;
+    if (elemento.closest('dialog:not([open]), [hidden], .escondido')) continue;
     const estilo = getComputedStyle(elemento);
     if (estilo.visibility === 'hidden' || !elemento.getClientRects().length) continue;
     const caixa = elemento.getBoundingClientRect();
@@ -92,7 +97,7 @@ const AUDITAR = `(() => {
   // O monograma do cabeçalho fica de fora: é o logótipo do site (as regras não o abrangem), e as letras sobre o azulejo
   // (Mosaico) ou sobre a forma (Atelier) usam pares da paleta que o teste identidade já verifica
   for (const desenho of document.body.querySelectorAll('a svg, button svg, label svg')) {
-    if (desenho.closest('dialog:not([open]), [hidden], .escondido, .heroi--fotografia, .topo__monograma') || !desenho.getClientRects().length) continue;
+    if (desenho.closest('dialog:not([open]), [hidden], .escondido, .topo__monograma') || !desenho.getClientRects().length) continue;
     const fundo = fundoDe(desenho);
     if (!fundo) continue;
     let maior = null;
@@ -181,81 +186,67 @@ executar(async () => {
       return [...problemas, ...noPedido.map((problema) => `no pedido de marcação: ${problema}`)].map((problema) => `${contexto}: ${problema}`);
     };
 
-    // ---------- A pré-visualização do /comecar: os 4 estilos × 8 cores ----------
+    // ---------- A pré-visualização do /comecar: as três propostas de cada gosto ----------
+    const { propostasPara } = await import(pathToFileURL(path.join(APP, 'src/lib/sites/identidade/propostas.js')).href);
     const naPrevia = [];
-    for (const largura of LARGURAS) {
-      for (const estilo of ESTILOS) {
-        for (const cor of CORES) {
-          const resposta = await obter('/api/pre-visualizar-pedido', {
-            method: 'POST',
-            ...json({ respostas: { ...RESPOSTAS_DA_PREVIA, estilo, cor }, fotografiasDoExemplo: true }),
-          });
+    let casosDaPrevia = 0;
+    for (const [i, gosto] of GOSTOS.entries()) {
+      for (const proposta of propostasPara({ semente: `contraste-${i}`, gosto, inicio: 'sala' })) {
+        const resposta = await obter('/api/pre-visualizar-pedido', {
+          method: 'POST',
+          ...json({ respostas: { ...RESPOSTAS_DA_PREVIA, gosto, identidade: proposta }, fotografiasDoExemplo: true }),
+        });
+        const pagina = await resposta.text();
+        for (const largura of LARGURAS) {
           // Numa página da app, para as folhas de estilo, as letras e as fotografias abrirem
           await navegador.abrir(`${BASE}/termos`, { largura, altura: 900, movel: largura < 800 });
           const { frameTree } = await navegador.pedir('Page.getFrameTree');
-          await navegador.pedir('Page.setDocumentContent', { frameId: frameTree.frame.id, html: await resposta.text() });
+          await navegador.pedir('Page.setDocumentContent', { frameId: frameTree.frame.id, html: pagina });
           await navegador.avaliar(`document.querySelectorAll('img').forEach((imagem) => (imagem.loading = 'eager')), true`);
-          for (let i = 0; i < 60 && !(await navegador.avaliar(`[...document.querySelectorAll('link[rel="stylesheet"]')].every((ligacao) => ligacao.sheet)`)); i++) await esperar(100);
+          for (let k = 0; k < 60 && !(await navegador.avaliar(`[...document.querySelectorAll('link[rel="stylesheet"]')].every((ligacao) => ligacao.sheet)`)); k++) await esperar(100);
           await navegador.avaliar('document.fonts.ready.then(() => true)');
-          naPrevia.push(...(await medir(`${estilo}, ${cor}, ${largura} px`)));
+          naPrevia.push(...(await medir(`${gosto.cores} ${gosto.intensidade}, ${proposta.familia} ${proposta.estrategia}, ${largura} px`)));
+          casosDaPrevia++;
         }
       }
     }
-    verificar(`a pré-visualização lê-se em todos os estilos e cores (${ESTILOS.length * CORES.length * LARGURAS.length} casos)`, naPrevia.length === 0, naPrevia.slice(0, 8).join('\n'));
+    verificar(`a pré-visualização lê-se nas propostas de cada gosto (${casosDaPrevia} casos)`, naPrevia.length === 0, naPrevia.slice(0, 8).join('\n'));
 
-    // ---------- Os sites publicados, com tudo ligado, nos 4 estilos ----------
+    // ---------- Os sites publicados, com tudo ligado, nas 4 famílias e com os tons difíceis (amarelo, ciano, quase
+    // cinzento, vermelho vivo): a Joana (com o aviso, os horários e um texto), o Rui (sem vagas) e a clínica (com a equipa),
+    // e os quatro exemplos de /exemplos ----------
+    const comIdentidade = (nome, identidade) =>
+      base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify(identidade), base.cliente(nome).id);
+    const TONS_DIFICEIS = [[95, 0.14, 'analoga', 'viva'], [195, 0.1, 'complementar', 'suave'], [30, 0.01, 'neutra', 'suave'], [25, 0.16, 'analoga', 'viva']];
     const publicados = [];
-    for (const [i, estilo] of ESTILOS.entries()) {
-      for (const [j, nome] of ['Joana Contrastes', 'Rui Sem Vagas', 'Clínica Contrastes'].entries()) {
-        const cor = CORES[(i * 3 + j) % CORES.length];
-        await guardarNoPainel(admin, base, nome, { estilo, cor });
+    for (const [f, familia] of FAMILIAS.entries()) {
+      for (const [k, [matiz, croma, estrategia, intensidade]] of TONS_DIFICEIS.entries()) {
+        const nome = ['Joana Contrastes', 'Rui Sem Vagas', 'Clínica Contrastes'][(f + k) % 3];
+        comIdentidade(nome, { familia, semente: `contraste-${familia}-${k}`, matiz, croma, estrategia, intensidade, variantes: { inicio: k % 2 ? 'tipografico' : 'retrato' } });
         const cliente = base.cliente(nome);
         await publicar(admin, cliente.id);
         const paginas = [`/${cliente.slug}/`, ...(nome === 'Joana Contrastes' ? [`/${cliente.slug}/textos/${texto.slug}.html`, `/${cliente.slug}/privacidade.html`] : [])];
         for (const largura of LARGURAS) {
           for (const pagina of paginas) {
             await navegador.abrir(BASE + pagina, { largura, altura: 900, movel: largura < 800 });
-            publicados.push(...(await medir(`${nome}, ${estilo}, ${cor}, ${pagina}, ${largura} px`)));
+            publicados.push(...(await medir(`${familia}, ${matiz}° ${estrategia} ${intensidade}, ${pagina}, ${largura} px`)));
           }
-        }
-      }
-    }
-    verificar('os sites publicados leem-se em todos os estilos: o aviso, os horários, os textos, a equipa e sem vagas', publicados.length === 0, publicados.slice(0, 8).join('\n'));
-
-    // ---------- O novo desenho: as 3 famílias com os tons difíceis (amarelo, ciano, quase cinzento, vermelho vivo) ----------
-    // A Joana (com o aviso, os horários e um texto) e a clínica (com a equipa), e os três exemplos de /exemplos
-    const comIdentidade = (nome, identidade) =>
-      base.bd
-        .prepare(`UPDATE clientes SET dados = ${identidade ? "json_set(dados, '$.identidade', json(?))" : "json_remove(dados, '$.identidade')"} WHERE id = ?`)
-        .run(...(identidade ? [JSON.stringify(identidade)] : []), base.cliente(nome).id);
-    const TONS_DIFICEIS = [[95, 0.14, 'analoga', 'viva'], [195, 0.1, 'complementar', 'suave'], [30, 0.01, 'neutra', 'suave'], [25, 0.16, 'analoga', 'viva']];
-    const novoDesenho = [];
-    for (const familia of ['editorial', 'atelier', 'mosaico', 'essencial']) {
-      for (const [k, [matiz, croma, estrategia, intensidade]] of TONS_DIFICEIS.entries()) {
-        const nome = k % 2 ? 'Clínica Contrastes' : 'Joana Contrastes';
-        comIdentidade(nome, { familia, semente: `contraste-${familia}-${k}`, matiz, croma, estrategia, intensidade });
-        const cliente = base.cliente(nome);
-        await publicar(admin, cliente.id);
-        for (const largura of LARGURAS) {
-          await navegador.abrir(`${BASE}/${cliente.slug}/`, { largura, altura: 900, movel: largura < 800 });
-          novoDesenho.push(...(await medir(`${familia}, ${matiz}° ${estrategia} ${intensidade}, ${nome}, ${largura} px`)));
         }
       }
     }
     for (const exemplo of ['ines', 'rita', 'nutricao', 'teresa']) {
       for (const largura of LARGURAS) {
         await navegador.abrir(`${BASE}/exemplos/${exemplo}`, { largura, altura: 900, movel: largura < 800 });
-        novoDesenho.push(...(await medir(`o exemplo ${exemplo}, ${largura} px`)));
+        publicados.push(...(await medir(`o exemplo ${exemplo}, ${largura} px`)));
       }
     }
-    verificar('o novo desenho lê-se nas 4 famílias, com tons difíceis, e nos 4 exemplos', novoDesenho.length === 0, novoDesenho.slice(0, 8).join('\n'));
-    // De volta ao desenho antigo, para o resto do teste
-    for (const nome of ['Joana Contrastes', 'Clínica Contrastes']) {
-      comIdentidade(nome, null);
-      await publicar(admin, base.cliente(nome).id);
-    }
+    verificar(
+      'os sites publicados leem-se nas 4 famílias, com tons difíceis (o aviso, os horários, os textos, a equipa e sem vagas), e nos 4 exemplos',
+      publicados.length === 0,
+      publicados.slice(0, 8).join('\n'),
+    );
 
-    // ---------- O logótipo num cabeçalho do mesmo tom fica numa placa (lib/aspeto.js, tomDoLogotipo) ----------
+    // ---------- Um logótipo branco fica numa placa; um escuro, não (lib/aspeto.js, tomDoLogotipo) ----------
     // Um logótipo com um símbolo e duas linhas de texto, transparente à volta e pelo meio
     const logotipoDe = (cor) =>
       sharp({ create: { width: 600, height: 200, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
@@ -269,25 +260,23 @@ executar(async () => {
         .png()
         .toBuffer();
     const placas = [];
-    // O estilo "Fotografia" tem o cabeçalho escuro, como o escuro
-    for (const [cor, estilo, comPlaca] of [
-      ['#14352D', 'escuro', true], ['#14352D', 'claro', false], ['#FFFFFF', 'claro', true], ['#FFFFFF', 'escuro', false], ['#14352D', 'fotografia', true], ['#FFFFFF', 'fotografia', false],
-    ]) {
+    for (const [cor, comPlaca] of [['#14352D', false], ['#FFFFFF', true]]) {
       const formulario = new FormData();
       formulario.append('tipo', 'logotipo');
       formulario.append('ficheiro', new Blob([await logotipoDe(cor)], { type: 'image/png' }), 'logotipo.png');
       await obter('/api/meu/imagens', { method: 'POST', body: formulario, headers: { cookie: sessao } });
-      await guardarNoPainel(admin, base, 'Joana Contrastes', { estilo, cor: 'violeta' });
-      await publicar(admin, joana.id);
-      await navegador.abrir(`${BASE}/${joana.slug}/`, { largura: 1280, altura: 900 });
-      const fundo = await navegador.avaliar(`getComputedStyle(document.querySelector('.topo__logotipo')).backgroundColor`);
-      if ((fundo !== 'rgba(0, 0, 0, 0)') !== comPlaca) placas.push(`logótipo ${cor} no estilo ${estilo}: ${comPlaca ? 'sem' : 'com'} placa (${fundo})`);
+      for (const familia of FAMILIAS) {
+        comIdentidade('Joana Contrastes', { familia, semente: 'contraste-logotipo', matiz: 250, croma: 0.1, estrategia: 'analoga', intensidade: 'suave' });
+        await publicar(admin, joana.id);
+        await navegador.abrir(`${BASE}/${joana.slug}/`, { largura: 1280, altura: 900 });
+        const fundo = await navegador.avaliar(`getComputedStyle(document.querySelector('.topo__logotipo')).backgroundColor`);
+        if ((fundo !== 'rgba(0, 0, 0, 0)') !== comPlaca) placas.push(`logótipo ${cor} em ${familia}: ${comPlaca ? 'sem' : 'com'} placa (${fundo})`);
+      }
     }
     await obter('/api/meu/imagens', { method: 'DELETE', ...json({ tipo: 'logotipo' }, sessao) });
-    verificar('um logótipo escuro nos cabeçalhos escuros (escuro e fotografia), ou um branco nos claros, fica numa placa; nos outros casos, não', placas.length === 0, placas.join('; '));
+    verificar('um logótipo branco fica numa placa nas 4 famílias, e um escuro não', placas.length === 0, placas.join('; '));
 
     // ---------- O pedido de marcação em 3 toques, num browser ----------
-    await guardarNoPainel(admin, base, 'Joana Contrastes', { estilo: 'claro', cor: 'violeta' });
     await publicar(admin, joana.id);
     const contados = () => Number(base.bd.prepare("SELECT COALESCE(SUM(total), 0) AS n FROM estatisticas WHERE cliente_id = ? AND tipo = 'whatsapp'").get(joana.id).n);
     // Como um telemóvel a sério: as estatísticas não contam browsers sem janela ("headless"), que são robôs
@@ -296,7 +285,7 @@ executar(async () => {
     });
     await navegador.abrir(`${BASE}/${joana.slug}/`, { largura: 390, altura: 844, movel: true });
     const antes = contados();
-    await navegador.avaliar(`document.querySelector('.heroi a[data-contacto="whatsapp"]').click(), true`);
+    await navegador.avaliar(`document.querySelector('#inicio a[data-contacto="whatsapp"]').click(), true`);
     await esperar(300);
     verificar('o botão de marcar abre as perguntas, em vez do WhatsApp', await navegador.avaliar(`document.getElementById('pedido').open && location.pathname.includes(${JSON.stringify(joana.slug)})`));
     const perguntas = await navegador.avaliar(`[...document.querySelectorAll('#pedido legend')].map((legenda) => legenda.textContent)`);

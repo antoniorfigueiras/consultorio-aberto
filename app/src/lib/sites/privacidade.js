@@ -1,5 +1,4 @@
-// O aviso de privacidade do site de cada cliente, no novo desenho: o mesmo texto do desenho antigo
-// (modelos/site/privacidade.html), mas com a voz certa numa clínica também nos títulos (o antigo trocava frases soltas).
+// O aviso de privacidade do site de cada cliente, com a voz certa numa clínica, também nos títulos.
 import { conservacaoDoSite, dataPorExtenso } from '../modelo';
 import { html, cru } from './html.js';
 

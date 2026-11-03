@@ -31,6 +31,6 @@ export function clienteDeExemplo() {
 // e o retrato é de uma modelo do Pexels: modelos/exemplo/CREDITOS.md)
 export const comFaixaDeExemplo = (html) =>
   html.replace(
-    /<body>/,
-    '<body>\n<div class="faixa-exemplo"><p>Este é um site de exemplo, feito com o Consultório Aberto. <a href="/">Fazer o meu</a></p></div>',
+    /<body([^>]*)>/,
+    '<body$1>\n<div class="faixa-exemplo"><p>Este é um site de exemplo, feito com o Consultório Aberto. <a href="/">Fazer o meu</a></p></div>',
   );

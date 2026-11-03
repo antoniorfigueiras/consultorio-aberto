@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation';
+import AspetoDoSite from '@/componentes/AspetoDoSite';
 import EditarSite from '@/componentes/EditarSite';
 import { NOMES_CLIENTE } from '@/lib/campos';
-import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
+import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/modelo';
 import { clienteDaSessao } from '@/lib/sessao';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
@@ -30,6 +31,19 @@ export default async function MeuSite() {
         <p className="campo__ajuda meu-site__nota">
           O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
         </p>
+        <AspetoDoSite
+          // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/modelo.js)
+          inicial={clienteComIdentidade(cliente).dados.identidade}
+          anteriores={cliente.dados.identidadesAnteriores ?? []}
+          nome={nome}
+          semente={cliente.slug}
+          api="/api/meu/aspeto"
+          formulario="editar-site"
+          imagens={{ retrato: Boolean(fotografia), sala: galeria.length > 0 }}
+          app
+          clinica={tipo === 'clinica'}
+          publicado={cliente.estado === 'publicado'}
+        />
         <EditarSite dados={dados} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
           equipa={equipa}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
+import AspetoDoSite from '@/componentes/AspetoDoSite';
 import CancelarCliente from '@/componentes/CancelarCliente';
 import DominioCliente from '@/componentes/DominioCliente';
 import ConvitesCliente from '@/componentes/ConvitesCliente';
@@ -20,7 +21,7 @@ import { resumoEstatisticas } from '@/lib/estatisticas';
 import { MAXIMO_FRASE, fundadorDoCliente, precoBase, precosDoCliente } from '@/lib/fundadores';
 import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
-import { configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
+import { clienteComIdentidade, configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
 import { estadoDoPagamento, euros } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
@@ -84,6 +85,20 @@ export default async function PaginaCliente({ params }) {
             estadoNoRegisto={estadoNoRegisto}
             titular={titular}
             precoDominio={configPrincipal().precoDominio}
+            publicado={cliente.estado === 'publicado'}
+          />
+        )}
+        {!exemplo && (
+          <AspetoDoSite
+            key={cliente.id}
+            // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/modelo.js)
+            inicial={clienteComIdentidade(cliente).dados.identidade}
+            anteriores={cliente.dados.identidadesAnteriores ?? []}
+            nome={cliente.dados.nome}
+            semente={cliente.slug}
+            api={`/api/clientes/${cliente.id}/aspeto`}
+            formulario="editor-cliente"
+            imagens={{ retrato: Boolean(cliente.dados.fotografia), sala: (cliente.dados.galeria ?? []).length > 0 }}
             publicado={cliente.estado === 'publicado'}
           />
         )}

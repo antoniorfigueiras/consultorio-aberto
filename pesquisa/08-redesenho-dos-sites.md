@@ -129,19 +129,22 @@ Datas que mandam:
    - o texto alternativo gerado;
    - no browser, reduzir a 2400 px antes de enviar.
 8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. Falta pô-los a trabalhar: a biblioteca nas propostas (ponto 5) e o verificador nos editores (ponto 6). As perguntas de base de cada profissão já estão em `profissoes.json`.
-9. **Os testes do aspeto** (o contraste e as larguras das três famílias e o "não são peles" já estão feitos):
-   - os limites de peso;
-   - atualizar `personalizar`, `legal` e os outros que verificam o desenho antigo.
-10. **O painel e a app:**
-    - no painel, a identidade no editor e o botão "Variar";
-    - na app, "Mudar de proposta".
+9. **Os testes do aspeto** (o contraste e as larguras das famílias e o "não são peles" já estão feitos; `personalizar`, `legal`, `novidades`, `producao` e `contraste` passaram para o desenho novo a 3/11):
+   - os limites de peso.
+10. **O painel e a app, feito a 3/11:** "O aspeto do site" (`componentes/AspetoDoSite.js`, `lib/aspetoDoSite.js`), igual no painel e na app (`/meu/site`):
+    - a família (as quatro, cada uma numa amostra com o nome);
+    - as cores (tons vizinhos, com contraste ou quase neutro; suaves ou vivas; "Outra cor"), "Outro padrão" e a abertura (retrato, sala ou monograma, com as fotografias que o site tem);
+    - a pré-visualização ao lado, sem guardar; "Guardar este aspeto" publica o site, e na app avisa-te;
+    - o aspeto escolhido e por guardar também se guarda com o "Guardar" e o "Publicar" dos outros campos (no painel e na app), que antes o deixavam para trás;
+    - as 3 versões anteriores, para voltar atrás;
+    - o teste `aspeto`.
 11. **A página principal:** a secção "Experimenta" mostra o nome do visitante a virar monograma e propostas.
 12. **A migração:**
-    - `migrarIdentidades()` ao abrir a base de dados;
-    - o `/exemplo` passa para o desenho novo;
-    - apagar o antigo: `ESTILOS`, `CORES`, `LETRAS`, `modelos/site/*.html`, `estilos.css` e o passo "aspeto".
+    - **feito a 3/11:** a tradução do aspeto antigo numa identidade (`identidade/migracao.js`, `identidadeDoAspetoAntigo`). A família vem do estilo e da letra (claro e suave para o Atelier, fotografia e escuro para a Editorial, minimal para a Essencial); o tom e o croma vêm da cor, ou da cor da profissão. Com teste, no `identidade`;
+    - **feito a 3/11:** `migrarIdentidades()` ao abrir a base de dados (com a tradução acima; um site que ainda não passou por ela desenha-se com a mesma tradução, `clienteComIdentidade` em `lib/modelo.js`), o `/exemplo` na Editorial e o desenho antigo apagado (`ESTILOS`, `CORES`, `LETRAS`, `modelos/site/*.html`, `estilos.css`, os campos `estilo`, `cor` e `letra`). A secção "Experimenta" (ponto 11) já escolhe a família e a cor. Ficam `modelos/site/site.js` e `profissoes.json`;
+    - pelo caminho: a placa do logótipo branco voltou (os cabeçalhos são claros), a faixa "Este é um site de exemplo" voltou ao `/exemplo` e as fotografias decorativas voltaram a ter `alt=""`.
 13. **O marketing:**
-    - `marketing/fonte/capturas.cjs` passa a guiar o `/comecar` pelo nome do passo;
+    - **feito a 3/11:** `marketing/fonte/capturas.cjs` guia o `/comecar` pelo nome do passo, e fotografa também o gosto e as propostas (os estados 12 e 13). Ainda não correu com os passos novos;
     - refazer os posts 1, 3 e 6 e a story 28;
     - tirar "quatro estilos, oito cores" de `pecas.cjs`, `posts.md` e `stories.md`.
 

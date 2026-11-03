@@ -115,7 +115,7 @@ executar(async () => {
       r.status === 200 && clinica?.dados.equipa.map((membro) => membro.profissao).join() === 'psicologia,nutricao',
       JSON.stringify(r.corpo),
     );
-    // ---------- Os sites de cada profissão, nos dois desenhos ----------
+    // ---------- Os sites de cada profissão (a família que a migração lhes dá, e a Editorial) ----------
     const admin = await entrarNoPainel();
     const publicado = async (cliente) => {
       await publicar(admin, cliente.id);
@@ -128,7 +128,7 @@ executar(async () => {
     let site = await publicado(rita);
     verificar(
       'o site da fisioterapeuta: a Ordem dela, a licença do espaço e o tipo para o Google',
-      site.includes('emitida pela Ordem dos Fisioterapeutas') && site.includes('Licença de funcionamento n.º L-123/2024') && site.includes('"@type":"Physiotherapy"'),
+      site.includes('emitida pela Ordem dos Fisioterapeutas') && site.includes('<dt>Licença de funcionamento</dt><dd>N.º L-123/2024</dd>') && site.includes('"@type":"Physiotherapy"'),
     );
     site = await publicado(base.cliente('Rui Fala'));
     verificar('o do terapeuta da fala: a cédula da ACSS e a lei que regula a profissão', site.includes('emitida pela ACSS') && site.includes('Decreto-Lei n.º 320/99') && site.includes('SpeechPathology'));
@@ -142,7 +142,7 @@ executar(async () => {
     comIdentidade(rita);
     site = await publicado(base.cliente('Rita Fisio'));
     verificar(
-      'no desenho novo, a fisioterapeuta tem a licença, o serviço "Sessão" e não tem a caixa de crise',
+      'em Editorial, a fisioterapeuta tem a licença, o serviço "Sessão" e não tem a caixa de crise',
       site.includes('data-familia="editorial"') && site.includes('Licença de funcionamento') && site.includes('Sessão') && !site.includes('808 24 24 24'),
     );
     comIdentidade(clinica);

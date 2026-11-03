@@ -14,24 +14,29 @@ const COMPUTADOR = { largura: 1280, altura: 800, escala: 2 };
 const ASSISTENTE = { largura: 1280, altura: 1030, escala: 2 };
 const A4 = { largura: 794, altura: 1123, escala: 1.5 };
 
-// As respostas do assistente, pela ordem dos passos, e os estados a fotografar: o passo e as respostas que se juntam
+// As respostas do assistente e os estados a fotografar: o passo (pelo nome, o data-passo do formulário do /comecar) e as
+// respostas que se juntam. Os estados novos vão para o fim: o número de cada um dá o nome das capturas que as peças usam.
+// A semente fica fixa, para as propostas saírem sempre iguais.
 const RESPOSTAS_INICIAIS = {
-  nome: '', titulo: '', cedula: '', onde: '', cidade: '', morada: '', paraQuem: [], areas: [], duracao: '50', preco: '',
-  telefone: '', mesmoWhatsapp: true, whatsapp: '', email: '', vagas: '', rede: '', sobre: '',
+  profissao: 'psicologia', nome: '', titulo: '', cedula: '', onde: '', cidade: '', morada: '', paraQuem: [], areas: [], duracao: '50', preco: '',
+  telefone: '', mesmoWhatsapp: true, whatsapp: '', email: '', vagas: '', rede: '', sobre: '', semente: 'ines-exemplo',
 };
 const ESTADOS_DO_ASSISTENTE = [
-  { passo: 0, respostas: {} },
-  { passo: 0, respostas: { nome: 'Inês' } },
-  { passo: 0, respostas: { nome: 'Inês Exemplo' } },
-  { passo: 1, respostas: { titulo: 'Psicóloga clínica' } },
-  { passo: 2, respostas: { cedula: '00000' } },
-  { passo: 3, respostas: { onde: 'ambos', cidade: 'Braga' } },
-  { passo: 4, respostas: { paraQuem: ['Adultos'] } },
-  { passo: 5, respostas: { areas: ['Ansiedade', 'Stress e burnout', 'Autoestima'] } },
-  { passo: 6, respostas: { preco: '55' } },
-  { passo: 7, respostas: { telefone: '+351 900 000 000', email: 'ines@example.com' } },
-  { passo: 8, respostas: { vagas: 'sim', rede: 'sim' } },
-  { passo: 12, respostas: {} },
+  { passo: 'nome', respostas: {} },
+  { passo: 'nome', respostas: { nome: 'Inês' } },
+  { passo: 'nome', respostas: { nome: 'Inês Exemplo' } },
+  { passo: 'titulo', respostas: { titulo: 'Psicóloga clínica' } },
+  { passo: 'cedula', respostas: { cedula: '00000' } },
+  { passo: 'onde', respostas: { onde: 'ambos', cidade: 'Braga' } },
+  { passo: 'paraQuem', respostas: { paraQuem: ['Adultos'] } },
+  { passo: 'areas', respostas: { areas: ['Ansiedade', 'Stress e burnout', 'Autoestima'] } },
+  { passo: 'consulta', respostas: { preco: '55' } },
+  { passo: 'contactos', respostas: { telefone: '+351 900 000 000', email: 'ines@example.com' } },
+  { passo: 'vagas', respostas: { vagas: 'sim', rede: 'sim' } },
+  { passo: 'enviar', respostas: {} },
+  // Desde 3/11/2026: o gosto e as três propostas
+  { passo: 'gosto', respostas: { gosto: { sentir: 'maos', cores: 'frias', intensidade: 'suave' } } },
+  { passo: 'propostas', respostas: {} },
 ];
 
 // As respostas de exemplo da secção "Experimenta" da página principal (como RESTO, em app/modelos/principal/experimenta.js)
@@ -321,16 +326,19 @@ async function capturarProduto(pasta) {
       // Espera pela pré-visualização (o site pede-se ao servidor pouco depois de as respostas mudarem)
       for (let i = 0; i < 60 && !(await navegador.avaliar(`!!document.querySelector('.moldura iframe')?.contentDocument?.querySelector('main')`)); i++) await esperar(100);
       await esperar(600);
-      for (let passo = 0; passo < estado.passo; passo++) {
-        const antes = await navegador.avaliar(`document.querySelector('.progresso__texto').textContent`);
+      // Avança até ao passo do estado, pelo nome; se o "Continuar" não avança, é um passo opcional (as fotografias), que
+      // fica para depois
+      const passoAtual = () => navegador.avaliar(`document.querySelector('form.passo')?.dataset.passo`);
+      for (let i = 0; i < 20 && (await passoAtual()) !== estado.passo; i++) {
+        const antes = await passoAtual();
         await navegador.avaliar(`document.querySelector('.navegacao__seguinte').click(), true`);
         await esperar(150);
-        // Os passos opcionais (sobre ti e a fotografia) ficam para depois
-        if ((await navegador.avaliar(`document.querySelector('.progresso__texto').textContent`)) === antes) {
-          await navegador.avaliar(`document.querySelector('.navegacao .botao--texto').click(), true`);
+        if ((await passoAtual()) === antes) {
+          await navegador.avaliar(`document.querySelector('.navegacao .botao--texto')?.click(), true`);
           await esperar(150);
         }
       }
+      if ((await passoAtual()) !== estado.passo) throw new Error(`O /comecar não chegou ao passo «${estado.passo}» (ficou em «${await passoAtual()}»).`);
       await esperar(1400);
       const progresso = await navegador.avaliar(`(() => {
         const barra = document.querySelector('.progresso').getBoundingClientRect();

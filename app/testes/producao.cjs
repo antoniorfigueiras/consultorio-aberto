@@ -80,8 +80,9 @@ executar(async () => {
     r = await publicar(admin, joana.id);
     verificar('publicar a Joana', r.status === 200);
     const pastaJoana = path.join(app.dominios, 'joanasilva.test');
-    verificar('cópia do site na pasta do domínio', ['index.html', 'privacidade.html', 'estilos.css', 'base.css', 'contacto.vcf'].every((f) => existe(pastaJoana, f)));
-    verificar('com as letras e a fotografia', existe(pastaJoana, 'letras', 'instrument-serif.woff2') && fs.readdirSync(pastaJoana).some((f) => f.endsWith('.jpg')));
+    const familiaJoana = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8').match(/data-familia="([a-z]+)"/)?.[1];
+    verificar('cópia do site na pasta do domínio', ['index.html', 'privacidade.html', 'base.css', 'contacto.vcf'].every((f) => existe(pastaJoana, f)) && existe(pastaJoana, 'familias', `${familiaJoana}.css`));
+    verificar('com as letras e a fotografia', fs.readdirSync(path.join(pastaJoana, 'letras')).some((f) => f.endsWith('.woff2')) && fs.readdirSync(pastaJoana).some((f) => f.endsWith('.jpg')));
     verificar('a pasta diz de quem é', fs.readFileSync(path.join(pastaJoana, '.cliente'), 'utf8') === String(joana.id));
     verificar('igual ao site em publicar/clientes', fs.readFileSync(path.join(pastaJoana, 'index.html'), 'utf8') === fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8'));
     verificar('a pré-visualização dos links usa o domínio', fs.readFileSync(path.join(pastaJoana, 'index.html'), 'utf8').includes('https://joanasilva.test/'));

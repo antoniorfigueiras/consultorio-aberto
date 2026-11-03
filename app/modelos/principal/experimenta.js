@@ -1,9 +1,9 @@
-// A secção "Experimenta" da página principal (lib/experimenta.js): quem visita escreve o nome, escolhe o estilo e a cor,
-// e vê o site a sério a mudar num telemóvel. É o mesmo site do /comecar (/api/pre-visualizar-pedido), com respostas de
-// exemplo para o resto e as fotografias do consultório do site de exemplo. O site entra no quadro sem o recarregar, e o
-// que mudou brilha um instante, como no /comecar (componentes/AssistentePedido.js, morfar e atualizarQuadro).
-// "Continuar" leva ao /comecar com o nome, o estilo e a cor já respondidos: ficam no browser, como as respostas do
-// /comecar, e não vão no endereço.
+// A secção "Experimenta" da página principal (lib/experimenta.js): quem visita escreve o nome, escolhe a família e a
+// cor, e vê o site a sério a mudar num telemóvel. É o mesmo site do /comecar (/api/pre-visualizar-pedido), com respostas
+// de exemplo para o resto e as fotografias do consultório do site de exemplo. O site entra no quadro sem o recarregar, e
+// o que mudou brilha um instante, como no /comecar (componentes/AssistentePedido.js, morfar e atualizarQuadro); outra
+// família (outras folhas de estilo) recarrega-o. "Continuar" leva ao /comecar com o nome e o aspeto já escolhidos:
+// ficam no browser, como as respostas do /comecar, e não vão no endereço.
 (() => {
   const seccao = document.querySelector('[data-experimenta]');
   if (!seccao) return;
@@ -32,13 +32,25 @@
     email: 'ola@example.com',
     vagas: 'sim',
     rede: 'sim',
-    letra: 'classica',
     sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
   };
 
   const escolhido = (nome) => formulario.querySelector(`input[name="${nome}"]:checked`)?.value ?? '';
   const nomeEscrito = () => campoNome.value.replace(/\s+/g, ' ').trim();
-  const respostas = () => ({ ...RESTO, nome: nomeEscrito() || NOME_DO_EXEMPLO, estilo: escolhido('estilo'), cor: escolhido('cor') });
+  // O aspeto escolhido, como uma identidade do novo desenho (lib/sites/identidade/): a família e o tom da cor
+  const identidade = () => {
+    const cor = formulario.querySelector('input[name="cor"]:checked');
+    return {
+      familia: escolhido('familia'),
+      semente: 'experimenta',
+      matiz: Number(cor?.value ?? 30),
+      croma: Number(cor?.dataset.croma ?? 0.1),
+      estrategia: 'analoga',
+      intensidade: 'suave',
+      variantes: { inicio: 'sala' },
+    };
+  };
+  const respostas = () => ({ ...RESTO, nome: nomeEscrito() || NOME_DO_EXEMPLO, identidade: identidade() });
 
   // O endereço do site em consultorioaberto.pt, como o painel o cria (gerarSlug, em lib/bd.js)
   const enderecoDe = (nome) => {
@@ -102,6 +114,12 @@
     const documento = quadro.contentDocument;
     if (!documento?.body || quadro.dataset.pronto !== 'sim') return false;
     const novo = new DOMParser().parseFromString(html, 'text/html');
+    // Outra família (outras folhas de estilo): carrega-se do zero. A cor (o <style id="identidade">) troca-se aqui.
+    const folhas = (doc) => [...doc.querySelectorAll('link[rel="stylesheet"]')].map((ligacao) => ligacao.getAttribute('href')).join('|');
+    if (folhas(documento) !== folhas(novo)) return false;
+    const coresAgora = documento.getElementById('identidade');
+    const coresNovas = novo.getElementById('identidade');
+    if (coresAgora && coresNovas && coresAgora.textContent !== coresNovas.textContent) coresAgora.textContent = coresNovas.textContent;
     const raiz = documento.documentElement;
     for (const { name } of [...raiz.attributes]) if (!novo.documentElement.hasAttribute(name)) raiz.removeAttribute(name);
     for (const { name, value } of [...novo.documentElement.attributes]) if (raiz.getAttribute(name) !== value) raiz.setAttribute(name, value);
@@ -190,12 +208,13 @@
   medir();
   if ('ResizeObserver' in window) new ResizeObserver(medir).observe(ecra);
 
-  // "Continuar": o nome, o estilo e a cor seguem para o /comecar, juntos com o que lá já estivesse respondido
+  // "Continuar": o nome e o aspeto seguem para o /comecar (o aspeto como a proposta escolhida), juntos com o que lá já
+  // estivesse respondido
   continuar.addEventListener('click', () => {
     try {
       const guardadas = JSON.parse(window.localStorage.getItem(CHAVE) || '{}');
       const nome = nomeEscrito();
-      window.localStorage.setItem(CHAVE, JSON.stringify({ ...guardadas, ...(nome ? { nome } : {}), estilo: escolhido('estilo'), cor: escolhido('cor') }));
+      window.localStorage.setItem(CHAVE, JSON.stringify({ ...guardadas, ...(nome ? { nome } : {}), identidade: identidade() }));
     } catch {}
   });
   formulario.addEventListener('submit', (evento) => {

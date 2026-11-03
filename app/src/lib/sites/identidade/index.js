@@ -25,7 +25,7 @@ const numeroEntre = (valor, min, max, predefinido) => {
 
 /**
  * A identidade guardada, validada: só famílias, estratégias e variantes que existem; números dentro dos limites; a
- * semente com até 40 caracteres simples. Sem família válida, null (o site usa o desenho antigo).
+ * semente com até 40 caracteres simples. Sem família válida, null (o site usa a da migração: lib/modelo.js, clienteComIdentidade).
  */
 export function normalizarIdentidade(bruta) {
   if (!bruta || typeof bruta !== 'object' || !Object.hasOwn(FAMILIAS, bruta.familia)) return null;

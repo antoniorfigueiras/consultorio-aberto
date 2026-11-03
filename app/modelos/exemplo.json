@@ -6,8 +6,15 @@
   "cedula": "00000",
   "ers": "E000000",
   "nif": "000000000",
-  "estilo": "fotografia",
-  "letra": "classica",
+  "identidade": {
+    "familia": "editorial",
+    "semente": "ines-exemplo",
+    "matiz": 54,
+    "croma": 0.05,
+    "estrategia": "neutra",
+    "intensidade": "suave",
+    "variantes": { "inicio": "retrato" }
+  },
   "galeria": [
     "ines-exemplo-1.jpg",
     "ines-exemplo-2.jpg",

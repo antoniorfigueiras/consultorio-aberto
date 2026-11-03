@@ -97,6 +97,15 @@ a {
   left: 8px;
 }
 
+/* ---------- O logótipo no cabeçalho ---------- */
+/* Um logótipo branco desaparecia no cabeçalho, que é sempre claro (o fundo): fica numa placa da cor do texto. O tom
+   mede-se ao guardar o logótipo (lib/aspeto.js, tomDoLogotipo); um escuro, ou com fundo próprio, fica como está. */
+.topo__logotipo[data-tom='claro'] {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--texto);
+}
+
 /* ---------- Botões ---------- */
 .botoes {
   display: flex;

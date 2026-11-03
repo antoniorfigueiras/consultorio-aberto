@@ -82,7 +82,8 @@ export async function POST(pedido) {
   // Quem confirmou a inscrição na lista de lançamento com este email, e pede o site no prazo (os 30 dias a seguir à
   // abertura), fica com o preço de lançamento (lib/fundadores.js)
   const dados = dadosDoAssistente(respostas);
-  // A proposta escolhida, validada aqui (sem confiar no browser): sem uma válida, o site fica no desenho antigo
+  // A proposta escolhida (ou a primeira, sem escolha), validada aqui sem confiar no browser; sem uma válida, o site usa a
+  // da migração (lib/modelo.js, clienteComIdentidade)
   const identidade = normalizarIdentidade(dados.identidade);
   if (identidade) dados.identidade = identidade;
   else delete dados.identidade;

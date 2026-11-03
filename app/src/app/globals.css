@@ -3854,14 +3854,6 @@ a {
   object-fit: cover;
 }
 
-/* A letra "suave" dos sites (lib/aspeto.js), para a amostra no /comecar */
-@font-face {
-  font-family: 'Fraunces';
-  src: url('/recursos/partilhado/letras/fraunces.ttf') format('truetype');
-  font-weight: 500;
-  font-display: swap;
-}
-
 /* ---------- O /comecar: subtítulos, aspeto do site, equipa de uma clínica e logótipo ---------- */
 .passo__subtitulo {
   margin: 26px 0 8px;
@@ -3899,55 +3891,113 @@ a {
   box-shadow: inset 0 0 0 1.5px var(--tinta);
 }
 
-.opcao-aspeto--classica strong {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 22px;
-  font-weight: 400;
+/* ---------- O aspeto do site no painel e na app (componentes/AspetoDoSite.js): as escolhas e a pré-visualização num
+   "telemóvel" ao lado (no telemóvel, por cima) ---------- */
+/* minmax(0, …): sem isto, a coluna crescia até à largura do site da pré-visualização (390 px) e saía do ecrã */
+.aspeto__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 8px;
 }
 
-.opcao-aspeto--moderna strong {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.aspeto__previa {
+  order: -1;
 }
 
-.opcao-aspeto--suave strong {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 20px;
-  font-weight: 500;
+.aspeto__ecra {
+  height: 520px;
+  overflow: hidden;
+  border: 6px solid var(--tinta);
+  border-radius: 28px;
+  background: var(--branco);
 }
 
-.cores {
-  display: flex;
-  flex-wrap: wrap;
+.aspeto__ecra iframe {
+  display: block;
+  width: 390px;
+  height: calc(520px / var(--escala, 1));
+  border: 0;
+  transform: scale(var(--escala, 1));
+  transform-origin: 0 0;
+}
+
+@media (min-width: 720px) {
+  .aspeto__grelha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 290px);
+    align-items: start;
+  }
+
+  .aspeto__previa {
+    position: sticky;
+    top: 16px;
+    order: 0;
+  }
+}
+
+.aspeto__familias,
+.aspeto__anteriores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aspeto__familia {
+  display: grid;
   gap: 8px;
-}
-
-.cor {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px 0 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
   border: 1.5px solid #CFC6B6;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--branco);
   color: var(--tinta);
   font: inherit;
-  font-size: 15px;
+  text-align: left;
   cursor: pointer;
 }
 
-.cor[aria-pressed='true'] {
+.aspeto__familia[aria-pressed='true'] {
   border-color: var(--tinta);
   box-shadow: inset 0 0 0 1.5px var(--tinta);
 }
 
-.cor__amostra {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--amostra);
+.aspeto__familia .proposta__amostra {
+  gap: 10px;
+  padding: 12px;
+}
+
+.aspeto__familia .proposta__nome {
+  font-size: 19px;
+}
+
+.aspeto__familia .proposta__botao {
+  padding: 4px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* No telemóvel, dois cartões por linha: sem as bolinhas das cores, o botão cabe numa linha */
+@media (max-width: 480px) {
+  .aspeto__familia .proposta__cores {
+    display: none;
+  }
+
+  .aspeto__familia .proposta__nome {
+    font-size: 17px;
+  }
+}
+
+.aspeto__familia .proposta__cores span {
+  width: 14px;
+  height: 14px;
+}
+
+.aspeto .fichas {
+  margin-bottom: 10px;
 }
 
 /* ---------- O domínio tratado por nós (componentes/EscolherDominio.js): o estado da verificação debaixo do campo, e o
@@ -4369,11 +4419,6 @@ a {
   margin: 0 0 8px;
 }
 
-/* Os estilos, com um esboço de cada um na cor escolhida (--amostra) */
-.opcoes-aspeto--estilos {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* A profissão, no primeiro passo do /comecar: quatro cartões com o símbolo na cor de cada uma */
 .opcoes-profissao {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4403,14 +4448,7 @@ a {
   height: 18px;
 }
 
-.opcoes-aspeto--estilos .opcao-aspeto {
-  align-content: start;
-  gap: 4px;
-  padding: 10px 10px 14px;
-}
-
-.opcao-aspeto:hover,
-.cor:hover {
+.opcao-aspeto:hover {
   border-color: var(--tinta);
 }
 
@@ -4424,42 +4462,6 @@ a {
   flex: none;
   width: 16px;
   height: 16px;
-}
-
-.esboco {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 6px;
-  overflow: hidden;
-  border: 1px solid #E2DACB;
-  border-radius: 10px;
-}
-
-.esboco__acento {
-  fill: var(--amostra);
-}
-
-.esboco__claro {
-  fill: var(--amostra);
-  opacity: 0.3;
-}
-
-.esboco__traco {
-  stroke: var(--amostra);
-  stroke-width: 1.5;
-}
-
-.cor__amostra {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-}
-
-.cor__amostra svg {
-  width: 15px;
-  height: 15px;
 }
 
 /* As fotografias: no computador, também se largam na zona */

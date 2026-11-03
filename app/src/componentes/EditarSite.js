@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
 import ImagensDoSite from './ImagensDoSite';
@@ -33,6 +34,8 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
     const formulario = evento.currentTarget;
     setOcupado(true);
     setMensagem(null);
+    // O aspeto escolhido e ainda não guardado, num campo escondido (componentes/AspetoDoSite.js)
+    const identidade = new FormData(formulario).get('identidade');
     const resultado = await pedir('/api/meu/site', {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
@@ -40,6 +43,7 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
         ...valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE),
         // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
         ...(clinica ? { equipa: new FormData(formulario).get('equipa') ?? '' } : {}),
+        ...(identidade ? { identidade: JSON.parse(identidade) } : {}),
       }),
     });
     if (resultado.ok) {
@@ -47,6 +51,7 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
       setDados(resultado.dados);
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado });
+      if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
     } else {
       setErros(resultado.erros ?? {});
       setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
@@ -75,7 +80,7 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
   }
 
   return (
-    <form onSubmit={guardar} noValidate>
+    <form id="editar-site" onSubmit={guardar} noValidate>
       <section className="grupo" aria-labelledby="grupo-fotografia">
         <h2 id="grupo-fotografia">Fotografia</h2>
         <div className="grupo__campos">

@@ -18,8 +18,8 @@ import {
 import { tomDoLogotipo } from '@/lib/aspeto';
 import { daProfissao } from '@/lib/profissao';
 import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
-import { paletaDe } from '@/lib/sites/identidade/paleta';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
+import AmostraProposta from '@/componentes/AmostraProposta';
 import CampoTelefone from '@/componentes/CampoTelefone';
 import EscolherDominio from '@/componentes/EscolherDominio';
 
@@ -320,29 +320,6 @@ function Acrescentar({ id, rotulo, aoAcrescentar }) {
           Juntar
         </button>
       </div>
-    </div>
-  );
-}
-
-// A amostra de uma proposta: o nome na letra da família, sobre o fundo dela, com o acento num botão e as cores dos
-// blocos (as da paleta gerada, identidade/paleta.js). Só para ver: a escolha faz-se com os botões ao lado.
-function AmostraProposta({ proposta, nome }) {
-  const { cores } = paletaDe(proposta);
-  return (
-    <div
-      className="proposta__amostra"
-      aria-hidden="true"
-      style={{ '--p-fundo': cores.fundo, '--p-texto': cores.texto, '--p-acento': cores.acento, '--p-sobre-acento': cores.sobreAcento, '--p-letra': APRESENTACAO[proposta.familia].letra }}
-    >
-      <span className="proposta__nome">{nome}</span>
-      <span className="proposta__linha">
-        <span className="proposta__botao">Marcar consulta</span>
-        <span className="proposta__cores">
-          {[cores.acento, cores.bloco2, cores.bloco3].map((cor, i) => (
-            <span key={i} style={{ background: cor }} />
-          ))}
-        </span>
-      </span>
     </div>
   );
 }

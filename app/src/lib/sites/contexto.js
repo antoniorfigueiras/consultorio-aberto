@@ -1,6 +1,6 @@
 // O que o site de um cliente diz, já decidido e organizado, para cada família de desenho só se ocupar da forma: os
 // textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
-// metadados e o script. As regras são as do desenho antigo (lib/modelo.js), de onde vêm as peças partilhadas.
+// metadados e o script. As regras e as peças partilhadas vêm de lib/modelo.js.
 import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from '../disponibilidade';
 import { LARGURAS_WEBP, nomeWebp } from '../fotografias';
 import {
@@ -111,7 +111,7 @@ export function contextoDoSite(cliente, ligacoes) {
       }))
     : [];
 
-  // ---------- Vagas e botões (as regras do desenho antigo) ----------
+  // ---------- Vagas e botões ----------
   const vagas = TEXTO_VAGAS[dados.vagas] ? dados.vagas : 'sim';
   const semVagas = vagas === 'nao';
   const naRede = dados.rede === 'sim';

@@ -1,5 +1,4 @@
 // Campos do questionário e do editor do painel. Este ficheiro também corre no browser: não pode importar módulos do Node.
-import { CORES, ESTILOS, LETRAS } from './aspeto';
 
 export const CAMPOS = {
   tipo: {
@@ -109,13 +108,6 @@ export const CAMPOS = {
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
   notaContacto: { rotulo: 'Nota junto aos contactos', max: 160 },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
-  estilo: {
-    rotulo: 'Estilo do site',
-    opcoes: ESTILOS.map(({ valor, nome, descricao }) => ({ valor, nome, descricao })),
-    ajuda: 'O estilo «Fotografia» precisa de uma fotografia do consultório: sem ela, o site fica no estilo claro.',
-  },
-  cor: { rotulo: 'Cor', opcoes: CORES.map(({ valor, nome }) => ({ valor, nome })), ajuda: 'A cor dos botões e dos destaques. Todas se leem bem.' },
-  letra: { rotulo: 'Letra dos títulos', opcoes: LETRAS.map(({ valor, nome, descricao }) => ({ valor, nome, descricao })) },
   precoLancamento: {
     rotulo: 'Preço de lançamento',
     opcoes: [
@@ -145,7 +137,6 @@ export const GRUPOS_PEDIDO = [
 
 export const GRUPOS_EDITOR = [
   ...GRUPOS_PEDIDO,
-  { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
   { titulo: 'Vagas, rede e diretório', campos: ['vagas', 'rede', 'diretorio', 'cidade'] },
   { titulo: 'Outros', campos: ['dominio', 'notaContacto', 'prazoContactos', 'precoLancamento', 'piloto'] },
 ];
@@ -159,7 +150,6 @@ export const GRUPOS_CLIENTE = [
     campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
   },
   { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
-  { titulo: 'Aspeto do site', campos: ['estilo', 'cor', 'letra'] },
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);

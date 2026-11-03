@@ -175,7 +175,7 @@ executar(async () => {
     verificar('uma identidade com valores inválidos publica-se na mesma, com os valores certos', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('<b>'));
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'inventada' }), marta.id);
     r = await publicar(admin, marta.id);
-    verificar('uma família que não existe volta ao desenho antigo', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('data-familia='));
+    verificar('uma família que não existe publica-se na família que a migração lhe dá', r.status === 200 && /data-familia="(editorial|atelier|mosaico|essencial)"/.test(fs.readFileSync(path.join(pasta, 'index.html'), 'utf8')));
   } finally {
     base?.bd.close();
     await app.parar();

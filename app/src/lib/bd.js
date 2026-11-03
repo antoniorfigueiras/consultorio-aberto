@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'nod
 import path from 'node:path';
 import { DADOS, FOTOGRAFIAS, MODELOS } from './caminhos';
 import { ENDERECOS_RESERVADOS } from './enderecos';
+import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
 const ESQUEMA = 11;
@@ -163,8 +164,23 @@ function bd() {
     ligacao.prepare('UPDATE lista_lancamento SET email_base = ? WHERE id = ?').run(emailBase(email), id);
   }
   semearExemplo(ligacao);
+  migrarIdentidades(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
+}
+
+// Os sites do desenho antigo (sem identidade) passam ao novo, com o aspeto mais parecido (sites/identidade/migracao.js).
+// Repetível: corre sempre que a base de dados abre, e só mexe nos que ainda não têm identidade. Os sites publicados ficam
+// no desenho novo quando se voltam a publicar (no painel, "Voltar a publicar todos os sites").
+function migrarIdentidades(ligacao) {
+  const semIdentidade = ligacao.prepare("SELECT id, slug, dados FROM clientes WHERE json_extract(dados, '$.identidade') IS NULL").all();
+  if (!semIdentidade.length) return;
+  const profissoes = JSON.parse(readFileSync(path.join(MODELOS, 'site', 'profissoes.json'), 'utf8'));
+  for (const linha of semIdentidade) {
+    const dados = JSON.parse(linha.dados);
+    dados.identidade = identidadeDoAspetoAntigo(dados, { semente: linha.slug, corDaProfissao: profissoes[dados.profissao ?? 'psicologia']?.cor });
+    ligacao.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify(dados), linha.id);
+  }
 }
 
 // O site de exemplo da página principal vive na base de dados, mas quem manda é modelos/exemplo.json:

@@ -21,11 +21,11 @@ Abre http://localhost:3000.
 | `/lancamento/...` | As páginas da lista de lançamento: obrigado, confirmar a inscrição e sair da lista |
 | `/exemplo` | Site de exemplo (Inês Exemplo) |
 | `/exemplos/<nome>` | Os exemplos do novo desenho: `ines` (psicologia, Editorial), `rita` (fisioterapia, Atelier), `nutricao` (clínica de nutrição, Mosaico) e `teresa` (terapia da fala, Essencial), com `/privacidade` e os textos de cada um |
-| `/#experimenta` | Na página principal, "Experimenta aqui": escreve-se o nome, escolhe-se o estilo e a cor e vê-se o site a sério num telemóvel (`lib/experimenta.js` e `modelos/principal/experimenta.js`). "Continuar o meu site" leva ao `/comecar` com isso já respondido |
+| `/#experimenta` | Na página principal, "Experimenta aqui": escreve-se o nome, escolhe-se a família e a cor e vê-se o site a sério num telemóvel (`lib/experimenta.js` e `modelos/principal/experimenta.js`). "Continuar o meu site" leva ao `/comecar` com isso já respondido |
 | `/comecar` | Assistente para o psicólogo, com o site a nascer ao lado (no telemóvel, numa janela por cima das perguntas). O site muda sem recarregar e o que mudou brilha um instante; no modo "Computador", vê-se como num ecrã grande |
 | `/quanto-cobrar` | Calculadora grátis: o preço mínimo da consulta, ou quanto fica por mês a um preço, com a Segurança Social, o IRS, o IRS Jovem, as faltas e os custos. Serve para atrair psicólogos e leva ao `/comecar` |
 | `/painel/` | O teu painel (PWA instalável, com notificações de pedidos novos). A palavra-passe está no ficheiro `.env.local`. O menu leva a cada parte (ver "O painel", abaixo): o Início, os clientes (`/painel/clientes`), as metas (`/painel/metas`), a lista de lançamento (`/painel/lancamento`), de onde vêm os psicólogos (`/painel/origens`) e as definições (`/painel/definicoes`) |
-| `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
+| `/meu/` | App do psicólogo (PWA instalável): as estatísticas do site, as vagas, os horários livres, o aviso no site (férias), a rede, o diretório e as notificações. Em `/meu/site` muda o aspeto do site (a família, as cores, o padrão e a abertura, com a pré-visualização e as 3 versões anteriores; o mesmo que no painel), os textos, os contactos, o preço, o horário, as línguas, a marcação online e a fotografia; em `/meu/textos` escreve os textos (artigos) do site. O nome, o título e a cédula só mudam no painel. Cada mudança volta a publicar o site e envia-te uma notificação. Entra com o link criado no painel, aberto ou colado na própria app, ou pede um link novo por email no ecrã de entrada (ver abaixo) |
 | `/<endereço>/` | O site de um cliente sem domínio próprio, por exemplo `consultorioaberto.pt/joana-silva/`. Os endereços antigos, `/sites/<endereço>/`, levam para aqui. Os endereços das páginas da app estão reservados (`src/lib/enderecos.js`) |
 | `/rede/<endereço>` | Colegas com vagas, para onde o site de um psicólogo sem vagas envia os pacientes |
 | `/psicologos` | Diretório público para pacientes, por cidade (`/psicologos/braga`, `/psicologos/online`), por área e pela língua das consultas. Mostra os sites publicados, a não ser que o psicólogo saia na app. Quem tem vagas aparece primeiro |
@@ -124,15 +124,18 @@ Os três contam as visitas por origem, como a página principal (`/painel/origen
 
 ## Aspeto do site, logótipo e fotografias do consultório
 
-- **O aspeto** (`src/lib/aspeto.js`). Cada site escolhe:
-  - um de 4 estilos: claro, fotografia (a primeira fotografia do consultório em grande, no topo), minimalista e escuro;
-  - uma de 8 cores, todas com contraste de 4,5:1 ou mais (o teste `personalizar` confirma);
-  - uma de 3 letras para os títulos: clássica, moderna e suave (a Fraunces, em `modelos/partilhado/letras/`, com a licença ao lado).
-  
-  Escolhe-se no passo "Que cara queres dar ao site?" do `/comecar`, com a pré-visualização a mudar, e muda-se depois no painel e na app.
-- **O logótipo** fica no lugar do nome, no cabeçalho, em PNG com o fundo transparente. Ao guardá-lo, mede-se o tom dele (`tomDoLogotipo` em `src/lib/aspeto.js`; no `/comecar`, no browser): um logótipo escuro no estilo escuro, ou um branco nos estilos claros, fica numa placa da cor do texto, senão desaparecia no cabeçalho. Um logótipo guardado antes desta medição não tem placa: basta enviá-lo outra vez.
+- **O aspeto** é a identidade de cada site (`dados.identidade`, em `src/lib/sites/identidade/`):
+  - a família, que é a direção de arte: Editorial, Atelier, Mosaico ou Essencial (`src/lib/sites/familias/` e `modelos/sites/familias/`);
+  - a cor: o tom, a estratégia (tons vizinhos, com contraste ou quase neutro) e a intensidade (suave ou viva). A paleta gera-se com o contraste certo em cada uso;
+  - o padrão, feito de uma semente;
+  - a abertura: o retrato, a sala (a primeira fotografia do consultório) ou o monograma.
+
+  No `/comecar`, escolhe-se uma de três propostas, nos passos "O teu gosto", "Fotografias" e "As tuas propostas". Depois, muda-se em "O aspeto do site", no painel e na app (`componentes/AspetoDoSite.js`), com a pré-visualização ao lado e as 3 versões anteriores para voltar atrás. Guarda-se com o botão dele ou com o "Guardar" e o "Publicar" dos outros campos.
+
+  Os sites feitos antes do novo desenho (3/11/2026) passam para a família e a cor mais parecidas com o estilo e a cor que tinham. A passagem corre ao abrir a base de dados (`migrarIdentidades` em `src/lib/bd.js`): depois de atualizar a app, reinicia-a. Até lá, o site desenha-se com essa mesma tradução.
+- **O logótipo** fica no lugar do nome, no cabeçalho, em PNG com o fundo transparente. Ao guardá-lo, mede-se o tom dele (`tomDoLogotipo` em `src/lib/aspeto.js`; no `/comecar`, no browser). Os cabeçalhos das famílias são claros, por isso um logótipo branco fica numa placa da cor do texto, senão desaparecia. Um logótipo guardado antes desta medição não tem placa: basta enviá-lo outra vez.
 - **Até 4 fotografias do consultório** têm uma secção própria no site. Juntam-se no último passo do `/comecar`, no painel e na app, onde também se tiram e se põe uma em primeiro (`src/lib/imagens.js`). Os ficheiros ficam com o retrato, em `dados/fotografias`, e o site publicado leva-os também em WebP.
-- O site de exemplo usa o estilo "Fotografia", com três fotografias do Pexels (`modelos/exemplo/`, com os créditos).
+- O site de exemplo (`/exemplo`) usa a Editorial, com o retrato e três fotografias do Pexels (`modelos/exemplo/`, com os créditos).
 
 ## Clínicas
 
@@ -218,7 +221,7 @@ Compila a app para a pasta `.next-testes` e corre os testes, um de cada vez (dem
 - `npm test -- novidades pagamentos` corre só esses (os nomes são os ficheiros de `testes/`).
 - `npm test -- --sem-compilar` usa a última compilação, se não mudaste o código.
 - `npm run test:larguras` abre cada página em 10 larguras de ecrã, do telemóvel ao computador (com os 360 e 390 px dos telemóveis mais comuns), e diz se alguma fica mais larga do que o ecrã, ou se algum texto fica cortado: a opção escolhida de uma lista, uma data ou uma hora, ou um botão partido em duas linhas quando cabia numa. Precisa do Edge ou do Chrome e da compilação do `npm test`. Com `-- --capturas <pasta>` guarda também capturas de página inteira.
-- `npm run test:contraste` mede, num browser, cada texto dos sites dos clientes contra o fundo que tem por trás (4,5:1, ou 3:1 no texto grande), e os símbolos e ícones das ligações e dos botões (3:1). Corre nos 4 estilos × 8 cores, no telemóvel e no computador, e em sites publicados com tudo ligado (o aviso, os horários livres, um texto, a equipa de uma clínica, sem vagas). Confirma também a placa do logótipo e o pedido de marcação em 3 toques, até à mensagem do WhatsApp. Precisa do mesmo que o anterior.
+- `npm run test:contraste` mede, num browser, cada texto dos sites dos clientes contra o fundo que tem por trás (4,5:1, ou 3:1 no texto grande), e os símbolos e ícones das ligações e dos botões (3:1). Corre nas três propostas de vários gostos do `/comecar` e nas 4 famílias com tons difíceis (amarelo, ciano, quase cinzento, vermelho vivo), no telemóvel e no computador, em sites publicados com tudo ligado (o aviso, os horários livres, um texto, a equipa de uma clínica, sem vagas) e nos exemplos. Confirma também a placa do logótipo branco e o pedido de marcação em 3 toques, até à mensagem do WhatsApp. Precisa do mesmo que o anterior.
 
 O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês o resultado no separador Actions do repositório, e o GitHub avisa-te por email se falharem.
 
@@ -227,11 +230,12 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Quero mudar | Ficheiro |
 |---|---|
 | WhatsApp, email, preços (individual, de lançamento, das clínicas e do domínio tratado por nós), desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
-| Estilos, cores e letras dos sites | `src/lib/aspeto.js` e o fim de `modelos/site/estilos.css` |
+| As famílias dos sites (o HTML de cada secção e o CSS) | `src/lib/sites/familias/` e `modelos/sites/familias/` |
+| As cores, o monograma, os padrões e as propostas do `/comecar` | `src/lib/sites/identidade/` |
 | Profissões escondidas (nutrição, fisioterapia e terapia da fala) | `modelos/site/profissoes.json` (tirar `"oculta": true` para abrir uma) |
 | O fornecedor do servidor, que aparece no acordo de dados e no aviso de privacidade | `modelos/principal/config.json` (`fornecedorServidor`) |
 | Textos da página principal | `modelos/principal/index.html` |
-| Modelo dos sites dos clientes | `modelos/site/index.html`, `modelos/site/texto.html` (a página de cada texto) e `modelos/site/estilos.css` |
+| O que os sites dizem (os textos, os botões, a parte legal) e as páginas comuns a todas as famílias | `src/lib/sites/contexto.js`, `src/lib/sites/pagina.js`, `src/lib/sites/privacidade.js` e `modelos/sites/base.css` |
 | O que os sites fazem no browser (esconder o que já passou, contar as visitas) | `modelos/site/site.js` |
 | Frases das outras línguas nos sites | `src/lib/modelo.js` (`LINGUAS`) |
 | Cores, nomes, perguntas frequentes e categoria no Google Maps das profissões | `modelos/site/profissoes.json` |

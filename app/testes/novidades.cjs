@@ -32,7 +32,7 @@ executar(async () => {
     await publicar(admin, joana.id);
     await publicar(admin, rui.id);
     let html = site(joana);
-    verificar('o site mostra as línguas no selo e no cartão', html.includes('Consultas em português e inglês') && html.includes('<h3>Línguas</h3>'));
+    verificar('o site mostra as línguas no selo e no cartão', html.includes('Consultas em português e inglês') && html.includes('<dt>Línguas</dt>'));
     verificar('o site tem a frase em inglês', html.includes('<span lang="en">Sessions also available in English.</span>'));
     verificar('dados estruturados com as línguas', html.includes('"availableLanguage":["pt","en"]'));
     verificar('com marcação online, o botão principal é «Marcar online»', (html.match(/href="https:\/\/calendly\.com\/joana-silva" data-contacto="marcacao">Marcar online</g) ?? []).length === 4);
@@ -48,7 +48,7 @@ executar(async () => {
     );
     verificar('com a fotografia', vcf.includes('PHOTO;ENCODING=b;TYPE=JPEG:'));
     verificar('linhas com 75 bytes no máximo', linhas.every((linha) => Buffer.byteLength(linha) <= 75));
-    verificar('o site tem a ligação para guardar', html.includes('href="contacto.vcf" data-contacto="guardar">Guardar nos contactos</a>'));
+    // O site já não tem a ligação "Guardar nos contactos" (pesquisa/08): o contacto.vcf fica para o QR do cartão
     let r = await obter(`/${joana.slug}/contacto.vcf`);
     verificar('o site serve o contacto como vCard', r.status === 200 && r.headers.get('content-type') === 'text/vcard; charset=utf-8');
     r = await obter('/exemplo/contacto.vcf');
@@ -92,7 +92,7 @@ executar(async () => {
     verificar('aviso guardado', m.status === 200 && m.corpo.aviso?.ate === diaLisboa(3));
     html = site(joana);
     verificar('o site mostra o aviso já hoje', html.includes(`<div class="aviso-site" data-de="${diaLisboa(0)}" data-ate="${diaLisboa(3)}">`) && html.includes('Estou de férias até dia 3.'));
-    verificar('também junto aos contactos', html.includes('<p class="contactos__aviso"'));
+    verificar('também junto aos contactos', /<p class="(cartao-)?contactos__aviso"/.test(html));
     await meu({ aviso: { texto: 'Ausente na próxima semana.', de: diaLisboa(5), ate: diaLisboa(9) } });
     verificar('um aviso que começa mais tarde fica escondido até lá', site(joana).includes(`data-ate="${diaLisboa(9)}" hidden>`));
     m = await meu({ aviso: { texto: 'X', de: diaLisboa(5), ate: diaLisboa(2) } });
@@ -118,7 +118,7 @@ executar(async () => {
     verificar('texto novo guardado', t.status === 200 && t.corpo.texto.slug === 'ansiedade-nos-exames');
     const primeiro = t.corpo.texto;
     const paginaTexto = site(joana, path.join('textos', 'ansiedade-nos-exames.html'));
-    verificar('página do texto publicada, com subtítulo e lista', paginaTexto.includes('<h1>Ansiedade nos exames</h1>') && paginaTexto.includes('<h2>O que fazer</h2>') && paginaTexto.includes('<ul><li>Dormir bem</li><li>Fazer pausas</li></ul>'));
+    verificar('página do texto publicada, com subtítulo e lista', paginaTexto.includes('<h1 id="t-artigo">Ansiedade nos exames</h1>') && paginaTexto.includes('<h2>O que fazer</h2>') && paginaTexto.includes('<ul><li>Dormir bem</li><li>Fazer pausas</li></ul>'));
     verificar('as linhas seguidas juntam-se no mesmo parágrafo', paginaTexto.includes('<p>O primeiro parágrafo explica o que é. Continua na mesma linha.</p>'));
     verificar('a página do texto usa os ficheiros da pasta de cima', paginaTexto.includes('href="../base.css"') && paginaTexto.includes('href="../#textos"'));
     verificar('a página do texto conta as leituras', paginaTexto.includes('"texto":"ansiedade-nos-exames"'));
@@ -140,7 +140,7 @@ executar(async () => {
     verificar('texto sem título nem corpo é recusado', t.status === 400 && t.corpo.erros?.titulo && t.corpo.erros?.corpo);
     r = await obter(`/api/meu/textos/${primeiro.id}`, { method: 'PUT', ...json({ titulo: 'Ansiedade em época de exames', corpo: 'Novo texto.' }, sessao) });
     const mudado = (await r.json()).texto;
-    verificar('mudar o título mantém o endereço', r.status === 200 && mudado.slug === 'ansiedade-nos-exames' && site(joana, path.join('textos', 'ansiedade-nos-exames.html')).includes('<h1>Ansiedade em época de exames</h1>'));
+    verificar('mudar o título mantém o endereço', r.status === 200 && mudado.slug === 'ansiedade-nos-exames' && site(joana, path.join('textos', 'ansiedade-nos-exames.html')).includes('<h1 id="t-artigo">Ansiedade em época de exames</h1>'));
     r = await obter(`/api/meu/textos/${perigoso.id}`, { method: 'DELETE', headers: { cookie: sessao } });
     verificar('apagar um texto tira a página do site', r.status === 200 && !existe(app.publicar, joana.slug, 'textos', `${perigoso.slug}.html`));
     verificar('apagar um texto que não existe dá 404', (await obter('/api/meu/textos/naoexiste', { method: 'DELETE', headers: { cookie: sessao } })).status === 404);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
 import ImagensDoSite from './ImagensDoSite';
@@ -38,6 +39,9 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
     const equipa = new FormData(formulario).get('equipa');
     if (equipa !== null) corpo.equipa = equipa;
+    // O aspeto escolhido e ainda não guardado, também num campo escondido (componentes/AspetoDoSite.js)
+    const identidade = new FormData(formulario).get('identidade');
+    if (identidade) corpo.identidade = JSON.parse(identidade);
     const resultado = await pedir(`/api/clientes/${cliente.id}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
@@ -53,6 +57,10 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     }
     setErros({});
     setCliente(resultado.cliente);
+    if (identidade) {
+      const { identidade: guardada, identidadesAnteriores } = resultado.cliente.dados;
+      window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: { identidade: guardada, anteriores: identidadesAnteriores } }));
+    }
     return resultado.cliente;
   }
 

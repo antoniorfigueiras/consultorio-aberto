@@ -1,3 +1,4 @@
+import { comIdentidadeNova } from '@/lib/aspetoDoSite';
 import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
 import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
 import { ENDERECOS_RESERVADOS } from '@/lib/enderecos';
@@ -48,8 +49,17 @@ export async function PUT(pedido, { params }) {
     erros.dominio = 'Já existe outro cliente com este domínio.';
   }
 
+  // O aspeto escolhido em "O aspeto do site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem isto,
+  // o "Guardar" e o "Publicar" deixavam-no para trás
+  let aspeto = {};
+  if (corpo.identidade != null) {
+    const nova = comIdentidadeNova(cliente.dados, corpo.identidade);
+    if (nova.erro) erros.identidade = nova.erro;
+    else aspeto = { identidade: nova.dados.identidade, identidadesAnteriores: nova.dados.identidadesAnteriores };
+  }
+
   if (Object.keys(erros).length) {
-    return Response.json({ ok: false, erro: 'Há campos por corrigir.', erros }, { status: 400 });
+    return Response.json({ ok: false, erro: erros.identidade ?? 'Há campos por corrigir.', erros }, { status: 400 });
   }
 
   const vagasMudaram = dados.vagas !== (cliente.dados.vagas ?? 'sim');
@@ -59,6 +69,7 @@ export async function PUT(pedido, { params }) {
     dados: {
       ...cliente.dados,
       ...dados,
+      ...aspeto,
       profissao: corpo.profissao,
       fotografia: cliente.dados.fotografia ?? '',
       ...(equipa ? { equipa } : {}),

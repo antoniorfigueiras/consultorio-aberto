@@ -99,6 +99,14 @@ executar(async () => {
   verificar('a cor das fotografias passa para as propostas', corDoGosto({ cores: 'fotografias', corDasFotografias: { matiz: 210, croma: 0.08 } }).matiz === 210);
   const [primeira] = propostasPara(caso);
   verificar('"Outra cor" muda a cor e mais nada', outraCor(primeira).matiz !== primeira.matiz && outraCor(primeira).familia === primeira.familia && outraCor(primeira).semente === primeira.semente);
+  // ---------- A passagem do desenho antigo (identidade/migracao.js) ----------
+  const { identidadeDoAspetoAntigo } = await modulo('migracao');
+  const doEscuro = identidadeDoAspetoAntigo({ estilo: 'escuro', cor: 'pinho', nome: 'Joana Silva', fotografia: 'joana.jpg' });
+  verificar('o estilo antigo dá a família parecida, e a cor dá o tom', doEscuro.familia === 'editorial' && doEscuro.matiz > 140 && doEscuro.matiz < 190 && doEscuro.variantes.inicio === 'retrato', JSON.stringify(doEscuro));
+  verificar('a letra "suave" vai para o Atelier; o minimal para a Essencial', identidadeDoAspetoAntigo({ estilo: 'minimal', letra: 'suave' }).familia === 'atelier' && identidadeDoAspetoAntigo({ estilo: 'minimal' }).familia === 'essencial');
+  verificar('sem cor escolhida, usa a da profissão', identidadeDoAspetoAntigo({ estilo: 'claro' }, { corDaProfissao: '#B0503A' }).matiz < 60);
+  verificar('a semente sai do nome, só com os caracteres que a identidade aceita', identidadeDoAspetoAntigo({ nome: 'Inês Exemplo' }).semente === 'InesExemplo');
+
   const comOutroPadrao = outroPadrao(outroPadrao(primeira), 2);
   verificar('"Outro padrão" muda a semente (sem a ir alongando) e mais nada', comOutroPadrao.semente === `${primeira.semente}-p2` && comOutroPadrao.matiz === primeira.matiz);
 });

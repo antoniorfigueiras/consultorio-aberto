@@ -1,7 +1,7 @@
-// O aspeto de cada site (estilo, cor e letra), o logótipo, as fotografias do consultório e os sites de clínicas, com a equipa
+// O aspeto de cada site (a identidade: a família, a cor e a abertura), o logótipo, as fotografias do consultório e os sites
+// de clínicas, com a equipa
 const fs = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
 const sharp = require('sharp');
 const {
   APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fotografia, guardarNoPainel, json, obter, publicar, texto, verificar,
@@ -32,66 +32,59 @@ const logotipoPng = () => sharp({ create: { width: 800, height: 300, channels: 4
 
 const lerPublicado = (app, slug, ficheiro = 'index.html') => fs.readFileSync(path.join(app.publicar, slug, ficheiro), 'utf8');
 
-executar(async () => {
-  // ---------- As cores: todas se leem bem (4,5:1 ou mais), em cada uso ----------
-  const { CORES } = await import(pathToFileURL(path.join(APP, 'src/lib/aspeto.js')).href);
-  const luminancia = (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const contraste = (a, b) => {
-    const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
-    return (claro + 0.05) / (escuro + 0.05);
-  };
-  const fracas = CORES.filter(
-    (cor) => contraste('#FFFFFF', cor.cor) < 4.5 || contraste(cor.corTexto, '#FAF7F2') < 4.5 || contraste(cor.corTexto, cor.corClara) < 4.5 || contraste(cor.corClara, '#151C2E') < 4.5,
-  );
-  verificar('as 8 cores têm contraste de 4,5:1 nos botões, no texto e no estilo escuro', CORES.length === 8 && !fracas.length, fracas.map((cor) => cor.valor).join(', '));
+// Uma proposta do /comecar, em Editorial (as outras famílias têm o teste familias)
+const EDITORIAL = { familia: 'editorial', semente: 'teste', matiz: 160, croma: 0.08, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'tipografico' } };
+const emEditorial = (inicio) => ({ ...EDITORIAL, variantes: { inicio } });
+// O tom do logótipo no cabeçalho (data-tom), se o tiver
+const tomDoLogotipoNoSite = (html) => html.match(/<img class="topo__logotipo"[^>]*>/)?.[0].match(/data-tom="(\w+)"/)?.[1] ?? '';
 
+executar(async () => {
   const app = await arrancarApp();
   let base;
   try {
-    // ---------- A pré-visualização do /comecar mostra o aspeto escolhido ----------
-    let r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', estilo: 'escuro', cor: 'pinho', letra: 'suave' } }) });
+    // ---------- A pré-visualização do /comecar mostra a proposta escolhida ----------
+    let r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', identidade: { ...EDITORIAL, familia: 'mosaico' } } }) });
     let html = await r.text();
-    verificar('a pré-visualização tem o estilo, a letra e a cor escolhidos', html.includes('data-estilo="escuro"') && html.includes('data-letra="suave"') && html.includes('--acento: #2F6B57'));
-    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', estilo: 'inventado' } }) });
-    verificar('um estilo que não existe fica o claro', (await r.text()).includes('data-estilo="claro"'));
-    verificar('e o pedido também fica com o claro (o estilo já não se escolhe no /comecar: são as propostas)', (await pedido({ nome: 'Estilo Errado', estilo: 'inventado' })).status === 200);
+    verificar('a pré-visualização tem a família escolhida', html.includes('data-familia="mosaico"'));
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', estilo: 'escuro', cor: 'pinho' } }) });
+    verificar('respostas guardadas antes das propostas (o estilo e a cor) passam à família mais parecida', (await r.text()).includes('data-familia="editorial"'));
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Ana Aspeto', identidade: { familia: 'inventada' } } }) });
+    verificar('uma família que não existe fica com a primeira proposta', /data-familia="[a-z]+"/.test(await r.text()));
+    verificar('e o pedido com um estilo antigo que não existe entra na mesma', (await pedido({ nome: 'Estilo Errado', estilo: 'inventado' })).status === 200);
 
     // ---------- A secção "Experimenta" da página principal ----------
     html = await texto('/');
     verificar(
-      'a página principal deixa experimentar o nome, os 4 estilos e as 8 cores',
-      html.includes('id="experimenta"') && html.includes('id="e-nome"') && (html.match(/name="estilo"/g) ?? []).length === 4 && (html.match(/name="cor"/g) ?? []).length === 8,
+      'a página principal deixa experimentar o nome, as 4 famílias e as 9 cores',
+      html.includes('id="experimenta"') && html.includes('id="e-nome"') && (html.match(/name="familia"/g) ?? []).length === 4 && (html.match(/name="cor"/g) ?? []).length === 9,
+      `${(html.match(/name="familia"/g) ?? []).length} famílias, ${(html.match(/name="cor"/g) ?? []).length} cores, e-nome: ${html.includes('id="e-nome"')}`,
     );
     verificar('com o script que pede o site e leva ao /comecar', html.includes('data-experimenta') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'));
-    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', estilo: 'fotografia' }, fotografiasDoExemplo: true }) });
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', identidade: emEditorial('retrato') }, fotografiasDoExemplo: true }) });
     html = await r.text();
     verificar(
       'o site da experiência tem as fotografias do consultório do exemplo, mas não o retrato com outro nome',
       html.includes('src="/api/fotografias/ines-exemplo-1.jpg"') && !html.includes('ines-exemplo-5.jpg') && html.includes('Joana Silva'),
     );
-    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Inês Exemplo', estilo: 'fotografia' }, fotografiasDoExemplo: true }) });
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Inês Exemplo', identidade: emEditorial('retrato') }, fotografiasDoExemplo: true }) });
     verificar('o retrato só aparece com o nome da Inês', (await r.text()).includes('src="/api/fotografias/ines-exemplo-5.jpg"'));
     verificar('e as fotografias do exemplo abrem', (await obter('/api/fotografias/ines-exemplo-1.jpg')).status === 200);
 
-    // ---------- Um pedido com logótipo e fotografias do consultório, no estilo "Fotografia" ----------
+    // ---------- Um pedido com logótipo e fotografias do consultório, com a sala na abertura ----------
     const [foto1, foto2] = await Promise.all([fotografia({ largura: 1600, altura: 1200, cor: '#C8B89A' }), fotografia({ largura: 1600, altura: 1200, cor: '#9FB3A8' })]);
-    r = await pedido({ nome: 'Rita Fotografias', estilo: 'fotografia', cor: 'terracota', letra: 'moderna' }, { logotipo: await logotipoPng(), galeria: [foto1, foto2] });
+    r = await pedido({ nome: 'Rita Fotografias', identidade: emEditorial('sala') }, { logotipo: await logotipoPng(), galeria: [foto1, foto2] });
     verificar('o pedido com logótipo e fotografias do consultório entra', r.status === 200, JSON.stringify(r.corpo));
     base = abrirBaseDeDados(app);
     let rita = base.cliente('Rita Fotografias');
-    verificar('guarda o logótipo em PNG e as duas fotografias', /\.png$/.test(rita.dados.logotipo) && rita.dados.galeria.length === 2 && rita.dados.estilo === 'fotografia');
+    verificar('guarda o logótipo em PNG, as duas fotografias e a proposta', /\.png$/.test(rita.dados.logotipo) && rita.dados.galeria.length === 2 && rita.dados.identidade?.familia === 'editorial');
     const admin = await entrarNoPainel();
     await publicar(admin, rita.id);
     html = lerPublicado(app, rita.slug);
-    verificar('o logótipo fica no cabeçalho, no lugar do nome', html.includes('class="topo__logotipo"') && html.includes(`src="${rita.dados.logotipo}"`));
-    verificar('com o tom dele: este, verde-escuro, mal se via no estilo escuro', rita.dados.logotipoTom === 'escuro' && html.includes('data-tom="escuro"'), rita.dados.logotipoTom);
-    verificar('a primeira fotografia fica em grande na abertura', html.includes('class="heroi heroi--fotografia"') && html.includes('class="heroi__fundo"'));
-    verificar('sem retrato, o arco das iniciais sai', !html.includes('class="heroi__foto"') && html.includes('heroi__grelha--texto'));
-    verificar('as fotografias do consultório têm a secção delas', html.includes('id="espaco"') && html.includes('O consultório, fotografia 2 de 2'));
-    verificar('com a cor e a letra escolhidas', html.includes('--acento: #B0503A') && html.includes('data-letra="moderna"'));
+    verificar('o logótipo fica no cabeçalho, no lugar do nome', html.includes('class="topo__logotipo"') && html.includes(`src="${rita.dados.logotipo}"`) && !html.includes('class="topo__nome"'));
+    verificar('com o tom dele: este, verde-escuro, vê-se no cabeçalho claro, sem placa', rita.dados.logotipoTom === 'escuro' && tomDoLogotipoNoSite(html) === 'escuro', rita.dados.logotipoTom);
+    verificar('a primeira fotografia fica em grande na abertura, sem retrato', html.includes('class="capa capa--sala"') && html.includes('class="capa__sala"') && !html.includes('capa__retrato'));
+    verificar('as outras fotografias do consultório têm a secção delas', html.includes('id="caminho"') && html.includes('O consultório, fotografia 2 de 2'));
+    verificar('na família e com a cor escolhidas', html.includes('data-familia="editorial"') && html.includes('href="familias/editorial.css"') && rita.dados.identidade.matiz === 160);
     verificar(
       'o site publicado tem o pedido de marcação em 3 toques, e o script que o abre',
       html.includes('<dialog class="pedido" id="pedido"') && html.includes('data-whatsapp="351912345678"') && html.includes('pedido.showModal()'),
@@ -123,9 +116,9 @@ executar(async () => {
     const ultima = rita.dados.galeria[3];
     await obter('/api/meu/imagens', { method: 'PATCH', ...json({ nome: ultima }, sessao) });
     rita = base.cliente('Rita Fotografias');
-    verificar('pôr em primeiro muda a fotografia da abertura, e o site atualiza-se', rita.dados.galeria[0] === ultima && lerPublicado(app, rita.slug).includes(`src="${ultima}" alt="" width="1200"`));
-    // Um logótipo branco (um símbolo e duas linhas de texto) fica numa placa escura nos estilos claros; um com fundo
-    // próprio (sem transparência), sem placa
+    verificar('pôr em primeiro muda a fotografia da abertura, e o site atualiza-se', rita.dados.galeria[0] === ultima && lerPublicado(app, rita.slug).includes(`src="${ultima}" alt="" width="1200"`), lerPublicado(app, rita.slug).match(/<figure class="capa__sala">.{0,400}/s)?.[0]);
+    // Um logótipo branco (um símbolo e duas linhas de texto) fica numa placa escura (os cabeçalhos são claros); um com
+    // fundo próprio (sem transparência), sem placa
     const logotipoBranco = await sharp({ create: { width: 600, height: 200, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
       .composite([
         {
@@ -138,23 +131,21 @@ executar(async () => {
       .toBuffer();
     await juntar('logotipo', logotipoBranco);
     verificar(
-      'na app, um logótipo branco fica com o tom claro (placa escura nos estilos claros)',
-      base.cliente('Rita Fotografias').dados.logotipoTom === 'claro' && lerPublicado(app, rita.slug).includes('data-tom="claro"'),
+      'na app, um logótipo branco fica com o tom claro (numa placa escura)',
+      base.cliente('Rita Fotografias').dados.logotipoTom === 'claro' && tomDoLogotipoNoSite(lerPublicado(app, rita.slug)) === 'claro',
       base.cliente('Rita Fotografias').dados.logotipoTom,
     );
     await juntar('logotipo', await fotografia({ largura: 600, altura: 200, cor: '#14352D' }));
-    verificar('e um com fundo próprio vê-se em qualquer fundo: sem placa', base.cliente('Rita Fotografias').dados.logotipoTom === '' && !lerPublicado(app, rita.slug).includes('data-tom='));
+    verificar('e um com fundo próprio vê-se em qualquer fundo: sem placa', base.cliente('Rita Fotografias').dados.logotipoTom === '' && lerPublicado(app, rita.slug).includes('class="topo__logotipo"') && tomDoLogotipoNoSite(lerPublicado(app, rita.slug)) === '');
     await obter('/api/meu/imagens', { method: 'DELETE', ...json({ tipo: 'logotipo' }, sessao) });
-    verificar('tirar o logótipo põe o nome de volta no cabeçalho', !base.cliente('Rita Fotografias').dados.logotipo && lerPublicado(app, rita.slug).includes('class="topo__nome-principal"'));
+    verificar('tirar o logótipo põe o nome de volta no cabeçalho', !base.cliente('Rita Fotografias').dados.logotipo && lerPublicado(app, rita.slug).includes('class="topo__nome"'));
 
-    // ---------- O aspeto muda-se na app ----------
+    // ---------- Na app, o pedido de marcação desliga-se (o aspeto tem o teste aspeto) ----------
     const campos = Object.fromEntries(['telefone', 'whatsapp', 'email', 'consultasOnde', 'online', 'cidade', 'morada', 'duracao', 'preco', 'frase', 'apresentacao', 'areas', 'sobre'].map((nome) => [nome, rita.dados[nome]]));
-    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...campos, areas: rita.dados.areas.join('\n'), sobre: rita.dados.sobre.join('\n\n'), estilo: 'minimal', cor: 'azul', letra: 'classica' }, sessao) });
-    verificar('o cliente muda o estilo, a cor e a letra na app', r.status === 200 && lerPublicado(app, rita.slug).includes('data-estilo="minimal"') && lerPublicado(app, rita.slug).includes('--acento: #2C6E9E'));
-    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...campos, areas: rita.dados.areas.join('\n'), sobre: rita.dados.sobre.join('\n\n'), pedidoGuiado: 'nao' }, sessao) });
+    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...campos, areas: rita.dados.areas.join('\n'), sobre: (rita.dados.sobre ?? []).join('\n\n'), pedidoGuiado: 'nao' }, sessao) });
     verificar(
-      'e pode desligar o pedido de marcação: o botão volta a abrir logo o WhatsApp',
-      r.status === 200 && !lerPublicado(app, rita.slug).includes('id="pedido"') && lerPublicado(app, rita.slug).includes('data-estilo="minimal"'),
+      'na app, o pedido de marcação desliga-se: o botão volta a abrir logo o WhatsApp, e o aspeto fica',
+      r.status === 200 && !lerPublicado(app, rita.slug).includes('id="pedido"') && lerPublicado(app, rita.slug).includes('data-familia="editorial"'),
     );
 
     // ---------- Uma clínica, pelo /comecar ----------
@@ -164,16 +155,16 @@ executar(async () => {
       { nome: 'Ana Primeira', titulo: 'Psicóloga clínica', cedula: '22222' },
       { nome: 'Bruno Segundo', titulo: 'Psicólogo', cedula: '33333' },
     ];
-    r = await pedido({ tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', equipa, entidade: 'Mente Serena, Lda.', licenca: '' });
+    r = await pedido({ tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', equipa, entidade: 'Mente Serena, Lda.', licenca: '', identidade: emEditorial('tipografico') });
     verificar('a clínica com equipa entra', r.status === 200, JSON.stringify(r.corpo));
     let clinica = base.cliente('Clínica Mente Serena');
     verificar('guarda a equipa, a empresa e nenhuma cédula própria', clinica.dados.tipo === 'clinica' && clinica.dados.equipa.length === 2 && clinica.dados.entidade === 'Mente Serena, Lda.' && clinica.dados.cedula === '');
     await publicar(admin, clinica.id);
     html = lerPublicado(app, clinica.slug);
     verificar('o site tem a equipa, cada um com a cédula e a ordem', html.includes('id="equipa"') && html.includes('Ana Primeira') && html.includes('Cédula profissional n.º 33333, Ordem dos Psicólogos Portugueses'));
-    verificar('sem fotografia, cada um tem as iniciais (do primeiro e do último nome)', html.includes('<div class="iniciais" aria-hidden="true">AP</div>') && html.includes('<div class="iniciais" aria-hidden="true">BS</div>'));
+    verificar('sem fotografia, cada um tem as iniciais (do primeiro e do último nome)', html.includes('<div class="membro__iniciais" aria-hidden="true">AP</div>') && html.includes('<div class="membro__iniciais" aria-hidden="true">BS</div>'));
     verificar('e fala no plural', html.includes('Como podemos ajudar') && html.includes('Sobre nós') && html.includes('Aceitamos novos pacientes'));
-    verificar('a identificação no rodapé é a da empresa', html.includes('Mente Serena, Lda. (Clínica Mente Serena)') && html.includes('Na equipa, os psicólogos são membros da Ordem dos Psicólogos Portugueses (Portugal). A cédula de cada um está em «A equipa».') && html.includes('NIF 123456789.'));
+    verificar('a identificação no rodapé é a da empresa', html.includes('Mente Serena, Lda. (Clínica Mente Serena)') && html.includes('Na equipa, os psicólogos são membros da Ordem dos Psicólogos Portugueses (Portugal). A cédula de cada um está em «A equipa».') && html.includes('<dt>NIF</dt><dd>123456789</dd>'));
     verificar('sem a cédula de uma pessoa nos selos', html.includes('Equipa de 2 psicólogos') && !html.includes('Cédula profissional n.º </li>'));
     verificar('numa clínica, o pedido de marcação pergunta com quem, e fala no plural', html.includes('data-frase="com Ana Primeira"') && html.includes('já tive consultas convosco'));
     html = lerPublicado(app, clinica.slug, 'privacidade.html');
@@ -227,7 +218,7 @@ executar(async () => {
     // ---------- O site de exemplo ----------
     html = await texto('/exemplo');
     const [primeira] = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'exemplo.json'), 'utf8')).galeria;
-    verificar('o site de exemplo tem fotografias do consultório e a abertura em grande', html.includes('heroi--fotografia') && html.includes('id="espaco"') && html.includes(primeira));
+    verificar('o site de exemplo tem o retrato na abertura e as fotografias do consultório', html.includes('capa--retrato') && html.includes('id="caminho"') && html.includes(primeira));
     verificar('e o pedido de marcação a funcionar, para quem o experimenta', html.includes('id="pedido"') && html.includes('pedido.showModal()'));
     verificar('e as fotografias dele abrem', (await obter(`/api/fotografias/${primeira}`)).status === 200);
     verificar('tem uma faixa a dizer que é um exemplo, em cada página', html.includes('class="faixa-exemplo"') && (await texto('/exemplo/privacidade')).includes('Este é um site de exemplo'));

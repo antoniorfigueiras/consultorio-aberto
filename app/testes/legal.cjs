@@ -82,18 +82,18 @@ executar(async () => {
     html = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
     verificar(
       'o rodapé do site identifica o psicólogo, a ordem que emite a cédula e as regras da profissão',
-      html.includes('Cédula profissional n.º 11111, emitida pela Ordem dos Psicólogos Portugueses (Portugal).') &&
+      html.includes('<dt>Cédula profissional</dt><dd>N.º 11111, emitida pela Ordem dos Psicólogos Portugueses (Portugal)</dd>') &&
         html.includes('Estatuto da Ordem (Lei n.º 57/2008, na versão atual)') &&
         html.includes('href="https://www.ordemdospsicologos.pt/pt/cod_deontologico"'),
     );
     verificar('o livro de reclamações fica destacado', html.includes('class="rodape__reclamacoes" href="https://www.livroreclamacoes.pt"'));
     verificar('sem o aviso de resolução de litígios de consumo, que não se aplica à saúde', !html.includes('consumidor.gov.pt'));
-    verificar('sem registo na ERS nem NIF, não aparecem', !html.includes('Registo na Entidade Reguladora da Saúde') && !html.includes('NIF '));
+    verificar('sem registo na ERS nem NIF, não aparecem', !html.includes('Registo na Entidade Reguladora da Saúde') && !html.includes('<dt>NIF</dt>'));
     const rita = base.cliente('Rita Registada');
     verificar('o NIF guarda-se sem espaços', rita.dados.ers === 'E123456' && rita.dados.nif === '123456789');
     verificar('com os dois, publicar não deixa aviso', (await (await publicar(admin, rita.id)).json()).aviso === '');
     html = fs.readFileSync(path.join(app.publicar, rita.slug, 'index.html'), 'utf8');
-    verificar('o rodapé mostra o registo na ERS e o NIF', html.includes('Registo na Entidade Reguladora da Saúde n.º E123456. NIF 123456789.'));
+    verificar('o rodapé mostra o registo na ERS e o NIF', html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E123456</dd>') && html.includes('<dt>NIF</dt><dd>123456789</dd>'));
     // Só consultas online: a morada profissional, que só aparece no fundo do site
     await fazerPedido({ nome: 'Olga Online', onde: 'online', cidade: '', ers: 'E654321', nif: '123456789' });
     const olga = base.cliente('Olga Online');
@@ -104,7 +104,7 @@ executar(async () => {
     const guardada = await guardarNoPainel(admin, base, 'Olga Online', { moradaProfissional: 'Rua B, 2, 1000-001 Lisboa' });
     verificar('com ela, publicar já não avisa', guardada.status === 200 && (await (await publicar(admin, olga.id)).json()).aviso === '');
     html = fs.readFileSync(path.join(app.publicar, olga.slug, 'index.html'), 'utf8');
-    verificar('a morada profissional fica no rodapé, e não nos contactos', html.includes('Morada: Rua B, 2, 1000-001 Lisboa.') && !html.includes('<dt>Morada</dt>'));
+    verificar('a morada profissional fica no rodapé, e não nos contactos', html.includes('<dt>Morada</dt><dd>Rua B, 2, 1000-001 Lisboa</dd>') && !html.slice(html.indexOf('id="contactos"'), html.indexOf('<footer')).includes('Rua B'));
     html = await texto('/psicologos');
     verificar('no diretório, cada cartão tem a cédula, quem a emite e o registo na ERS', html.includes('Registo na ERS n.º E123456') && html.includes('Cédula profissional n.º 11111, Ordem dos Psicólogos Portugueses'));
     verificar('a descrição para o perfil do Google também leva o registo na ERS', (await texto(`/painel/${rita.id}`, admin)).includes('Registo na ERS n.º E123456.'));

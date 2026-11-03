@@ -3,8 +3,8 @@ import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
 import { fotografiasDoCliente, gravarVersoesWebp, imagensDoCliente } from './fotografias';
-import { paginaTexto, paginasCliente } from './modelo';
-import { ficheirosDoDesenho, usaNovoDesenho } from './sites/index.js';
+import { clienteComIdentidade, paginaTexto, paginasCliente } from './modelo';
+import { ficheirosDoDesenho } from './sites/index.js';
 import { enderecoCompleto } from './rede';
 import { textosOrdenados } from './textos';
 import { contactoDoCliente } from './vcard';
@@ -35,19 +35,13 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
   await writeFile(path.join(destino, 'index.html'), index);
   await writeFile(path.join(destino, 'privacidade.html'), privacidade);
   await writeFile(path.join(destino, 'contacto.vcf'), await contactoDoCliente(cliente, urlSite));
-  if (usaNovoDesenho(cliente.dados)) {
-    // O novo desenho: o CSS comum, o da família e só as letras que ela usa (com as licenças)
-    const { familia, letras, licencas } = ficheirosDoDesenho(cliente.dados);
-    await mkdir(path.join(destino, 'familias'));
-    await mkdir(path.join(destino, 'letras'));
-    await cp(path.join(MODELOS, 'sites', 'base.css'), path.join(destino, 'base.css'));
-    await cp(path.join(MODELOS, 'sites', 'familias', `${familia}.css`), path.join(destino, 'familias', `${familia}.css`));
-    for (const ficheiro of [...letras, ...licencas]) await cp(path.join(MODELOS, 'sites', 'letras', ficheiro), path.join(destino, 'letras', ficheiro));
-  } else {
-    await cp(path.join(MODELOS, 'partilhado', 'base.css'), path.join(destino, 'base.css'));
-    await cp(path.join(MODELOS, 'partilhado', 'letras'), path.join(destino, 'letras'), { recursive: true });
-    await cp(path.join(MODELOS, 'site', 'estilos.css'), path.join(destino, 'estilos.css'));
-  }
+  // O CSS comum, o da família e só as letras que ela usa (com as licenças)
+  const { familia, letras, licencas } = ficheirosDoDesenho(clienteComIdentidade(cliente).dados);
+  await mkdir(path.join(destino, 'familias'));
+  await mkdir(path.join(destino, 'letras'));
+  await cp(path.join(MODELOS, 'sites', 'base.css'), path.join(destino, 'base.css'));
+  await cp(path.join(MODELOS, 'sites', 'familias', `${familia}.css`), path.join(destino, 'familias', `${familia}.css`));
+  for (const ficheiro of [...letras, ...licencas]) await cp(path.join(MODELOS, 'sites', 'letras', ficheiro), path.join(destino, 'letras', ficheiro));
   // Todas as imagens (retrato, logótipo, fotografias do consultório e da equipa); as fotografias também em WebP
   for (const nome of imagensDoCliente(cliente.dados)) await cp(path.join(FOTOGRAFIAS, nome), path.join(destino, nome));
   for (const nome of fotografiasDoCliente(cliente.dados)) await gravarVersoesWebp(nome, destino);
