@@ -1,6 +1,8 @@
 import { after } from 'next/server';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
-import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, usarConvitePiloto } from '@/lib/bd';
+import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, listarClientes, usarConvitePiloto } from '@/lib/bd';
+import { arrumarDominio, erroDoDominio } from '@/lib/dominio';
+import { estadoDoDominio } from '@/lib/dominioLivre';
 import { limparOrigem } from '@/lib/campanhas';
 import { quemConvida } from '@/lib/convites';
 import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
@@ -44,6 +46,12 @@ export async function POST(pedido) {
   // Só as profissões abertas recebem pedidos (as "oculta" de modelos/site/profissoes.json ainda não)
   if (respostas.profissao && !Object.hasOwn(profissoesVisiveis(), String(respostas.profissao))) erros.profissao = 'Ainda não fazemos sites para esta profissão.';
   if (formulario.get('consentimento') !== 'sim') erros.enviar = 'Para continuar, confirma que leste os termos do serviço e o aviso de privacidade.';
+  // O domínio pedido (opcional) tem de estar livre: sem resposta do registo, aceita-se e confirma-se ao registar
+  const dominioPedido = arrumarDominio(respostas.dominioPedido);
+  if (!erros.enviar && dominioPedido && !erroDoDominio(dominioPedido)) {
+    const deOutro = listarClientes().some((outro) => outro.dados.dominio === dominioPedido || outro.dados.dominioPorNos?.dominio === dominioPedido);
+    if (deOutro || (await estadoDoDominio(dominioPedido)) === 'ocupado') erros.enviar = `O ${dominioPedido} já está registado. Escolhe outro, ou deixa o domínio para depois.`;
+  }
 
   const ficheiro = formulario.get('fotografia');
   let fotografia = null;
@@ -98,7 +106,7 @@ export async function POST(pedido) {
   after(() =>
     notificarAdmin({
       titulo: 'Pedido novo',
-      texto: `${cliente.dados.nome} · ${cliente.dados.titulo}`,
+      texto: `${cliente.dados.nome} · ${cliente.dados.titulo}${cliente.dados.dominioPorNos ? ` · pediu ${cliente.dados.dominioPorNos.dominio}` : ''}`,
       url: `/painel/${cliente.id}`,
       tag: `pedido-${cliente.id}`,
     }),

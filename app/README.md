@@ -76,6 +76,7 @@ As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses
 ## Pagamentos e cancelamentos (painel)
 
 - **Pagamentos.** Em cada cliente, registas a entrada e as anuidades (dia, valor e uma nota, por exemplo "MB Way, fatura FT 2026/14"). A entrada inclui o primeiro ano e cada anuidade acrescenta outro, a contar do fim do anterior ou do dia em que foi paga, o que for mais tarde. A fatura continua a fazer-se num programa de faturação certificado: aqui fica só o registo.
+- **O domínio tratado por nós.** O cliente escolhe um domínio (.pt ou .com) no fim do `/comecar` ou na app. A app vê logo se está livre (`/api/dominios/livre`: o WHOIS do DNS.pt e o RDAP da Verisign, em `lib/dominioLivre.js`) e sugere domínios feitos do nome. Recebes uma notificação. No painel, o cartão "Domínio tratado por nós" mostra os dados do titular para copiar e os passos na OVHcloud. "Já registei e apontei o DNS" passa o domínio para o site e publica-o. Custa `precoDominio` (30 €) por ano, somados à entrada e à anuidade (`lib/fundadores.js`). Quem o pede depois de pagar a entrada paga o primeiro ano com um pagamento "Domínio (o primeiro ano)", que não conta um ano de site. Os passos estão em [`producao/LEIA-ME.md`](producao/LEIA-ME.md), "Quando um cliente tem domínio próprio".
 - **Renovações.** A lista do painel mostra até quando cada site está pago, e o topo diz quantas renovações há nos próximos 30 dias e quantos pagamentos estão em atraso. No telemóvel, recebes uma notificação quando faltam 30 dias e outra se o pagamento passar a estar em atraso (a partir das 9h, uma vez cada). Na página do cliente, "Lembrar por WhatsApp" abre a mensagem já escrita.
 - **Pesquisa e notas.** A lista procura pelo nome, cidade, email, telefone, endereço, domínio e pelas tuas notas, sem ligar a acentos nem maiúsculas, e filtra por "Por rever", "Publicados", "A cobrar" e "Sem Google Maps". Cada cliente tem notas que só tu vês: não entram nos dados do site nem na app dele.
 - **Cancelar.** Quando um cliente sai, "Descarregar o conteúdo (zip)" dá-te o que é dele para lhe enviares, como os termos dizem: os textos (em `textos.md` e um ficheiro por artigo), as fotografias, os dados em JSON e um LEIA-ME. O desenho e o código do site não vão (decidido a 3/11/2026). Depois, "Apagar o cliente" tira o site do ar e apaga os dados, as fotografias, as estatísticas e os pagamentos. As cópias de segurança ainda os guardam durante 14 dias.
@@ -225,7 +226,7 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 
 | Quero mudar | Ficheiro |
 |---|---|
-| WhatsApp, email, preços (individual, de lançamento e das clínicas), desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
+| WhatsApp, email, preços (individual, de lançamento, das clínicas e do domínio tratado por nós), desconto dos convites e os teus dados (nome, NIF e morada, que a lei manda mostrar) | `modelos/principal/config.json` |
 | Estilos, cores e letras dos sites | `src/lib/aspeto.js` e o fim de `modelos/site/estilos.css` |
 | Profissões escondidas (nutrição, fisioterapia e terapia da fala) | `modelos/site/profissoes.json` (tirar `"oculta": true` para abrir uma) |
 | O fornecedor do servidor, que aparece no acordo de dados e no aviso de privacidade | `modelos/principal/config.json` (`fornecedorServidor`) |
@@ -289,7 +290,7 @@ Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 € a
 
 Até 26 de fevereiro de 2027: a publicidade no Instagram começa a 27 (as datas estão no calendário de `marketing/plano.md`). Ainda não recebes dinheiro, por isso ainda não precisas de abrir atividade.
 
-- [ ] Registar `consultorioaberto.pt` num registador `.pt`.
+- [ ] **Já:** registar `consultorioaberto.pt` na OVHcloud, com a conta do projeto (a 3/11/2026 ainda estava livre, e o `.com` também; a marca, o email e o Instagram dependem dele). Na mesma conta ficam os domínios dos clientes, e liga a renovação automática.
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
 - [ ] Os teus dados em `modelos/principal/config.json`:
   - o teu nome, o NIF e a morada (`[O teu nome]`, `[O teu NIF]`, `[A tua morada]`). O aviso de privacidade identifica-te a quem se inscreve na lista, e a lei do comércio eletrónico (Decreto-Lei 7/2004, artigo 10.º, confirmado no texto da lei) manda que estes dados estejam acessíveis de forma fácil e direta: aparecem nos termos, no aviso de privacidade e no acordo de dados, e o rodapé de todas as páginas tem a ligação "Informação legal" para os termos. Se não quiseres a morada de casa à vista, confirma com o contabilista uma morada comercial (domiciliação);

@@ -3,6 +3,7 @@
 import { CORES, ESTILOS, ESTILO_PREDEFINIDO, LETRAS, LETRA_PREDEFINIDA } from './aspeto';
 import { nifValido } from './campos';
 import { PROFISSAO_PREDEFINIDA, PROFISSOES, cedulaValida, comMaiuscula, daProfissao, profissaoValida } from './profissao';
+import { arrumarDominio, erroDoDominio } from './dominio';
 import { CORES_DO_GOSTO, FAMILIAS_DAS_PROPOSTAS, SENTIR } from './sites/identidade/propostas.js';
 import { erroDoTelefone } from './telefone';
 
@@ -76,6 +77,8 @@ export const RESPOSTAS_INICIAIS = {
   gosto: { sentir: '', cores: '', intensidade: '' },
   semente: '',
   identidade: null,
+  // O domínio tratado por nós (opcional, no último passo): lib/dominio.js e lib/dominiosPedidos.js
+  dominioPedido: '',
   // Só nas clínicas: a equipa ({ nome, titulo, cedula, profissao }) e o registo da empresa
   equipa: [],
   entidade: '',
@@ -204,6 +207,8 @@ export function erroDoPasso(passo, r) {
     }
     case 'propostas':
       return !r.identidade || identidadeDasRespostas(r.identidade) ? '' : 'Escolhe uma das propostas.';
+    case 'enviar':
+      return r.dominioPedido ? erroDoDominio(arrumarDominio(r.dominioPedido)) : '';
     case 'titulo':
       return erroDoCampo('titulo', r);
     case 'cedula':
@@ -336,9 +341,13 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   };
   // A proposta escolhida: com ela, o site desenha-se no novo desenho
   const identidade = identidadeDasRespostas(r.identidade);
+  // O domínio pedido, por registar (lib/dominiosPedidos.js); na pré-visualização não conta
+  const dominioPedido = arrumarDominio(r.dominioPedido);
+  const dominioPorNos = !rascunho && dominioPedido && !erroDoDominio(dominioPedido) ? { dominio: dominioPedido, estado: 'pedido', pedidoEm: new Date().toISOString(), registadoEm: '' } : null;
 
   return {
     ...(identidade ? { identidade } : {}),
+    ...(dominioPorNos ? { dominioPorNos } : {}),
     profissao,
     tipo: clinica ? 'clinica' : 'individual',
     nome,

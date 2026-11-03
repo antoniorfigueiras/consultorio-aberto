@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import AvisoNoSite from './AvisoNoSite';
 import ConviteMeu from './ConviteMeu';
+import DominioMeu from './DominioMeu';
 import EstatisticasSite from './EstatisticasSite';
 import GoogleMapsMeu from './GoogleMapsMeu';
 import HorariosLivres from './HorariosLivres';
@@ -61,7 +62,8 @@ const dataPorExtenso = (iso) =>
  * A app do profissional no telemóvel (PWA): as estatísticas do site, as vagas, os horários livres, o aviso, os textos…
  * pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js). estatisticas: lib/estatisticas.js (null sem site publicado).
  * google: o perfil no Google Maps (null enquanto não é a vez do cliente). fraseNaPaginaPrincipal: só para os fundadores que autorizaram.
- * convite: o link de convite e o que ele já deu (null antes de o site ser publicado).
+ * convite: o link de convite e o que ele já deu (null antes de o site ser publicado). dominio: o domínio do site e o
+ * pedido do domínio tratado por nós (componentes/DominioMeu.js).
  */
 export default function MeuConsultorio({
   inicial,
@@ -80,6 +82,7 @@ export default function MeuConsultorio({
   google,
   fraseNaPaginaPrincipal,
   convite,
+  dominio,
 }) {
   const [estado, setEstado] = useState(inicial);
   const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
@@ -237,6 +240,8 @@ export default function MeuConsultorio({
         </section>
 
         {google && google.inicial.estado !== 'cliente' && <GoogleMapsMeu {...google} />}
+
+        {dominio && <DominioMeu {...dominio} />}
 
         {fraseNaPaginaPrincipal && <PaginaPrincipalMeu frase={fraseNaPaginaPrincipal} />}
 

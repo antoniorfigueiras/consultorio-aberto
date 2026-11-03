@@ -21,6 +21,7 @@ import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
 import { paletaDe } from '@/lib/sites/identidade/paleta';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
 import CampoTelefone from '@/componentes/CampoTelefone';
+import EscolherDominio from '@/componentes/EscolherDominio';
 
 const CHAVE_GUARDADA = 'consultorio-aberto:pedido';
 const MAXIMO_FOTOGRAFIA = 10 * 1024 * 1024;
@@ -398,7 +399,7 @@ function ZonaDeLargar({ aoLargar, children }) {
 // que deixa enviar o pedido antes de abrir; pilotoUsado: veio com um convite que já foi usado ou não existe.
 // para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica). profissoes: [{ valor, nome, cor }], as
 // que se podem escolher (as de modelos/site/profissoes.json que não estão escondidas).
-export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '', profissoes = [] }) {
+export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '', profissoes = [], precoDominio = '30' }) {
   // Fechado: antes de abrir e sem convite do piloto, o último passo inscreve na lista em vez de enviar o pedido
   const fechado = preLancamento && !piloto;
   const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
@@ -936,6 +937,23 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         </div>
       ))}
     </dl>
+  );
+
+  // Um domínio só deles, tratado por nós (opcional, lib/dominio.js): verificamos se está livre, registamo-lo em nome
+  // deles e ligamo-lo ao site. Fechado, para não pesar no caminho essencial.
+  const escolhaDoDominio = (
+    <details className="dominio-opcional">
+      <summary>
+        {clinica ? 'Um endereço só da clínica?' : 'Um endereço só teu?'}{' '}
+        <span className="campo__opcional">{respostas.dominioPedido ? `(${respostas.dominioPedido})` : `(opcional, mais ${precoDominio} € por ano)`}</span>
+      </summary>
+      <p className="passo__ajuda">
+        Sem ele, o site fica em {enderecoDe(respostas.nome)}. Com ele, verificamos se está livre, registamo-lo em {clinica ? 'nome da clínica' : 'teu nome'} e
+        ligamo-lo ao site, por mais {precoDominio} € por ano. Se um dia saíres, o domínio é {clinica ? 'vosso' : 'teu'}.
+      </p>
+      <label htmlFor="r-dominio">O domínio que queres</label>
+      <EscolherDominio id="r-dominio" nome={respostas.nome} valor={respostas.dominioPedido ?? ''} aoMudar={(valor) => mudar('dominioPedido', valor)} />
+    </details>
   );
 
   const verEmGrande = (
@@ -1778,6 +1796,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 ).
               </label>
             </div>
+            {escolhaDoDominio}
             <details className="resumo-dobravel">
               <summary>Rever as respostas</summary>
               {listaDoResumo}
@@ -1809,6 +1828,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             )}
             {verEmGrande}
             {listaDoResumo}
+            {escolhaDoDominio}
             <div className="caixa-verificacao">
               <input id="r-consentimento" type="checkbox" checked={consentimento} onChange={(evento) => setConsentimento(evento.target.checked)} />
               <label htmlFor="r-consentimento">

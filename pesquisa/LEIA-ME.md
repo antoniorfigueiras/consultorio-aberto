@@ -45,6 +45,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `09-por-no-ar.md` | Pôr no ar, passo a passo: comprar o domínio e o servidor, o DNS, a caixa de correio, o envio de emails, o servidor, os alertas, o Instagram e a página de Facebook |
 | `10-outras-profissoes.md` | Nutrição, fisioterapia e terapia da fala: o regulador, a cédula, as especialidades, as regras da publicidade, o registo na ERS e a licença, as consultas online e o mercado, com as fontes e o que muda no produto |
 | `11-quatro-profissoes.md` | Abrir a quatro profissões: as tarefas (T1 a T11), o estado de cada uma, as datas e as decisões seguidas |
+| `12-dominio-tratado-por-nos.md` | O domínio tratado por nós: a verificação de que está livre (WHOIS do .pt, RDAP do .com), o registo na OVHcloud em nome do cliente, os 30 € por ano, a pesquisa e onde está o código |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca. Em `marca/mascote/`, o Ó (a mascote) e o chat de apoio, para depois do lançamento |
 
 O código da aplicação fica na pasta `../app`.

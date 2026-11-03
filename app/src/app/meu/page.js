@@ -104,6 +104,14 @@ export default async function Meu({ searchParams }) {
       }
       fraseNaPaginaPrincipal={fundador?.autorizadoEm ? fundador.frase : ''}
       convite={convite}
+      dominio={{
+        atual: dados.dominio ?? '',
+        pedido: dados.dominioPorNos ?? null,
+        nome,
+        endereco: enderecoCurto(enderecoCompleto(cliente, origem)),
+        preco: config.precoDominio,
+        clinica,
+      }}
     />
   );
 }

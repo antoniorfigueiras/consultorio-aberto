@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
 import CancelarCliente from '@/componentes/CancelarCliente';
+import DominioCliente from '@/componentes/DominioCliente';
 import ConvitesCliente from '@/componentes/ConvitesCliente';
 import EditorCliente from '@/componentes/EditorCliente';
 import EstatisticasSite from '@/componentes/EstatisticasSite';
@@ -14,6 +15,7 @@ import PagamentosCliente from '@/componentes/PagamentosCliente';
 import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { convitesDoCliente } from '@/lib/convites';
+import { estadoDoDominio } from '@/lib/dominioLivre';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { MAXIMO_FRASE, fundadorDoCliente, precoBase, precosDoCliente } from '@/lib/fundadores';
 import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
@@ -48,6 +50,18 @@ export default async function PaginaCliente({ params }) {
   const precos = precosDoCliente(fundador, cliente);
   const convites = exemplo ? null : convitesDoCliente(cliente, precos.anuidade);
   const origem = origensDosClientes().get(cliente.id)?.origem;
+  // O domínio tratado por nós: por registar, pergunta-se ao registo se continua livre; e os dados do titular para copiar
+  const dominioPorNos = cliente.dados.dominioPorNos ?? null;
+  const estadoNoRegisto = dominioPorNos?.estado === 'pedido' ? await estadoDoDominio(dominioPorNos.dominio) : '';
+  const titular = [
+    ['titular', cliente.dados.tipo === 'clinica' ? 'Titular (a empresa)' : 'Titular', cliente.dados.entidade || cliente.dados.nome],
+    ['nif', 'NIF', cliente.dados.nif || 'Falta: pede-o ao cliente (o .pt exige-o)'],
+    ['morada', 'Morada', cliente.dados.morada || cliente.dados.moradaProfissional || 'Falta: pede-a ao cliente'],
+    ['email', 'Email', cliente.dados.email ?? ''],
+    ['telefone', 'Telefone', cliente.dados.telefone ?? ''],
+  ]
+    .filter(([, , valor]) => valor)
+    .map(([chave, nome, valor]) => ({ chave, nome, valor }));
 
   return (
     <>
@@ -62,6 +76,16 @@ export default async function PaginaCliente({ params }) {
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>
         {cliente.estado === 'publicado' && (
           <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
+        )}
+        {dominioPorNos && !exemplo && (
+          <DominioCliente
+            clienteId={cliente.id}
+            pedido={dominioPorNos}
+            estadoNoRegisto={estadoNoRegisto}
+            titular={titular}
+            precoDominio={configPrincipal().precoDominio}
+            publicado={cliente.estado === 'publicado'}
+          />
         )}
         <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} />
         <section className="grupo painel-imprimir" aria-labelledby="t-imprimir">
@@ -106,7 +130,7 @@ export default async function PaginaCliente({ params }) {
               clinica={cliente.dados.tipo === 'clinica'}
               numeroWhatsapp={numeroWhatsapp}
               inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
-              valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto }}
+              valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto, dominio: configPrincipal().precoDominio }}
               descontoTexto={convites.descontoCentimos > 0 ? `A anuidade sugerida já tem o desconto dos convites (${euros(convites.descontoCentimos)}).` : ''}
             />
             <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />

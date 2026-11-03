@@ -2,7 +2,9 @@
 // Corre no browser e no servidor: não pode importar módulos do Node.
 import { agoraEmLisboa, diaPorExtenso, somarDias } from './disponibilidade';
 
-export const TIPOS_PAGAMENTO = { entrada: 'Entrada', anuidade: 'Anuidade' };
+// "Domínio": o primeiro ano do domínio tratado por nós, quando é pedido depois de paga a entrada (os anos seguintes vêm
+// na anuidade). Não conta um ano de site.
+export const TIPOS_PAGAMENTO = { entrada: 'Entrada', anuidade: 'Anuidade', dominio: 'Domínio (o primeiro ano)' };
 const MAXIMO_NOTA = 200;
 // O aviso de renovação aparece quando faltam estes dias
 export const DIAS_DE_AVISO = 30;
@@ -18,10 +20,11 @@ const umAnoDepois = (dia) => {
 
 const diasEntre = (de, ate) => Math.round((Date.parse(`${ate}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86_400_000);
 
-// Até quando está pago: cada pagamento conta um ano, a partir do fim do anterior ou do dia em que foi feito, o que for mais tarde
+// Até quando está pago: cada pagamento conta um ano, a partir do fim do anterior ou do dia em que foi feito, o que for mais
+// tarde (o do domínio não conta)
 export function pagoAte(pagamentos) {
   let ate = null;
-  for (const pagamento of [...pagamentos].sort((a, b) => a.dia.localeCompare(b.dia))) {
+  for (const pagamento of [...pagamentos].filter((pago) => pago.tipo !== 'dominio').sort((a, b) => a.dia.localeCompare(b.dia))) {
     ate = umAnoDepois(ate && ate > pagamento.dia ? ate : pagamento.dia);
   }
   return ate;

@@ -12,24 +12,40 @@ const MAXIMO_NA_PAGINA = 6;
 
 export const fundadorDoCliente = (id) => lerDoCliente('fundador', id);
 
+// O domínio tratado por nós (lib/dominiosPedidos.js), pedido ou registado: o preço por ano soma-se à entrada (que
+// inclui o primeiro ano) e à anuidade, também no preço combinado com um fundador
+const precoDoDominio = (dados) => (dados?.dominioPorNos ? Number(configPrincipal().precoDominio) || 0 : 0);
+const somar = (valor, mais) => {
+  if (!mais) return valor;
+  const total = Number(String(valor ?? '').replace(/[€\s]/g, '').replace(',', '.')) + mais;
+  return Number.isInteger(total) ? String(total) : total.toFixed(2).replace('.', ',');
+};
+
 // O preço normal (config.json), sem o combinado com um fundador:
 // - uma clínica paga o seu preço, com os profissionais a mais da equipa somados à anuidade;
 // - quem estava na lista de lançamento (precoLancamento) paga o preço de lançamento;
-// - os outros, o preço normal.
+// - os outros, o preço normal;
+// - com o domínio tratado por nós, mais o preço dele.
 export function precoBase(dados = {}) {
   const config = configPrincipal();
+  const dominio = precoDoDominio(dados);
+  let base;
   if (dados.tipo === 'clinica') {
     const aMais = Math.max(0, (dados.equipa?.length ?? 0) - Number(config.profissionaisIncluidos));
-    return { entrada: config.precoClinica, anuidade: String(Number(config.anuidadeClinica) + aMais * Number(config.anuidadeProfissionalExtra)) };
-  }
-  if (dados.precoLancamento === 'sim') return { entrada: config.precoLancamento, anuidade: config.anuidadeLancamento };
-  return { entrada: config.preco, anuidade: config.anuidade };
+    base = { entrada: config.precoClinica, anuidade: String(Number(config.anuidadeClinica) + aMais * Number(config.anuidadeProfissionalExtra)) };
+  } else if (dados.precoLancamento === 'sim') base = { entrada: config.precoLancamento, anuidade: config.anuidadeLancamento };
+  else base = { entrada: config.preco, anuidade: config.anuidade };
+  return { entrada: somar(base.entrada, dominio), anuidade: somar(base.anuidade, dominio) };
 }
 
-// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador, ou o normal (precoBase)
+// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador (mais o domínio), ou o normal (precoBase)
 export function precosDoCliente(fundador, cliente) {
   const base = precoBase(cliente?.dados);
-  return { entrada: fundador?.entrada || base.entrada, anuidade: fundador?.anuidade || base.anuidade };
+  const dominio = precoDoDominio(cliente?.dados);
+  return {
+    entrada: fundador?.entrada ? somar(fundador.entrada, dominio) : base.entrada,
+    anuidade: fundador?.anuidade ? somar(fundador.anuidade, dominio) : base.anuidade,
+  };
 }
 
 const preco = (texto) => String(texto ?? '').replace(/€/g, '').trim();

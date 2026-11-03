@@ -3950,6 +3950,57 @@ a {
   background: var(--amostra);
 }
 
+/* ---------- O domínio tratado por nós (componentes/EscolherDominio.js): o estado da verificação debaixo do campo, e o
+   bloco opcional no fim do /comecar ---------- */
+.escolher-dominio {
+  display: grid;
+  gap: 6px;
+}
+
+.escolher-dominio__estado {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--grafite);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.escolher-dominio__estado--livre {
+  color: var(--grafico);
+}
+
+.escolher-dominio__estado--ocupado,
+.escolher-dominio__estado--invalido {
+  color: var(--erro);
+}
+
+.escolher-dominio input[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.dominio-opcional {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+.dominio-opcional summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dominio-opcional[open] summary {
+  margin-bottom: 10px;
+}
+
+.dominio-opcional label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
 /* ---------- O /comecar: o guia das fotografias e as três propostas ---------- */
 /* As letras dos títulos de cada família, para o nome nas amostras das propostas (os mesmos ficheiros dos sites) */
 @font-face {

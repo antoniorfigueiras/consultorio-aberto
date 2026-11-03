@@ -222,10 +222,26 @@ A app envia três tipos de email: a confirmação de quem se inscreve na lista d
 
 ## Quando um cliente tem domínio próprio
 
-1. O cliente compra o domínio, de preferência em nome dele: se um dia sair, leva o domínio, os textos e as fotografias (o desenho do site fica connosco).
-2. No DNS desse domínio, cria os mesmos registos do passo 1: A (e AAAA) para `@` e para `www`, com o IP do servidor. Apaga os outros registos A e AAAA de `@` e de `www`.
-3. No painel, abre o cliente, escreve o domínio em "Domínio do site" (por exemplo `joanasilva.pt`), guarda e carrega em **Publicar**.
-4. Abre `https://joanasilva.pt`. A primeira visita demora uns segundos, enquanto o Caddy pede o certificado. O `www.joanasilva.pt` também funciona e leva ao mesmo site.
+Há duas formas. Nas duas, o domínio fica em nome do cliente: se um dia sair, leva o domínio, os textos e as fotografias (o desenho do site fica connosco).
+
+### O domínio tratado por nós (30 € por ano, `precoDominio` no `config.json`)
+
+O cliente escolhe o domínio no fim do `/comecar` ou na app, e a app verifica se está livre. Os .pt perguntam-se ao WHOIS do DNS.pt (`whois.dns.pt`, porta 43) e os .com ao RDAP da Verisign. Recebes uma notificação, e o painel mostra o cartão **Domínio tratado por nós** com o que o registo diz dele, os passos e os dados do titular, prontos a copiar.
+
+1. Na **OVHcloud** (a conta do projeto), encomenda o domínio com o cliente como titular: nome (ou o da empresa), NIF, morada, email e telefone. O .pt exige o NIF.
+2. Na zona DNS do domínio, na OVHcloud, cria os mesmos registos do passo 1: A (e AAAA) para `@` e para `www`, com o IP do servidor. Apaga os outros registos A e AAAA de `@` e de `www`.
+3. No cartão, carrega em **Já registei e apontei o DNS**. O domínio passa a ser o do site e, se o site já está publicado, publica-se logo nele.
+4. Regista o pagamento. A entrada e a anuidade do cliente já incluem os 30 €. Se o cliente pediu o domínio depois de pagar a entrada, regista um pagamento **Domínio (o primeiro ano)**: não conta um ano de site.
+5. Todos os anos, a renovação na OVHcloud paga-se com a anuidade do cliente. Liga a renovação automática na OVHcloud.
+
+Se o cliente sair, dá-lhe o código de transferência do domínio (na OVHcloud), para o levar para outro registador.
+
+### O domínio que o cliente já tem (ou regista sozinho)
+
+1. No DNS desse domínio, cria os mesmos registos do passo 1: A (e AAAA) para `@` e para `www`, com o IP do servidor. Apaga os outros registos A e AAAA de `@` e de `www`.
+2. No painel, abre o cliente, escreve o domínio em "Domínio do site" (por exemplo `joanasilva.pt`), guarda e carrega em **Publicar**.
+
+Nos dois casos, abre depois `https://joanasilva.pt`. A primeira visita demora uns segundos, enquanto o Caddy pede o certificado. O `www.joanasilva.pt` também funciona e leva ao mesmo site.
 
 Os cartões e cartazes impressos antes, com o QR para `consultorioaberto.pt/<endereço>/` (ou para o endereço antigo, `consultorioaberto.pt/sites/<endereço>/`), continuam a funcionar: passam a levar ao domínio.
 
