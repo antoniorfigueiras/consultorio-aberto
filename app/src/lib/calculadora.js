@@ -1,7 +1,8 @@
 // Contas da calculadora "Quanto cobrar por consulta?" (/quanto-cobrar), com os valores de modelos/fiscal.json.
-// Corre no browser e nos testes (testes/calculadora.cjs): não importa nada.
+// Corre no browser e nos testes (testes/calculadora.cjs): só importa lib/profissao.js, que não importa nada.
 //
-// Para um psicólogo a recibos verdes, no regime simplificado (a psicologia está na tabela do artigo 151.º do Código do IRS):
+// Para um psicólogo a recibos verdes, no regime simplificado (a psicologia está na tabela do artigo 151.º do Código do IRS;
+// a nutrição, a fisioterapia e a terapia da fala também, com o mesmo coeficiente, e as quatro estão isentas de IVA):
 // - IRS: conta 75 % do que se fatura (menos no 1.º e no 2.º ano, a quem não tem salário: art. 31.º, n.º 10); a Segurança
 //   Social acima de 10 % da faturação abate (n.º 2); se as despesas não chegarem a 15 % da faturação, a diferença soma
 //   (n.º 13, com a dedução específica e os custos do consultório); o IRS Jovem (art. 12.º-B); o mínimo de existência
@@ -13,6 +14,7 @@
 //
 // situacao: { salarioMes (bruto, 14 meses; 0 sem salário), anoAtividade (1, 2 ou 3, que quer dizer "há mais tempo"),
 //             irsJovemAno (1 a 10, o ano de obtenção de rendimentos do trabalho; 0 sem IRS Jovem) }
+import { profissaoValida } from './profissao.js';
 
 // IRS de um rendimento coletável, escalão a escalão
 function irsPorEscaloes(coletavel, escaloes) {
@@ -180,6 +182,7 @@ export function valoresDaLigacao(parametros) {
     const valor = String(parametros[nome] ?? '');
     if (/^\d{1,6}([.,]\d{1,2})?$/.test(valor)) valores[campo] = valor.replace('.', ',');
   }
+  if (profissaoValida(parametros.profissao)) valores.profissao = parametros.profissao;
   if (parametros.modo === 'cobrar' || parametros.modo === 'fica') valores.modo = parametros.modo;
   if (['1', '2', '3'].includes(parametros.inicio)) valores.inicio = parametros.inicio;
   if (Number(valores.salarioMes?.replace(',', '.')) > 0) valores.salario = 'sim';
@@ -190,6 +193,8 @@ export function valoresDaLigacao(parametros) {
 // O contrário: os parâmetros da ligação com os valores da calculadora
 export function parametrosDaLigacao(valores) {
   const parametros = new URLSearchParams({ modo: valores.modo });
+  // A psicologia é a predefinida: só as outras vão na ligação
+  if (valores.profissao && valores.profissao !== 'psicologia') parametros.set('profissao', valores.profissao);
   for (const [nome, campo] of Object.entries(NA_LIGACAO)) {
     if (campo === (valores.modo === 'fica' ? 'liquidoMes' : 'preco') || (campo === 'salarioMes' && valores.salario !== 'sim')) continue;
     parametros.set(nome, String(valores[campo]).replace(/\s/g, '').replace(',', '.'));

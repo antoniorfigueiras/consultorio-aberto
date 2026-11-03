@@ -15,8 +15,8 @@ export const dynamic = 'force-dynamic';
 // As ligações partilhadas (?modo=fica&preco=50) mostram a mesma página: o endereço canónico é sempre o sem parâmetros
 export function generateMetadata() {
   const { ano } = dadosFiscais();
-  const titulo = `Quanto cobrar por consulta de psicologia? Calculadora ${ano}`;
-  const descricao = `O preço mínimo da tua consulta, ou quanto te fica ao fim do mês, com a Segurança Social, o IRS de ${ano}, o IRS Jovem e os custos do consultório. Grátis e sem registo, para psicólogos em Portugal.`;
+  const titulo = `Quanto cobrar por consulta? Calculadora ${ano} para psicólogos, nutricionistas e fisioterapeutas`;
+  const descricao = `O preço mínimo da tua consulta, ou quanto te fica ao fim do mês, com a Segurança Social, o IRS de ${ano}, o IRS Jovem e os custos do consultório. Grátis e sem registo, para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala em Portugal.`;
   const endereco = `${enderecoDaApp()}/quanto-cobrar`;
   return {
     title: `${titulo} · Consultório Aberto`,
@@ -40,7 +40,7 @@ const Certo = () => (
   </svg>
 );
 
-// Ferramenta grátis para atrair psicólogos: no fim, inscreve na lista de lançamento ou, depois de abrir, leva ao
+// Ferramenta grátis para atrair profissionais: no fim, inscreve na lista de lançamento ou, depois de abrir, leva ao
 // questionário (com a origem e o convite, de um cliente ou de um colega da lista, se houver). Uma ligação partilhada
 // traz os números.
 export default async function QuantoCobrar({ searchParams }) {

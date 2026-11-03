@@ -16,7 +16,7 @@ fisioterapeutas e terapeutas da fala.
 | T4 | Os sites, nos dois desenhos: crachás, ordem ou ACSS de cada pessoa da equipa, regras de cada profissão, serviço, licença no rodapé, caixa de crise só com psicologia, tipo para o Google; na fisioterapia, o lembrete do preçário à vista | Feita a 3/11 |
 | T5 | A página principal (as quatro na abertura, os números, as perguntas, o rodapé), a lista e os emails, os diretórios por profissão (`/nutricionistas`, `/fisioterapeutas`, `/terapeutas-da-fala`) e o sitemap, os termos e a privacidade, os guias (o de quanto cobrar serve às quatro); "Sessões" na fisioterapia e na terapia da fala | Feita a 3/11 |
 | T6 | Os documentos para os pacientes de cada profissão: o consentimento, o contrato, o aviso de privacidade e o registo de tratamentos com as regras de cada uma (as fontes em `10-outras-profissoes.md`), os de cada pessoa da equipa numa clínica, a ferramenta grátis para as quatro; os documentos cabem em 2 folhas, com as margens em todas | Feita a 3/11 (falta a revisão dos textos das outras três) |
-| T7 | A calculadora para as quatro (a quota de cada ordem) | Por fazer |
+| T7 | A calculadora para as quatro: a escolha da profissão (também na ligação, `?profissao=nutricao`), "consulta" ou "sessão", o IVA e a quota de cada Ordem nos custos; as contas são as mesmas | Feita a 3/11 |
 | T8 | O marketing: a mensagem, a bio, um post por profissão, os grupos e as parcerias | Por fazer |
 | T9 | Os modelos (Atelier, Mosaico, os exemplos, um por profissão, a biblioteca de textos) | Por fazer |
 | T10 | Os números: o mercado de cada profissão e as metas da lista | Por fazer |
@@ -25,7 +25,7 @@ fisioterapeutas e terapeutas da fala.
 **As datas:**
 - **até 12 de fevereiro:** da T1 à T5. Ponto de controlo: vês uma fisioterapeuta e uma nutricionista em Editorial;
 - **até 19 de fevereiro:** T9, com as três famílias;
-- **até 26 de fevereiro:** T7, T8, T10 e T11. A página vai para o ar;
+- **até 26 de fevereiro:** T8, T10 e T11. A página vai para o ar;
 - **até 25 de março:** a revisão dos documentos das outras três profissões (a T6 está feita; mostram "Modelo por rever" até lá).
 
 ## As decisões seguidas (as recomendações, sem objeção)
@@ -43,7 +43,7 @@ fisioterapeutas e terapeutas da fala.
 
 - **O tom sóbrio da terapia da fala:** os textos que o site escreve sozinho já são só factuais. O tom de cada profissão entra na biblioteca de textos (T9).
 - **Uma clínica com várias profissões no diretório:** aparece só no da profissão principal.
-- **A calculadora:** o título e a ajuda do IVA ainda falam de psicologia (T7).
+- **As quotas na calculadora:** os valores de cada Ordem estão no texto da ajuda (`CalculadoraPreco.js`). Confirmar todos os anos, com os valores do IRS.
 
 ## O que falta perguntar (opcional)
 

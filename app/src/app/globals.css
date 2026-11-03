@@ -1113,6 +1113,11 @@ a {
   gap: 26px;
 }
 
+/* A escolha da profissão, antes dos números: o mesmo espaço que entre eles */
+.calculadora__profissao {
+  margin-bottom: 26px;
+}
+
 @media (min-width: 720px) {
   .calculadora__campos {
     grid-template-columns: 1fr 1fr;

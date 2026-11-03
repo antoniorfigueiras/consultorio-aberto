@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, salarioEquivalente } from '@/lib/calculadora';
+import { daProfissao } from '@/lib/profissao';
 
 const INICIAIS = {
+  profissao: 'psicologia',
   modo: 'cobrar',
   liquidoMes: '1200',
   preco: '50',
@@ -18,31 +20,46 @@ const INICIAIS = {
   anoJovem: '1',
 };
 
+// As palavras da profissão escolhida: "consulta" ou "sessão" (lib/profissao.js) e o nome da área ("psicologia")
+const palavrasDe = (profissao) => {
+  const { nome, sessao, sessoes } = daProfissao(profissao);
+  return { profissao, consulta: sessao, consultas: sessoes.toLowerCase(), Consultas: sessoes, area: nome.toLowerCase() };
+};
+
+// O que entra nos custos de cada profissão, com a quota da Ordem (verificada a 3/11/2026: pesquisa/10-outras-profissoes.md)
+const CUSTOS = {
+  psicologia: 'O gabinete, a quota da Ordem, o seguro, a formação e a supervisão, o contabilista, o telemóvel e o site.',
+  nutricao: 'O gabinete, a quota da Ordem (75 € por ano nos dois primeiros anos, depois 150 €), o seguro, a formação, o contabilista, o telemóvel e o site.',
+  fisioterapia: 'O espaço e o equipamento, a quota da Ordem (144 € por ano), o seguro, a formação, o contabilista, o telemóvel e o site.',
+  'terapia-da-fala': 'O gabinete, os materiais, o seguro, a formação, o contabilista, o telemóvel e o site. Não há quota de Ordem.',
+};
+
 // Os números, cada um com uma régua para arrastar: [mínimo, máximo, passo]. Pode escrever-se um valor fora da régua.
-const NUMEROS = {
+// p: as palavras da profissão (palavrasDe)
+const numeros = (p) => ({
   liquidoMes: {
     rotulo: 'Quanto queres ganhar por mês',
     ajuda: 'Livre de impostos e de custos. Contamos 12 meses: a recibos verdes, não há subsídios de férias nem de Natal.',
     unidade: '€',
     regua: [300, 5000, 50],
   },
-  preco: { rotulo: 'Quanto cobras por consulta', ajuda: 'As consultas de psicologia estão isentas de IVA.', unidade: '€', regua: [15, 150, 1] },
-  consultasSemana: { rotulo: 'Consultas por semana', ajuda: 'As que contas ter em média, não o máximo que aguentas.', regua: [1, 40, 1] },
+  preco: { rotulo: `Quanto cobras por ${p.consulta}`, ajuda: `As ${p.consultas} de ${p.area} estão isentas de IVA.`, unidade: '€', regua: [15, 150, 1] },
+  consultasSemana: { rotulo: `${p.Consultas} por semana`, ajuda: 'As que contas ter em média, não o máximo que aguentas.', regua: [1, 40, 1] },
   semanasAno: { rotulo: 'Semanas de trabalho por ano', ajuda: 'Tira as férias, os feriados e alguns dias de doença.', regua: [20, 52, 1] },
   faltas: {
-    rotulo: 'Consultas que não se pagam',
+    rotulo: `${p.Consultas} que não se pagam`,
     ajuda: 'Em cada 100 marcadas: as faltas e as desmarcações em cima da hora que não cobras.',
     unidade: '%',
     regua: [0, 30, 1],
   },
   custosMes: {
     rotulo: 'Custos do consultório por mês',
-    ajuda: 'O gabinete, a quota da Ordem, o seguro, a formação e a supervisão, o contabilista, o telemóvel e o site.',
+    ajuda: CUSTOS[p.profissao] ?? CUSTOS.psicologia,
     unidade: '€',
     regua: [0, 1500, 10],
   },
   salarioMes: { rotulo: 'Salário bruto por mês', ajuda: 'Antes dos descontos. Contamos 14 salários por ano.', unidade: '€', regua: [500, 5000, 10] },
-};
+});
 
 // Para onde vai cada consulta, pela ordem da barra (as cores estão no CSS, validadas umas ao lado das outras)
 const PARTES = [
@@ -140,8 +157,8 @@ function proximosAnos(valores, situacao, contas, fiscal) {
   return anos.some((ano) => valor(ano) !== valor(anos[0])) ? anos : null;
 }
 
-function CampoNumero({ nome, valor, mudar, destaque = false, invalido = false }) {
-  const { rotulo, ajuda, unidade, regua } = NUMEROS[nome];
+function CampoNumero({ nome, valor, mudar, p, destaque = false, invalido = false }) {
+  const { rotulo, ajuda, unidade, regua } = numeros(p)[nome];
   const [minimo, maximo, passo] = regua;
   const id = `c-${nome}`;
   const atual = numero(valor);
@@ -269,7 +286,7 @@ function ProximosAnos({ anos, fica }) {
 }
 
 // As contas do ano, por mês ou no ano inteiro
-function ContasDoAno({ contas, situacao, fiscal }) {
+function ContasDoAno({ contas, situacao, fiscal, p }) {
   const [periodo, setPeriodo] = useState('mes');
   const divisor = periodo === 'mes' ? 12 : 1;
   // Os negativos com o sinal de menos, como as linhas que se tiram; e nada de "− 0 €"
@@ -286,7 +303,7 @@ function ContasDoAno({ contas, situacao, fiscal }) {
       `Como também tens salário, só pagas Segurança Social sobre o que passar de ${centimos(limiteAcumulacao)} por mês de rendimento relevante (${percentagem(fiscal.segurancaSocial.base)} do que faturas).`,
     );
   }
-  if (situacao.salarioMes > 0) notas.push('O IRS é o que as consultas acrescentam ao IRS do teu salário.');
+  if (situacao.salarioMes > 0) notas.push(`O IRS é o que as ${p.consultas} acrescentam ao IRS do teu salário.`);
   if (situacao.irsJovemAno) {
     notas.push(
       `O IRS Jovem isenta ${percentagem(fiscal.irsJovem.percentagens[situacao.irsJovemAno - 1])} do que ganhas a trabalhar, até ${euros(fiscal.irsJovem.limiteIAS * fiscal.ias)} por ano.`,
@@ -316,7 +333,7 @@ function ContasDoAno({ contas, situacao, fiscal }) {
             <th scope="row">
               O que faturas
               <span className="contas__detalhe">
-                {new Intl.NumberFormat('pt-PT').format(Math.round(contas.consultas / divisor))} consultas pagas, a {euros(contas.preco)}
+                {new Intl.NumberFormat('pt-PT').format(Math.round(contas.consultas / divisor))} {p.consultas} pagas, a {euros(contas.preco)}
               </span>
             </th>
             <td>{valor(contas.faturacao)}</td>
@@ -353,7 +370,7 @@ function ContasDoAno({ contas, situacao, fiscal }) {
 }
 
 // As regras que as contas seguem, com os valores de modelos/fiscal.json e as fontes
-function ComoFazemos({ fiscal }) {
+function ComoFazemos({ fiscal, p }) {
   const { irs, segurancaSocial: ss, ias } = fiscal;
   const verificado = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(fiscal.verificado));
   return (
@@ -377,7 +394,7 @@ function ComoFazemos({ fiscal }) {
         </li>
         <li>
           Depois, os escalões de {fiscal.ano}, o mínimo de existência, o IRS Jovem (até {euros(fiscal.irsJovem.limiteIAS * ias)} isentos por ano) e a dedução de{' '}
-          {euros(irs.despesasGerais)} das despesas gerais familiares. Com salário, contamos só o IRS que as consultas acrescentam.
+          {euros(irs.despesasGerais)} das despesas gerais familiares. Com salário, contamos só o IRS que as {p.consultas} acrescentam.
         </li>
         <li>
           Contamos uma pessoa sozinha e sem as outras deduções (saúde, educação, casa e filhos), que baixam o IRS. Onde a lei deixa dúvidas, seguimos a leitura que dá
@@ -404,7 +421,7 @@ function ComoFazemos({ fiscal }) {
 // Logo a seguir ao resultado: antes de abrir, a inscrição na lista de lançamento ali mesmo (o formulário da página
 // principal, que funciona sem JavaScript, com a origem e o código do colega que convidou), com o preço de lançamento de
 // quem está na lista; depois, o /comecar. O resultado nunca fica atrás do email: o consentimento tem de ser livre.
-function Chamada({ preLancamento, oferta, origem, colega, profissoes }) {
+function Chamada({ preLancamento, oferta, origem, colega, profissoes, profissao }) {
   return (
     <section className="grupo calculadora__chamada" id="avisa-me" data-seccao={preLancamento ? 'Avisa-me no lançamento' : 'O teu site'} aria-labelledby="t-site">
       <h2 id="t-site">Já sabes quanto cobrar. Falta o site.</h2>
@@ -430,7 +447,8 @@ function Chamada({ preLancamento, oferta, origem, colega, profissoes }) {
             </p>
             <div className="campo">
               <label htmlFor="calc-profissao">A tua profissão</label>
-              <select id="calc-profissao" name="profissao" required defaultValue="psicologia">
+              {/* Começa com a profissão escolhida lá em cima, e segue-a enquanto não se mexer aqui */}
+              <select key={profissao} id="calc-profissao" name="profissao" required defaultValue={Object.hasOwn(profissoes, profissao) ? profissao : 'psicologia'}>
                 {Object.entries(profissoes).map(([valor, nome]) => (
                   <option key={valor} value={valor}>
                     {nome}
@@ -490,6 +508,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
     setMensagemPartilha('');
   };
 
+  const p = palavrasDe(valores.profissao);
   const situacao = situacaoDe(valores, fiscal);
   const contas = calcular(valores, situacao, fiscal);
   const faltam = emFalta(valores);
@@ -523,7 +542,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
     const ligacao = `${window.location.origin}/quanto-cobrar?${parametrosDaLigacao(valores)}&de=calculadora-partilha`;
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
       try {
-        await navigator.share({ title: 'Quanto cobrar por consulta?', text: 'Fiz as contas ao preço da consulta, com a Segurança Social e o IRS:', url: ligacao });
+        await navigator.share({ title: `Quanto cobrar por ${p.consulta}?`, text: `Fiz as contas ao preço da ${p.consulta}, com a Segurança Social e o IRS:`, url: ligacao });
       } catch {
         // Fechou a partilha sem escolher
       }
@@ -555,9 +574,21 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
 
         <form className="grupo" id="numeros" data-seccao="Os teus números" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-numeros">
           <h2 id="t-numeros">Os teus números</h2>
+          {/* A profissão muda os textos ("consulta" ou "sessão", o IVA e a quota da Ordem); as contas são as mesmas */}
+          <div className="calculadora__profissao">
+            <Escolhas
+              nome="profissao"
+              pergunta="A tua profissão"
+              opcoes={Object.entries(profissoes)
+                .filter(([valor]) => valor !== 'outra')
+                .map(([valor, nome]) => ({ valor, nome }))}
+              valor={valores.profissao}
+              mudar={mudar}
+            />
+          </div>
           <div className="calculadora__campos">
             {[fica ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'].map((nome, indice) => (
-              <CampoNumero key={nome} nome={nome} valor={valores[nome]} mudar={mudar} destaque={indice === 0} invalido={faltam.includes(nome)} />
+              <CampoNumero key={nome} nome={nome} valor={valores[nome]} mudar={mudar} p={p} destaque={indice === 0} invalido={faltam.includes(nome)} />
             ))}
           </div>
         </form>
@@ -576,7 +607,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
               valor={valores.salario}
               mudar={mudar}
             />
-            {valores.salario === 'sim' && <CampoNumero nome="salarioMes" valor={valores.salarioMes} mudar={mudar} invalido={faltam.includes('salarioMes')} />}
+            {valores.salario === 'sim' && <CampoNumero nome="salarioMes" valor={valores.salarioMes} mudar={mudar} p={p} invalido={faltam.includes('salarioMes')} />}
             <Escolhas
               nome="inicio"
               pergunta="Quando começaste a passar recibos verdes?"
@@ -623,7 +654,7 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
       {contas && resultadoAbaixo && (
         <a className="calculadora__resumo" href="#resultado">
           <span>{fica ? 'Ficas com' : 'Cobra pelo menos'}</span>
-          <strong>{fica ? `${euros(contas.liquidoMes)} por mês` : `${euros(contas.preco)} por consulta`}</strong>
+          <strong>{fica ? `${euros(contas.liquidoMes)} por mês` : `${euros(contas.preco)} por ${p.consulta}`}</strong>
           <span className="calculadora__resumo-ver">Ver as contas</span>
         </a>
       )}
@@ -632,12 +663,12 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         {!contas ? (
           <>
             <h2 id="t-resultado">Falta um número para as contas</h2>
-            <p className="resultado__nota">Confirma: {juntar(faltam.map((nome) => NUMEROS[nome].rotulo.toLowerCase()))}.</p>
+            <p className="resultado__nota">Confirma: {juntar(faltam.map((nome) => numeros(p)[nome].rotulo.toLowerCase()))}.</p>
           </>
         ) : perde ? (
           <>
-            <h2 id="t-resultado">A {euros(contas.preco)} por consulta, não sobra nada</h2>
-            <p className="resultado__nota">As consultas não pagam os custos e os impostos: faltam {euros(-contas.liquidoMes)} por mês.</p>
+            <h2 id="t-resultado">A {euros(contas.preco)} por {p.consulta}, não sobra nada</h2>
+            <p className="resultado__nota">As {p.consultas} não pagam os custos e os impostos: faltam {euros(-contas.liquidoMes)} por mês.</p>
             <div className="acoes">
               <button type="button" className="botao botao--luz" onClick={() => mudarModo('cobrar')}>
                 Ver o preço mínimo
@@ -650,13 +681,13 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
             <p className="resultado__preco">
               {euros(contas.liquidoMes)} <span>por mês</span>
             </p>
-            <p className="resultado__nota">Livres de impostos e de custos, a cobrar {euros(contas.preco)} por consulta.</p>
+            <p className="resultado__nota">Livres de impostos e de custos, a cobrar {euros(contas.preco)} por {p.consulta}.</p>
           </>
         ) : (
           <>
             <h2 id="t-resultado">Cobra pelo menos</h2>
             <p className="resultado__preco">
-              {euros(contas.preco)} <span>por consulta</span>
+              {euros(contas.preco)} <span>por {p.consulta}</span>
             </p>
             <p className="resultado__nota">Para ficares com {euros(numero(valores.liquidoMes))} por mês, livres de impostos e de custos.</p>
           </>
@@ -677,8 +708,8 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
       {anos && <ProximosAnos anos={anos} fica={fica} />}
 
       {contas && !perde && (
-        <section className="grupo calculadora__reparticao" id="reparticao" data-seccao="Para onde vai cada consulta" aria-labelledby="t-reparticao">
-          <h2 id="t-reparticao">Para onde vai cada consulta de {euros(contas.preco)}</h2>
+        <section className="grupo calculadora__reparticao" id="reparticao" data-seccao={`Para onde vai cada ${p.consulta}`} aria-labelledby="t-reparticao">
+          <h2 id="t-reparticao">Para onde vai cada {p.consulta} de {euros(contas.preco)}</h2>
           <Reparticao contas={contas} />
           <div className="acoes">
             <button type="button" className="botao botao--contorno" onClick={partilhar}>
@@ -695,11 +726,11 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
         </section>
       )}
 
-      <Chamada preLancamento={preLancamento} oferta={oferta} origem={origem} colega={colega} profissoes={profissoes} />
+      <Chamada preLancamento={preLancamento} oferta={oferta} origem={origem} colega={colega} profissoes={profissoes} profissao={valores.profissao} />
 
-      {contas && <ContasDoAno contas={contas} situacao={situacao} fiscal={fiscal} />}
+      {contas && <ContasDoAno contas={contas} situacao={situacao} fiscal={fiscal} p={p} />}
 
-      <ComoFazemos fiscal={fiscal} />
+      <ComoFazemos fiscal={fiscal} p={p} />
 
       {/* Para quem lê até ao fim: volta à inscrição (ou ao /comecar) */}
       <p className="calculadora__fim">

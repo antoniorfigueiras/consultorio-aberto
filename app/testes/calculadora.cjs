@@ -81,6 +81,12 @@ executar(async () => {
   const lidos = valoresDaLigacao(Object.fromEntries(new URLSearchParams(ligacao)));
   verificar('e volta a dar os mesmos', lidos.preco === '50' && lidos.custosMes === '250,5' && lidos.salario === 'sim' && lidos.anoJovem === '3' && lidos.inicio === '2' && !lidos.liquidoMes);
   verificar('o que não é um número fica de fora', Object.keys(valoresDaLigacao({ preco: '<b>1</b>', modo: 'outro', inicio: '9', jovem: '12' })).length === 0);
+  // A profissão: a psicologia é a predefinida e não vai na ligação; uma que não existe fica de fora
+  verificar(
+    'a ligação leva a profissão, se não for psicologia',
+    parametrosDaLigacao({ ...valores, profissao: 'fisioterapia' }).includes('profissao=fisioterapia') && !parametrosDaLigacao({ ...valores, profissao: 'psicologia' }).includes('profissao'),
+  );
+  verificar('e lê-a de volta, só se existir', valoresDaLigacao({ profissao: 'nutricao' }).profissao === 'nutricao' && !('profissao' in valoresDaLigacao({ profissao: 'astrologia' })));
 
   // Antes de abrir: a inscrição na lista fica no fim da calculadora
   let app = await arrancarApp({ env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
@@ -111,6 +117,13 @@ executar(async () => {
     html = await texto('/quanto-cobrar?modo=fica&preco=50&consultas=15&semanas=44&faltas=10&custos=250&inicio=3&de=calculadora-partilha');
     verificar('uma ligação partilhada abre com os números dela', html.includes('Ficas com') && html.includes('1588 €') && html.includes('value="50"'));
     verificar('quem passa recibos há anos não vê os próximos anos (nada muda)', !html.includes('E nos próximos anos?'));
+    html = await texto('/quanto-cobrar?profissao=fisioterapia');
+    verificar(
+      'uma ligação com a profissão abre com ela: sessões, a quota da Ordem dela e a inscrição na lista já com a profissão',
+      /name="profissao" checked="" value="fisioterapia"/.test(html) && html.includes('Sessões por semana') && html.includes('a quota da Ordem (144 € por ano)') && /<option value="fisioterapia" selected="">/.test(html),
+    );
+    html = await texto('/quanto-cobrar?profissao=terapia-da-fala');
+    verificar('na terapia da fala, sem quota de Ordem', html.includes('Não há quota de Ordem.'));
     html = await texto('/quanto-cobrar?modo=fica&preco=5');
     verificar('um preço que não paga as contas diz quanto falta', html.includes('não sobra nada') && html.includes('Ver o preço mínimo'));
     html = await texto('/quanto-cobrar?inicio=1');
