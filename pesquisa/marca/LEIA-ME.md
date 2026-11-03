@@ -16,8 +16,8 @@ O resto da identidade quer passar calma e confiança, como uma sala de consultas
 
 | Pasta | Conteúdo |
 |---|---|
-| `logotipo/svg` | Logótipo (símbolo e nome), só o nome e só o símbolo, em versões clara (para fundos claros) e escura (para fundos escuros). As letras já estão convertidas em formas: não precisam das fontes instaladas |
-| `logotipo/png` | Os mesmos em PNG, com fundo transparente, e o símbolo nas cores das 4 profissões |
+| `logotipo/svg` | Logótipo (símbolo e nome), só o nome e só o símbolo, em versões clara (para fundos claros) e escura (para fundos escuros). As letras já estão convertidas em formas: não precisam das fontes instaladas. Também o símbolo e o logótipo de cada profissão (`simbolo-<profissão>`, `logotipo-<profissão>-claro` e `-escuro`) |
+| `logotipo/png` | Os mesmos em PNG, com fundo transparente |
 | `icones` | Ícone da app (1024), ícones da PWA (192 e 512), ícone para iPhone (180), favicons (16, 32, 48 e `favicon.ico`) e o `site.webmanifest` |
 | `cores` | `paleta.png` e `cores.css`, com as cores e as letras |
 | `letras` | Instrument Serif (normal e itálico) e Instrument Sans, para programas de desenho. A Fraunces e a Inter são da primeira versão e já não se usam |
@@ -58,12 +58,12 @@ Em fundo claro, o alperce só aparece em formas: o acento, sublinhados, pontos e
 
 **Os sites dos clientes** não usam o verde-pinho: são a marca de cada profissional. Têm as mesmas letras, o fundo papel e as mesmas formas (botões em pílula, fotografia em arco), com o texto em azul-tinta (#1F2A44) e a cor da profissão nos destaques. O mesmo vale para os documentos, os cartões, o cartaz e a imagem das vagas.
 
-As cores das profissões só aparecem no acento do símbolo e nos sites dos clientes:
+As cores das profissões só aparecem no acento do símbolo, nas peças de cada profissão e nos sites dos clientes. Vêm de `app/modelos/site/profissoes.json`, que o gerador lê: mudam-se só lá. Têm todas pelo menos 4,5:1 com texto branco (servem de fundo a botões) e são usadas sobretudo em fundos claros: em fundo escuro, o alperce da marca destaca-se mais (6,6:1 sobre o pinho, contra 2,4 a 2,7:1 das profissões).
 
 | Profissão | Hex |
 |---|---|
 | Psicologia | #6E5BA8 |
-| Nutrição | #557229 |
+| Nutrição | #4C7D09 (verde-folha, desde 3/11/2026; antes, o verde-oliva #557229 perdia-se ao lado do anel) |
 | Fisioterapia | #2C6E9E |
 | Terapia da fala | #B2456E |
 
@@ -96,7 +96,7 @@ npm install opentype.js@1.3.4
 node marca-v2.cjs ../../../app ../letras <pasta de saída>
 ```
 
-O script precisa do `sharp` da app e das letras TTF desta pasta. A geometria do símbolo está no início do ficheiro (`const G`).
+O script precisa do `sharp` da app e das letras TTF desta pasta. Escreve tudo na pasta de saída: copia de lá para `logotipo/svg`, `logotipo/png`, `icones` e `cores` só o que mudou. A geometria do símbolo está no início do ficheiro (`const G`).
 
 ## Registo da marca
 

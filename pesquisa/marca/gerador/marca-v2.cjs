@@ -6,7 +6,8 @@ const { createRequire } = require('node:module');
 const opentype = require('opentype.js');
 
 const [APP, LETRAS, SAIDA, MODO] = process.argv.slice(2);
-const sharp = createRequire(path.join(APP, 'package.json'))('sharp');
+// O createRequire só aceita caminhos absolutos (os relativos, como no LEIA-ME da marca, convertem-se aqui)
+const sharp = createRequire(path.resolve(APP, 'package.json'))('sharp');
 fs.mkdirSync(SAIDA, { recursive: true });
 
 const COR = { pinho: '#14352D', papel: '#FAF7F2', alperce: '#F2A65A' };
@@ -176,10 +177,20 @@ const png = (svg, largura) => sharp(Buffer.from(svg), { density: 300 }).resize({
     fs.writeFileSync(path.join(SAIDA, `${ficheiro}.png`), await png(svg, 1400));
   }
 
-  // O símbolo de cada profissão: o acento na cor da profissão (as mesmas de modelos/site/profissoes.json)
-  const profissoes = { psicologia: '#6E5BA8', nutricao: '#557229', fisioterapia: '#2C6E9E', 'terapia-da-fala': '#B2456E' };
-  for (const [profissao, cor] of Object.entries(profissoes)) {
-    fs.writeFileSync(path.join(SAIDA, `simbolo-${profissao}.png`), await png(simboloSvg({ anelCor: COR.pinho, acentoCor: cor }), 600));
+  // O símbolo e o logótipo de cada profissão: o acento na cor da profissão, lida de modelos/site/profissoes.json (o único
+  // sítio onde se mudam). Claro, para fundos claros (o anel pinho), e escuro, para fundos escuros (o anel papel).
+  const profissoes = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'site', 'profissoes.json'), 'utf8'));
+  for (const [profissao, { cor }] of Object.entries(profissoes)) {
+    const versoes = {
+      [`simbolo-${profissao}`]: simboloSvg({ anelCor: COR.pinho, acentoCor: cor }),
+      [`simbolo-${profissao}-escuro`]: simboloSvg({ anelCor: COR.papel, acentoCor: cor }),
+      [`logotipo-${profissao}-claro`]: logotipoSvg({ corNome: COR.pinho, anelCor: COR.pinho, acentoCor: cor, comItalico: true }),
+      [`logotipo-${profissao}-escuro`]: logotipoSvg({ corNome: COR.papel, anelCor: COR.papel, acentoCor: cor, comItalico: true }),
+    };
+    for (const [nome, svg] of Object.entries(versoes)) {
+      fs.writeFileSync(path.join(SAIDA, `${nome}.svg`), svg);
+      fs.writeFileSync(path.join(SAIDA, `${nome}.png`), await png(svg, nome.startsWith('logotipo') ? 1600 : 600));
+    }
   }
 
   // A paleta
