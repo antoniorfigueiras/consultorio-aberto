@@ -35,7 +35,7 @@ export function paginaDoGuia(guia, { origem, de }) {
     canonico,
     atualizado: dataPorExtenso(`${guia.atualizado}T12:00:00Z`),
     corpo: comSeccoes(ler(`guias/${guia.slug}.html`)),
-    chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 48 horas',
+    chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 3 dias úteis',
     chamadaTexto: antesDeAbrir
       ? 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'
       : 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Só pagas se aprovares o site.',

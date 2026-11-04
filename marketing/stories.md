@@ -159,7 +159,7 @@ Duas stories seguidas.
 
 ## 22. O que vais encontrar (semana 7)
 
-- **Imagem:** `22-o-que-vais-encontrar.png`: "O que vais encontrar no dia": o site em 48 horas, as vagas num toque e os papéis preenchidos.
+- **Imagem:** `22-o-que-vais-encontrar.png`: "O que vais encontrar no dia": o site em até 3 dias úteis, as vagas num toque e os papéis preenchidos.
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 23. Dúvidas antes de abrirmos (semana 7)
@@ -194,7 +194,7 @@ Duas stories seguidas.
 
 ## 29. Acesso antecipado (semana 1, no dia do post 14)
 
-- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 profissionais de saúde para o piloto. O que ganham (o site grátis, pronto em 48 horas, até 30 dias depois do lançamento, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
+- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 profissionais de saúde para o piloto. O que ganham (o site grátis, pronto em até 3 dias úteis, até 30 dias depois do lançamento, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
 - **Sem autocolante:** as respostas à story chegam às mensagens. Logo a seguir, partilha também o post 14 nas stories.
 
 ## 30. Piloto: últimos dias (semana 1, no sábado)
@@ -210,17 +210,17 @@ Duas stories seguidas.
 
 ## 32. Para nutricionistas (semana 2, no dia do post 15)
 
-- **Imagem:** `32-nutricionistas.png`, no verde da nutrição: "Nutricionista? Isto é para ti." A fotografia da fruta e dos legumes num arco, e as pílulas "A cédula com o «N»", "Consultas online" e "Pronto em 48 horas".
+- **Imagem:** `32-nutricionistas.png`, no verde da nutrição: "Nutricionista? Isto é para ti." A fotografia da fruta e dos legumes num arco, e as pílulas "A cédula com o «N»", "Consultas online" e "Pronto em 3 dias úteis".
 - **Autocolante:** sondagem, "És nutricionista?", com "Sou!" e "Conheço um 👀" (quem conhece um, partilha). Logo a seguir, partilha o post 15 nas stories, com a ligação "Entra na lista".
 
 ## 33. Para fisioterapeutas (semana 3, no dia do post 16)
 
-- **Imagem:** `33-fisioterapeutas.png`, no azul da fisioterapia: "Fisioterapeuta? Isto é para ti." A sala com a marquesa num arco, e as pílulas "A cédula da Ordem", "A licença à vista" e "Pronto em 48 horas".
+- **Imagem:** `33-fisioterapeutas.png`, no azul da fisioterapia: "Fisioterapeuta? Isto é para ti." A sala com a marquesa num arco, e as pílulas "A cédula da Ordem", "A licença à vista" e "Pronto em 3 dias úteis".
 - **Autocolante:** sondagem, "És fisioterapeuta?", com "Sou!" e "Conheço um 👀". Logo a seguir, partilha o post 16 nas stories, com a ligação "Entra na lista".
 
 ## 34. Para terapeutas da fala (semana 4, no dia do post 17)
 
-- **Imagem:** `34-terapeutas-da-fala.png`, no framboesa da terapia da fala: "Terapeuta da fala? Isto é para ti." As letras de brincar num arco, e as pílulas "A cédula da ACSS", "Sem promessas" e "Pronto em 48 horas".
+- **Imagem:** `34-terapeutas-da-fala.png`, no framboesa da terapia da fala: "Terapeuta da fala? Isto é para ti." As letras de brincar num arco, e as pílulas "A cédula da ACSS", "Sem promessas" e "Pronto em 3 dias úteis".
 - **Autocolante:** sondagem, "És terapeuta da fala?", com "Sou!" e "Conheço um 👀". Logo a seguir, partilha o post 17 nas stories, com a ligação "Entra na lista".
 
 ## 35. A quota da tua Ordem (semana 2)

@@ -105,7 +105,7 @@ As peças feitas seguem estes 5 modelos. Uma peça nova encaixa num deles.
 - **Frases curtas e diretas.**
 - **Calmo e prático,** sem euforia: nada de "revolucionário", "incrível" ou 🚀🔥.
 - **No máximo um emoji** por legenda, e nenhum nos slides.
-- **Factos em vez de adjetivos:** "48 horas", "num toque", "a cédula à vista".
+- **Factos em vez de adjetivos:** "3 dias úteis", "num toque", "a cédula à vista".
 - **Sem jargão técnico:** nada de "cookies", "domínio DNS" ou "SEO". Diz-se o efeito: "o teu endereço", "aparecer no Google".
 - **Ícones da marca, não emojis,** no desenho das peças (os emojis ficam só nos balões de mensagem e nas legendas). Estão em `fonte/pecas.cjs` (`ICONES_DA_MARCA`), com as regras do símbolo:
   - traço redondo e fino (6 numa grelha de 100), para os pormenores não se embrulharem;

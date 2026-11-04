@@ -219,7 +219,7 @@ function pilotoHtml(inscrito) {
 
 // O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
 const mensagemDoConvite = (ligacao) =>
-  `Conheces o Consultório Aberto? São sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
+  `Conheces o Consultório Aberto? São sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
 
 /**
  * A página de confirmação (o link do email), para quem está na lista: o lugar na fila e a ligação para convidar colegas,
@@ -296,7 +296,7 @@ export const mensagemSugerida = (origem = '') => ({
   assunto: 'O Consultório Aberto já abriu',
   texto: [
     'Olá!',
-    'Inscreveste-te para saber quando o Consultório Aberto abria. Já abriu: respondes a umas perguntas, vês o teu site a nascer e em 48 horas fica no ar.',
+    'Inscreveste-te para saber quando o Consultório Aberto abria. Já abriu: respondes a umas perguntas, vês o teu site a nascer e em até 3 dias úteis fica no ar.',
     frasePrecoDeLancamento(),
     `Começa aqui: ${endereco(origem)}/comecar?de=lista`,
     'Até já,\nConsultório Aberto',
@@ -438,7 +438,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
   if (!preLancamento()) {
     return {
       ...precosDaPaginaPrincipal(false),
-      seloTexto: 'Sites prontos em 48 horas',
+      seloTexto: 'Sites prontos em 3 dias úteis',
       topoLigacao: '/comecar',
       topoBotao: 'Experimentar grátis',
       principalLigacao: '/comecar',
@@ -462,7 +462,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     .join('');
   return {
     ...precosDaPaginaPrincipal(true),
-    seloTexto: 'Abrimos em breve · Sites em 48 horas',
+    seloTexto: 'Abrimos em breve · Sites em 3 dias úteis',
     topoLigacao: '#lista',
     topoBotao: 'Avisa-me',
     principalLigacao: '#lista',

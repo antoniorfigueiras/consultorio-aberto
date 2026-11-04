@@ -1734,7 +1734,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 Ver em grande
               </button>
             </div>
-            <p className="passo__ajuda passo__ajuda--nota">É um rascunho feito agora. Em 48 horas revemos tudo à mão e enviamos-te o site final, num link só {clinica ? 'vosso' : 'teu'}.</p>
+            <p className="passo__ajuda passo__ajuda--nota">É um rascunho feito agora. Em até 3 dias úteis, revemos tudo à mão e enviamos-te o site final, num link só {clinica ? 'vosso' : 'teu'}.</p>
           </>
         )}
 
@@ -1790,7 +1790,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               {primeiroNome ? `Está quase, ${primeiroNome}!` : 'Está quase!'}
             </h1>
             <p className="passo__ajuda">
-              Revê as tuas respostas. Depois de enviares, preparamos o teu site e mostramos-te o resultado em 48 horas. {clinica ? 'O texto sobre a clínica' : 'O texto sobre ti'}, a
+              Revê as tuas respostas. Depois de enviares, preparamos o teu site e mostramos-te o resultado em até 3 dias úteis. {clinica ? 'O texto sobre a clínica' : 'O texto sobre ti'}, a
               forma de trabalhar e o horário juntam-se depois, na app.
             </p>
             {piloto ? (

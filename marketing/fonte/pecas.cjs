@@ -435,7 +435,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'Um site feito para a *tua profissão*.',
-          texto: 'Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em 48 horas: respondes a umas perguntas, e nós tratamos do resto.',
+          texto: 'Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto.',
           visual: janela({ captura: 'site-computador', largura: 900, x: 190, y: 660, endereco: 'inesexemplo.pt' }) + telemovel({ captura: 'site', largura: 290, x: 88, y: 800, z: 2 }),
         }),
       (n, t) =>
@@ -599,7 +599,7 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t,
-          titulo: 'O site, pronto em *48 horas*.',
+          titulo: 'O site, pronto em *3 dias úteis*.',
           texto: 'Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
           visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
         }),
@@ -671,7 +671,7 @@ const PUBLICACOES = [
       (n, t) =>
         final({
           numero: n, total: t,
-          titulo: 'Um site teu, em *48 horas*.',
+          titulo: 'Um site teu, em *3 dias úteis*.',
           texto: 'Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve.',
         }),
     ],
@@ -838,7 +838,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112, fundo: 'linho',
           titulo: '«Dá *muito trabalho*.»',
-          texto: 'Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.',
+          texto: 'Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em até 3 dias úteis.',
         }),
       (n, t) =>
         conteudo({
@@ -905,7 +905,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, etiqueta: 'O que ganhas', centrar: true, fundo: 'linho',
           titulo: 'O teu site, *já*.',
-          visual: lista(['Pronto em 48 horas, feito para ti', 'Grátis até 30 dias depois do lançamento', 'Sem compromisso: no fim, decides se ficas'], { topo: 64 }),
+          visual: lista(['Pronto em até 3 dias úteis, feito para ti', 'Grátis até 30 dias depois do lançamento', 'Sem compromisso: no fim, decides se ficas'], { topo: 64 }),
         }),
       (n, t) =>
         conteudo({
@@ -1113,7 +1113,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, centrar: true,
           titulo: 'Uma coisa a menos: *o site*.',
-          texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em 48 horas, com as regras da tua profissão.',
+          texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão.',
           visual: lista(['As vagas mudam no telemóvel', 'A cédula e a ERS à vista', 'Só pagas se aprovares'], { topo: 56 }),
         }),
       (n, t) =>
@@ -1278,13 +1278,13 @@ const STORIES = [
     ficheiro: '22-o-que-vais-encontrar',
     html: story({
       fundo: 'linho', etiqueta: 'Falta pouco', titulo: 'O que vais encontrar *no dia*.', tamanho: 116,
-      visual: lista(['O teu site, pronto em 48 horas', 'As vagas no telemóvel, num toque', 'Os papéis do consultório, preenchidos'], { topo: 64 }),
+      visual: lista(['O teu site, pronto em até 3 dias úteis', 'As vagas no telemóvel, num toque', 'Os papéis do consultório, preenchidos'], { topo: 64 }),
     }),
   },
   { ficheiro: '23-duvidas', html: story({ fundo: 'pinho', etiqueta: 'Caixa de perguntas', titulo: 'Dúvidas antes de *abrirmos*?', texto: 'Pergunta aqui. Respondemos a todas nas próximas stories.', tamanho: 130 }) },
   {
     ficheiro: '24-ja-abrimos',
-    html: story({ etiqueta: 'Lançamento', titulo: 'Já *abrimos*.', texto: 'Responde a umas perguntas e vê o teu site a nascer. Em 48 horas, está no ar.', tamanho: 170, foto: 'sala-de-consulta', foco: 'center 60%' }),
+    html: story({ etiqueta: 'Lançamento', titulo: 'Já *abrimos*.', texto: 'Responde a umas perguntas e vê o teu site a nascer. Em até 3 dias úteis, está no ar.', tamanho: 170, foto: 'sala-de-consulta', foco: 'center 60%' }),
   },
   {
     ficheiro: '25-ve-o-teu-site-a-nascer',
@@ -1311,7 +1311,7 @@ const STORIES = [
       fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 124, cheia: true,
       texto: 'Procuramos 5 profissionais de saúde para o piloto.',
       visual:
-        lista(['O site grátis, pronto em 48 horas', 'Até 30 dias depois do lançamento', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
+        lista(['O site grátis, pronto em até 3 dias úteis', 'Até 30 dias depois do lançamento', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
         resposta('PILOTO', 'Responde a esta story com esta palavra'),
     }),
   },
@@ -1335,15 +1335,15 @@ const STORIES = [
   },
   {
     ficheiro: '32-nutricionistas',
-    html: storyDaProfissao({ profissao: 'nutricao', etiqueta: 'Para nutricionistas', titulo: 'Nutricionista? Isto é *para ti*.', foto: 'fruta-e-legumes', foco: 'center', itens: ['A cédula com o «N»', 'Consultas online', 'Pronto em 48 horas'] }),
+    html: storyDaProfissao({ profissao: 'nutricao', etiqueta: 'Para nutricionistas', titulo: 'Nutricionista? Isto é *para ti*.', foto: 'fruta-e-legumes', foco: 'center', itens: ['A cédula com o «N»', 'Consultas online', 'Pronto em 3 dias úteis'] }),
   },
   {
     ficheiro: '33-fisioterapeutas',
-    html: storyDaProfissao({ profissao: 'fisioterapia', etiqueta: 'Para fisioterapeutas', titulo: 'Fisioterapeuta? Isto é *para ti*.', foto: 'sala-de-fisioterapia', foco: '40% center', itens: ['A cédula da Ordem', 'A licença à vista', 'Pronto em 48 horas'] }),
+    html: storyDaProfissao({ profissao: 'fisioterapia', etiqueta: 'Para fisioterapeutas', titulo: 'Fisioterapeuta? Isto é *para ti*.', foto: 'sala-de-fisioterapia', foco: '40% center', itens: ['A cédula da Ordem', 'A licença à vista', 'Pronto em 3 dias úteis'] }),
   },
   {
     ficheiro: '34-terapeutas-da-fala',
-    html: storyDaProfissao({ profissao: 'terapia-da-fala', etiqueta: 'Para terapeutas da fala', titulo: 'Terapeuta da fala? Isto é *para ti*.', tamanho: 128, foto: 'letras-de-brincar', foco: 'center', itens: ['A cédula da ACSS', 'Sem promessas', 'Pronto em 48 horas'] }),
+    html: storyDaProfissao({ profissao: 'terapia-da-fala', etiqueta: 'Para terapeutas da fala', titulo: 'Terapeuta da fala? Isto é *para ti*.', tamanho: 128, foto: 'letras-de-brincar', foco: 'center', itens: ['A cédula da ACSS', 'Sem promessas', 'Pronto em 3 dias úteis'] }),
   },
   {
     ficheiro: '35-quota-da-ordem',
@@ -1428,7 +1428,7 @@ const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
   ${anelGrande({ x: 1240, y: -150, largura: 560 })}
   <div class="facebook__meio">
     ${logotipo({ escuro: true, largura: 500 })}
-    <p class="titulo facebook__frase">${realcar('Sites para profissionais de saúde, prontos em *48 horas*.', { traco: false })}</p>
+    <p class="titulo facebook__frase">${realcar('Sites para profissionais de saúde, prontos em *3 dias úteis*.', { traco: false })}</p>
     <p class="facebook__nota">Abrimos em breve · consultorioaberto.pt</p>
   </div>
 </div>`;
@@ -1480,7 +1480,7 @@ function camadasDosVideos() {
     },
     'reel-legenda-perguntas': { largura: 1080, altura: 150, transparente: true, html: `<div class="peca peca--transparente video-legenda"><p>Respondes a umas perguntas…</p></div>` },
     'reel-legenda-site': { largura: 1080, altura: 150, transparente: true, html: `<div class="peca peca--transparente video-legenda"><p>…e vês o teu site a nascer.</p></div>` },
-    'reel-legenda-pronto': { largura: 1080, altura: 260, transparente: true, html: textoDoVideo('Pronto em *48 horas*.', { tamanho: 110 }) },
+    'reel-legenda-pronto': { largura: 1080, altura: 260, transparente: true, html: textoDoVideo('Pronto em *3 dias úteis*.', { tamanho: 110 }) },
     'reel-fecho': {
       ...STORY,
       html: `<div class="peca peca--pinho video-ecra">${anelGrande({ x: 560, y: -170, largura: 620 })}${logotipo({ escuro: true, largura: 560 })}<h1 class="titulo" style="font-size:150px">${realcar('Abrimos *em breve*.', { traco: false })}</h1>${botao('Entra na lista: ligação na bio', { claro: true })}</div>`,

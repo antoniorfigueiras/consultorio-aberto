@@ -25,14 +25,14 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 **Imagens:** [posts/1-abrimos-em-breve/](posts/1-abrimos-em-breve/), 5 slides.
 
 1. **Capa:** Sites para profissionais de saúde. O teu consultório, *aberto* na internet. Abrimos em breve.
-2. Um site feito para a *tua profissão*. Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em 48 horas: respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
+2. Um site feito para a *tua profissão*. Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
 3. As vagas, *sempre certas*. Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera. (A app e o site sem vagas.)
 4. Feito para as regras da *profissão*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem testemunhos nem promessas e domínio em teu nome.
 5. Abrimos em *breve*. Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada. Ligação na bio. (A inscrição na lista, no telemóvel.)
 
 **Legenda:**
 
-> Estamos a construir o Consultório Aberto: sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, com as vagas sempre certas e feitos para as regras de cada profissão.
+> Estamos a construir o Consultório Aberto: sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras de cada profissão.
 >
 > Ainda não abrimos. Se queres saber primeiro, entra na lista (ligação na bio): avisamos-te no dia, com um email e mais nada.
 >
@@ -71,14 +71,14 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 |---|---|
 | 0 a 2,6 s | Um site de psicólogo em *3 minutos*? |
 | 2,6 a 19,6 s | O assistente, pergunta a pergunta, e o site a nascer no telemóvel, a cada resposta. Por cima: "Respondes a umas perguntas…" e "…e vês o teu site a nascer." |
-| 19,6 a 25,4 s | Pronto em *48 horas*: o site acabado, a deslizar |
+| 19,6 a 25,4 s | Pronto em *3 dias úteis*: o site acabado, a deslizar |
 | 25,4 a 30 s | Abrimos em breve. Entra na lista: ligação na bio |
 
 **Som:** ao publicar, junta uma música calma da biblioteca do Instagram.
 
 **Legenda:**
 
-> Respondes a umas perguntas e vês o teu site a nascer ao lado. Em 48 horas, está no ar.
+> Respondes a umas perguntas e vês o teu site a nascer ao lado. Em até 3 dias úteis, está no ar.
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
@@ -134,7 +134,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 **Imagens:** [posts/6-o-que-vem-incluido/](posts/6-o-que-vem-incluido/), 6 slides.
 
 1. **Capa:** O que vem num site do *Consultório Aberto*.
-2. O site, pronto em *48 horas*. Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
+2. O site, pronto em *3 dias úteis*. Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas. (O diretório.)
@@ -161,7 +161,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 3. Mas lá, não estás *sozinho*. Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.
 4. O site é a tua *casa*. O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista. (O site no telemóvel.)
 5. Os dois, *juntos*: na plataforma, quem procura um psicólogo; no site, quem te procura a ti; e o botão de marcar do site pode levar à agenda que já usas.
-6. Um site teu, em *48 horas*. Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve. Entra na lista: ligação na bio.
+6. Um site teu, em *3 dias úteis*. Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -266,7 +266,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 1. **Capa:** «Um site é caro e *dá trabalho*.»
 2. **Mito:** «É *caro*.» Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
-3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em 48 horas.
+3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em até 3 dias úteis.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
 6. Sites para profissionais de saúde, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
@@ -309,7 +309,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 profissionais de saúde para o piloto.
 2. Antes de abrirmos, *5 sites*. Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.
-3. O teu site, *já*. Pronto em 48 horas, feito para ti. Grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas.
+3. O teu site, *já*. Pronto em até 3 dias úteis, feito para ti. Grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas.
 4. A tua *opinião*. Respostas curtas a 5 perguntas. Ou 15 minutos ao telefone, se preferires. O que mudavas, sem rodeios.
 5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.
 
@@ -317,7 +317,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 > Antes de abrirmos, vamos fazer o site a 5 profissionais de saúde (2 psicólogos e um nutricionista, um fisioterapeuta e um terapeuta da fala), sem pagarem nada. É o nosso piloto: em troca, pedimos-vos a vossa opinião sincera, em 5 perguntas ou em 15 minutos ao telefone.
 >
-> O site fica pronto em 48 horas e é grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas com ele.
+> O site fica pronto em até 3 dias úteis e é grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas com ele.
 >
 > Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 7 de março. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
 >
@@ -339,7 +339,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **Legenda:**
 
-> Nutricionista? O Consultório Aberto também é para ti: um site pronto em 48 horas, com a cédula da Ordem à vista e só o que o código deixa dizer. Sem «cura», sem resultados garantidos, sem testemunhos.
+> Nutricionista? O Consultório Aberto também é para ti: um site pronto em até 3 dias úteis, com a cédula da Ordem à vista e só o que o código deixa dizer. Sem «cura», sem resultados garantidos, sem testemunhos.
 >
 > Consultório, online ou os dois: o acompanhamento por videochamada e a primeira avaliação presencial, como recomenda a Ordem. E a calculadora grátis já conta com a quota da Ordem dos Nutricionistas.
 >
@@ -361,7 +361,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **Legenda:**
 
-> Fisioterapeuta? O Consultório Aberto também é para ti: um site pronto em 48 horas, com «Fisioterapeuta» por extenso, a cédula da Ordem, a licença de funcionamento e o registo na ERS à vista.
+> Fisioterapeuta? O Consultório Aberto também é para ti: um site pronto em até 3 dias úteis, com «Fisioterapeuta» por extenso, a cédula da Ordem, a licença de funcionamento e o registo na ERS à vista.
 >
 > E os papéis do consultório já vêm com as regras do código: o consentimento explica o contacto físico, que o utente pode pedir para parar e que outras pessoas só assistem com o acordo dele.
 >
@@ -383,7 +383,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 **Legenda:**
 
-> Terapeuta da fala? O Consultório Aberto também é para ti: um site pronto em 48 horas, com a cédula emitida pela ACSS à vista e um tom sóbrio, que informa sem elogios nem promessas.
+> Terapeuta da fala? O Consultório Aberto também é para ti: um site pronto em até 3 dias úteis, com a cédula emitida pela ACSS à vista e um tom sóbrio, que informa sem elogios nem promessas.
 >
 > E os papéis do consultório já vêm feitos para a terapia da fala: a família por perto, a escola e o médico só com autorização, as gravações só com consentimento escrito.
 >
@@ -448,7 +448,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "É real.")
 2. Agora também tratas *de*… As contas e os recibos. As mensagens às 23h. O site. O Instagram. O IRS em abril. (Em etiquetas tortas, cada uma com o seu ícone: a calculadora, o balão, a janela, a máquina fotográfica e o calendário.)
 3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
-4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em 48 horas, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Só pagas se aprovares.
+4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Só pagas se aprovares.
 5. Marca quem vive *isto*. Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos. Entra na lista: ligação na bio.
 
 **Legenda:**

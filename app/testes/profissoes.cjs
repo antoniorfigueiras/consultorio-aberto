@@ -181,7 +181,7 @@ executar(async () => {
     html = await texto('/');
     verificar(
       'a página principal é para profissionais de saúde, com as quatro profissões logo na abertura',
-      html.includes('<title>Consultório Aberto · Sites para profissionais de saúde, prontos em 48 horas</title>') &&
+      html.includes('<title>Consultório Aberto · Sites para profissionais de saúde, prontos em 3 dias úteis</title>') &&
         html.includes('Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala.') &&
         html.includes('Para que profissões é?') && !html.includes('só para psicólogos'),
     );

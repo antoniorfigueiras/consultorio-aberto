@@ -41,7 +41,7 @@ Sem a ajuda das pessoas que conheces, o arranque é mais lento nos primeiros dia
 
 As 10 mensagens de parceria do `plano.md` levam uma oferta. Junta-lhe a colaboração do Instagram: a mesma publicação aparece no perfil de quem aceita e no nosso, e os seguidores dela veem-nos sem sair do perfil dela. Uma psicóloga com 5 000 seguidores pode valer, de uma vez, mais do que um mês de seguir contas.
 
-> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de uma publicação em colaboração connosco (aparece no teu perfil e no nosso) ou de uma story quando abrirmos. Podes ver como fica um site em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de uma publicação em colaboração connosco (aparece no teu perfil e no nosso) ou de uma story quando abrirmos. Podes ver como fica um site em consultorioaberto.pt/exemplo. Obrigado!
 
 Manda-as a partir do Instagram @consultorioaberto. Ao publicar: **Identificar pessoas → Convidar colaborador**. Cada parceria leva a sua ligação (`?de=parceria-nome`).
 
@@ -63,7 +63,7 @@ Como a página "Consultório Aberto", não com o teu perfil: em cada grupo, esco
 
 Quem está a acabar o curso ou no estágio profissional vai abrir consultório em breve, e segue com facilidade: psicologia, ciências da nutrição, fisioterapia e terapia da fala. Por mensagem, ao núcleo ou à associação (na ligação, a calculadora abre com a profissão: `&profissao=nutricao`, `fisioterapia` ou `terapia-da-fala`; na psicologia não é preciso):
 
-> Olá! Aqui é o Consultório Aberto: estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em 48 horas. Temos duas ferramentas grátis que podem ser úteis a quem está a acabar o curso ou no estágio profissional: uma calculadora do preço da consulta (com a Segurança Social, o IRS Jovem e as isenções de quem começa) e um modelo de consentimento informado. Se fizer sentido, podiam partilhá-las com os vossos membros? consultorioaberto.pt/quanto-cobrar?de=nucleo-[nome] Obrigado!
+> Olá! Aqui é o Consultório Aberto: estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis. Temos duas ferramentas grátis que podem ser úteis a quem está a acabar o curso ou no estágio profissional: uma calculadora do preço da consulta (com a Segurança Social, o IRS Jovem e as isenções de quem começa) e um modelo de consentimento informado. Se fizer sentido, podiam partilhá-las com os vossos membros? consultorioaberto.pt/quanto-cobrar?de=nucleo-[nome] Obrigado!
 
 ## Opcional: 20 € em anúncios
 

@@ -278,7 +278,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
               <h2 id="t-site">Isto, e muito mais, já vem feito</h2>
               <p>
                 Nos sites do Consultório Aberto, estes documentos vêm preenchidos com os teus dados, junto com o aviso de privacidade para os pacientes, os cartões de
-                visita e um cartaz com código QR. O site fica pronto em 48 horas.
+                visita e um cartaz com código QR. O site fica pronto em até 3 dias úteis.
               </p>
               {antesDeAbrir ? <p className="campo__ajuda">O Consultório Aberto abre em breve. Deixa o teu email e avisamos-te no dia.</p> : null}
               <div className="acoes">

@@ -21,8 +21,8 @@ export default async function Obrigado({ searchParams }) {
         <h1 className="titulo-pagina">Recebemos os teus dados</h1>
         <p className="intro">
           {piloto
-            ? `Obrigado por entrares no piloto! Vamos rever tudo e, em 48 horas, enviamos-te o site. É grátis ${ateQuandoEGratis()}, e depois decides se queres ficar com ele.`
-            : 'Vamos rever tudo e, em 48 horas, enviamos-te o site para aprovares.'}
+            ? `Obrigado por entrares no piloto! Vamos rever tudo e, em até 3 dias úteis, enviamos-te o site. É grátis ${ateQuandoEGratis()}, e depois decides se queres ficar com ele.`
+            : 'Vamos rever tudo e, em até 3 dias úteis, enviamos-te o site para aprovares.'}
         </p>
         <p className="intro">Nessa altura podes juntar o teu percurso, a tua abordagem e o horário.</p>
         <div className="acoes">

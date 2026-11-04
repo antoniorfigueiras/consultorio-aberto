@@ -35,10 +35,10 @@ O que os preocupa:
 ## A mensagem
 
 - **A frase principal:** O teu consultório, aberto na internet.
-- **Numa linha:** Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas, com as vagas sempre certas e feitos para as regras de cada profissão.
+- **Numa linha:** Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras de cada profissão.
 - **Para cada profissão,** o que muda (as publicações 15 a 17): a cédula e quem a emite, o que o código deixa dizer, a licença (na fisioterapia e na terapia da fala) e os papéis do consultório.
 - **O que mostrar, sempre com provas:**
-  1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em 48 horas.
+  1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em até 3 dias úteis.
   2. Muda-se no telemóvel: as vagas num toque.
   3. Está dentro das regras: a cédula e o registo na ERS à vista, o aviso de privacidade, sem testemunhos nem promessas que a Ordem não deixa fazer.
   4. Ajuda a ser encontrado: o Google Maps, o diretório e a rede de colegas.
@@ -56,7 +56,7 @@ O que os preocupa:
 - **Fotografia:** `imagens/perfil-instagram.png`.
 - **Bio** (até 150 caracteres):
 
-  > Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em 48 horas e com as regras da profissão. Abrimos em breve 👇
+  > Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis e com as regras da profissão. Abrimos em breve 👇
 
 - **Ligações na bio** (o Instagram deixa pôr até 5):
   1. "Entra na lista": `https://consultorioaberto.pt/?de=instagram`
@@ -127,7 +127,7 @@ Tudo por mensagem direta, a partir do Instagram @consultorioaberto (nunca da tua
 
 Mensagem modelo (troca o que está entre parênteses retos):
 
-> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em 48 horas, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
 
@@ -165,7 +165,7 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
 
     > Obrigado por quereres entrar! Desta vez escolhemos outros colegas, para termos casos variados. Entra na lista (ligação na bio): no dia em que abrirmos, tens o preço de lançamento.
 - **Depois do convite:**
-  - cada convite serve para um pedido: a pessoa faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em 48 horas;
+  - cada convite serve para um pedido: a pessoa faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em até 3 dias úteis;
   - com o site publicado, carregas em "Pedir a opinião" (o email com as cinco perguntas abaixo);
   - uma semana antes do fim, carregas em "Avisar do fim do piloto";
   - as respostas chegam ao `ola@`.
@@ -193,10 +193,10 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
 ## Quando lançar
 
 - **A meta:** 180 profissionais confirmados, das quatro profissões. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
-- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 12.000 € no 1.º ano. Cabe no que consegues entregar em 48 horas cada, se o email sair em vagas (abaixo).
+- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 12.000 € no 1.º ano. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
 - **Os pontos de situação:** na semana 4, ~90 confirmados; na semana 6, ~135. Se a semana 4 ficar abaixo de 60, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
 - **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
-- **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas as 48 horas.
+- **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas os 3 dias úteisoras.
 - **Quando chegares à meta:** marca a data uma a duas semanas antes, com a contagem decrescente nas stories.
 
 ## Cuidados
