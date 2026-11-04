@@ -151,6 +151,12 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
         <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
         <span>Guardado a {dataCurta(cliente.atualizadoEm)}</span>
         {cliente.publicadoEm && <span>Publicado a {dataCurta(cliente.publicadoEm)}</span>}
+        {/* A prova da aceitação dos termos, guardada no pedido (api/pedidos) */}
+        {cliente.dados.termosAceites && (
+          <span>
+            Aceitou os termos a {dataCurta(cliente.dados.termosAceites.em)} (versão de {cliente.dados.termosAceites.versao})
+          </span>
+        )}
       </p>
 
       <section className="grupo" aria-labelledby="grupo-site">

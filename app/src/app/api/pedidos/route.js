@@ -8,7 +8,7 @@ import { quemConvida } from '@/lib/convites';
 import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
 import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/lancamento';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { profissoesVisiveis } from '@/lib/modelo';
+import { configPrincipal, profissoesVisiveis } from '@/lib/modelo';
 import { notificarAdmin } from '@/lib/notificacoes';
 import { conviteDePilotoLivre } from '@/lib/piloto';
 import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
@@ -89,6 +89,9 @@ export async function POST(pedido) {
   else delete dados.identidade;
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   if (piloto) dados.piloto = 'sim';
+  // A prova de que aceitou os termos (a caixa do último passo, verificada acima): quando, e que versão (a data da última
+  // atualização dos textos legais, "atualizado" em config.json; o texto de cada versão fica no histórico do git)
+  dados.termosAceites = { em: new Date().toISOString(), versao: configPrincipal().atualizado };
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
   if (piloto) usarConvitePiloto(piloto.codigo, cliente.id);
   if (fotografia || logotipo || galeria.length) {

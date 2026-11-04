@@ -74,6 +74,21 @@ executar(async () => {
     const admin = await entrarNoPainel();
     base = abrirBaseDeDados(app);
     const joana = base.cliente('Joana Legal');
+
+    // ---------- A prova de que aceitou os termos: quando, e que versão (a data dos textos legais) ----------
+    const aceites = joana.dados.termosAceites;
+    verificar(
+      'o pedido guarda quando aceitou os termos e que versão',
+      aceites?.versao === CONFIG.atualizado && Math.abs(Date.now() - Date.parse(aceites.em)) < 5 * 60_000,
+      JSON.stringify(aceites),
+    );
+    verificar('e o painel mostra-o', (await texto(`/painel/${joana.id}`, admin)).includes(`(versão de ${CONFIG.atualizado})`));
+    html = await texto('/termos');
+    verificar(
+      'os termos dizem que a aceitação fica guardada, e protegem o serviço (reclamações de terceiros, incumprimento, prazos, mudanças, quem continua)',
+      ['a data em que aceitaste estes termos e a versão', 'reembolsas-nos das despesas razoáveis', 'tens 15 dias para corrigir', 'não um compromisso', 'Podemos melhorar e mudar o serviço', 'Quem continua o serviço'].every((parte) => html.includes(parte)),
+    );
+
     const publicadaSemDados = await (await publicar(admin, joana.id)).json();
     verificar(
       'publicar sem o registo na ERS nem o NIF publica, mas avisa que a lei os pede',
