@@ -32,6 +32,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Uma palavra que não cabe parte-se, em vez de alargar a página (nomes compridos, num ecrã de 280 px) */
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -53,10 +55,16 @@ ol {
 }
 
 img,
-picture,
 svg {
   display: block;
   max-width: 100%;
+}
+
+/* No site publicado, cada fotografia vai num <picture> (com a versão WebP), e na pré-visualização não: o <picture> não
+   conta no desenho, para as regras das famílias (".x img", com a largura e a altura do círculo ou do quadro) valerem
+   nos dois */
+picture {
+  display: contents;
 }
 
 img {
@@ -67,6 +75,11 @@ a {
   color: var(--acento-texto);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
+}
+
+/* Um email não tem onde partir: parte-se em qualquer ponto, para não alargar a coluna dos contactos */
+a[href^='mailto:'] {
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
@@ -617,9 +630,17 @@ a {
 
 .autor__linha {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 96px minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+}
+
+/* Num ecrã estreito, a fotografia vai para cima: ao lado, o nome e o botão ficavam com 130 px */
+@media (max-width: 420px) {
+  .autor__linha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 
 .autor__foto,

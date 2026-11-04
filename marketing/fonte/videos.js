@@ -323,34 +323,34 @@ const EXEMPLO = {
   desenhar: exemplo,
 };
 
-// ---------- Story 26: os quatro estilos, no mesmo site (12 segundos) ----------
+// ---------- Story 26: os quatro desenhos (as famílias), no mesmo site (12 segundos) ----------
 
-const ESTILOS_DO_VIDEO = ['claro', 'fotografia', 'minimal', 'escuro'];
-const POR_ESTILO = 2.4;
+const FAMILIAS_DO_VIDEO = ['editorial', 'atelier', 'mosaico', 'essencial'];
+const POR_FAMILIA = 2.4;
 
-function estilos(ctx, t) {
+function familias(ctx, t) {
   fundo(ctx, PAPEL);
-  aparecer(ctx, imagens['estilos-titulo'], 110, suave(entre(t, 0, 0.8)));
-  const n = Math.min(ESTILOS_DO_VIDEO.length - 1, Math.floor(Math.max(0, t - 1) / POR_ESTILO));
-  const inicio = 1 + n * POR_ESTILO;
+  aparecer(ctx, imagens['familias-titulo'], 110, suave(entre(t, 0, 0.8)));
+  const n = Math.min(FAMILIAS_DO_VIDEO.length - 1, Math.floor(Math.max(0, t - 1) / POR_FAMILIA));
+  const inicio = 1 + n * POR_FAMILIA;
   const p = n > 0 ? suave(entre(t, inicio, inicio + 0.5)) : 1;
-  const [antes, agora] = [ESTILOS_DO_VIDEO[Math.max(0, n - 1)], ESTILOS_DO_VIDEO[n]];
+  const [antes, agora] = [FAMILIAS_DO_VIDEO[Math.max(0, n - 1)], FAMILIAS_DO_VIDEO[n]];
   ctx.save();
   ctx.globalAlpha = suave(entre(t, 0.3, 1));
-  trocarTransparente(ctx, p, () => ctx.drawImage(imagens[`estilos-fichas-${antes}`], 0, 370), () => ctx.drawImage(imagens[`estilos-fichas-${agora}`], 0, 370));
+  trocarTransparente(ctx, p, () => ctx.drawImage(imagens[`familias-fichas-${antes}`], 0, 370), () => ctx.drawImage(imagens[`familias-fichas-${agora}`], 0, 370));
   ctx.restore();
-  telemovelAEntrar(ctx, suave(entre(t, 0.2, 1.1)), 'estilos', {
+  telemovelAEntrar(ctx, suave(entre(t, 0.2, 1.1)), 'familias', {
     cor: PAPEL,
-    desenhar: (area) => trocar(ctx, p, () => pagina(ctx, area, imagens[`estilo-${antes}`]), () => pagina(ctx, area, imagens[`estilo-${agora}`])),
+    desenhar: (area) => trocar(ctx, p, () => pagina(ctx, area, imagens[`familia-${antes}`]), () => pagina(ctx, area, imagens[`familia-${agora}`])),
   });
-  aparecer(ctx, imagens['estilos-fecho'], 1700, suave(entre(t, 10.4, 11)));
+  aparecer(ctx, imagens['familias-fecho'], 1700, suave(entre(t, 10.4, 11)));
 }
 
-const ESTILOS = {
+const FAMILIAS = {
   duracao: 12,
-  imagens: ['estilos-titulo', 'estilos-fecho', 'moldura-estilos', 'barra-estilos', ...ESTILOS_DO_VIDEO.map((estilo) => `estilos-fichas-${estilo}`)],
-  capturas: ESTILOS_DO_VIDEO.map((estilo) => `estilo-${estilo}`),
-  desenhar: estilos,
+  imagens: ['familias-titulo', 'familias-fecho', 'moldura-familias', 'barra-familias', ...FAMILIAS_DO_VIDEO.map((familia) => `familias-fichas-${familia}`)],
+  capturas: FAMILIAS_DO_VIDEO.map((familia) => `familia-${familia}`),
+  desenhar: familias,
 };
 
 // ---------- Story 28: escreve o teu nome e vê o teu site (14 segundos) ----------
@@ -359,7 +359,7 @@ const NOME = 'Joana Silva';
 const ESCREVER = { inicio: 1, porLetra: 0.14 };
 const ESCRITO = ESCREVER.inicio + NOME.length * ESCREVER.porLetra;
 // Quando o site muda (o site da página espera um quarto de segundo depois da última letra): [instante, captura, o nome
-// brilha]. Como na página, só brilha o que muda pouco: o nome, e não o estilo.
+// brilha]. Como na página, só brilha o que muda pouco: o nome, e não a família.
 const SITES_DO_NOME = [
   [0, 0, false],
   [ESCREVER.inicio + 5 * ESCREVER.porLetra + 0.25, 1, true],
@@ -427,7 +427,7 @@ const ESCREVER_O_NOME = {
 
 // ---------- Gravar ----------
 
-const VIDEO = { reel: REEL, vagas: VAGAS, exemplo: EXEMPLO, estilos: ESTILOS, nome: ESCREVER_O_NOME }[PLANO.nome];
+const VIDEO = { reel: REEL, vagas: VAGAS, exemplo: EXEMPLO, familias: FAMILIAS, nome: ESCREVER_O_NOME }[PLANO.nome];
 const tela = document.getElementById('tela');
 const contexto = tela.getContext('2d');
 let preparado;

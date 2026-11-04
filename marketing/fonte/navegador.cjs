@@ -80,6 +80,12 @@ async function abrirNavegador({ porta = 9351 } = {}) {
         Promise.all(imagens.map((imagem) => imagem.complete ? null : new Promise((r) => { imagem.onload = imagem.onerror = r; }))),
         new Promise((r) => setTimeout(r, 4000)),
       ]);
+      // E descodificadas: fora do ecrã, o browser podia pintá-las ainda vazias na captura (com escala 3, a equipa da
+      // clínica saía em círculos de cor lisa)
+      await Promise.race([
+        Promise.all(imagens.map((imagem) => imagem.decode().catch(() => null))),
+        new Promise((r) => setTimeout(r, 4000)),
+      ]);
       return true;
     })()`);
     await esperar(250);

@@ -144,9 +144,9 @@ Datas que mandam:
     - **feito a 3/11:** `migrarIdentidades()` ao abrir a base de dados (com a tradução acima; um site que ainda não passou por ela desenha-se com a mesma tradução, `clienteComIdentidade` em `lib/modelo.js`), o `/exemplo` na Editorial e o desenho antigo apagado (`ESTILOS`, `CORES`, `LETRAS`, `modelos/site/*.html`, `estilos.css`, os campos `estilo`, `cor` e `letra`). A secção "Experimenta" (ponto 11) já escolhe a família e a cor. Ficam `modelos/site/site.js` e `profissoes.json`;
     - pelo caminho: a placa do logótipo branco voltou (os cabeçalhos são claros), a faixa "Este é um site de exemplo" voltou ao `/exemplo` e as fotografias decorativas voltaram a ter `alt=""`.
 13. **O marketing:**
-    - **feito a 3/11:** `marketing/fonte/capturas.cjs` guia o `/comecar` pelo nome do passo, e fotografa também o gosto e as propostas (os estados 12 e 13). Ainda não correu com os passos novos;
-    - refazer os posts 1, 3 e 6 e a story 28;
-    - tirar "quatro estilos, oito cores" de `pecas.cjs`, `posts.md` e `stories.md`.
+    - **feito a 3/11:** `marketing/fonte/capturas.cjs` guia o `/comecar` pelo nome do passo, e fotografa também o gosto e as propostas (os estados 12 e 13);
+    - **feito a 4/11:** todas as peças refeitas com o desenho novo (a Inês na identidade do exemplo, a clínica em Mosaico); a story 26 passou a "Quatro desenhos, a tua cor" (`26-quatro-desenhos.mp4`, as quatro famílias no mesmo site), a 28 muda o desenho e a cor, como a secção "Experimenta"; "quatro estilos, oito cores" e "o estilo" saíram de `pecas.cjs`, `posts.md` e `stories.md`. As capturas pedem "reduzir movimento", para as aberturas animadas saírem já no sítio;
+    - pelo caminho: nos sites publicados, as fotografias dentro de `<picture>` (com o WebP) não ganhavam o tamanho do círculo ou do quadro (a equipa da Mosaico ficava vazia): o `<picture>` passou a `display: contents` (`base.css`).
 
 **Se o tempo apertar, passa para depois do lançamento, em maio, por esta ordem:**
 1. a troca de proposta na app (fica só no painel);

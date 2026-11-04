@@ -38,7 +38,7 @@ Abre http://localhost:3000.
 
 - Cada site mostra "Aceito novos pacientes", "Poucas vagas" ou "Sem vagas de momento".
 - Sem vagas, o botão principal passa a "Lista de espera" (WhatsApp). Se o psicólogo estiver na rede, aparece também "Colegas com vagas".
-- A página da rede é calculada a cada visita. Mostra colegas publicados, na rede, com vagas, da mesma cidade ou com consultas online, ordenados pelas áreas e pelo público em comum.
+- A página da rede é calculada a cada visita. Mostra colegas publicados, na rede, com vagas, da mesma cidade ou com consultas online, ordenados pelas áreas e pelo público em comum. Cada colega aparece com a fotografia (ou o monograma do site dele), as áreas que partilha com quem está cheio ("Também trabalha com") e o próximo horário livre (`componentes/CartaoColega.js`, o mesmo cartão dos diretórios). Em cima, o caminho de volta ao site de onde o paciente veio e a lista de espera; sem colegas com vagas, a lista de espera e o diretório.
 - Quando o psicólogo muda as vagas na app, o site dele é publicado de novo, sozinho.
 - No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior e termina as sessões abertas com ele.
 - Com o envio de emails ligado (`EMAIL_SMTP_HOST` e `EMAIL_REMETENTE` no `.env.local`, ver `producao/LEIA-ME.md`, passo 9), o ecrã de entrada da app tem "Não tens o link?": o psicólogo escreve o email que deu e recebe um link que vale 30 minutos. Esse link não desativa o do painel nem termina sessões. A resposta é sempre a mesma, exista ou não o email, e há limites: 5 pedidos por quarto de hora em cada IP e 3 emails por hora para o mesmo endereço.

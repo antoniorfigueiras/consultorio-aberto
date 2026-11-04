@@ -4,12 +4,13 @@ import CartaoColega from '@/componentes/CartaoColega';
 import { obterClientePorSlug } from '@/lib/bd';
 import { linkWhatsapp } from '@/lib/modelo';
 import { palavrasDoDiretorio } from '@/lib/diretorio';
-import { colegasComVagas } from '@/lib/rede';
+import { colegasComVagas, urlDoSite } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Colegas com vagas · Consultório Aberto', robots: { index: false } };
 
-// Página para onde o site de um profissional sem vagas envia os pacientes. É calculada a cada visita.
+// Página para onde o site de um profissional sem vagas envia os pacientes. É calculada a cada visita. Diz de onde o
+// paciente veio (com o caminho de volta e a lista de espera), e cada colega mostra porque aparece: as áreas em comum.
 export default async function ColegasComVagas({ params }) {
   const { slug } = await params;
   const origem = obterClientePorSlug(slug);
@@ -19,44 +20,62 @@ export default async function ColegasComVagas({ params }) {
 
   const colegas = colegasComVagas(origem);
   const nome = origem.dados.nome;
-  const primeiroNome = nome.split(/\s+/)[0];
+  const cidade = origem.dados.cidade;
+  const onde = cidade ? `em ${cidade} ou online` : 'online';
   // O diretório da profissão de quem enviou o paciente
   const diretorio = palavrasDoDiretorio(origem.dados.profissao);
   const contacto = origem.dados.whatsapp || origem.dados.telefone;
+  const listaDeEspera = linkWhatsapp(contacto, 'Olá, gostava de ficar na sua lista de espera.');
 
   return (
     <>
       <Cabecalho />
-      <main className="contentor contentor--estreito">
-        <h1 className="titulo-pagina">Colegas com vagas</h1>
-        <p className="intro">
-          {nome} não tem vagas de momento. Estes colegas da rede Consultório Aberto têm
-          {origem.dados.cidade ? `, em ${origem.dados.cidade} ou online` : ''}.
-        </p>
+      <main className="contentor rede">
+        <a className="voltar" href={origem.estado === 'exemplo' ? '/exemplo' : urlDoSite(origem)}>
+          ← Voltar ao site de {nome}
+        </a>
+        <header className="rede__topo">
+          <h1 className="titulo-pagina">Colegas com vagas</h1>
+          <p className="intro">
+            {nome} não tem vagas de momento.
+            {colegas.length > 0 && ` Estes ${diretorio.varios} da mesma rede têm, ${onde}. Primeiro, os que trabalham as mesmas áreas.`}
+          </p>
+          {colegas.length > 0 && (
+            <p className="rede__esperar">
+              Prefere esperar? <a href={listaDeEspera}>Pedir para ficar na lista de espera de {nome}</a>
+            </p>
+          )}
+        </header>
 
         {colegas.length ? (
-          <ul className="colegas">
-            {colegas.map(({ cliente }) => (
-              <CartaoColega key={cliente.id} cliente={cliente} de="rede" />
+          <ul className="colegas colegas--rede">
+            {colegas.map(({ cliente, comum }) => (
+              <CartaoColega key={cliente.id} cliente={cliente} de="rede" comum={comum} />
             ))}
           </ul>
         ) : (
-          <p className="grupo">Neste momento não há colegas com vagas para mostrar.</p>
+          <section className="rede__vazia" aria-labelledby="t-vazia">
+            <h2 id="t-vazia">Neste momento, nenhum colega da rede tem vagas {onde}.</h2>
+            <p>Pode pedir para ficar na lista de espera de {nome}: recebe uma mensagem quando abrir uma vaga.</p>
+            <div className="acoes">
+              <a className="botao botao--tinta" href={listaDeEspera}>
+                Lista de espera
+              </a>
+              <a className="botao botao--contorno" href={diretorio.caminho}>
+                Ver todos os {diretorio.varios}
+              </a>
+            </div>
+          </section>
         )}
 
-        <section className="grupo" aria-labelledby="t-esperar">
-          <h2 id="t-esperar">Prefere esperar por {primeiroNome}?</h2>
-          <p className="campo__ajuda">Pode pedir para ficar na lista de espera. Recebe uma mensagem quando abrir uma vaga.</p>
-          <div className="acoes">
-            <a className="botao botao--contorno" href={linkWhatsapp(contacto, 'Olá, gostava de ficar na sua lista de espera.')}>
-              Lista de espera
-            </a>
-          </div>
-        </section>
-
         <p className="nota-rede">
-          A rede Consultório Aberto junta profissionais que se recomendam uns aos outros quando não têm vagas. Ninguém paga nem recebe por isso.{' '}
-          <a href={diretorio.caminho}>Ver todos os {diretorio.varios}</a>.
+          A rede Consultório Aberto junta profissionais que se recomendam uns aos outros quando não têm vagas. Ninguém paga nem recebe por isso.
+          {colegas.length > 0 && (
+            <>
+              {' '}
+              <a href={diretorio.caminho}>Ver todos os {diretorio.varios}</a>.
+            </>
+          )}
         </p>
       </main>
     </>

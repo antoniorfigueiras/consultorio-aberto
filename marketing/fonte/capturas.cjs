@@ -3,6 +3,7 @@
 // e dois colegas, e fotografa o site, a app, o assistente (/comecar), os papéis, o diretório e a calculadora.
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const a = require('../../app/testes/ajudas.cjs');
 const { abrirNavegador, esperar } = require('./navegador.cjs');
 
@@ -43,9 +44,13 @@ const ESTADOS_DO_ASSISTENTE = [
 const RESTO_DA_EXPERIENCIA = {
   tipo: 'individual', titulo: 'Psicologia clínica', cedula: '00000', onde: 'ambos', cidade: 'Braga', paraQuem: ['Adultos'],
   areas: ['Ansiedade', 'Stress e burnout', 'Autoestima'], duracao: '50', preco: '55', telefone: '+351 900 000 000', mesmoWhatsapp: true,
-  email: 'ola@example.com', vagas: 'sim', rede: 'sim', letra: 'classica',
+  email: 'ola@example.com', vagas: 'sim', rede: 'sim',
   sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
 };
+
+// As quatro famílias da story 26, pela ordem do vídeo (videos.js e pecas.cjs), cada uma com uma cor da secção
+// "Experimenta" (app/src/lib/experimenta.js)
+const FAMILIAS_DA_STORY = [['editorial', '#B0503A'], ['atelier', '#2F6B57'], ['mosaico', '#2C6E9E'], ['essencial', '#B2456E']];
 
 // O cliente pelo nome, sem contar com o site de exemplo (que também se chama Inês Exemplo)
 const clientePorNome = (base, nome) => {
@@ -103,10 +108,11 @@ async function prepararDados(app) {
     { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', ers: 'E000001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
     { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', ers: 'E000002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
   ];
-  // E uma clínica, com equipa, no estilo "Fotografia"
+  // E uma clínica, com equipa, em Mosaico, com o petróleo e as fotografias do consultório na abertura
   pedidos.push({
     tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', ers: 'E000003', entidade: 'Mente Serena, Lda.', email: 'ola@example.com',
-    paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Luto', 'Relações'], vagas: 'sim', estilo: 'fotografia', cor: 'petroleo', letra: 'suave',
+    paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Luto', 'Relações'], vagas: 'sim',
+    identidade: { familia: 'mosaico', semente: 'mente-serena', matiz: 195, croma: 0.078, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'sala' } },
     equipa: [
       { nome: 'Ana Exemplo', titulo: 'Psicóloga clínica', cedula: '00003' },
       { nome: 'Bruno Exemplo', titulo: 'Psicólogo clínico', cedula: '00004' },
@@ -126,8 +132,9 @@ async function prepararDados(app) {
     for (const campo of ['frase', 'apresentacao', 'consultasOnde', 'linguas', 'horario', 'duracao', 'preco', 'desmarcacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto']) {
       textos[campo] = EXEMPLO[campo];
     }
-    // Como no site de exemplo: o estilo "Fotografia", com as fotografias do consultório (as de modelos/exemplo)
-    await guardarNoPainel(admin, base, 'Inês Exemplo', { ...textos, estilo: EXEMPLO.estilo });
+    // Como no site de exemplo: a mesma identidade (a Editorial, com o retrato), com as fotografias do consultório (as de
+    // modelos/exemplo)
+    await guardarNoPainel(admin, base, 'Inês Exemplo', { ...textos, identidade: EXEMPLO.identidade });
     for (const nome of ['Inês Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) await juntarFotografiasDoExemplo(admin, clientePorNome(base, nome).id);
     // Os retratos, de modelos do Pexels: o da Inês (o do site de exemplo) e os da equipa da clínica
     await enviarImagem(admin, `/api/clientes/${clientePorNome(base, 'Inês Exemplo').id}/fotografia`, { fotografia: path.join(a.APP, 'modelos/exemplo', EXEMPLO.fotografia) });
@@ -186,6 +193,9 @@ async function capturarProduto(pasta) {
   try {
     const { slug, cliente, admin, clinica, marta } = await prepararDados(app);
     navegador = await abrirNavegador();
+    // As famílias animam a abertura (a fotografia a descobrir-se, o título a subir): com "reduzir movimento", as capturas
+    // saem já com tudo no sítio, e não a meio da animação
+    await navegador.pedir('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await navegador.pedir('Network.enable');
     const [nomeCookie, valorCookie] = cliente.split('=');
     await navegador.pedir('Network.setCookie', { name: nomeCookie, value: valorCookie, domain: '127.0.0.1', path: '/' });
@@ -234,28 +244,38 @@ async function capturarProduto(pasta) {
     await navegador.abrir(`${a.BASE}/${clinica}/`, COMPUTADOR);
     guardar('clinica-computador', await navegador.capturar());
 
-    // Os quatro estilos, no mesmo site (o da Marta), cada um com a sua cor e a sua letra
-    const baseDosEstilos = a.abrirBaseDeDados(app);
+    // O tom e o croma (OKLCH) de uma cor, como a secção "Experimenta" os manda (app/src/lib/experimenta.js)
+    const { hexParaRgb, rgbParaOklch } = await import(pathToFileURL(path.join(a.APP, 'src/lib/sites/identidade/cor.js')).href);
+    const comCor = (familia, hex, semente, inicio) => {
+      const [, croma, matiz] = rgbParaOklch(hexParaRgb(hex));
+      return { familia, semente, matiz: Math.round(matiz), croma: Math.round(croma * 1000) / 1000, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio } };
+    };
+
+    // As quatro famílias, no mesmo site (o da Marta), cada uma com a sua cor, guardadas como no painel ("O aspeto do site",
+    // que publica o site)
+    const baseDasFamilias = a.abrirBaseDeDados(app);
     try {
-      for (const [estilo, cor, letra] of [['claro', 'violeta', 'classica'], ['fotografia', 'pinho', 'classica'], ['minimal', 'azul', 'moderna'], ['escuro', 'terracota', 'suave']]) {
-        await guardarNoPainel(admin, baseDosEstilos, 'Marta Exemplo', { estilo, cor, letra });
-        await a.publicar(admin, clientePorNome(baseDosEstilos, 'Marta Exemplo').id);
+      const idDaMarta = clientePorNome(baseDasFamilias, 'Marta Exemplo').id;
+      for (const [familia, hex] of FAMILIAS_DA_STORY) {
+        const resposta = await a.obter(`/api/clientes/${idDaMarta}/aspeto`, { method: 'PUT', ...a.json({ identidade: comCor(familia, hex, 'marta-exemplo', 'retrato') }, admin) });
+        if (!resposta.ok) throw new Error(`O aspeto da Marta em ${familia} não se guardou (${resposta.status}).`);
         await navegador.abrir(`${a.BASE}/${marta}/`, TELEMOVEL);
-        guardar(`estilo-${estilo}`, await navegador.capturar());
+        guardar(`familia-${familia}`, await navegador.capturar());
       }
     } finally {
-      baseDosEstilos.fechar();
+      baseDasFamilias.fechar();
     }
 
     // A secção "Experimenta" da página principal (story 28): o site que a pré-visualização devolve enquanto se escreve o
-    // nome e se muda o estilo, à largura de um telemóvel. O resto das respostas é o da secção (RESTO, em
+    // nome e se mudam a família e a cor, à largura de um telemóvel. O resto das respostas é o da secção (RESTO, em
     // app/modelos/principal/experimenta.js). A posição do nome serve para o vídeo o fazer brilhar, como na página.
+    const daExperiencia = (familia, hex) => comCor(familia, hex, 'experimenta', 'sala');
     for (const [n, mudancas] of [
-      { nome: 'Inês Exemplo', estilo: 'fotografia', cor: 'violeta' },
-      { nome: 'Joana', estilo: 'fotografia', cor: 'violeta' },
-      { nome: 'Joana Silva', estilo: 'fotografia', cor: 'violeta' },
-      { nome: 'Joana Silva', estilo: 'escuro', cor: 'terracota' },
-      { nome: 'Joana Silva', estilo: 'claro', cor: 'pinho' },
+      { nome: 'Inês Exemplo', identidade: daExperiencia('editorial', '#B0503A') },
+      { nome: 'Joana', identidade: daExperiencia('editorial', '#B0503A') },
+      { nome: 'Joana Silva', identidade: daExperiencia('editorial', '#B0503A') },
+      { nome: 'Joana Silva', identidade: daExperiencia('atelier', '#2F6B57') },
+      { nome: 'Joana Silva', identidade: daExperiencia('mosaico', '#2C6E9E') },
     ].entries()) {
       const resposta = await fetch(`${a.BASE}/api/pre-visualizar-pedido`, {
         method: 'POST',
@@ -304,7 +324,10 @@ async function capturarProduto(pasta) {
     posicoes.contactos = await posicaoDe(navegador, '#contactos');
     guardar('site-lista-de-espera', await navegador.capturar({ y: posicoes.contactos.y, largura: 390, altura: 844 }));
     await paginaInteira('site-sem-vagas-inteiro', `/${slug}/`, 99999);
+    // A página dos colegas, já a deslizar até eles: os cartões (a cara, as vagas, as áreas em comum) é que se querem ver
     await navegador.abrir(`${a.BASE}/rede/${slug}`, TELEMOVEL);
+    await navegador.avaliar(`(() => { window.scrollTo(0, document.querySelector('.colegas').getBoundingClientRect().top + scrollY - 24); return true; })()`);
+    await esperar(300);
     guardar('rede', await navegador.capturar());
     await navegador.abrir(`${a.BASE}/psicologos/braga`, TELEMOVEL);
     guardar('diretorio', await navegador.capturar());

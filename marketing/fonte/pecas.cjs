@@ -600,7 +600,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'O site, pronto em *48 horas*.',
-          texto: 'Com o estilo e a cor que escolheres, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
+          texto: 'Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
           visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
         }),
       (n, t) =>
@@ -876,8 +876,8 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t, fundo: 'linho',
-          titulo: 'O *estilo* da clínica.',
-          texto: 'O logótipo, as fotografias do espaço, quatro estilos e oito cores. E a app, para mudarem tudo.',
+          titulo: 'O *aspeto* da clínica.',
+          texto: 'O logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo.',
           visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
         }),
       (n, t) =>
@@ -1294,7 +1294,7 @@ const STORIES = [
       visual: telemovelNaStory('comecar-10-site', { y: 880, altura: 640, largura: 480, alturaCss: 872 }),
     }),
   },
-  // A story 26 (os quatro estilos) e a 28 (escreve o teu nome) são vídeos: videos.js
+  // A story 26 (os quatro desenhos) e a 28 (escreve o teu nome) são vídeos: videos.js
   {
     ficheiro: '27-tens-uma-clinica',
     html: story({
@@ -1449,12 +1449,13 @@ const TELEMOVEIS = {
   site: { largura: 600, alturaCss: 844, x: 240, y: 430 },
   vagas: { largura: 480, alturaCss: 844, x: 300, y: 515 },
   exemplo: { largura: 520, alturaCss: 844, x: 280, y: 480 },
-  estilos: { largura: 540, alturaCss: 844, x: 270, y: 520 },
+  familias: { largura: 540, alturaCss: 844, x: 270, y: 520 },
   nome: { largura: 500, alturaCss: 844, x: 290, y: 640 },
 };
 
-// Os estilos do site, pela ordem da story 26, e o nome que se escreve na story 28
-const ESTILOS_DO_VIDEO = [['claro', 'Claro'], ['fotografia', 'Fotografia'], ['minimal', 'Minimalista'], ['escuro', 'Escuro']];
+// As famílias do site, pela ordem da story 26 (a de FAMILIAS_DA_STORY, em capturas.cjs), e o nome que se escreve na
+// story 28
+const FAMILIAS_DO_VIDEO = [['editorial', 'Editorial'], ['atelier', 'Atelier'], ['mosaico', 'Mosaico'], ['essencial', 'Essencial']];
 const NOME_DO_VIDEO = 'Joana Silva';
 
 // O campo do nome da story 28, com o que já se escreveu e o cursor
@@ -1489,13 +1490,13 @@ function camadasDosVideos() {
     // Story 5: o site de exemplo, a deslizar
     'exemplo-titulo': { largura: 1080, altura: 300, transparente: true, html: textoDoVideo('É assim que fica um site do *Consultório Aberto*.', { tamanho: 86 }) },
     'exemplo-fecho': botaoDoVideo('Vê o site inteiro: ligação na bio'),
-    // Story 26: os quatro estilos, no mesmo site
-    'estilos-titulo': { largura: 1080, altura: 250, transparente: true, html: textoDoVideo('Quatro *estilos*, oito cores.', { tamanho: 100 }) },
-    'estilos-fecho': botaoDoVideo('Escolhe o teu: ligação na bio'),
+    // Story 26: os quatro desenhos (as famílias), no mesmo site
+    'familias-titulo': { largura: 1080, altura: 250, transparente: true, html: textoDoVideo('Quatro *desenhos*, a tua cor.', { tamanho: 100 }) },
+    'familias-fecho': botaoDoVideo('Escolhe o teu: ligação na bio'),
     // Story 28: escreve o teu nome e vê o teu site
     'nome-titulo-1': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Escreve o teu *nome*…', { tamanho: 100 }) },
     'nome-titulo-2': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('…e vê o *teu* site.', { tamanho: 100 }) },
-    'nome-titulo-3': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Muda o *estilo* e a cor.', { tamanho: 100 }) },
+    'nome-titulo-3': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Muda o *desenho* e a cor.', { tamanho: 100 }) },
     'nome-campo-sem-cursor': { largura: 1080, altura: 230, transparente: true, html: campoDoNome(NOME_DO_VIDEO, false) },
     'nome-fecho': {
       ...STORY,
@@ -1506,13 +1507,13 @@ function camadasDosVideos() {
   for (let letras = 0; letras <= NOME_DO_VIDEO.length; letras++) {
     camadas[`nome-campo-${letras}`] = { largura: 1080, altura: 230, transparente: true, html: campoDoNome(NOME_DO_VIDEO.slice(0, letras)) };
   }
-  // As fichas dos estilos, com a do estilo à vista escolhida
-  for (const [estilo] of ESTILOS_DO_VIDEO) {
-    camadas[`estilos-fichas-${estilo}`] = {
+  // As fichas das famílias, com a da família à vista escolhida
+  for (const [familia] of FAMILIAS_DO_VIDEO) {
+    camadas[`familias-fichas-${familia}`] = {
       largura: 1080,
       altura: 130,
       transparente: true,
-      html: `<div class="peca peca--transparente video-fichas">${ESTILOS_DO_VIDEO.map(([valor, nome]) => `<span class="video-ficha${valor === estilo ? ' video-ficha--ativa' : ''}">${escapar(nome)}</span>`).join('')}</div>`,
+      html: `<div class="peca peca--transparente video-fichas">${FAMILIAS_DO_VIDEO.map(([valor, nome]) => `<span class="video-ficha${valor === familia ? ' video-ficha--ativa' : ''}">${escapar(nome)}</span>`).join('')}</div>`,
     };
   }
   // Para cada telemóvel: a moldura (com o ecrã transparente) e a barra de estado (sem fundo, que o vídeo pinta)

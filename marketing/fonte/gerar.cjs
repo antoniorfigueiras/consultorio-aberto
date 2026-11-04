@@ -22,7 +22,7 @@ const VIDEOS = [
   { nome: 'reel', destino: 'posts/3-um-site-em-3-minutos/video.mp4', telemoveis: ['assistente', 'site'], previas: [0.5, 3.5, 9, 15.5, 21, 23.5, 27] },
   { nome: 'vagas', destino: 'stories/4-vagas-num-toque.mp4', telemoveis: ['vagas'], previas: [0.5, 1.62, 2.8, 4.6, 6.3, 9] },
   { nome: 'exemplo', destino: 'stories/5-site-de-exemplo.mp4', telemoveis: ['exemplo'], previas: [0.5, 1.5, 3.4, 6, 9.5] },
-  { nome: 'estilos', destino: 'stories/26-quatro-estilos.mp4', telemoveis: ['estilos'], previas: [0.5, 2, 3.6, 6, 8.5, 11.5] },
+  { nome: 'familias', destino: 'stories/26-quatro-desenhos.mp4', telemoveis: ['familias'], previas: [0.5, 2, 3.6, 6, 8.5, 11.5] },
   { nome: 'nome', destino: 'stories/28-escreve-o-teu-nome.mp4', telemoveis: ['nome'], previas: [0.6, 1.7, 2.2, 3, 4, 6.2, 8.4, 12] },
 ];
 

@@ -962,8 +962,7 @@
     animation: editorial-subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .capa__retrato picture,
-  .capa__retrato > img,
+  .capa__retrato img,
   .capa__sala {
     animation: editorial-descobrir 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
   }

@@ -1,7 +1,9 @@
 import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
-import { nomesDaEquipa, profissoes } from '@/lib/modelo';
+import { nomeWebp } from '@/lib/fotografias';
+import { clienteComIdentidade, nomesDaEquipa, profissoes } from '@/lib/modelo';
 import { daProfissao } from '@/lib/profissao';
 import { ligacaoComOrigem, urlDoSite } from '@/lib/rede';
+import { identidadeDoSite } from '@/lib/sites/identidade/index.js';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
 
@@ -13,9 +15,22 @@ const ondeAtende = (dados) => {
 
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 
+// A cara do cartão: a fotografia do site (a versão WebP pequena, pública depois de publicado) ou, sem ela, o monograma
+// do site, nas cores dele (o mesmo do favicon)
+function Rosto({ cliente }) {
+  const { dados } = cliente;
+  if (dados.fotografia) {
+    return <img className="colega__rosto" src={`/api/fotografias/${nomeWebp(dados.fotografia, 480)}`} alt="" width="72" height="72" loading="lazy" decoding="async" />;
+  }
+  const monograma = identidadeDoSite(clienteComIdentidade(cliente).dados)?.favicon;
+  if (!monograma) return null;
+  return <img className="colega__rosto colega__rosto--monograma" src={`data:image/svg+xml,${encodeURIComponent(monograma)}`} alt="" width="72" height="72" />;
+}
+
 // Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e nos diretórios (/psicologos, /nutricionistas, ...).
-// de: de que lista vem a visita (rede ou diretorio), para as estatísticas do site dele.
-export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
+// de: de que lista vem a visita (rede ou diretorio), para as estatísticas do site dele. comum: na rede, as áreas que
+// partilha com quem está cheio (lib/rede.js), em destaque no lugar das áreas.
+export default function CartaoColega({ cliente, de, Titulo = 'h2', comum = [] }) {
   const { dados } = cliente;
   const vagas = VAGAS[dados.vagas] ? dados.vagas : 'sim';
   const consulta = [dados.duracao && `${daProfissao(dados.profissao).sessoes} de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
@@ -37,25 +52,34 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2' }) {
 
   return (
     <li className="colega">
-      <div className="colega__topo">
-        <Titulo>{dados.nome}</Titulo>
-        <span className={`estado-vagas estado-vagas--${vagas}`}>{VAGAS[vagas]}</span>
+      <div className="colega__cabeca">
+        <Rosto cliente={cliente} />
+        <div className="colega__quem">
+          <Titulo>{dados.nome}</Titulo>
+          <p className="colega__titulo">
+            {dados.titulo} · {ondeAtende(dados)}
+          </p>
+          <span className={`estado-vagas estado-vagas--${vagas}`}>{VAGAS[vagas]}</span>
+        </div>
       </div>
-      <p className="colega__titulo">
-        {dados.titulo} · {ondeAtende(dados)}
-      </p>
-      {consulta && <p className="colega__titulo">{consulta}</p>}
-      {linguas.length > 0 && <p className="colega__titulo">Também em {new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(linguas)}</p>}
-      {dados.areas?.length > 0 && <p className="colega__areas">{dados.areas.slice(0, 4).join(' · ')}</p>}
-      <p className="colega__cedula">{identificacao}</p>
+      {comum.length > 0 ? (
+        <p className="colega__comum">
+          <span>Também trabalha com</span> {comum.join(' · ')}
+        </p>
+      ) : (
+        dados.areas?.length > 0 && <p className="colega__areas">{dados.areas.slice(0, 4).join(' · ')}</p>
+      )}
       {proximo && (
         <p className="colega__horario">
           Próximo horário livre: {diaPorExtenso(proximo.dia)}, às {proximo.hora}
         </p>
       )}
-      <a className="botao botao--tinta botao--pequeno" href={ligacaoComOrigem(urlDoSite(cliente), de)}>
+      {consulta && <p className="colega__titulo">{consulta}</p>}
+      {linguas.length > 0 && <p className="colega__titulo">Também em {new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(linguas)}</p>}
+      <a className="botao botao--tinta botao--pequeno colega__ver" href={ligacaoComOrigem(urlDoSite(cliente), de)}>
         Ver o site
       </a>
+      <p className="colega__cedula">{identificacao}</p>
     </li>
   );
 }

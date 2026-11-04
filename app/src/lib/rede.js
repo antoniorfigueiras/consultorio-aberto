@@ -34,6 +34,8 @@ const comVagas = (cliente) => ['sim', 'poucas'].includes(cliente.dados.vagas ?? 
  * Colegas da rede com vagas que podem receber os pacientes de quem está cheio.
  * Só entram sites publicados, da mesma profissão, que aceitaram a rede, com vagas,
  * e que estão na mesma cidade ou dão consultas online. Ficam primeiro os mais parecidos.
+ * Cada um: { cliente, pontos, mesmaCidade, comum }, com comum as áreas que partilha com quem está cheio (a página da
+ * rede mostra-as, para o paciente ver porque é que o colega aparece).
  */
 export function colegasComVagas(origem, maximo = 6) {
   const base = origem.dados;
@@ -57,9 +59,10 @@ export function colegasComVagas(origem, maximo = 6) {
       let pontos = mesmaCidade ? 3 : 0;
       if (online && base.online !== 'nao') pontos += 1;
       pontos += (dados.paraQuem ?? []).filter((grupo) => (base.paraQuem ?? []).includes(grupo)).length;
-      pontos += (dados.areas ?? []).filter((area) => (base.areas ?? []).includes(area)).length;
+      const comum = (dados.areas ?? []).filter((area) => (base.areas ?? []).includes(area));
+      pontos += comum.length;
       if ((dados.vagas ?? 'sim') === 'sim') pontos += 1;
-      return { cliente, pontos, mesmaCidade };
+      return { cliente, pontos, mesmaCidade, comum };
     })
     .filter(Boolean)
     .sort((a, b) => b.pontos - a.pontos)

@@ -1312,6 +1312,108 @@ main.seccao {
   font-weight: 600;
 }
 
+/* ---------- Os desenhos: os quatro exemplos, cada um num telemóvel (no telemóvel, a deslizar para o lado) ---------- */
+.seccao .desenhos__titulo {
+  margin-bottom: 28px;
+}
+
+.desenhos__intro {
+  max-width: 40em;
+  margin-bottom: 48px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  color: var(--grafite);
+}
+
+.desenhos {
+  display: grid;
+  grid-auto-columns: min(72%, 260px);
+  grid-auto-flow: column;
+  gap: 20px;
+  margin: 0 -24px;
+  padding: 8px 24px 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 24px;
+  list-style: none;
+}
+
+.desenhos li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 980px) {
+  .desenhos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.desenho {
+  display: grid;
+  gap: 6px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.desenho__ecra {
+  display: block;
+  margin-bottom: 12px;
+  overflow: hidden;
+  aspect-ratio: 390 / 760;
+  border: 8px solid #17201C;
+  border-radius: 36px;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease;
+}
+
+.desenho__ecra img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.desenho:hover .desenho__ecra,
+.desenho:focus-visible .desenho__ecra {
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desenho__ecra {
+    transition: none;
+  }
+}
+
+.desenho__nome {
+  font-family: var(--letra-titulos);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.desenho__palavras {
+  color: var(--grafite);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.desenho__quem {
+  color: var(--grafite);
+  font-size: 15px;
+}
+
+.desenhos__nota {
+  margin-top: 28px;
+  color: var(--grafite);
+  font-size: 15px;
+}
+
 /* ---------- Rede de colegas ---------- */
 .seccao--pinho h2 {
   margin-bottom: 28px;
@@ -1475,34 +1577,88 @@ main.seccao {
   font-weight: 600;
 }
 
+/* O passo 3: os cartões da página da rede (componentes/CartaoColega.js), em pequeno: a cara (aqui, o monograma), o
+   nome, as vagas e as áreas em comum */
 .ui-colegas {
   display: grid;
   gap: 8px;
   margin-top: auto;
 }
 
-.ui-colegas p {
-  display: flex;
-  flex-wrap: wrap;
+.ui-colega {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
+  gap: 10px 12px;
   padding: 12px 14px;
   border-radius: 14px;
   background: var(--areia);
   color: var(--tinta);
 }
 
-.ui-colegas strong {
+.ui-colega__nome {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.ui-colega strong {
   font-family: var(--letra-titulos);
   font-size: 18px;
   font-weight: 400;
+  line-height: 1.1;
 }
 
-.rede__nota {
-  margin-top: 48px;
-  font-size: 15px;
-  color: rgba(250, 247, 242, 0.65);
+.ui-colega__rosto {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--areia);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ui-colega__rosto--pinho {
+  background: var(--tinta);
+}
+
+.ui-colega__rosto--barro {
+  background: #A0522D;
+}
+
+.ui-colega__comum {
+  grid-column: 1 / -1;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--linho);
+  font-size: 13.5px;
+}
+
+/* As perguntas que nos fazem sobre a rede, em quatro respostas curtas */
+.rede__perguntas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 28px 40px;
+  margin: 64px 0 0;
+  padding-top: 40px;
+  border-top: 1px solid rgba(250, 247, 242, 0.14);
+}
+
+.rede__perguntas dt {
+  margin-bottom: 8px;
+  color: var(--luz);
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.rede__perguntas dd {
+  margin: 0;
+  color: rgba(250, 247, 242, 0.8);
+  font-size: 15.5px;
 }
 
 /* ---------- Comparar ---------- */

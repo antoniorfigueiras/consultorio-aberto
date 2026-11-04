@@ -15,7 +15,7 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 | 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 38a e 38b (quiz dos nutricionistas), 36 (a licença), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
 | 6 (5 a 11 de abril) | 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
 | 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
-| 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro estilos), 27 (tens uma clínica?) |
+| 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro desenhos), 27 (tens uma clínica?) |
 
 Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16, 17 e 21) ficam para quando houver um dia livre.
 
@@ -177,10 +177,10 @@ Duas stories seguidas.
 - **Imagem:** `25-ve-o-teu-site-a-nascer.png`: "O teu site, a nascer." (O site a mudar com as respostas.)
 - **Autocolante de ligação:** "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
 
-## 26. Quatro estilos (vídeo, semana do lançamento)
+## 26. Quatro desenhos (vídeo, semana do lançamento)
 
-- **Vídeo:** `26-quatro-estilos.mp4` (12 segundos, sem som): "Quatro estilos, oito cores." O mesmo site a passar pelos quatro estilos (claro, fotografia, minimalista e escuro), cada um com a sua cor, e as fichas dos estilos por cima a mostrar qual é.
-- **Autocolante:** sondagem "Qual preferes?" com "Claro" e "Escuro" ou, depois de abrir, ligação "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
+- **Vídeo:** `26-quatro-desenhos.mp4` (12 segundos, sem som): "Quatro desenhos, a tua cor." O mesmo site a passar pelos quatro desenhos (Editorial, Atelier, Mosaico e Essencial), cada um com a sua cor, e as fichas por cima a mostrar qual é.
+- **Autocolante:** sondagem "Qual preferes?" com "Editorial" e "Mosaico" (os mais diferentes) ou, depois de abrir, ligação "Começar", para `consultorioaberto.pt/comecar?de=instagram-stories`.
 
 ## 27. Tens uma clínica? (semana do lançamento)
 
@@ -189,7 +189,7 @@ Duas stories seguidas.
 
 ## 28. Escreve o teu nome (vídeo, semana 1)
 
-- **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), muda de estilo e de cor, e acaba em "Experimenta com o teu nome".
+- **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), muda de desenho e de cor, e acaba em "Experimenta com o teu nome".
 - **Autocolante de ligação:** "Experimentar", para `consultorioaberto.pt/?de=instagram-stories#experimenta` (a secção "Experimenta aqui" da página principal).
 
 ## 29. Acesso antecipado (semana 1, no dia do post 14)
