@@ -185,7 +185,10 @@ executar(async () => {
     base = abrirBaseDeDados(app);
     let html = await texto('/');
     verificar('depois do lançamento, a página principal deixa a lista', !html.includes('id="lista"') && html.includes('esta semana'));
-    verificar('e os botões voltam ao /comecar, com o diretório', html.includes('href="/comecar">Experimentar grátis</a>') && html.includes('href="/psicologos">Encontrar um psicólogo</a>'));
+    verificar(
+      'e os botões voltam ao /comecar (o diretório, ainda sem ninguém, fica fora do rodapé)',
+      html.includes('href="/comecar">Experimentar grátis</a>') && !html.includes('Encontrar um psicólogo'),
+    );
     verificar('o /comecar abre', (await obter('/comecar')).status === 200);
     verificar('o preço passa ao normal, e as clínicas pedem pelo /comecar', html.includes('<strong>199 €</strong>') && html.includes('<strong>499 €</strong>') && html.includes('href="/comecar?para=clinica"'));
 

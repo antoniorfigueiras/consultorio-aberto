@@ -206,7 +206,11 @@ executar(async () => {
     verificar('a app tem as secções novas', ['Horários livres', 'Aviso no site', 'Os meus textos', 'Visitas por dia'].every((parte) => pagina.includes(parte)));
     verificar('o painel mostra as estatísticas do cliente', (await texto(`/painel/${joana.id}`, admin)).includes('O site nos últimos 30 dias'));
 
-    // ---------- Diretório: línguas e próximo horário ----------
+    // ---------- Diretório: línguas e próximo horário (os filtros só aparecem com 6 ou mais: juntam-se mais quatro) ----------
+    for (const nome of ['Ana Quatro', 'Bia Cinco', 'Carlos Seis', 'Dora Sete']) {
+      verificar(`pedido de ${nome}`, (await fazerPedido({ nome, email: `${nome.split(' ')[0].toLowerCase()}@example.com` })).status === 200);
+      await publicar(admin, base.cliente(nome).id);
+    }
     pagina = await texto('/psicologos');
     verificar('o diretório tem o filtro das línguas', pagina.includes('aria-label="Língua das consultas"') && pagina.includes('lingua=Ingl%C3%AAs'));
     verificar('o cartão mostra as línguas e o próximo horário', pagina.includes('Também em inglês') && pagina.includes('Próximo horário livre:'));

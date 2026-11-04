@@ -1,5 +1,5 @@
 import { listarClientes } from './bd';
-import { profissoesVisiveis } from './modelo';
+import { configPrincipal, profissoesVisiveis } from './modelo';
 import { comMaiuscula, daProfissao } from './profissao';
 
 // Diretórios públicos, um por profissão (/psicologos, /nutricionistas, /fisioterapeutas, /terapeutas-da-fala):
@@ -43,6 +43,17 @@ export function noDiretorio(profissao = 'psicologia') {
         (ORDEM_VAGAS[a.dados.vagas] ?? 0) - (ORDEM_VAGAS[b.dados.vagas] ?? 0) || a.dados.nome.localeCompare(b.dados.nome, 'pt'),
     );
 }
+
+// Um diretório só se mostra ao público (no rodapé da página principal, no sitemap.xml, ao Google e na página da rede)
+// com pelo menos minimoNoDiretorio profissionais publicados (config.json): com um ou dois, parecia abandonado. Antes
+// disso, a página existe para quem lá chegar pelo endereço, mas nada aponta para ela. CONSULTORIO_MINIMO_DIRETORIO
+// sobrepõe-se ao config.json (os testes usam-no).
+export const minimoNoDiretorio = () => Number(process.env.CONSULTORIO_MINIMO_DIRETORIO ?? configPrincipal().minimoNoDiretorio) || 10;
+export const diretorioAberto = (profissao) => noDiretorio(profissao).length >= minimoNoDiretorio();
+
+// Com poucos profissionais numa página, os cartões cabem todos à vista: os filtros de área e de língua só aparecem a
+// partir deste número (abaixo, eram mais fichas do que pessoas, e a página parecia vazia)
+export const FILTROS_A_PARTIR_DE = 6;
 
 export const daCidade = (lista, slug) => lista.filter((cliente) => slugCidade(cliente.dados.cidade) === slug);
 export const online = (lista) => lista.filter((cliente) => cliente.dados.online !== 'nao');

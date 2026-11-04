@@ -1,5 +1,5 @@
 import { listarClientes } from '@/lib/bd';
-import { cidades, diretorios, noDiretorio, online } from '@/lib/diretorio';
+import { cidades, diretorios, minimoNoDiretorio, noDiretorio, online } from '@/lib/diretorio';
 import { listaDeGuias } from '@/lib/guias';
 import { preLancamento } from '@/lib/lancamento';
 import { enderecoDaApp } from '@/lib/rede';
@@ -15,9 +15,9 @@ export default function sitemap() {
   const doDiretorio = preLancamento()
     ? []
     : diretorios().flatMap(({ profissao, caminho }) => {
-        // Um diretório ainda vazio fica de fora (para o Google, é uma página sem conteúdo)
+        // Um diretório com poucos profissionais fica de fora (lib/diretorio.js, diretorioAberto): parecia abandonado
         const diretorio = noDiretorio(profissao);
-        if (!diretorio.length) return [];
+        if (diretorio.length < minimoNoDiretorio()) return [];
         return [
           { url: `${base}${caminho}`, changeFrequency: 'daily', priority: 0.9 },
           ...cidades(diretorio).map((cidade) => ({ url: `${base}${caminho}/${cidade.slug}`, changeFrequency: 'daily', priority: 0.8 })),

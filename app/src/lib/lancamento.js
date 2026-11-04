@@ -7,7 +7,7 @@ import { limparOrigem } from './campanhas';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, diaPorExtenso, somarDias } from './disponibilidade';
 import { enviarEmail } from './email';
-import { diretorios } from './diretorio';
+import { diretorioAberto, diretorios } from './diretorio';
 import { configPrincipal, escapar, preLancamento, profissoes, profissoesVisiveis } from './modelo';
 
 // A lista de lançamento: antes de abrir, a página principal recolhe os emails de quem quer ser avisado.
@@ -424,6 +424,16 @@ function precosDaPaginaPrincipal(antesDeAbrir) {
   };
 }
 
+// A coluna "Para pacientes" do rodapé, depois de abrir: só os diretórios abertos (lib/diretorio.js, diretorioAberto).
+// Sem nenhum aberto, não há coluna: uma página de procura quase vazia parecia abandonada.
+function rodapeParaPacientes() {
+  const abertos = diretorios().filter(({ profissao }) => diretorioAberto(profissao));
+  if (!abertos.length) return '';
+  return `<nav class="rodape__coluna" aria-label="Para pacientes">\n      <p>Para pacientes</p>${abertos
+    .map(({ caminho, um }) => `\n      <a href="${caminho}">Encontrar um ${um}</a>`)
+    .join('')}\n    </nav>`;
+}
+
 export function valoresDaPaginaPrincipal(de, colega = '') {
   if (!preLancamento()) {
     return {
@@ -439,13 +449,11 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       chamadaTexto: 'Grátis para experimentar. Só pagas se aprovares o site.',
       chamadaLigacao: '/comecar',
       chamadaBotao: 'Vê o teu site em 3 minutos',
-      // Um diretório por profissão (lib/diretorio.js)
+      // Um diretório por profissão (lib/diretorio.js): só os abertos (com profissionais suficientes) levam ligação
       diretorioHtml: `diretório da tua profissão (${diretorios()
-        .map(({ caminho, varios }) => `<a href="${caminho}">${varios}</a>`)
+        .map(({ profissao, caminho, varios }) => (diretorioAberto(profissao) ? `<a href="${caminho}">${varios}</a>` : varios))
         .join(', ')})`,
-      rodapePacientesHtml: `<nav class="rodape__coluna" aria-label="Para pacientes">\n      <p>Para pacientes</p>${diretorios()
-        .map(({ caminho, um }) => `\n      <a href="${caminho}">Encontrar um ${um}</a>`)
-        .join('')}\n    </nav>`,
+      rodapePacientesHtml: rodapeParaPacientes(),
       listaLancamentoHtml: '',
     };
   }

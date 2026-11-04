@@ -4,7 +4,8 @@
 const { abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
 executar(async () => {
-  const app = await arrancarApp();
+  // Com um mínimo de 3 para um diretório abrir: os psicólogos (5) chegam, a nutrição (1) não
+  const app = await arrancarApp({ env: { CONSULTORIO_MINIMO_DIRETORIO: '3' } });
   let base;
   try {
     const comuns = { onde: 'ambos', cidade: 'Braga', rede: 'sim', paraQuem: ['Adultos'] };
@@ -71,6 +72,15 @@ executar(async () => {
     const sessaoEva = await entrarComoCliente(admin, eva.id);
     verificar('quem não está na rede não indica ninguém', (await guardar([bruno.id], sessaoEva)).status === 400);
     verificar('e a app não lhe mostra a escolha', !(await texto('/meu/', sessaoEva)).includes('Colegas que indicas'));
+
+    // ---------- Um diretório só se mostra com profissionais suficientes (lib/diretorio.js, diretorioAberto) ----------
+    const sitemap = await texto('/sitemap.xml');
+    verificar('o diretório com profissionais suficientes entra no sitemap.xml, o quase vazio não', sitemap.includes('/psicologos<') && !sitemap.includes('/nutricionistas'));
+    const semIndexar = (pagina) => pagina.includes('<meta name="robots" content="noindex"');
+    verificar('e o quase vazio não se mostra ao Google', semIndexar(await texto('/nutricionistas')) && !semIndexar(await texto('/psicologos')));
+    html = await texto('/');
+    verificar('o rodapé da página principal só leva aos abertos', html.includes('Encontrar um psicólogo') && !html.includes('Encontrar um nutricionista'));
+    verificar('a página da rede só leva ao diretório aberto', (await pagina(`/rede/${ana.slug}`)).includes('Ver todos os psicólogos') && !(await pagina(`/rede/${nuno.slug}`)).includes('Ver todos os nutricionistas'));
   } finally {
     base?.fechar();
     await app.parar();

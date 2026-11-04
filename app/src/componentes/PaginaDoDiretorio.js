@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import Cabecalho from '@/componentes/Cabecalho';
 import Diretorio from '@/componentes/Diretorio';
 import ListaParaOGoogle from '@/componentes/ListaParaOGoogle';
-import { areas, cidades, comArea, comLingua, daCidade, linguas, noDiretorio, online, palavrasDoDiretorio, resumoParaOGoogle } from '@/lib/diretorio';
+import { FILTROS_A_PARTIR_DE, areas, cidades, comArea, comLingua, daCidade, diretorioAberto, linguas, noDiretorio, online, palavrasDoDiretorio, resumoParaOGoogle } from '@/lib/diretorio';
 import { preLancamento } from '@/lib/lancamento';
 import { profissoesVisiveis } from '@/lib/modelo';
 import { enderecoDaApp } from '@/lib/rede';
@@ -23,6 +23,8 @@ export function metadadosDoDiretorio(profissao) {
     title: `Encontrar um ${p.um} · Consultório Aberto`,
     description: `${p.Varios} em Portugal, por cidade e por área. ${resumoParaOGoogle(noDiretorio(profissao), profissao)}As vagas são atualizadas pelos próprios ${p.varios}. Consultas presenciais e online.`,
     alternates: { canonical: `${enderecoDaApp()}${p.caminho}` },
+    // Com poucos profissionais, o diretório ainda não se mostra ao Google (lib/diretorio.js, diretorioAberto)
+    ...(diretorioAberto(profissao) ? {} : { robots: { index: false } }),
   };
 }
 
@@ -39,7 +41,10 @@ export async function PaginaDoDiretorio({ profissao, searchParams }) {
       <main className="contentor contentor--estreito">
         <ListaParaOGoogle nome={`${p.Varios} em Portugal`} profissao={profissao} profissionais={todos} />
         <h1 className="titulo-pagina">Encontrar um {p.um}</h1>
-        <p className="intro">{p.Varios} com as vagas atualizadas por eles. Escolha pela cidade ou pela área, veja o site e marque diretamente.</p>
+        <p className="intro">
+          {p.Varios} com as vagas atualizadas por eles.{todos.length >= FILTROS_A_PARTIR_DE ? ' Escolha pela cidade ou pela área, veja o site' : ' Veja o site'} e marque
+          diretamente.
+        </p>
         <Diretorio
           profissao={profissao}
           profissionais={comLingua(comArea(todos, area), lingua)}
@@ -51,6 +56,7 @@ export async function PaginaDoDiretorio({ profissao, searchParams }) {
           lingua={lingua}
           atual=""
           caminho={p.caminho}
+          total={todos.length}
         />
       </main>
     </>
@@ -78,6 +84,7 @@ export async function metadadosDaCidade(profissao, params) {
     title: `${titulo(p, pagina)} · Consultório Aberto`,
     description: `${titulo(p, pagina)}: ${resumoParaOGoogle(pagina.aqui, profissao)}As vagas são atualizadas pelos próprios ${p.varios}. Escolha pela área, veja o site e marque diretamente.`,
     alternates: { canonical: `${enderecoDaApp()}${p.caminho}/${slug}` },
+    ...(diretorioAberto(profissao) ? {} : { robots: { index: false } }),
   };
 }
 
@@ -98,7 +105,9 @@ export async function PaginaDaCidade({ profissao, params, searchParams }) {
           ← Todos os {p.varios}
         </a>
         <h1 className="titulo-pagina">{titulo(p, pagina)}</h1>
-        <p className="intro">Com as vagas atualizadas por eles. Escolha pela área, veja o site e marque diretamente.</p>
+        <p className="intro">
+          Com as vagas atualizadas por eles.{pagina.aqui.length + pagina.maisOnline.length >= FILTROS_A_PARTIR_DE ? ' Escolha pela área, veja o site' : ' Veja o site'} e marque diretamente.
+        </p>
         <Diretorio
           profissao={profissao}
           profissionais={comLingua(comArea(pagina.aqui, area), lingua)}
@@ -111,6 +120,7 @@ export async function PaginaDaCidade({ profissao, params, searchParams }) {
           lingua={lingua}
           atual={slug}
           caminho={`${p.caminho}/${slug}`}
+          total={pagina.aqui.length + pagina.maisOnline.length}
         />
       </main>
     </>

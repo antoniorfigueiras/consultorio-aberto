@@ -160,8 +160,8 @@ executar(async () => {
       html.includes('<h1 class="titulo-pagina">Encontrar um fisioterapeuta</h1>') && html.includes('Rita Fisio') && html.includes('Sessões de 50 minutos') && html.includes('"@type":"Physiotherapy"') && !html.includes('Clínica Equilíbrio'),
     );
     verificar(
-      'com as cidades dentro do diretório dela',
-      html.includes('href="/fisioterapeutas/braga"') && (await texto('/fisioterapeutas/braga')).includes('<h1 class="titulo-pagina">Fisioterapeutas em Braga</h1>') && (await obter('/psicologos/braga')).status === 200,
+      'com a página da cidade dela (e, com uma só cidade, sem a fila de onde nem filtros, que eram mais do que pessoas)',
+      !html.includes('aria-label="Onde"') && !html.includes('aria-label="Área"') && (await texto('/fisioterapeutas/braga')).includes('<h1 class="titulo-pagina">Fisioterapeutas em Braga</h1>') && (await obter('/psicologos/braga')).status === 200,
     );
     html = await texto('/psicologos');
     verificar(
@@ -186,8 +186,9 @@ executar(async () => {
         html.includes('Para que profissões é?') && !html.includes('só para psicólogos'),
     );
     verificar(
-      'e o rodapé leva aos quatro diretórios',
-      ['href="/psicologos">Encontrar um psicólogo', 'href="/nutricionistas">Encontrar um nutricionista', 'href="/fisioterapeutas">Encontrar um fisioterapeuta', 'href="/terapeutas-da-fala">Encontrar um terapeuta da fala'].every((ligacao) => html.includes(ligacao)),
+      'e o rodapé leva aos diretórios com profissionais (o da nutrição, ainda vazio, não)',
+      ['href="/psicologos">Encontrar um psicólogo', 'href="/fisioterapeutas">Encontrar um fisioterapeuta', 'href="/terapeutas-da-fala">Encontrar um terapeuta da fala'].every((ligacao) => html.includes(ligacao)) &&
+        !html.includes('Encontrar um nutricionista'),
     );
     html = await texto('/guias/quanto-cobrar-por-consulta-de-psicologia');
     verificar('o guia de quanto cobrar serve às quatro', html.includes('Guia para profissionais de saúde') && html.includes('Nutrição, fisioterapia e terapia da fala') && html.includes('5013'));

@@ -3,7 +3,7 @@ import Cabecalho from '@/componentes/Cabecalho';
 import CartaoColega from '@/componentes/CartaoColega';
 import { obterClientePorSlug } from '@/lib/bd';
 import { linkWhatsapp } from '@/lib/modelo';
-import { palavrasDoDiretorio } from '@/lib/diretorio';
+import { diretorioAberto, palavrasDoDiretorio } from '@/lib/diretorio';
 import { colegasComVagas, colegasIndicados, urlDoSite } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
@@ -26,8 +26,9 @@ export default async function ColegasComVagas({ params }) {
   const nome = origem.dados.nome;
   const cidade = origem.dados.cidade;
   const onde = cidade ? `em ${cidade} ou online` : 'online';
-  // O diretório da profissão de quem enviou o paciente
+  // O diretório da profissão de quem enviou o paciente, se já estiver aberto (com profissionais suficientes)
   const diretorio = palavrasDoDiretorio(origem.dados.profissao);
+  const comDiretorio = diretorioAberto(origem.dados.profissao);
   const contacto = origem.dados.whatsapp || origem.dados.telefone;
   const listaDeEspera = linkWhatsapp(contacto, 'Olá, gostava de ficar na sua lista de espera.');
   // A lista automática: dizê-lo é honesto com o paciente e protege o profissional (não endossa ninguém)
@@ -97,16 +98,18 @@ export default async function ColegasComVagas({ params }) {
               <a className="botao botao--tinta" href={listaDeEspera}>
                 Lista de espera
               </a>
-              <a className="botao botao--contorno" href={diretorio.caminho}>
-                Ver todos os {diretorio.varios}
-              </a>
+              {comDiretorio && (
+                <a className="botao botao--contorno" href={diretorio.caminho}>
+                  Ver todos os {diretorio.varios}
+                </a>
+              )}
             </div>
           </section>
         )}
 
         <p className="nota-rede">
           A rede Consultório Aberto mostra colegas com vagas a quem chega ao site de um profissional sem vagas. Ninguém paga nem recebe por isso.
-          {algum && (
+          {algum && comDiretorio && (
             <>
               {' '}
               <a href={diretorio.caminho}>Ver todos os {diretorio.varios}</a>.
