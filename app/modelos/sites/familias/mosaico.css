@@ -300,6 +300,26 @@ body {
   object-fit: cover;
 }
 
+/* Numa clínica, a equipa: até quatro azulejos redondos, dois a dois (com três, o último ao centro) */
+.redondos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4%;
+  width: 86%;
+}
+
+.redondos .redondo {
+  width: 100%;
+  border-width: clamp(5px, 0.8vw, 9px);
+}
+
+.redondos--3 .redondo:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 48%;
+}
+
 .redondo__monograma {
   display: grid;
   place-items: center;

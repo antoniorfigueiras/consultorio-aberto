@@ -14,6 +14,8 @@ export async function POST(pedido, { params }) {
   if (!(await eAdmin())) return naoAutorizado();
   const cliente = await clienteDoPedido(params);
   if (!cliente) return semCliente();
+  // Numa clínica não há retrato: as fotografias são as de cada pessoa da equipa e as do espaço (lib/sites/familias/comuns.js)
+  if (cliente.dados.tipo === 'clinica') return Response.json({ ok: false, erro: 'Numa clínica, as fotografias são as de cada pessoa da equipa e as da clínica.' }, { status: 400 });
 
   const formulario = await pedido.formData().catch(() => null);
   const ficheiro = formulario?.get('fotografia');

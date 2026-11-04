@@ -252,6 +252,40 @@
   font-style: italic;
 }
 
+/* Numa clínica, a equipa na capa: até três retratos lado a lado, cada um com o nome, como a equipa de uma revista (o do
+   meio um pouco mais acima) */
+.capa__equipa {
+  display: grid;
+  grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.capa__cara img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.capa__equipa--1 .capa__cara img {
+  aspect-ratio: 4 / 5;
+}
+
+.capa__equipa--3 .capa__cara:nth-child(2) {
+  margin-bottom: 28px;
+}
+
+.capa__cara figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-family: var(--letra-titulos);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.25;
+}
+
 /* O monograma gigante, em contorno, por trás do retrato (ou ao lado do título, sem fotografia) */
 .capa__monograma {
   color: var(--acento);
@@ -338,7 +372,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .capa__retrato {
+  .capa__retrato,
+  .capa__equipa {
     max-width: 460px;
   }
 
@@ -969,6 +1004,7 @@
   }
 
   .capa__retrato img,
+  .capa__cara img,
   .capa__sala {
     animation: editorial-descobrir 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
   }

@@ -21,13 +21,17 @@ export function imagemHtml(imagem, { tamanhos = '100vw', prioridade = false, lar
  */
 export const textoCorrido = (paragrafos) => (paragrafos.length ? html`<div class="caminho-texto">${paragrafos.map((p) => html`<p>${p}</p>`)}</div>` : '');
 
+/** Numa clínica, os profissionais com fotografia, para a abertura "A equipa" (até maximo) */
+export const carasDaEquipa = (ctx, maximo = 4) => (ctx.clinica ? ctx.equipa.filter((membro) => membro.imagem).slice(0, maximo) : []);
+
 /**
  * A abertura que se pode desenhar com o que há: a escolhida (identidade.variantes.inicio), ou a mais parecida.
- * retrato precisa do retrato; sala precisa de uma fotografia do consultório; tipografico serve sempre.
+ * retrato precisa do retrato (numa clínica, "A equipa": de pelo menos uma fotografia na equipa); sala precisa de uma
+ * fotografia do consultório; tipografico serve sempre.
  */
 export function inicioPossivel(ctx) {
   const pedida = ctx.identidade.variantes.inicio;
-  const temRetrato = Boolean(ctx.imagens.retrato);
+  const temRetrato = ctx.clinica ? carasDaEquipa(ctx).length > 0 : Boolean(ctx.imagens.retrato);
   const temSala = ctx.imagens.galeria.length > 0;
   if (pedida === 'retrato') return temRetrato ? 'retrato' : temSala ? 'sala' : 'tipografico';
   if (pedida === 'sala') return temSala ? 'sala' : temRetrato ? 'retrato' : 'tipografico';

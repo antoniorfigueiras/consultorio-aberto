@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import AcertarFoco from './AcertarFoco';
-import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
+import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
 import EditarPerguntas from './EditarPerguntas';
@@ -222,34 +222,41 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
         </section>
       ))}
 
-      <section className="grupo" aria-labelledby="grupo-fotografia">
-        <h2 id="grupo-fotografia">Fotografia</h2>
-        <div className="grupo__campos">
-          {cliente.dados.fotografia ? (
-            // O ponto mais importante (a cara), que os cortes do site seguem: automático, ou marcado aqui à mão
-            <AcertarFoco key={cliente.dados.fotografia} api={`/api/clientes/${cliente.id}/foco`} nome={cliente.dados.fotografia} descricao={`Fotografia de ${cliente.dados.nome}`} />
-          ) : (
-            <p className="campo__ajuda">Sem fotografia. O site mostra as iniciais.</p>
-          )}
-          <div className="campo">
-            <label htmlFor="campo-nova-fotografia">{cliente.dados.fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
-            <input id="campo-nova-fotografia" type="file" accept="image/jpeg,image/png,image/webp" onChange={mudarFotografia} disabled={ocupado} />
-          </div>
-          {cliente.dados.fotografia && (
-            <div>
-              <button className="botao botao--contorno botao--pequeno" type="button" onClick={tirarFotografia} disabled={ocupado}>
-                Tirar fotografia
-              </button>
+      {/* O retrato: só num consultório (numa clínica, as fotografias são as de cada pessoa da equipa e as do espaço) */}
+      {cliente.dados.tipo !== 'clinica' && (
+        <section className="grupo" aria-labelledby="grupo-fotografia">
+          <h2 id="grupo-fotografia">Fotografia</h2>
+          <div className="grupo__campos">
+            {cliente.dados.fotografia ? (
+              // O ponto mais importante (a cara), que os cortes do site seguem: automático, ou marcado aqui à mão
+              <>
+                <AcertarFoco key={cliente.dados.fotografia} api={`/api/clientes/${cliente.id}/foco`} nome={cliente.dados.fotografia} descricao={`Fotografia de ${cliente.dados.nome}`} />
+                <AvisoDaAbertura inicial={cliente.dados.identidade?.variantes?.inicio ?? 'retrato'} />
+              </>
+            ) : (
+              <p className="campo__ajuda">Sem fotografia. O site mostra as iniciais.</p>
+            )}
+            <div className="campo">
+              <label htmlFor="campo-nova-fotografia">{cliente.dados.fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
+              <input id="campo-nova-fotografia" type="file" accept="image/jpeg,image/png,image/webp" onChange={mudarFotografia} disabled={ocupado} />
             </div>
-          )}
-        </div>
-      </section>
+            {cliente.dados.fotografia && (
+              <div>
+                <button className="botao botao--contorno botao--pequeno" type="button" onClick={tirarFotografia} disabled={ocupado}>
+                  Tirar fotografia
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {cliente.dados.tipo === 'clinica' && (
         <EditarEquipa
           key={`equipa-${cliente.atualizadoEm}`}
           inicial={cliente.dados.equipa ?? []}
           api={`/api/clientes/${cliente.id}/imagens`}
+          apiDoFoco={`/api/clientes/${cliente.id}/foco`}
           erro={erros.equipa}
           profissionaisIncluidos={precos?.profissionaisIncluidos}
           anuidadeExtra={precos?.anuidadeExtra}

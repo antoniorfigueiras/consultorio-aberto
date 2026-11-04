@@ -541,6 +541,24 @@ a {
   color: #2F5D31;
 }
 
+/* Uma nota, sem ser erro: por exemplo, a fotografia que a abertura do site não usa (AspetoDoSite.js, AvisoDaAbertura) */
+.aviso--nota {
+  border-left: 4px solid var(--luz);
+  background: var(--areia);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.aviso-abertura {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.aviso-abertura p {
+  margin: 0;
+}
+
 /* Painel */
 .lista-clientes {
   display: grid;
@@ -4629,6 +4647,11 @@ a {
   height: 88px;
   border-radius: 12px;
   object-fit: cover;
+}
+
+/* No painel, a fotografia com o ponto de foco (componentes/AcertarFoco.js) ocupa a linha toda */
+.membro-editor__foto .acertar-foco {
+  flex-basis: 100%;
 }
 
 /* ---------- O /comecar: o primeiro passo, os esboços dos estilos, as fotografias e o fim ---------- */

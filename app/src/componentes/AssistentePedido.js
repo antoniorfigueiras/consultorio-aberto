@@ -413,6 +413,13 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
 
   const PASSOS = passosDe(respostas);
   const clinica = respostas.tipo === 'clinica';
+  // Numa clínica não há retrato: a fotografia escolhida antes de mudar para clínica passa para as da clínica (se couber)
+  useEffect(() => {
+    if (!clinica || !fotografia) return;
+    if (galeria.length < MAXIMO_GALERIA) setGaleria([fotografia, ...galeria]);
+    else URL.revokeObjectURL(fotografia.url);
+    setFotografia(null);
+  }, [clinica, fotografia, galeria]);
   // Os títulos, os públicos, as áreas, as durações e a cédula da profissão escolhida (lib/profissao.js)
   const listas = listasDe(respostas);
   const passo = PASSOS[indice];
@@ -1589,29 +1596,32 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 <h2 id="t-guia-retrato">{clinica ? 'A equipa' : 'Tu'}</h2>
                 <p>
                   {clinica
-                    ? 'Uma fotografia da equipa, com boa luz. As de cada pessoa juntam-se depois, na app.'
+                    ? 'A fotografia de cada pessoa junta-se depois, na app: o topo do site pode abrir com as vossas caras. Uma fotografia de grupo pode ir com as da clínica.'
                     : 'Vertical, de frente e com luz de janela. Dá confiança a quem procura ajuda.'}
                 </p>
-                <ZonaDeLargar aoLargar={escolherFotografia}>
-                  <div className="fotografia">
-                    {fotografia && <img src={fotografia.url} alt="A fotografia que escolheste" />}
-                    <div className="fotografia__acoes">
-                      <label className="botao botao--tinta botao--pequeno so-telemovel" htmlFor="r-fotografia-camara">
-                        Tirar agora
-                      </label>
-                      <input id="r-fotografia-camara" className="escondido" type="file" accept="image/*" capture="user" onChange={escolherFotografia} />
-                      <label className="botao botao--contorno botao--pequeno" htmlFor="r-fotografia">
-                        {fotografia ? 'Escolher outra' : 'Escolher da galeria'}
-                      </label>
-                      <input id="r-fotografia" className="escondido" type="file" accept="image/jpeg,image/png,image/webp" onChange={escolherFotografia} />
-                      {fotografia && (
-                        <button type="button" className="botao botao--texto botao--pequeno" onClick={tirarFotografia}>
-                          Tirar
-                        </button>
-                      )}
+                {/* Numa clínica não há retrato (lib/sites/familias/comuns.js): o cartão só explica */}
+                {!clinica && (
+                  <ZonaDeLargar aoLargar={escolherFotografia}>
+                    <div className="fotografia">
+                      {fotografia && <img src={fotografia.url} alt="A fotografia que escolheste" />}
+                      <div className="fotografia__acoes">
+                        <label className="botao botao--tinta botao--pequeno so-telemovel" htmlFor="r-fotografia-camara">
+                          Tirar agora
+                        </label>
+                        <input id="r-fotografia-camara" className="escondido" type="file" accept="image/*" capture="user" onChange={escolherFotografia} />
+                        <label className="botao botao--contorno botao--pequeno" htmlFor="r-fotografia">
+                          {fotografia ? 'Escolher outra' : 'Escolher da galeria'}
+                        </label>
+                        <input id="r-fotografia" className="escondido" type="file" accept="image/jpeg,image/png,image/webp" onChange={escolherFotografia} />
+                        {fotografia && (
+                          <button type="button" className="botao botao--texto botao--pequeno" onClick={tirarFotografia}>
+                            Tirar
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </ZonaDeLargar>
+                  </ZonaDeLargar>
+                )}
               </section>
 
               <section className="guia-fotografia" aria-labelledby="t-guia-espaco">
@@ -1620,7 +1630,9 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 <p>
                   {respostas.onde === 'online'
                     ? 'Um pormenor do espaço onde dás as consultas, sem nada que mostre a casa ou a rua.'
-                    : 'A porta e a sala: de um canto, à altura do peito e com luz do dia. Sem pessoas.'}{' '}
+                    : clinica
+                      ? 'A entrada e os gabinetes: de um canto, à altura do peito e com luz do dia. Uma fotografia de grupo da equipa também pode ir aqui.'
+                      : 'A porta e a sala: de um canto, à altura do peito e com luz do dia. Sem pessoas.'}{' '}
                   Até {MAXIMO_GALERIA}.
                 </p>
                 {galeria.length > 0 && (

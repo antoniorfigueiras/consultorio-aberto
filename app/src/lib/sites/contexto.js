@@ -101,7 +101,9 @@ export function contextoDoSite(cliente, ligacoes) {
           foco: infoDaFotografia(nome, cliente.pastaImagens)?.foco ?? null,
         }
       : null;
-  const retrato = imagem(dados.fotografia, `Fotografia de ${dados.nome}`);
+  // Numa clínica não há retrato: a abertura com pessoas é a das caras da equipa (familias/comuns.js, carasDaEquipa); uma
+  // fotografia de grupo vai com as do espaço
+  const retrato = clinica ? null : imagem(dados.fotografia, `Fotografia de ${dados.nome}`);
   // O texto alternativo das fotografias do espaço diz de quem é o espaço (e, com várias, qual é)
   const doEspaco = clinica ? dados.nome : `${voz.espaco} de ${dados.nome}`;
   const galeria = (dados.galeria ?? []).slice(0, 4).map((nome, i, lista) => imagem(nome, lista.length > 1 ? `${doEspaco}, fotografia ${i + 1} de ${lista.length}` : doEspaco));
@@ -204,11 +206,13 @@ export function contextoDoSite(cliente, ligacoes) {
   ].filter(Boolean);
 
   // ---------- Metadados, partilha e o pedido de marcação ----------
+  // A imagem da partilha do link: o retrato (numa clínica não há) ou a primeira fotografia do espaço
+  const imagemDaPartilha = (clinica ? '' : dados.fotografia) || dados.galeria?.[0] || '';
   const partilhaHtml = ligacoes.urlSite
     ? [
         `<meta property="og:url" content="${escapar(ligacoes.urlSite)}">`,
         `<link rel="canonical" href="${escapar(ligacoes.urlSite)}">`,
-        dados.fotografia || dados.galeria?.[0] ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + (dados.fotografia || dados.galeria[0]))}">` : '',
+        imagemDaPartilha ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + imagemDaPartilha)}">` : '',
       ]
         .filter(Boolean)
         .join('\n')

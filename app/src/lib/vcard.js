@@ -58,7 +58,9 @@ export function vcard(dados, { url = '', fotografia = '', ordem = '' } = {}) {
 // O cartão de um cliente, com a fotografia pequena. url: o endereço do site, quando se sabe.
 export async function contactoDoCliente(cliente, url = '') {
   const dados = comPredefinicoes(cliente.dados);
-  return vcard(dados, { url, fotografia: await fotografiaParaContacto(dados.fotografia), ordem: profissoes()[dados.profissao]?.ordem ?? '' });
+  // Numa clínica, o cartão é da organização: sem retrato
+  const retrato = dados.tipo === 'clinica' ? '' : dados.fotografia;
+  return vcard(dados, { url, fotografia: await fotografiaParaContacto(retrato), ordem: profissoes()[dados.profissao]?.ordem ?? '' });
 }
 
 export const respostaVcard = (texto, nome) =>

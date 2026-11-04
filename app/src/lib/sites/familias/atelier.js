@@ -6,7 +6,7 @@ import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -63,6 +63,18 @@ function renderizar(ctx) {
   if (inicio === 'retrato') dentroDoArco = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 });
   else if (inicio === 'sala') dentroDoArco = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 });
   else dentroDoArco = html`<div class="arco__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  let arco = html`<figure class="arco">${dentroDoArco}</figure>`;
+  if (inicio === 'retrato' && ctx.clinica) {
+    // Numa clínica, a equipa: até três arcos lado a lado, o do meio mais alto (com uma pessoa só, o arco de sempre)
+    const caras = carasDaEquipa(ctx, 3);
+    const tamanhos = `(min-width: 900px) ${Math.round(460 / caras.length)}px, ${Math.round(80 / caras.length)}vw`;
+    arco =
+      caras.length === 1
+        ? html`<figure class="arco">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`
+        : html`<div class="arcos arcos--${caras.length}" style="--caras:${caras.length}">${caras.map(
+            (membro, i) => html`<figure class="arco">${imagemHtml(membro.imagem, { tamanhos, prioridade: i === 0, largura: 600, altura: 1000 })}</figure>`,
+          )}</div>`;
+  }
   const partes = [
     html`<section class="abertura abertura--${inicio}" id="inicio" aria-labelledby="t-inicio">
   <div class="contentor abertura__grelha">
@@ -76,7 +88,7 @@ function renderizar(ctx) {
     </div>
     <div class="abertura__arco">
       <div class="abertura__forma" aria-hidden="true">${cru(forma(`${semente}|abertura`, { classe: 'p2' }))}</div>
-      <figure class="arco">${dentroDoArco}</figure>
+      ${arco}
     </div>
   </div>
   <div class="contentor"><ul class="selos">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul></div>

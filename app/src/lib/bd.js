@@ -165,6 +165,7 @@ function bd() {
   }
   semearExemplo(ligacao);
   migrarIdentidades(ligacao);
+  migrarFotografiaDasClinicas(ligacao);
   globalThis.__bdConsultorio = { ligacao, esquema: ESQUEMA };
   return ligacao;
 }
@@ -179,6 +180,24 @@ function migrarIdentidades(ligacao) {
   for (const linha of semIdentidade) {
     const dados = JSON.parse(linha.dados);
     dados.identidade = identidadeDoAspetoAntigo(dados, { semente: linha.slug, corDaProfissao: profissoes[dados.profissao ?? 'psicologia']?.cor });
+    ligacao.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify(dados), linha.id);
+  }
+}
+
+// Desde 4/11/2026, numa clínica não há retrato (a abertura com pessoas são as caras da equipa: sites/familias/comuns.js).
+// A fotografia que uma clínica tinha nesse lugar (uma fotografia de grupo, ou da entrada) passa para a frente das do
+// espaço, para não se perder (e, com a abertura da sala, continuar no topo). Com as 4 do espaço já ocupadas, fica onde
+// está, sem uso. Repetível: só mexe nas clínicas que ainda a têm e cabem.
+function migrarFotografiaDasClinicas(ligacao) {
+  const comFotografia = ligacao
+    .prepare("SELECT id, dados FROM clientes WHERE json_extract(dados, '$.tipo') = 'clinica' AND COALESCE(json_extract(dados, '$.fotografia'), '') != ''")
+    .all();
+  for (const linha of comFotografia) {
+    const dados = JSON.parse(linha.dados);
+    const galeria = dados.galeria ?? [];
+    if (galeria.length >= 4) continue;
+    dados.galeria = [dados.fotografia, ...galeria.filter((nome) => nome !== dados.fotografia)];
+    dados.fotografia = '';
     ligacao.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify(dados), linha.id);
   }
 }

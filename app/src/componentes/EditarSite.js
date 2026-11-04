@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
+import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
 import EditarPerguntas from './EditarPerguntas';
@@ -11,8 +11,8 @@ import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 // O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe);
-// perguntas: as perguntas frequentes próprias (lib/perguntas.js).
-export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], perguntas: perguntasIniciais = [], fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
+// perguntas: as perguntas frequentes próprias (lib/perguntas.js). inicio: a abertura guardada (para o aviso do retrato).
+export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], perguntas: perguntasIniciais = [], inicio = 'retrato', fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
   const [dados, setDados] = useState(iniciais);
   const [servicos, setServicos] = useState(servicosIniciais);
   const [perguntas, setPerguntas] = useState(perguntasIniciais);
@@ -94,30 +94,36 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
 
   return (
     <form id="editar-site" onSubmit={guardar} noValidate>
-      <section className="grupo" aria-labelledby="grupo-fotografia">
-        <h2 id="grupo-fotografia">Fotografia</h2>
-        <div className="grupo__campos">
-          {fotografia ? (
-            <img className="fotografia-atual" src={`/api/fotografias/${fotografia}`} alt="A tua fotografia" />
-          ) : (
-            <p className="campo__ajuda">Sem fotografia. O teu site mostra as tuas iniciais.</p>
-          )}
-          <div className="campo">
-            <label htmlFor="meu-fotografia">{fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
-            <p className="campo__ajuda" id="meu-fotografia-ajuda">
-              Vertical, com boa luz. Em JPG, PNG ou WEBP, até 10 MB. Muda logo, sem precisares de guardar.
-            </p>
-            <input
-              id="meu-fotografia"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              aria-describedby="meu-fotografia-ajuda"
-              onChange={mudarFotografia}
-              disabled={ocupado}
-            />
+      {/* O retrato: só num consultório (numa clínica, as fotografias são as de cada pessoa da equipa e as do espaço) */}
+      {!clinica && (
+        <section className="grupo" aria-labelledby="grupo-fotografia">
+          <h2 id="grupo-fotografia">Fotografia</h2>
+          <div className="grupo__campos">
+            {fotografia ? (
+              <>
+                <img className="fotografia-atual" src={`/api/fotografias/${fotografia}`} alt="A tua fotografia" />
+                <AvisoDaAbertura inicial={inicio} />
+              </>
+            ) : (
+              <p className="campo__ajuda">Sem fotografia. O teu site mostra as tuas iniciais.</p>
+            )}
+            <div className="campo">
+              <label htmlFor="meu-fotografia">{fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
+              <p className="campo__ajuda" id="meu-fotografia-ajuda">
+                Vertical, com boa luz. Em JPG, PNG ou WEBP, até 10 MB. Muda logo, sem precisares de guardar.
+              </p>
+              <input
+                id="meu-fotografia"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="meu-fotografia-ajuda"
+                onChange={mudarFotografia}
+                disabled={ocupado}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {clinica && (
         <EditarEquipa

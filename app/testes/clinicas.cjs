@@ -1,0 +1,105 @@
+// A diferença entre uma clínica e um consultório nas fotografias e na abertura: numa clínica não há retrato (a abertura
+// com pessoas são as caras da equipa, em cada família: lib/sites/familias/comuns.js, carasDaEquipa), a fotografia de
+// grupo vai com as do espaço, e a de antes passa para lá ao abrir a base de dados (lib/bd.js). Num consultório, tudo
+// como antes.
+const fs = require('node:fs');
+const path = require('node:path');
+const { abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, fotografia, guardarNoPainel, obter, publicar, texto, verificar } = require('./ajudas.cjs');
+
+const FAMILIAS = { editorial: 'capa__equipa', atelier: 'arcos', mosaico: 'redondos', essencial: 'destaque__equipa' };
+
+executar(async () => {
+  let app = await arrancarApp();
+  const pasta = app.pasta;
+  try {
+    const admin = await entrarNoPainel();
+    const galeria = new Blob([await fotografia({ largura: 1600, altura: 1000, cor: '#9DB0A0' })], { type: 'image/jpeg' });
+
+    // ---------- O pedido: numa clínica, a fotografia de grupo vai para a frente das do espaço ----------
+    const equipa = [
+      { nome: 'Ana Primeira', titulo: 'Psicóloga clínica', cedula: '22222' },
+      { nome: 'Bruno Segundo', titulo: 'Psicólogo', cedula: '33333' },
+    ];
+    let r = await fazerPedido(
+      { tipo: 'clinica', nome: 'Clínica Caras', titulo: 'Clínica de psicologia', cedula: '', equipa, entidade: 'Caras, Lda.' },
+      { foto: await fotografia({ cor: '#7A6A5A' }), campos: { galeria } },
+    );
+    verificar('o pedido da clínica entra', r.status === 200 && r.corpo.ok, JSON.stringify(r.corpo));
+    let base = abrirBaseDeDados(app);
+    let clinica = base.cliente('Clínica Caras');
+    verificar('numa clínica, a fotografia de grupo fica à frente das do espaço, e não há retrato', !clinica.dados.fotografia && clinica.dados.galeria?.length === 2);
+    r = await fazerPedido({ nome: 'Rita Sozinha' }, { foto: await fotografia({ cor: '#7A6A5A' }) });
+    const sozinha = base.cliente('Rita Sozinha');
+    verificar('num consultório, o retrato fica como sempre', r.status === 200 && Boolean(sozinha.dados.fotografia));
+
+    // ---------- O retrato não se junta a uma clínica (nem pelo painel, nem pela app) ----------
+    const retrato = () => {
+      const formulario = new FormData();
+      formulario.append('fotografia', new Blob([fs.readFileSync(path.join(app.dados, 'fotografias', sozinha.dados.fotografia))], { type: 'image/jpeg' }), 'f.jpg');
+      return formulario;
+    };
+    r = await obter(`/api/clientes/${clinica.id}/fotografia`, { method: 'POST', headers: { cookie: admin }, body: retrato() });
+    verificar('o painel não junta um retrato a uma clínica', r.status === 400 && (await r.json()).erro.includes('equipa'));
+    const sessaoClinica = await entrarComoCliente(admin, clinica.id);
+    r = await obter('/api/meu/fotografia', { method: 'POST', headers: { cookie: sessaoClinica }, body: retrato() });
+    verificar('nem a app', r.status === 400);
+    r = await obter(`/api/clientes/${sozinha.id}/fotografia`, { method: 'POST', headers: { cookie: admin }, body: retrato() });
+    verificar('a um consultório, sim', r.status === 200);
+
+    // ---------- O painel e a app: numa clínica, sem a secção do retrato, e a abertura "A equipa" ----------
+    let html = await texto(`/painel/${clinica.id}`, admin);
+    verificar('no painel da clínica: sem a secção do retrato, com a abertura "A equipa"', !html.includes('id="grupo-fotografia"') && html.includes('>A equipa</button>') && !html.includes('>O retrato</button>'));
+    html = await texto(`/painel/${sozinha.id}`, admin);
+    verificar('no do consultório: o retrato e a abertura "O retrato"', html.includes('id="grupo-fotografia"') && html.includes('>O retrato</button>') && !html.includes('>A equipa</button>'));
+    html = await texto('/meu/site', sessaoClinica);
+    verificar('na app da clínica: sem a secção do retrato', !html.includes('id="meu-fotografia"') && html.includes('>A equipa</button>'));
+
+    // ---------- A abertura "A equipa": as caras dos profissionais com fotografia, em cada família ----------
+    for (const membro of clinica.dados.equipa) {
+      const formulario = new FormData();
+      formulario.append('tipo', 'equipa');
+      formulario.append('membro', membro.id);
+      formulario.append('ficheiro', new Blob([await fotografia({ largura: 800, altura: 1000, cor: '#C29A7A' })], { type: 'image/jpeg' }), 'cara.jpg');
+      await obter(`/api/clientes/${clinica.id}/imagens`, { method: 'POST', headers: { cookie: admin }, body: formulario });
+    }
+    clinica = base.cliente('Clínica Caras');
+    const site = (slug) => fs.readFileSync(path.join(app.publicar, slug, 'index.html'), 'utf8');
+    const abertura = (slug) => site(slug).slice(site(slug).indexOf('id="inicio"'), site(slug).indexOf('</section>', site(slug).indexOf('id="inicio"')));
+    for (const [familia, classe] of Object.entries(FAMILIAS)) {
+      r = await guardarNoPainel(admin, base, 'Clínica Caras', { identidade: { ...base.cliente('Clínica Caras').dados.identidade, familia, variantes: { inicio: 'retrato' } } });
+      await publicar(admin, clinica.id);
+      const topo = abertura(clinica.slug);
+      verificar(
+        `${familia}: a abertura com as duas caras da equipa`,
+        r.status === 200 && topo.includes(`class="${classe} ${classe}--2"`) && topo.includes('alt="Fotografia de Ana Primeira"') && topo.includes('alt="Fotografia de Bruno Segundo"'),
+      );
+    }
+    r = await guardarNoPainel(admin, base, 'Rita Sozinha', { identidade: { ...base.cliente('Rita Sozinha').dados.identidade, familia: 'editorial', variantes: { inicio: 'retrato' } } });
+    await publicar(admin, sozinha.id);
+    verificar('num consultório, a abertura continua com o retrato', abertura(sozinha.slug).includes('class="capa__retrato"') && !abertura(sozinha.slug).includes('capa__equipa'));
+
+    // Sem fotografias na equipa, "A equipa" dá lugar à sala
+    r = await guardarNoPainel(admin, base, 'Clínica Caras', { equipa: base.cliente('Clínica Caras').dados.equipa.map(({ fotografia: _, ...membro }) => membro) });
+    const semCaras = base.cliente('Clínica Caras');
+    base.bd.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify({ ...semCaras.dados, equipa: semCaras.dados.equipa.map((membro) => ({ ...membro, fotografia: '' })) }), semCaras.id);
+    await publicar(admin, clinica.id);
+    verificar('sem caras na equipa, a abertura fica com a sala', /<section class="[^"]*--sala" id="inicio"/.test(site(clinica.slug)));
+    verificar('o cartão de contacto da clínica não leva retrato', !fs.readFileSync(path.join(app.publicar, clinica.slug, 'contacto.vcf'), 'utf8').includes('PHOTO'));
+
+    // ---------- A migração: a fotografia que uma clínica tinha como retrato passa para as do espaço ----------
+    const antiga = base.cliente('Clínica Caras');
+    const deGrupo = antiga.dados.galeria[0];
+    base.bd.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify({ ...antiga.dados, fotografia: deGrupo, galeria: antiga.dados.galeria.slice(1) }), antiga.id);
+    base.fechar();
+    await app.parar();
+    app = await arrancarApp({ pasta });
+    await obter('/');
+    base = abrirBaseDeDados(app);
+    const migrada = base.cliente('Clínica Caras');
+    verificar('ao abrir a base de dados, a fotografia passa para a frente das do espaço', !migrada.dados.fotografia && migrada.dados.galeria[0] === deGrupo && migrada.dados.galeria.length === 2, JSON.stringify(migrada.dados.galeria));
+    verificar('e o consultório fica com o retrato', Boolean(base.cliente('Rita Sozinha').dados.fotografia));
+    base.fechar();
+  } finally {
+    await app.parar();
+  }
+});

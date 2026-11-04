@@ -94,6 +94,12 @@ export async function POST(pedido) {
   dados.termosAceites = { em: new Date().toISOString(), versao: configPrincipal().atualizado };
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
   if (piloto) usarConvitePiloto(piloto.codigo, cliente.id);
+  // Numa clínica não há retrato: uma fotografia que venha como tal (uma fotografia de grupo) vai para a frente das do
+  // espaço, se couber
+  if (fotografia && dados.tipo === 'clinica') {
+    if (galeria.length < MAXIMO_GALERIA) galeria.unshift(fotografia);
+    fotografia = null;
+  }
   if (fotografia || logotipo || galeria.length) {
     const imagens = {};
     if (fotografia) imagens.fotografia = await guardarFotografia(cliente.slug, fotografia);

@@ -61,6 +61,11 @@ export default async function Meu({ searchParams }) {
   const quemEscreve = clinica ? `Olá! Escrevo em nome de ${nome}.` : `Olá, sou ${nome}.`;
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
+  // A fotografia da imagem das vagas: o retrato ou, sem ele, a primeira do espaço; numa clínica (sem retrato), a primeira
+  // do espaço ou, sem nenhuma, a de alguém da equipa
+  const fotografiaDaImagem = clinica
+    ? dados.galeria?.[0] || (dados.equipa ?? []).find((membro) => membro.fotografia)?.fotografia || ''
+    : fotografia || dados.galeria?.[0] || '';
   const origem = await origemDoPedido();
 
   // O Google Maps só aparece na app quando é a vez do cliente (ou depois); a página principal, se autorizou
@@ -94,10 +99,9 @@ export default async function Meu({ searchParams }) {
               cidade: dados.cidade ?? '',
               online,
               areas: dados.areas ?? [],
-              // O retrato ou, sem ele (numa clínica, por exemplo), a primeira fotografia do espaço
-              fotografia: fotografia || dados.galeria?.[0] ? `/api/fotografias/${fotografia || dados.galeria[0]}` : '',
+              fotografia: fotografiaDaImagem ? `/api/fotografias/${fotografiaDaImagem}` : '',
               // O ponto mais importante dela (a cara), para o recorte (lib/fotografias.js)
-              foco: infoDaFotografia(fotografia || dados.galeria?.[0])?.foco ?? null,
+              foco: infoDaFotografia(fotografiaDaImagem)?.foco ?? null,
               identificacao,
               clinica,
               endereco: enderecoCurto(enderecoCompleto(cliente, origem)),

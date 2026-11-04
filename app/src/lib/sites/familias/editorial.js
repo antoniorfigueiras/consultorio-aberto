@@ -3,7 +3,7 @@
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -56,7 +56,16 @@ function renderizar(ctx) {
   const ficha = html`<ul class="ficha">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul>`;
   const monogramaGrande = html`<div class="capa__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
   let capa;
-  if (inicio === 'retrato') {
+  if (inicio === 'retrato' && ctx.clinica) {
+    // Numa clínica, a equipa: até três retratos lado a lado, cada um com o nome, como a equipa de uma revista
+    const caras = carasDaEquipa(ctx, 3);
+    const tamanhos = `(min-width: 900px) ${Math.round(440 / caras.length)}px, ${Math.round(100 / caras.length)}vw`;
+    capa = html`<div class="contentor capa__grelha">${texto}
+    <div class="capa__equipa capa__equipa--${caras.length}" style="--caras:${caras.length}">${caras.map(
+      (membro, i) => html`<figure class="capa__cara">${imagemHtml(membro.imagem, { tamanhos, prioridade: i === 0, largura: 600, altura: 800 })}<figcaption>${membro.nome}</figcaption></figure>`,
+    )}</div>
+  </div>`;
+  } else if (inicio === 'retrato') {
     capa = html`<div class="contentor capa__grelha">${texto}
     <figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 440px, 100vw', prioridade: true, largura: 800, altura: 1000 })}<figcaption>${ctx.nome}, ${ctx.titulo.toLowerCase()}${ctx.cidade ? `, em ${ctx.cidade}` : ''}.</figcaption></figure>
   </div>`;

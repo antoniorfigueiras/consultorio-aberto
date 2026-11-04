@@ -61,6 +61,9 @@ export async function infoDe(bytes, { espaco = false } = {}) {
   const escala = Math.max(lado / medidas.width, lado / medidas.height);
   const { info } = await sharp(pequena).resize(lado, lado, { fit: 'cover', position: sharp.strategy.attention }).toBuffer({ resolveWithObject: true });
   const percentagem = (valor, total) => Math.round(Math.min(100, Math.max(0, (valor / (total * escala)) * 100)));
+  // Numa fotografia quase lisa não há nada que se destaque, e o sharp devolvia o canto de cima: fica ao centro
+  const { channels } = await sharp(pequena).stats();
+  if (channels.slice(0, 3).every((canal) => canal.stdev < 6)) return { largura: width, altura: height, foco: [50, 50] };
   const foco = [percentagem(info.attentionX, medidas.width), percentagem(info.attentionY, medidas.height)];
   return { largura: width, altura: height, foco: espaco ? foco.map((valor) => Math.round(50 + (valor - 50) / 2)) : foco };
 }

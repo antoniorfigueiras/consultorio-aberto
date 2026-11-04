@@ -5,7 +5,7 @@
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -39,6 +39,17 @@ function renderizar(ctx) {
   if (inicio === 'retrato') azulejo = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
   else if (inicio === 'sala') azulejo = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
   else azulejo = html`<div class="redondo__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  let redondo = html`<figure class="redondo">${azulejo}</figure>`;
+  if (inicio === 'retrato' && ctx.clinica) {
+    // Numa clínica, a equipa: até quatro azulejos redondos sobre os azulejos gerados (com uma pessoa só, o de sempre)
+    const caras = carasDaEquipa(ctx, 4);
+    redondo =
+      caras.length === 1
+        ? html`<figure class="redondo">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 })}</figure>`
+        : html`<div class="redondos redondos--${caras.length}">${caras.map(
+            (membro, i) => html`<figure class="redondo">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 200px, 40vw', prioridade: i === 0, largura: 400, altura: 400 })}</figure>`,
+          )}</div>`;
+  }
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   const partes = [
     html`<section class="abertura abertura--${inicio}" id="inicio" aria-labelledby="t-inicio">
@@ -56,7 +67,7 @@ function renderizar(ctx) {
     </div>
     <div class="abertura__lado">
       <div class="abertura__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|abertura`, { colunas: 4, linhas: 4 }))}</div>
-      <figure class="redondo">${azulejo}</figure>
+      ${redondo}
     </div>
   </div>
   <div class="contentor"><ul class="selos">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul></div>

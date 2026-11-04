@@ -98,7 +98,12 @@ export default async function PaginaCliente({ params }) {
             semente={cliente.slug}
             api={`/api/clientes/${cliente.id}/aspeto`}
             formulario="editor-cliente"
-            imagens={{ retrato: Boolean(cliente.dados.fotografia), sala: (cliente.dados.galeria ?? []).length > 0 }}
+            // Numa clínica, o "retrato" da abertura são as caras da equipa
+            imagens={{
+              retrato: cliente.dados.tipo === 'clinica' ? (cliente.dados.equipa ?? []).some((membro) => membro.fotografia) : Boolean(cliente.dados.fotografia),
+              sala: (cliente.dados.galeria ?? []).length > 0,
+            }}
+            clinica={cliente.dados.tipo === 'clinica'}
             publicado={cliente.estado === 'publicado'}
           />
         )}

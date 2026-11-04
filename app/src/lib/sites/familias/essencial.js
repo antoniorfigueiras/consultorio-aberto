@@ -4,7 +4,7 @@
 // monograma (as iniciais num quadrado da cor do acento).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -35,6 +35,17 @@ function renderizar(ctx) {
   if (inicio === 'retrato') imagem = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
   else if (inicio === 'sala') imagem = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
   else imagem = html`<div class="destaque__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  let figura = html`<figure class="destaque__imagem">${imagem}</figure>`;
+  if (inicio === 'retrato' && ctx.clinica) {
+    // Numa clínica, a equipa: até quatro cartões de cantos redondos, em grelha (com três, o primeiro ocupa a altura toda)
+    const caras = carasDaEquipa(ctx, 4);
+    figura =
+      caras.length === 1
+        ? html`<figure class="destaque__imagem">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`
+        : html`<div class="destaque__equipa destaque__equipa--${caras.length}">${caras.map(
+            (membro, i) => html`<figure class="destaque__cara">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 240px, 45vw', prioridade: i === 0, largura: 480, altura: 600 })}</figure>`,
+          )}</div>`;
+  }
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   const partes = [
     html`<section class="destaque destaque--${inicio}" id="inicio" aria-labelledby="t-inicio">
@@ -50,7 +61,7 @@ function renderizar(ctx) {
       </div>
       <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
     </div>
-    <figure class="destaque__imagem">${imagem}</figure>
+    ${figura}
   </div>
   <div class="confianca"><ul class="contentor confianca__lista">${ctx.selos.map((selo) => html`<li>${VISTO}<span>${selo}</span></li>`)}</ul></div>
 </section>`,

@@ -10,10 +10,10 @@ const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 
 // A cara do cartão: a fotografia do site (a versão WebP pequena, pública depois de publicado) ou, sem ela, o monograma
-// do site, nas cores dele (o mesmo do favicon)
+// do site, nas cores dele (o mesmo do favicon). Numa clínica não há retrato: o monograma.
 function Rosto({ cliente }) {
   const { dados } = cliente;
-  if (dados.fotografia) {
+  if (dados.fotografia && dados.tipo !== 'clinica') {
     return <img className="colega__rosto" src={`/api/fotografias/${nomeWebp(dados.fotografia, 480)}`} alt="" width="72" height="72" loading="lazy" decoding="async" />;
   }
   const monograma = identidadeDoSite(clienteComIdentidade(cliente).dados)?.favicon;

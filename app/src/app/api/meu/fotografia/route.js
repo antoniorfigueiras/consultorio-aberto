@@ -9,6 +9,8 @@ import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();
+  // Numa clínica não há retrato: as fotografias são as de cada pessoa da equipa e as do espaço (lib/sites/familias/comuns.js)
+  if (cliente.dados.tipo === 'clinica') return Response.json({ ok: false, erro: 'Numa clínica, as fotografias são as de cada pessoa da equipa e as da clínica.' }, { status: 400 });
 
   const formulario = await pedido.formData().catch(() => null);
   const ficheiro = formulario?.get('fotografia');

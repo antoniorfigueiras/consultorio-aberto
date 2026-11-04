@@ -136,7 +136,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 1. **Capa:** O que vem num site do *Consultório Aberto*.
 2. O site, pronto em *3 dias úteis*. Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
-4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR. (Os papéis, já preenchidos.)
+4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas. (O diretório.)
 6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
 
@@ -289,12 +289,12 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 1. **Capa:** Também para *clínicas*.
 2. A *equipa*, com a cédula de cada um. Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões. (A equipa, no telemóvel.)
-3. O *aspeto* da clínica. O logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador.)
+3. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
 4. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> O Consultório Aberto também faz o site de clínicas, de uma profissão ou de várias (psicologia, nutrição, fisioterapia e terapia da fala): a equipa com a cédula de cada um e a Ordem de cada profissão, o logótipo, as fotografias do espaço e o aspeto da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
+> O Consultório Aberto também faz o site de clínicas, de uma profissão ou de várias (psicologia, nutrição, fisioterapia e terapia da fala): a equipa com a cédula de cada um e a Ordem de cada profissão, as caras da equipa no topo, o logótipo, as fotografias do espaço e o aspeto da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
 >
 > 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais. Só pagam se aprovarem o site.
 >

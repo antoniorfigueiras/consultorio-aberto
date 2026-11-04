@@ -260,6 +260,24 @@ body {
   object-fit: cover;
 }
 
+/* Numa clínica, a equipa: até três arcos lado a lado sobre a forma orgânica, o do meio mais alto */
+.arcos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.arcos .arco {
+  aspect-ratio: 3 / 5;
+}
+
+.arcos--3 .arco:nth-child(2) {
+  aspect-ratio: 1 / 2;
+}
+
 .arco__monograma {
   display: grid;
   place-items: center;

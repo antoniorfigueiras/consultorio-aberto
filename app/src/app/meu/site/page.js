@@ -40,12 +40,13 @@ export default async function MeuSite() {
           semente={cliente.slug}
           api="/api/meu/aspeto"
           formulario="editar-site"
-          imagens={{ retrato: Boolean(fotografia), sala: galeria.length > 0 }}
+          // Numa clínica, o "retrato" da abertura são as caras da equipa
+          imagens={{ retrato: tipo === 'clinica' ? equipa.some((membro) => membro.fotografia) : Boolean(fotografia), sala: galeria.length > 0 }}
           app
           clinica={tipo === 'clinica'}
           publicado={cliente.estado === 'publicado'}
         />
-        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} fotografia={fotografia} imagens={{ logotipo, galeria }}
+        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} inicio={clienteComIdentidade(cliente).dados.identidade?.variantes?.inicio ?? 'retrato'} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
           equipa={equipa}
           precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}

@@ -614,7 +614,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'Os papéis do *consultório*.',
-          texto: 'Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR.',
+          texto: 'Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site.',
           visual:
             papel({ captura: 'papel-consentimento', largura: 400, x: 70, y: 790, rodar: -7 }) +
             papel({ captura: 'papel-contrato', largura: 400, x: 360, y: 740, rodar: 2, z: 2 }) +
@@ -877,7 +877,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, fundo: 'linho',
           titulo: 'O *aspeto* da clínica.',
-          texto: 'O logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo.',
+          texto: 'As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo.',
           visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
         }),
       (n, t) =>
@@ -1262,7 +1262,7 @@ const STORIES = [
     ficheiro: '20-cartoes-e-cartaz',
     html: story({
       fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Cartões e um cartaz com *código QR*.', tamanho: 104,
-      texto: 'Prontos a imprimir, com o endereço do teu site.',
+      texto: 'No desenho e nas cores do teu site, prontos a imprimir, com o código que o abre.',
       visual: cartoesNaStory(),
     }),
   },

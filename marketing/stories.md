@@ -149,7 +149,7 @@ Duas stories seguidas.
 
 ## 20. Cartões e cartaz
 
-- **Imagem:** `20-cartoes-e-cartaz.png`: "Cartões e um cartaz com código QR."
+- **Imagem:** `20-cartoes-e-cartaz.png`: "Cartões e um cartaz com código QR." No desenho e nas cores do site de cada um, prontos a imprimir.
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 21. O resumo de segunda-feira

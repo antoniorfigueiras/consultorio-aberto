@@ -55,7 +55,8 @@ executar(async () => {
     verificar('com as larguras certas', (await largura(webp(480))) === 480 && (await largura(webp(860))) === 860);
     verificar('mais leves do que a JPG', fs.statSync(webp(860)).size < fs.statSync(path.join(pasta, fotoJpg)).size);
     const indice = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
-    verificar('o site escolhe a fotografia pela largura do ecrã', indice.includes(`<picture><source type="image/webp" srcset="${fotoJpg.replace('.jpg', '-480.webp')} 480w, ${fotoJpg.replace('.jpg', '-860.webp')} 860w"`) && indice.includes('fetchpriority="high"'));
+    // A fotografia de teste tem 1200 de largura: a última versão tem a largura dela, com o nome da de 1280 (lib/fotografias.js)
+    verificar('o site escolhe a fotografia pela largura do ecrã', indice.includes(`<picture><source type="image/webp" srcset="${fotoJpg.replace('.jpg', '-480.webp')} 480w, ${fotoJpg.replace('.jpg', '-860.webp')} 860w, ${fotoJpg.replace('.jpg', '-1280.webp')} 1200w"`) && indice.includes('fetchpriority="high"'));
     verificar('a JPG continua lá, para os browsers antigos e a partilha dos links', indice.includes(`<img src="${fotoJpg}"`) && indice.includes(`og:image" content="${BASE}/${ana.slug}/${fotoJpg}"`));
     html = await texto('/exemplo');
     verificar('a pré-visualização (sem os ficheiros WebP) usa só a imagem', !html.includes('<picture>'));

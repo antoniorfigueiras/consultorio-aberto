@@ -108,11 +108,11 @@ async function prepararDados(app) {
     { nome: 'Rui Exemplo', titulo: 'Psicólogo clínico', cedula: '00001', ers: 'E000001', email: 'rui@example.com', paraQuem: ['Adultos', 'Adolescentes'], areas: ['Ansiedade', 'Depressão', 'Luto'], vagas: 'sim' },
     { nome: 'Marta Exemplo', titulo: 'Psicóloga', cedula: '00002', ers: 'E000002', email: 'marta@example.com', paraQuem: ['Adultos'], areas: ['Ansiedade', 'Autoestima', 'Relações'], vagas: 'poucas' },
   ];
-  // E uma clínica, com equipa, em Mosaico, com o petróleo e as fotografias do consultório na abertura
+  // E uma clínica, com equipa, em Mosaico, com o petróleo e as caras da equipa na abertura ("A equipa")
   pedidos.push({
     tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', ers: 'E000003', entidade: 'Mente Serena, Lda.', email: 'ola@example.com',
     paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Luto', 'Relações'], vagas: 'sim',
-    identidade: { familia: 'mosaico', semente: 'mente-serena', matiz: 195, croma: 0.078, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'sala' } },
+    identidade: { familia: 'mosaico', semente: 'mente-serena', matiz: 195, croma: 0.078, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'retrato' } },
     equipa: [
       { nome: 'Ana Exemplo', titulo: 'Psicóloga clínica', cedula: '00003' },
       { nome: 'Bruno Exemplo', titulo: 'Psicólogo clínico', cedula: '00004' },

@@ -41,16 +41,22 @@ function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
  * O aspeto de um site do novo desenho (lib/aspetoDoSite.js), no painel e na app: a família, as cores, o padrão e a
  * abertura, com a pré-visualização ao lado; "Guardar" publica-o, e as 3 versões anteriores ficam para voltar atrás.
  * inicial: a identidade que o site tem (sem ela, começa pela primeira proposta).
- * api: '/api/meu/aspeto' ou '/api/clientes/<id>/aspeto'. imagens: { retrato, sala }, as que o site tem.
+ * api: '/api/meu/aspeto' ou '/api/clientes/<id>/aspeto'. imagens: { retrato, sala }, as que o site tem (numa clínica,
+ * retrato: se alguém da equipa tem fotografia).
  * formulario: o id do formulário dos outros campos (o editor do painel ou o da app). Um aspeto escolhido e por guardar
  * vai nele, num campo escondido, e guarda-se com o "Guardar" de lá; esse formulário avisa depois com o evento
  * EVENTO_ASPETO_GUARDADO, { identidade, anteriores }.
  */
 export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
+// A abertura escolhida (guardada ou não), para o aviso da fotografia (AvisoDaAbertura); e o pedido de outra abertura
+const EVENTO_ABERTURA_ESCOLHIDA = 'abertura-escolhida';
+const EVENTO_USAR_ABERTURA = 'usar-abertura';
 
 export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false }) {
   const [guardada, setGuardada] = useState(inicial);
-  const [escolha, setEscolha] = useState(() => inicial ?? { ...propostasPara({ semente: semente || 'site', gosto: {} })[0], variantes: { inicio: imagens.retrato ? 'retrato' : imagens.sala ? 'sala' : 'tipografico' } });
+  // Sem aspeto guardado, a abertura que as fotografias permitem: o retrato primeiro; numa clínica, a sala e depois a equipa
+  const inicioPorOmissao = clinica ? (imagens.sala ? 'sala' : imagens.retrato ? 'retrato' : 'tipografico') : imagens.retrato ? 'retrato' : imagens.sala ? 'sala' : 'tipografico';
+  const [escolha, setEscolha] = useState(() => inicial ?? { ...propostasPara({ semente: semente || 'site', gosto: {} })[0], variantes: { inicio: inicioPorOmissao } });
   const [anteriores, setAnteriores] = useState(anterioresIniciais);
   const [padroes, setPadroes] = useState(0);
   const [html, setHtml] = useState('');
@@ -83,6 +89,20 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
     const observador = new ResizeObserver(medir);
     observador.observe(elemento);
     return () => observador.disconnect();
+  }, []);
+
+  // A abertura escolhida, para o aviso da fotografia; e o botão dele, "Usar na abertura", que a muda aqui (por guardar)
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(EVENTO_ABERTURA_ESCOLHIDA, { detail: { inicio: escolha.variantes?.inicio } }));
+  }, [escolha]);
+  useEffect(() => {
+    const aoPedir = (evento) => {
+      setEscolha((atual) => ({ ...atual, variantes: { ...atual.variantes, inicio: evento.detail.inicio } }));
+      setMensagem(null);
+      document.getElementById('t-aspeto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.addEventListener(EVENTO_USAR_ABERTURA, aoPedir);
+    return () => window.removeEventListener(EVENTO_USAR_ABERTURA, aoPedir);
   }, []);
 
   // Guardado pelo formulário dos outros campos (com o aspeto escolhido)
@@ -128,7 +148,23 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
 
   const apresentacao = APRESENTACAO[escolha.familia];
   const mudou = !mesma(escolha, guardada);
-  const aberturas = ABERTURAS.map((opcao) => ({ ...opcao, desligada: (opcao.valor === 'retrato' && !imagens.retrato) || (opcao.valor === 'sala' && !imagens.sala) }));
+  // Numa clínica, "O retrato" é "A equipa": as caras dos profissionais com fotografia (lib/sites/familias/comuns.js)
+  const aberturas = ABERTURAS.map((opcao) => ({
+    ...opcao,
+    nome: clinica && opcao.valor === 'retrato' ? 'A equipa' : opcao.nome,
+    desligada: (opcao.valor === 'retrato' && !imagens.retrato) || (opcao.valor === 'sala' && !imagens.sala),
+  }));
+  const ajudaDaAbertura = clinica
+    ? !imagens.retrato && !imagens.sala
+      ? 'Com fotografias da equipa ou da clínica, a abertura pode ter as vossas caras ou a sala.'
+      : !imagens.retrato
+        ? 'Com a fotografia de cada profissional (na equipa), a abertura pode ter as vossas caras.'
+        : 'Com fotografias da clínica, a abertura pode ter a sala.'
+    : !imagens.retrato && !imagens.sala
+      ? 'Com fotografias, a abertura pode ter o retrato ou a sala.'
+      : !imagens.retrato
+        ? 'Com um retrato, a abertura pode tê-lo.'
+        : 'Com fotografias do espaço, a abertura pode ter a sala.';
 
   return (
     <section className="grupo aspeto" aria-labelledby="t-aspeto">
@@ -180,7 +216,7 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
           <h3 className="grupo__subtitulo">A abertura</h3>
           <Escolhas rotulo="A abertura" opcoes={aberturas} valor={escolha.variantes?.inicio} aoEscolher={(inicio) => mudar({ variantes: { inicio } })} />
           {(!imagens.retrato || !imagens.sala) && (
-            <p className="campo__ajuda">{!imagens.retrato && !imagens.sala ? 'Com fotografias, a abertura pode ter o retrato ou a sala.' : !imagens.retrato ? 'Com um retrato, a abertura pode tê-lo.' : 'Com fotografias do espaço, a abertura pode ter a sala.'}</p>
+            <p className="campo__ajuda">{ajudaDaAbertura}</p>
           )}
 
           {anteriores.length > 0 && (
@@ -227,5 +263,31 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * O aviso junto ao retrato (no painel e na app, só num consultório: numa clínica não há retrato): com a abertura que
+ * não o usa (a sala ou o monograma), a fotografia não aparece no topo do site. "Usar na abertura" escolhe "O retrato"
+ * em "O aspeto do site", por guardar como as outras escolhas. inicial: a abertura guardada.
+ */
+export function AvisoDaAbertura({ inicial = 'retrato' }) {
+  const [inicio, setInicio] = useState(inicial);
+  useEffect(() => {
+    const aoEscolher = (evento) => setInicio(evento.detail.inicio);
+    window.addEventListener(EVENTO_ABERTURA_ESCOLHIDA, aoEscolher);
+    return () => window.removeEventListener(EVENTO_ABERTURA_ESCOLHIDA, aoEscolher);
+  }, []);
+  if (inicio === 'retrato') return null;
+  const nome = ABERTURAS.find((opcao) => opcao.valor === inicio)?.nome ?? 'O monograma';
+  return (
+    <div className="aviso aviso--nota aviso-abertura">
+      <p>
+        Esta fotografia não aparece no topo do site: a abertura é «{nome}». Também a podes usar lá.
+      </p>
+      <button className="botao botao--contorno botao--pequeno" type="button" onClick={() => window.dispatchEvent(new CustomEvent(EVENTO_USAR_ABERTURA, { detail: { inicio: 'retrato' } }))}>
+        Usar na abertura
+      </button>
+    </div>
   );
 }

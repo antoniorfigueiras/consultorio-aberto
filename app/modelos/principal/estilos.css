@@ -1222,44 +1222,91 @@ main.seccao {
   width: 60%;
 }
 
-/* O cartão de visita */
+/* O cartão de visita, como os do serviço: com o desenho do site da Inês (a Editorial, nas cores dela, como o site do
+   topo). A frente com o monograma, o nome e o título; atrás, o verso na cor do site, com o código QR numa caixa branca */
 .ui-cartao {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  position: relative;
+  min-height: 170px;
   margin-top: auto;
-  padding: 18px 18px 18px 22px;
-  border-left: 5px solid #A05000;
-  border-radius: 8px;
-  background: var(--branco);
-  box-shadow: 0 18px 34px -20px rgba(20, 53, 45, 0.55);
-  rotate: -2deg;
 }
 
-.ui-cartao div {
+.ui-cartao__frente,
+.ui-cartao__verso {
+  position: absolute;
   display: grid;
-  gap: 2px;
-  font-size: 12px;
-  color: var(--grafite);
+  width: 68%;
+  aspect-ratio: 85 / 55;
+  box-sizing: border-box;
+  border-radius: 6px;
+  box-shadow: 0 18px 34px -20px rgba(20, 53, 45, 0.55);
 }
 
-.ui-cartao strong {
+/* O verso fica atrás, à direita: o código e a chamada no lado que se vê */
+.ui-cartao__verso {
+  top: 0;
+  right: 0;
+  align-content: center;
+  justify-items: end;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #A05000;
+  color: #FFFFFF;
   font-family: var(--letra-titulos);
-  font-size: 19px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: right;
+  rotate: 4deg;
+}
+
+.ui-cartao__verso > span:last-child {
+  max-width: 7em;
+}
+
+.ui-cartao__qr {
+  display: block;
+  width: 58px;
+  padding: 5px;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.ui-cartao__qr svg {
+  display: block;
+  width: 100%;
+}
+
+.ui-cartao__frente {
+  bottom: 0;
+  left: 0;
+  align-content: end;
+  gap: 2px;
+  padding: 14px 16px;
+  background: #F9F5F2;
+  color: #24170F;
+  font-size: 12px;
+  rotate: -3deg;
+}
+
+.ui-cartao__monograma {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  color: #884200;
+  font-family: var(--letra-titulos);
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: -0.06em;
+}
+
+.ui-cartao__frente strong {
+  font-family: var(--letra-titulos);
+  font-size: 18px;
   font-weight: 400;
-  color: var(--tinta);
 }
 
-.ui-cartao__chamada {
-  margin-top: 8px;
+.ui-cartao__frente span:last-child {
+  color: #884200;
   font-weight: 600;
-  color: var(--tinta);
-}
-
-.ui-cartao svg {
-  flex: none;
-  width: 30%;
 }
 
 /* O diretório */

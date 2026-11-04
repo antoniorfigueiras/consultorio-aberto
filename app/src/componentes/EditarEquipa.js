@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import AcertarFoco from './AcertarFoco';
 import { idNovo } from '@/lib/equipa';
 import { PROFISSOES } from '@/lib/profissao';
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
@@ -12,8 +13,9 @@ const FORMATOS = 'image/jpeg,image/png,image/webp';
  * profissao: a da clínica, para os profissionais novos (numa clínica multidisciplinar, cada um escolhe a sua).
  * Vai para o servidor num campo escondido ("equipa", em JSON), quando se guarda o formulário (lib/equipa.js).
  * A fotografia de cada um muda logo, pela rota das imagens (api), mas só depois de o profissional estar guardado.
+ * apiDoFoco: só no painel (/api/clientes/<id>/foco), para marcar o ponto mais importante de cada fotografia (AcertarFoco).
  */
-export default function EditarEquipa({ inicial = [], api, erro, profissionaisIncluidos, anuidadeExtra, profissao = 'psicologia' }) {
+export default function EditarEquipa({ inicial = [], api, apiDoFoco = '', erro, profissionaisIncluidos, anuidadeExtra, profissao = 'psicologia' }) {
   const [membros, setMembros] = useState(() => inicial.map((membro) => ({ ...membro, areas: (membro.areas ?? []).join(', ') })));
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
@@ -110,7 +112,9 @@ export default function EditarEquipa({ inicial = [], api, erro, profissionaisInc
               </div>
             </div>
             <div className="membro-editor__foto">
-              {membro.fotografia ? (
+              {membro.fotografia && apiDoFoco ? (
+                <AcertarFoco key={membro.fotografia} api={apiDoFoco} nome={membro.fotografia} descricao={`Fotografia de ${membro.nome}`} />
+              ) : membro.fotografia ? (
                 <img src={`/api/fotografias/${membro.fotografia}`} alt={`Fotografia de ${membro.nome}`} />
               ) : (
                 <p className="campo__ajuda">Sem fotografia: o site mostra as iniciais.</p>
