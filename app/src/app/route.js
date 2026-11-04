@@ -2,7 +2,7 @@ import { conviteHtml, quemConvida } from '@/lib/convites';
 import { fundadoresHtml } from '@/lib/fundadores';
 import { valoresDaExperiencia } from '@/lib/experimenta';
 import { colegaHtml, colegaQueConvida, valoresDaPaginaPrincipal } from '@/lib/lancamento';
-import { paginaPrincipal, respostaHtml } from '@/lib/modelo';
+import { ler, paginaPrincipal, respostaHtml } from '@/lib/modelo';
 import { origemPrincipal, scriptOrigem } from '@/lib/origens';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +24,8 @@ export function GET(pedido) {
       fundadoresHtml: fundadoresHtml(),
       conviteHtml: conviteHtml(convidou) || colegaHtml(daLista),
       scriptOrigem: `<script>\n${scriptOrigem({ pagina: 'inicio', de, convite, colega })}</script>`,
+      // As setas, os pontos e o arrastar da secção "Os desenhos"
+      scriptDesenhos: `<script>\n${ler('principal/desenhos.js')}</script>`,
     }),
   );
 }

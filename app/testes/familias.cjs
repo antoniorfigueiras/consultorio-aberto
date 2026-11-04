@@ -112,6 +112,17 @@ executar(async () => {
     verificar('os glifos do monograma não se servem', (await obter('/recursos/sites/glifos/newsreader.json')).status === 404);
     verificar('nem nada fora das pastas do desenho', (await obter('/recursos/sites/../principal/config.json')).status === 404);
 
+    // ---------- Na página principal, "Os desenhos": os quatro exemplos, com as imagens de scripts/exemplos.cjs ----------
+    html = await texto('/');
+    const exemplosNaPrincipal = ['ines', 'rita', 'nutricao', 'teresa'];
+    verificar(
+      'a página principal mostra os quatro desenhos, cada um a levar ao seu exemplo',
+      html.includes('id="desenhos"') && exemplosNaPrincipal.every((nome) => html.includes(`href="/exemplos/${nome}"`) && html.includes(`src="/recursos/principal/exemplos/${nome}.webp"`)),
+    );
+    const imagens = await Promise.all(exemplosNaPrincipal.map((nome) => obter(`/recursos/principal/exemplos/${nome}.webp`)));
+    verificar('e as imagens servem-se', imagens.every((resposta) => resposta.status === 200 && resposta.headers.get('content-type') === 'image/webp'));
+    verificar('o resto da pasta da página principal não', (await obter('/recursos/principal/config.json')).status === 404 && (await obter('/recursos/principal/index.html')).status === 404);
+
     // ---------- As páginas interiores ----------
     html = await texto('/exemplos/ines/privacidade');
     verificar('o aviso de privacidade, no mesmo desenho e com a identificação legal', html.includes('data-familia="editorial"') && html.includes('Que dados recolho') && html.includes('<dt>Cédula profissional</dt><dd>N.º 00000'));

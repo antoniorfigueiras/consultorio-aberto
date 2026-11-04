@@ -209,7 +209,7 @@
       <p class="sobretitulo">Os desenhos</p>
       <h2 class="desenhos__titulo" id="t-desenhos">Quatro desenhos, <em>a tua cor</em>.</h2>
       <p class="desenhos__intro">Cada site parte de um de quatro desenhos e ganha as cores, o monograma e o padrão de quem o tem. No questionário, escolhes entre três propostas feitas para ti, e na tua app mudas quando quiseres.</p>
-      <ul class="desenhos">
+      <ul class="desenhos" data-desenhos>
         <li>
           <a class="desenho" href="/exemplos/ines">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/ines.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
@@ -243,6 +243,12 @@
           </a>
         </li>
       </ul>
+      <!-- As setas e os pontos (um por desenho): o desenhos.js cria os pontos e mostra isto só quando a fila não cabe -->
+      <div class="desenhos__controlo" data-desenhos-controlo hidden>
+        <button type="button" class="desenhos__seta" data-desenhos-anterior aria-label="Desenho anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="desenhos__pontos"></div>
+        <button type="button" class="desenhos__seta" data-desenhos-seguinte aria-label="Desenho seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
       <p class="desenhos__nota">Abre um para ver o site de exemplo inteiro.</p>
     </div>
   </section>
@@ -598,6 +604,7 @@
   <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
 </div>
 {{{scriptExperimenta}}}
+{{{scriptDesenhos}}}
 {{{scriptOrigem}}}
 </body>
 </html>

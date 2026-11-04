@@ -138,7 +138,10 @@ Datas que mandam:
     - o aspeto escolhido e por guardar também se guarda com o "Guardar" e o "Publicar" dos outros campos (no painel e na app), que antes o deixavam para trás;
     - as 3 versões anteriores, para voltar atrás;
     - o teste `aspeto`.
-11. **A página principal:** a secção "Experimenta" mostra o nome do visitante a virar monograma e propostas.
+11. **A página principal:**
+    - **feito a 4/11:** a secção "Os desenhos" (depois de "Como funciona"), com os quatro exemplos num telemóvel cada, as palavras de cada família e a ligação ao exemplo inteiro (as imagens saem de `app/scripts/exemplos.cjs`); a secção "Experimenta" já escolhe a família e a cor; o preço já não fala de estilos;
+    - a secção "Experimenta" a mostrar o nome do visitante a virar monograma e propostas;
+    - o desenho do topo (o site e a app lado a lado) ainda imita o desenho antigo: o retrato num arco com as iniciais.
 12. **A migração:**
     - **feito a 3/11:** a tradução do aspeto antigo numa identidade (`identidade/migracao.js`, `identidadeDoAspetoAntigo`). A família vem do estilo e da letra (claro e suave para o Atelier, fotografia e escuro para a Editorial, minimal para a Essencial); o tom e o croma vêm da cor, ou da cor da profissão. Com teste, no `identidade`;
     - **feito a 3/11:** `migrarIdentidades()` ao abrir a base de dados (com a tradução acima; um site que ainda não passou por ela desenha-se com a mesma tradução, `clienteComIdentidade` em `lib/modelo.js`), o `/exemplo` na Editorial e o desenho antigo apagado (`ESTILOS`, `CORES`, `LETRAS`, `modelos/site/*.html`, `estilos.css`, os campos `estilo`, `cor` e `letra`). A secção "Experimenta" (ponto 11) já escolhe a família e a cor. Ficam `modelos/site/site.js` e `profissoes.json`;

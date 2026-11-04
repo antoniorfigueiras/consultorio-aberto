@@ -1408,6 +1408,97 @@ main.seccao {
   font-size: 15px;
 }
 
+/* Com o desenhos.js, quando a fila desliza: sem a barra do browser, com a mão para arrastar e, por baixo, as setas e os
+   pontos (o do desenho à vista, comprido) */
+.desenhos--a-deslizar {
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+.desenhos--a-deslizar::-webkit-scrollbar {
+  display: none;
+}
+
+.desenhos--a-arrastar {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.desenhos--a-arrastar .desenho {
+  pointer-events: none;
+}
+
+.desenhos__controlo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.desenhos__controlo[hidden] {
+  display: none;
+}
+
+.desenhos__seta {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.desenhos__seta svg {
+  width: 20px;
+  height: 20px;
+}
+
+.desenhos__seta:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.desenhos__pontos {
+  display: flex;
+}
+
+.desenhos__ponto {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.desenhos__ponto::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--grafite) 60%, transparent);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.desenhos__ponto[aria-current='true']::before {
+  width: 22px;
+  background: var(--tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desenhos__ponto::before {
+    transition: none;
+  }
+}
+
 .desenhos__nota {
   margin-top: 28px;
   color: var(--grafite);

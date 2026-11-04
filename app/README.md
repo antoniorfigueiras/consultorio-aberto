@@ -235,6 +235,7 @@ O GitHub corre os três a cada `git push` (`.github/workflows/testes.yml`): vês
 | Profissões escondidas (nutrição, fisioterapia e terapia da fala) | `modelos/site/profissoes.json` (tirar `"oculta": true` para abrir uma) |
 | O fornecedor do servidor, que aparece no acordo de dados e no aviso de privacidade | `modelos/principal/config.json` (`fornecedorServidor`) |
 | Textos da página principal | `modelos/principal/index.html` |
+| As imagens dos quatro exemplos na página principal ("Os desenhos"), depois de mudar uma família ou um exemplo | `npm test -- pwa` e `node scripts/exemplos.cjs`, que as grava em `modelos/principal/exemplos/` |
 | O que os sites dizem (os textos, os botões, a parte legal) e as páginas comuns a todas as famílias | `src/lib/sites/contexto.js`, `src/lib/sites/pagina.js`, `src/lib/sites/privacidade.js` e `modelos/sites/base.css` |
 | O que os sites fazem no browser (esconder o que já passou, contar as visitas) | `modelos/site/site.js` |
 | Frases das outras línguas nos sites | `src/lib/modelo.js` (`LINGUAS`) |
