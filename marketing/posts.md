@@ -93,14 +93,14 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 1. **Capa:** A agenda está cheia. *E agora?*
 2. Diz no site que não tens *vagas*. E muda quando abrir uma. Quem liga para um consultório cheio sem saber fica com má impressão. (O site sem vagas.)
 3. Oferece a lista de *espera*. Em vez do silêncio, uma alternativa: «Deixe o seu contacto e aviso quando abrir uma vaga.» (A lista de espera, no site.)
-4. Recomenda colegas com *vagas*. Ninguém fica sem resposta, e um dia são os colegas a recomendar-te a ti. (Os colegas com vagas.)
+4. Indica colegas com *vagas*. Quem te procura não fica sem resposta. E quando és tu que tens vagas, apareces nos sites dos colegas cheios. (Os colegas com vagas.)
 5. No Consultório Aberto, isto faz-se *num toque*. As vagas, a lista de espera e a rede de colegas, no teu telemóvel. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**
 
 > Ter a agenda cheia é bom. Deixar pessoas sem resposta, nem tanto.
 >
-> Três passos para não perderes ninguém: dizer as vagas, oferecer a lista de espera e recomendar colegas.
+> Três passos para não perderes ninguém: dizer as vagas, oferecer a lista de espera e indicar colegas com vagas.
 >
 > No Consultório Aberto, fazem-se no telemóvel. Abrimos em breve (ligação na bio).
 >

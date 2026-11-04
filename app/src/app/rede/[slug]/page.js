@@ -38,12 +38,18 @@ export default async function ColegasComVagas({ params }) {
           <h1 className="titulo-pagina">Colegas com vagas</h1>
           <p className="intro">
             {nome} não tem vagas de momento.
-            {colegas.length > 0 && ` Estes ${diretorio.varios} da mesma rede têm, ${onde}. Primeiro, os que trabalham as mesmas áreas.`}
+            {colegas.length > 0 && ` Estes ${diretorio.varios} têm, ${onde}.`}
           </p>
           {colegas.length > 0 && (
-            <p className="rede__esperar">
-              Prefere esperar? <a href={listaDeEspera}>Pedir para ficar na lista de espera de {nome}</a>
-            </p>
+            <>
+              {/* A lista é automática: dizê-lo é honesto com o paciente e protege o profissional (não endossa ninguém) */}
+              <p className="rede__aviso">
+                A lista é automática: mostra colegas com vagas, primeiro os que trabalham as mesmas áreas. Não é uma recomendação pessoal de {nome}.
+              </p>
+              <p className="rede__esperar">
+                Prefere esperar? <a href={listaDeEspera}>Pedir para ficar na lista de espera de {nome}</a>
+              </p>
+            </>
           )}
         </header>
 
@@ -69,7 +75,7 @@ export default async function ColegasComVagas({ params }) {
         )}
 
         <p className="nota-rede">
-          A rede Consultório Aberto junta profissionais que se recomendam uns aos outros quando não têm vagas. Ninguém paga nem recebe por isso.
+          A rede Consultório Aberto mostra colegas com vagas a quem chega ao site de um profissional sem vagas. Ninguém paga nem recebe por isso.
           {colegas.length > 0 && (
             <>
               {' '}

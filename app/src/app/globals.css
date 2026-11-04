@@ -1725,7 +1725,13 @@ a {
 }
 
 .rede__topo .intro {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.rede__aviso {
+  margin: 0 0 12px;
+  color: var(--grafite);
+  font-size: 14px;
 }
 
 .rede__esperar {

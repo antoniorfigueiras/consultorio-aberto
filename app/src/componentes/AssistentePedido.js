@@ -1566,8 +1566,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <Fichas rotulo="Aceitas novos pacientes" opcoes={VAGAS} escolhidas={[respostas.vagas]} aoEscolher={(valor) => mudar('vagas', valor)} />
             <h2 className="passo__subtitulo">Queres fazer parte da rede de colegas?</h2>
             <p className="passo__ajuda">
-              Quando estiveres cheio, o teu site sugere colegas com vagas e ninguém fica sem resposta. Quando tiveres vagas, apareces nos sites de colegas cheios.
-              Ninguém paga nem recebe por isso.
+              Quando estiveres sem vagas, o teu site indica colegas com vagas e ninguém fica sem resposta. Quando tiveres vagas, apareces nos sites de colegas cheios.
+              A lista é automática, sem perfis nem avaliações, e ninguém paga nem recebe por isso.
             </p>
             <Fichas rotulo="Rede de colegas" opcoes={REDE} escolhidas={[respostas.rede]} aoEscolher={(valor) => mudar('rede', valor)} />
           </>

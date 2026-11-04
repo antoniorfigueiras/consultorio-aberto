@@ -30,7 +30,7 @@ const TEXTOS = {
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.',
     comTextos: 'ajuda-te a aparecer no Google',
     osTextos: 'Os meus textos',
-    rede: 'Quando estiveres sem vagas, o teu site sugere colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
+    rede: 'Quando estiveres sem vagas, o teu site indica colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. A lista é automática, e o site diz aos pacientes que não é uma recomendação tua. Ninguém paga nem recebe por isso.',
     diretorio:
       'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as vagas, com a ligação para o teu site.',
   },
@@ -49,7 +49,7 @@ const TEXTOS = {
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que a clínica acompanha. Cada um ganha uma página no site e ajuda a clínica a aparecer no Google.',
     comTextos: 'ajuda a clínica a aparecer no Google',
     osTextos: 'Os textos',
-    rede: 'Quando a clínica estiver sem vagas, o site sugere colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
+    rede: 'Quando a clínica estiver sem vagas, o site indica colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. A lista é automática, e o site diz aos pacientes que não é uma recomendação vossa. Ninguém paga nem recebe por isso.',
     diretorio:
       'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o nome da clínica, o título, a cidade, as áreas e as vagas, com a ligação para o site.',
   },

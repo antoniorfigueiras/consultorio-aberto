@@ -532,8 +532,8 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t,
-          titulo: 'Recomenda colegas com *vagas*.',
-          texto: 'Ninguém fica sem resposta, e um dia são os colegas a recomendar-te a ti.',
+          titulo: 'Indica colegas com *vagas*.',
+          texto: 'Quem te procura não fica sem resposta. E quando és tu que tens vagas, apareces nos sites dos colegas cheios.',
           visual: telemovelEmBaixo('rede', { y: 640 }),
         }),
       (n, t) =>
