@@ -1,13 +1,13 @@
 <section class="folha cartaz">
+  <div class="cartaz__fundo" aria-hidden="true">{{{decoracaoDoCartaz}}}</div>
+  <div class="cartaz__monograma" aria-hidden="true">{{{monogramaSvg}}}</div>
   <p class="cartaz__nome">{{nome}}</p>
   <p class="cartaz__titulo">{{titulo}}</p>
   <h1 class="cartaz__chamada">Marque a sua consulta</h1>
-  <div class="cartaz__qr" role="img" aria-label="Código QR para {{enderecoCurto}}">{{{qrSvg}}}</div>
-  <p class="cartaz__endereco">{{enderecoCurto}}</p>
-  <p class="cartaz__telefone">{{telefone}}</p>
-  <div class="cartaz__identificacao">
-    <p>{{cedulaTexto}}</p>
-    <p>{{registoTexto}}</p>
-    <p>{{moradaPapel}}</p>
+  <div class="cartaz__painel">
+    <div class="cartaz__qr" role="img" aria-label="Código QR para {{enderecoCurto}}">{{{qrSvg}}}</div>
+    <p class="cartaz__endereco">{{{enderecoParaPartir}}}</p>
+    <p class="cartaz__telefone">{{telefone}}</p>
   </div>
+  <p class="cartaz__identificacao">{{identificacaoDoCartaz}}</p>
 </section>

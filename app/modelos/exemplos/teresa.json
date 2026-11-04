@@ -40,6 +40,18 @@
       "O acompanhamento começa por uma avaliação, com testes adequados à idade e uma conversa com a família. A partir daí, combinamos os objetivos e a frequência das sessões.",
       "Nas sessões com crianças, o trabalho é feito através de jogos e atividades. No fim de cada sessão, a família recebe orientações para casa."
     ],
+    "comoChegar": [
+      "O consultório fica no rés-do-chão, com entrada pelo pátio. Na sala de espera há livros e jogos para os irmãos.",
+      "Há lugares de estacionamento na rua e uma paragem de autocarro em frente."
+    ],
+    "comoOnline": [
+      "As sessões online são por videochamada e servem sobretudo adolescentes e adultos. Com as crianças mais pequenas, a família participa e ajuda nas atividades.",
+      "Antes da primeira sessão, envio por email o que é preciso ter à mão."
+    ],
+    "naoAcompanho": ["Bebés com dificuldades na alimentação: indico colegas que trabalham com esta idade"],
+    "perguntas": [
+      { "pergunta": "A família pode ajudar em casa?", "resposta": "Sim. No fim de cada sessão, explico o que se trabalhou e deixo atividades simples para fazer em casa durante a semana." }
+    ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que motivou o pedido e começa a avaliação. Se tiver relatórios da escola ou de outros profissionais, traga-os.",
     "sobre": [
       "Sou terapeuta da fala e trabalho com crianças, adolescentes e adultos, sobretudo na linguagem, na fala, na gaguez e na leitura e escrita.",

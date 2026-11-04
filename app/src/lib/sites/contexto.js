@@ -171,11 +171,12 @@ export function contextoDoSite(cliente, ligacoes) {
     criadoEm: texto.criadoEm,
     atualizadoEm: texto.atualizadoEm,
   }));
-  const perguntas = [
-    ...(Array.isArray(dados.perguntas) ? dados.perguntas.filter((item) => item?.pergunta && item?.resposta) : []),
-    ...(profissao.perguntas ?? []),
-    { pergunta: 'E se precisar de desmarcar?', resposta: dados.desmarcacao },
-  ];
+  // As próprias (lib/perguntas.js) primeiro; uma da profissão que a pessoa escreveu à sua maneira sai, para não repetir
+  const proprias = Array.isArray(dados.perguntas) ? dados.perguntas.filter((item) => item?.pergunta && item?.resposta) : [];
+  const chave = (texto) => texto.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase().trim();
+  const escritas = new Set(proprias.map((item) => chave(item.pergunta)));
+  const deSempre = [...(profissao.perguntas ?? []), { pergunta: 'E se precisar de desmarcar?', resposta: dados.desmarcacao }];
+  const perguntas = [...proprias.map(({ pergunta, resposta }) => ({ pergunta, resposta })), ...deSempre.filter((item) => !escritas.has(chave(item.pergunta)))];
 
   // ---------- A parte legal (nenhuma família a muda): a identificação que a lei pede num site de saúde ----------
   // Decreto-Lei n.º 7/2004, artigo 10.º, e Regulamento da ERS n.º 1058/2016 (ver pesquisa/06-revisao-juridica.md)
@@ -265,6 +266,10 @@ export function contextoDoSite(cliente, ligacoes) {
     primeiraConsulta: dados.primeiraConsulta,
     sobre: dados.sobre ?? [],
     formacao: Array.isArray(dados.formacao) ? dados.formacao : [],
+    // O caminho até à consulta, escrito pela pessoa: como chegar ao consultório (com ou sem fotografias) e, nas consultas
+    // online, o texto dela em vez dos 3 passos iguais em todos os sites
+    comoChegar: Array.isArray(dados.comoChegar) ? dados.comoChegar : [],
+    comoOnline: online && Array.isArray(dados.comoOnline) ? dados.comoOnline : [],
     online,
     passosOnline: online ? passosOnline(voz) : [],
     quandoNao: Array.isArray(dados.naoAcompanho) ? dados.naoAcompanho : [],

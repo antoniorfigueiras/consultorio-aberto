@@ -1,9 +1,12 @@
 <div class="cartao cartao--verso">
+  <div class="cartao__fundo" aria-hidden="true">{{{decoracaoDoVerso}}}</div>
   <div class="cartao__conteudo">
     <div class="cartao__qr" role="img" aria-label="Código QR para {{enderecoCurto}}">{{{qrSvg}}}</div>
-    <div>
+    <div class="cartao__contactos">
       <p class="cartao__chamada">Marque a sua consulta</p>
-      <p class="cartao__endereco">{{enderecoCurto}}</p>
+      <p class="cartao__telefone">{{telefone}}</p>
+      <p>{{{emailParaPartir}}}</p>
+      <p class="cartao__endereco">{{{enderecoParaPartir}}}</p>
       <p class="cartao__morada">{{moradaPapel}}</p>
     </div>
   </div>

@@ -10,6 +10,7 @@ import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/modelo';
+import { desenhoDasPecas } from '@/lib/sites/pecas';
 import { chavePublica } from '@/lib/notificacoes';
 import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/rede';
 import { clienteDaSessao } from '@/lib/sessao';
@@ -47,14 +48,15 @@ export default async function Meu({ searchParams }) {
   const { dados } = cliente;
   const { nome, titulo, fotografia = '', vagas = 'sim', rede = 'nao', diretorio = 'sim', vagasAtualizadoEm = '' } = dados;
   const publicado = cliente.estado === 'publicado';
-  const { cor, corClara, corTexto, ordem } = profissoes()[dados.profissao] ?? profissoes().psicologia;
+  const { ordem } = profissoes()[dados.profissao] ?? profissoes().psicologia;
   // Numa clínica, quem usa a app gere-a: fala-se com essa pessoa, mas o nome, o site e as vagas são da clínica
   const clinica = dados.tipo === 'clinica';
   // A imagem para partilhar também é publicidade em saúde: leva a cédula, quem a emite e o registo na ERS (uma linha cada).
   // Uma clínica não tem cédula própria (as de cada um estão no site): leva o registo na ERS ou, sem ele, o NIF.
+  // O «n.º» fica colado ao número (um espaço que não parte): na imagem, a linha nunca acaba em «n.º».
   const identificacao = clinica
-    ? [dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : ''].filter(Boolean)
-    : [`Cédula n.º ${dados.cedula} · ${ordem}`, dados.ers ? `Registo ERS n.º ${dados.ers}` : ''].filter(Boolean);
+    ? [dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : ''].filter(Boolean)
+    : [`Cédula n.º ${dados.cedula} · ${ordem}`, dados.ers ? `Registo ERS n.º ${dados.ers}` : ''].filter(Boolean);
   const quemEscreve = clinica ? `Olá! Escrevo em nome de ${nome}.` : `Olá, sou ${nome}.`;
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
@@ -83,7 +85,24 @@ export default async function Meu({ searchParams }) {
       publicado={publicado}
       linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkDeMensagem(config, `${quemEscreve} Queria mudar no ${clinica ? 'nosso' : 'meu'} site: `)}
-      partilha={publicado ? { nome, titulo, fotografia, cor, corClara, corTexto, identificacao, clinica, endereco: enderecoCurto(enderecoCompleto(cliente, origem)) } : null}
+      partilha={
+        publicado
+          ? {
+              nome,
+              titulo,
+              cidade: dados.cidade ?? '',
+              online,
+              areas: dados.areas ?? [],
+              // O retrato ou, sem ele (numa clínica, por exemplo), a primeira fotografia do espaço
+              fotografia: fotografia || dados.galeria?.[0] ? `/api/fotografias/${fotografia || dados.galeria[0]}` : '',
+              identificacao,
+              clinica,
+              endereco: enderecoCurto(enderecoCompleto(cliente, origem)),
+              // O desenho do site (a família, as cores, o monograma e as letras), para a imagem ter o aspeto dele
+              desenho: desenhoDasPecas(cliente),
+            }
+          : null
+      }
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       horariosLivres={horariosFuturos(dados.horariosLivres)}

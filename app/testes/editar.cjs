@@ -1,5 +1,5 @@
 // O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, as consultas e os preços (lib/servicos.js),
-// republicação, fotografia e o aviso que recebes
+// o caminho até à consulta e as perguntas próprias (lib/perguntas.js), republicação, fotografia e o aviso que recebes
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -115,6 +115,48 @@ executar(async () => {
     r = await obter('/api/meu/site', comoMarta({ ...corpo, formacao: 'Especialista em Psicologia Clínica e da Saúde' }));
     verificar('«especialista» passa por agora (a pergunta do título da Ordem ainda não existe)', r.status === 200);
 
+    // O caminho até à consulta, "quando não sou a pessoa certa" e as perguntas próprias (lib/perguntas.js)
+    const seccao = (id) => site().match(new RegExp(`<section[^>]* id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+    const caminho = {
+      comoChegar: 'Fica no 2.º andar, com elevador.\n\nHá estacionamento na rua de trás.',
+      comoOnline: 'As consultas online são por videochamada; o link chega por email na véspera.',
+      naoAcompanho: 'Crianças com menos de 12 anos: indico colegas que as acompanham',
+      perguntas: JSON.stringify([
+        { pergunta: 'Atendes ao sábado?', resposta: 'Sim, de manhã, uma vez por mês.' },
+        { pergunta: 'Há fatura? Posso pedir reembolso ao seguro?', resposta: 'Sim, passo sempre fatura com o teu NIF.' },
+        { pergunta: '', resposta: '' },
+      ]),
+    };
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, ...caminho }));
+    resposta = await r.json();
+    const comCaminho = base.cliente('Marta Edita').dados;
+    verificar(
+      'o caminho, o "quando não" e as perguntas guardam-se (a pergunta vazia sai)',
+      r.status === 200 && comCaminho.comoChegar?.length === 2 && comCaminho.naoAcompanho?.length === 1 && comCaminho.perguntas?.length === 2 && resposta.perguntas?.length === 2,
+      JSON.stringify(resposta).slice(0, 200),
+    );
+    verificar('como chegar aparece na secção do consultório, mesmo sem fotografias do espaço', seccao('caminho').includes('Há estacionamento na rua de trás.'));
+    verificar(
+      'o texto das consultas online fica no lugar dos 3 passos e da frase de sempre',
+      seccao('online').includes('o link chega por email na véspera') && !seccao('online').includes('Escolha um sítio calmo') && !seccao('online').includes('no computador ou no telemóvel'),
+    );
+    verificar('a secção "quando não sou a pessoa certa" aparece', seccao('quando-nao').includes('indico colegas que as acompanham'));
+    const faq = seccao('perguntas');
+    verificar(
+      'as perguntas próprias vêm antes das da profissão, e a da profissão que foi reescrita não se repete',
+      faq.indexOf('Atendes ao sábado?') > -1 && faq.indexOf('Atendes ao sábado?') < faq.indexOf('Como sei se preciso de um psicólogo?') && faq.split('Há fatura?').length === 2 && faq.includes('passo sempre fatura'),
+    );
+    verificar('as perguntas contam no aviso', await esperarPor(() => avisos().at(-1)?.texto?.includes('as perguntas frequentes')), avisos().at(-1)?.texto);
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, perguntas: JSON.stringify([{ pergunta: 'Funciona?', resposta: 'Sim, a terapia vai curar a ansiedade.' }]) }));
+    resposta = await r.json();
+    verificar('uma resposta com uma palavra que o código não deixa usar é recusada', r.status === 400 && resposta.erros?.perguntas?.includes('«curar»'), JSON.stringify(resposta.erros));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, perguntas: JSON.stringify([{ pergunta: 'Atendes ao sábado?', resposta: '' }]) }));
+    verificar('uma pergunta sem resposta é recusada', r.status === 400 && (await r.json()).erros?.perguntas?.includes('Falta a resposta'));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, comoChegar: 'Um.\n\nDois.\n\nTrês.\n\nQuatro.' }));
+    verificar('como chegar tem no máximo 3 parágrafos', r.status === 400 && (await r.json()).erros?.comoChegar === 'No máximo 3 parágrafos.');
+    r = await obter('/api/meu/site', comoMarta(corpo));
+    verificar('guardar sem as perguntas no pedido não as apaga', r.status === 200 && base.cliente('Marta Edita').dados.perguntas?.length === 2);
+
     // A Rita (por rever) vê a própria fotografia na app; sem sessão, ou com a sessão de outra pessoa, não
     const fotoRita = base.cliente('Rita Por Rever').dados.fotografia;
     verificar('cliente por rever vê a própria fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoRita } })).status === 200);
@@ -125,9 +167,10 @@ executar(async () => {
     r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...corpo, servicos: servicos('45 €') }, sessaoRita) });
     verificar('cliente por rever guarda sem publicar', r.status === 200 && !fs.existsSync(path.join(app.publicar, rita.slug)));
 
-    // No painel, o mesmo editor das consultas e dos preços, com os serviços guardados
+    // No painel, os mesmos editores das consultas e das perguntas, com o que a Marta guardou
     const painel = await (await obter(`/painel/${marta.id}`, { headers: { cookie: admin } })).text();
     verificar('o painel tem as consultas e os preços, com os serviços da Marta', painel.includes('Consultas e preços') && painel.includes('Primeira consulta'));
+    verificar('o painel tem as perguntas próprias e como chegar', painel.includes('As tuas perguntas frequentes') && painel.includes('Atendes ao sábado?') && painel.includes('estacionamento na rua de trás'));
 
     // As vagas continuam a funcionar
     r = await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessaoMarta) });

@@ -6,6 +6,7 @@ import { normalizarEquipa } from '@/lib/equipa';
 import { apagarFotografias } from '@/lib/fotografias';
 import { profissoes } from '@/lib/modelo';
 import { retirarSite } from '@/lib/publicar';
+import { normalizarPerguntas } from '@/lib/perguntas';
 import { espelhoDaPrincipal, normalizarServicos } from '@/lib/servicos';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
@@ -54,6 +55,14 @@ export async function PUT(pedido, { params }) {
     else servicos = lidos.servicos;
   }
 
+  // As perguntas frequentes próprias (componentes/EditarPerguntas.js, lib/perguntas.js)
+  let perguntas = null;
+  if (corpo.perguntas !== undefined) {
+    const lidas = normalizarPerguntas(corpo.perguntas, { profissao: corpo.profissao ?? cliente.dados.profissao });
+    if (lidas.erro) erros.perguntas = lidas.erro;
+    else perguntas = lidas.perguntas;
+  }
+
   // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
   if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {
     erros.dominio = 'Já existe outro cliente com este domínio.';
@@ -84,6 +93,7 @@ export async function PUT(pedido, { params }) {
       fotografia: cliente.dados.fotografia ?? '',
       ...(equipa ? { equipa } : {}),
       ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}),
+      ...(perguntas ? { perguntas } : {}),
       vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
     },
   });

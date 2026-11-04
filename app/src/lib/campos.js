@@ -55,6 +55,24 @@ export const CAMPOS = {
     ajuda: 'Só para quem dá consultas apenas online: a lei pede a morada onde está estabelecido (pode ser a do registo na ERS). Fica só no fundo do site, não nos contactos.',
   },
   mapa: { rotulo: 'Link do Google Maps', max: 500, tipo: 'url', ajuda: 'Opcional. No Google Maps, carrega em Partilhar e copia o link.' },
+  // O caminho até à consulta (lib/sites/familias/*.js): o primeiro aparece com as fotografias do espaço, o segundo no lugar
+  // dos 3 passos online iguais em todos os sites
+  comoChegar: {
+    rotulo: 'Como chegar ao consultório',
+    paragrafos: true,
+    maxParagrafos: 3,
+    maxParagrafo: 500,
+    verificar: true,
+    ajuda: 'O andar, se há elevador, onde estacionar, os transportes mais perto. Aparece com as fotografias do espaço. Até 3 parágrafos, separados por uma linha em branco.',
+  },
+  comoOnline: {
+    rotulo: 'Como são as consultas online',
+    paragrafos: true,
+    maxParagrafos: 3,
+    maxParagrafo: 500,
+    verificar: true,
+    ajuda: 'A plataforma, como chega o link, o que a pessoa precisa de ter (um sítio calmo, auscultadores). Em branco, o site mostra três passos simples. Até 3 parágrafos.',
+  },
   duracao: { rotulo: 'Duração da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 50 minutos.' },
   preco: { rotulo: 'Preço da consulta', obrigatorio: true, max: 40, ajuda: 'Por exemplo, 55 €.' },
   marcacaoOnline: {
@@ -84,6 +102,15 @@ export const CAMPOS = {
   },
   primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Se deixares em branco, usamos um texto simples.' },
   sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, verificar: true, ajuda: 'Quem és e como são as consultas. Separa os parágrafos com uma linha em branco.' },
+  // A secção "Quando não sou a pessoa certa" (lib/sites/familias/*.js), uma linha cada
+  naoAcompanho: {
+    rotulo: 'Quando não és a pessoa certa',
+    lista: true,
+    maxItens: 6,
+    maxItem: 160,
+    verificar: true,
+    ajuda: 'Uma situação por linha, e o que a pessoa pode fazer. Por exemplo, Crianças com menos de 12 anos: indico colegas que as acompanham. Ajuda quem procura a chegar ao sítio certo.',
+  },
   // Aparece ao lado do "Sobre", uma linha cada (lib/sites/familias/*.js)
   formacao: {
     rotulo: 'Formação',
@@ -149,10 +176,11 @@ export const GRUPOS_PEDIDO = [
   // preço da consulta principal (lib/servicos.js)
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'comoOnline', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'comoChegar', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
     servicos: true,
   },
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao'] },
+  // perguntas: o grupo onde os editores põem as perguntas frequentes próprias (componentes/EditarPerguntas.js)
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'naoAcompanho'], perguntas: true },
 ];
 
 export const GRUPOS_EDITOR = [
@@ -167,10 +195,10 @@ export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'comoOnline', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'comoChegar', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
     servicos: true,
   },
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'notaContacto'] },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'naoAcompanho', 'notaContacto'], perguntas: true },
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);
@@ -261,9 +289,10 @@ function normalizarCampos(entrada, nomes) {
 
     if (campo.paragrafos) {
       const paragrafos = bruto.split(/\n\s*\n/).map((s) => s.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+      const [maxParagrafos, maxParagrafo] = [campo.maxParagrafos ?? 6, campo.maxParagrafo ?? 800];
       if (campo.obrigatorio && !paragrafos.length) erros[nome] = 'Preenche este campo.';
-      else if (paragrafos.length > 6) erros[nome] = 'No máximo 6 parágrafos.';
-      else if (paragrafos.some((s) => s.length > 800)) erros[nome] = 'Cada parágrafo pode ter até 800 caracteres.';
+      else if (paragrafos.length > maxParagrafos) erros[nome] = `No máximo ${maxParagrafos} parágrafos.`;
+      else if (paragrafos.some((s) => s.length > maxParagrafo)) erros[nome] = `Cada parágrafo pode ter até ${maxParagrafo} caracteres.`;
       dados[nome] = paragrafos;
       continue;
     }

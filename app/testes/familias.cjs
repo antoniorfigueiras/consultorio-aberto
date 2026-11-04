@@ -77,7 +77,17 @@ executar(async () => {
     verificar('nutricao: a equipa, cada um com a cédula da Ordem dos Nutricionistas', (html.match(/class="cartao-pessoa"/g) ?? []).length === 3 && html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'));
     verificar('nutricao: na identificação legal, a ordem da equipa e a ERS', html.includes('os nutricionistas são membros da Ordem dos Nutricionistas') && html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>'));
     verificar('nutricao: a sala no azulejo redondo, sobre azulejos gerados, e a faixa nos contactos', html.includes('class="redondo"><img') && (html.match(/padrao--azulejos/g) ?? []).length >= 2);
-    verificar('nutricao: na nutrição, "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('>Consultas online</h2>') && html.includes('As consultas online são feitas por videochamada'));
+    verificar('nutricao: na nutrição, "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('>Consultas online</h2>'));
+    // O caminho até à consulta escrito pela clínica: como chegar e o texto online em vez dos passos (a frase de sempre
+    // ainda aparece nas perguntas frequentes da nutrição, por isso só se procura na secção)
+    const seccaoDe = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+    verificar(
+      'nutricao: como chegar na secção do espaço (a única fotografia está na abertura), e o texto das consultas online no lugar dos passos e da frase de sempre',
+      seccaoDe('caminho').includes('<div class="caminho-texto"><p>A clínica fica no 2.º andar') &&
+        seccaoDe('online').includes('um pequeno questionário sobre a sua alimentação') &&
+        !seccaoDe('online').includes('class="grelha-passos"') &&
+        !seccaoDe('online').includes('As consultas online são feitas por videochamada'),
+    );
     verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha)', html.includes('class="grelha-areas" style="--colunas:3"'));
 
     html = paginas.essencial;

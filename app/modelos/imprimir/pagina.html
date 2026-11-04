@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT" style="--acento: {{cor}}; --acento-claro: {{corClara}}; --acento-texto: {{corTexto}};">
+<html lang="pt-PT"{{{estiloDoHtml}}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,10 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/recursos/partilhado/base.css">
 <link rel="stylesheet" href="/recursos/imprimir/imprimir.css">
+{{{estiloDoDesenho}}}
 <style>@page { {{paginaCss}} }</style>
 </head>
-<body class="peca peca--{{tipo}}">
+<body class="peca peca--{{tipo}}{{classeDoDesenho}}">
 <!-- A barra de cima e, nos documentos, a de formatação: ficam juntas no topo ao descer -->
 <div class="topo-peca nao-imprimir">
 <div class="barra">
@@ -24,5 +25,6 @@
 {{{corpo}}}
 </main>
 {{{scriptEditor}}}
+{{{scriptEscala}}}
 </body>
 </html>

@@ -39,6 +39,17 @@
       "Cada plano começa por uma avaliação: o que sente, o que já fez e o que quer voltar a fazer. A partir daí, combinamos os objetivos e a frequência das sessões.",
       "As sessões juntam técnicas manuais e exercício. Antes de cada técnica, explico o que vou fazer, e pode pedir para parar a qualquer momento."
     ],
+    "comoChegar": [
+      "O consultório fica no rés-do-chão, sem degraus, e tem casa de banho adaptada.",
+      "O metro de Arroios fica a três minutos a pé. Há estacionamento pago na rua."
+    ],
+    "naoAcompanho": [
+      "Dor forte e súbita depois de uma queda ou de um acidente: procure primeiro as urgências",
+      "Bebés e crianças pequenas: indico colegas que trabalham com estas idades"
+    ],
+    "perguntas": [
+      { "pergunta": "Há sessões ao fim do dia?", "resposta": "Sim. Durante a semana há horários até às 20h, para quem sai tarde do trabalho." }
+    ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que o traz cá, faço uma avaliação e explico o que encontrei. No fim, combinamos juntos o plano. Traga roupa confortável e os exames que tiver.",
     "sobre": [
       "Sou fisioterapeuta e trabalho com adultos e desportistas, sobretudo com dor nas costas, lesões e recuperação depois de cirurgias.",

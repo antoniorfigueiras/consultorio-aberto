@@ -4,6 +4,7 @@ import { atualizarCliente } from '@/lib/bd';
 import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/campos';
 import { normalizarEquipa } from '@/lib/equipa';
 import { avisarAlteracao } from '@/lib/notificacoes';
+import { normalizarPerguntas, semIds } from '@/lib/perguntas';
 import { republicarSePublicado } from '@/lib/publicar';
 import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/servicos';
 import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
@@ -41,6 +42,13 @@ export async function PUT(pedido) {
     if (lidos.erro) erros.servicos = lidos.erro;
     else servicos = lidos.servicos;
   }
+  // As perguntas frequentes próprias (componentes/EditarPerguntas.js, lib/perguntas.js); uma lista vazia tira-as todas
+  let perguntas = null;
+  if (corpo.perguntas !== undefined) {
+    const lidas = normalizarPerguntas(corpo.perguntas, { profissao: cliente.dados.profissao });
+    if (lidas.erro) erros.perguntas = lidas.erro;
+    else perguntas = lidas.perguntas;
+  }
   // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem
   // isto, o "Guardar" deixava-o para trás
   let aspeto = null;
@@ -57,12 +65,13 @@ export async function PUT(pedido) {
   // Os serviços contam como mudados só se o que o site mostra mudou (sem os ids, que o editor cria)
   const semId = (lista) => lista.map(({ id, ...servico }) => servico);
   if (servicos && valorComparavel(semId(servicos)) !== valorComparavel(semId(servicosDe(cliente.dados)))) mudados.push('servicos');
-  const comServicos = servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {};
+  if (perguntas && valorComparavel(semIds(perguntas)) !== valorComparavel(semIds(cliente.dados.perguntas))) mudados.push('perguntas');
+  const comServicos = { ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}), ...(perguntas ? { perguntas } : {}) };
   const respostaDoAspeto = aspeto ? { aspeto: { identidade: aspeto.identidade, anteriores: aspeto.identidadesAnteriores } } : {};
-  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), ...respostaDoAspeto });
+  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), perguntas: cliente.dados.perguntas ?? [], ...respostaDoAspeto });
 
   let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto, ...comServicos } });
-  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços' };
+  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços', perguntas: 'as perguntas frequentes' };
   const nomeDoMudado = (nome) => NOMES_A_PARTE[nome] ?? CAMPOS[nome].rotulo;
   after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map(nomeDoMudado).join(', ')}.`));
 
@@ -71,5 +80,5 @@ export async function PUT(pedido) {
   } catch {
     return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
-  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), ...respostaDoAspeto });
+  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), perguntas: atualizado.dados.perguntas ?? [], ...respostaDoAspeto });
 }

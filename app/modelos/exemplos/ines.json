@@ -41,6 +41,23 @@
       "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
       "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."
     ],
+    "comoChegar": [
+      "O consultório fica no 1.º andar, com elevador. A entrada é pela porta ao lado da farmácia.",
+      "Há estacionamento pago na rua e um parque a cinco minutos a pé. A paragem de autocarro mais perto fica mesmo em frente."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+    ],
+    "naoAcompanho": [
+      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Avaliações psicológicas para tribunal ou para a carta de condução",
+      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      { "pergunta": "Posso alternar entre o consultório e o online?", "resposta": "Sim. Pode ter umas consultas no consultório e outras por videochamada, conforme lhe der mais jeito. Basta dizer quando marcar." },
+      { "pergunta": "As consultas ao sábado são só online?", "resposta": "Sim. Ao sábado de manhã há consultas por videochamada. Durante a semana, pode escolher entre o consultório e o online." }
+    ],
     "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.",
     "sobre": [
       "Sou psicóloga clínica e trabalho com adultos em momentos de ansiedade, stress e mudança.",

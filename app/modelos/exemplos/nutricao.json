@@ -72,6 +72,18 @@
       "Cada acompanhamento começa por ouvir: o que come num dia normal, os horários, os gostos e o que quer mudar. Os planos são feitos a partir daí, sem listas de alimentos proibidos.",
       "Nas consultas de seguimento revemos o que correu bem e o que foi difícil, e ajustamos o plano à vida real."
     ],
+    "comoChegar": [
+      "A clínica fica no 2.º andar, com elevador. Na receção, diga o seu nome e a hora da consulta.",
+      "A estação de metro do Campo 24 de Agosto fica a cinco minutos a pé, e há um parque de estacionamento na rua ao lado."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada. Antes da primeira, enviamos por email um pequeno questionário sobre a sua alimentação, para aproveitar melhor o tempo da consulta.",
+      "Tenha à mão as análises mais recentes e, se tiver, uma balança."
+    ],
+    "naoAcompanho": ["Perturbações do comportamento alimentar numa fase aguda: encaminhamos para uma equipa com psiquiatria e psicologia"],
+    "perguntas": [
+      { "pergunta": "Posso trazer o meu filho à mesma consulta?", "resposta": "Sim. Nas consultas de alimentação infantil, os pais estão sempre presentes. Se quiser também uma consulta para si, marcamos a seguir." }
+    ],
     "primeiraConsulta": "Na primeira consulta conversamos sobre a sua alimentação e a sua saúde, fazemos a avaliação da composição corporal e combinamos os objetivos. Se tiver análises recentes, traga-as.",
     "sobre": [
       "Somos uma clínica de nutrição no Porto, com três nutricionistas, cada um com as suas áreas.",

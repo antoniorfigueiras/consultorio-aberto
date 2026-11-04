@@ -95,6 +95,12 @@
   text-decoration: none;
 }
 
+/* Sem logótipo, o monograma faz de logótipo: na cor do acento, para mudar com a cor do site */
+.topo__monograma {
+  display: flex;
+  color: var(--acento-texto);
+}
+
 .topo__monograma svg {
   width: auto;
   height: 38px;

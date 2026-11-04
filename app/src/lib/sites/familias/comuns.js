@@ -14,6 +14,12 @@ export function imagemHtml(imagem, { tamanhos = '100vw', prioridade = false, lar
 }
 
 /**
+ * Os parágrafos escritos pelo profissional no caminho até à consulta (como chegar, como são as consultas online), igual
+ * em todas as famílias (o estilo está em base.css). Sem parágrafos, nada.
+ */
+export const textoCorrido = (paragrafos) => (paragrafos.length ? html`<div class="caminho-texto">${paragrafos.map((p) => html`<p>${p}</p>`)}</div>` : '');
+
+/**
  * A abertura que se pode desenhar com o que há: a escolhida (identidade.variantes.inicio), ou a mais parecida.
  * retrato precisa do retrato; sala precisa de uma fotografia do consultório; tipografico serve sempre.
  */

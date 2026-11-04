@@ -663,6 +663,7 @@ h3 {
   display: grid;
   gap: 10px;
   padding-left: 22px;
+  list-style: disc;
 }
 
 .lista-pontos li::marker {

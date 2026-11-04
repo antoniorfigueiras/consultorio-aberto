@@ -62,7 +62,8 @@ export function normalizarServicos(entrada, { profissao = 'psicologia' } = {}) {
       return { erro: `${qual} (${servico.nome}) tem um campo demasiado longo.` };
     }
     if (servico.nota.length > 160) return { erro: `O que inclui ${servico.nome} pode ter até 160 caracteres.` };
-    const { bloqueios } = verificarTexto(`${servico.nome}. ${servico.nota}`, { profissao });
+    // Com especialidade: true, como nos outros textos (lib/campos.js), até haver a pergunta do título da Ordem
+    const { bloqueios } = verificarTexto(`${servico.nome}. ${servico.nota}`, { profissao, especialidade: true });
     if (bloqueios.length) return { erro: `Em «${servico.nome}», «${bloqueios[0].trecho}» não pode ir no site: ${bloqueios[0].motivo}` };
     // Os campos vazios não se guardam: o site só mostra o que há
     servicos.push(Object.fromEntries(Object.entries(servico).filter(([, valor]) => valor !== '')));

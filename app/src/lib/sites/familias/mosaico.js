@@ -5,7 +5,7 @@
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
+import { colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -137,13 +137,13 @@ function renderizar(ctx) {
 
   // ---------- O espaço: as fotografias numa grelha quadrada (com um número ímpar, os azulejos fecham a grelha) ----------
   const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
-  if (galeria.length) {
+  if (galeria.length || ctx.comoChegar.length) {
     partes.push(
       seccao(
         'caminho',
-        html`<div class="contentor">${titulo('caminho', voz.espaco)}<div class="grelha-fotos grelha-fotos--${galeria.length}">${galeria.map(
+        html`<div class="contentor">${titulo('caminho', voz.espaco)}${textoCorrido(ctx.comoChegar)}${galeria.length ? html`<div class="grelha-fotos grelha-fotos--${galeria.length}">${galeria.map(
           (foto) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 40vw, 100vw', largura: 900, altura: 900 })}</figure>`,
-        )}${galeria.length % 2 ? html`<div class="grelha-fotos__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|galeria`, { colunas: 3, linhas: 3 }))}</div>` : ''}</div></div>`,
+        )}${galeria.length % 2 ? html`<div class="grelha-fotos__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|galeria`, { colunas: 3, linhas: 3 }))}</div>` : ''}</div>` : ''}</div>`,
       ),
     );
   }
@@ -167,9 +167,9 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'online',
-        html`<div class="contentor">${titulo('online', voz.online)}<p class="intro">${voz.introOnline}</p><ol class="grelha-passos">${ctx.passosOnline.map(
+        html`<div class="contentor">${titulo('online', voz.online)}${ctx.comoOnline.length ? '' : html`<p class="intro">${voz.introOnline}</p>`}${ctx.comoOnline.length ? textoCorrido(ctx.comoOnline) : html`<ol class="grelha-passos">${ctx.passosOnline.map(
           (passo, i) => html`<li><span class="grelha-passos__numero azulejo--${(i % 3) + 1}" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
-        )}</ol></div>`,
+        )}</ol>`}</div>`,
       ),
     );
   }

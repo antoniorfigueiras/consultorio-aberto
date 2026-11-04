@@ -126,7 +126,7 @@ executar(async () => {
     const sessaoRita = await entrarComoCliente(admin, rita.id);
     verificar(
       'os cartões de visita e o cartaz levam o registo na ERS',
-      (await texto('/meu/imprimir/cartoes', sessaoRita)).includes('Registo ERS n.º E123456') && (await texto('/meu/imprimir/cartaz-qr', sessaoRita)).includes('Registo ERS n.º E123456'),
+      (await texto('/meu/imprimir/cartoes', sessaoRita)).includes('Registo ERS n.º\u00A0E123456') && (await texto('/meu/imprimir/cartaz-qr', sessaoRita)).includes('Registo ERS n.º\u00A0E123456'),
     );
     html = fs.readFileSync(path.join(app.publicar, joana.slug, 'privacidade.html'), 'utf8');
     verificar(
@@ -135,7 +135,9 @@ executar(async () => {
     );
     verificar('e o prazo dos registos do Código Deontológico', html.includes('guardados durante 5 anos depois do fim do acompanhamento'));
     const sessao = await entrarComoCliente(admin, joana.id);
-    const documento = async (peca) => texto(`/meu/imprimir/${peca}`, sessao);
+    // Sem os sítios que não partem (nos cartões e no cartaz, o «n.º» fica colado ao número e o código postal inteiro:
+    // lib/imprimir.js)
+    const documento = async (peca) => (await texto(`/meu/imprimir/${peca}`, sessao)).replace(/\u00A0/g, ' ').replace(/\u2060/g, '');
     html = await documento('consentimento');
     verificar('consentimento: os dois pais assinam pelos menores, mesmo separados', html.includes('em regra, os dois pais, mesmo que estejam separados'));
     verificar('consentimento: a partir dos 16 anos, o jovem também consente (Código Deontológico, 1.8)', html.includes('a partir dos 16 anos, dá também o seu consentimento'));

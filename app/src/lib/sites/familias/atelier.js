@@ -6,7 +6,7 @@ import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
+import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -154,14 +154,14 @@ function renderizar(ctx) {
 
   // ---------- O consultório: um percurso de arcos, ligados por uma linha a tracejado ----------
   const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
-  if (galeria.length) {
+  if (galeria.length || ctx.comoChegar.length) {
     const legendas = ['A chegada', 'A sala', 'O espaço', 'Até já'];
     partes.push(
       seccao(
         'caminho',
-        html`<div class="contentor">${titulo('caminho', voz.espaco, semente)}<ol class="percurso percurso--${galeria.length}">${galeria.map(
+        html`<div class="contentor">${titulo('caminho', voz.espaco, semente)}${textoCorrido(ctx.comoChegar)}${galeria.length ? html`<ol class="percurso percurso--${galeria.length}">${galeria.map(
           (foto, i) => html`<li><figure class="percurso__arco">${imagemHtml(foto, { tamanhos: '(min-width: 900px) 30vw, 80vw', largura: 700, altura: 900 })}</figure><p class="percurso__legenda"><span>${i + 1}</span>${legendas[i]}</p></li>`,
-        )}</ol></div>`,
+        )}</ol>` : ''}</div>`,
       ),
     );
   }
@@ -180,9 +180,9 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'online',
-        html`<div class="contentor">${titulo('online', voz.online, semente)}<p class="intro">${voz.introOnline}</p><ol class="passos-macios">${ctx.passosOnline.map(
+        html`<div class="contentor">${titulo('online', voz.online, semente)}${ctx.comoOnline.length ? '' : html`<p class="intro">${voz.introOnline}</p>`}${ctx.comoOnline.length ? textoCorrido(ctx.comoOnline) : html`<ol class="passos-macios">${ctx.passosOnline.map(
           (passo, i) => html`<li><span class="passos-macios__numero" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
-        )}</ol></div>`,
+        )}</ol>`}</div>`,
       ),
     );
   }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
+import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
@@ -44,6 +45,9 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     // Os serviços, também num campo escondido, em JSON (componentes/EditarServicos.js)
     const servicos = new FormData(formulario).get('servicos');
     if (servicos !== null) corpo.servicos = servicos;
+    // E as perguntas próprias (componentes/EditarPerguntas.js)
+    const perguntas = new FormData(formulario).get('perguntas');
+    if (perguntas !== null) corpo.perguntas = perguntas;
     // O aspeto escolhido e ainda não guardado, também num campo escondido (componentes/AspetoDoSite.js)
     const identidade = new FormData(formulario).get('identidade');
     if (identidade) corpo.identidade = JSON.parse(identidade);
@@ -211,6 +215,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
             {grupo.servicos && (
               <EditarServicos key={`servicos-${cliente.atualizadoEm}`} inicial={servicosDe(cliente.dados)} erro={erros.servicos} clinica={cliente.dados.tipo === 'clinica'} />
             )}
+            {grupo.perguntas && <EditarPerguntas key={`perguntas-${cliente.atualizadoEm}`} inicial={cliente.dados.perguntas ?? []} erro={erros.perguntas} />}
           </div>
         </section>
       ))}

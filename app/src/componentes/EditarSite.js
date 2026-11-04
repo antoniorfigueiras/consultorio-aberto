@@ -4,14 +4,17 @@ import { useState } from 'react';
 import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
+import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
-// O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe).
-export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
+// O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe);
+// perguntas: as perguntas frequentes próprias (lib/perguntas.js).
+export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], perguntas: perguntasIniciais = [], fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
   const [dados, setDados] = useState(iniciais);
   const [servicos, setServicos] = useState(servicosIniciais);
+  const [perguntas, setPerguntas] = useState(perguntasIniciais);
   const [fotografia, setFotografia] = useState(fotografiaInicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
@@ -47,6 +50,8 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
         ...(clinica ? { equipa: new FormData(formulario).get('equipa') ?? '' } : {}),
         // Os serviços, num campo escondido, em JSON (componentes/EditarServicos.js)
         servicos: new FormData(formulario).get('servicos') ?? '',
+        // E as perguntas próprias (componentes/EditarPerguntas.js)
+        perguntas: new FormData(formulario).get('perguntas') ?? undefined,
         ...(identidade ? { identidade: JSON.parse(identidade) } : {}),
       }),
     });
@@ -54,6 +59,7 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
       setErros({});
       setDados(resultado.dados);
       if (resultado.servicos) setServicos(resultado.servicos);
+      if (resultado.perguntas) setPerguntas(resultado.perguntas);
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
@@ -133,6 +139,7 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
               <Campo key={`${nome}-${versao}`} nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} />
             ))}
             {grupo.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} />}
+            {grupo.perguntas && <EditarPerguntas key={`perguntas-${versao}`} inicial={perguntas} erro={erros.perguntas} />}
           </div>
         </section>
       ))}

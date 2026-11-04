@@ -118,17 +118,18 @@ Datas que mandam:
 6. **O conteúdo novo**, no painel e na app:
    - **feito a 4/11:** os serviços (`lib/servicos.js` e `EditarServicos.js`, feitos como a equipa): até 6, com nome, duração, preço, onde e o que inclui, no painel e na app, em vez dos campos soltos da duração e do preço; o primeiro é a consulta principal e espelha-se em `duracao` e `preco` (o diretório e os cartões não mudam); sem serviços escritos, o site mostra a consulta da profissão; os nomes e o que inclui passam pelo verificador; o teste `editar`;
    - **feito a 4/11:** a abordagem (o campo "Como trabalhas", que já existia) e a formação (`formacao`, até 6 linhas, ao lado do "Sobre" nas quatro famílias), com a ajuda a avisar que «especialista» e «psicoterapia» só com o título da Ordem;
-   - o caminho até à consulta;
-   - "quando não sou a pessoa certa";
-   - perguntas próprias;
-   - a pergunta da especialidade da Ordem no passo do título.
+   - **feito a 4/11:** o caminho até à consulta: "Como chegar ao consultório" (`comoChegar`, até 3 parágrafos) aparece na secção do consultório, por cima das fotografias do espaço ou sozinho, e "Como são as consultas online" (`comoOnline`) fica no lugar dos 3 passos e da frase iguais em todos os sites; o `testeLigacao` do plano não foi preciso (cabe no texto online);
+   - **feito a 4/11:** "Quando não sou a pessoa certa" (`naoAcompanho`, até 6 linhas);
+   - **feito a 4/11:** as perguntas próprias (`lib/perguntas.js` e `EditarPerguntas.js`): até 8, antes das da profissão; uma da profissão que a pessoa reescreveu não se repete;
+   - tudo passa pelo verificador, está nos quatro exemplos e no teste `editar`;
+   - falta a pergunta da especialidade da Ordem no passo do título (à espera dos nomes das especialidades).
 7. **As fotografias:**
    - WebP a 1280 e 1920 px, sem ampliar, guardados em cache em `dados/fotografias/derivadas/`;
    - o ponto de foco (recorte por atenção do `sharp`);
    - o tratamento em duas cores;
    - o texto alternativo gerado;
    - no browser, reduzir a 2400 px antes de enviar.
-8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. **O verificador já trabalha nos editores (4/11):** os textos livres (frase, apresentação, como trabalhas, primeira consulta, sobre, formação, nota e os serviços) não guardam palavras proibidas; a regra de «especialista» e «psicoterapia» fica desligada até haver a pergunta do título da Ordem. Falta a biblioteca nas propostas (ponto 5). As perguntas de base de cada profissão já estão em `profissoes.json`.
+8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. **O verificador já trabalha nos editores (4/11):** os textos livres (frase, apresentação, como trabalhas, primeira consulta, sobre, formação, como chegar, as consultas online, "quando não", a nota, os serviços e as perguntas) não guardam palavras proibidas; a regra de «especialista» e «psicoterapia» fica desligada até haver a pergunta do título da Ordem. Falta a biblioteca nas propostas (ponto 5). As perguntas de base de cada profissão já estão em `profissoes.json`.
 9. **Os testes do aspeto** (o contraste e as larguras das famílias e o "não são peles" já estão feitos; `personalizar`, `legal`, `novidades`, `producao` e `contraste` passaram para o desenho novo a 3/11):
    - os limites de peso.
 10. **O painel e a app, feito a 3/11:** "O aspeto do site" (`componentes/AspetoDoSite.js`, `lib/aspetoDoSite.js`), igual no painel e na app (`/meu/site`):
@@ -175,7 +176,7 @@ As 3 famílias e os exemplos não se cortam.
   - "Copiar o pedido" e a personalização validada (só parâmetros do sistema);
   - uma volta de acertos;
   - o fecho aos 14 dias.
-- A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade.
+- ~~A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade~~: **feito a 4/11** (`lib/sites/pecas.js`, `lib/imagemDasVagas.js`): a imagem das vagas da app com a composição de cada família, e os cartões e o cartaz com as cores, as letras e o monograma do site (o cartaz encolhe o QR para caber sempre numa folha A4). Falta a imagem de partilha dos links (a que aparece no WhatsApp quando se partilha o site).
 - Nas clínicas, uma página por psicólogo e filtros.
 - Os artigos com aspeto de revista.
 - Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 25 de março para a revisão final.

@@ -3,7 +3,7 @@
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml } from './comuns.js';
+import { imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -145,13 +145,13 @@ function renderizar(ctx) {
 
   // ---------- O consultório: uma reportagem com fotografias legendadas ----------
   const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
-  if (galeria.length) {
+  if (galeria.length || ctx.comoChegar.length) {
     partes.push(
       seccao(
         'caminho',
-        html`<div class="contentor">${cabeca(numero(), 'caminho', voz.espaco)}<div class="reportagem reportagem--${galeria.length}">${galeria.map(
+        html`<div class="contentor">${cabeca(numero(), 'caminho', voz.espaco)}${textoCorrido(ctx.comoChegar)}${galeria.length ? html`<div class="reportagem reportagem--${galeria.length}">${galeria.map(
           (foto, i) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 50vw, 100vw', largura: 1200, altura: 900 })}<figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`,
-        )}</div></div>`,
+        )}</div>` : ''}</div>`,
       ),
     );
   }
@@ -170,9 +170,9 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'online',
-        html`<div class="contentor">${cabeca(numero(), 'online', voz.online)}<p class="seccao__intro">${voz.introOnline}</p><ol class="passos">${ctx.passosOnline.map(
+        html`<div class="contentor">${cabeca(numero(), 'online', voz.online)}${ctx.comoOnline.length ? '' : html`<p class="seccao__intro">${voz.introOnline}</p>`}${ctx.comoOnline.length ? textoCorrido(ctx.comoOnline) : html`<ol class="passos">${ctx.passosOnline.map(
           (passo, i) => html`<li><span class="passos__numero" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
-        )}</ol></div>`,
+        )}</ol>`}</div>`,
       ),
     );
   }

@@ -103,6 +103,16 @@ executar(async () => {
     html = await texto('/meu/imprimir/cartaz-qr', ana);
     verificar('cartaz com QR', html.includes('Marque a sua consulta') && html.includes(qrEsperado));
 
+    // Os cartões, o cartaz e a imagem das vagas têm o desenho do site (lib/sites/pecas.js): a família, as cores, as
+    // letras e o monograma; os documentos ficam com as cores da profissão
+    const { familia } = id('Ana Braga').dados.identidade;
+    const comDesenho = (pagina) => pagina.includes(`class="peca peca--`) && pagina.includes(` desenho desenho--${familia}"`) && pagina.includes("src:url('/recursos/sites/letras/") && pagina.includes('--acento-texto:') && pagina.includes('class="cartaz__monograma"') !== pagina.includes('class="cartao__monograma"');
+    verificar('o cartaz e os cartões têm a família, as cores, as letras e o monograma do site', comDesenho(html) && comDesenho(await texto('/meu/imprimir/cartoes', ana)));
+    html = await texto('/meu/imprimir/consentimento', ana);
+    verificar('os documentos, não: ficam com as cores da profissão', html.includes('<html lang="pt-PT" style="--acento: #') && !html.includes(' desenho desenho--'));
+    html = await texto('/meu/', ana);
+    verificar('a imagem das vagas leva o desenho do site e as letras dele', html.includes(`familia\\":\\"${familia}\\"`) && html.includes('/recursos/sites/letras/'));
+
     verificar('peça desconhecida dá 404', (await obter('/meu/imprimir/nao-existe', { headers: { cookie: ana } })).status === 404);
     r = await obter('/meu/imprimir/consentimento');
     verificar('sem sessão volta à entrada da app', r.status === 303 && r.headers.get('location') === '/meu/');

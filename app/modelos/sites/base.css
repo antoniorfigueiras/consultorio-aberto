@@ -235,6 +235,21 @@ a[href^='mailto:'] {
   display: none !important;
 }
 
+/* ---------- O caminho até à consulta escrito pela pessoa (comuns.js, textoCorrido): como chegar, por cima das
+   fotografias, e as consultas online, no lugar dos passos ---------- */
+.caminho-texto {
+  max-width: 62ch;
+  margin-bottom: 32px;
+}
+
+.caminho-texto p + p {
+  margin-top: 14px;
+}
+
+.caminho-texto:last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- Perguntas frequentes (abrem e fecham sem JavaScript) ---------- */
 .perguntas details {
   border-bottom: 1px solid var(--linha);

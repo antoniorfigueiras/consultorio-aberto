@@ -133,9 +133,13 @@ executar(async () => {
     verificar('e não publica quem está por rever', !existe(app.publicar, rui.slug));
 
     // ---------- O cartaz com QR aponta para o domínio, ou para /<endereço>/ no endereço público ----------
-    const cartaz = async (pessoa) => (await pedirPeloProxy(`/meu/imprimir/cartaz-qr?cliente=${pessoa.id}`, '192.0.2.1', { headers: { cookie: admin } })).corpo;
+    // Sem os sítios onde o endereço pode partir (<wbr> e o fim numa linha só: lib/imprimir.js, enderecoParaPartir)
+    const cartaz = async (pessoa) =>
+      (await pedirPeloProxy(`/meu/imprimir/cartaz-qr?cliente=${pessoa.id}`, '192.0.2.1', { headers: { cookie: admin } })).corpo.replace(/<wbr>|<span class="sem-partir">|<\/span>/g, '');
     verificar('cartaz da Joana mostra o domínio', (await cartaz(joana)).includes('joana.test'));
-    verificar('cartaz da Sara mostra o endereço público', (await cartaz(sara)).includes(`consultorioaberto.test/${sara.slug}`) && !(await cartaz(sara)).includes('/sites/'));
+    // (a página carrega as letras do site de /recursos/sites/letras/: só conta o endereço escrito no cartaz)
+    const enderecoDaSara = /<p class="cartaz__endereco">([^]*?)<\/p>/.exec(await cartaz(sara))?.[1] ?? '';
+    verificar('cartaz da Sara mostra o endereço público', enderecoDaSara === `consultorioaberto.test/${sara.slug}`, enderecoDaSara);
 
     // ---------- O painel mostra o botão e o estado das cópias ----------
     let painel = await texto('/painel/definicoes', admin);

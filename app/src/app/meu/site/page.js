@@ -45,7 +45,7 @@ export default async function MeuSite() {
           clinica={tipo === 'clinica'}
           publicado={cliente.estado === 'publicado'}
         />
-        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} fotografia={fotografia} imagens={{ logotipo, galeria }}
+        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
           equipa={equipa}
           precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}

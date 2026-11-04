@@ -2,6 +2,7 @@ import QRCode from 'qrcode';
 import { comPredefinicoes, dataPorExtenso, escapar, ler, preencher, profissoes } from './modelo';
 import { comMaiuscula, daProfissao } from './profissao';
 import { enderecoCompleto, enderecoCurto } from './rede';
+import { desenhoParaPapel } from './sites/pecas';
 
 // Documentos, cartões e cartaz que o cliente imprime ou guarda em PDF (/meu/imprimir/[peca]). Os modelos estão em modelos/imprimir/.
 // Nos documentos, a frase depende de quem edita (edicao): o cliente na app (as mudanças guardam-se), quem usa a
@@ -49,6 +50,28 @@ const PECAS = {
 
 export const pecaExiste = (peca) => Object.hasOwn(PECAS, peca);
 
+// O endereço do site parte depois da barra; o que vem a seguir, se for curto, fica inteiro na linha de baixo (senão,
+// o browser preferia partir num hífen do nome: "marta-papel-" e "silva")
+function enderecoParaPartir(endereco) {
+  const [dominio, ...resto] = endereco.split('/');
+  const caminho = resto.join('/');
+  if (!caminho) return escapar(dominio);
+  return `${escapar(dominio)}/<wbr>${caminho.length <= 24 ? `<span class="sem-partir">${escapar(caminho)}</span>` : escapar(caminho)}`;
+}
+
+// A decoração de cada família nos cartões e no cartaz, como no site (lib/sites/pecas.js, desenhoParaPapel): na
+// Editorial, o monograma gigante em contorno nos cartões (no cartaz, só o filete duplo de uma capa); no Atelier, a forma orgânica e a onda; no Mosaico, os azulejos; a
+// Essencial fica limpa, com o monograma no quadrado
+function decoracoes({ familia, monograma, padroes }) {
+  const contorno = `<div class="contorno">${monograma}</div>`;
+  return {
+    editorial: { frente: contorno, verso: contorno, cartaz: '' },
+    atelier: { frente: padroes.forma, verso: padroes.onda, cartaz: padroes.forma + padroes.onda },
+    mosaico: { frente: padroes.coluna, verso: '', cartaz: padroes.faixa },
+    essencial: { frente: '', verso: '', cartaz: '' },
+  }[familia];
+}
+
 // Os documentos (não os cartões nem o cartaz) editam-se com a barra, e na app guardam-se (lib/documentos.js)
 export const pecaEditavel = (peca) => pecaExiste(peca) && PECAS[peca].tipo === 'documento';
 
@@ -86,6 +109,24 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
   const endereco = enderecoCompleto(cliente, origem);
   const online = dados.online !== 'nao';
 
+  // Os cartões e o cartaz têm o desenho do site (a família, as cores, as letras e o monograma); os documentos, não
+  const desenho = tipo === 'documento' ? null : desenhoParaPapel(cliente);
+  const decoracao = desenho ? decoracoes(desenho) : null;
+
+  // A identificação nos cartões e no cartaz. A cédula: numa clínica não há (as cédulas estão no site), e a linha fica
+  // escondida. O registo: a publicidade em saúde pede o registo na ERS ou, sem ele, o NIF (Regulamento da ERS
+  // n.º 1058/2016). A morada: a do consultório ou, só com consultas online, a morada profissional.
+  // Os sítios que não podem partir: o «n.º» fica colado ao número e o código postal fica inteiro (o hífen com um
+  // separador invisível de cada lado) e colado à localidade.
+  const colado = (texto) =>
+    texto
+      .replace(/n\.º /g, 'n.º ')
+      .replace(/(\d{4})-(\d{3}) /, '$1⁠-⁠$2 ')
+      .replace(/^NIF /, 'NIF ');
+  const cedulaTexto = clinica ? '' : colado(`Cédula n.º ${dados.cedula} · ${profissao.ordem}`);
+  const registoTexto = colado(dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : '');
+  const moradaPapel = colado(dados.morada || dados.moradaProfissional || '');
+
   const valores = {
     ...dados,
     ordem: profissao.ordem,
@@ -108,16 +149,23 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
     responsavelTexto: clinica
       ? `${daClinica.entidade || daClinica.nome}${daClinica.nif ? `, NIF ${daClinica.nif}` : ''}`
       : `${dados.nome}, ${dados.titulo}, com a cédula profissional n.º ${dados.cedula}`,
-    // A cédula nos cartões e no cartaz: numa clínica não há (as cédulas estão no site), e a linha fica escondida
-    cedulaTexto: clinica ? '' : `Cédula n.º ${dados.cedula} · ${profissao.ordem}`,
-    // Nos cartões e no cartaz: a morada do consultório ou, só com consultas online, a morada profissional
-    moradaPapel: dados.morada || dados.moradaProfissional || '',
-    // Nos cartões e no cartaz, a publicidade em saúde pede o registo na ERS ou, sem ele, o NIF (Regulamento da ERS n.º 1058/2016)
-    registoTexto: dados.ers ? `Registo ERS n.º ${dados.ers}` : dados.nif ? `NIF ${dados.nif}` : '',
+    cedulaTexto,
+    moradaPapel,
+    registoTexto,
+    // No cartaz, os três num só parágrafo seguido: com os 30 pontos que a ERS pede, em linhas separadas ficavam linhas
+    // meio vazias e a identificação pesava tanto como o resto
+    identificacaoDoCartaz: [cedulaTexto, registoTexto, moradaPapel].filter(Boolean).join(' · '),
     hoje: dataPorExtenso(new Date().toISOString()),
     enderecoCurto: enderecoCurto(endereco),
     servicosTexto: online ? 'por exemplo, de email, de faturação e de videochamada' : 'por exemplo, de email e de faturação',
     qrSvg: await QRCode.toString(endereco, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1F2A44', light: '#0000' } }),
+    // Numa linha que não chega, o email parte antes do @ e o endereço depois da barra (não a meio de uma palavra)
+    emailParaPartir: escapar(dados.email ?? '').replace('@', '<wbr>@'),
+    enderecoParaPartir: enderecoParaPartir(enderecoCurto(endereco)),
+    monogramaSvg: desenho?.monograma ?? '',
+    decoracaoDaFrente: decoracao?.frente ?? '',
+    decoracaoDoVerso: decoracao?.verso ?? '',
+    decoracaoDoCartaz: decoracao?.cartaz ?? '',
   };
   // Os textos de cada profissão nos documentos (o acompanhamento, o sigilo, a conservação, os menores), em
   // modelos/site/profissoes.json; podem usar os outros campos, como {{duracao}}
@@ -147,6 +195,10 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
       ...valores,
       tituloPeca,
       tipo,
+      // Nos documentos, as cores da profissão; nos cartões e no cartaz, as do site (e as letras dele)
+      estiloDoHtml: desenho ? '' : ` style="--acento: ${valores.cor}; --acento-claro: ${valores.corClara}; --acento-texto: ${valores.corTexto};"`,
+      estiloDoDesenho: desenho ? `<style>${desenho.css}</style>` : '',
+      classeDoDesenho: desenho ? ` desenho desenho--${desenho.familia}` : '',
       paginaCss: pagina,
       instrucoes: tipo === 'documento' ? INSTRUCOES_DOS_DOCUMENTOS[edicao] : INSTRUCOES[tipo],
       voltar,
@@ -155,6 +207,8 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
       // A barra de formatação e o script dela, só nos documentos
       editorHtml: tipo === 'documento' ? barraDeFormatacao({ peca, edicao, membro: clinica && escolhido ? escolhido.id : '', guardado: Boolean(guardado) }) : '',
       scriptEditor: tipo === 'documento' ? `<script>\n${ler('imprimir/editor.js')}</script>` : '',
+      // Os cartões e o cartaz, no ecrã, como vão sair no papel (encolhidos para caber)
+      scriptEscala: tipo === 'documento' ? '' : `<script>\n${ler('imprimir/escala.js')}</script>`,
       avisoHtml:
         (tipo === 'documento' && !revisto
           ? `<p class="aviso-revisao nao-imprimir"><strong>Modelo por rever.</strong> Este documento ainda vai ter uma última revisão. Lê com atenção e adapta-o ao teu consultório antes de o usares.</p>`
