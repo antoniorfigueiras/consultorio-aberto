@@ -1,4 +1,7 @@
 // Campos do questionário e do editor do painel. Este ficheiro também corre no browser: não pode importar módulos do Node.
+// Os textos livres (verificar: true) passam pelo verificador (lib/verificador.js): as palavras que os códigos das profissões
+// não deixam usar (prometer resultados, cura, comparações, autoelogios) não vão para o site.
+import { verificarTexto } from './verificador';
 
 export const CAMPOS = {
   tipo: {
@@ -69,13 +72,27 @@ export const CAMPOS = {
     ajuda:
       'Antes de abrir o WhatsApp, o site pergunta a quem marca se é a primeira consulta, para quem é, onde e a que horas dá jeito, e escreve a mensagem por ele. Recebes logo o que precisas para marcar.',
   },
-  frase: { rotulo: 'Frase de abertura', obrigatorio: true, max: 120, ajuda: 'O que fazes, para quem e onde. Por exemplo, Psicologia clínica para adultos, em Braga e online.' },
-  apresentacao: { rotulo: 'Apresentação curta', obrigatorio: true, max: 300, multilinha: true, ajuda: 'Duas frases que aparecem logo no início do site.' },
+  frase: { rotulo: 'Frase de abertura', obrigatorio: true, max: 120, verificar: true, ajuda: 'O que fazes, para quem e onde. Por exemplo, Psicologia clínica para adultos, em Braga e online.' },
+  apresentacao: { rotulo: 'Apresentação curta', obrigatorio: true, max: 300, multilinha: true, verificar: true, ajuda: 'Duas frases que aparecem logo no início do site.' },
   paraQuem: { rotulo: 'Para quem são as consultas', lista: true, ajuda: 'Um grupo por linha. Por exemplo, Adultos a partir dos 18 anos.' },
   areas: { rotulo: 'Áreas de intervenção', obrigatorio: true, lista: true, ajuda: 'Uma por linha. Por exemplo, Ansiedade.' },
-  comoTrabalho: { rotulo: 'Como trabalhas', paragrafos: true, ajuda: 'A tua abordagem, em palavras simples. Separa os parágrafos com uma linha em branco.' },
-  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, ajuda: 'Se deixares em branco, usamos um texto simples.' },
-  sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, ajuda: 'Formação, abordagem e como são as consultas. Separa os parágrafos com uma linha em branco.' },
+  comoTrabalho: {
+    rotulo: 'Como trabalhas',
+    paragrafos: true,
+    verificar: true,
+    ajuda: 'A tua abordagem, em palavras simples. Separa os parágrafos com uma linha em branco. Escreve «especialista» ou «psicoterapia» só se tiveres o título de especialidade atribuído pela tua Ordem.',
+  },
+  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Se deixares em branco, usamos um texto simples.' },
+  sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, verificar: true, ajuda: 'Quem és e como são as consultas. Separa os parágrafos com uma linha em branco.' },
+  // Aparece ao lado do "Sobre", uma linha cada (lib/sites/familias/*.js)
+  formacao: {
+    rotulo: 'Formação',
+    lista: true,
+    maxItens: 6,
+    maxItem: 80,
+    verificar: true,
+    ajuda: 'Uma por linha: os graus, as formações e a Ordem. Por exemplo, Mestrado em Psicologia Clínica. Escreve «especialista» só se tiveres o título de especialidade atribuído pela tua Ordem.',
+  },
   vagas: {
     rotulo: 'Vagas',
     obrigatorio: true,
@@ -106,7 +123,7 @@ export const CAMPOS = {
   },
   cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona e para o diretório.' },
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
-  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160 },
+  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160, verificar: true },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
   precoLancamento: {
     rotulo: 'Preço de lançamento',
@@ -128,11 +145,14 @@ export const CAMPOS = {
 
 export const GRUPOS_PEDIDO = [
   { titulo: 'Sobre ti', campos: ['tipo', 'nome', 'titulo', 'cedula', 'ers', 'nif', 'entidade', 'licenca', 'email', 'telefone', 'whatsapp'] },
+  // servicos: o grupo onde os editores põem a lista dos serviços (componentes/EditarServicos.js), que leva a duração e o
+  // preço da consulta principal (lib/servicos.js)
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'morada', 'moradaProfissional', 'mapa', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    servicos: true,
   },
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre'] },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao'] },
 ];
 
 export const GRUPOS_EDITOR = [
@@ -147,9 +167,10 @@ export const GRUPOS_CLIENTE = [
   { titulo: 'Contactos', campos: ['telefone', 'whatsapp', 'email'] },
   {
     titulo: 'As tuas consultas',
-    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'duracao', 'preco', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    campos: ['consultasOnde', 'online', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
+    servicos: true,
   },
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto'] },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'notaContacto'] },
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);
@@ -189,8 +210,23 @@ export function nifValido(nif) {
 // O domínio guarda-se sem https://, sem www. e sem barra no fim. O www. leva ao mesmo site (ver producao/Caddyfile).
 const limparDominio = (texto) => texto.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
 
-// Valida e normaliza os campos de texto. Devolve { dados, erros }.
-export function normalizar(entrada, nomes) {
+// Valida e normaliza os campos de texto. Devolve { dados, erros }. profissao: a do site, para o verificador (os códigos de
+// cada profissão proíbem palavras diferentes). Sem ela, os textos não se verificam.
+export function normalizar(entrada, nomes, { profissao = '' } = {}) {
+  const { dados, erros } = normalizarCampos(entrada, nomes);
+  if (!profissao) return { dados, erros };
+  for (const nome of nomes) {
+    if (!CAMPOS[nome]?.verificar || erros[nome]) continue;
+    const texto = Array.isArray(dados[nome]) ? dados[nome].join('\n') : String(dados[nome] ?? '');
+    // "especialista" e "psicoterapia" ficam por agora de fora: a pergunta do título de especialidade ainda não existe, e
+    // bloqueava quem o tem (a ajuda dos campos avisa)
+    const [bloqueio] = verificarTexto(texto, { profissao, especialidade: true }).bloqueios;
+    if (bloqueio) erros[nome] = `«${bloqueio.trecho}» não pode ir no site: ${bloqueio.motivo}`;
+  }
+  return { dados, erros };
+}
+
+function normalizarCampos(entrada, nomes) {
   const dados = {};
   const erros = {};
 
@@ -215,9 +251,10 @@ export function normalizar(entrada, nomes) {
 
     if (campo.lista) {
       const itens = bruto.split('\n').map((s) => s.trim()).filter(Boolean);
+      const [maxItens, maxItem] = [campo.maxItens ?? 12, campo.maxItem ?? 40];
       if (campo.obrigatorio && !itens.length) erros[nome] = 'Escreve pelo menos uma.';
-      else if (itens.length > 12) erros[nome] = 'No máximo 12.';
-      else if (itens.some((s) => s.length > 40)) erros[nome] = 'Cada uma pode ter até 40 caracteres.';
+      else if (itens.length > maxItens) erros[nome] = `No máximo ${maxItens}.`;
+      else if (itens.some((s) => s.length > maxItem)) erros[nome] = `Cada uma pode ter até ${maxItem} caracteres.`;
       dados[nome] = itens;
       continue;
     }

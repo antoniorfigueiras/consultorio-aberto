@@ -5,6 +5,7 @@ import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/campos';
 import { normalizarEquipa } from '@/lib/equipa';
 import { avisarAlteracao } from '@/lib/notificacoes';
 import { republicarSePublicado } from '@/lib/publicar';
+import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/servicos';
 import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
 
 // Um campo nunca preenchido (undefined) e um campo vazio ('' ou []) contam como iguais
@@ -18,7 +19,7 @@ export async function PUT(pedido) {
   const corpo = await pedido.json().catch(() => null);
   if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return Response.json({ ok: false, erro: 'Pedido inválido.' }, { status: 400 });
 
-  const { dados, erros } = normalizar(corpo, NOMES_CLIENTE);
+  const { dados, erros } = normalizar(corpo, NOMES_CLIENTE, { profissao: cliente.dados.profissao });
   // Os campos que não vêm no pedido ficam como estão (por exemplo, o aspeto, numa versão antiga da app)
   for (const nome of NOMES_CLIENTE) {
     if (corpo[nome] !== undefined) continue;
@@ -31,6 +32,14 @@ export async function PUT(pedido) {
     if (lida.erro) erros.equipa = lida.erro;
     else if (!lida.equipa.length) erros.equipa = 'A equipa precisa de pelo menos um profissional.';
     else dados.equipa = lida.equipa;
+  }
+  // Os serviços (componentes/EditarServicos.js, lib/servicos.js): a duração e o preço da consulta principal ficam também
+  // em duracao e preco, para o diretório e os cartões
+  let servicos = null;
+  if (corpo.servicos !== undefined && corpo.servicos !== '') {
+    const lidos = normalizarServicos(corpo.servicos, { profissao: cliente.dados.profissao });
+    if (lidos.erro) erros.servicos = lidos.erro;
+    else servicos = lidos.servicos;
   }
   // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem
   // isto, o "Guardar" deixava-o para trás
@@ -45,11 +54,16 @@ export async function PUT(pedido) {
   const mudados = NOMES_CLIENTE.filter((nome) => valorComparavel(dados[nome]) !== valorComparavel(cliente.dados[nome]));
   if (dados.equipa && valorComparavel(dados.equipa) !== valorComparavel(cliente.dados.equipa)) mudados.push('equipa');
   if (aspeto && valorComparavel(aspeto.identidade) !== valorComparavel(cliente.dados.identidade)) mudados.push('identidade');
+  // Os serviços contam como mudados só se o que o site mostra mudou (sem os ids, que o editor cria)
+  const semId = (lista) => lista.map(({ id, ...servico }) => servico);
+  if (servicos && valorComparavel(semId(servicos)) !== valorComparavel(semId(servicosDe(cliente.dados)))) mudados.push('servicos');
+  const comServicos = servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {};
   const respostaDoAspeto = aspeto ? { aspeto: { identidade: aspeto.identidade, anteriores: aspeto.identidadesAnteriores } } : {};
-  if (!mudados.length) return Response.json({ ok: true, dados, ...respostaDoAspeto });
+  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), ...respostaDoAspeto });
 
-  let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto } });
-  const nomeDoMudado = (nome) => (nome === 'equipa' ? 'a equipa' : nome === 'identidade' ? 'o aspeto do site' : CAMPOS[nome].rotulo);
+  let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto, ...comServicos } });
+  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços' };
+  const nomeDoMudado = (nome) => NOMES_A_PARTE[nome] ?? CAMPOS[nome].rotulo;
   after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map(nomeDoMudado).join(', ')}.`));
 
   try {
@@ -57,5 +71,5 @@ export async function PUT(pedido) {
   } catch {
     return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
-  return Response.json({ ok: true, dados, ...respostaDoAspeto });
+  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), ...respostaDoAspeto });
 }

@@ -6,6 +6,7 @@ import { normalizarEquipa } from '@/lib/equipa';
 import { apagarFotografias } from '@/lib/fotografias';
 import { profissoes } from '@/lib/modelo';
 import { retirarSite } from '@/lib/publicar';
+import { espelhoDaPrincipal, normalizarServicos } from '@/lib/servicos';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
@@ -18,7 +19,7 @@ export async function PUT(pedido, { params }) {
   if (!cliente) return Response.json({ ok: false, erro: 'Cliente não encontrado.' }, { status: 404 });
 
   const corpo = await pedido.json().catch(() => ({}));
-  const { dados, erros } = normalizar(corpo, NOMES);
+  const { dados, erros } = normalizar(corpo, NOMES, { profissao: corpo.profissao ?? cliente.dados.profissao });
 
   const slug = String(corpo.slug ?? '').trim();
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {
@@ -43,6 +44,15 @@ export async function PUT(pedido, { params }) {
     else equipa = lida.equipa;
   }
   if (clinica && !equipa?.length && !erros.equipa) erros.equipa = 'Junta pelo menos um profissional à equipa.';
+
+  // Os serviços (componentes/EditarServicos.js, lib/servicos.js): a duração e o preço da consulta principal ficam também
+  // em duracao e preco, para o diretório e os cartões
+  let servicos = null;
+  if (corpo.servicos !== undefined && corpo.servicos !== '') {
+    const lidos = normalizarServicos(corpo.servicos, { profissao: corpo.profissao ?? cliente.dados.profissao });
+    if (lidos.erro) erros.servicos = lidos.erro;
+    else servicos = lidos.servicos;
+  }
 
   // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
   if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {
@@ -73,6 +83,7 @@ export async function PUT(pedido, { params }) {
       profissao: corpo.profissao,
       fotografia: cliente.dados.fotografia ?? '',
       ...(equipa ? { equipa } : {}),
+      ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}),
       vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
     },
   });

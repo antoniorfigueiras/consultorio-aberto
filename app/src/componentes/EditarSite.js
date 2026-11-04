@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
+import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/campos';
 
-// O cliente muda o site na app "O meu consultório" (/meu/site)
-export default function EditarSite({ dados: iniciais, fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
+// O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe).
+export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
   const [dados, setDados] = useState(iniciais);
+  const [servicos, setServicos] = useState(servicosIniciais);
   const [fotografia, setFotografia] = useState(fotografiaInicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
@@ -43,12 +45,15 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
         ...valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE),
         // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
         ...(clinica ? { equipa: new FormData(formulario).get('equipa') ?? '' } : {}),
+        // Os serviços, num campo escondido, em JSON (componentes/EditarServicos.js)
+        servicos: new FormData(formulario).get('servicos') ?? '',
         ...(identidade ? { identidade: JSON.parse(identidade) } : {}),
       }),
     });
     if (resultado.ok) {
       setErros({});
       setDados(resultado.dados);
+      if (resultado.servicos) setServicos(resultado.servicos);
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
@@ -127,6 +132,7 @@ export default function EditarSite({ dados: iniciais, fotografia: fotografiaInic
             {grupo.campos.map((nome) => (
               <Campo key={`${nome}-${versao}`} nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} />
             ))}
+            {grupo.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} />}
           </div>
         </section>
       ))}

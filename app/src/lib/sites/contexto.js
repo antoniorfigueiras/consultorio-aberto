@@ -25,6 +25,7 @@ import {
   tipoDoJsonLd,
 } from '../modelo';
 import { daProfissao } from '../profissao';
+import { servicosDe } from '../servicos';
 import { resumo, textosOrdenados } from '../textos';
 import { escapar } from './html.js';
 import { identidadeDoSite } from './identidade/index.js';
@@ -148,10 +149,8 @@ export function contextoDoSite(cliente, ligacoes) {
   const outrasLinguas = linguas.filter((nome) => nome !== 'Português');
   const frasesDasLinguas = outrasLinguas.filter((nome) => LINGUAS[nome]?.frase).map((nome) => ({ codigo: LINGUAS[nome].codigo, frase: LINGUAS[nome].frase }));
 
-  // ---------- Serviços: os que houver, ou um só feito da duração e do preço ----------
-  const servicos = Array.isArray(dados.servicos) && dados.servicos.length
-    ? dados.servicos
-    : [{ nome: clinica ? daProfissao(dados.profissao).servico : daProfissao(dados.profissao).servico.split(' ')[0], duracao: dados.duracao, preco: dados.preco, modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório' }];
+  // ---------- Serviços: os que houver, ou um só feito da duração e do preço (lib/servicos.js) ----------
+  const servicos = servicosDe(dados);
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
   const selos = [

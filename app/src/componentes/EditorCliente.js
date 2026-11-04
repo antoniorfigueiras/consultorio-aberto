@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
+import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
+import { servicosDe } from '@/lib/servicos';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
 const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
@@ -39,6 +41,9 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/EditarEquipa.js)
     const equipa = new FormData(formulario).get('equipa');
     if (equipa !== null) corpo.equipa = equipa;
+    // Os serviços, também num campo escondido, em JSON (componentes/EditarServicos.js)
+    const servicos = new FormData(formulario).get('servicos');
+    if (servicos !== null) corpo.servicos = servicos;
     // O aspeto escolhido e ainda não guardado, também num campo escondido (componentes/AspetoDoSite.js)
     const identidade = new FormData(formulario).get('identidade');
     if (identidade) corpo.identidade = JSON.parse(identidade);
@@ -203,6 +208,9 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
             {grupo.campos.map((nome) => (
               <Campo key={`${nome}-${cliente.atualizadoEm}`} nome={nome} valorInicial={paraTexto(nome, cliente.dados[nome])} erro={erros[nome]} />
             ))}
+            {grupo.servicos && (
+              <EditarServicos key={`servicos-${cliente.atualizadoEm}`} inicial={servicosDe(cliente.dados)} erro={erros.servicos} clinica={cliente.dados.tipo === 'clinica'} />
+            )}
           </div>
         </section>
       ))}

@@ -3,6 +3,7 @@ import AspetoDoSite from '@/componentes/AspetoDoSite';
 import EditarSite from '@/componentes/EditarSite';
 import { NOMES_CLIENTE } from '@/lib/campos';
 import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/modelo';
+import { servicosDe } from '@/lib/servicos';
 import { clienteDaSessao } from '@/lib/sessao';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
@@ -44,7 +45,7 @@ export default async function MeuSite() {
           clinica={tipo === 'clinica'}
           publicado={cliente.estado === 'publicado'}
         />
-        <EditarSite dados={dados} fotografia={fotografia} imagens={{ logotipo, galeria }}
+        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
           equipa={equipa}
           precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}

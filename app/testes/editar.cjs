@@ -1,4 +1,5 @@
-// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, republicação, fotografia e o aviso que recebes
+// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, as consultas e os preços (lib/servicos.js),
+// republicação, fotografia e o aviso que recebes
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -32,17 +33,20 @@ executar(async () => {
     verificar('/meu/site sem sessão volta à entrada', r.status === 307 && r.headers.get('location')?.endsWith('/meu/'), `${r.status} ${r.headers.get('location')}`);
     r = await obter('/meu/site', { headers: { cookie: sessaoMarta } });
     const html = await r.text();
-    verificar('/meu/site mostra os campos do cliente', r.status === 200 && html.includes('name="preco"') && html.includes('name="sobre"'));
+    verificar('/meu/site mostra os campos do cliente, com as consultas e os preços', r.status === 200 && html.includes('name="servicos"') && html.includes('Consultas e preços') && html.includes('name="sobre"'));
     verificar('/meu/site não mostra nome, título nem cédula', !/name="(nome|titulo|cedula)"/.test(html));
     verificar('/meu/site liga ao manifesto da app', html.includes('href="/meu/manifest.webmanifest"'));
     r = await obter('/meu/', { headers: { cookie: sessaoMarta } });
     verificar('/meu/ tem o botão "Editar o meu site"', (await r.text()).includes('Editar o meu site'));
 
-    // Mudar o preço e o horário, e tentar mudar o nome e a cédula pelo pedido
+    // Mudar o preço (a consulta principal e um serviço novo) e o horário, e tentar mudar o nome e a cédula pelo pedido
     const atual = base.cliente('Marta Edita').dados;
+    const servicos = (precoPrincipal, mais = []) =>
+      JSON.stringify([{ nome: 'Consulta', duracao: atual.duracao, preco: precoPrincipal, modo: 'No consultório e online' }, ...mais]);
+    const primeira = { nome: 'Primeira consulta', duracao: '60 minutos', preco: '60 €', nota: 'Para conhecer o pedido' };
     const corpo = {
       telefone: atual.telefone, whatsapp: '', email: atual.email, consultasOnde: atual.consultasOnde, online: atual.online, cidade: atual.cidade,
-      morada: atual.morada, mapa: '', horario: 'Segunda a sexta, das 9h às 19h', duracao: atual.duracao, preco: '60 €', desmarcacao: '',
+      morada: atual.morada, mapa: '', horario: 'Segunda a sexta, das 9h às 19h', servicos: servicos('60 €', [primeira]), desmarcacao: '',
       frase: atual.frase, apresentacao: atual.apresentacao, paraQuem: atual.paraQuem.join('\n'), areas: atual.areas.join('\n'),
       comoTrabalho: '', primeiraConsulta: '', sobre: atual.sobre.join('\n\n'), notaContacto: '',
       nome: 'Nome Trocado', cedula: '99999', titulo: 'Outro título',
@@ -52,18 +56,21 @@ executar(async () => {
     let resposta = await r.json();
     verificar('guardar alterações do cliente', r.status === 200 && resposta.ok, JSON.stringify(resposta).slice(0, 120));
     const depois = base.cliente('Marta Edita').dados;
-    verificar('preço e horário mudaram', depois.preco === '60 €' && depois.horario[0] === 'Segunda a sexta, das 9h às 19h');
+    verificar(
+      'os serviços e o horário mudaram, e o preço da consulta principal fica também em preco (o do diretório)',
+      depois.servicos?.length === 2 && depois.preco === '60 €' && depois.duracao === atual.duracao && depois.horario[0] === 'Segunda a sexta, das 9h às 19h',
+    );
     verificar('nome, título e cédula ficaram como estavam', depois.nome === 'Marta Edita' && depois.cedula === '24680' && depois.titulo === 'Psicóloga clínica');
     verificar('vagas, rede e fotografia não se perderam', depois.vagas === atual.vagas && depois.rede === atual.rede && depois.fotografia === atual.fotografia);
     const site = () => fs.readFileSync(path.join(app.publicar, marta.slug, 'index.html'), 'utf8');
-    verificar('o site publicado já mostra o preço e o horário novos', site().includes('60 €') && site().includes('das 9h às 19h') && !site().includes('Nome Trocado'));
+    verificar('o site publicado já mostra os serviços e o horário novos', site().includes('60 €') && site().includes('Primeira consulta') && site().includes('Para conhecer o pedido') && site().includes('das 9h às 19h') && !site().includes('Nome Trocado'));
 
     await esperarPor(() => avisos().length > antes);
     const aviso = avisos().at(-1);
     // Os campos vêm pela ordem do formulário
     verificar(
       'notificação diz quem mudou e o quê',
-      aviso?.titulo === 'Marta Edita mudou o site' && aviso?.texto === 'Mudou: Horário, Preço da consulta.' && aviso?.url === `/painel/${marta.id}`,
+      aviso?.titulo === 'Marta Edita mudou o site' && aviso?.texto === 'Mudou: Horário, as consultas e os preços.' && aviso?.url === `/painel/${marta.id}`,
       JSON.stringify(aviso),
     );
 
@@ -74,9 +81,14 @@ executar(async () => {
     verificar('guardar sem mudanças: sem notificação', r.status === 200 && avisos().length === n);
 
     // Erros de validação
-    r = await obter('/api/meu/site', comoMarta({ ...corpo, email: 'nao-e-email', preco: '' }));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, email: 'nao-e-email', servicos: servicos('') }));
     resposta = await r.json();
-    verificar('email inválido e preço vazio são recusados', r.status === 400 && resposta.erros?.email && resposta.erros?.preco, JSON.stringify(resposta.erros));
+    verificar('email inválido e consulta principal sem preço são recusados', r.status === 400 && resposta.erros?.email && resposta.erros?.servicos, JSON.stringify(resposta.erros));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, servicos: servicos('55 €', [{ nome: 'Consulta para curar a ansiedade', preco: '50 €' }]) }));
+    resposta = await r.json();
+    verificar('um serviço com uma palavra que o código não deixa usar é recusado', r.status === 400 && resposta.erros?.servicos?.includes('«curar»'), JSON.stringify(resposta.erros));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, servicos: servicos('55 €', Array.from({ length: 6 }, (_, i) => ({ nome: `Serviço ${i + 2}` }))) }));
+    verificar('no máximo 6 serviços', r.status === 400 && (await r.json()).erros?.servicos?.includes('6'));
     verificar('sem sessão é recusado', (await obter('/api/meu/site', { method: 'PUT', ...json(corpo) })).status === 401);
     r = await obter('/api/meu/site', { method: 'PUT', headers: { 'content-type': 'application/json', cookie: sessaoMarta }, body: '[1,2]' });
     verificar('pedido que não é um objeto é recusado', r.status === 400);
@@ -91,6 +103,18 @@ executar(async () => {
     await esperarPor(() => avisos().length > n);
     verificar('notificação da fotografia', avisos().at(-1)?.texto === 'Trocou a fotografia.');
 
+    // A formação (ao lado do "Sobre", uma por linha) e o verificador nos textos livres
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, formacao: 'Mestrado em Psicologia Clínica\nMembro efetivo da Ordem dos Psicólogos Portugueses' }));
+    verificar(
+      'a formação guarda-se, uma por linha, e aparece no site',
+      r.status === 200 && base.cliente('Marta Edita').dados.formacao?.length === 2 && site().includes('Membro efetivo da Ordem dos Psicólogos Portugueses'),
+    );
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, sobre: 'Sou a melhor psicóloga do Porto.' }));
+    resposta = await r.json();
+    verificar('um texto que se compara aos colegas é recusado, com a palavra e o porquê', r.status === 400 && resposta.erros?.sobre?.startsWith('«a melhor» não pode ir no site'), JSON.stringify(resposta.erros));
+    r = await obter('/api/meu/site', comoMarta({ ...corpo, formacao: 'Especialista em Psicologia Clínica e da Saúde' }));
+    verificar('«especialista» passa por agora (a pergunta do título da Ordem ainda não existe)', r.status === 200);
+
     // A Rita (por rever) vê a própria fotografia na app; sem sessão, ou com a sessão de outra pessoa, não
     const fotoRita = base.cliente('Rita Por Rever').dados.fotografia;
     verificar('cliente por rever vê a própria fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoRita } })).status === 200);
@@ -98,8 +122,12 @@ executar(async () => {
     verificar('outro cliente não vê essa fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoMarta } })).status === 404);
 
     // A Rita muda o site: fica guardado mas não é publicado
-    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...corpo, preco: '45 €' }, sessaoRita) });
+    r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...corpo, servicos: servicos('45 €') }, sessaoRita) });
     verificar('cliente por rever guarda sem publicar', r.status === 200 && !fs.existsSync(path.join(app.publicar, rita.slug)));
+
+    // No painel, o mesmo editor das consultas e dos preços, com os serviços guardados
+    const painel = await (await obter(`/painel/${marta.id}`, { headers: { cookie: admin } })).text();
+    verificar('o painel tem as consultas e os preços, com os serviços da Marta', painel.includes('Consultas e preços') && painel.includes('Primeira consulta'));
 
     // As vagas continuam a funcionar
     r = await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessaoMarta) });

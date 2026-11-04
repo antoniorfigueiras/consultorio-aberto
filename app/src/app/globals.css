@@ -4506,6 +4506,31 @@ a {
   }
 }
 
+/* As consultas e os preços (componentes/EditarServicos.js), dentro de "As tuas consultas": cada serviço como um
+   profissional da equipa */
+.servicos-editor {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.servicos-editor .grupo__subtitulo {
+  margin: 0;
+}
+
+.servicos-editor .campo__ajuda {
+  margin: -8px 0 0;
+}
+
+/* A duração e o preço são curtos: lado a lado também no telemóvel; o nome, o onde e o que inclui, a toda a largura */
+.servicos-editor .membro-editor__campos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.servicos-editor .membro-editor__largo {
+  grid-column: 1 / -1;
+}
+
 .membro-editor__foto {
   display: flex;
   flex-wrap: wrap;
