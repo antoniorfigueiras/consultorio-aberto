@@ -54,11 +54,14 @@ executar(async () => {
 
     // ---------- A secção "Experimenta" da página principal ----------
     html = await texto('/');
+    // Os botões de rádio (o script da secção, na mesma página, também fala de name="cor")
+    const radios = (nome) => (html.match(new RegExp(`<input type="radio" name="${nome}"`, 'g')) ?? []).length;
     verificar(
-      'a página principal deixa experimentar o nome, as 4 famílias e as 9 cores',
-      html.includes('id="experimenta"') && html.includes('id="e-nome"') && (html.match(/name="familia"/g) ?? []).length === 4 && (html.match(/name="cor"/g) ?? []).length === 9,
-      `${(html.match(/name="familia"/g) ?? []).length} famílias, ${(html.match(/name="cor"/g) ?? []).length} cores, e-nome: ${html.includes('id="e-nome"')}`,
+      'a página principal deixa experimentar o nome, as 4 famílias (cada uma com a miniatura do seu exemplo) e as 8 cores',
+      html.includes('id="experimenta"') && html.includes('id="e-nome"') && radios('familia') === 4 && radios('cor') === 8 && (html.match(/-pequena\.webp"/g) ?? []).length === 4,
+      `${radios('familia')} famílias, ${radios('cor')} cores, e-nome: ${html.includes('id="e-nome"')}`,
     );
+    verificar('e o "Surpreende-me"', html.includes('data-surpresa'));
     verificar('com o script que pede o site e leva ao /comecar', html.includes('data-experimenta') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'));
     r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', identidade: emEditorial('retrato') }, fotografiasDoExemplo: true }) });
     html = await r.text();

@@ -203,6 +203,15 @@
     else pedir();
   });
 
+  // "Surpreende-me", como no /comecar: outro desenho e outra cor, ao acaso, sempre diferentes dos de agora
+  seccao.querySelector('[data-surpresa]')?.addEventListener('click', () => {
+    for (const nome of ['familia', 'cor']) {
+      const outras = [...formulario.querySelectorAll(`input[name="${nome}"]`)].filter((opcao) => !opcao.checked);
+      if (outras.length) outras[Math.floor(Math.random() * outras.length)].checked = true;
+    }
+    formulario.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
   // O site é desenhado à largura de um telemóvel e encolhido para caber no ecrã do desenho
   const medir = () => ecra.style.setProperty('--escala', String(Math.min(1, ecra.clientWidth / LARGURA_DO_SITE) || 1));
   medir();

@@ -219,27 +219,49 @@ main.seccao {
   }
 }
 
+/* O selo por cima do título: como os sobretítulos das secções (o ponto alperce e as versaletes), sem caixa, com o
+   ponto a pulsar devagar */
 .selo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 30px;
-  padding: 7px 16px 7px 12px;
-  border: 1px solid var(--borda);
-  border-radius: 999px;
-  background: var(--branco);
-  font-size: 14px;
-  font-weight: 500;
+  gap: 12px;
+  margin-bottom: 26px;
   color: var(--grafite);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .selo__ponto {
+  position: relative;
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--verde);
-  box-shadow: 0 0 0 4px #E3F0E3;
+  background: var(--luz);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .selo__ponto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--luz);
+    animation: selo-pulsar 2.4s ease-out infinite;
+  }
+
+  @keyframes selo-pulsar {
+    from {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
 }
 
 .heroi h1 {
@@ -382,63 +404,96 @@ main.seccao {
   color: var(--grafite);
 }
 
-/* O site de uma cliente, nas cores da psicologia */
+/* O site de exemplo da Inês, como é: a Editorial, nas cores da identidade dela (as da paleta gerada,
+   lib/sites/identidade/paleta.js) */
 .site {
-  --acento: #6E5BA8;
-  --acento-texto: #4F3F8C;
-  background: #F8F4EE;
+  --acento: #A05000;
+  --acento-texto: #884200;
+  --texto-site: #24170F;
+  --suave-site: #564A43;
+  --linha-site: #DCCEC5;
+  background: #F9F5F2;
+  color: var(--texto-site);
 }
 
 .site__topo {
   display: flex;
-  align-items: baseline;
-  gap: 1.6cqw;
-  padding: 2.4cqw 3.4cqw;
-  border-bottom: 1px solid #EDE6DA;
-  font-size: 1.9cqw;
-  color: var(--grafite);
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 2.2cqw 3.4cqw;
+  border-bottom: 1px solid var(--linha-site);
+}
+
+.site__monograma {
+  font-family: var(--letra-titulos);
+  font-size: 3.4cqw;
+  font-style: italic;
+  letter-spacing: -0.06em;
 }
 
 .site__topo strong {
   font-family: var(--letra-titulos);
-  font-size: 3.2cqw;
+  font-size: 3cqw;
   font-weight: 400;
-  color: #1F2A44;
+}
+
+.site__menu {
+  margin-left: auto;
+  font-size: 1.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .site__topo i {
-  align-self: center;
-  margin-left: auto;
-  padding: 1cqw 2.2cqw;
-  border-radius: 1.4cqw;
+  padding: 1.1cqw 2cqw;
+  border-radius: 0.4cqw;
   background: var(--acento);
-  color: var(--branco);
+  color: #FFFFFF;
+  font-size: 1.7cqw;
   font-style: normal;
   font-weight: 600;
 }
 
 .site__corpo {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 4cqw;
   align-items: center;
-  padding: 5.5cqw 3.4cqw 6cqw;
+  padding: 5cqw 3.4cqw 5.5cqw;
 }
 
+/* A etiqueta com o traço, em versaletes */
 .site__etiqueta {
-  margin-bottom: 1.6cqw;
-  font-size: 1.9cqw;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-bottom: 1.8cqw;
   color: var(--acento-texto);
+  font-size: 1.5cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site__etiqueta::before {
+  content: '';
+  width: 4.5cqw;
+  height: 1px;
+  background: currentColor;
 }
 
 .site__titulo {
-  margin-bottom: 2.8cqw;
+  margin-bottom: 2.6cqw;
   font-family: var(--letra-titulos);
-  font-size: 5.6cqw;
-  line-height: 1;
+  font-size: 5.4cqw;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  color: #1F2A44;
+}
+
+.site__titulo em {
+  color: var(--acento-texto);
+  font-style: italic;
 }
 
 .site__vagas {
@@ -446,53 +501,43 @@ main.seccao {
   margin-bottom: 2.8cqw;
 }
 
-/* Os três estados das vagas no mesmo sítio: cada um aparece 4 dos 12 segundos, ao mesmo tempo que na app */
+/* Os três estados das vagas no mesmo sítio (um ponto e o texto, como no site): cada um aparece 4 dos 12 segundos, ao
+   mesmo tempo que na app */
 .estado {
   display: inline-flex;
   grid-area: 1 / 1;
   justify-self: start;
   align-items: center;
-  gap: 1cqw;
-  padding: 0.8cqw 2cqw;
-  border-radius: 999px;
-  font-size: 1.9cqw;
+  gap: 1.2cqw;
+  font-size: 2cqw;
   font-weight: 600;
   animation: vagas 12s infinite;
 }
 
 .estado b {
-  width: 1.2cqw;
-  height: 1.2cqw;
+  width: 1.3cqw;
+  height: 1.3cqw;
   border-radius: 999px;
 }
 
-.estado--sim {
-  background: #E3F0E3;
-  color: #2F5D31;
-}
-
 .estado--sim b {
-  background: var(--verde);
+  background: #298646;
 }
 
 .estado--poucas {
-  background: #FCE9D2;
-  color: #7A4A12;
   animation-delay: -8s;
 }
 
 .estado--poucas b {
-  background: #D9822B;
+  background: #BE7100;
 }
 
 .estado--nao {
-  background: #ECEAE6;
-  color: #4A4E59;
   animation-delay: -4s;
 }
 
 .estado--nao b {
-  background: #8A8F9C;
+  background: #796F69;
 }
 
 @keyframes vagas {
@@ -516,48 +561,55 @@ main.seccao {
 }
 
 .site__botao {
-  padding: 1.5cqw 2.8cqw;
-  border-radius: 1.6cqw;
+  padding: 1.4cqw 2.6cqw;
+  border-radius: 0.4cqw;
   background: var(--acento);
-  color: var(--branco);
-  font-size: 2.1cqw;
+  color: #FFFFFF;
+  font-size: 1.9cqw;
   font-weight: 600;
 }
 
 .site__botao--contorno {
   background: transparent;
-  color: #1F2A44;
-  box-shadow: inset 0 0 0 1px #1F2A44;
+  color: var(--texto-site);
+  box-shadow: inset 0 0 0 1px var(--texto-site);
 }
 
+/* A ficha: a cédula e o resto, separados por filetes */
 .site__selos {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6cqw 2.2cqw;
-  font-size: 1.8cqw;
-  color: var(--grafite);
+  gap: 0.6cqw 2cqw;
+  color: var(--suave-site);
+  font-size: 1.6cqw;
 }
 
-.site__selos span::before {
-  content: '✓ ';
-  color: var(--acento);
-  font-weight: 700;
+.site__selos span + span {
+  padding-left: 2cqw;
+  border-left: 1px solid var(--linha-site);
 }
 
-/* Sem fotografia: um monograma num arco */
+/* O retrato alto, com a legenda em itálico por baixo */
 .site__retrato {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 2.6cqw 2.6cqw;
-  background: radial-gradient(circle at 30% 18%, #F6F2FC 0%, #D8CEEF 100%);
+  margin: 0;
 }
 
-.site__retrato span {
+.site__retrato img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.site__retrato figcaption {
+  margin-top: 1.2cqw;
+  padding-top: 1cqw;
+  border-top: 1px solid var(--linha-site);
+  color: var(--suave-site);
   font-family: var(--letra-titulos);
-  font-size: 10cqw;
+  font-size: 1.6cqw;
   font-style: italic;
-  color: var(--acento-texto);
 }
 
 /* A app, no telemóvel, por cima do retrato do site (à direita), para o texto do site ficar à vista */
@@ -1178,7 +1230,7 @@ main.seccao {
   gap: 16px;
   margin-top: auto;
   padding: 18px 18px 18px 22px;
-  border-left: 5px solid #6E5BA8;
+  border-left: 5px solid #A05000;
   border-radius: 8px;
   background: var(--branco);
   box-shadow: 0 18px 34px -20px rgba(20, 53, 45, 0.55);
@@ -1661,8 +1713,8 @@ main.seccao {
 
 .ui-sem-vagas__botao {
   padding: 10px 16px;
-  border-radius: 12px;
-  background: #6E5BA8;
+  border-radius: 4px;
+  background: #A05000;
   color: var(--branco);
   font-size: 14px;
   font-weight: 600;
@@ -3003,25 +3055,35 @@ main.seccao {
   border: 0;
 }
 
-.experimenta__estilos,
-.experimenta__cores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.experimenta__cores {
+/* Os desenhos: um cartão por família, com a miniatura do topo do exemplo dela (scripts/exemplos.cjs); quatro numa linha,
+   ou dois num telemóvel estreito */
+.experimenta__desenhos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
-/* Os estilos e as cores são botões de rádio: a bola fica escondida, mas continua a ser ela que se escolhe (e com as setas) */
-.experimenta__ficha,
+@media (max-width: 479.98px) {
+  .experimenta__desenhos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.experimenta__cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Os desenhos e as cores são botões de rádio: a bola fica escondida, mas continua a ser ela que se escolhe (e com as
+   setas) */
+.experimenta__desenho,
 .experimenta__cor {
   position: relative;
   cursor: pointer;
 }
 
-.experimenta__ficha input,
+.experimenta__desenho input,
 .experimenta__cor input {
   position: absolute;
   width: 1px;
@@ -3030,26 +3092,70 @@ main.seccao {
   opacity: 0;
 }
 
-.experimenta__ficha {
+.experimenta__desenho {
+  display: grid;
+  overflow: hidden;
+  border: 1.5px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+}
+
+.experimenta__desenho img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 240 / 203;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--borda);
+}
+
+.experimenta__desenho span {
+  padding: 8px 10px 9px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.experimenta__desenho:hover {
+  border-color: var(--tinta);
+}
+
+.experimenta__desenho:has(input:checked) {
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 1.5px var(--tinta);
+}
+
+.experimenta__desenho:has(input:checked) span {
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+/* "Surpreende-me": outro desenho e outra cor, ao acaso */
+.experimenta__surpresa {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  justify-self: start;
   min-height: 44px;
   padding: 0 18px;
   border: 1.5px solid var(--borda);
   border-radius: 999px;
   background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.experimenta__ficha:hover {
-  border-color: var(--tinta);
+.experimenta__surpresa svg {
+  width: 18px;
+  height: 18px;
 }
 
-.experimenta__ficha:has(input:checked) {
+.experimenta__surpresa:hover {
   border-color: var(--tinta);
-  background: var(--tinta);
-  color: var(--areia);
 }
 
 .experimenta__cor {
@@ -3088,8 +3194,9 @@ main.seccao {
   transform: rotate(-45deg);
 }
 
-.experimenta__ficha:has(input:focus-visible),
-.experimenta__cor:has(input:focus-visible) {
+.experimenta__desenho:has(input:focus-visible),
+.experimenta__cor:has(input:focus-visible),
+.experimenta__surpresa:focus-visible {
   outline: 3px solid var(--luz);
   outline-offset: 3px;
 }

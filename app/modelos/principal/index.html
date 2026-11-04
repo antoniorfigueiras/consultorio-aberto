@@ -55,12 +55,13 @@
         <div class="vitrine__arco"></div>
         <div class="browser">
           <div class="browser__barra"><span></span><span></span><span></span><p>inesexemplo.pt</p></div>
+          <!-- O site de exemplo da Inês, como é: a Editorial, nas cores dela (/exemplos/ines) -->
           <div class="site">
-            <div class="site__topo"><strong>Inês Exemplo</strong><span>Psicóloga clínica</span><i>Marcar consulta</i></div>
+            <div class="site__topo"><span class="site__monograma">IE</span><strong>Inês Exemplo</strong><span class="site__menu">Como posso ajudar · Consultas · Contactos</span><i>Marcar consulta</i></div>
             <div class="site__corpo">
               <div class="site__texto">
-                <p class="site__etiqueta">Psicóloga clínica · Braga e online</p>
-                <p class="site__titulo">Psicologia clínica para adultos, em Braga e online.</p>
+                <p class="site__etiqueta">Psicóloga clínica · Braga</p>
+                <p class="site__titulo">Psicologia clínica para adultos, <em>em Braga e online.</em></p>
                 <p class="site__vagas">
                   <span class="estado estado--sim"><b></b>Aceito novos pacientes</span>
                   <span class="estado estado--poucas"><b></b>Poucas vagas</span>
@@ -69,7 +70,7 @@
                 <p class="site__botoes"><span class="site__botao">Marcar consulta</span><span class="site__botao site__botao--contorno">Ligar</span></p>
                 <p class="site__selos"><span>Cédula n.º 00000</span><span>Consultas online</span><span>50 minutos</span></p>
               </div>
-              <div class="site__retrato"><span>IE</span></div>
+              <figure class="site__retrato"><img src="/recursos/principal/exemplos/ines-retrato.webp" alt="" width="360" height="450" decoding="async"><figcaption>Inês Exemplo, psicóloga clínica, em Braga.</figcaption></figure>
             </div>
           </div>
         </div>
@@ -105,7 +106,7 @@
       <div class="experimenta__cabeca">
         <p class="sobretitulo">Experimenta aqui</p>
         <h2 id="t-experimenta">Escreve o teu nome e vê o teu <em>site</em>.</h2>
-        <p class="experimenta__texto">É o site a sério, como os teus pacientes o vão ver no telemóvel. Muda o aspeto e a cor, e vê-o mudar.</p>
+        <p class="experimenta__texto">É o site a sério, como os teus pacientes o vão ver no telemóvel. Muda o desenho e a cor, e vê-o mudar.</p>
       </div>
       <div class="experimenta__nome">
         <label for="e-nome">O teu nome</label>
@@ -121,17 +122,18 @@
       </div>
       <div class="experimenta__opcoes">
         <fieldset>
-          <legend>Aspeto</legend>
-          <div class="experimenta__estilos">
+          <legend>O desenho</legend>
+          <div class="experimenta__desenhos">
             {{{experimentaFamiliasHtml}}}
           </div>
         </fieldset>
         <fieldset>
-          <legend>Cor</legend>
+          <legend>A cor</legend>
           <div class="experimenta__cores">
             {{{experimentaCoresHtml}}}
           </div>
         </fieldset>
+        <button type="button" class="experimenta__surpresa" data-surpresa><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3.5c2 0 3 1 4 3l1 2c1 2 2 3 4 3H17M14.5 11.5 17 14l-2.5 2.5M3 14h3.5c1.2 0 2-.4 2.7-1.1M11.8 7.1c.7-.7 1.5-1.1 2.7-1.1H17M14.5 3.5 17 6l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Surpreende-me</button>
       </div>
       <div class="experimenta__acao">
         <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
