@@ -1717,6 +1717,52 @@ a {
   font-size: 13px;
 }
 
+/* ---------- Na app, os colegas que indica (componentes/ColegasIndicados.js) ---------- */
+.indicados {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
+}
+
+.indicados__lista {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.indicados__lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+}
+
+.indicados__lista--resultados {
+  margin-top: 10px;
+}
+
+.indicados__quem {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.indicados__quem span {
+  color: var(--grafite);
+  font-size: 14px;
+}
+
+.indicados__quem .indicados__estado {
+  color: #7A4A12;
+  font-weight: 600;
+}
+
 /* ---------- A página da rede (/rede): de onde o paciente veio, a lista de espera e os colegas ---------- */
 .rede__topo,
 .rede__vazia,
@@ -1742,6 +1788,22 @@ a {
 .rede__esperar a {
   color: var(--tinta);
   font-weight: 600;
+}
+
+/* Com colegas indicados: os indicados e, depois, os outros, cada grupo com o seu título */
+.rede__grupo {
+  margin-bottom: 12px;
+}
+
+.rede__grupo h2 {
+  margin: 8px 0 14px;
+  font-size: clamp(24px, 4vw, 30px);
+}
+
+.rede__grupo .rede__aviso {
+  max-width: 760px;
+  margin-top: -6px;
+  margin-bottom: 16px;
 }
 
 .rede__vazia {

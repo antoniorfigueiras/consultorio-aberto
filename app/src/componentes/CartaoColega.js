@@ -2,16 +2,10 @@ import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
 import { nomeWebp } from '@/lib/fotografias';
 import { clienteComIdentidade, nomesDaEquipa, profissoes } from '@/lib/modelo';
 import { daProfissao } from '@/lib/profissao';
-import { ligacaoComOrigem, urlDoSite } from '@/lib/rede';
+import { ligacaoComOrigem, ondeAtende, urlDoSite } from '@/lib/rede';
 import { identidadeDoSite } from '@/lib/sites/identidade/index.js';
 
 const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
-
-const ondeAtende = (dados) => {
-  const online = dados.online !== 'nao';
-  if (dados.cidade && online) return `${dados.cidade} e online`;
-  return dados.cidade || 'Online';
-};
 
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 

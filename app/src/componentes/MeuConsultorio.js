@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import AvisoNoSite from './AvisoNoSite';
+import ColegasIndicados from './ColegasIndicados';
 import ConviteMeu from './ConviteMeu';
 import DominioMeu from './DominioMeu';
 import EstatisticasSite from './EstatisticasSite';
@@ -30,7 +31,7 @@ const TEXTOS = {
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.',
     comTextos: 'ajuda-te a aparecer no Google',
     osTextos: 'Os meus textos',
-    rede: 'Quando estiveres sem vagas, o teu site indica colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. A lista é automática, e o site diz aos pacientes que não é uma recomendação tua. Ninguém paga nem recebe por isso.',
+    rede: 'Quando estiveres sem vagas, o teu site indica colegas com vagas. Quando tiveres vagas, podes aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
     diretorio:
       'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o teu nome, o título, a cidade, as áreas e as vagas, com a ligação para o teu site.',
   },
@@ -49,7 +50,7 @@ const TEXTOS = {
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que a clínica acompanha. Cada um ganha uma página no site e ajuda a clínica a aparecer no Google.',
     comTextos: 'ajuda a clínica a aparecer no Google',
     osTextos: 'Os textos',
-    rede: 'Quando a clínica estiver sem vagas, o site indica colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. A lista é automática, e o site diz aos pacientes que não é uma recomendação vossa. Ninguém paga nem recebe por isso.',
+    rede: 'Quando a clínica estiver sem vagas, o site indica colegas com vagas. Quando tiver vagas, pode aparecer nos sites de colegas cheios. Ninguém paga nem recebe por isso.',
     diretorio:
       'No diretório do Consultório Aberto, os pacientes procuram por cidade e por área. Aparecem o nome da clínica, o título, a cidade, as áreas e as vagas, com a ligação para o site.',
   },
@@ -63,7 +64,8 @@ const dataPorExtenso = (iso) =>
  * pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js). estatisticas: lib/estatisticas.js (null sem site publicado).
  * google: o perfil no Google Maps (null enquanto não é a vez do cliente). fraseNaPaginaPrincipal: só para os fundadores que autorizaram.
  * convite: o link de convite e o que ele já deu (null antes de o site ser publicado). dominio: o domínio do site e o
- * pedido do domínio tratado por nós (componentes/DominioMeu.js).
+ * pedido do domínio tratado por nós (componentes/DominioMeu.js). indicados: os colegas que indica quando está sem vagas
+ * (componentes/ColegasIndicados.js).
  */
 export default function MeuConsultorio({
   inicial,
@@ -83,6 +85,7 @@ export default function MeuConsultorio({
   fraseNaPaginaPrincipal,
   convite,
   dominio,
+  indicados = [],
 }) {
   const [estado, setEstado] = useState(inicial);
   const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
@@ -221,6 +224,7 @@ export default function MeuConsultorio({
             <span className="interruptor__trilho" aria-hidden="true" />
             <span>Fazer parte da rede</span>
           </label>
+          {estado.rede === 'sim' && <ColegasIndicados inicial={indicados} comConvite={Boolean(convite)} clinica={estado.clinica} />}
         </section>
 
         <section className="grupo" aria-labelledby="t-diretorio">

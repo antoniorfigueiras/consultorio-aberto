@@ -11,7 +11,7 @@ import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } f
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/modelo';
 import { chavePublica } from '@/lib/notificacoes';
-import { enderecoCompleto, enderecoCurto, urlDoSite } from '@/lib/rede';
+import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/rede';
 import { clienteDaSessao } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
@@ -104,6 +104,7 @@ export default async function Meu({ searchParams }) {
       }
       fraseNaPaginaPrincipal={fundador?.autorizadoEm ? fundador.frase : ''}
       convite={convite}
+      indicados={indicadosDe(cliente).map(({ cliente: colega, estado }) => colegaParaAApp(colega, estado))}
       dominio={{
         atual: dados.dominio ?? '',
         pedido: dados.dominioPorNos ?? null,

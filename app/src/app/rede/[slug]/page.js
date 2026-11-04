@@ -4,13 +4,15 @@ import CartaoColega from '@/componentes/CartaoColega';
 import { obterClientePorSlug } from '@/lib/bd';
 import { linkWhatsapp } from '@/lib/modelo';
 import { palavrasDoDiretorio } from '@/lib/diretorio';
-import { colegasComVagas, urlDoSite } from '@/lib/rede';
+import { colegasComVagas, colegasIndicados, urlDoSite } from '@/lib/rede';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Colegas com vagas · Consultório Aberto', robots: { index: false } };
 
 // Página para onde o site de um profissional sem vagas envia os pacientes. É calculada a cada visita. Diz de onde o
-// paciente veio (com o caminho de volta e a lista de espera), e cada colega mostra porque aparece: as áreas em comum.
+// paciente veio (com o caminho de volta e a lista de espera). Primeiro, os colegas que o profissional escolheu indicar
+// (lib/rede.js, colegasIndicados), e depois os outros, automáticos, com o aviso de que não são uma recomendação dele.
+// Cada colega mostra porque aparece: as áreas em comum.
 export default async function ColegasComVagas({ params }) {
   const { slug } = await params;
   const origem = obterClientePorSlug(slug);
@@ -18,7 +20,9 @@ export default async function ColegasComVagas({ params }) {
   const publico = origem && ['publicado', 'exemplo'].includes(origem.estado);
   if (!publico || origem.dados.rede !== 'sim') notFound();
 
+  const indicados = colegasIndicados(origem);
   const colegas = colegasComVagas(origem);
+  const algum = indicados.length + colegas.length > 0;
   const nome = origem.dados.nome;
   const cidade = origem.dados.cidade;
   const onde = cidade ? `em ${cidade} ou online` : 'online';
@@ -26,6 +30,12 @@ export default async function ColegasComVagas({ params }) {
   const diretorio = palavrasDoDiretorio(origem.dados.profissao);
   const contacto = origem.dados.whatsapp || origem.dados.telefone;
   const listaDeEspera = linkWhatsapp(contacto, 'Olá, gostava de ficar na sua lista de espera.');
+  // A lista automática: dizê-lo é honesto com o paciente e protege o profissional (não endossa ninguém)
+  const aviso = (
+    <p className="rede__aviso">
+      A lista é automática: mostra colegas com vagas, primeiro os que trabalham as mesmas áreas. Não é uma recomendação pessoal de {nome}.
+    </p>
+  );
 
   return (
     <>
@@ -38,28 +48,48 @@ export default async function ColegasComVagas({ params }) {
           <h1 className="titulo-pagina">Colegas com vagas</h1>
           <p className="intro">
             {nome} não tem vagas de momento.
-            {colegas.length > 0 && ` Estes ${diretorio.varios} têm, ${onde}.`}
+            {!indicados.length && colegas.length > 0 && ` Estes ${diretorio.varios} têm, ${onde}.`}
           </p>
-          {colegas.length > 0 && (
-            <>
-              {/* A lista é automática: dizê-lo é honesto com o paciente e protege o profissional (não endossa ninguém) */}
-              <p className="rede__aviso">
-                A lista é automática: mostra colegas com vagas, primeiro os que trabalham as mesmas áreas. Não é uma recomendação pessoal de {nome}.
-              </p>
-              <p className="rede__esperar">
-                Prefere esperar? <a href={listaDeEspera}>Pedir para ficar na lista de espera de {nome}</a>
-              </p>
-            </>
+          {!indicados.length && colegas.length > 0 && aviso}
+          {algum && (
+            <p className="rede__esperar">
+              Prefere esperar? <a href={listaDeEspera}>Pedir para ficar na lista de espera de {nome}</a>
+            </p>
           )}
         </header>
 
-        {colegas.length ? (
+        {indicados.length > 0 && (
+          <section className="rede__grupo" aria-labelledby="t-indicados">
+            <h2 id="t-indicados">Indicados por {nome}</h2>
+            <ul className="colegas colegas--rede">
+              {indicados.map(({ cliente, comum }) => (
+                <CartaoColega key={cliente.id} cliente={cliente} de="rede" comum={comum} Titulo="h3" />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {indicados.length > 0 && colegas.length > 0 && (
+          <section className="rede__grupo" aria-labelledby="t-outros">
+            <h2 id="t-outros">Outros colegas com vagas, {onde}</h2>
+            {aviso}
+            <ul className="colegas colegas--rede">
+              {colegas.map(({ cliente, comum }) => (
+                <CartaoColega key={cliente.id} cliente={cliente} de="rede" comum={comum} Titulo="h3" />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {!indicados.length && colegas.length > 0 && (
           <ul className="colegas colegas--rede">
             {colegas.map(({ cliente, comum }) => (
               <CartaoColega key={cliente.id} cliente={cliente} de="rede" comum={comum} />
             ))}
           </ul>
-        ) : (
+        )}
+
+        {!algum && (
           <section className="rede__vazia" aria-labelledby="t-vazia">
             <h2 id="t-vazia">Neste momento, nenhum colega da rede tem vagas {onde}.</h2>
             <p>Pode pedir para ficar na lista de espera de {nome}: recebe uma mensagem quando abrir uma vaga.</p>
@@ -76,7 +106,7 @@ export default async function ColegasComVagas({ params }) {
 
         <p className="nota-rede">
           A rede Consultório Aberto mostra colegas com vagas a quem chega ao site de um profissional sem vagas. Ninguém paga nem recebe por isso.
-          {colegas.length > 0 && (
+          {algum && (
             <>
               {' '}
               <a href={diretorio.caminho}>Ver todos os {diretorio.varios}</a>.
