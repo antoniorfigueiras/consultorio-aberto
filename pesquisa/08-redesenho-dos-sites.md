@@ -134,7 +134,7 @@ Datas que mandam:
    - falta o tratamento em duas cores (o menos importante; fica para o fim).
 8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. **O verificador já trabalha nos editores (4/11):** os textos livres (frase, apresentação, como trabalhas, primeira consulta, sobre, formação, como chegar, as consultas online, "quando não", a nota, os serviços e as perguntas) não guardam palavras proibidas; a regra de «especialista» e «psicoterapia» fica desligada até haver a pergunta do título da Ordem. Falta a biblioteca nas propostas (ponto 5). As perguntas de base de cada profissão já estão em `profissoes.json`.
 9. **Os testes do aspeto** (o contraste e as larguras das famílias e o "não são peles" já estão feitos; `personalizar`, `legal`, `novidades`, `producao` e `contraste` passaram para o desenho novo a 3/11):
-   - os limites de peso.
+   - **feito a 4/11:** os limites de peso (o teste `pesos`, na ronda normal) e a velocidade (`npm run test:velocidade`, num browser com 4G lento), num consultório e numa clínica completos, nas quatro famílias. Ficaram todos com folga: HTML 7,7 a 10,9 KB (até 15), CSS 7,2 a 8,2 KB (até 12), JS 2 KB (até 5), letras 19,7 a 72,9 KB (até 90), imagem do topo até 98,5 KB (até 150), LCP 1,5 a 2,2 s (até 2,5) e CLS 0 (até 0,05). Falta o Lighthouse, à mão, num telemóvel a sério.
 10. **O painel e a app, feito a 3/11:** "O aspeto do site" (`componentes/AspetoDoSite.js`, `lib/aspetoDoSite.js`), igual no painel e na app (`/meu/site`):
     - a família (as quatro, cada uma numa amostra com o nome);
     - as cores (tons vizinhos, com contraste ou quase neutro; suaves ou vivas; "Outra cor"), "Outro padrão" e a abertura (retrato, sala ou monograma, com as fotografias que o site tem);
