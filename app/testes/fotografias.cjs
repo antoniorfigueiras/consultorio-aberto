@@ -1,7 +1,7 @@
 // As fotografias enviadas pelo /comecar: orientação, tamanho, metadados (GPS), erros, o ponto de foco e as versões WebP
 const fs = require('node:fs');
 const path = require('node:path');
-const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, exigir, fazerPedido, publicar, verificar } = require('./ajudas.cjs');
+const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, exigir, fazerPedido, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
 const sharp = exigir('sharp');
 
@@ -112,6 +112,23 @@ executar(async () => {
     await publicar(admin, eva.id);
     verificar('as versões WebP fazem-se uma vez, em dados/derivadas, e publicar outra vez só as copia', fs.statSync(derivada).mtimeMs === antes);
     verificar('o texto alternativo da fotografia do espaço diz de quem é', site().includes(`alt="O consultório de Eva Foco"`));
+
+    // Marcado à mão no painel (componentes/AcertarFoco.js): o site segue-o depois de publicar, e volta-se ao automático
+    const api = `/api/clientes/${eva.id}/foco`;
+    verificar('sem sessão, o foco não se muda', (await obter(api, { method: 'PUT', ...json({ nome: eva.dados.fotografia, foco: [20, 30] }) })).status === 401);
+    r = await obter(api, { method: 'PUT', ...json({ nome: 'outra-pessoa-123.jpg', foco: [20, 30] }, admin) });
+    verificar('só as fotografias deste cliente', r.status === 404);
+    r = await obter(api, { method: 'PUT', ...json({ nome: eva.dados.fotografia, foco: [20.4, 130] }, admin) });
+    let resposta = await r.json();
+    verificar('marcar o ponto à mão (arredondado, e dentro da fotografia)', r.status === 200 && resposta.manual && resposta.foco.join() === '20,100', JSON.stringify(resposta));
+    verificar('fica guardado ao lado da fotografia', focoDe(eva.dados.fotografia).manual === true);
+    await publicar(admin, eva.id);
+    verificar('depois de publicar, o site corta no ponto marcado', site().includes('style="object-position:20% 100%"'));
+    r = await obter(api, { method: 'PUT', ...json({ nome: eva.dados.fotografia, foco: null }, admin) });
+    resposta = await r.json();
+    verificar('voltar ao automático', r.status === 200 && !resposta.manual && resposta.foco.join() === foco.join(), JSON.stringify(resposta));
+    const painel = await texto(`/painel/${eva.id}`, admin);
+    verificar('o painel mostra o ponto no retrato e nas fotografias do espaço', (painel.match(/class="acertar-foco"/g) ?? []).length === 2);
   } finally {
     await app.parar();
   }

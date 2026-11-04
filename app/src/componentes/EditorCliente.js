@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import AcertarFoco from './AcertarFoco';
 import { EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
@@ -225,7 +226,8 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
         <h2 id="grupo-fotografia">Fotografia</h2>
         <div className="grupo__campos">
           {cliente.dados.fotografia ? (
-            <img className="fotografia-atual" src={`/api/fotografias/${cliente.dados.fotografia}`} alt={`Fotografia de ${cliente.dados.nome}`} />
+            // O ponto mais importante (a cara), que os cortes do site seguem: automático, ou marcado aqui à mão
+            <AcertarFoco key={cliente.dados.fotografia} api={`/api/clientes/${cliente.id}/foco`} nome={cliente.dados.fotografia} descricao={`Fotografia de ${cliente.dados.nome}`} />
           ) : (
             <p className="campo__ajuda">Sem fotografia. O site mostra as iniciais.</p>
           )}
@@ -258,6 +260,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
       <ImagensDoSite
         key={cliente.id}
         api={`/api/clientes/${cliente.id}/imagens`}
+        apiDoFoco={`/api/clientes/${cliente.id}/foco`}
         inicial={{ logotipo: cliente.dados.logotipo, galeria: cliente.dados.galeria }}
         clinica={cliente.dados.tipo === 'clinica'}
         aoMudar={setCliente}

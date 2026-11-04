@@ -4018,6 +4018,92 @@ a {
   object-fit: cover;
 }
 
+/* No painel, cada fotografia do espaço numa linha, com o ponto de foco ao lado (componentes/AcertarFoco.js) */
+.galeria-editor--foco {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- O ponto de foco de uma fotografia, no painel (componentes/AcertarFoco.js) ---------- */
+.acertar-foco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* A fotografia inteira (sem corte), para o toque cair no sítio certo */
+.acertar-foco__fotografia {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  line-height: 0;
+  cursor: crosshair;
+}
+
+.acertar-foco .acertar-foco__fotografia img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+  aspect-ratio: auto;
+  border-radius: 12px;
+  object-fit: fill;
+}
+
+.acertar-foco__fotografia:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* O ponto: um círculo branco com contorno escuro, que se vê em qualquer fotografia */
+.acertar-foco__ponto {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(20, 53, 45, 0.85), 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.acertar-foco__lado {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 10px;
+  justify-items: start;
+}
+
+/* Como fica nos cortes do site: um círculo (o Mosaico, a equipa) e um retângulo alto com o topo em arco (o Atelier) */
+.acertar-foco__cortes {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.acertar-foco .acertar-foco__cortes img {
+  display: block;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.acertar-foco .acertar-foco__circulo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+}
+
+.acertar-foco .acertar-foco__alto {
+  width: 64px;
+  height: 104px;
+  border-radius: 32px 32px 8px 8px;
+}
+
 /* ---------- O /comecar: subtítulos, aspeto do site, equipa de uma clínica e logótipo ---------- */
 .passo__subtitulo {
   margin: 26px 0 8px;

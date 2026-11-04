@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import AcertarFoco from './AcertarFoco';
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 const MAXIMO_GALERIA = 4;
@@ -10,8 +11,9 @@ const FORMATOS = 'image/jpeg,image/png,image/webp';
  * O logótipo e as fotografias do consultório, no painel e na app "O meu consultório".
  * api: /api/meu/imagens ou /api/clientes/<id>/imagens (lib/imagens.js). Muda logo, sem precisar de guardar.
  * aoMudar: recebe o cliente atualizado (no painel, para o resto do editor ficar certo).
+ * apiDoFoco: só no painel (/api/clientes/<id>/foco), para marcar o ponto mais importante de cada fotografia (AcertarFoco).
  */
-export default function ImagensDoSite({ api, inicial, aoMudar, clinica = false }) {
+export default function ImagensDoSite({ api, apiDoFoco = '', inicial, aoMudar, clinica = false }) {
   const [logotipo, setLogotipo] = useState(inicial.logotipo ?? '');
   const [galeria, setGaleria] = useState(inicial.galeria ?? []);
   const [mensagem, setMensagem] = useState(null);
@@ -83,14 +85,18 @@ export default function ImagensDoSite({ api, inicial, aoMudar, clinica = false }
         <h2 id="grupo-galeria">Fotografias {espaco}</h2>
         <div className="grupo__campos">
           <p className="campo__ajuda">
-            Até {MAXIMO_GALERIA}: o espaço, com boa luz e sem pessoas. Aparecem numa secção própria do site. No estilo «Fotografia», a primeira fica em
+            Até {MAXIMO_GALERIA}: o espaço, com boa luz e sem pessoas. Aparecem numa secção própria do site. Com a abertura «A sala», a primeira fica em
             grande no topo.
           </p>
           {galeria.length > 0 && (
-            <ul className="galeria-editor">
+            <ul className={`galeria-editor${apiDoFoco ? ' galeria-editor--foco' : ''}`}>
               {galeria.map((nome, i) => (
                 <li key={nome}>
-                  <img src={`/api/fotografias/${nome}`} alt={`Fotografia ${i + 1} ${espaco}`} />
+                  {apiDoFoco ? (
+                    <AcertarFoco api={apiDoFoco} nome={nome} descricao={`Fotografia ${i + 1} ${espaco}`} />
+                  ) : (
+                    <img src={`/api/fotografias/${nome}`} alt={`Fotografia ${i + 1} ${espaco}`} />
+                  )}
                   <div className="acoes">
                     {i > 0 && (
                       <button className="botao botao--contorno botao--pequeno" type="button" onClick={() => pedir(json('PATCH', { nome }), 'Fica em primeiro.')} disabled={ocupado}>

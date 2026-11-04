@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -65,8 +65,8 @@ export async function infoDe(bytes, { espaco = false } = {}) {
   return { largura: width, altura: height, foco: espaco ? foco.map((valor) => Math.round(50 + (valor - 50) / 2)) : foco };
 }
 
-// A informação de cada fotografia fica num ficheiro ao lado dela ("joana-silva-123.jpg.json"). Os nomes nunca se
-// repetem (levam o instante em que foram guardadas), por isso a leitura pode ficar em memória.
+// A informação de cada fotografia fica num ficheiro ao lado dela ("joana-silva-123.jpg.json"). A leitura fica em memória
+// enquanto o ficheiro não mudar (o foco pode ser marcado à mão no painel: definirFoco).
 const ficheiroDaInfo = (nome, pasta = FOTOGRAFIAS) => path.join(pasta, `${nome}.json`);
 const lidas = new Map();
 
@@ -78,15 +78,28 @@ const lidas = new Map();
 export function infoDaFotografia(nome, pastaDoExemplo = '') {
   if (!nome) return null;
   const pasta = pastaDoExemplo ? path.join(MODELOS, pastaDoExemplo) : FOTOGRAFIAS;
-  const chave = `${pasta}|${nome}`;
-  if (!lidas.has(chave)) {
-    try {
-      lidas.set(chave, JSON.parse(readFileSync(ficheiroDaInfo(nome, pasta), 'utf8')));
-    } catch {
-      return null;
-    }
+  const ficheiro = ficheiroDaInfo(nome, pasta);
+  try {
+    const versao = statSync(ficheiro).mtimeMs;
+    const guardada = lidas.get(ficheiro);
+    if (guardada?.versao === versao) return guardada.info;
+    const info = JSON.parse(readFileSync(ficheiro, 'utf8'));
+    lidas.set(ficheiro, { versao, info });
+    return info;
+  } catch {
+    return null;
   }
-  return lidas.get(chave);
+}
+
+/**
+ * Marca à mão o ponto de foco de uma fotografia (no painel, quando o automático falha: numa sala, o mais importante é
+ * incerto), ou volta ao automático (foco null). espaco: se é uma fotografia do espaço. Devolve a informação nova.
+ */
+export async function definirFoco(nome, foco, { espaco = false } = {}) {
+  const automatica = await infoDe(readFileSync(path.join(FOTOGRAFIAS, nome)), { espaco });
+  const info = foco ? { ...automatica, foco, manual: true } : automatica;
+  await writeFile(ficheiroDaInfo(nome), JSON.stringify(info));
+  return info;
 }
 
 /** Calcula e guarda a informação das fotografias que ainda não a têm (ao publicar). espacos: as que são do espaço */
