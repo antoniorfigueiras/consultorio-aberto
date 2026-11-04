@@ -16,8 +16,33 @@ const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 // O ecrã de um telemóvel comum, com o dobro dos pixéis (para ecrãs nítidos)
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };
 
+// O ponto de foco e as medidas das fotografias dos exemplos ("<nome>.json" ao lado de cada uma), como as dos clientes
+// (lib/fotografias.js, infoDe, com as mesmas contas): os cortes do site centram-se na cara, e não no meio
+async function focoDasFotografias() {
+  for (const nome of EXEMPLOS) {
+    const exemplo = JSON.parse(fs.readFileSync(path.join(a.APP, 'modelos', 'exemplos', `${nome}.json`), 'utf8'));
+    const { dados } = exemplo;
+    const fotografias = [dados.fotografia, ...(dados.galeria ?? []), ...(dados.equipa ?? []).map((membro) => membro.fotografia)].filter(Boolean);
+    for (const fotografia of fotografias) {
+      const ficheiro = path.join(a.APP, 'modelos', exemplo.imagens, fotografia);
+      const bytes = fs.readFileSync(ficheiro);
+      const { width, height } = await sharp(bytes).metadata();
+      const { data: pequena, info: medidas } = await sharp(bytes).resize(512, 512, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
+      const escala = Math.max(256 / medidas.width, 256 / medidas.height);
+      const { info } = await sharp(pequena).resize(256, 256, { fit: 'cover', position: sharp.strategy.attention }).toBuffer({ resolveWithObject: true });
+      const percentagem = (valor, total) => Math.round(Math.min(100, Math.max(0, (valor / (total * escala)) * 100)));
+      const bruto = [percentagem(info.attentionX, medidas.width), percentagem(info.attentionY, medidas.height)];
+      // Nas do espaço, a meio caminho do centro (sem uma cara, o mais importante é incerto)
+      const foco = (dados.galeria ?? []).includes(fotografia) ? bruto.map((valor) => Math.round(50 + (valor - 50) / 2)) : bruto;
+      fs.writeFileSync(`${ficheiro}.json`, JSON.stringify({ largura: width, altura: height, foco }));
+      console.log(`${exemplo.imagens}/${fotografia}: foco em ${foco.join('% ')}%`);
+    }
+  }
+}
+
 a.executar(async () => {
   fs.mkdirSync(DESTINO, { recursive: true });
+  await focoDasFotografias();
   const app = await a.arrancarApp();
   let navegador;
   try {

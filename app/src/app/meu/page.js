@@ -10,6 +10,7 @@ import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
 import { listaDePecas } from '@/lib/imprimir';
 import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/modelo';
+import { infoDaFotografia } from '@/lib/fotografias';
 import { desenhoDasPecas } from '@/lib/sites/pecas';
 import { chavePublica } from '@/lib/notificacoes';
 import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/rede';
@@ -95,6 +96,8 @@ export default async function Meu({ searchParams }) {
               areas: dados.areas ?? [],
               // O retrato ou, sem ele (numa clínica, por exemplo), a primeira fotografia do espaço
               fotografia: fotografia || dados.galeria?.[0] ? `/api/fotografias/${fotografia || dados.galeria[0]}` : '',
+              // O ponto mais importante dela (a cara), para o recorte (lib/fotografias.js)
+              foco: infoDaFotografia(fotografia || dados.galeria?.[0])?.foco ?? null,
               identificacao,
               clinica,
               endereco: enderecoCurto(enderecoCompleto(cliente, origem)),

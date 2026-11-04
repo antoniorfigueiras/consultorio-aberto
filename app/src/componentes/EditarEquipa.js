@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { idNovo } from '@/lib/equipa';
 import { PROFISSOES } from '@/lib/profissao';
+import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 const FORMATOS = 'image/jpeg,image/png,image/webp';
 
@@ -36,7 +37,7 @@ export default function EditarEquipa({ inicial = [], api, erro, profissionaisInc
     const corpo = new FormData();
     corpo.append('tipo', 'equipa');
     corpo.append('membro', membros[i].id);
-    corpo.append('ficheiro', ficheiro);
+    corpo.append('ficheiro', await reduzirFotografia(ficheiro));
     setOcupado(true);
     setMensagem(null);
     try {

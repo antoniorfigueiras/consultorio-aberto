@@ -17,6 +17,7 @@ import {
 } from '@/lib/assistente';
 import { tomDoLogotipo } from '@/lib/aspeto';
 import { daProfissao } from '@/lib/profissao';
+import { reduzirFotografia } from '@/lib/reduzirFotografia';
 import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
 import AmostraProposta from '@/componentes/AmostraProposta';
@@ -831,9 +832,10 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     corpo.append('origem', origem);
     if (convite) corpo.append('convite', convite.codigo);
     if (piloto) corpo.append('piloto', piloto.codigo);
-    if (fotografia) corpo.append('fotografia', fotografia.ficheiro);
+    // As fotografias reduzidas no telemóvel, sem a localização (lib/reduzirFotografia.js); o logótipo vai como está
+    if (fotografia) corpo.append('fotografia', await reduzirFotografia(fotografia.ficheiro));
     if (logotipo) corpo.append('logotipo', logotipo.ficheiro);
-    for (const foto of galeria) corpo.append('galeria', foto.ficheiro);
+    for (const foto of galeria) corpo.append('galeria', await reduzirFotografia(foto.ficheiro));
 
     try {
       const resposta = await fetch('/api/pedidos', { method: 'POST', body: corpo });

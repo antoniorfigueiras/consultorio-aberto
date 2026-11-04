@@ -86,7 +86,7 @@ executar(async () => {
     verificar('o logótipo fica no cabeçalho, no lugar do nome', html.includes('class="topo__logotipo"') && html.includes(`src="${rita.dados.logotipo}"`) && !html.includes('class="topo__nome"'));
     verificar('com o tom dele: este, verde-escuro, vê-se no cabeçalho claro, sem placa', rita.dados.logotipoTom === 'escuro' && tomDoLogotipoNoSite(html) === 'escuro', rita.dados.logotipoTom);
     verificar('a primeira fotografia fica em grande na abertura, sem retrato', html.includes('class="capa capa--sala"') && html.includes('class="capa__sala"') && !html.includes('capa__retrato'));
-    verificar('as outras fotografias do consultório têm a secção delas', html.includes('id="caminho"') && html.includes('O consultório, fotografia 2 de 2'));
+    verificar('as outras fotografias do consultório têm a secção delas', html.includes('id="caminho"') && html.includes(`O consultório de ${rita.dados.nome}, fotografia 2 de 2`));
     verificar('na família e com a cor escolhidas', html.includes('data-familia="editorial"') && html.includes('href="familias/editorial.css"') && rita.dados.identidade.matiz === 160);
     verificar(
       'o site publicado tem o pedido de marcação em 3 toques, e o script que o abre',
@@ -99,7 +99,7 @@ executar(async () => {
     const pasta = path.join(app.publicar, rita.slug);
     const { width: largura, height: altura } = await sharp(path.join(pasta, rita.dados.logotipo)).metadata();
     verificar('o logótipo fica sem as margens transparentes à volta (só o círculo, 240 × 240)', Math.abs(largura - 240) <= 2 && Math.abs(altura - 240) <= 2, `${largura} × ${altura}`);
-    verificar('o site publicado leva as imagens, e as fotografias também em WebP', [rita.dados.logotipo, ...rita.dados.galeria].every((nome) => fs.existsSync(path.join(pasta, nome))) && fs.readdirSync(pasta).filter((nome) => nome.endsWith('.webp')).length === 4);
+    verificar('o site publicado leva as imagens, e as fotografias também em WebP', [rita.dados.logotipo, ...rita.dados.galeria].every((nome) => fs.existsSync(path.join(pasta, nome))) && rita.dados.galeria.every((nome) => ['480', '860'].every((largura) => fs.existsSync(path.join(pasta, nome.replace(/[.]jpg$/, `-${largura}.webp`))))));
     verificar('as imagens de um site publicado abrem para toda a gente', (await obter(`/api/fotografias/${rita.dados.galeria[0]}`)).status === 200 && (await obter(`/api/fotografias/${rita.dados.logotipo}`)).status === 200);
     verificar('as de quem não as tem, não', (await obter(`/api/fotografias/${rita.slug}-1.jpg`)).status === 404);
 

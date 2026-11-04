@@ -66,7 +66,8 @@ async function copiar() {
   let totalFotografias = 0;
   if (existsSync(fotografias)) {
     await cp(fotografias, path.join(parcial, 'fotografias'), { recursive: true });
-    totalFotografias = (await readdir(fotografias)).length;
+    // Só as imagens: cada fotografia tem ao lado a informação dela (o foco e as medidas, "<nome>.json")
+    totalFotografias = (await readdir(fotografias)).filter((nome) => /\.(jpg|png|webp)$/.test(nome)).length;
   }
 
   await rename(parcial, destino);

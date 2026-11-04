@@ -6,6 +6,9 @@ export const MODELOS = path.join(RAIZ, 'modelos');
 // As pastas de dados podem vir de fora (por exemplo, para testes que não podem tocar nos dados reais)
 export const DADOS = process.env.CONSULTORIO_DADOS || path.join(RAIZ, 'dados');
 export const FOTOGRAFIAS = path.join(DADOS, 'fotografias');
+// As versões WebP das fotografias, feitas uma vez e reaproveitadas a cada publicação. Ficam fora das fotografias (as
+// cópias de segurança não as levam: refazem-se a partir dos originais)
+export const DERIVADAS = path.join(DADOS, 'derivadas');
 export const PUBLICAR = process.env.CONSULTORIO_PUBLICAR || path.join(RAIZ, 'publicar', 'clientes');
 // Uma cópia de cada site com domínio próprio, numa pasta com o nome do domínio: o Caddy serve-a sem passar pela app
 // (ver producao/Caddyfile). Fica ao lado da pasta dos clientes.

@@ -2,7 +2,7 @@ import { mkdir, writeFile, cp, rm, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from './bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from './caminhos';
-import { fotografiasDoCliente, gravarVersoesWebp, imagensDoCliente } from './fotografias';
+import { fotografiasDoCliente, garantirInfo, gravarVersoesWebp, imagensDoCliente } from './fotografias';
 import { clienteComIdentidade, paginaTexto, paginasCliente } from './modelo';
 import { ficheirosDoDesenho } from './sites/index.js';
 import { enderecoCompleto } from './rede';
@@ -17,6 +17,8 @@ import { contactoDoCliente } from './vcard';
 async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatisticas }) {
   await rm(destino, { recursive: true, force: true });
   await mkdir(destino, { recursive: true });
+  // O foco e as medidas das fotografias guardadas antes de 4/11/2026 (lib/fotografias.js), para os cortes e as versões WebP
+  await garantirInfo(fotografiasDoCliente(cliente.dados), cliente.dados.galeria ?? []);
 
   // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
   const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true };

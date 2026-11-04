@@ -59,12 +59,14 @@ async function desenharSvg(c, svg, x, y, largura, altura) {
   c.drawImage(await deSvg(svg, largura, altura), x, y, largura, altura);
 }
 
-// A fotografia a cobrir a área, com o recorte puxado para cima (onde costuma estar a cara)
+// A fotografia a cobrir a área, com o recorte a seguir o foco dela (lib/fotografias.js), como o object-position do site;
+// sem foco, puxado para cima (onde costuma estar a cara)
 function cobrir(c, foto, x, y, largura, altura) {
   const escala = Math.max(largura / foto.width, altura / foto.height);
   const w = foto.width * escala;
   const h = foto.height * escala;
-  c.drawImage(foto, x + (largura - w) / 2, y + (altura - h) * 0.3, w, h);
+  const [fx, fy] = (foto.foco ?? [50, 30]).map((valor) => valor / 100);
+  c.drawImage(foto, x + (largura - w) * fx, y + (altura - h) * fy, w, h);
 }
 
 // ---------- Texto ----------
@@ -572,13 +574,13 @@ async function essencial(c, f, dados, t, foto) {
 const COMPOSICOES = { editorial, atelier, mosaico, essencial };
 
 /**
- * A imagem das vagas, em PNG. dados: { nome, titulo, cidade, online, areas, fotografia (o endereço da imagem, ou ''),
+ * A imagem das vagas, em PNG. dados: { nome, titulo, cidade, online, areas, fotografia (o endereço da imagem, ou ''), foco,
  * vagas, clinica, endereco, identificacao, desenho (lib/sites/pecas.js, desenhoDasPecas) }.
  */
 export async function desenharImagemDasVagas(formato, dados) {
   const f = FORMATOS[formato];
   await carregarLetras(dados.desenho.letras);
-  const foto = dados.fotografia ? await imagem(dados.fotografia) : null;
+  const foto = dados.fotografia ? Object.assign(await imagem(dados.fotografia), { foco: dados.foco }) : null;
   const tela = document.createElement('canvas');
   tela.width = f.largura;
   tela.height = f.altura;

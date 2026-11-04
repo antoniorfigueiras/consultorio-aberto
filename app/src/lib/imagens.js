@@ -19,7 +19,8 @@ export async function juntarImagem(cliente, tipo, ficheiro, membro = '') {
   if (tipo === 'galeria' && galeria.length >= MAXIMO_GALERIA) {
     return { erro: `Podes ter até ${MAXIMO_GALERIA} fotografias do consultório. Tira uma antes de juntar outra.` };
   }
-  const lida = tipo === 'logotipo' ? await lerLogotipo(ficheiro) : await lerFotografia(ficheiro);
+  // As do espaço até 2400 px; as da equipa, pequenas no site, até 1200 (lib/fotografias.js)
+  const lida = tipo === 'logotipo' ? await lerLogotipo(ficheiro) : await lerFotografia(ficheiro, tipo === 'equipa' ? 'equipa' : 'espaco');
   if (lida.erro) return { erro: lida.erro };
   const nome = await guardarFotografia(cliente.slug, lida);
   if (tipo === 'equipa') return { cliente: guardar(cliente, { equipa: equipa.map((pessoa) => (pessoa.id === membro ? { ...pessoa, fotografia: nome } : pessoa)) }) };

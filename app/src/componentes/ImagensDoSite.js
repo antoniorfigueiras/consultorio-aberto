@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 const MAXIMO_GALERIA = 4;
 const FORMATOS = 'image/jpeg,image/png,image/webp';
@@ -39,13 +40,14 @@ export default function ImagensDoSite({ api, inicial, aoMudar, clinica = false }
   }
 
   function juntar(tipo) {
-    return (evento) => {
+    return async (evento) => {
       const ficheiro = evento.target.files?.[0];
       evento.target.value = '';
       if (!ficheiro) return;
       const corpo = new FormData();
       corpo.append('tipo', tipo);
-      corpo.append('ficheiro', ficheiro);
+      // As fotografias reduzidas no telemóvel, sem a localização (lib/reduzirFotografia.js); o logótipo vai como está
+      corpo.append('ficheiro', tipo === 'logotipo' ? ficheiro : await reduzirFotografia(ficheiro));
       pedir({ method: 'POST', body: corpo }, tipo === 'logotipo' ? 'Logótipo guardado.' : 'Fotografia guardada.');
     };
   }

@@ -8,6 +8,7 @@ import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
+import { reduzirFotografia } from '@/lib/reduzirFotografia';
 import { servicosDe } from '@/lib/servicos';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
@@ -101,7 +102,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     const ficheiro = evento.target.files?.[0];
     if (!ficheiro) return;
     const corpo = new FormData();
-    corpo.append('fotografia', ficheiro);
+    corpo.append('fotografia', await reduzirFotografia(ficheiro));
     setOcupado(true);
     const resultado = await pedir(`/api/clientes/${cliente.id}/fotografia`, { method: 'POST', body: corpo });
     if (resultado?.ok) {

@@ -2,7 +2,7 @@
 // textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
 // metadados e o script. As regras e as peças partilhadas vêm de lib/modelo.js.
 import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from '../disponibilidade';
-import { LARGURAS_WEBP, nomeWebp } from '../fotografias';
+import { infoDaFotografia, nomeWebp, versoesWebp } from '../fotografias';
 import {
   LINGUAS,
   TEXTO_VAGAS,
@@ -88,18 +88,23 @@ export function contextoDoSite(cliente, ligacoes) {
         espaco: 'O consultório',
       };
 
-  // ---------- Imagens: a JPG e, no site publicado, também WebP em várias larguras ----------
+  // ---------- Imagens: a JPG e, no site publicado, também WebP nas larguras que a fotografia tem ----------
+  // foco: o ponto mais importante da fotografia (a cara, num retrato), em percentagem (lib/fotografias.js); os cortes de
+  // cada família centram-se nele (comuns.js, imagemHtml)
   const srcDe = (nome) => ligacoes.raizFotografia + nome;
   const imagem = (nome, alt) =>
     nome
       ? {
           src: srcDe(nome),
           alt,
-          srcset: ligacoes.comWebp ? LARGURAS_WEBP.map((largura) => `${srcDe(nomeWebp(nome, largura))} ${largura}w`).join(', ') : '',
+          srcset: ligacoes.comWebp ? versoesWebp(nome).map(({ largura, real }) => `${srcDe(nomeWebp(nome, largura))} ${real}w`).join(', ') : '',
+          foco: infoDaFotografia(nome, cliente.pastaImagens)?.foco ?? null,
         }
       : null;
   const retrato = imagem(dados.fotografia, `Fotografia de ${dados.nome}`);
-  const galeria = (dados.galeria ?? []).slice(0, 4).map((nome, i, lista) => imagem(nome, `${voz.espaco}, fotografia ${i + 1} de ${lista.length}`));
+  // O texto alternativo das fotografias do espaço diz de quem é o espaço (e, com várias, qual é)
+  const doEspaco = clinica ? dados.nome : `${voz.espaco} de ${dados.nome}`;
+  const galeria = (dados.galeria ?? []).slice(0, 4).map((nome, i, lista) => imagem(nome, lista.length > 1 ? `${doEspaco}, fotografia ${i + 1} de ${lista.length}` : doEspaco));
   const logotipo = dados.logotipo ? { src: srcDe(dados.logotipo), alt: dados.nome, tom: ['escuro', 'claro'].includes(dados.logotipoTom) ? dados.logotipoTom : '' } : null;
   // A equipa de uma clínica: cada um com a fotografia (ou as iniciais), a cédula e quem a emite, a ordem da sua profissão
   // ou a ACSS (a ERS pede-a para cada profissional que aparece na publicidade)

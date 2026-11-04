@@ -95,12 +95,25 @@ executar(async () => {
     r = await obter(`/api/clientes/${exemplo.id}`, { method: 'DELETE', headers: { cookie: admin } });
     verificar('o exemplo não se apaga', r.status === 400);
     const fotografias = () => fs.readdirSync(path.join(app.dados, 'fotografias'));
-    verificar('antes de apagar: uma fotografia de cada Joana', fotografias().filter((nome) => nome.startsWith('joana-silva-')).length === 2);
+    // Cada fotografia tem ao lado o foco e as medidas (<nome>.json), e as versões WebP ficam em dados/derivadas
+    const derivadas = () => (fs.existsSync(path.join(app.dados, 'derivadas')) ? fs.readdirSync(path.join(app.dados, 'derivadas')) : []);
+    verificar(
+      'antes de apagar: uma fotografia de cada Joana, com o foco ao lado, e as versões WebP dela',
+      fotografias().filter((nome) => /^joana-silva-.*\.jpg$/.test(nome)).length === 2 &&
+        fotografias().some((nome) => /^joana-silva-\d+\.jpg\.json$/.test(nome)) &&
+        derivadas().some((nome) => /^joana-silva-\d+-480\.webp$/.test(nome)),
+    );
     r = await obter(`/api/clientes/${joana.id}`, { method: 'DELETE', headers: { cookie: admin } });
     verificar('apagar a Joana', r.status === 200 && (await r.json()).ok);
     const conta = (tabela) => base.bd.prepare(`SELECT COUNT(*) AS n FROM ${tabela} WHERE ${tabela === 'clientes' ? 'id' : 'cliente_id'} = ?`).get(joana.id).n;
     verificar('saiu da base de dados, com as notificações, as estatísticas e os pagamentos', ['clientes', 'subscricoes_clientes', 'estatisticas', 'pagamentos'].every((tabela) => conta(tabela) === 0));
     verificar('a fotografia dela foi apagada e a da outra Joana ficou', !fotografias().some((nome) => /^joana-silva-\d+\.jpg$/.test(nome)) && fotografias().some((nome) => /^joana-silva-2-\d+\.jpg$/.test(nome)));
+    verificar(
+      'e o foco e as versões WebP dela também (as da outra Joana ficam)',
+      !fotografias().some((nome) => /^joana-silva-\d+\.jpg\.json$/.test(nome)) &&
+        !derivadas().some((nome) => /^joana-silva-\d+-\d+\.webp$/.test(nome)) &&
+        fotografias().some((nome) => /^joana-silva-2-\d+\.jpg\.json$/.test(nome)),
+    );
     verificar('o site saiu do ar', !fs.existsSync(path.join(app.publicar, joana.slug)) && !fs.existsSync(path.join(app.dominios, 'joana.test')));
     verificar('o domínio deixa de ter certificado', (await obter('/api/dominio-permitido?domain=joana.test')).status === 404);
     verificar('o site e a rede dão 404', (await obter(`/${joana.slug}/`)).status === 404 && (await obter(`/rede/${joana.slug}`)).status === 404);

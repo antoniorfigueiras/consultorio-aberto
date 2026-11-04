@@ -149,7 +149,8 @@ executar(async () => {
     // ---------- Cópia de segurança, com a app a correr ----------
     const total = base.bd.prepare('SELECT COUNT(*) AS n FROM clientes').get().n;
     // As fotografias: a do cliente e as do consultório do site de exemplo (copiadas de modelos/exemplo quando a app arranca)
-    const fotografias = fs.readdirSync(path.join(app.dados, 'fotografias')).length;
+    // (só as imagens: cada uma tem ao lado a informação dela, o foco e as medidas)
+    const fotografias = fs.readdirSync(path.join(app.dados, 'fotografias')).filter((nome) => /[.](jpg|png|webp)$/.test(nome)).length;
     let resultado = copia();
     verificar(
       'cópia de segurança corre',
@@ -161,7 +162,8 @@ executar(async () => {
     const copiaBd = new DatabaseSync(path.join(app.copias, pastas[0], 'consultorio.db'));
     verificar('a base de dados copiada tem os clientes', copiaBd.prepare('SELECT COUNT(*) AS n FROM clientes').get().n === total);
     copiaBd.close();
-    verificar('e as fotografias', fs.readdirSync(path.join(app.copias, pastas[0], 'fotografias')).length === fotografias);
+    const copiadas = fs.readdirSync(path.join(app.copias, pastas[0], 'fotografias'));
+    verificar('e as fotografias, com a informação de cada uma', copiadas.filter((nome) => /[.](jpg|png|webp)$/.test(nome)).length === fotografias && copiadas.some((nome) => nome.endsWith('.jpg.json')));
     painel = await texto('/painel/definicoes', admin);
     verificar('o painel mostra a última cópia', painel.includes('A última cópia de segurança foi há menos de uma hora.'));
 

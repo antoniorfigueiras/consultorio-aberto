@@ -67,7 +67,7 @@ export async function POST(pedido) {
   }
   const galeria = [];
   for (const foto of formulario.getAll('galeria').filter(temFicheiro).slice(0, MAXIMO_GALERIA)) {
-    const lida = await lerFotografia(foto);
+    const lida = await lerFotografia(foto, 'espaco');
     if (lida.erro) erros.fotografia = lida.erro;
     else galeria.push(lida);
   }

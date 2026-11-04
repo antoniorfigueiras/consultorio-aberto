@@ -8,6 +8,7 @@ import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/campos';
+import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 // O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe);
 // perguntas: as perguntas frequentes próprias (lib/perguntas.js).
@@ -77,7 +78,8 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
     evento.target.value = '';
     if (!ficheiro) return;
     const corpo = new FormData();
-    corpo.append('fotografia', ficheiro);
+    // Reduzida no telemóvel, sem a localização (lib/reduzirFotografia.js)
+    corpo.append('fotografia', await reduzirFotografia(ficheiro));
     setOcupado(true);
     setMensagem(null);
     const resultado = await pedir('/api/meu/fotografia', { method: 'POST', body: corpo });

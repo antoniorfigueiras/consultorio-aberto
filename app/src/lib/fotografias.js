@@ -1,8 +1,9 @@
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { tomDoLogotipo } from './aspeto';
-import { FOTOGRAFIAS } from './caminhos';
+import { DERIVADAS, FOTOGRAFIAS, MODELOS } from './caminhos';
 
 // O original pode ser grande (as fotografias de telemóvel têm muitas vezes 5 a 8 MB): o que fica guardado é a versão reduzida
 const MAXIMO = 10 * 1024 * 1024;
@@ -17,25 +18,84 @@ function extensaoReal(bytes) {
 
 export const temFicheiro = (ficheiro) => ficheiro && typeof ficheiro === 'object' && ficheiro.size > 0;
 
+// O tamanho máximo de cada tipo de fotografia: o retrato até 1600 × 2000; as do espaço, as maiores no site (a sala a
+// toda a largura num ecrã grande), até 2400; as da equipa, pequenas no site, até 1200 × 1500
+const TAMANHOS = { retrato: { width: 1600, height: 2000 }, espaco: { width: 2400, height: 2400 }, equipa: { width: 1200, height: 1500 } };
+
 /**
- * Devolve { erro } ou { bytes, extensao }.
+ * Devolve { erro } ou { bytes, extensao, info }. tipo: 'retrato', 'espaco' ou 'equipa' (o tamanho máximo).
  * A fotografia é endireitada, reduzida e gravada em JPG sem metadados: as fotografias de telemóvel trazem muitas vezes
  * as coordenadas GPS de onde foram tiradas, e o site é público. Fundos transparentes (PNG, WEBP) ficam brancos.
+ * info: a largura, a altura e o ponto de foco (infoDe).
  */
-export async function lerFotografia(ficheiro) {
+export async function lerFotografia(ficheiro, tipo = 'retrato') {
   if (ficheiro.size > MAXIMO) return { erro: 'A fotografia pode ter até 10 MB.' };
   const bytes = new Uint8Array(await ficheiro.arrayBuffer());
   if (!extensaoReal(bytes)) return { erro: 'Usa uma fotografia em JPG, PNG ou WEBP.' };
   try {
     const reduzida = await sharp(bytes)
       .autoOrient()
-      .resize({ width: 1200, height: 1500, fit: 'inside', withoutEnlargement: true })
+      .resize({ ...(TAMANHOS[tipo] ?? TAMANHOS.retrato), fit: 'inside', withoutEnlargement: true })
       .flatten({ background: '#ffffff' })
       .jpeg({ quality: 82, mozjpeg: true })
       .toBuffer();
-    return { bytes: reduzida, extensao: 'jpg' };
+    return { bytes: reduzida, extensao: 'jpg', info: await infoDe(reduzida, { espaco: tipo === 'espaco' }) };
   } catch {
     return { erro: 'Não foi possível abrir esta fotografia. Experimenta outra.' };
+  }
+}
+
+/**
+ * A largura, a altura e o ponto de foco de uma fotografia: o que o recorte "por atenção" do sharp acha mais importante
+ * (a cara, num retrato: procura os tons de pele, a cor e o pormenor), em percentagem. Os cortes de cada família (o
+ * arco, o círculo, o quadrado) e a imagem das vagas centram-se nele, em vez de cortarem pelo meio.
+ * espaco: numa fotografia do espaço não há uma cara, e o mais importante é incerto (numa sala vazia, ia para um canto
+ * do teto): o foco fica a meio caminho do centro.
+ */
+export async function infoDe(bytes, { espaco = false } = {}) {
+  const { width, height } = await sharp(bytes).metadata();
+  // Numa cópia pequena em PNG, de medidas conhecidas: com um JPG, o sharp devolve o foco nas coordenadas de uma versão
+  // intermédia (a que reduz ao abrir), e não dava para o converter com certeza
+  const { data: pequena, info: medidas } = await sharp(bytes).resize(512, 512, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
+  const lado = 256;
+  const escala = Math.max(lado / medidas.width, lado / medidas.height);
+  const { info } = await sharp(pequena).resize(lado, lado, { fit: 'cover', position: sharp.strategy.attention }).toBuffer({ resolveWithObject: true });
+  const percentagem = (valor, total) => Math.round(Math.min(100, Math.max(0, (valor / (total * escala)) * 100)));
+  const foco = [percentagem(info.attentionX, medidas.width), percentagem(info.attentionY, medidas.height)];
+  return { largura: width, altura: height, foco: espaco ? foco.map((valor) => Math.round(50 + (valor - 50) / 2)) : foco };
+}
+
+// A informação de cada fotografia fica num ficheiro ao lado dela ("joana-silva-123.jpg.json"). Os nomes nunca se
+// repetem (levam o instante em que foram guardadas), por isso a leitura pode ficar em memória.
+const ficheiroDaInfo = (nome, pasta = FOTOGRAFIAS) => path.join(pasta, `${nome}.json`);
+const lidas = new Map();
+
+/**
+ * A informação guardada de uma fotografia ({ largura, altura, foco }), ou null (as anteriores a 4/11/2026, até
+ * publicar). pastaDoExemplo: a pasta das imagens de um site de exemplo, dentro de modelos/ (lib/exemplos.js); a
+ * informação delas faz-se com scripts/exemplos.cjs.
+ */
+export function infoDaFotografia(nome, pastaDoExemplo = '') {
+  if (!nome) return null;
+  const pasta = pastaDoExemplo ? path.join(MODELOS, pastaDoExemplo) : FOTOGRAFIAS;
+  const chave = `${pasta}|${nome}`;
+  if (!lidas.has(chave)) {
+    try {
+      lidas.set(chave, JSON.parse(readFileSync(ficheiroDaInfo(nome, pasta), 'utf8')));
+    } catch {
+      return null;
+    }
+  }
+  return lidas.get(chave);
+}
+
+/** Calcula e guarda a informação das fotografias que ainda não a têm (ao publicar). espacos: as que são do espaço */
+export async function garantirInfo(nomes, espacos = []) {
+  for (const nome of nomes) {
+    if (infoDaFotografia(nome) || !existsSync(path.join(FOTOGRAFIAS, nome))) continue;
+    try {
+      await writeFile(ficheiroDaInfo(nome), JSON.stringify(await infoDe(readFileSync(path.join(FOTOGRAFIAS, nome)), { espaco: espacos.includes(nome) })));
+    } catch {}
   }
 }
 
@@ -75,33 +135,57 @@ export const fotografiasDoCliente = (dados = {}) =>
 export async function fotografiaParaContacto(nome) {
   if (!nome) return '';
   try {
-    const pequena = await sharp(path.join(FOTOGRAFIAS, nome)).resize(240, 240, { fit: 'cover', position: 'top' }).jpeg({ quality: 72 }).toBuffer();
+    const pequena = await sharp(path.join(FOTOGRAFIAS, nome)).resize(240, 240, { fit: 'cover', position: sharp.strategy.attention }).jpeg({ quality: 72 }).toBuffer();
     return pequena.toString('base64');
   } catch {
     return '';
   }
 }
 
-// As larguras das versões WebP do site publicado. O browser escolhe a que precisa (srcset, em modelo.js).
-export const LARGURAS_WEBP = [480, 860];
+// As larguras das versões WebP do site publicado. O browser escolhe a que precisa (srcset, em sites/contexto.js): um
+// telemóvel a de 480 ou 860; um ecrã grande, com a sala a toda a largura, a de 1920.
+export const LARGURAS_WEBP = [480, 860, 1280, 1920];
 
 // "joana-silva-123.jpg" com 480 de largura passa a "joana-silva-123-480.webp"
 export const nomeWebp = (nome, largura) => `${nome.replace(/\.\w+$/, '')}-${largura}.webp`;
 
-// Grava as versões WebP da fotografia numa pasta (a do site publicado)
+/**
+ * As versões WebP de uma fotografia, [{ largura, real }]: as larguras mais pequenas do que ela e, a fechar, uma com a
+ * largura dela (com o nome da largura seguinte: nunca se amplia). Sem a informação da fotografia, as duas primeiras.
+ */
+export function versoesWebp(nome) {
+  const info = infoDaFotografia(nome);
+  if (!info) return LARGURAS_WEBP.slice(0, 2).map((largura) => ({ largura, real: largura }));
+  const menores = LARGURAS_WEBP.filter((largura) => largura < info.largura).map((largura) => ({ largura, real: largura }));
+  const seguinte = LARGURAS_WEBP.find((largura) => largura >= info.largura);
+  return seguinte ? [...menores, { largura: seguinte, real: info.largura }] : menores;
+}
+
+// Grava as versões WebP da fotografia numa pasta (a do site publicado). Cada uma faz-se uma vez, em DERIVADAS, e depois
+// só se copia: publicar outra vez não volta a converter todas as fotografias.
 export async function gravarVersoesWebp(nome, pasta) {
-  for (const largura of LARGURAS_WEBP) {
-    await sharp(path.join(FOTOGRAFIAS, nome)).resize({ width: largura, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(pasta, nomeWebp(nome, largura)));
+  await mkdir(DERIVADAS, { recursive: true });
+  for (const { largura } of versoesWebp(nome)) {
+    const derivada = path.join(DERIVADAS, nomeWebp(nome, largura));
+    if (!existsSync(derivada)) {
+      await sharp(path.join(FOTOGRAFIAS, nome)).resize({ width: largura, withoutEnlargement: true }).webp({ quality: 78 }).toFile(derivada);
+    }
+    await copyFile(derivada, path.join(pasta, nomeWebp(nome, largura)));
   }
 }
 
-// Apaga as fotografias de um cliente: a atual e as antigas, guardadas com o endereço dele no nome (joana-silva-<data>.jpg).
-// As de "joana-silva-2-<data>.jpg" são de outro cliente e ficam.
+// Apaga as fotografias de um cliente: a atual e as antigas, guardadas com o endereço dele no nome (joana-silva-<data>.jpg),
+// com a informação de cada uma e as versões WebP. As de "joana-silva-2-<data>.jpg" são de outro cliente e ficam.
 export async function apagarFotografias(cliente) {
-  const doCliente = new RegExp(`^${cliente.slug}-\\d+\\.(jpg|png|webp)$`);
+  const doCliente = new RegExp(`^${cliente.slug}-\\d+\\.(jpg|png|webp)(\\.json)?$`);
   const atuais = imagensDoCliente(cliente.dados);
   for (const nome of await readdir(FOTOGRAFIAS).catch(() => [])) {
-    if (atuais.includes(nome) || doCliente.test(nome)) await rm(path.join(FOTOGRAFIAS, nome), { force: true });
+    if (atuais.includes(nome.replace(/\.json$/, '')) || doCliente.test(nome)) await rm(path.join(FOTOGRAFIAS, nome), { force: true });
+  }
+  const versoesDoCliente = new RegExp(`^${cliente.slug}-\\d+-\\d+\\.webp$`);
+  const dasAtuais = atuais.flatMap((nome) => LARGURAS_WEBP.map((largura) => nomeWebp(nome, largura)));
+  for (const nome of await readdir(DERIVADAS).catch(() => [])) {
+    if (dasAtuais.includes(nome) || versoesDoCliente.test(nome)) await rm(path.join(DERIVADAS, nome), { force: true });
   }
 }
 
@@ -109,10 +193,12 @@ export async function apagarFotografias(cliente) {
 // ficam com instantes diferentes, para os nomes nunca se repetirem.
 let ultimoInstante = 0;
 
-export async function guardarFotografia(slug, { bytes, extensao }) {
+export async function guardarFotografia(slug, { bytes, extensao, info }) {
   await mkdir(FOTOGRAFIAS, { recursive: true });
   ultimoInstante = Math.max(Date.now(), ultimoInstante + 1);
   const nome = `${slug}-${ultimoInstante}.${extensao}`;
   await writeFile(path.join(FOTOGRAFIAS, nome), bytes);
+  // O foco e as medidas (só das fotografias: o logótipo não precisa)
+  if (info) await writeFile(ficheiroDaInfo(nome), JSON.stringify(info));
   return nome;
 }

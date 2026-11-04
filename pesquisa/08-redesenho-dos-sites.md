@@ -124,11 +124,12 @@ Datas que mandam:
    - tudo passa pelo verificador, está nos quatro exemplos e no teste `editar`;
    - falta a pergunta da especialidade da Ordem no passo do título (à espera dos nomes das especialidades).
 7. **As fotografias:**
-   - WebP a 1280 e 1920 px, sem ampliar, guardados em cache em `dados/fotografias/derivadas/`;
-   - o ponto de foco (recorte por atenção do `sharp`);
-   - o tratamento em duas cores;
-   - o texto alternativo gerado;
-   - no browser, reduzir a 2400 px antes de enviar.
+   - **feito a 4/11:** WebP a 480, 860, 1280 e 1920 px, só até à largura de cada fotografia (sem ampliar), feitos uma vez em `dados/derivadas/` (fora das cópias de segurança, e não dentro das fotografias, como estava no plano);
+   - **feito a 4/11:** o ponto de foco (recorte por atenção do `sharp`, numa cópia pequena em PNG: com um JPG, o sharp dava as coordenadas de uma versão intermédia), guardado ao lado de cada fotografia (`<nome>.json`) e usado nos cortes de todas as famílias, na imagem das vagas e no cartão de contacto. Num retrato, acerta na cara; numa sala, o mais importante é incerto (numa sala vazia ia para um canto do teto), por isso nas do espaço fica a meio caminho do centro. As fotografias antigas ganham-no ao publicar, as dos exemplos com `scripts/exemplos.cjs`;
+   - **feito a 4/11:** os tamanhos por tipo: o retrato até 1600 × 2000 (era 1200 × 1500), as do espaço até 2400, as da equipa até 1200 × 1500;
+   - **feito a 4/11:** o texto alternativo das fotografias do espaço diz de quem é o espaço ("O consultório de Marta Silva, fotografia 2 de 3");
+   - **feito a 4/11:** no browser, as fotografias reduzidas a 2400 px e desenhadas de novo antes de enviar, sem a localização (`lib/reduzirFotografia.js`), no `/comecar`, na app e no painel; o logótipo vai como está;
+   - falta o tratamento em duas cores (o menos importante; fica para o fim).
 8. ~~A biblioteca v0 e o verificador de textos~~: feitos a 3/11. **O verificador já trabalha nos editores (4/11):** os textos livres (frase, apresentação, como trabalhas, primeira consulta, sobre, formação, como chegar, as consultas online, "quando não", a nota, os serviços e as perguntas) não guardam palavras proibidas; a regra de «especialista» e «psicoterapia» fica desligada até haver a pergunta do título da Ordem. Falta a biblioteca nas propostas (ponto 5). As perguntas de base de cada profissão já estão em `profissoes.json`.
 9. **Os testes do aspeto** (o contraste e as larguras das famílias e o "não são peles" já estão feitos; `personalizar`, `legal`, `novidades`, `producao` e `contraste` passaram para o desenho novo a 3/11):
    - os limites de peso.
