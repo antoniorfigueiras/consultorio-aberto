@@ -5,6 +5,7 @@ import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from '.
 import { fotografiasDoCliente, garantirInfo, gravarVersoesWebp, imagensDoCliente } from './fotografias';
 import { clienteComIdentidade, paginaTexto, paginasCliente } from './modelo';
 import { ficheirosDoDesenho } from './sites/index.js';
+import { imagemDePartilha as desenharImagemDePartilha, nomeDaPartilha } from './sites/partilha.js';
 import { enderecoCompleto } from './rede';
 import { textosOrdenados } from './textos';
 import { contactoDoCliente } from './vcard';
@@ -20,8 +21,21 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
   // O foco e as medidas das fotografias guardadas antes de 4/11/2026 (lib/fotografias.js), para os cortes e as versões WebP
   await garantirInfo(fotografiasDoCliente(cliente.dados), cliente.dados.galeria ?? []);
 
+  // A imagem da partilha do link (lib/sites/partilha.js): só com o endereço completo, que as redes precisam. Se falhar,
+  // o site publica-se na mesma, sem ela
+  let imagemDePartilha = '';
+  if (urlSite) {
+    try {
+      imagemDePartilha = nomeDaPartilha(cliente);
+      await writeFile(path.join(destino, imagemDePartilha), await desenharImagemDePartilha(cliente));
+    } catch (erro) {
+      console.error(`A imagem de partilha de ${cliente.slug} falhou: ${erro.message}`);
+      imagemDePartilha = '';
+    }
+  }
+
   // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
-  const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true };
+  const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true, imagemDePartilha };
   const { index, privacidade } = paginasCliente(cliente, {
     ...comuns,
     raizPartilhado: '',

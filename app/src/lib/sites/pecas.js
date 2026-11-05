@@ -35,7 +35,7 @@ function letrasDaFamilia(familia) {
 const primeiraLetra = (css, variavel) => new RegExp(`${variavel}:\\s*'([^']+)'`).exec(css)?.[1] ?? 'system-ui';
 
 /** As classes p1, p2 e p3 dos padrões (identidade/padroes.js) passam a cores escritas; os traços ficam com contorno */
-function comCores(svg, cores, { traco } = {}) {
+export function comCores(svg, cores, { traco } = {}) {
   const deClasse = { p1: cores.padrao1, p2: cores.padrao2, p3: cores.padrao3 };
   return svg
     .replace(/ class="padrao[^"]*"/, '')

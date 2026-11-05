@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { crc32, inflateRawSync } = require('node:zlib');
 const {
-  BASE, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, fotografia, json, obter, publicar,
+  BASE, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, exigir, fazerPedido, fotografia, json, obter, publicar,
   servicoDeNotificacoes, texto, verificar,
 } = require('./ajudas.cjs');
 
@@ -62,8 +62,30 @@ executar(async () => {
     await obter(`/api/clientes/${joana.id}/pagamentos`, { method: 'POST', ...json({ dia: '2026-01-15', tipo: 'entrada', valor: '149' }, admin) });
     // Sem vagas e na rede: no site publicado aparece "Colegas com vagas"; no site para levar, não
     await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessao) });
-    const publicado = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
+    let publicado = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
     verificar('o site publicado tem a rede e conta as visitas', publicado.includes('Colegas com vagas') && publicado.includes('/api/estatisticas'));
+
+    // ---------- A imagem da partilha do link (lib/sites/partilha.js): 1200 × 630, com o desenho do site ----------
+    const imagemDaPartilha = (html) => /<meta property="og:image" content="[^"]*\/(partilha-[a-f0-9]{10}\.jpg)">/.exec(html)?.[1];
+    const daJoana = imagemDaPartilha(publicado);
+    const ficheiroDaPartilha = daJoana && path.join(app.publicar, joana.slug, daJoana);
+    const medidas = ficheiroDaPartilha && fs.existsSync(ficheiroDaPartilha) ? await exigir('sharp')(fs.readFileSync(ficheiroDaPartilha)).metadata() : {};
+    verificar(
+      'o site leva a imagem da partilha do link, com as medidas e o texto alternativo',
+      publicado.includes('<meta property="og:image:width" content="1200">') && publicado.includes('<meta property="og:image:alt" content="Joana Silva, ') && publicado.includes('twitter:card'),
+    );
+    verificar(
+      'a imagem existe, com 1200 × 630, em JPEG e leve (o WhatsApp não mostra as de mais de 300 KB)',
+      medidas.width === 1200 && medidas.height === 630 && medidas.format === 'jpeg' && fs.statSync(ficheiroDaPartilha).size < 300 * 1024,
+      `${medidas.width} × ${medidas.height}, ${ficheiroDaPartilha && fs.existsSync(ficheiroDaPartilha) ? Math.round(fs.statSync(ficheiroDaPartilha).size / 1024) : 0} KB`,
+    );
+    verificar('e vai também na pasta do domínio', fs.existsSync(path.join(app.dominios, 'joana.test', daJoana ?? '-')));
+    await guardarJoana({ frase: 'Psicologia para adultos, em Braga e online.' });
+    await publicar(admin, joana.id);
+    // (o site publicado agora, para as verificações do zip, mais abaixo)
+    publicado = fs.readFileSync(path.join(app.publicar, joana.slug, 'index.html'), 'utf8');
+    const depois = imagemDaPartilha(publicado);
+    verificar('com outra frase, a imagem muda de nome (as redes não ficam com a antiga em cache)', depois && depois !== daJoana && fs.existsSync(path.join(app.publicar, joana.slug, depois)));
 
     // ---------- Descarregar o conteúdo (zip): o que é do cliente, não o desenho nem o código do site ----------
     verificar('descarregar sem sessão é recusado', (await obter(`/api/clientes/${joana.id}/zip`)).status === 401);

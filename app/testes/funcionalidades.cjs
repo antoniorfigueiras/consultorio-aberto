@@ -126,10 +126,15 @@ executar(async () => {
 
     // ---------- Pré-visualização dos links ----------
     const anaSite = fs.readFileSync(path.join(app.publicar, id('Ana Braga').slug, 'index.html'), 'utf8');
-    const fotoAna = id('Ana Braga').dados.fotografia;
-    verificar('site publicado com og:url e og:image', anaSite.includes(`<meta property="og:url" content="${endereco}">`) && anaSite.includes(`<meta property="og:image" content="${endereco}${fotoAna}">`));
+    // A imagem da partilha é a desenhada ao publicar (lib/sites/partilha.js), com o desenho do site
+    const partilhaDe = (html) => {
+      const inicio = `<meta property="og:image" content="${endereco}`;
+      const nome = html.includes(inicio) ? html.slice(html.indexOf(inicio) + inicio.length).split('"')[0] : '';
+      return /^partilha-[a-f0-9]{10}\.jpg$/.test(nome) ? nome : null;
+    };
+    verificar('site publicado com og:url e a imagem da partilha', anaSite.includes(`<meta property="og:url" content="${endereco}">`) && fs.existsSync(path.join(app.publicar, id('Ana Braga').slug, partilhaDe(anaSite) ?? '-')));
     const brunoSite = fs.readFileSync(path.join(app.publicar, id('Bruno Porto').slug, 'index.html'), 'utf8');
-    verificar('sem fotografia: og:url sem og:image', brunoSite.includes('property="og:url"') && !brunoSite.includes('og:image'));
+    verificar('sem fotografia, também com a imagem da partilha (com o monograma)', brunoSite.includes('property="og:url"') && brunoSite.includes('property="og:image"'));
 
     // ---------- A app ----------
     html = await texto('/meu/', ana);

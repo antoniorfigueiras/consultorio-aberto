@@ -57,7 +57,8 @@ executar(async () => {
     const indice = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
     // A fotografia de teste tem 1200 de largura: a última versão tem a largura dela, com o nome da de 1280 (lib/fotografias.js)
     verificar('o site escolhe a fotografia pela largura do ecrã', indice.includes(`<picture><source type="image/webp" srcset="${fotoJpg.replace('.jpg', '-480.webp')} 480w, ${fotoJpg.replace('.jpg', '-860.webp')} 860w, ${fotoJpg.replace('.jpg', '-1280.webp')} 1200w"`) && indice.includes('fetchpriority="high"'));
-    verificar('a JPG continua lá, para os browsers antigos e a partilha dos links', indice.includes(`<img src="${fotoJpg}"`) && indice.includes(`og:image" content="${BASE}/${ana.slug}/${fotoJpg}"`));
+    // (a partilha dos links usa a imagem desenhada ao publicar, lib/sites/partilha.js, e não a fotografia)
+    verificar('a JPG continua lá, para os browsers antigos', indice.includes(`<img src="${fotoJpg}"`) && indice.includes(`og:image" content="${BASE}/${ana.slug}/partilha-`));
     html = await texto('/exemplo');
     verificar('a pré-visualização (sem os ficheiros WebP) usa só a imagem', !html.includes('<picture>'));
     r = await obter(`/${ana.slug}/${fotoJpg.replace('.jpg', '-480.webp')}`);

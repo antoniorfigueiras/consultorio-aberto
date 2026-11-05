@@ -179,7 +179,7 @@ As 3 famílias e os exemplos não se cortam.
   - "Copiar o pedido" e a personalização validada (só parâmetros do sistema);
   - uma volta de acertos;
   - o fecho aos 14 dias.
-- ~~A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade~~: **feito a 4/11** (`lib/sites/pecas.js`, `lib/imagemDasVagas.js`): a imagem das vagas da app com a composição de cada família, e os cartões e o cartaz com as cores, as letras e o monograma do site (o cartaz encolhe o QR para caber sempre numa folha A4). Falta a imagem de partilha dos links (a que aparece no WhatsApp quando se partilha o site).
+- ~~A imagem de partilha e os papéis do consultório (cartões, cartaz) na identidade~~: **feito a 4/11** (`lib/sites/pecas.js`, `lib/imagemDasVagas.js`): a imagem das vagas da app com a composição de cada família, e os cartões e o cartaz com as cores, as letras e o monograma do site (o cartaz encolhe o QR para caber sempre numa folha A4). **E a imagem de partilha dos links, feita a 5/11** (`lib/sites/partilha.js`): 1200 × 630, com o desenho de cada família, o nome, a frase e a imagem do topo (ou o monograma), desenhada com o `sharp` e as letras em TTF.
 - Nas clínicas, uma página por psicólogo e filtros.
 - Os artigos com aspeto de revista.
 - Os textos legais atualizados (desenho à medida, ferramenta de IA), prontos a 25 de março para a revisão final.

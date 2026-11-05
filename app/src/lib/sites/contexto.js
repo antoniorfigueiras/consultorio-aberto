@@ -41,7 +41,7 @@ const passosOnline = (voz) => [
 /**
  * O contexto do site de um cliente. ligacoes: os caminhos (ver lib/vistas.js e lib/publicar.js), com raizSites para os
  * ficheiros do novo desenho (CSS, letras), raizFotografia, links das páginas, urlSite, urlRede, urlEstatisticas,
- * comWebp e semScripts.
+ * comWebp, semScripts e imagemDePartilha (o ficheiro da imagem da partilha do link, lib/sites/partilha.js).
  */
 export function contextoDoSite(cliente, ligacoes) {
   const dados = comPredefinicoes(cliente.dados);
@@ -206,13 +206,21 @@ export function contextoDoSite(cliente, ligacoes) {
   ].filter(Boolean);
 
   // ---------- Metadados, partilha e o pedido de marcação ----------
-  // A imagem da partilha do link: o retrato (numa clínica não há) ou a primeira fotografia do espaço
-  const imagemDaPartilha = (clinica ? '' : dados.fotografia) || dados.galeria?.[0] || '';
+  // A imagem da partilha do link: a desenhada ao publicar (lib/sites/partilha.js, 1200 × 630, com o desenho do site)
+  const imagemDaPartilha = ligacoes.imagemDePartilha ?? '';
   const partilhaHtml = ligacoes.urlSite
     ? [
         `<meta property="og:url" content="${escapar(ligacoes.urlSite)}">`,
         `<link rel="canonical" href="${escapar(ligacoes.urlSite)}">`,
-        imagemDaPartilha ? `<meta property="og:image" content="${escapar(ligacoes.urlSite + imagemDaPartilha)}">` : '',
+        ...(imagemDaPartilha
+          ? [
+              `<meta property="og:image" content="${escapar(ligacoes.urlSite + imagemDaPartilha)}">`,
+              '<meta property="og:image:width" content="1200">',
+              '<meta property="og:image:height" content="630">',
+              `<meta property="og:image:alt" content="${escapar(`${dados.nome}, ${dados.titulo}`)}">`,
+              '<meta name="twitter:card" content="summary_large_image">',
+            ]
+          : []),
       ]
         .filter(Boolean)
         .join('\n')
