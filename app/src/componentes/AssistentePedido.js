@@ -1177,8 +1177,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             {mensagemDo('cedula', 'r-cedula')}
             <div className="campos-extra">
               <p className="passo__ajuda">
-                A lei pede que os sites de saúde mostrem também o registo na Entidade Reguladora da Saúde (está na certidão, por exemplo E123456) e o NIF. Ficam
-                no fundo do site.
+                A lei pede também, nos sites de saúde, o registo na ERS (está na certidão, por exemplo E123456) e o NIF. Ficam no fundo do site.
               </p>
               <div className="acrescentar">
                 <label htmlFor="r-ers">
@@ -1595,8 +1594,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <Fichas rotulo="Aceitas novos pacientes" opcoes={VAGAS} escolhidas={[respostas.vagas]} aoEscolher={(valor) => mudar('vagas', valor)} />
             <h2 className="passo__subtitulo">Queres fazer parte da rede de colegas?</h2>
             <p className="passo__ajuda">
-              Quando estiveres sem vagas, o teu site indica colegas com vagas e ninguém fica sem resposta. Quando tiveres vagas, apareces nos sites de colegas cheios.
-              Sem perfis nem avaliações, e ninguém paga nem recebe por isso. Na app, podes também escolher até três colegas que indicas.
+              Sem vagas, o teu site indica colegas com vagas, e ninguém fica sem resposta. Com vagas, apareces nos sites de colegas cheios. Sem perfis nem
+              avaliações, e ninguém paga por isso.
             </p>
             <Fichas rotulo="Rede de colegas" opcoes={REDE} escolhidas={[respostas.rede]} aoEscolher={(valor) => mudar('rede', valor)} />
           </>
@@ -1824,8 +1823,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               {primeiroNome ? `Está quase, ${primeiroNome}!` : 'Está quase!'}
             </h1>
             <p className="passo__ajuda">
-              Revê as tuas respostas. Depois de enviares, preparamos o teu site e mostramos-te o resultado em até 3 dias úteis. {clinica ? 'O texto sobre a clínica' : 'O texto sobre ti'}, a
-              forma de trabalhar e o horário juntam-se depois, na app.
+              Revê as tuas respostas. Mostramos-te o site em até 3 dias úteis. {clinica ? 'O texto sobre a clínica' : 'O texto sobre ti'}, a forma de trabalhar e o horário
+              juntam-se depois, na app.
             </p>
             {piloto ? (
               <p className="passo__ajuda">
@@ -1834,7 +1833,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
               </p>
             ) : (
               <p className="passo__ajuda">
-                Quando o site for publicado, apareces também no diretório do Consultório Aberto, onde os pacientes procuram por cidade. Podes sair quando quiseres, na tua app.
+                Com o site publicado, apareces também no diretório, onde os pacientes procuram por cidade. Podes sair quando quiseres, na app.
               </p>
             )}
             {verEmGrande}

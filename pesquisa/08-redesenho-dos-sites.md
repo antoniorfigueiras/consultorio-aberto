@@ -114,7 +114,7 @@ Datas que mandam:
      - o visto nos campos certos;
      - o NIF verificado (9 algarismos e o de controlo);
      - só algarismos no NIF, na duração e no preço, e na cédula os caracteres da profissão.
-   - **Falta:** o tempo do caminho essencial medido a sério (a conta dá menos de 3 minutos), e o marketing que guia o `/comecar` pelo número do passo (ponto 13).
+   - **feito a 5/11:** o tempo do caminho essencial medido (`npm run test:tempo`, pelo modelo de interação KLM num browser, como uma pessoa ao telemóvel): 2 min 55 s à primeira, quase no limite; com o texto da rede de colegas, do registo na ERS e do último passo mais curtos (sem perder nada), 2 min 43 s. O que mais pesa é ler: as vagas e a rede, os contactos e a cédula. Falta medir com pessoas a sério (o piloto) e o marketing que guia o `/comecar` pelo número do passo (ponto 13, feito a 3/11).
 6. **O conteúdo novo**, no painel e na app:
    - **feito a 4/11:** os serviços (`lib/servicos.js` e `EditarServicos.js`, feitos como a equipa): até 6, com nome, duração, preço, onde e o que inclui, no painel e na app, em vez dos campos soltos da duração e do preço; o primeiro é a consulta principal e espelha-se em `duracao` e `preco` (o diretório e os cartões não mudam); sem serviços escritos, o site mostra a consulta da profissão; os nomes e o que inclui passam pelo verificador; o teste `editar`;
    - **feito a 4/11:** a abordagem (o campo "Como trabalhas", que já existia) e a formação (`formacao`, até 6 linhas, ao lado do "Sobre" nas quatro famílias), com a ajuda a avisar que «especialista» e «psicoterapia» só com o título da Ordem;

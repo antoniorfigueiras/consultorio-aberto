@@ -8,7 +8,8 @@
     "test": "node --no-warnings testes/correr.cjs",
     "test:larguras": "node --no-warnings testes/larguras.cjs",
     "test:contraste": "node --no-warnings testes/contraste.cjs",
-    "test:velocidade": "node --no-warnings testes/velocidade.cjs"
+    "test:velocidade": "node --no-warnings testes/velocidade.cjs",
+    "test:tempo": "node --no-warnings testes/tempo.cjs"
   },
   "dependencies": {
     "next": "^16.4.3",
