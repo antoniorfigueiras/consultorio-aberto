@@ -4486,6 +4486,25 @@ a {
   font-size: 14px;
 }
 
+/* A proposta trazida da secção "Experimenta" da página principal: uma nota discreta, com um ponto alperce */
+.proposta__origem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 0;
+  color: var(--grafite);
+  font-size: 13px;
+}
+
+.proposta__origem::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--luz);
+}
+
 .proposta__acoes {
   display: flex;
   flex-wrap: wrap;

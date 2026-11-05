@@ -234,6 +234,11 @@ const comVariacoes = (proposta, { cor, padrao }) => {
   return padrao ? outroPadrao(comCor, padrao) : comCor;
 };
 
+// A proposta trazida da secção "Experimenta" da página principal, se for uma proposta a sério (a mesma, sem cópia: as
+// propostas só se refazem quando ela muda). O servidor volta a validá-la, se for a escolhida.
+const propostaDaPaginaPrincipal = (proposta) =>
+  proposta && typeof proposta === 'object' && Object.hasOwn(APRESENTACAO, proposta.familia) && Number.isFinite(proposta.matiz) && typeof proposta.semente === 'string' ? proposta : null;
+
 const semMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const CERTO = (
@@ -448,14 +453,20 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
       .catch(() => {});
     return () => controlo.abort();
   }, [depoisDoGosto, cidadeDasPropostas]);
+  // A proposta escolhida na secção "Experimenta" da página principal (modelos/principal/experimenta.js), se se veio de lá:
+  // fica à frente nas três primeiras, mesmo depois de responder ao gosto, no lugar da da mesma família (ou da última),
+  // para as três continuarem de famílias diferentes. "Ver outras três" passa às do gosto.
+  const daPaginaPrincipal = ronda === 0 ? propostaDaPaginaPrincipal(respostas.propostaDaPaginaPrincipal) : null;
+  const bases = useMemo(() => {
+    const geradas = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda });
+    if (!daPaginaPrincipal) return geradas;
+    const mesmaFamilia = geradas.findIndex((proposta) => proposta.familia === daPaginaPrincipal.familia);
+    const sai = mesmaFamilia >= 0 ? mesmaFamilia : geradas.length - 1;
+    return [{ ...daPaginaPrincipal, variantes: { ...daPaginaPrincipal.variantes, inicio } }, ...geradas.filter((_, i) => i !== sai)];
+  }, [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, daPaginaPrincipal]);
   const propostas = useMemo(
-    () =>
-      propostasLivres(
-        propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda }).map((proposta, i) => comVariacoes(proposta, variacoes[i])),
-        cidadeDasPropostas,
-        ocupadas,
-      ),
-    [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, variacoes, cidadeDasPropostas, ocupadas],
+    () => propostasLivres(bases.map((proposta, i) => comVariacoes(proposta, variacoes[i])), cidadeDasPropostas, ocupadas),
+    [bases, variacoes, cidadeDasPropostas, ocupadas],
   );
   // A escolhida (sem escolha, a primeira), sempre com a abertura das fotografias de agora: é a que o site ao lado mostra
   const escolhida = useMemo(() => ({ ...(respostas.identidade ?? propostas[0]), variantes: { inicio } }), [respostas.identidade, propostas, inicio]);
@@ -686,7 +697,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     setIndice((atual) => Math.min(atual + 1, total - 1));
   }
 
-  // O gosto mudou: as propostas recomeçam (e a escolha anterior sai, para o site ao lado mostrar a primeira nova)
+  // O gosto mudou: as propostas recomeçam (e a escolha anterior sai, para o site ao lado mostrar a primeira nova, que é a
+  // da página principal, se se veio de lá)
   const mudarGosto = (campo, valor) => {
     setRespostas((atuais) => ({ ...atuais, gosto: { ...RESPOSTAS_INICIAIS.gosto, ...atuais.gosto, [campo]: valor }, identidade: null }));
     setRonda(0);
@@ -700,8 +712,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   function variar(i, campo) {
     const novas = variacoes.map((atual, j) => (j === i ? { ...atual, [campo]: atual[campo] + 1 } : atual));
     setVariacoes(novas);
-    const base = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda })[i];
-    escolherProposta(desviar(comVariacoes(base, novas[i]), cidadeDasPropostas, ocupadas));
+    escolherProposta(desviar(comVariacoes(bases[i], novas[i]), cidadeDasPropostas, ocupadas));
   }
 
   function verOutras() {
@@ -1739,6 +1750,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                       <strong>{apresentacao.titulo}</strong>
                       <span>{apresentacao.palavras.join(' · ')}</span>
                     </p>
+                    {daPaginaPrincipal && i === 0 && <p className="proposta__origem">A que escolheste na página principal</p>}
                     <div className="proposta__acoes">
                       <button type="button" className={`botao botao--pequeno ${ativa ? 'botao--tinta' : 'botao--contorno'}`} aria-pressed={ativa} onClick={() => escolherProposta(proposta)}>
                         {ativa && CERTO}

@@ -251,13 +251,17 @@
   medir();
   if ('ResizeObserver' in window) new ResizeObserver(medir).observe(ecra);
 
-  // "Continuar": o nome e a proposta escolhida seguem para o /comecar, juntos com o que lá já estivesse respondido
+  // "Continuar": o nome e a proposta escolhida seguem para o /comecar, juntos com o que lá já estivesse respondido. A
+  // proposta vai também à parte (propostaDaPaginaPrincipal): lá, fica à frente das três, mesmo depois do gosto.
   continuar.addEventListener('click', () => {
     try {
       const guardadas = JSON.parse(window.localStorage.getItem(CHAVE) || '{}');
       const nome = nomeEscrito();
       const escolha = identidade();
-      window.localStorage.setItem(CHAVE, JSON.stringify({ ...guardadas, ...(nome ? { nome } : {}), ...(escolha ? { identidade: escolha } : {}) }));
+      window.localStorage.setItem(
+        CHAVE,
+        JSON.stringify({ ...guardadas, ...(nome ? { nome } : {}), ...(escolha ? { identidade: escolha, propostaDaPaginaPrincipal: escolha } : {}) }),
+      );
     } catch {}
   });
   formulario.addEventListener('submit', (evento) => {
