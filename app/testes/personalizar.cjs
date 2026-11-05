@@ -54,15 +54,40 @@ executar(async () => {
 
     // ---------- A secção "Experimenta" da página principal ----------
     html = await texto('/');
-    // Os botões de rádio (o script da secção, na mesma página, também fala de name="cor")
-    const radios = (nome) => (html.match(new RegExp(`<input type="radio" name="${nome}"`, 'g')) ?? []).length;
+    // Os cartões das propostas: a identidade de cada um (em data-identidade), o monograma e qual está escolhido
+    const cartoes = (pagina) =>
+      [...pagina.matchAll(/<button type="button" class="experimenta__proposta" aria-pressed="(true|false)" data-identidade="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(([, escolhido, identidade, dentro]) => ({
+        escolhido: escolhido === 'true',
+        identidade: JSON.parse(identidade.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')),
+        monograma: dentro.match(/<span class="experimenta__monograma" aria-hidden="true">(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '',
+      }));
+    const doExemplo = cartoes(html);
     verificar(
-      'a página principal deixa experimentar o nome, as 4 famílias (cada uma com a miniatura do seu exemplo) e as 8 cores',
-      html.includes('id="experimenta"') && html.includes('id="e-nome"') && radios('familia') === 4 && radios('cor') === 8 && (html.match(/-pequena\.webp"/g) ?? []).length === 4,
-      `${radios('familia')} famílias, ${radios('cor')} cores, e-nome: ${html.includes('id="e-nome"')}`,
+      'a página principal deixa experimentar o nome, com três propostas já feitas (o monograma do exemplo, cada uma noutra família)',
+      html.includes('id="experimenta"') && html.includes('id="e-nome"') && doExemplo.length === 3 && doExemplo.every((c) => c.monograma) && new Set(doExemplo.map((c) => c.identidade.familia)).size === 3,
+      JSON.stringify(doExemplo.map((c) => c.identidade.familia)),
     );
-    verificar('e o "Surpreende-me"', html.includes('data-surpresa'));
-    verificar('com o script que pede o site e leva ao /comecar', html.includes('data-experimenta') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'));
+    verificar('a primeira escolhida, e sem os botões das famílias e das cores de antes', doExemplo.map((c) => c.escolhido).join() === 'true,false,false' && !html.includes('name="familia"') && !html.includes('data-surpresa'));
+    verificar('e o "Outras três"', html.includes('data-outras') && html.includes('Outras três</button>'));
+    verificar(
+      'com o script que pede as propostas e o site, e leva ao /comecar',
+      html.includes('data-experimenta') && html.includes('fetch(`/api/experimenta?') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'),
+    );
+    const daJoana = cartoes(await texto('/api/experimenta?nome=Joana%20Silva&ronda=0&escolhida=0'));
+    verificar(
+      'o nome escrito vira monograma: outras iniciais, outros monogramas, sempre em três famílias',
+      daJoana.length === 3 && daJoana.every((c, i) => c.monograma && c.monograma !== doExemplo[i].monograma) && new Set(daJoana.map((c) => c.identidade.familia)).size === 3,
+    );
+    verificar('o mesmo nome dá sempre as mesmas propostas', JSON.stringify(cartoes(await texto('/api/experimenta?nome=Joana%20Silva'))) === JSON.stringify(daJoana));
+    const outrasDaJoana = cartoes(await texto('/api/experimenta?nome=Joana%20Silva&ronda=1&escolhida=2'));
+    verificar(
+      '"Outras três" dá outras cores, e a escolhida fica no mesmo lugar',
+      outrasDaJoana.length === 3 && outrasDaJoana.some((c, i) => c.identidade.matiz !== daJoana[i].identidade.matiz) && outrasDaJoana.map((c) => c.escolhido).join() === 'false,false,true',
+    );
+    const semNome = cartoes(await texto('/api/experimenta?nome=%20%20&ronda=-3&escolhida=9'));
+    verificar('sem nome, ficam as do exemplo; e uma ronda ou uma escolha fora do sítio não partem nada', JSON.stringify(semNome.map((c) => c.monograma)) === JSON.stringify(doExemplo.map((c) => c.monograma)) && semNome[2].escolhido);
+    r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', identidade: daJoana[1].identidade }, fotografiasDoExemplo: true }) });
+    verificar('a proposta escolhida vai tal e qual para o site da experiência', (await r.text()).includes(`data-familia="${daJoana[1].identidade.familia}"`));
     r = await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas: { nome: 'Joana Silva', identidade: emEditorial('retrato') }, fotografiasDoExemplo: true }) });
     html = await r.text();
     verificar(

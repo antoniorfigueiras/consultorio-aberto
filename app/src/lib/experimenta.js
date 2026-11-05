@@ -1,39 +1,53 @@
 import { escapar, ler } from './modelo';
-import { hexParaRgb, rgbParaOklch } from './sites/identidade/cor.js';
-import { APRESENTACAO, FAMILIAS_DAS_PROPOSTAS } from './sites/identidade/propostas.js';
+import { APRESENTACAO, propostasPara } from './sites/identidade/propostas.js';
+import { desenhoDasPecas } from './sites/pecas.js';
 
-// A secção "Experimenta" da página principal (modelos/principal/index.html): quem visita escreve o nome, escolhe a
-// família e a cor, e vê o site a sério a mudar num telemóvel (modelos/principal/experimenta.js). As famílias são as das
-// propostas do /comecar, cada uma num cartão com a miniatura do topo do seu exemplo (scripts/exemplos.cjs); cada cor
-// leva o tom e o croma (OKLCH) da identidade. O site começa na Editorial, com as fotografias do consultório do site de
-// exemplo.
-const FAMILIA_INICIAL = 'editorial';
-// O exemplo de cada família (os de /exemplos, e os da secção "Os desenhos")
-const EXEMPLO_DA_FAMILIA = { editorial: 'ines', atelier: 'rita', mosaico: 'nutricao', essencial: 'teresa' };
-const CORES = [
-  { nome: 'Violeta', hex: '#6E5BA8' },
-  { nome: 'Verde-pinho', hex: '#2F6B57' },
-  { nome: 'Azul', hex: '#2C6E9E' },
-  { nome: 'Petróleo', hex: '#1D7373' },
-  { nome: 'Terracota', hex: '#B0503A' },
-  { nome: 'Framboesa', hex: '#B2456E' },
-  { nome: 'Oliva', hex: '#5A7329' },
-  { nome: 'Areia', hex: '#B08D57' },
-];
-const COR_INICIAL = 'Terracota';
+// A secção "Experimenta" da página principal (modelos/principal/index.html): quem visita escreve o nome e vê-o virar
+// monograma em três propostas feitas para si, como as do /comecar (identidade/propostas.js): cada uma noutra família,
+// com o monograma das iniciais no estilo e nas cores dela. Escolhe uma e vê o site a sério a mudar num telemóvel
+// (modelos/principal/experimenta.js); "Outras três" passa à ronda seguinte. O mesmo nome dá sempre as mesmas propostas.
+// O monograma desenha-se aqui, no servidor (a página principal não leva o motor dos sites): as propostas pedem-se a
+// /api/experimenta enquanto se escreve.
+export const NOME_DO_EXEMPLO = 'Inês Exemplo';
+const MAXIMO_DE_RONDAS = 50;
+
+// A semente das propostas: tirada do nome, para o mesmo nome dar sempre as mesmas (só letras, algarismos e hífenes, até
+// 40, como pede normalizarIdentidade)
+const sementeDo = (nome) =>
+  `e-${
+    nome
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 36) || 'nome'
+  }`;
+
+/**
+ * As três propostas de um nome, já em HTML (os cartões da secção): cada uma com o monograma das iniciais nas cores e no
+ * estilo da família, o nome da família, as três palavras e três cores, e a identidade (em data-identidade) para a
+ * pré-visualização e para o /comecar. escolhida: a que fica marcada (por omissão, a primeira).
+ */
+export function propostasDaExperiencia(nomeEscrito = '', ronda = 0, escolhida = 0) {
+  const nome = String(nomeEscrito).replace(/\s+/g, ' ').trim().slice(0, 80) || NOME_DO_EXEMPLO;
+  const volta = Math.min(MAXIMO_DE_RONDAS, Math.max(0, Math.floor(Number(ronda) || 0)));
+  // Com as fotografias do consultório do site de exemplo, a abertura é a sala (como a pré-visualização da secção)
+  const propostas = propostasPara({ semente: sementeDo(nome), gosto: {}, inicio: 'sala', ronda: volta });
+  return propostas
+    .map((identidade, i) => {
+      const { cores, monogramaGrande } = desenhoDasPecas({ dados: { nome, tipo: 'individual', identidade } });
+      const apresentacao = APRESENTACAO[identidade.familia];
+      const amostras = [cores.acento, cores.bloco2, cores.bloco3].map((cor) => `<i style="background:${cor}"></i>`).join('');
+      return `<button type="button" class="experimenta__proposta" aria-pressed="${i === escolhida}" data-identidade="${escapar(JSON.stringify(identidade))}" style="--p-fundo:${cores.fundo};--p-linha:${cores.linha}"><span class="experimenta__monograma" aria-hidden="true">${monogramaGrande}</span><span class="experimenta__familia"><strong>${escapar(apresentacao.titulo)}</strong><span>${escapar(apresentacao.palavras.join(' · '))}</span></span><span class="experimenta__amostras" aria-hidden="true">${amostras}</span></button>`;
+    })
+    .join('');
+}
 
 export function valoresDaExperiencia() {
-  const familias = FAMILIAS_DAS_PROPOSTAS.map(
-    (familia) =>
-      `<label class="experimenta__desenho"><input type="radio" name="familia" value="${familia}"${familia === FAMILIA_INICIAL ? ' checked' : ''}><img src="/recursos/principal/exemplos/${EXEMPLO_DA_FAMILIA[familia]}-pequena.webp" alt="" width="240" height="203" loading="lazy" decoding="async"><span>${escapar(APRESENTACAO[familia].titulo)}</span></label>`,
-  ).join('\n            ');
-  const cores = CORES.map((cor) => {
-    const [, croma, matiz] = rgbParaOklch(hexParaRgb(cor.hex));
-    return `<label class="experimenta__cor" style="--amostra: ${cor.hex}" title="${escapar(cor.nome)}"><input type="radio" name="cor" value="${Math.round(matiz)}" data-croma="${Math.round(croma * 1000) / 1000}"${cor.nome === COR_INICIAL ? ' checked' : ''}><span class="escondido">${escapar(cor.nome)}</span></label>`;
-  }).join('\n            ');
   return {
-    experimentaFamiliasHtml: familias,
-    experimentaCoresHtml: cores,
+    // As do nome do exemplo, para a secção abrir já com elas (enquanto não se escreve um nome)
+    experimentaPropostasHtml: propostasDaExperiencia(NOME_DO_EXEMPLO),
     // Vai na página, como o script da origem da visita (lib/origens.js)
     scriptExperimenta: `<script>\n${ler('principal/experimenta.js')}</script>`,
   };

@@ -106,11 +106,20 @@
       <div class="experimenta__cabeca">
         <p class="sobretitulo">Experimenta aqui</p>
         <h2 id="t-experimenta">Escreve o teu nome e vê o teu <em>site</em>.</h2>
-        <p class="experimenta__texto">É o site a sério, como os teus pacientes o vão ver no telemóvel. Muda o desenho e a cor, e vê-o mudar.</p>
+        <p class="experimenta__texto">O teu nome vira monograma em três propostas feitas para ti. Escolhe uma e vê o site a sério, como os teus pacientes o vão ver no telemóvel.</p>
       </div>
       <div class="experimenta__nome">
         <label for="e-nome">O teu nome</label>
         <input id="e-nome" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Por exemplo, Joana Silva">
+      </div>
+      <div class="experimenta__opcoes">
+        <fieldset>
+          <legend>As tuas propostas</legend>
+          <div class="experimenta__propostas" data-propostas>
+            {{{experimentaPropostasHtml}}}
+          </div>
+        </fieldset>
+        <button type="button" class="experimenta__surpresa" data-outras><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Outras três</button>
       </div>
       <div class="experimenta__telemovel">
         <div class="experimenta__barra">
@@ -119,21 +128,6 @@
         <div class="experimenta__ecra">
           <iframe title="O teu site, no telemóvel" sandbox="allow-same-origin"></iframe>
         </div>
-      </div>
-      <div class="experimenta__opcoes">
-        <fieldset>
-          <legend>O desenho</legend>
-          <div class="experimenta__desenhos">
-            {{{experimentaFamiliasHtml}}}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>A cor</legend>
-          <div class="experimenta__cores">
-            {{{experimentaCoresHtml}}}
-          </div>
-        </fieldset>
-        <button type="button" class="experimenta__surpresa" data-surpresa><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3.5c2 0 3 1 4 3l1 2c1 2 2 3 4 3H17M14.5 11.5 17 14l-2.5 2.5M3 14h3.5c1.2 0 2-.4 2.7-1.1M11.8 7.1c.7-.7 1.5-1.1 2.7-1.1H17M14.5 3.5 17 6l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Surpreende-me</button>
       </div>
       <div class="experimenta__acao">
         <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

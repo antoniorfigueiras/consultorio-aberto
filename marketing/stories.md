@@ -189,7 +189,7 @@ Duas stories seguidas.
 
 ## 28. Escreve o teu nome (vídeo, semana 1)
 
-- **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), muda de desenho e de cor, e acaba em "Experimenta com o teu nome".
+- **Vídeo:** `28-escreve-o-teu-nome.mp4` (14 segundos, sem som): "Escreve o teu nome… e vê o teu site." O nome escreve-se letra a letra, o site no telemóvel passa a ser da Joana (com o nome a brilhar, como na página), passa pelas três propostas que a página lhe dá ("Três propostas, só tuas.") e acaba em "Experimenta com o teu nome".
 - **Autocolante de ligação:** "Experimentar", para `consultorioaberto.pt/?de=instagram-stories#experimenta` (a secção "Experimenta aqui" da página principal).
 
 ## 29. Acesso antecipado (semana 1, no dia do post 14)

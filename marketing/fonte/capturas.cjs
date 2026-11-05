@@ -48,8 +48,7 @@ const RESTO_DA_EXPERIENCIA = {
   sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
 };
 
-// As quatro famílias da story 26, pela ordem do vídeo (videos.js e pecas.cjs), cada uma com uma cor da secção
-// "Experimenta" (app/src/lib/experimenta.js)
+// As quatro famílias da story 26, pela ordem do vídeo (videos.js e pecas.cjs), cada uma com a sua cor
 const FAMILIAS_DA_STORY = [['editorial', '#B0503A'], ['atelier', '#2F6B57'], ['mosaico', '#2C6E9E'], ['essencial', '#B2456E']];
 
 // O cliente pelo nome, sem contar com o site de exemplo (que também se chama Inês Exemplo)
@@ -244,7 +243,7 @@ async function capturarProduto(pasta) {
     await navegador.abrir(`${a.BASE}/${clinica}/`, COMPUTADOR);
     guardar('clinica-computador', await navegador.capturar());
 
-    // O tom e o croma (OKLCH) de uma cor, como a secção "Experimenta" os manda (app/src/lib/experimenta.js)
+    // A identidade com o tom e o croma (OKLCH) de uma cor, para a story 26
     const { hexParaRgb, rgbParaOklch } = await import(pathToFileURL(path.join(a.APP, 'src/lib/sites/identidade/cor.js')).href);
     const comCor = (familia, hex, semente, inicio) => {
       const [, croma, matiz] = rgbParaOklch(hexParaRgb(hex));
@@ -267,16 +266,29 @@ async function capturarProduto(pasta) {
     }
 
     // A secção "Experimenta" da página principal (story 28): o site que a pré-visualização devolve enquanto se escreve o
-    // nome e se mudam a família e a cor, à largura de um telemóvel. O resto das respostas é o da secção (RESTO, em
-    // app/modelos/principal/experimenta.js). A posição do nome serve para o vídeo o fazer brilhar, como na página.
-    const daExperiencia = (familia, hex) => comCor(familia, hex, 'experimenta', 'sala');
+    // nome e depois com as outras duas propostas, à largura de um telemóvel. As propostas são as que a página dá a cada
+    // nome (/api/experimenta) e, como lá, a família escolhida fica enquanto se escreve, se voltar a aparecer. O resto das
+    // respostas é o da secção (RESTO, em app/modelos/principal/experimenta.js). A posição do nome serve para o vídeo o
+    // fazer brilhar, como na página (só quando a família não muda).
+    const propostasDe = async (nome) => {
+      const html = await (await fetch(`${a.BASE}/api/experimenta?${new URLSearchParams({ nome })}`)).text();
+      const propostas = [...html.matchAll(/data-identidade="([^"]+)"/g)].map(([, json]) => JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
+      if (propostas.length !== 3) throw new Error(`A secção "Experimenta" não deu três propostas para ${nome}.`);
+      return propostas;
+    };
+    const daInes = (await propostasDe('Inês Exemplo'))[0];
+    const naMesmaFamilia = (propostas) => propostas.find((proposta) => proposta.familia === daInes.familia) ?? propostas[0];
+    const daJoana = await propostasDe('Joana Silva');
+    const escolhidaDaJoana = naMesmaFamilia(daJoana);
+    const outrasDaJoana = daJoana.filter((proposta) => proposta !== escolhidaDaJoana);
     for (const [n, mudancas] of [
-      { nome: 'Inês Exemplo', identidade: daExperiencia('editorial', '#B0503A') },
-      { nome: 'Joana', identidade: daExperiencia('editorial', '#B0503A') },
-      { nome: 'Joana Silva', identidade: daExperiencia('editorial', '#B0503A') },
-      { nome: 'Joana Silva', identidade: daExperiencia('atelier', '#2F6B57') },
-      { nome: 'Joana Silva', identidade: daExperiencia('mosaico', '#2C6E9E') },
+      { nome: 'Inês Exemplo', identidade: daInes },
+      { nome: 'Joana', identidade: naMesmaFamilia(await propostasDe('Joana')) },
+      { nome: 'Joana Silva', identidade: escolhidaDaJoana },
+      { nome: 'Joana Silva', identidade: outrasDaJoana[0] },
+      { nome: 'Joana Silva', identidade: outrasDaJoana[1] },
     ].entries()) {
+      posicoes[`experimenta-${n}-familia`] = mudancas.identidade.familia;
       const resposta = await fetch(`${a.BASE}/api/pre-visualizar-pedido`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

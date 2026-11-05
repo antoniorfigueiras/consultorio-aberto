@@ -43,4 +43,4 @@ node marketing/fonte/gerar.cjs
 ```
 
 - **`npm test -- pwa`:** compila a app para as capturas. O gerador arranca-a com dados temporários, nunca com os teus.
-- **`gerar.cjs`:** tira as capturas, desenha as imagens e grava os vídeos (uns 5 minutos). Precisa do Edge ou do Chrome. Com `--so 2-quanto-cobrar`, refaz só as imagens dessa publicação.
+- **`gerar.cjs`:** tira as capturas, desenha as imagens e grava os vídeos (uns 5 minutos). Precisa do Edge ou do Chrome. Com `--so 2-quanto-cobrar`, refaz só as imagens dessa publicação. Com `--video nome` (ou `reel`, `vagas`, `exemplo`, `familias`), grava só esse vídeo.

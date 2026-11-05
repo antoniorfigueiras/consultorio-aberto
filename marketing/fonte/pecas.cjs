@@ -1496,7 +1496,7 @@ function camadasDosVideos() {
     // Story 28: escreve o teu nome e vê o teu site
     'nome-titulo-1': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Escreve o teu *nome*…', { tamanho: 100 }) },
     'nome-titulo-2': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('…e vê o *teu* site.', { tamanho: 100 }) },
-    'nome-titulo-3': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Muda o *desenho* e a cor.', { tamanho: 100 }) },
+    'nome-titulo-3': { largura: 1080, altura: 220, transparente: true, html: textoDoVideo('Três propostas, *só tuas*.', { tamanho: 100 }) },
     'nome-campo-sem-cursor': { largura: 1080, altura: 230, transparente: true, html: campoDoNome(NOME_DO_VIDEO, false) },
     'nome-fecho': {
       ...STORY,

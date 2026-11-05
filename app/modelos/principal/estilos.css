@@ -2909,8 +2909,8 @@ main.seccao {
 }
 
 /* ---------- Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ----------
-   No telemóvel, por esta ordem: o título, o nome, o site e as opções (ao escrever o nome, o site está logo por baixo).
-   No computador, o site fica à direita, a toda a altura. */
+   No telemóvel, por esta ordem: o título, o nome, as propostas (ao escrever o nome, os monogramas mudam logo por baixo,
+   mesmo com o teclado aberto) e o site. No computador, o site fica à direita, a toda a altura. */
 .experimenta {
   overflow: hidden;
 }
@@ -3102,83 +3102,129 @@ main.seccao {
   border: 0;
 }
 
-/* Os desenhos: um cartão por família, com a miniatura do topo do exemplo dela (scripts/exemplos.cjs); quatro numa linha,
-   ou dois num telemóvel estreito */
-.experimenta__desenhos {
+/* As propostas: três cartões, cada um com o monograma do nome no estilo e nas cores de uma família (lib/experimenta.js),
+   a família, as três palavras e três cores. Três numa linha; num telemóvel estreito, um por linha, deitados */
+.experimenta__propostas {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-@media (max-width: 479.98px) {
-  .experimenta__desenhos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.experimenta__cores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* Os desenhos e as cores são botões de rádio: a bola fica escondida, mas continua a ser ela que se escolhe (e com as
-   setas) */
-.experimenta__desenho,
-.experimenta__cor {
-  position: relative;
-  cursor: pointer;
-}
-
-.experimenta__desenho input,
-.experimenta__cor input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-}
-
-.experimenta__desenho {
+.experimenta__proposta {
   display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 0 12px;
   overflow: hidden;
   border: 1.5px solid var(--borda);
   border-radius: 14px;
   background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.experimenta__desenho img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 240 / 203;
-  object-fit: cover;
-  object-position: top;
-  border-bottom: 1px solid var(--borda);
-}
-
-.experimenta__desenho span {
-  padding: 8px 10px 9px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.experimenta__desenho:hover {
+.experimenta__proposta:hover {
   border-color: var(--tinta);
 }
 
-.experimenta__desenho:has(input:checked) {
+.experimenta__proposta[aria-pressed='true'] {
   border-color: var(--tinta);
   box-shadow: 0 0 0 1.5px var(--tinta);
 }
 
-.experimenta__desenho:has(input:checked) span {
-  background: var(--tinta);
-  color: var(--areia);
+/* O monograma, no fundo da família: vira o nome escrito (com um pequeno movimento, sem "reduzir movimento") */
+.experimenta__monograma {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  padding: 16px;
+  border-bottom: 1px solid var(--p-linha);
+  background: var(--p-fundo);
 }
 
-/* "Surpreende-me": outro desenho e outra cor, ao acaso */
+.experimenta__monograma svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experimenta__monograma svg {
+    animation: experimenta-monograma 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes experimenta-monograma {
+    from {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+  }
+}
+
+.experimenta__familia {
+  display: grid;
+  gap: 2px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--grafite);
+}
+
+.experimenta__familia strong {
+  font-size: 15px;
+  color: var(--tinta);
+}
+
+.experimenta__amostras {
+  display: flex;
+  gap: 5px;
+  padding: 0 12px;
+}
+
+.experimenta__amostras i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 479.98px) {
+  .experimenta__propostas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experimenta__proposta {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 6px;
+    padding: 0 12px 0 0;
+  }
+
+  .experimenta__monograma {
+    grid-row: 1 / 3;
+    height: 88px;
+    padding: 14px;
+    border-right: 1px solid var(--p-linha);
+    border-bottom: 0;
+  }
+
+  .experimenta__familia {
+    align-self: end;
+    padding: 0;
+  }
+
+  .experimenta__amostras {
+    align-self: start;
+    padding: 0;
+  }
+}
+
+/* "Outras três": a ronda seguinte de propostas, para o mesmo nome */
 .experimenta__surpresa {
   display: inline-flex;
   align-items: center;
@@ -3205,44 +3251,7 @@ main.seccao {
   border-color: var(--tinta);
 }
 
-.experimenta__cor {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--amostra);
-}
-
-/* Num telemóvel, as 8 cores cabem numa linha */
-@media (max-width: 479.98px) {
-  .experimenta__cores {
-    gap: 9px;
-  }
-
-  .experimenta__cor {
-    width: 34px;
-    height: 34px;
-  }
-}
-
-.experimenta__cor:has(input:checked) {
-  box-shadow: 0 0 0 3px var(--areia), 0 0 0 5px var(--tinta);
-}
-
-/* O visto na cor escolhida */
-.experimenta__cor:has(input:checked)::after {
-  content: '';
-  width: 13px;
-  height: 7px;
-  margin-top: -3px;
-  border-bottom: 2.5px solid #FFFFFF;
-  border-left: 2.5px solid #FFFFFF;
-  transform: rotate(-45deg);
-}
-
-.experimenta__desenho:has(input:focus-visible),
-.experimenta__cor:has(input:focus-visible),
+.experimenta__proposta:focus-visible,
 .experimenta__surpresa:focus-visible {
   outline: 3px solid var(--luz);
   outline-offset: 3px;

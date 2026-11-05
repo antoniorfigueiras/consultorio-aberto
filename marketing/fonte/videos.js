@@ -359,7 +359,8 @@ const NOME = 'Joana Silva';
 const ESCREVER = { inicio: 1, porLetra: 0.14 };
 const ESCRITO = ESCREVER.inicio + NOME.length * ESCREVER.porLetra;
 // Quando o site muda (o site da página espera um quarto de segundo depois da última letra): [instante, captura, o nome
-// brilha]. Como na página, só brilha o que muda pouco: o nome, e não a família.
+// brilha]. Como na página, só brilha o que muda pouco: o nome, e não a família (se a família mudou, não brilha). As três
+// últimas são as propostas da Joana na página (marketing/fonte/capturas.cjs).
 const SITES_DO_NOME = [
   [0, 0, false],
   [ESCREVER.inicio + 5 * ESCREVER.porLetra + 0.25, 1, true],
@@ -403,7 +404,8 @@ function escreverONome(ctx, t) {
     cor: PAPEL,
     desenhar: (area) => {
       trocar(ctx, p, () => pagina(ctx, area, imagens[`experimenta-${antes}`]), () => pagina(ctx, area, imagens[`experimenta-${agora}`]));
-      if (brilha) brilho(ctx, area, PLANO.posicoes[`experimenta-${agora}-nome`], t - instante - 0.1);
+      const mesmaFamilia = PLANO.posicoes[`experimenta-${agora}-familia`] === PLANO.posicoes[`experimenta-${antes}-familia`];
+      if (brilha && mesmaFamilia) brilho(ctx, area, PLANO.posicoes[`experimenta-${agora}-nome`], t - instante - 0.1);
     },
   });
 }

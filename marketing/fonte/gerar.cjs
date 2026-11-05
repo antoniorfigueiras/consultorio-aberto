@@ -4,6 +4,7 @@
 //   --so <texto>          só as peças com este texto no nome (por exemplo, --so 2-quanto-cobrar, ou vários separados
 //                         por vírgulas), sem os vídeos
 //   --sem-videos          as imagens, sem os vídeos
+//   --video <nome>        só este vídeo (reel, vagas, exemplo, familias ou nome), sem as imagens
 //   --capturas <pasta>    usa as capturas desta pasta (de node marketing/fonte/capturas.cjs <pasta>), em vez de as tirar
 //   --previas <pasta>     em vez de gravar os vídeos, guarda nesta pasta algumas imagens soltas de cada um, para rever
 const fs = require('node:fs');
@@ -28,7 +29,7 @@ const VIDEOS = [
 
 function opcoes(argumentos) {
   const valor = (nome) => (argumentos.includes(nome) ? argumentos[argumentos.indexOf(nome) + 1] : null);
-  return { so: valor('--so'), semVideos: argumentos.includes('--sem-videos') || argumentos.includes('--so'), capturas: valor('--capturas'), previas: valor('--previas') };
+  return { so: valor('--so'), video: valor('--video'), semVideos: argumentos.includes('--sem-videos') || argumentos.includes('--so'), capturas: valor('--capturas'), previas: valor('--previas') };
 }
 
 function paginaDoVideo(video, posicoes) {
@@ -82,6 +83,9 @@ function servir({ capturas, camadas, pecas, posicoes }) {
 
 (async () => {
   const escolhas = opcoes(process.argv.slice(2));
+  if (escolhas.video && !VIDEOS.some((video) => video.nome === escolhas.video)) {
+    throw new Error(`Não há o vídeo "${escolhas.video}". Há: ${VIDEOS.map((video) => video.nome).join(', ')}.`);
+  }
   const temporaria = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-marketing-'));
   let navegador;
   let servidor;
@@ -103,6 +107,7 @@ function servir({ capturas, camadas, pecas, posicoes }) {
     console.log('A desenhar as imagens...');
     for (const peca of pecas) {
       const camada = !peca.destino;
+      if (escolhas.video && !camada) continue;
       if (escolhas.so && !camada && !escolhas.so.split(',').some((nome) => peca.id.includes(nome))) continue;
       if (camada && escolhas.semVideos) continue;
       await navegador.abrir(`${base}/peca/${encodeURIComponent(peca.id)}`, { largura: peca.largura, altura: peca.altura, transparente: peca.transparente });
@@ -114,6 +119,7 @@ function servir({ capturas, camadas, pecas, posicoes }) {
 
     if (!escolhas.semVideos) {
       for (const video of VIDEOS) {
+        if (escolhas.video && video.nome !== escolhas.video) continue;
         await navegador.abrir(`${base}/video/${video.nome}`, { largura: 1080, altura: 1920 });
         if (escolhas.previas) {
           fs.mkdirSync(escolhas.previas, { recursive: true });
