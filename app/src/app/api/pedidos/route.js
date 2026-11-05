@@ -1,4 +1,5 @@
 import { after } from 'next/server';
+import { identidadesOcupadas } from '@/lib/aspetoDoSite';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
 import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, listarClientes, usarConvitePiloto } from '@/lib/bd';
 import { arrumarDominio, erroDoDominio } from '@/lib/dominio';
@@ -12,6 +13,7 @@ import { configPrincipal, profissoesVisiveis } from '@/lib/modelo';
 import { notificarAdmin } from '@/lib/notificacoes';
 import { conviteDePilotoLivre } from '@/lib/piloto';
 import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
+import { desviar } from '@/lib/sites/identidade/unicidade.js';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
@@ -84,8 +86,9 @@ export async function POST(pedido) {
   const dados = dadosDoAssistente(respostas);
   // A proposta escolhida (ou a primeira, sem escolha), validada aqui sem confiar no browser; sem uma válida, o site usa a
   // da migração (lib/modelo.js, clienteComIdentidade)
+  // E livre: se outro site da mesma cidade ficou com uma igual entretanto, o tom desvia-se (sites/identidade/unicidade.js)
   const identidade = normalizarIdentidade(dados.identidade);
-  if (identidade) dados.identidade = identidade;
+  if (identidade) dados.identidade = desviar(identidade, dados.cidade ?? '', identidadesOcupadas());
   else delete dados.identidade;
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   if (piloto) dados.piloto = 'sim';

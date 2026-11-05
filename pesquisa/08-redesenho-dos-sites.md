@@ -98,7 +98,7 @@ Datas que mandam:
      - com cores quentes, frias ou da natureza, as três ficam nesses tons; com as das fotografias ou "Surpreende-me", as três estratégias (análoga, complementar, neutra);
      - acentos bem diferentes (o teste `identidade` verifica 90 gostos);
      - "Outra cor", "Outro padrão" e "Ver outras três";
-   - **falta:** `identidade/unicidade.js` (nunca a mesma assinatura na mesma cidade), que precisa dos sites publicados, e o teste com 300 clientes.
+   - **feito a 5/11:** `identidade/unicidade.js`: a assinatura é a família, a abertura, a estratégia e a intensidade (as letras e o modo escuro ainda não variam); na mesma cidade, a mesma assinatura precisa de tons a 24° ou mais (noutras cidades, a 4°). As propostas desviam-se do que já existe (o tom aos poucos, depois a intensidade, por fim a estratégia; nunca a família nem a abertura), o pedido volta a confirmar, e o painel e a app avisam com "Variar a cor". Sem a abertura na assinatura, 300 sites numa cidade não cabiam (cada família só tem lugar para umas 90 cores bem afastadas); com ela, cabem 400. O teste `unicidade`, com 300 clientes.
 5. **O `/comecar`, feito a 3/11:**
    - os passos novos, a seguir às vagas:
      - "O teu gosto" (três perguntas de tocar);

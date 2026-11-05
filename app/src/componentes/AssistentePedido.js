@@ -20,6 +20,7 @@ import { daProfissao } from '@/lib/profissao';
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
 import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
+import { desviar, propostasLivres } from '@/lib/sites/identidade/unicidade';
 import AmostraProposta from '@/componentes/AmostraProposta';
 import CampoTelefone from '@/componentes/CampoTelefone';
 import EscolherDominio from '@/componentes/EscolherDominio';
@@ -433,9 +434,28 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   // As três propostas, a partir do gosto, da cor das fotografias e da semente; a abertura de cada uma é a que as
   // fotografias permitem (o retrato, a sala ou o monograma)
   const inicio = fotografia ? 'retrato' : galeria.length ? 'sala' : 'tipografico';
+  // As cores que os sites da mesma cidade já usam (lib/sites/identidade/unicidade.js): as propostas desviam-se delas, para
+  // nunca repetirem um site da cidade. Pedem-se a partir do gosto, uma vez por cidade.
+  const [ocupadas, setOcupadas] = useState([]);
+  const cidadeDasPropostas = respostas.onde === 'online' ? '' : (respostas.cidade ?? '').trim();
+  const depoisDoGosto = PASSOS.includes('gosto') && indice >= PASSOS.indexOf('gosto');
+  useEffect(() => {
+    if (!depoisDoGosto) return undefined;
+    const controlo = new AbortController();
+    fetch(`/api/identidades-ocupadas?cidade=${encodeURIComponent(cidadeDasPropostas)}`, { signal: controlo.signal })
+      .then((resposta) => (resposta.ok ? resposta.json() : []))
+      .then((lista) => setOcupadas(Array.isArray(lista) ? lista : []))
+      .catch(() => {});
+    return () => controlo.abort();
+  }, [depoisDoGosto, cidadeDasPropostas]);
   const propostas = useMemo(
-    () => propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda }).map((proposta, i) => comVariacoes(proposta, variacoes[i])),
-    [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, variacoes],
+    () =>
+      propostasLivres(
+        propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda }).map((proposta, i) => comVariacoes(proposta, variacoes[i])),
+        cidadeDasPropostas,
+        ocupadas,
+      ),
+    [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, variacoes, cidadeDasPropostas, ocupadas],
   );
   // A escolhida (sem escolha, a primeira), sempre com a abertura das fotografias de agora: é a que o site ao lado mostra
   const escolhida = useMemo(() => ({ ...(respostas.identidade ?? propostas[0]), variantes: { inicio } }), [respostas.identidade, propostas, inicio]);
@@ -681,7 +701,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     const novas = variacoes.map((atual, j) => (j === i ? { ...atual, [campo]: atual[campo] + 1 } : atual));
     setVariacoes(novas);
     const base = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda })[i];
-    escolherProposta(comVariacoes(base, novas[i]));
+    escolherProposta(desviar(comVariacoes(base, novas[i]), cidadeDasPropostas, ocupadas));
   }
 
   function verOutras() {

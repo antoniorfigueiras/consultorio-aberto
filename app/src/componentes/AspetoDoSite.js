@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AmostraProposta from './AmostraProposta';
 import { APRESENTACAO, FAMILIAS_DAS_PROPOSTAS, outraCor, outroPadrao, propostasPara } from '@/lib/sites/identidade/propostas';
+import { conflitos, desviar } from '@/lib/sites/identidade/unicidade';
 
 const ESTRATEGIAS = [
   { valor: 'analoga', nome: 'Tons vizinhos' },
@@ -46,13 +47,15 @@ function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
  * formulario: o id do formulário dos outros campos (o editor do painel ou o da app). Um aspeto escolhido e por guardar
  * vai nele, num campo escondido, e guarda-se com o "Guardar" de lá; esse formulário avisa depois com o evento
  * EVENTO_ASPETO_GUARDADO, { identidade, anteriores }.
+ * cidade e ocupadas: as identidades dos outros sites (lib/aspetoDoSite.js, ocupadasParaOBrowser), para avisar quando
+ * o aspeto escolhido se confunde com um deles e oferecer "Variar a cor" (sites/identidade/unicidade.js).
  */
 export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
 // A abertura escolhida (guardada ou não), para o aviso da fotografia (AvisoDaAbertura); e o pedido de outra abertura
 const EVENTO_ABERTURA_ESCOLHIDA = 'abertura-escolhida';
 const EVENTO_USAR_ABERTURA = 'usar-abertura';
 
-export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false }) {
+export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false, cidade = '', ocupadas = [] }) {
   const [guardada, setGuardada] = useState(inicial);
   // Sem aspeto guardado, a abertura que as fotografias permitem: o retrato primeiro; numa clínica, a sala e depois a equipa
   const inicioPorOmissao = clinica ? (imagens.sala ? 'sala' : imagens.retrato ? 'retrato' : 'tipografico') : imagens.retrato ? 'retrato' : imagens.sala ? 'sala' : 'tipografico';
@@ -148,6 +151,8 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
 
   const apresentacao = APRESENTACAO[escolha.familia];
   const mudou = !mesma(escolha, guardada);
+  // Os sites com que este aspeto se confunde (o mesmo desenho, com uma cor muito parecida, na mesma cidade)
+  const parecidos = conflitos(escolha, cidade, ocupadas);
   // Numa clínica, "O retrato" é "A equipa": as caras dos profissionais com fotografia (lib/sites/familias/comuns.js)
   const aberturas = ABERTURAS.map((opcao) => ({
     ...opcao,
@@ -212,6 +217,18 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
               </button>
             )}
           </div>
+          {parecidos.length > 0 && (
+            <div className="aviso aviso--nota aviso-abertura" role="status">
+              <p>
+                {app
+                  ? `Outro site ${cidade ? `em ${cidade}` : 'do Consultório Aberto'} já tem o desenho ${APRESENTACAO[escolha.familia].titulo} com uma cor muito parecida. Varia a cor, para o ${clinica ? 'vosso' : 'teu'} ser só ${clinica ? 'vosso' : 'teu'}.`
+                  : `Parecido com ${parecidos.map((outro) => outro.nome).filter(Boolean).join(', ') || 'outro site'}${cidade ? `, em ${cidade}` : ''}: o mesmo desenho, com uma cor muito parecida.`}
+              </p>
+              <button type="button" className="botao botao--contorno botao--pequeno" onClick={() => mudar(desviar(escolha, cidade, ocupadas))}>
+                Variar a cor
+              </button>
+            </div>
+          )}
 
           <h3 className="grupo__subtitulo">A abertura</h3>
           <Escolhas rotulo="A abertura" opcoes={aberturas} valor={escolha.variantes?.inicio} aoEscolher={(inicio) => mudar({ variantes: { inicio } })} />

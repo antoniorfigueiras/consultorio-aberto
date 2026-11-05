@@ -1,8 +1,8 @@
 // O aspeto de um site do novo desenho, mudado depois do pedido: no painel ("Variar") e na app ("O aspeto do site").
 // A identidade nova valida-se aqui (sites/identidade/index.js, normalizarIdentidade), e as 3 anteriores ficam
 // guardadas (dados.identidadesAnteriores), para se poder voltar atrás. Só no servidor.
-import { atualizarCliente } from './bd';
-import { paginasCliente } from './modelo';
+import { atualizarCliente, listarClientes } from './bd';
+import { clienteComIdentidade, paginasCliente } from './modelo';
 import { normalizarIdentidade } from './sites/identidade/index.js';
 
 export const MAXIMO_ANTERIORES = 3;
@@ -52,4 +52,33 @@ export function guardarIdentidade(cliente, bruta) {
   if (erro) return { erro };
   atualizarCliente(cliente.id, { slug: cliente.slug, dados });
   return { dados };
+}
+
+/**
+ * As identidades que os outros sites já usam (publicados ou por rever; os exemplos não contam), para a unicidade
+ * (sites/identidade/unicidade.js): [{ identidade: { familia, matiz, estrategia, intensidade, variantes: { inicio } }, cidade,
+ * nome, id }].
+ * excetoId: o próprio cliente, que não se compara consigo.
+ */
+export function identidadesOcupadas(excetoId = null) {
+  return listarClientes()
+    .filter((cliente) => cliente.id !== excetoId && ['publicado', 'por_rever'].includes(cliente.estado))
+    .map((cliente) => {
+      const { familia, matiz, estrategia, intensidade, variantes } = clienteComIdentidade(cliente).dados.identidade ?? {};
+      return { identidade: { familia, matiz, estrategia, intensidade, variantes: { inicio: variantes?.inicio ?? '' } }, cidade: cliente.dados.cidade ?? '', nome: cliente.dados.nome, id: cliente.id };
+    })
+    .filter((ocupada) => ocupada.identidade.familia);
+}
+
+/**
+ * As mesmas, para mostrar no browser a quem tem a cidade dada: sem os nomes, e com a cidade só quando é a mesma (as de
+ * outras cidades só contam para o tom quase igual, e não é preciso saber onde ficam). comNomes: no painel.
+ */
+export function ocupadasParaOBrowser(cidade, excetoId = null, { comNomes = false } = {}) {
+  const local = (outra) => Boolean(cidade) && outra.trim().toLowerCase() === cidade.trim().toLowerCase();
+  return identidadesOcupadas(excetoId).map(({ identidade, cidade: daOutra, nome }) => ({
+    identidade,
+    cidade: local(daOutra) ? daOutra : '',
+    ...(comNomes ? { nome } : {}),
+  }));
 }

@@ -13,6 +13,7 @@ import MenuPainel from '@/componentes/MenuPainel';
 import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
+import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
 import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { convitesDoCliente } from '@/lib/convites';
@@ -105,6 +106,9 @@ export default async function PaginaCliente({ params }) {
             }}
             clinica={cliente.dados.tipo === 'clinica'}
             publicado={cliente.estado === 'publicado'}
+            // Para avisar quando o aspeto se confunde com outro site da cidade (com os nomes, aqui no painel)
+            cidade={cliente.dados.cidade ?? ''}
+            ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id, { comNomes: true })}
           />
         )}
         <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} />

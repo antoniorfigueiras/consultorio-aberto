@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import AspetoDoSite from '@/componentes/AspetoDoSite';
 import EditarSite from '@/componentes/EditarSite';
+import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
 import { NOMES_CLIENTE } from '@/lib/campos';
 import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/modelo';
 import { servicosDe } from '@/lib/servicos';
@@ -45,6 +46,9 @@ export default async function MeuSite() {
           app
           clinica={tipo === 'clinica'}
           publicado={cliente.estado === 'publicado'}
+          // Para avisar quando o aspeto se confunde com outro site da cidade (sem os nomes dos outros)
+          cidade={cliente.dados.cidade ?? ''}
+          ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id)}
         />
         <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} inicio={clienteComIdentidade(cliente).dados.identidade?.variantes?.inicio ?? 'retrato'} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
