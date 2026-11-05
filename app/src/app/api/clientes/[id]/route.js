@@ -8,6 +8,7 @@ import { profissoes } from '@/lib/modelo';
 import { retirarSite } from '@/lib/publicar';
 import { normalizarPerguntas } from '@/lib/perguntas';
 import { espelhoDaPrincipal, normalizarServicos } from '@/lib/servicos';
+import { normalizarTextosDasAreas } from '@/lib/textosDoSite';
 import { eAdmin, naoAutorizado } from '@/lib/sessao';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
@@ -63,6 +64,14 @@ export async function PUT(pedido, { params }) {
     else perguntas = lidas.perguntas;
   }
 
+  // O texto de cada área (componentes/EditarTextosDasAreas.js, lib/textosDoSite.js): só os das áreas guardadas agora
+  let textosDasAreas = null;
+  if (corpo.textosDasAreas !== undefined) {
+    const lidos = normalizarTextosDasAreas(corpo.textosDasAreas, { areas: dados.areas ?? cliente.dados.areas ?? [], profissao: corpo.profissao ?? cliente.dados.profissao });
+    if (lidos.erro) erros.textosDasAreas = lidos.erro;
+    else textosDasAreas = lidos.textosDasAreas;
+  }
+
   // Cada domínio tem uma pasta só sua no servidor (ver publicar.js)
   if (dados.dominio && listarClientes().some((outro) => outro.id !== cliente.id && outro.dados.dominio === dados.dominio)) {
     erros.dominio = 'Já existe outro cliente com este domínio.';
@@ -94,6 +103,7 @@ export async function PUT(pedido, { params }) {
       ...(equipa ? { equipa } : {}),
       ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}),
       ...(perguntas ? { perguntas } : {}),
+      ...(textosDasAreas ? { textosDasAreas } : {}),
       vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
     },
   });

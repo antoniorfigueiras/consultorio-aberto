@@ -6,7 +6,7 @@ import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, colunasComTexto, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -25,6 +25,13 @@ function formaDeSeixo(semente, nome) {
   const aleatorio = gerador(`${semente}|seixo|${nome}`);
   const r = () => 38 + Math.round(aleatorio() * 24);
   return `border-radius:${r()}% ${r()}% ${r()}% ${r()}% / ${r()}% ${r()}% ${r()}% ${r()}%`;
+}
+
+// Num seixo com texto, os cantos em píxeis: em percentagem, num cartão grande, as curvas comiam o texto
+function formaDeSeixoComTexto(semente, nome) {
+  const aleatorio = gerador(`${semente}|seixo|${nome}`);
+  const r = () => 22 + Math.round(aleatorio() * 30);
+  return `border-radius:${r()}px ${r()}px ${r()}px ${r()}px / ${r()}px ${r()}px ${r()}px ${r()}px`;
 }
 
 // Uma onda entre duas secções, pintada com o fundo da que vem a seguir (para: 'tom' ou 'escuro'); por cima dela vê-se a
@@ -124,7 +131,14 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}<ul class="seixos">${ctx.areas.map((area) => html`<li style="${formaDeSeixo(semente, area)}">${area}</li>`)}</ul></div>`,
+        Object.keys(ctx.textosDasAreas).length
+          ? html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}<ul class="seixos seixos--com-texto" style="--colunas:${colunasComTexto(ctx.areas.length)}">${ctx.areas.map(
+              (area) =>
+                html`<li style="${formaDeSeixoComTexto(semente, area)}"><span class="seixo__nome">${area}</span>${
+                  ctx.textosDasAreas[area] ? html`<span class="seixo__texto">${ctx.textosDasAreas[area]}</span>` : ''
+                }</li>`,
+            )}</ul></div>`
+          : html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}<ul class="seixos">${ctx.areas.map((area) => html`<li style="${formaDeSeixo(semente, area)}">${area}</li>`)}</ul></div>`,
       ),
     );
   }

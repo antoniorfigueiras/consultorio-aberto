@@ -19,12 +19,17 @@ const ABERTURAS = [
   { valor: 'sala', nome: 'A sala' },
   { valor: 'tipografico', nome: 'O monograma' },
 ];
+const FOTOGRAFIAS = [
+  { valor: 'natural', nome: 'Ao natural' },
+  { valor: 'duas-cores', nome: 'Em duas cores' },
+];
 // A largura a que o site se desenha na pré-visualização (a de um telemóvel), encolhido para caber
 const LARGURA_DA_PREVIA = 390;
 
 // Duas identidades iguais (campo a campo: as guardadas trazem também a versão)
 const CAMPOS = ['familia', 'semente', 'matiz', 'croma', 'estrategia', 'intensidade'];
-const mesma = (a, b) => Boolean(a && b) && CAMPOS.every((campo) => a[campo] === b[campo]) && a.variantes?.inicio === b.variantes?.inicio;
+const fotografiasDe = (identidade) => identidade?.variantes?.fotografias ?? 'natural';
+const mesma = (a, b) => Boolean(a && b) && CAMPOS.every((campo) => a[campo] === b[campo]) && a.variantes?.inicio === b.variantes?.inicio && fotografiasDe(a) === fotografiasDe(b);
 
 function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
   return (
@@ -231,10 +236,23 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
           )}
 
           <h3 className="grupo__subtitulo">A abertura</h3>
-          <Escolhas rotulo="A abertura" opcoes={aberturas} valor={escolha.variantes?.inicio} aoEscolher={(inicio) => mudar({ variantes: { inicio } })} />
+          <Escolhas rotulo="A abertura" opcoes={aberturas} valor={escolha.variantes?.inicio} aoEscolher={(inicio) => mudar({ variantes: { ...escolha.variantes, inicio } })} />
           {(!imagens.retrato || !imagens.sala) && (
             <p className="campo__ajuda">{ajudaDaAbertura}</p>
           )}
+
+          <h3 className="grupo__subtitulo">As fotografias do espaço</h3>
+          <Escolhas
+            rotulo="As fotografias do espaço"
+            opcoes={FOTOGRAFIAS.map((opcao) => ({ ...opcao, desligada: !imagens.sala && opcao.valor !== 'natural' }))}
+            valor={fotografiasDe(escolha)}
+            aoEscolher={(fotografias) => mudar({ variantes: { ...escolha.variantes, fotografias } })}
+          />
+          <p className="campo__ajuda">
+            {imagens.sala
+              ? `Em duas cores, as fotografias ${clinica ? 'da clínica' : 'do consultório'} ficam nas cores do site, como um postal. A da abertura, o retrato e as caras ficam sempre ao natural.`
+              : `Com fotografias ${clinica ? 'da clínica' : 'do consultório'}, podes pô-las nas cores do site.`}
+          </p>
 
           {anteriores.length > 0 && (
             <>

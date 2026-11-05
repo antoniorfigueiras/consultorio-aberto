@@ -44,6 +44,8 @@ export const listaEmTexto = (itens) => new Intl.ListFormat('pt-PT', { type: 'con
 
 /** As colunas que fecham uma grelha de n cartões sem um sozinho na última linha (6: 3 e 3; 8: 4 e 4; 7: 4 e 3) */
 export const colunasPara = (n) => (n <= 5 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : 4);
+// Com o texto de cada área, os cartões são mais largos: no máximo três colunas (quatro áreas ficam duas a duas)
+export const colunasComTexto = (n) => (n <= 3 ? n : n === 4 ? 2 : 3);
 
 /** O menu do cabeçalho: só as secções que existem. prefixo: a página inicial, nas páginas interiores */
 export function menuHtml(ctx, prefixo = '') {

@@ -68,6 +68,15 @@
     "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
     "paraQuem": ["Crianças", "Adultos", "Grávidas", "Desportistas"],
     "areas": ["Alimentação saudável", "Gestão do peso", "Nutrição desportiva", "Alimentação infantil", "Gravidez e amamentação", "Diabetes"],
+    "tom": "proximo",
+    "textosDasAreas": {
+      "Alimentação saudável": "Para comer bem sem dietas complicadas nem alimentos proibidos.",
+      "Gestão do peso": "Para quem já tentou várias dietas e quer uma forma de comer que caiba na vida real.",
+      "Nutrição desportiva": "Para quem treina, do ginásio à competição, e quer comer de acordo com o esforço.",
+      "Alimentação infantil": "Das primeiras papas às refeições da escola, para as famílias com dúvidas e as crianças que comem pouco.",
+      "Gravidez e amamentação": "Para comer bem durante a gravidez e a amamentação, sem medos nem mitos.",
+      "Diabetes": "Para comer bem com diabetes, sem passar o dia a contar o que pode e não pode comer."
+    },
     "comoTrabalho": [
       "Cada acompanhamento começa por ouvir: o que come num dia normal, os horários, os gostos e o que quer mudar. Os planos são feitos a partir daí, sem listas de alimentos proibidos.",
       "Nas consultas de seguimento revemos o que correu bem e o que foi difícil, e ajustamos o plano à vida real."

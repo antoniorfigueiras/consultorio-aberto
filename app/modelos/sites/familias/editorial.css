@@ -535,6 +535,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* O texto de cada área, por baixo do nome, como o resumo de um artigo */
+.indice li:has(.indice__texto) {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.indice__texto {
+  flex-basis: 100%;
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
 @media (max-width: 720px) {
   .indice {
     columns: 1;

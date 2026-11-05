@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import AcertarFoco from './AcertarFoco';
 import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
 import EditarEquipa from './EditarEquipa';
 import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
+import EditarTextosDasAreas from './EditarTextosDasAreas';
 import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
@@ -19,7 +20,8 @@ const dataCurta = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 // precos: { profissionaisIncluidos, anuidadeExtra } das clínicas (config.json), para a ajuda da equipa
-export default function EditorCliente({ cliente: inicial, profissoes, precos }) {
+// textos: as versões da biblioteca para este site (lib/textosDoSite.js): { frase: [...], areas: { área: { tom: texto } }, tom }
+export default function EditorCliente({ cliente: inicial, profissoes, precos, textos = { frase: [], areas: {}, tom: 'sereno' } }) {
   const [cliente, setCliente] = useState(inicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
@@ -50,6 +52,9 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
     // E as perguntas próprias (componentes/EditarPerguntas.js)
     const perguntas = new FormData(formulario).get('perguntas');
     if (perguntas !== null) corpo.perguntas = perguntas;
+    // E o texto de cada área (componentes/EditarTextosDasAreas.js)
+    const textosDasAreas = new FormData(formulario).get('textosDasAreas');
+    if (textosDasAreas !== null) corpo.textosDasAreas = textosDasAreas;
     // O aspeto escolhido e ainda não guardado, também num campo escondido (componentes/AspetoDoSite.js)
     const identidade = new FormData(formulario).get('identidade');
     if (identidade) corpo.identidade = JSON.parse(identidade);
@@ -212,7 +217,12 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos }) 
           <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
           <div className="grupo__campos">
             {grupo.campos.map((nome) => (
-              <Campo key={`${nome}-${cliente.atualizadoEm}`} nome={nome} valorInicial={paraTexto(nome, cliente.dados[nome])} erro={erros[nome]} />
+              <Fragment key={`${nome}-${cliente.atualizadoEm}`}>
+                <Campo nome={nome} valorInicial={paraTexto(nome, cliente.dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} />
+                {nome === 'areas' && (
+                  <EditarTextosDasAreas inicial={cliente.dados.textosDasAreas ?? {}} areas={cliente.dados.areas ?? []} biblioteca={textos.areas} tom={textos.tom} erro={erros.textosDasAreas} />
+                )}
+              </Fragment>
             ))}
             {grupo.servicos && (
               <EditarServicos key={`servicos-${cliente.atualizadoEm}`} inicial={servicosDe(cliente.dados)} erro={erros.servicos} clinica={cliente.dados.tipo === 'clinica'} />

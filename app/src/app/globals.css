@@ -251,6 +251,21 @@ a {
   color: var(--grafite);
 }
 
+/* "Outra versão" por baixo de um campo (componentes/Campo.js e EditarTextosDasAreas.js), encostado à esquerda, e a
+   versão à vista ao lado */
+.campo__versoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-left: -12px;
+}
+
+.campo__versao {
+  color: var(--grafite);
+  font-size: 13px;
+}
+
 .campo input[type='text'],
 .campo input[type='email'],
 .campo input[type='tel'],

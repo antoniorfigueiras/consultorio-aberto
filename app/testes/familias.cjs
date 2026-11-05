@@ -88,7 +88,7 @@ executar(async () => {
         !seccaoDe('online').includes('class="grelha-passos"') &&
         !seccaoDe('online').includes('As consultas online são feitas por videochamada'),
     );
-    verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha)', html.includes('class="grelha-areas" style="--colunas:3"'));
+    verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha), com o texto de cada uma', /class="grelha-areas grelha-areas--com-texto" style="--colunas:3"/.test(html));
 
     html = paginas.essencial;
     verificar(

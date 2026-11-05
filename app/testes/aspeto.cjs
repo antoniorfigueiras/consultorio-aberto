@@ -53,6 +53,18 @@ executar(async () => {
     guardado = await guardar(identidade('atelier', { intensidade: 'viva' }), sessao, '/api/meu/aspeto');
     verificar('o cliente guarda e o site publica-se', guardado.ok && guardado.identidade.intensidade === 'viva' && indice(ana).includes('data-familia="atelier"'));
 
+    // ---------- As fotografias do espaço em duas cores (uma opção) ----------
+    guardado = await guardar(identidade('atelier', { intensidade: 'viva', variantes: { inicio: 'tipografico', fotografias: 'duas-cores' } }), sessao, '/api/meu/aspeto');
+    html = indice(ana);
+    verificar(
+      'as fotografias em duas cores guardam-se, e o site leva o filtro, com as cores dele',
+      guardado.ok && guardado.identidade.variantes.fotografias === 'duas-cores' && html.includes('data-fotografias="duas-cores"') && /<filter id="duas-cores"[\s\S]*?tableValues="[\d. ]+"/.test(html),
+    );
+    guardado = await guardar(identidade('atelier', { intensidade: 'viva' }), sessao, '/api/meu/aspeto');
+    verificar('ao natural, sem filtro, e a identidade fica como as de antes (sem a variante)', guardado.ok && !('fotografias' in guardado.identidade.variantes) && !indice(ana).includes('duas-cores'));
+    guardado = await guardar(identidade('atelier', { intensidade: 'viva', variantes: { inicio: 'tipografico', fotografias: 'inventada' } }), sessao, '/api/meu/aspeto');
+    verificar('um valor que não existe conta como ao natural', guardado.ok && !('fotografias' in guardado.identidade.variantes));
+
     // ---------- Um site sem identidade (os de antes de 3/11/2026, até a base de dados os migrar) ----------
     base.bd.prepare("UPDATE clientes SET dados = json_remove(dados, '$.identidade') WHERE id = ?").run(rui.id);
     await publicar(admin, rui.id);

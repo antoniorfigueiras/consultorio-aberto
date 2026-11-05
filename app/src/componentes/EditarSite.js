@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from './AspetoDoSite';
 import Campo from './Campo';
+import EditarTextosDasAreas from './EditarTextosDasAreas';
 import EditarEquipa from './EditarEquipa';
 import EditarPerguntas from './EditarPerguntas';
 import EditarServicos from './EditarServicos';
@@ -12,7 +13,23 @@ import { reduzirFotografia } from '@/lib/reduzirFotografia';
 
 // O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/servicos.js, servicosDe);
 // perguntas: as perguntas frequentes próprias (lib/perguntas.js). inicio: a abertura guardada (para o aviso do retrato).
-export default function EditarSite({ dados: iniciais, servicos: servicosIniciais = [], perguntas: perguntasIniciais = [], inicio = 'retrato', fotografia: fotografiaInicial, imagens, clinica = false, equipa = [], precos, publicado }) {
+// textosDasAreas: o texto de cada área (dados.textosDasAreas); textos: as versões da biblioteca para este site
+// (lib/textosDoSite.js, textosParaOEditor)
+export default function EditarSite({
+  dados: iniciais,
+  servicos: servicosIniciais = [],
+  perguntas: perguntasIniciais = [],
+  textosDasAreas: textosIniciais = {},
+  textos = { frase: [], areas: {}, tom: 'sereno' },
+  inicio = 'retrato',
+  fotografia: fotografiaInicial,
+  imagens,
+  clinica = false,
+  equipa = [],
+  precos,
+  publicado,
+}) {
+  const [textosDasAreas, setTextosDasAreas] = useState(textosIniciais);
   const [dados, setDados] = useState(iniciais);
   const [servicos, setServicos] = useState(servicosIniciais);
   const [perguntas, setPerguntas] = useState(perguntasIniciais);
@@ -53,6 +70,8 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
         servicos: new FormData(formulario).get('servicos') ?? '',
         // E as perguntas próprias (componentes/EditarPerguntas.js)
         perguntas: new FormData(formulario).get('perguntas') ?? undefined,
+        // E o texto de cada área (componentes/EditarTextosDasAreas.js)
+        textosDasAreas: new FormData(formulario).get('textosDasAreas') ?? undefined,
         ...(identidade ? { identidade: JSON.parse(identidade) } : {}),
       }),
     });
@@ -61,6 +80,7 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
       setDados(resultado.dados);
       if (resultado.servicos) setServicos(resultado.servicos);
       if (resultado.perguntas) setPerguntas(resultado.perguntas);
+      if (resultado.textosDasAreas) setTextosDasAreas(resultado.textosDasAreas);
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
@@ -144,7 +164,10 @@ export default function EditarSite({ dados: iniciais, servicos: servicosIniciais
           <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
           <div className="grupo__campos">
             {grupo.campos.map((nome) => (
-              <Campo key={`${nome}-${versao}`} nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} />
+              <Fragment key={`${nome}-${versao}`}>
+                <Campo nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} />
+                {nome === 'areas' && <EditarTextosDasAreas inicial={textosDasAreas} areas={dados.areas ?? []} biblioteca={textos.areas} tom={textos.tom} erro={erros.textosDasAreas} />}
+              </Fragment>
             ))}
             {grupo.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} />}
             {grupo.perguntas && <EditarPerguntas key={`perguntas-${versao}`} inicial={perguntas} erro={erros.perguntas} />}

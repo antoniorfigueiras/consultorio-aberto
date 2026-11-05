@@ -5,6 +5,7 @@ import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
 import { NOMES_CLIENTE } from '@/lib/campos';
 import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/modelo';
 import { servicosDe } from '@/lib/servicos';
+import { textosParaOEditor } from '@/lib/textosDoSite';
 import { clienteDaSessao } from '@/lib/sessao';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
@@ -50,7 +51,7 @@ export default async function MeuSite() {
           cidade={cliente.dados.cidade ?? ''}
           ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id)}
         />
-        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} inicio={clienteComIdentidade(cliente).dados.identidade?.variantes?.inicio ?? 'retrato'} fotografia={fotografia} imagens={{ logotipo, galeria }}
+        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} textosDasAreas={cliente.dados.textosDasAreas ?? {}} textos={textosParaOEditor(cliente.dados)} inicio={clienteComIdentidade(cliente).dados.identidade?.variantes?.inicio ?? 'retrato'} fotografia={fotografia} imagens={{ logotipo, galeria }}
           clinica={tipo === 'clinica'}
           equipa={equipa}
           precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}

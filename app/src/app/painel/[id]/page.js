@@ -14,6 +14,7 @@ import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
 import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
+import { textosParaOEditor } from '@/lib/textosDoSite';
 import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
 import { convitesDoCliente } from '@/lib/convites';
@@ -111,7 +112,7 @@ export default async function PaginaCliente({ params }) {
             ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id, { comNomes: true })}
           />
         )}
-        <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} />
+        <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} textos={textosParaOEditor(cliente.dados)} />
         <section className="grupo painel-imprimir" aria-labelledby="t-imprimir">
           <h2 id="t-imprimir">Para imprimir</h2>
           <p className="campo__ajuda">O que o cliente vê na app, com os dados guardados. Os documentos são modelos: revê-os com um jurista antes de os venderes.</p>

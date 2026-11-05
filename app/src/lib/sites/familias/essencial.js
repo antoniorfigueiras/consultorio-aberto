@@ -4,7 +4,7 @@
 // monograma (as iniciais num quadrado da cor do acento).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, colunasComTexto, colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -94,7 +94,14 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="cartoes-areas" style="--colunas:${colunasPara(ctx.areas.length)}">${ctx.areas.map((area) => html`<li><span class="cartoes-areas__icone">${VISTO}</span>${area}</li>`)}</ul></div>`,
+        Object.keys(ctx.textosDasAreas).length
+          ? html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="cartoes-areas cartoes-areas--com-texto" style="--colunas:${colunasComTexto(ctx.areas.length)}">${ctx.areas.map(
+              (area) =>
+                html`<li><span class="cartoes-areas__icone">${VISTO}</span><span class="cartoes-areas__corpo"><span class="cartoes-areas__nome">${area}</span>${
+                  ctx.textosDasAreas[area] ? html`<span class="cartoes-areas__texto">${ctx.textosDasAreas[area]}</span>` : ''
+                }</span></li>`,
+            )}</ul></div>`
+          : html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="cartoes-areas" style="--colunas:${colunasPara(ctx.areas.length)}">${ctx.areas.map((area) => html`<li><span class="cartoes-areas__icone">${VISTO}</span>${area}</li>`)}</ul></div>`,
       ),
     );
   }

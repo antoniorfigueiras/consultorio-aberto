@@ -35,6 +35,14 @@
     "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
     "paraQuem": ["Adultos", "Desportistas", "Idosos"],
     "areas": ["Dor nas costas e no pescoço", "Lesões desportivas", "Recuperação depois de cirurgia", "Ombro, joelho e anca", "Postura e ergonomia"],
+    "tom": "proximo",
+    "textosDasAreas": {
+      "Dor nas costas e no pescoço": "Para quando a dor nas costas ou no pescoço começa a mandar no dia: no trabalho, no carro, a dormir.",
+      "Lesões desportivas": "Para voltar a treinar depois de uma lesão, com um plano para cada fase.",
+      "Recuperação depois de cirurgia": "Depois de uma cirurgia, para recuperar a força e a confiança nos movimentos de todos os dias.",
+      "Ombro, joelho e anca": "Para o ombro que não deixa levantar o braço, o joelho que custa nas escadas ou a anca que acorda de noite.",
+      "Postura e ergonomia": "Para quem passa o dia sentado, ao computador ou ao volante, e sente o corpo a reclamar."
+    },
     "comoTrabalho": [
       "Cada plano começa por uma avaliação: o que sente, o que já fez e o que quer voltar a fazer. A partir daí, combinamos os objetivos e a frequência das sessões.",
       "As sessões juntam técnicas manuais e exercício. Antes de cada técnica, explico o que vou fazer, e pode pedir para parar a qualquer momento."

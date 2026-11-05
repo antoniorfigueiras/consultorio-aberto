@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CAMPOS } from '@/lib/campos';
 
 // Os tipos que só servem para validar (o NIF e o domínio) não existem no HTML: no browser são texto, com o teclado certo.
@@ -10,9 +10,20 @@ const ATRIBUTOS_DO_TIPO = {
   dominio: { type: 'text', inputMode: 'url', autoCapitalize: 'none', spellCheck: false },
 };
 
-// Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã
-export default function Campo({ nome, valorInicial = '', erro }) {
+// Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã. versoes:
+// textos feitos (por exemplo, as frases de abertura da biblioteca, lib/textosDoSite.js), que "Outra versão" põe no
+// campo, um a um; o campo continua a escrever-se à mão.
+export default function Campo({ nome, valorInicial = '', erro, versoes = [] }) {
   const campo = CAMPOS[nome];
+  const elemento = useRef(null);
+  const [versao, setVersao] = useState(0);
+  const outraVersao = () => {
+    const atual = elemento.current?.value.trim() ?? '';
+    const seguinte = (versoes.indexOf(atual) + 1) % versoes.length;
+    elemento.current.value = versoes[seguinte];
+    elemento.current.dispatchEvent(new Event('input', { bubbles: true }));
+    setVersao(seguinte + 1);
+  };
   // Nas listas com descrição (o estilo e a letra), cada opção diz só o nome, que cabe no telemóvel, e a descrição da
   // escolhida aparece por baixo
   const [escolhida, setEscolhida] = useState(valorInicial || campo.opcoes?.[0].valor);
@@ -24,6 +35,7 @@ export default function Campo({ nome, valorInicial = '', erro }) {
   const descricao = [campo.ajuda && idAjuda, descricaoEscolhida && idDescricao, erro && idErro].filter(Boolean).join(' ') || undefined;
   const comum = {
     id,
+    ref: elemento,
     name: nome,
     defaultValue: valorInicial,
     'aria-invalid': erro ? true : undefined,
@@ -84,6 +96,16 @@ export default function Campo({ nome, valorInicial = '', erro }) {
         <textarea {...comum} rows={campo.paragrafos ? 8 : 4} />
       ) : (
         <input {...comum} {...(ATRIBUTOS_DO_TIPO[campo.tipo] ?? { type: campo.tipo ?? 'text' })} autoComplete={campo.autocomplete} />
+      )}
+      {versoes.length > 0 && (
+        <div className="campo__versoes">
+          <button type="button" className="botao botao--texto botao--pequeno" onClick={outraVersao}>
+            Outra versão<span className="escondido"> de {campo.rotulo.toLowerCase()}</span>
+          </button>
+          <span className="campo__versao" aria-live="polite">
+            {versao ? `Versão ${versao} de ${versoes.length}` : ''}
+          </span>
+        </div>
       )}
       {descricaoEscolhida && (
         <p className="campo__ajuda" id={idDescricao} aria-live="polite">

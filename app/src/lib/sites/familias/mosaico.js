@@ -5,7 +5,7 @@
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { carasDaEquipa, colunasComTexto, colunasPara, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -99,13 +99,17 @@ function renderizar(ctx) {
     );
   }
 
-  // ---------- As áreas: uma grelha de azulejos, com as colunas que a fecham ----------
+  // ---------- As áreas: uma grelha de azulejos, com as colunas que a fecham (com textos, até três) ----------
   if (ctx.areas.length) {
+    const comTexto = Object.keys(ctx.textosDasAreas).length > 0;
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="grelha-areas" style="--colunas:${colunasPara(ctx.areas.length)}">${ctx.areas.map(
-          (area, i) => html`<li class="azulejo azulejo--${((i + 1) % 3) + 1}"><span class="azulejo__canto" aria-hidden="true"></span><span class="azulejo__texto">${area}</span></li>`,
+        html`<div class="contentor">${titulo('ajuda', voz.ajuda)}<ul class="grelha-areas${comTexto ? ' grelha-areas--com-texto' : ''}" style="--colunas:${comTexto ? colunasComTexto(ctx.areas.length) : colunasPara(ctx.areas.length)}">${ctx.areas.map(
+          (area, i) =>
+            html`<li class="azulejo azulejo--${((i + 1) % 3) + 1}"><span class="azulejo__canto" aria-hidden="true"></span><span class="azulejo__texto">${area}</span>${
+              ctx.textosDasAreas[area] ? html`<span class="azulejo__descricao">${ctx.textosDasAreas[area]}</span>` : ''
+            }</li>`,
         )}</ul></div>`,
       ),
     );

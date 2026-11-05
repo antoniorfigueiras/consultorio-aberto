@@ -3,6 +3,17 @@
 // o script. A família desenha o cabeçalho e as secções (src/lib/sites/familias/).
 import { atributos, cru, escapar, html } from './html.js';
 
+// O tratamento das fotografias do espaço em duas cores (a variante "fotografias" da identidade): um filtro SVG que passa
+// cada fotografia a tons de cinzento e os pinta do texto escuro do site (as sombras) ao acento claro (as luzes), passando
+// pelo acento. Fica na página, escondido; base.css aplica-o às fotografias da secção do consultório. O retrato, as caras
+// da equipa e a fotografia da abertura ficam ao natural.
+const canalDe = (hex, i) => (parseInt(String(hex).slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3);
+function filtroDuasCores(cores) {
+  const paragens = [cores.texto, cores.acento, cores.acentoClaro];
+  const tabela = (i) => paragens.map((cor) => canalDe(cor, i)).join(' ');
+  return `<svg class="filtro-duas-cores" aria-hidden="true" focusable="false" width="0" height="0"><filter id="duas-cores" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="${tabela(0)}"/><feFuncG type="table" tableValues="${tabela(1)}"/><feFuncB type="table" tableValues="${tabela(2)}"/></feComponentTransfer></filter></svg>`;
+}
+
 export const CALENDARIO = cru(
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>',
 );
@@ -71,7 +82,7 @@ export function documento(ctx, familia, corpo, opcoes = {}) {
   const descricao = opcoes.descricao ?? ctx.descricao;
 
   return `<!doctype html>
-<html lang="pt-PT" data-familia="${familia.nome}" data-inicio="${escapar(opcoes.inicio ?? identidade.variantes.inicio)}">
+<html lang="pt-PT" data-familia="${familia.nome}" data-inicio="${escapar(opcoes.inicio ?? identidade.variantes.inicio)}"${identidade.variantes.fotografias === 'duas-cores' ? ' data-fotografias="duas-cores"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,6 +102,7 @@ ${familia.preload.map((ficheiro) => `<link rel="preload" href="${escapar(`${raiz
 </head>
 <body${opcoes.classe ? ` class="${opcoes.classe}"` : ''}>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+${identidade.variantes.fotografias === 'duas-cores' ? filtroDuasCores(identidade.cores) : ''}
 ${familia.cabecalho(ctx, opcoes)}
 <main id="conteudo">
 ${avisoHtml(ctx)}

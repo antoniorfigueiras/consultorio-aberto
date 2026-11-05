@@ -275,6 +275,9 @@ export function contextoDoSite(cliente, ligacoes) {
     linguas: { todas: linguas, outras: outrasLinguas, frases: frasesDasLinguas, texto: comMaiuscula(porExtenso(linguas.map(nomeDaLingua))) },
     selos,
     areas: dados.areas ?? [],
+    // O texto de cada área, se o tiver (da biblioteca, lib/textosDoSite.js, ou escrito no painel e na app). Com algum, as
+    // famílias mostram as áreas com o texto por baixo do nome.
+    textosDasAreas: Object.fromEntries((dados.areas ?? []).map((area) => [area, String(dados.textosDasAreas?.[area] ?? '').trim()]).filter(([, texto]) => texto)),
     paraQuem: dados.paraQuem ?? [],
     servicos,
     consultasOnde: dados.consultasOnde,

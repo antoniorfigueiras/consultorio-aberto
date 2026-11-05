@@ -34,6 +34,9 @@ export function normalizarIdentidade(bruta) {
   for (const [seccao, opcoes] of Object.entries(familia.variantes)) {
     variantes[seccao] = opcoes.includes(bruta.variantes?.[seccao]) ? bruta.variantes[seccao] : opcoes[0];
   }
+  // As fotografias do espaço em duas cores (uma opção de "O aspeto do site", em todas as famílias): só se guarda quando
+  // está escolhida, para as identidades de antes ficarem iguais
+  if (bruta.variantes?.fotografias === 'duas-cores') variantes.fotografias = 'duas-cores';
   return {
     versao: 1,
     familia: bruta.familia,

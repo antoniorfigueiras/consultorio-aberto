@@ -533,6 +533,36 @@ body {
   line-height: 1.25;
 }
 
+/* Com o texto de cada área: o nome e o texto por baixo, no fundo do azulejo; no telemóvel, um por linha */
+.grelha-areas--com-texto .azulejo {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 26px;
+}
+
+/* O nome afasta-se do canto (o quarto de círculo, 56 px), e o texto começa já por baixo dele */
+.grelha-areas--com-texto .azulejo__texto {
+  padding-right: 52px;
+}
+
+.azulejo__descricao {
+  position: relative;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .grelha-areas--com-texto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grelha-areas--com-texto .azulejo {
+    min-height: 0;
+  }
+}
+
 /* A equipa: cada pessoa num azulejo redondo */
 .grelha-equipa {
   display: grid;

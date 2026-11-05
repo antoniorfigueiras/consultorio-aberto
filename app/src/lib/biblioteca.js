@@ -12,9 +12,9 @@ export function ondeDaFrase({ cidade = '', presencial = true, online = false } =
   return online ? 'online' : '';
 }
 
-/** As frases de abertura de um tom, preenchidas (sem "onde", a frase acaba antes dele) */
-export function aberturas(biblioteca, { clinica = false, tom = 'sereno', ...onde } = {}) {
-  const texto = ondeDaFrase(onde);
+/** As frases de abertura de um tom, preenchidas (sem "onde", a frase acaba antes dele; ondeTexto: um "onde" já escrito) */
+export function aberturas(biblioteca, { clinica = false, tom = 'sereno', ondeTexto, ...onde } = {}) {
+  const texto = ondeTexto ?? ondeDaFrase(onde);
   return (biblioteca.aberturas[clinica ? 'clinica' : 'individual'][tom] ?? []).map((frase) =>
     frase.replace(/,? \{onde\}/, (marca) => (texto ? marca.replace('{onde}', texto) : '')),
   );

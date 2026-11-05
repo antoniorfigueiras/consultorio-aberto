@@ -8,6 +8,7 @@ import { normalizarPerguntas, semIds } from '@/lib/perguntas';
 import { republicarSePublicado } from '@/lib/publicar';
 import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/servicos';
 import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { normalizarTextosDasAreas } from '@/lib/textosDoSite';
 
 // Um campo nunca preenchido (undefined) e um campo vazio ('' ou []) contam como iguais
 const valorComparavel = (valor) => JSON.stringify(valor == null || (Array.isArray(valor) && !valor.length) ? '' : valor);
@@ -49,6 +50,13 @@ export async function PUT(pedido) {
     if (lidas.erro) erros.perguntas = lidas.erro;
     else perguntas = lidas.perguntas;
   }
+  // O texto de cada área (componentes/EditarTextosDasAreas.js, lib/textosDoSite.js): só os das áreas guardadas agora
+  let textosDasAreas = null;
+  if (corpo.textosDasAreas !== undefined) {
+    const lidos = normalizarTextosDasAreas(corpo.textosDasAreas, { areas: dados.areas ?? [], profissao: cliente.dados.profissao });
+    if (lidos.erro) erros.textosDasAreas = lidos.erro;
+    else textosDasAreas = lidos.textosDasAreas;
+  }
   // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem
   // isto, o "Guardar" deixava-o para trás
   let aspeto = null;
@@ -66,12 +74,13 @@ export async function PUT(pedido) {
   const semId = (lista) => lista.map(({ id, ...servico }) => servico);
   if (servicos && valorComparavel(semId(servicos)) !== valorComparavel(semId(servicosDe(cliente.dados)))) mudados.push('servicos');
   if (perguntas && valorComparavel(semIds(perguntas)) !== valorComparavel(semIds(cliente.dados.perguntas))) mudados.push('perguntas');
-  const comServicos = { ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}), ...(perguntas ? { perguntas } : {}) };
+  if (textosDasAreas && valorComparavel(textosDasAreas) !== valorComparavel(cliente.dados.textosDasAreas ?? {})) mudados.push('textosDasAreas');
+  const comServicos = { ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}), ...(perguntas ? { perguntas } : {}), ...(textosDasAreas ? { textosDasAreas } : {}) };
   const respostaDoAspeto = aspeto ? { aspeto: { identidade: aspeto.identidade, anteriores: aspeto.identidadesAnteriores } } : {};
-  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), perguntas: cliente.dados.perguntas ?? [], ...respostaDoAspeto });
+  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), perguntas: cliente.dados.perguntas ?? [], textosDasAreas: cliente.dados.textosDasAreas ?? {}, ...respostaDoAspeto });
 
   let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto, ...comServicos } });
-  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços', perguntas: 'as perguntas frequentes' };
+  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços', perguntas: 'as perguntas frequentes', textosDasAreas: 'os textos das áreas' };
   const nomeDoMudado = (nome) => NOMES_A_PARTE[nome] ?? CAMPOS[nome].rotulo;
   after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map(nomeDoMudado).join(', ')}.`));
 
@@ -80,5 +89,5 @@ export async function PUT(pedido) {
   } catch {
     return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
-  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), perguntas: atualizado.dados.perguntas ?? [], ...respostaDoAspeto });
+  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), perguntas: atualizado.dados.perguntas ?? [], textosDasAreas: atualizado.dados.textosDasAreas ?? {}, ...respostaDoAspeto });
 }

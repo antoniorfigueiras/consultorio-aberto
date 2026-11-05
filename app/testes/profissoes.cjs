@@ -60,8 +60,8 @@ executar(async () => {
     const previa = async (respostas) => (await obter('/api/pre-visualizar-pedido', { method: 'POST', ...json({ respostas }) })).text();
     let html = await previa({ profissao: 'nutricao', nome: 'Marta Nutri', cedula: '1092N', paraQuem: ['Adultos'], onde: 'online' });
     verificar(
-      'a pré-visualização de uma nutricionista: a frase, a cédula da Ordem dos Nutricionistas e as regras',
-      html.includes('Nutrição para adultos') && html.includes('1092N') && html.includes('Ordem dos Nutricionistas') && html.includes('Lei n.º 51/2010') && html.includes('ordemdosnutricionistas.pt'),
+      'a pré-visualização de uma nutricionista: a frase da biblioteca da nutrição (no tom sereno, sem gosto), a cédula da Ordem dos Nutricionistas e as regras',
+      JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'textos', 'nutricao.json'), 'utf8')).aberturas.individual.sereno.some((frase) => html.includes(frase.replace('{onde}', 'online'))) && html.includes('1092N') && html.includes('Ordem dos Nutricionistas') && html.includes('Lei n.º 51/2010') && html.includes('ordemdosnutricionistas.pt'),
     );
     verificar('e as perguntas frequentes da nutrição', html.includes('Preciso de ter uma doença para marcar?') && !html.includes('Como sei se preciso de um psicólogo?'));
     html = await previa({ profissao: 'terapia-da-fala', nome: 'Rui Fala', cedula: 'C-046349170', onde: 'online' });

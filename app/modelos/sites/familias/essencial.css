@@ -422,6 +422,25 @@ h3 {
   height: 18px;
 }
 
+/* Com o texto de cada área: o visto em cima, ao lado do nome, e o texto por baixo */
+.cartoes-areas--com-texto li {
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.cartoes-areas__corpo {
+  display: grid;
+  gap: 4px;
+  padding-top: 5px;
+}
+
+.cartoes-areas__texto {
+  color: var(--texto-suave);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 /* A equipa: cartões com a fotografia redonda ao lado */
 .cartoes-equipa {
   display: grid;

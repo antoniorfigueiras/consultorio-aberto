@@ -36,6 +36,15 @@
     "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
     "paraQuem": ["Crianças", "Adolescentes", "Adultos", "Famílias"],
     "areas": ["Atraso de linguagem", "Dificuldades na fala", "Gaguez", "Leitura e escrita", "Voz", "Perturbações da linguagem"],
+    "tom": "sobrio",
+    "textosDasAreas": {
+      "Atraso de linguagem": "Avaliação e intervenção no atraso do desenvolvimento da linguagem.",
+      "Dificuldades na fala": "Avaliação e intervenção nas perturbações dos sons da fala.",
+      "Gaguez": "Avaliação e intervenção nas perturbações da fluência.",
+      "Leitura e escrita": "Avaliação e intervenção nas perturbações da leitura e da escrita.",
+      "Voz": "Avaliação e intervenção nas perturbações da voz.",
+      "Perturbações da linguagem": "Avaliação e intervenção nas perturbações da linguagem."
+    },
     "comoTrabalho": [
       "O acompanhamento começa por uma avaliação, com testes adequados à idade e uma conversa com a família. A partir daí, combinamos os objetivos e a frequência das sessões.",
       "Nas sessões com crianças, o trabalho é feito através de jogos e atividades. No fim de cada sessão, a família recebe orientações para casa."

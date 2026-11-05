@@ -111,7 +111,10 @@ function renderizar(ctx) {
       seccao(
         'ajuda',
         html`<div class="contentor">${cabeca(numero(), 'ajuda', voz.ajuda)}<ol class="indice">${ctx.areas.map(
-          (area, i) => html`<li><span class="indice__nome">${area}</span><span class="indice__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></li>`,
+          (area, i) =>
+            html`<li><span class="indice__nome">${area}</span><span class="indice__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${
+              ctx.textosDasAreas[area] ? html`<span class="indice__texto">${ctx.textosDasAreas[area]}</span>` : ''
+            }</li>`,
         )}</ol></div>`,
       ),
     );

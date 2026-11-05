@@ -37,6 +37,15 @@
     "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
     "paraQuem": ["Adultos a partir dos 18 anos", "Estudantes do ensino superior", "Pessoas em fases de mudança"],
     "areas": ["Ansiedade", "Depressão", "Stress e burnout", "Luto", "Autoestima", "Relações"],
+    "tom": "sereno",
+    "textosDasAreas": {
+      "Ansiedade": "Compreender a ansiedade, reconhecer os pensamentos que a alimentam e aprender a responder-lhes de outra forma.",
+      "Depressão": "Um espaço para perceber o que mantém o desânimo e retomar, aos poucos, o que dá sentido aos dias.",
+      "Stress e burnout": "Identificar o que está a gerar desgaste e encontrar formas de recuperar o equilíbrio.",
+      "Luto": "Acompanhar o processo de luto ao ritmo de cada pessoa, sem pressa para seguir em frente.",
+      "Autoestima": "Olhar para a forma como se vê e construir uma relação mais justa consigo.",
+      "Relações": "Perceber os padrões que se repetem nas relações e experimentar outras formas de comunicar."
+    },
     "comoTrabalho": [
       "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
       "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."

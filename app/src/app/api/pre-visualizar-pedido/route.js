@@ -2,6 +2,7 @@ import { dadosDoAssistente } from '@/lib/assistente';
 import { clienteDeExemplo } from '@/lib/exemplo';
 import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
 import { paginasCliente, respostaHtml } from '@/lib/modelo';
+import { textosDaBiblioteca, tomDoSite } from '@/lib/textosDoSite';
 
 // Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada, por isso também
 // funciona antes de abrir, para experimentar (os pedidos, esses, só depois).
@@ -20,7 +21,14 @@ export async function POST(pedido) {
     return new Response('Pedido inválido', { status: 400 });
   }
 
-  const dados = dadosDoAssistente(corpo?.respostas ?? {}, { rascunho: true });
+  const respostas = corpo?.respostas ?? {};
+  const dados = dadosDoAssistente(respostas, { rascunho: true });
+  // Os textos da biblioteca, como no pedido (lib/textosDoSite.js), sem contar com os outros sites: sem cidade ainda,
+  // a frase diz "na tua cidade"
+  Object.assign(
+    dados,
+    textosDaBiblioteca(dados, { tom: tomDoSite({ profissao: dados.profissao, gosto: respostas.gosto }), semente: dados.identidade?.semente, semCidade: !String(respostas.cidade ?? '').trim() }),
+  );
   // A fotografia escolhida ainda só existe no browser: chega como endereço blob: e só serve para ver
   const blob = (valor) => /^blob:https?:\/\/[^\s"'<>]+$/.test(String(valor ?? ''));
   if (blob(corpo?.fotografiaPrevia)) dados.fotografia = corpo.fotografiaPrevia;

@@ -14,6 +14,7 @@ import { notificarAdmin } from '@/lib/notificacoes';
 import { conviteDePilotoLivre } from '@/lib/piloto';
 import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
 import { desviar } from '@/lib/sites/identidade/unicidade.js';
+import { textosDaBiblioteca, tomDoSite } from '@/lib/textosDoSite';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
@@ -90,6 +91,9 @@ export async function POST(pedido) {
   const identidade = normalizarIdentidade(dados.identidade);
   if (identidade) dados.identidade = desviar(identidade, dados.cidade ?? '', identidadesOcupadas());
   else delete dados.identidade;
+  // Os textos da biblioteca, no tom do gosto: a frase de abertura menos usada na cidade e o texto de cada área
+  // (lib/textosDoSite.js); ficam no site, e mudam-se no painel e na app
+  Object.assign(dados, textosDaBiblioteca(dados, { tom: tomDoSite({ profissao: dados.profissao, gosto: respostas.gosto }), semente: dados.identidade?.semente, outros: listarClientes().map((outro) => outro.dados) }));
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   if (piloto) dados.piloto = 'sim';
   // A prova de que aceitou os termos (a caixa do último passo, verificada acima): quando, e que versão (a data da última

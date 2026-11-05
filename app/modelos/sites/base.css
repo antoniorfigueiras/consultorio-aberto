@@ -110,6 +110,19 @@ a[href^='mailto:'] {
   left: 8px;
 }
 
+/* ---------- As fotografias do espaço em duas cores (uma opção do aspeto; lib/sites/pagina.js, filtroDuasCores) ---------- */
+/* O filtro fica na página sem ocupar espaço; aplica-se só às fotografias da secção do consultório */
+.filtro-duas-cores {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+[data-fotografias='duas-cores'] #caminho img {
+  filter: url(#duas-cores);
+}
+
 /* ---------- O logótipo no cabeçalho ---------- */
 /* Um logótipo branco desaparecia no cabeçalho, que é sempre claro (o fundo): fica numa placa da cor do texto. O tom
    mede-se ao guardar o logótipo (lib/aspeto.js, tomDoLogotipo); um escuro, ou com fundo próprio, fica como está. */
