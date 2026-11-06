@@ -122,6 +122,13 @@ button { cursor: pointer; }
 .periodo span { font-size: 14px; color: var(--grafite); }
 .tirar { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--grafite); font-size: 22px; line-height: 1; }
 .mais { margin-top: 8px; padding: 4px 0; border: 0; background: none; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.opcoes { display: grid; gap: 8px; }
+.opcao { display: grid; gap: 2px; padding: 12px 14px; border: 1.5px solid var(--borda); border-radius: 16px; background: var(--branco); text-align: left; }
+.opcao strong { font-size: 15px; }
+.opcao span { font-size: 13px; line-height: 1.4; color: var(--grafite); }
+.opcao[aria-checked='true'] { border-color: var(--tinta); background: #F3F7F2; box-shadow: inset 0 0 0 1px var(--tinta); }
+.campo--link { margin-top: 12px; }
+.campo--link input { min-height: 42px; padding: 6px 10px; border: 1.5px solid var(--borda); border-radius: 12px; background: var(--areia); font-weight: 500; }
 .resumo { margin: 14px 0 0; padding: 12px 14px; border-radius: 16px; background: var(--salva); font-size: 15px; }
 .resumo select { min-height: 34px; padding: 2px 6px; background: var(--branco); }
 
@@ -198,6 +205,9 @@ button { cursor: pointer; }
 .horas-site { display: flex; flex-wrap: wrap; gap: 8px; }
 .hora-site { display: grid; justify-items: center; min-width: 74px; padding: 8px 12px; border: 1.5px solid var(--acento); border-radius: 16px; background: #fff; color: var(--acento); font-weight: 600; line-height: 1.2; }
 .hora-site small { font-size: 11px; font-weight: 500; color: #6B5F55; }
+.sem-horas { margin-top: 18px; }
+.sem-horas p { margin: 0 0 8px; font-size: 15px; }
+.botao-site.botao-site--contorno { border: 1.5px solid var(--acento); background: #fff; color: var(--acento); }
 .vazio { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--acento-claro); font-size: 15px; }
 
 .folha { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; background: rgba(30, 24, 20, 0.4); }
@@ -284,6 +294,7 @@ button { cursor: pointer; }
     <section class="cartao">
       <h2>Fica igual</h2>
       <ul>
+        <li>A agenda é opcional. Por omissão, o site leva ao WhatsApp (com as perguntas) ou ao telefone, sem nada para gerir.</li>
         <li>O aviso no site (férias): os dias do aviso saem das horas livres.</li>
         <li>As vagas: com «Sem vagas», as horas não aparecem no site.</li>
         <li>O pedido em 3 toques e o WhatsApp de cada profissional ou da clínica.</li>
@@ -327,7 +338,7 @@ const SITES = {
 };
 
 const periodo = (de, ate, onde) => ({ de, ate, onde });
-const profissional = (dados) => ({ duracao: 50, intervalo: 10, estados: {}, fechados: [], google: false, ...dados });
+const profissional = (dados) => ({ marcacao: 'horas', link: '', duracao: 50, intervalo: 10, estados: {}, fechados: [], google: false, ...dados });
 
 function estadoInicial() {
   return {
@@ -527,6 +538,30 @@ function cartaoHoras(p) {
   </section>`;
 }
 
+// Como se marca consulta: cada profissional escolhe. Por omissão, no produto, é «Pelo contacto», sem nada para gerir.
+const FORMAS = {
+  contacto: { nome: 'Pelo contacto', texto: 'O botão «Marcar consulta» abre o WhatsApp, com as perguntas já feitas, ou liga. Não há nada para gerir.' },
+  horas: { nome: 'Com horas livres no site', texto: 'Preenches o horário uma vez, e o site mostra as horas livres sozinho.' },
+  link: { nome: 'Na minha agenda online', texto: 'Já usas a Doctoralia, o Calendly ou outra? O botão leva lá.' },
+};
+
+function cartaoMarcacao(p) {
+  const opcoes = Object.entries(FORMAS).map(([valor, forma]) => `
+    <button type="button" class="opcao" role="radio" aria-checked="${p.marcacao === valor}" data-acao="marcacao" data-valor="${valor}">
+      <strong>${forma.nome}</strong><span>${forma.texto}</span>
+    </button>`).join('');
+  const link = p.marcacao === 'link'
+    ? `<label class="campo campo--link">O link da agenda online<input type="url" inputmode="url" placeholder="https://www.doctoralia.pt/…" value="${p.link}" data-acao="link"></label>`
+    : '';
+  return `<section class="cartao-app" id="cartao-marcacao">
+    <h2>${clinica() ? `Como se marca com ${p.artigo} ${p.nome}?` : 'Como te marcam consulta?'}</h2>
+    <p class="ajuda">${clinica() ? 'Cada profissional tem a sua forma.' : 'Escolhe a que te dá menos trabalho.'}</p>
+    <div class="opcoes" role="radiogroup" aria-label="Como se marca consulta">${opcoes}</div>
+    ${link}
+    <p class="pequeno">Por omissão, é «Pelo contacto». Muda-se quando se quiser.</p>
+  </section>`;
+}
+
 function desenharApp() {
   const p = equipa()[estado.ativo];
   const perfis = clinica()
@@ -536,9 +571,8 @@ function desenharApp() {
     <div class="app-conteudo">
       <h1 class="app-titulo">${clinica() ? 'A agenda da clínica' : 'A tua agenda'}</h1>
       ${perfis}
-      ${cartaoGoogle(p)}
-      ${cartaoHorario(p)}
-      ${cartaoHoras(p)}
+      ${cartaoMarcacao(p)}
+      ${p.marcacao === 'horas' ? `${cartaoGoogle(p)}${cartaoHorario(p)}${cartaoHoras(p)}` : ''}
     </div>`;
 }
 
@@ -626,10 +660,35 @@ function desenharAviso() {
 }
 
 // ---------- 3. O site ----------
-function horasDoSite() {
+// Os profissionais que o site mostra agora: numa clínica, todos ou o escolhido em «Com quem?»
+function emVista() {
   const s = estado.site;
-  const quem = clinica() && s.comQuem !== 'todos' ? [equipa()[Number(s.comQuem)]] : equipa();
-  return quem.flatMap((p) => horasDe(p)).filter((h) => h.estado === 'livre').sort((a, b) => a.chave.localeCompare(b.chave));
+  return clinica() && s.comQuem !== 'todos' ? [equipa()[Number(s.comQuem)]] : equipa();
+}
+
+// Só os que escolheram «Com horas livres no site» mostram horas
+function horasDoSite() {
+  return emVista()
+    .filter((p) => p.marcacao === 'horas')
+    .flatMap((p) => horasDe(p))
+    .filter((h) => h.estado === 'livre')
+    .sort((a, b) => a.chave.localeCompare(b.chave));
+}
+
+const ALTURAS = { manha: 'Dá-me mais jeito de manhã.', tarde: 'Dá-me mais jeito à tarde.', fim: 'Dá-me mais jeito ao fim do dia.', tanto: 'Qualquer hora me dá jeito.' };
+
+function mensagemDeContacto(p, primeira, paraQuem, altura) {
+  return `Olá, gostava de marcar uma consulta${comQuem(p)}. ${primeira ? 'É a primeira consulta' : 'Já sou paciente'}, ${paraQuem}. ${ALTURAS[altura]}`;
+}
+
+// Quem não mostra horas: «Marcar consulta» (as perguntas e o WhatsApp, como hoje) e «Ligar», ou «Marcar online»
+function botoesSemHoras(p) {
+  const i = equipa().indexOf(p);
+  if (p.marcacao === 'link') return `<button type="button" class="botao-site" data-acao="agenda-online" data-p="${i}">Marcar online</button>`;
+  return `<div class="pilha">
+    <button type="button" class="botao-site" data-acao="contacto" data-p="${i}">Marcar consulta</button>
+    <button type="button" class="botao-site botao-site--contorno" data-acao="ligar" data-p="${i}">Ligar</button>
+  </div>`;
 }
 
 function desenharSite() {
@@ -637,13 +696,15 @@ function desenharSite() {
   const s = estado.site;
   const barra = `<div class="site__barra"><span class="monograma">${site.iniciais}</span><span class="site__nome">${site.nome}</span></div>`;
 
-  if (s.vista === 'enviado' && estado.pedido) {
-    const h = estado.pedido;
+  if (s.vista === 'enviado' && s.enviado) {
+    const { p, texto, comHora } = s.enviado;
     return `<div class="whatsapp">
-      <div class="whatsapp__barra"><span class="monograma">${clinica() ? site.iniciais : h.p.iniciais}</span><strong>${clinica() ? site.nome : h.p.nome}</strong></div>
+      <div class="whatsapp__barra"><span class="monograma">${clinica() ? site.iniciais : p.iniciais}</span><strong>${clinica() ? site.nome : p.nome}</strong></div>
       <div class="whatsapp__conversa">
-        <div class="balao">${mensagemDoPaciente(h, h.primeira, h.paraQuem)}<small>agora</small></div>
-        <p class="explicacao">No telemóvel do paciente, o WhatsApp abre com esta mensagem já escrita, e ele só carrega em enviar. A hora sai logo do site, e o profissional recebe a pergunta «Ficou marcado?» (3).</p>
+        <div class="balao">${texto}<small>agora</small></div>
+        <p class="explicacao">${comHora
+          ? 'No telemóvel do paciente, o WhatsApp abre com esta mensagem já escrita, e ele só carrega em enviar. A hora sai logo do site, e o profissional recebe a pergunta «Ficou marcado?» (3).'
+          : 'Como hoje: o WhatsApp abre com a mensagem já escrita, e o profissional responde por lá. Não há horas no site nem nada para gerir.'}</p>
         <button type="button" class="botao-site" data-acao="voltar-site" style="margin-top: 14px">Voltar ao site</button>
       </div>
     </div>`;
@@ -666,6 +727,9 @@ function desenharSite() {
     </div>`;
   }
 
+  const vistos = emVista();
+  const comHoras = vistos.some((p) => p.marcacao === 'horas');
+  const semHoras = vistos.filter((p) => p.marcacao !== 'horas');
   const horas = horasDoSite();
   const escolhaDeQuem = clinica()
     ? `<div class="com-quem" role="group" aria-label="Com quem">
@@ -681,37 +745,58 @@ function desenharSite() {
         return `<button type="button" class="hora-site" data-acao="escolher" data-chave="${h.chave}" data-p="${equipa().indexOf(h.p)}">${h.hora}${nota ? `<small>${nota}</small>` : ''}</button>`;
       }).join('')}</div>
     </div>`).join('');
+  const contactos = !semHoras.length
+    ? ''
+    : vistos.length > 1
+      ? semHoras.map((p) => `<div class="sem-horas"><p><strong>${p.nome}</strong> · ${p.titulo}</p>${botoesSemHoras(p)}</div>`).join('')
+      : `<div class="sem-horas">${botoesSemHoras(semHoras[0])}</div>`;
+  const titulo = comHoras ? 'Horas livres' : 'Marcar consulta';
+  const intro = comHoras
+    ? 'Toque numa hora para a pedir. A mensagem vai pronta pelo WhatsApp.'
+    : semHoras[0].marcacao === 'link'
+      ? 'Escolha a hora na agenda online.'
+      : 'Escolha com uns toques, e o WhatsApp abre com a mensagem pronta a enviar.';
 
   let folha = '';
   if (s.vista === 'pedido' && s.escolha) {
-    const h = s.escolha;
-    const cabeca = `<div class="folha__topo"><div><p class="folha__quando">${diaLongo(h.dia)}, às ${h.hora}${comQuem(h.p)} · ${ONDE[h.onde]}</p></div><button type="button" class="tirar" aria-label="Fechar" data-acao="fechar-folha">×</button></div>`;
+    const e = s.escolha;
+    const total = e.semHora ? 4 : 3;
+    const quando = e.semHora ? `Marcar consulta${comQuem(e.p)}` : `${diaLongo(e.dia)}, às ${e.hora}${comQuem(e.p)} · ${ONDE[e.onde]}`;
+    const cabeca = `<div class="folha__topo"><div><p class="folha__quando">${quando}</p></div><button type="button" class="tirar" aria-label="Fechar" data-acao="fechar-folha">×</button></div>`;
+    const previa = () => `<p class="passos">${total} de ${total}</p><h3>A mensagem vai assim</h3>
+      <p class="previa">${e.semHora ? mensagemDeContacto(e.p, s.primeira, s.paraQuem, s.altura) : mensagemDoPaciente(e, s.primeira, s.paraQuem)}</p>
+      <button type="button" class="botao-whatsapp" data-acao="enviar">Enviar pelo WhatsApp</button>`;
     let corpo;
     if (s.passo === 0) {
-      corpo = `<p class="passos">1 de 3</p><h3>É a primeira consulta?</h3><div class="escolhas">
+      corpo = `<p class="passos">1 de ${total}</p><h3>É a primeira consulta?</h3><div class="escolhas">
         <button type="button" class="escolha" data-acao="primeira" data-valor="sim">Sim, é a primeira</button>
         <button type="button" class="escolha" data-acao="primeira" data-valor="nao">Não, já sou paciente</button></div>`;
     } else if (s.passo === 1) {
-      corpo = `<p class="passos">2 de 3</p><h3>Para quem é?</h3><div class="escolhas">
+      corpo = `<p class="passos">2 de ${total}</p><h3>Para quem é?</h3><div class="escolhas">
         <button type="button" class="escolha" data-acao="para-quem" data-valor="para mim">Para mim</button>
-        <button type="button" class="escolha" data-acao="para-quem" data-valor="para o meu filho ou filha">Para o meu filho ou filha</button>
-        <button type="button" class="escolha" data-acao="para-quem" data-valor="para outra pessoa">Para outra pessoa</button></div>`;
+        <button type="button" class="escolha" data-acao="para-quem" data-valor="para uma criança">Para uma criança</button>
+        <button type="button" class="escolha" data-acao="para-quem" data-valor="para o casal">Para o casal</button></div>`;
+    } else if (s.passo === 2 && e.semHora) {
+      corpo = `<p class="passos">3 de ${total}</p><h3>Quando lhe dá mais jeito?</h3><div class="escolhas">
+        <button type="button" class="escolha" data-acao="altura" data-valor="manha">De manhã</button>
+        <button type="button" class="escolha" data-acao="altura" data-valor="tarde">À tarde</button>
+        <button type="button" class="escolha" data-acao="altura" data-valor="fim">Ao fim do dia</button>
+        <button type="button" class="escolha" data-acao="altura" data-valor="tanto">Tanto faz</button></div>`;
     } else {
-      corpo = `<p class="passos">3 de 3</p><h3>A mensagem vai assim</h3>
-        <p class="previa">${mensagemDoPaciente(h, s.primeira, s.paraQuem)}</p>
-        <button type="button" class="botao-whatsapp" data-acao="enviar">Enviar pelo WhatsApp</button>`;
+      corpo = previa();
     }
-    folha = `<div class="folha"><div class="folha__caixa" role="dialog" aria-label="Pedir esta hora">${cabeca}${corpo}</div></div>`;
+    folha = `<div class="folha"><div class="folha__caixa" role="dialog" aria-label="Marcar consulta">${cabeca}${corpo}</div></div>`;
   }
 
   return {
     rolar: `${barra}
       <div class="site__topo"><h1>${site.nome}</h1><p>${site.subtitulo}</p></div>
       <div class="site__seccao">
-        <h2>Horas livres</h2>
-        <p>Toca numa hora para a pedir. A mensagem vai pronta pelo WhatsApp.</p>
+        <h2>${titulo}</h2>
+        <p>${intro}</p>
         ${escolhaDeQuem}
-        ${dias || '<p class="vazio">Sem horas livres nas próximas semanas. Envie uma mensagem, e encontramos uma.</p>'}
+        ${comHoras ? dias || '<p class="vazio">Sem horas livres nas próximas semanas. Envie uma mensagem, e encontramos uma.</p>' : ''}
+        ${contactos}
       </div>`,
     por_cima: folha,
   };
@@ -754,6 +839,7 @@ function profissionalAtivo() { return equipa()[estado.ativo]; }
 
 const acoesDaApp = {
   perfil: (el) => { estado.ativo = Number(el.dataset.i); },
+  marcacao: (el) => { profissionalAtivo().marcacao = el.dataset.valor; },
   dia: (el) => {
     const p = profissionalAtivo();
     const ds = el.dataset.ds;
@@ -811,18 +897,31 @@ const acoesDoSite = {
   escolher: (el) => {
     const p = equipa()[Number(el.dataset.p)];
     const h = horasDe(p).find((x) => x.chave === el.dataset.chave);
-    estado.site = { ...estado.site, vista: 'pedido', escolha: h, passo: 0, primeira: null, paraQuem: null };
+    estado.site = { ...estado.site, vista: 'pedido', escolha: h, passo: 0, primeira: null, paraQuem: null, altura: null };
+  },
+  contacto: (el) => {
+    estado.site = { ...estado.site, vista: 'pedido', escolha: { p: equipa()[Number(el.dataset.p)], semHora: true }, passo: 0, primeira: null, paraQuem: null, altura: null };
+  },
+  ligar: () => { avisar('No telemóvel, ligava para o consultório.'); },
+  'agenda-online': (el) => {
+    const p = equipa()[Number(el.dataset.p)];
+    avisar(`Abria a agenda online ${p.artigo === 'a' ? 'da' : 'do'} ${p.nome}${p.link ? ` (${p.link})` : ', por exemplo na Doctoralia'}.`);
   },
   primeira: (el) => { estado.site.primeira = el.dataset.valor === 'sim'; estado.site.passo = 1; },
   'para-quem': (el) => { estado.site.paraQuem = el.dataset.valor; estado.site.passo = 2; },
+  altura: (el) => { estado.site.altura = el.dataset.valor; estado.site.passo = 3; },
   enviar: () => {
     const s = estado.site;
-    const h = s.escolha;
-    h.p.estados[h.chave] = 'pedida';
-    estado.pedido = { ...h, primeira: s.primeira, paraQuem: s.paraQuem };
-    estado.ativo = equipa().indexOf(h.p);
+    const e = s.escolha;
+    if (e.semHora) {
+      estado.site = { ...s, vista: 'enviado', enviado: { p: e.p, texto: mensagemDeContacto(e.p, s.primeira, s.paraQuem, s.altura), comHora: false } };
+      return;
+    }
+    e.p.estados[e.chave] = 'pedida';
+    estado.pedido = { ...e, primeira: s.primeira, paraQuem: s.paraQuem };
+    estado.ativo = equipa().indexOf(e.p);
     estado.aviso = 'notificacao';
-    estado.site = { ...s, vista: 'enviado' };
+    estado.site = { ...s, vista: 'enviado', enviado: { p: e.p, texto: mensagemDoPaciente(e, s.primeira, s.paraQuem), comHora: true } };
   },
   'fechar-folha': () => { estado.site.vista = 'horas'; },
   'voltar-site': () => { estado.site.vista = 'horas'; },
@@ -848,6 +947,7 @@ document.getElementById('ecra-app').addEventListener('change', (evento) => {
   else if (acao === 'intervalo') p.intervalo = Number(el.value);
   else if (acao === 'semanas') estado.semanas = Number(el.value);
   else if (acao === 'onde') p.horario[ds][Number(i)].onde = el.value;
+  else if (acao === 'link') p.link = el.value.trim();
   else if (acao === 'de' || acao === 'ate') {
     const per = p.horario[ds][Number(i)];
     const novo = { ...per, [acao]: el.value };

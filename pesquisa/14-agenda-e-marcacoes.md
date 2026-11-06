@@ -222,6 +222,24 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
    - o Google Calendar.
 2. **A verificação da Google:** fazes tu o pedido, com a conta do projeto, quando a página estiver no ar (26 de fevereiro). Eu preparo os textos e o guião do vídeo (secção 10).
 3. **A marcação completa** fica como extra pago, com os sinais da secção 6. Até lá, os sites continuam sem guardar dados de pacientes.
+4. **A agenda é opcional** (6/11/2026). Cada profissional escolhe na app, e numa clínica cada profissional tem a sua forma. Há três formas de marcar:
+   - **«Pelo contacto»,** por omissão: o botão «Marcar consulta» abre o WhatsApp com as perguntas, ou liga, como hoje, sem nada para gerir;
+   - **«Com horas livres no site»:** a agenda nova;
+   - **«Na minha agenda online»:** o link para a Doctoralia, o Calendly ou outra, que já existe.
+
+   O `/comecar` não pergunta nada sobre a agenda, para continuar em 3 minutos. Quem não a usa não recebe notificações nem lembretes dela. Está no protótipo (capturas 02, 16 e 17).
+
+**As vagas, por decidir.** Hoje são quase obrigatórias:
+- o `/comecar` pergunta-as;
+- o site mostra sempre o selo, e sem resposta fica «Aceito novos pacientes»;
+- a app pede, de 30 em 30 dias, para confirmar se continuam certas, também no resumo da semana.
+
+A proposta é uma quarta escolha, «Não mostrar», a juntar a «Aceito novos pacientes», «Poucas vagas» e «Sem vagas». Com ela:
+- o site fica sem selo;
+- não há lembretes;
+- não entra nas listas de «colegas com vagas».
+
+Por omissão, continua «Aceito novos pacientes».
 
 ## 10. A verificação da Google, explicada
 
