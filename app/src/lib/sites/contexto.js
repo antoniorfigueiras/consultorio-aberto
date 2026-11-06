@@ -153,6 +153,7 @@ export function contextoDoSite(cliente, ligacoes) {
           const com = clinica ? (nomesDaEquipa[horario.quem] ?? '') : '';
           return {
             quando: `${horario.dia}T${horario.hora}`,
+            quem: horario.quem ?? 'eu',
             dia: comMaiuscula(diaPorExtenso(horario.dia)),
             hora: horario.hora,
             onde: com ? `${com} · ${ONDE[horario.onde]}` : ONDE[horario.onde],

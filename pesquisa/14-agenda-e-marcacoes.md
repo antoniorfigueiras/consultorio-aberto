@@ -238,11 +238,13 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
 - a publicação diária dos sites com agenda;
 - as pedidas que voltam ao site depois de 24 horas (`lib/agenda.js`, `componentes/AgendaMeu.js`, teste `agenda`).
 
-**Falta:**
-- marcar a hora como pedida quando o paciente toca nela no site;
-- a notificação «Ficou marcado?»;
-- a mensagem de confirmação com «Guardar no calendário»;
-- o Google Calendar, a partir de janeiro.
+**Feito depois, no mesmo dia:**
+- a hora tocada no site fica pedida e sai do site durante 24 horas (`lib/pedidas.js`);
+- a notificação «Ficou marcado?», com os botões «Sim, tirar do site» e «Ainda não»;
+- a mensagem de confirmação, enviada pelo WhatsApp sem precisarmos do número do paciente;
+- a página «A sua consulta» (`marcado.html`), que guarda a consulta no calendário do paciente, com um lembrete na véspera, e monta-se no telemóvel dele.
+
+**Falta:** o Google Calendar, a partir de janeiro (secção 10).
 
 **As vagas: «Não mostrar» feito a 6/11/2026** (teste `vagas`). Antes eram quase obrigatórias:
 - o `/comecar` pergunta-as;

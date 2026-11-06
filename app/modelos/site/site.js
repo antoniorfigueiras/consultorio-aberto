@@ -83,8 +83,11 @@
   }
 
   enviar(config.texto ? { tipo: 'texto', texto: config.texto, de } : { tipo: 'visita', de });
+  // Numa hora livre, vai também a hora e de quem é: sai do site enquanto o profissional responde (lib/pedidas.js)
   document.addEventListener('click', (evento) => {
     const ligacao = evento.target.closest('[data-contacto]');
-    if (ligacao) enviar({ tipo: ligacao.dataset.contacto });
+    if (!ligacao) return;
+    const hora = ligacao.dataset.contacto === 'horario' ? ligacao.closest('[data-quando]') : null;
+    enviar(hora ? { tipo: 'horario', quando: hora.dataset.quando, quem: hora.dataset.quem } : { tipo: ligacao.dataset.contacto });
   });
 })();

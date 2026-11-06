@@ -117,7 +117,7 @@ export default async function Meu({ searchParams }) {
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       // A agenda (lib/agenda.js): como se marca consulta, o link da agenda online e o horário de cada pessoa
-      agenda={{ forma: formaDeMarcar(dados), link: dados.marcacaoOnline ?? '', agenda: dados.agenda ?? null, pessoas: pessoasDaAgenda(dados), duracao: minutosDaDuracao(dados.duracao) }}
+      agenda={{ forma: formaDeMarcar(dados), link: dados.marcacaoOnline ?? '', agenda: dados.agenda ?? null, pessoas: pessoasDaAgenda(dados), duracao: minutosDaDuracao(dados.duracao), morada: dados.morada ?? '' }}
       // Sem morada, só online; sem consultas online, só no consultório
       opcoesOnde={[(dados.morada || !online) && 'consultorio', online && 'online'].filter(Boolean)}
       aviso={dados.aviso ?? null}

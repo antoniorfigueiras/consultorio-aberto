@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DURACOES, INTERVALOS, MAXIMO_PERIODOS, ONDE_DA_AGENDA, SEMANAS, agendaVazia, consultasPorSemana, horasDoProfissional } from '@/lib/agenda';
 import { pedirMeu } from './pedirMeu';
 
@@ -34,10 +34,11 @@ const artigoDoDia = (ds) => (ds === 0 || ds === 6 ? 'ao' : 'à');
 /**
  * A agenda na app (lib/agenda.js, pesquisa/14): como se marca consulta, o horário da semana de cada pessoa e as
  * próximas horas, com «Ocupada» e «Fechar este dia». Sem dados de pacientes.
- * inicial: { forma, link, agenda, pessoas: [{ id, nome }], duracao (minutos, do site) }.
- * opcoesOnde: 'consultorio' e/ou 'online'. semVagas: com «Sem vagas», o site não mostra horas.
+ * inicial: { forma, link, agenda, pessoas: [{ id, nome }], duracao (minutos, do site), morada }.
+ * opcoesOnde: 'consultorio' e/ou 'online'. semVagas: com «Sem vagas», o site não mostra horas. linkSite: o endereço do
+ * site publicado, para a ligação «Guardar no calendário» da confirmação (sem ele, a confirmação vai sem ligação).
  */
-export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publicado }) {
+export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publicado, linkSite = '' }) {
   const { pessoas } = inicial;
   const [forma, setForma] = useState(inicial.forma);
   const [link, setLink] = useState(inicial.link);
@@ -111,9 +112,81 @@ export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publ
     setMensagem(null);
   }
 
+  // ---------- As horas pedidas no site: «Ficou marcado?» e a confirmação para o paciente ----------
+  // Todas as pessoas: numa clínica, quem usa a app responde por toda a equipa
+  const pedidas =
+    forma === 'horas'
+      ? pessoas.flatMap((pessoa) => {
+          const prof = agenda.profissionais[pessoa.id];
+          return prof ? horasDoProfissional(prof, { semanas: agenda.semanas }).filter((h) => h.estado === 'pedida').map((h) => ({ ...h, quem: pessoa.id, nome: pessoa.nome })) : [];
+        })
+      : [];
+  const [respondidas, setRespondidas] = useState([]);
+  const [confirmacao, setConfirmacao] = useState(null);
+
+  function mensagemDeConfirmacao(h) {
+    const prof = agenda.profissionais[h.quem];
+    const com = clinica ? `, com ${h.nome}` : '';
+    const onde = h.onde === 'online' ? 'online (o link segue no dia)' : `no consultório${inicial.morada ? ` (${inicial.morada})` : ''}`;
+    const dia = diaCurto(h.dia);
+    const texto = `Olá! Fica marcada a consulta de ${dia.charAt(0).toLowerCase()}${dia.slice(1)}, às ${h.hora}${com}, ${onde}.`;
+    if (!linkSite) return texto;
+    // A página «A sua consulta» do site (lib/sites/marcado.js): a consulta vai depois do #, e não chega ao servidor
+    // Sem domínio próprio, o endereço do site vem sem o início (/ana-agenda/): completa-se com o da app, que é o mesmo
+    const raiz = new URL(linkSite.replace(/\/?$/, '/'), window.location.origin).href;
+    const pagina = `${raiz}marcado.html#d=${h.chave}&m=${prof?.duracao ?? 50}&o=${h.onde}${clinica ? `&c=${encodeURIComponent(h.nome)}` : ''}`;
+    return `${texto}\n\nPara a guardar no seu calendário, com um lembrete na véspera: ${pagina}`;
+  }
+
+  async function marcarPedida(h) {
+    const prof = agenda.profissionais[h.quem];
+    const pedidasDaPessoa = { ...prof.pedidas };
+    delete pedidasDaPessoa[h.chave];
+    const ok = await guardar(
+      { agenda: { ...agenda, profissionais: { ...agenda.profissionais, [h.quem]: { ...prof, ocupadas: [...new Set([...prof.ocupadas, h.chave])], pedidas: pedidasDaPessoa } } } },
+      `${diaCurto(h.dia)}, às ${h.hora}: marcado, saiu do site.`,
+    );
+    if (ok) setConfirmacao({ texto: mensagemDeConfirmacao(h) });
+  }
+
+  function aindaNao(h) {
+    setRespondidas((lista) => [...lista, `${h.quem}~${h.chave}`]);
+    setMensagem({ tipo: 'ok', texto: `${diaCurto(h.dia)}, às ${h.hora}: fica fora do site até 24 horas depois do pedido. Se não a marcares, volta sozinha.` });
+  }
+
+  async function copiarConfirmacao() {
+    try {
+      await navigator.clipboard.writeText(confirmacao.texto);
+      setMensagem({ tipo: 'ok', texto: 'Copiada. Cola-a na conversa do paciente.' });
+    } catch {
+      setMensagem({ tipo: 'erro', texto: 'Não foi possível copiar. Seleciona o texto e copia à mão.' });
+    }
+  }
+
+  // A notificação abre a app com ?pedida=<quem>~<hora> (e, com «Sim, tirar do site», &resposta=sim): responde aqui
+  useEffect(() => {
+    const parametros = new URLSearchParams(window.location.search);
+    const [quem, chave] = (parametros.get('pedida') ?? '').split('~');
+    if (!quem || !chave) return;
+    const pessoa = pessoas.find((p) => p.id === quem);
+    const prof = inicial.agenda?.profissionais?.[quem];
+    const h = prof && horasDoProfissional(prof, { semanas: inicial.agenda.semanas }).find((candidata) => candidata.chave === chave);
+    if (parametros.get('resposta') === 'sim' && h && pessoa) {
+      const comNome = { ...h, quem, nome: pessoa.nome };
+      if (h.estado === 'pedida') marcarPedida(comNome);
+      else if (h.estado === 'ocupada') setConfirmacao({ texto: mensagemDeConfirmacao(comNome) });
+    }
+    // Sai do endereço, para um recarregar não responder outra vez
+    window.history.replaceState(null, '', `${window.location.pathname}#t-agenda`);
+    // Só uma vez, ao abrir
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ---------- As próximas horas ----------
   const mudarGuardado = (mudanca, textoOk) => guardar({ agenda: { ...agenda, profissionais: { ...agenda.profissionais, [ativo]: { ...guardado, ...mudanca } } } }, textoOk);
   function tocarHora(h) {
+    // Uma hora pedida no site: é o «Sim, ficou marcado», com a confirmação para o paciente
+    if (h.estado === 'pedida') return marcarPedida({ ...h, quem: ativo, nome: nomeAtivo });
     const livre = h.estado === 'ocupada';
     const ocupadas = livre ? guardado.ocupadas.filter((c) => c !== h.chave) : [...guardado.ocupadas, h.chave];
     const pedidas = { ...guardado.pedidas };
@@ -165,6 +238,49 @@ export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publ
           </button>
         </form>
       )}
+
+      {confirmacao && (
+        <div className="agenda-confirmacao">
+          <p className="agenda-confirmacao__titulo">Marcado. Saiu do site.</p>
+          <p className="campo__ajuda">Queres enviar a confirmação ao paciente? Podes mudar o texto.</p>
+          <div className="campo">
+            <label htmlFor="agenda-confirmacao">A mensagem</label>
+            <textarea id="agenda-confirmacao" rows={7} value={confirmacao.texto} onChange={(evento) => setConfirmacao({ texto: evento.target.value })} />
+          </div>
+          <div className="agenda-acoes">
+            <a className="botao botao--tinta" href={`https://wa.me/?text=${encodeURIComponent(confirmacao.texto)}`} target="_blank" rel="noopener noreferrer">
+              Enviar pelo WhatsApp
+            </a>
+            <button type="button" className="botao botao--contorno" onClick={copiarConfirmacao}>
+              Copiar
+            </button>
+          </div>
+          <p className="campo__ajuda">«Enviar pelo WhatsApp» abre o WhatsApp, e escolhes a conversa do paciente: não precisamos do número dele.</p>
+          <button type="button" className="agenda-texto" onClick={() => setConfirmacao(null)}>
+            Fechar
+          </button>
+        </div>
+      )}
+
+      {pedidas
+        .filter((h) => !respondidas.includes(`${h.quem}~${h.chave}`))
+        .map((h) => (
+          <div key={`${h.quem}~${h.chave}`} className="agenda-pedida" role="group" aria-label={`Hora pedida: ${diaCurto(h.dia)}, às ${h.hora}`}>
+            <p className="agenda-pedida__titulo">Pediram uma hora no site</p>
+            <p>
+              {diaCurto(h.dia)}, às {h.hora}
+              {clinica ? `, com ${h.nome}` : ''}. A mensagem chega pelo WhatsApp. Ficou marcado?
+            </p>
+            <div className="agenda-acoes">
+              <button type="button" className="botao botao--tinta" disabled={ocupado} onClick={() => marcarPedida(h)}>
+                Sim, tirar do site
+              </button>
+              <button type="button" className="botao botao--contorno" disabled={ocupado} onClick={() => aindaNao(h)}>
+                Ainda não
+              </button>
+            </div>
+          </div>
+        ))}
 
       {forma === 'horas' && (
         <>

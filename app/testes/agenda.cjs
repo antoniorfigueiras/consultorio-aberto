@@ -1,15 +1,17 @@
 // A agenda sem dados de pacientes (lib/agenda.js, componentes/AgendaMeu.js, pesquisa/14-agenda-e-marcacoes.md): a forma
 // de marcar (pelo contacto, com horas livres no site, ou numa agenda online), o horário da semana que dá as horas
 // sozinho, as ocupadas, os dias fechados, o aviso (férias) e «Sem vagas» a tirá-las do site, e numa clínica um horário
-// por pessoa, com o nome em cada hora.
+// por pessoa, com o nome em cada hora. A hora tocada no site fica pedida (sai do site 24 horas) e o profissional recebe
+// «Ficou marcado?»; a página «A sua consulta» (marcado.html) vai em cada site.
 const fs = require('node:fs');
 const path = require('node:path');
-const { abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
+const { BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, servicoDeNotificacoes, texto, verificar } = require('./ajudas.cjs');
 
 const diaDaSemana = (dia) => new Date(`${dia}T12:00:00Z`).getUTCDay();
 
 executar(async () => {
-  const app = await arrancarApp();
+  const push = await servicoDeNotificacoes();
+  const app = await arrancarApp({ env: { URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '3600' } });
   let base;
   try {
     await fazerPedido({ nome: 'Ana Agenda', cidade: 'Braga', onde: 'ambos', morada: 'Rua do Souto, 20, Braga' });
@@ -55,7 +57,7 @@ executar(async () => {
     let s = site(ana);
     verificar('o horário da semana dá as horas sozinho: 14h, 15h e 16h (a das 17h já não cabe)', r.status === 200 && ['14:00', '15:00', '16:00'].every((h) => s.includes(`data-quando="${dia}T${h}"`)) && !s.includes(`data-quando="${dia}T17:00"`));
     verificar('e o botão deixa de levar à agenda online', !s.includes('Marcar online'));
-    verificar('cada hora leva ao WhatsApp, com a hora escrita', /data-quando="[^"]+T14:00"><a [^>]*href="https:\/\/wa\.me\/[^"]*14%3A00/.test(s));
+    verificar('cada hora leva ao WhatsApp, com a hora escrita, e diz de quem é', /data-quando="[^"]+T14:00" data-quem="eu"><a [^>]*href="https:\/\/wa\.me\/[^"]*14%3A00/.test(s));
     const proximaSemana = diaLisboa(9);
     verificar('e repete na semana seguinte (o site mostra 2 semanas)', s.includes(`data-quando="${proximaSemana}T14:00"`));
 
@@ -87,6 +89,31 @@ executar(async () => {
     verificar('a app mostra o horário e as próximas horas, com «Fechar este dia»', html.includes('O horário da semana') && html.includes('As próximas horas') && html.includes('Fechar este dia') && html.includes('Cabem <strong>3 consultas</strong> por semana'));
     verificar('o diretório mostra o próximo horário livre', (await texto('/psicologos')).includes('Próximo horário livre'));
 
+    // ---------- A hora pedida no site ----------
+    await meu({ agenda: agenda() });
+    verificar('o profissional ativa as notificações', (await obter('/api/meu/notificacoes', { method: 'POST', ...json(push.subscricao('/ana'), sessao) })).status === 200);
+    // Cada toque vem de outro sítio (outro paciente): o mesmo sítio só conta um toque por minuto
+    const tocar = (quando, ip, quem = 'eu') =>
+      obter('/api/estatisticas', { method: 'POST', headers: { 'x-forwarded-for': ip, 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: ana.slug, tipo: 'horario', quando, quem }) });
+    const pedidas = () => base.cliente('Ana Agenda').dados.agenda.profissionais.eu.pedidas;
+    await tocar(`${dia}T14:00`, '10.0.0.1');
+    verificar('tocar numa hora no site deixa-a pedida', Boolean(pedidas()[`${dia}T14:00`]));
+    verificar('e ela sai do site, para mais ninguém a pedir', !site(ana).includes(`data-quando="${dia}T14:00"`) && site(ana).includes(`data-quando="${dia}T15:00"`));
+    const aviso = push.recebidas('/ana').at(-1);
+    verificar('o profissional recebe «Ficou marcado?», com «Sim, tirar do site»', Boolean(aviso?.texto.includes('Ficou marcado?') && aviso.acoes?.[0]?.acao === 'sim' && aviso.acoes[0].url.includes('resposta=sim') && aviso.acoes[1]?.acao === 'nao' && !aviso.acoes[1].url));
+    await tocar(`${dia}T14:00`, '10.0.0.2');
+    await tocar(`${dia}T13:00`, '10.0.0.3');
+    await tocar(`${dia}T15:00`, '10.0.0.4', 'outra');
+    verificar('uma hora já pedida, fora do horário ou de quem não existe não conta', Object.keys(pedidas()).length === 1 && push.recebidas('/ana').length === 1);
+    html = await texto('/meu', sessao);
+    verificar('a app mostra a hora pedida, com «Sim, tirar do site» e «Ainda não»', html.includes('Pediram uma hora no site') && html.includes('Sim, tirar do site') && html.includes('Ainda não'));
+    r = await meu({ agenda: agenda({ ocupadas: [`${dia}T14:00`] }) });
+    verificar('com «Sim», fica ocupada e deixa de estar pedida', r.status === 200 && r.corpo.agenda.profissionais.eu.ocupadas.includes(`${dia}T14:00`) && !r.corpo.agenda.profissionais.eu.pedidas[`${dia}T14:00`]);
+    r = await meu({ agenda: agenda({ pedidas: { [`${dia}T16:00`]: new Date(Date.now() - 25 * 3_600_000).toISOString() } }) });
+    verificar('uma pedida com mais de 24 horas volta ao site', site(ana).includes(`data-quando="${dia}T16:00"`));
+    const marcado = fs.readFileSync(path.join(app.publicar, ana.slug, 'marcado.html'), 'utf8');
+    verificar('o site tem a página «A sua consulta», fora das pesquisas, com o calendário', marcado.includes('A sua consulta') && marcado.includes('noindex') && marcado.includes('BEGIN:VCALENDAR') && marcado.includes('Rua do Souto'));
+
     // ---------- Pelo contacto outra vez ----------
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.horariosLivres', json(?)) WHERE id = ?").run(JSON.stringify([{ dia, hora: '10:00', onde: 'online' }]), ana.id);
     r = await meu({ formaDeMarcar: 'contacto' });
@@ -105,5 +132,6 @@ executar(async () => {
   } finally {
     base?.fechar();
     await app.parar();
+    await push.fechar();
   }
 });

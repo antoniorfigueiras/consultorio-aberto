@@ -2974,6 +2974,38 @@ a {
   text-decoration: line-through;
 }
 
+/* Uma hora pedida no site, à espera de «Ficou marcado?», e a confirmação para o paciente */
+.agenda-pedida,
+.agenda-confirmacao {
+  margin-top: 16px;
+  padding: 16px;
+  border: 2px solid var(--luz);
+  border-radius: 18px;
+  background: #FDF0E2;
+}
+
+.agenda-confirmacao {
+  border-color: var(--tinta);
+  background: #F3F7F2;
+}
+
+.agenda-pedida p {
+  margin: 0 0 4px;
+}
+
+.agenda-pedida__titulo,
+.agenda-confirmacao__titulo {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.agenda-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
 /* Campos lado a lado enquanto couberem, cada um com a largura de que precisa: a data com «dd/mm/aaaa» e o calendário,
    a hora mais estreita, a lista com a opção mais comprida. O que não cabe passa para a linha de baixo e estica. No
    telemóvel, o botão sozinho na linha fica da largura toda; no computador, fica do tamanho do texto. */

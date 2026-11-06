@@ -38,14 +38,18 @@ self.addEventListener('push', (evento) => {
       body: dados.texto || '',
       icon: '/icon-192.png',
       tag: dados.tag,
-      data: { url: dados.url || INICIO },
+      actions: (dados.acoes || []).map((acao) => ({ action: acao.acao, title: acao.titulo })),
+      data: { url: dados.url || INICIO, acoes: dados.acoes || [] },
     }),
   );
 });
 
 self.addEventListener('notificationclick', (evento) => {
   evento.notification.close();
-  const url = new URL(evento.notification.data?.url || INICIO, self.location.origin).href;
+  // Um botão da notificação: abre o endereço dele, ou, sem endereço («Ainda não»), só fecha
+  const acao = evento.action ? (evento.notification.data?.acoes || []).find((candidata) => candidata.acao === evento.action) : null;
+  if (acao && !acao.url) return;
+  const url = new URL(acao?.url || evento.notification.data?.url || INICIO, self.location.origin).href;
   evento.waitUntil(
     self.clients.matchAll({ type: 'window' }).then((janelas) =>
       janelas[0]

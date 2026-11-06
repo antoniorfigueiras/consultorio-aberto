@@ -40,9 +40,10 @@ export const avisarAlteracao = (cliente, oQueMudou) =>
  * Nunca lança erros: uma notificação perdida não pode estragar um pedido.
  * apagar: para esquecer os aparelhos que já não as querem receber.
  */
-async function enviar(subscricoes, { titulo, texto, url, tag }, apagar) {
+async function enviar(subscricoes, { titulo, texto, url, tag, acoes }, apagar) {
   if (!configurado()) return 0;
-  const corpo = JSON.stringify({ titulo, texto, url, tag });
+  // acoes: os botões da notificação (onde o telemóvel os mostra), { acao, titulo, url }; sem url, o botão só a fecha
+  const corpo = JSON.stringify({ titulo, texto, url, tag, ...(acoes ? { acoes } : {}) });
   const resultados = await Promise.allSettled(
     subscricoes.map((subscricao) => webpush.sendNotification(subscricao, corpo, { TTL: 24 * 60 * 60, timeout: 5000 })),
   );

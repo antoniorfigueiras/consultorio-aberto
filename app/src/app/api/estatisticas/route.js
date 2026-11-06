@@ -1,5 +1,6 @@
 import { registarEvento, registarVisitaPrincipal } from '@/lib/estatisticas';
 import { excedeLimite, ipDoPedido } from '@/lib/limites';
+import { pedirHoraDoSite } from '@/lib/pedidas';
 
 // Robôs, pré-visualizações de links e browsers sem janela: não são visitas
 const ROBO = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|whatsapp|lighthouse/i;
@@ -24,6 +25,11 @@ export async function POST(pedido) {
     registarVisitaPrincipal({ ip: ipDoPedido(pedido), pagina: String(corpo.principal), de: corpo.de });
     return vazio;
   }
-  registarEvento({ ip: ipDoPedido(pedido), site: corpo.site, tipo: corpo.tipo, texto: corpo.texto, de: corpo.de });
+  const contou = registarEvento({ ip: ipDoPedido(pedido), site: corpo.site, tipo: corpo.tipo, texto: corpo.texto, de: corpo.de });
+  // Uma hora livre da agenda: fica pedida (sai do site 24 horas) e o profissional recebe «Ficou marcado?». Para ninguém
+  // esvaziar a agenda de outro, só conta uma vez por pessoa (o registarEvento) e até 4 por hora do mesmo endereço.
+  if (contou && corpo.tipo === 'horario' && corpo.quando && !excedeLimite('pedidas', pedido, 4, 60 * 60)) {
+    await pedirHoraDoSite({ site: corpo.site, quem: corpo.quem, quando: corpo.quando });
+  }
   return vazio;
 }

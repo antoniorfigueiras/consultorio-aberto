@@ -88,7 +88,7 @@ function renderizar(ctx) {
         html`<div class="contentor">${cabeca(numero(), 'horarios', 'Horários livres')}
       <p class="seccao__intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
       <ol class="agenda">${ctx.horarios.map(
-        (horario) => html`<li data-quando="${horario.quando}"><a class="agenda__linha" href="${horario.link}" data-contacto="horario"><span class="agenda__dia">${horario.dia}</span><span class="agenda__hora">${horario.hora}</span><span class="agenda__onde">${horario.onde}</span>${SETA}</a></li>`,
+        (horario) => html`<li data-quando="${horario.quando}" data-quem="${horario.quem}"><a class="agenda__linha" href="${horario.link}" data-contacto="horario"><span class="agenda__dia">${horario.dia}</span><span class="agenda__hora">${horario.hora}</span><span class="agenda__onde">${horario.onde}</span>${SETA}</a></li>`,
       )}</ol></div>`,
         { extra: { 'data-com-horarios': true } },
       ),

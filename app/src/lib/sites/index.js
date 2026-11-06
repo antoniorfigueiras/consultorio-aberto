@@ -8,6 +8,7 @@ import { imagemHtml } from './familias/comuns.js';
 import { html, cru } from './html.js';
 import { normalizarIdentidade } from './identidade/index.js';
 import { botao, documento } from './pagina.js';
+import { paginaDaConsulta } from './marcado.js';
 import { avisoDePrivacidade } from './privacidade.js';
 
 /** Se a identidade guardada deste cliente serve (senão, lib/modelo.js dá-lhe a da migração) */
@@ -22,7 +23,7 @@ export function ficheirosDoDesenho(dados) {
   return { familia: familia.nome, letras: familia.letras, licencas: familia.licencas };
 }
 
-/** A página inicial e o aviso de privacidade */
+/** A página inicial, o aviso de privacidade e «A sua consulta» (marcado.html, para a confirmação da agenda) */
 export function paginasClienteNovo(cliente, ligacoes) {
   const ctx = contextoDoSite(cliente, ligacoes);
   const familia = familiaDe(ctx.identidade.familia);
@@ -35,6 +36,16 @@ export function paginasClienteNovo(cliente, ligacoes) {
       interior: true,
       classe: 'pagina-interior',
     }),
+    // Só se faz quando se pede (ao publicar): as pré-visualizações não precisam dela
+    get marcado() {
+      return documento(ctx, familia, paginaDaConsulta(ctx), {
+        titulo: `A sua consulta · ${ctx.nome}`,
+        descricao: `A consulta marcada com ${ctx.nome}, para guardar no calendário.`,
+        partilhaHtml: '<meta name="robots" content="noindex">',
+        interior: true,
+        classe: 'pagina-interior',
+      });
+    },
   };
 }
 

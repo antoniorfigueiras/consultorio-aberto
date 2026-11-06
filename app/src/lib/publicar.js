@@ -36,7 +36,7 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
 
   // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
   const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true, imagemDePartilha };
-  const { index, privacidade } = paginasCliente(cliente, {
+  const { index, privacidade, marcado } = paginasCliente(cliente, {
     ...comuns,
     raizPartilhado: '',
     raizModelo: '',
@@ -50,6 +50,8 @@ async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatistica
 
   await writeFile(path.join(destino, 'index.html'), index);
   await writeFile(path.join(destino, 'privacidade.html'), privacidade);
+  // «A sua consulta», sempre: as ligações já enviadas aos pacientes continuam a abrir, mesmo que a agenda se desligue
+  await writeFile(path.join(destino, 'marcado.html'), marcado);
   await writeFile(path.join(destino, 'contacto.vcf'), await contactoDoCliente(cliente, urlSite));
   // O CSS comum, o da família e só as letras que ela usa (com as licenças)
   const { familia, letras, licencas } = ficheirosDoDesenho(clienteComIdentidade(cliente).dados);

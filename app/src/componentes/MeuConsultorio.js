@@ -211,7 +211,7 @@ export default function MeuConsultorio({
           )}
         </section>
 
-        <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} />
+        <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} linkSite={linkSite ?? ''} />
 
         <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
 

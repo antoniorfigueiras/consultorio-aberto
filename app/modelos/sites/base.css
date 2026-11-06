@@ -615,6 +615,21 @@ a[href^='mailto:'] {
   padding-block: 56px 72px;
 }
 
+/* «A sua consulta» (marcado.html, lib/sites/marcado.js) */
+.consulta__quando {
+  margin: 18px 0 4px;
+  font-family: var(--letra-titulos, inherit);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.consulta__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
 .legal h1,
 .artigo-pagina h1 {
   margin-bottom: 12px;
