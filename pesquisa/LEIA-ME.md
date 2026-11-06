@@ -27,7 +27,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | Piloto e atividade | Antes de abrir, 5 psicólogos fazem o site grátis, escolhidos pelo Instagram ("Comenta PILOTO", post 14) e pela lista, em troca da opinião, até 30 dias depois do lançamento; para ficar, passam a fundadores. A atividade abre-se no lançamento, antes do primeiro pedido pago, porque a lei a pede antes de começar a trabalhar (decidido a 3/11/2026; `marketing/plano.md`, "O piloto") |
 | Cancelamento | O cliente leva o que é dele: o domínio (já está no nome dele), os textos, as fotografias e os dados. O desenho e o código do site ficam nossos (3/11/2026) |
 | Alterações | O cliente muda o site sozinho na app. O nome, o título, a cédula, o registo na ERS e o NIF passam por nós. 2 alterações por ano feitas por nós, para quem preferir |
-| Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal |
+| Dados de pacientes | Os sites não guardam dados de pacientes. A agenda online saiu da página principal. Reavaliado a 6/11/2026 (`14-agenda-e-marcacoes.md`): a agenda sem dados para o lançamento e a marcação completa como extra pago, com sinais; por decidir |
 | Produto seguinte | PsicoMétrica, na versão tranquila |
 
 ## O que está em cada ficheiro
@@ -47,6 +47,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `11-quatro-profissoes.md` | Abrir a quatro profissões: as tarefas (T1 a T11), o estado de cada uma, as datas e as decisões seguidas |
 | `12-dominio-tratado-por-nos.md` | O domínio tratado por nós: a verificação de que está livre (WHOIS do .pt, RDAP do .com), o registo na OVHcloud em nome do cliente, os 30 € por ano, a pesquisa e onde está o código |
 | `13-atividade-conta-e-pagamentos.md` | Antes do lançamento: o número do projeto, a conta à ordem, o MB Way e os limites, abrir atividade (o código, o IVA, o IRS, a Segurança Social) e o que muda no ordenado, com uma lista do que fazer e quando |
+| `14-agenda-e-marcacoes.md` | A agenda e as marcações: guardar ou não os dados dos pacientes. Os caminhos, o que cada um exige (RGPD, segurança, o teu património), o mercado (Doctoralia, 24agenda, Google), a agenda sem dados para o lançamento e os sinais para a marcação completa |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca. Em `marca/mascote/`, o Ó (a mascote) e o chat de apoio, para depois do lançamento |
 
 O código da aplicação fica na pasta `../app`.
