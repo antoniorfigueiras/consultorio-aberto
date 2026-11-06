@@ -263,6 +263,53 @@ A partir daí, as horas ocupadas saem do site sozinhas. Pode desligar quando qui
   - enviar o pedido de verificação.
 - [ ] **Depois:** responder aos emails da Google, se pedirem alguma coisa.
 
+## 11. Vale a pena para o negócio? (avaliado a 6/11/2026)
+
+A pergunta: a agenda nova atrai pessoas, faz o negócio valer mais, e deixa subir os preços? As contas usam o plano dos
+15.000 € da pesquisa 07: 73 clientes em 2027 (22 no lançamento, 45 de maio a dezembro e 6 clínicas).
+
+**Atrai pessoas? Algumas, mas não é o que as traz.**
+
+- **O que traz clientes** continua a ser não ter site (ou ter um parado), o preço, os 3 dias e as regras da profissão. A agenda é a razão para nos escolherem a nós e não um construtor de sites, uma agência ou ficar como estão: é a diferença que se mostra em 10 segundos («84 toques por semana passam a 0»).
+- **Onde pesa mais:**
+  - nas clínicas, onde a receção perde mais tempo e há várias agendas;
+  - na nutrição e na fisioterapia, onde se marca mais vezes.
+- **Onde pesa menos:** na psicologia, onde o primeiro contacto conta e muitos só abrem vagas de vez em quando.
+- **Não tira clientes à Doctoralia:** quem lá está paga sobretudo para ser encontrado. Mas a quem não quer pagar 32 a 62 € por mês, damos as horas livres no site sem mensalidade.
+- **Sem prova ainda:**
+  - um exemplo: se subir a compra no lançamento de 12% para 14% da lista, são mais 3 a 4 clientes, uns 500 €;
+  - a prova vem do piloto e da pergunta da lista.
+
+**O negócio vale mais? Sim, sobretudo porque os clientes ficam.**
+
+- **O dinheiro a sério está nas renovações** (pesquisa 07). Se os 73 clientes renovassem todos, eram cerca de 8.900 € por ano:
+  - 6 fundadores a 79 €;
+  - 16 a 99 €;
+  - 45 a 119 €;
+  - 6 clínicas a 249 €.
+- **Cada 10 pontos de renovação valem uns 900 € por ano,** e somam-se de ano para ano.
+- **Um site que não se abre é posto em causa quando chega a anuidade:** «para que pago isto?». Uma agenda que se usa todas as semanas passa a ser uma ferramenta de trabalho, e é a melhor defesa da renovação. Hoje a app abre-se quando mudam as vagas; com a agenda, abre-se a cada marcação.
+- **Prepara o extra pago:** a marcação completa, de 60 a 90 € por ano (secção 6). Se 30% dos 73 a quiserem, a 75 €, são uns 1.650 € por ano, sem mexer no preço do site.
+
+**Subir os preços? Em 2027, não. Mais tarde, com provas.**
+
+- **Os preços estão prometidos:** o de lançamento (149 € e 99 €) e o normal (199 € e 119 €) estão nas peças do Instagram e na lista. Mudá-los antes de abrir estraga a confiança.
+- **Sem clientes, opiniões nem renovações medidas,** subir é um palpite. A meta de 2027 precisa de clientes (73), não de preço, e é o limite da isenção de IVA.
+- **A melhor subida é o extra:** a quem quer mais, sem afastar quem entra.
+- **Quando rever:** em janeiro de 2028, com a renovação e o uso da agenda medidos.
+  - Por exemplo, 229 € e 139 € por ano para os clientes novos, e os antigos mantêm o preço.
+  - Mesmo assim, fica muito abaixo da Doctoralia (384 a 744 € por ano) e de uma agência.
+  - Nas clínicas, a agenda por profissional dá valor ao profissional a mais, e os 30 € por ano podem ser revistos primeiro.
+
+**O que medir, para decidir com números:**
+- quantos clientes preenchem o horário na primeira semana;
+- quantas vezes por semana abrem a app;
+- quantos ligam o Google;
+- os toques em «Quero marcação online»;
+- quantos renovam ao fim de 12 meses.
+
+**A conclusão:** vale a pena fazer a agenda, mais para os clientes ficarem e para a venda se fazer com facilidade do que para trazer pessoas novas sozinha. Os preços ficam em 2027; a receita por cliente cresce com o extra e, a partir de 2028, com preços revistos com provas.
+
 ## Fontes
 
 - [Doctoralia Portugal: preços dos planos](https://pro.doctoralia.com/pt/preco)
