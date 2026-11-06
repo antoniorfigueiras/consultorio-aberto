@@ -12,6 +12,8 @@
     "test:tempo": "node --no-warnings testes/tempo.cjs"
   },
   "dependencies": {
+    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/server": "^14.0.3",
     "next": "^16.4.3",
     "nodemailer": "^10.2.1",
     "qrcode": "^1.5.4",

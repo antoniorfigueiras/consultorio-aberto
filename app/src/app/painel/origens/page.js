@@ -1,14 +1,14 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import LigacoesDeCampanha from '@/componentes/LigacoesDeCampanha';
-import MenuPainel from '@/componentes/MenuPainel';
-import { urlPublico } from '@/lib/caminhos';
-import { PAGINAS_PRINCIPAIS } from '@/lib/campanhas';
-import { resumoDasOrigens } from '@/lib/origens';
-import { eAdmin } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import LigacoesDeCampanha from '@/componentes/painel/LigacoesDeCampanha';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import { urlPublico } from '@/lib/base/caminhos';
+import { PAGINAS_PRINCIPAIS } from '@/lib/numeros/campanhas';
+import { resumoDasOrigens } from '@/lib/numeros/origens';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 export const metadata = { title: 'De onde vêm os pedidos · Consultório Aberto', robots: { index: false } };
 
@@ -20,7 +20,7 @@ const PERIODOS = [
 
 const numero = (valor) => new Intl.NumberFormat('pt-PT').format(valor);
 
-// De onde vêm os profissionais: as visitas às páginas do Consultório Aberto e os pedidos, por origem (lib/origens.js)
+// De onde vêm os profissionais: as visitas às páginas do Consultório Aberto e os pedidos, por origem (lib/numeros/origens.js)
 export default async function Origens({ searchParams }) {
   if (!(await eAdmin())) redirect('/painel/entrar');
   const { dias } = await searchParams;

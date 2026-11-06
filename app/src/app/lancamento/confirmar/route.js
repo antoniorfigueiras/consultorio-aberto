@@ -1,12 +1,12 @@
-import { confirmarInscricao } from '@/lib/bd';
-import { mensagemDaFila } from '@/lib/lancamento';
-import { excedeLimite } from '@/lib/limites';
-import { paginaPrincipal, respostaHtml } from '@/lib/modelo';
-import { origemDoPedido } from '@/lib/vistas';
+import { confirmarInscricao } from '@/lib/base/bd';
+import { mensagemDaFila } from '@/lib/publico/lancamento';
+import { excedeLimite } from '@/lib/base/limites';
+import { paginaPrincipal, respostaHtml } from '@/lib/sites/modelo';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 export const dynamic = 'force-dynamic';
 
-// O link do email de confirmação (/lancamento/confirmar?t=...). Abrir outra vez mostra o lugar na fila (lib/lancamento.js).
+// O link do email de confirmação (/lancamento/confirmar?t=...). Abrir outra vez mostra o lugar na fila (lib/publico/lancamento.js).
 export async function GET(pedido) {
   const token = new URL(pedido.url).searchParams.get('t') ?? '';
   // Os tokens não se adivinham, mas assim nem vale a pena tentar

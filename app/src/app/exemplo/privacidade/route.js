@@ -1,6 +1,6 @@
-import { clienteDeExemplo, comFaixaDeExemplo } from '@/lib/exemplo';
-import { paginasCliente, respostaHtml } from '@/lib/modelo';
-import { ligacoesServidor, naoEncontrado } from '@/lib/vistas';
+import { clienteDeExemplo, comFaixaDeExemplo } from '@/lib/sites/exemplo';
+import { paginasCliente, respostaHtml } from '@/lib/sites/modelo';
+import { ligacoesServidor, naoEncontrado } from '@/lib/base/vistas';
 
 export const dynamic = 'force-dynamic';
 

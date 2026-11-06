@@ -1,5 +1,5 @@
-import { publicarTodos } from '@/lib/publicar';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { publicarTodos } from '@/lib/sites/publicar';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Volta a gerar todos os sites publicados (botão no painel)
 export async function POST() {

@@ -1,9 +1,9 @@
-import { atualizarCliente } from '@/lib/bd';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { colegaParaAApp, indicadosDe, procurarColegas, validarIndicados } from '@/lib/rede';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { atualizarCliente } from '@/lib/base/bd';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { colegaParaAApp, indicadosDe, procurarColegas, validarIndicados } from '@/lib/publico/rede';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
-// Na app, os colegas que o cliente indica quando está sem vagas (lib/rede.js): GET ?q=<nome> procura colegas da rede, da
+// Na app, os colegas que o cliente indica quando está sem vagas (lib/publico/rede.js): GET ?q=<nome> procura colegas da rede, da
 // mesma profissão; PUT { colegasIndicados: [ids] } guarda a escolha. A página da rede é calculada a cada visita, por
 // isso não há nada a publicar.
 export async function GET(pedido) {

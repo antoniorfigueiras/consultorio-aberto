@@ -24,7 +24,7 @@ executar(async () => {
     const sessaoDoPainel = entradaDoPainel.sessao;
 
     // ---------- O ecrã de entrada ----------
-    verificar('o ecrã de entrada oferece o link por email', (await texto('/meu/')).includes('Não tens o link?'));
+    verificar('o ecrã de entrada oferece o código por email', (await texto('/meu/')).includes('Entrar com um código por email'));
 
     // ---------- Pedir ----------
     let r = await pedirLink('nao-existe@exemplo.test', '198.51.100.1');
@@ -37,7 +37,7 @@ executar(async () => {
     await esperar(1000);
     verificar('e só esse: nem para quem não é cliente, nem para o exemplo', correio.recebidos.length === 1, correio.recebidos.map((mensagem) => mensagem.para).join(' | '));
     const link = linkDoEmail(correio.recebidos[0]);
-    verificar('com o link e a explicação', Boolean(link) && correio.recebidos[0].texto.includes('Olá, Ana!') && correio.recebidos[0].texto.includes('O link funciona durante 30 minutos'));
+    verificar('com o código, o link e a explicação', Boolean(link) && correio.recebidos[0].texto.includes('Olá, Ana!') && correio.recebidos[0].texto.includes('O código e o link funcionam durante 30 minutos'));
 
     // ---------- Entrar ----------
     const abrir = async () => (await obter(caminho(link))).headers.get('location') ?? '';

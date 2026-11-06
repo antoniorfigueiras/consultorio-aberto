@@ -1,23 +1,23 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import ConvitesDoPiloto from '@/componentes/ConvitesDoPiloto';
-import EnvioLancamento from '@/componentes/EnvioLancamento';
-import MenuPainel from '@/componentes/MenuPainel';
-import { contarPorAvisar, convitesPiloto, envioLancamento, listaDeLancamento, obterCliente, pedidosDoPiloto, respostasDaLista } from '@/lib/bd';
-import { nomeDaOrigem } from '@/lib/campanhas';
-import { emailConfigurado } from '@/lib/email';
-import { diaPorExtenso } from '@/lib/disponibilidade';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import ConvitesDoPiloto from '@/componentes/painel/ConvitesDoPiloto';
+import EnvioLancamento from '@/componentes/painel/EnvioLancamento';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import { contarPorAvisar, convitesPiloto, envioLancamento, listaDeLancamento, obterCliente, pedidosDoPiloto, respostasDaLista } from '@/lib/base/bd';
+import { nomeDaOrigem } from '@/lib/numeros/campanhas';
+import { emailConfigurado } from '@/lib/base/email';
+import { diaPorExtenso } from '@/lib/agenda/disponibilidade';
 import {
   LEMBRETES, colegasConvidados, filaDoLancamento, fimDoPrecoDeLancamento, lembreteSugerido, mensagemSugerida, porLembrar, preLancamento, profissoesDaLista,
   resumoDasRespostas,
-} from '@/lib/lancamento';
-import { configPrincipal } from '@/lib/modelo';
-import { dataCompleta } from '@/lib/pagamentos';
-import { MAXIMO_NOTA_PILOTO, ateQuandoEGratis, ligacaoDoPiloto, mensagemDoPiloto } from '@/lib/piloto';
-import { eAdmin } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+} from '@/lib/publico/lancamento';
+import { configPrincipal } from '@/lib/sites/modelo';
+import { dataCompleta } from '@/lib/pagamentos/pagamentos';
+import { MAXIMO_NOTA_PILOTO, ateQuandoEGratis, ligacaoDoPiloto, mensagemDoPiloto } from '@/lib/publico/piloto';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 export const metadata = { title: 'Lista de lançamento · Consultório Aberto', robots: { index: false } };
 
@@ -25,7 +25,7 @@ const contar = (numero, um, varios) => `${numero} ${numero === 1 ? um : varios}`
 const estado = (inscrito) => (inscrito.avisadoEm ? 'Avisado' : inscrito.confirmadoEm ? 'Confirmado' : 'Por confirmar');
 
 // Quem quer ser avisado no lançamento, por profissão e por origem, o lugar de cada um na fila e os colegas que trouxe,
-// e o email do dia do lançamento (lib/lancamento.js)
+// e o email do dia do lançamento (lib/publico/lancamento.js)
 export default async function Lancamento() {
   if (!(await eAdmin())) redirect('/painel/entrar');
   const lista = listaDeLancamento();
@@ -56,7 +56,7 @@ export default async function Lancamento() {
     : preLancamento()
       ? 'A página principal e o /comecar ainda estão em pré-lançamento. No dia do lançamento, muda "preLancamento" para false em modelos/principal/config.json e volta aqui para enviar.'
       : '';
-  // Os convites do piloto (lib/piloto.js), com a ligação e a mensagem prontas a copiar, e quem pediu para entrar
+  // Os convites do piloto (lib/publico/piloto.js), com a ligação e a mensagem prontas a copiar, e quem pediu para entrar
   const doPiloto = convitesPiloto().map((convite) => {
     const ligacao = ligacaoDoPiloto(convite.codigo, origem);
     const cliente = convite.clienteId ? obterCliente(convite.clienteId) : null;

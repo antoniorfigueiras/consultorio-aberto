@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import { after } from 'next/server';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
-import { MAXIMO_TEXTOS, normalizarTexto, slugDoTitulo } from '@/lib/textos';
-import { guardarTextos } from '@/lib/textosDoCliente';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
+import { MAXIMO_TEXTOS, normalizarTexto, slugDoTitulo } from '@/lib/textos/textos';
+import { guardarTextos } from '@/lib/textos/textosDoCliente';
 
 // O cliente escreve um texto novo na app. Fica logo no site, se estiver publicado, e tu recebes um aviso para o leres.
 export async function POST(pedido) {

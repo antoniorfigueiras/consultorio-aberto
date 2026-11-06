@@ -1,6 +1,6 @@
-import { apagarSubscricaoCliente, guardarSubscricaoCliente } from '@/lib/bd';
-import { subscricaoValida } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { apagarSubscricaoCliente, guardarSubscricaoCliente } from '@/lib/base/bd';
+import { subscricaoValida } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente ativa as notificações da app "O meu consultório" neste aparelho (o resumo da semana e os lembretes)
 export async function POST(pedido) {

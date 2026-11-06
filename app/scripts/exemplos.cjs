@@ -17,7 +17,7 @@ const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };
 
 // O ponto de foco e as medidas das fotografias dos exemplos ("<nome>.json" ao lado de cada uma), como as dos clientes
-// (lib/fotografias.js, infoDe, com as mesmas contas): os cortes do site centram-se na cara, e não no meio
+// (lib/imagens/fotografias.js, infoDe, com as mesmas contas): os cortes do site centram-se na cara, e não no meio
 async function focoDasFotografias() {
   for (const nome of EXEMPLOS) {
     const exemplo = JSON.parse(fs.readFileSync(path.join(a.APP, 'modelos', 'exemplos', `${nome}.json`), 'utf8'));

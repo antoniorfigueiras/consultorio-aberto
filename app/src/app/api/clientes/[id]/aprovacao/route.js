@@ -1,12 +1,12 @@
 import { randomBytes } from 'node:crypto';
 import { after } from 'next/server';
-import { aprovacaoEnviada } from '@/lib/aprovacao';
-import { atualizarCliente, definirLinkDeAprovacao, obterCliente } from '@/lib/bd';
-import { urlPublico } from '@/lib/caminhos';
-import { emailConfigurado, enviarEmail } from '@/lib/email';
-import { escapar } from '@/lib/modelo';
-import { eAdmin, hashToken, naoAutorizado } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { aprovacaoEnviada } from '@/lib/pagamentos/aprovacao';
+import { atualizarCliente, definirLinkDeAprovacao, obterCliente } from '@/lib/base/bd';
+import { urlPublico } from '@/lib/base/caminhos';
+import { emailConfigurado, enviarEmail } from '@/lib/base/email';
+import { escapar } from '@/lib/sites/modelo';
+import { eAdmin, hashToken, naoAutorizado } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 // O email com o link para ver e aprovar o site, em texto e em HTML
 function mensagem(cliente, link, envios) {

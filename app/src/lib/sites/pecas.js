@@ -1,8 +1,8 @@
-// O desenho do site fora dele: a imagem das vagas da app (componentes/ImagemParaPartilhar.js), os cartões de visita e o
-// cartaz (lib/imprimir.js). Saem a família, as cores do modo claro, o monograma e os padrões com as cores escritas (o
+// O desenho do site fora dele: a imagem das vagas da app (componentes/app/ImagemParaPartilhar.js), os cartões de visita e o
+// cartaz (lib/documentos/imprimir.js). Saem a família, as cores do modo claro, o monograma e os padrões com as cores escritas (o
 // canvas e o papel não leem as variáveis do site) e as letras da família. Assim, mudar o aspeto do site muda também
 // estas peças. Só no servidor.
-import { clienteComIdentidade, ler } from '../modelo';
+import { clienteComIdentidade, ler } from './modelo';
 import { glifosDaFamilia, identidadeDoSite } from './identidade/index.js';
 import { monogramaSvg } from './identidade/monograma.js';
 import { cssDaPaleta } from './identidade/paleta.js';
@@ -56,7 +56,7 @@ function base(cliente) {
 }
 
 /**
- * Para a imagem das vagas (lib/imagemDasVagas.js, no canvas): { familia, cores, monograma, monogramaGrande, contorno,
+ * Para a imagem das vagas (lib/imagens/imagemDasVagas.js, no canvas): { familia, cores, monograma, monogramaGrande, contorno,
  * forma, sublinhado, azulejos, letras, titulos, texto }, com os SVG nas cores escritas.
  */
 export function desenhoDasPecas(cliente) {
@@ -90,7 +90,7 @@ export function desenhoDasPecas(cliente) {
 }
 
 /**
- * Para os cartões de visita e o cartaz (lib/imprimir.js, em HTML): { familia, css, monograma, padroes }. O css traz as
+ * Para os cartões de visita e o cartaz (lib/documentos/imprimir.js, em HTML): { familia, css, monograma, padroes }. O css traz as
  * letras (@font-face), as cores da paleta e as letras de títulos e de texto, em variáveis, como no site; o monograma e
  * os padrões usam essas variáveis (as classes p1, p2 e p3 dos padrões pintam-se em imprimir.css).
  */

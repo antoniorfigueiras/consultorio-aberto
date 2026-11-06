@@ -344,7 +344,7 @@ async function capturarProduto(pasta) {
     await navegador.abrir(`${a.BASE}/psicologos/braga`, TELEMOVEL);
     guardar('diretorio', await navegador.capturar());
 
-    // A agenda (app/src/lib/agenda.js): o horário da semana na app, uma hora pedida no site («Ficou marcado?») e as
+    // A agenda (app/src/lib/agenda/agenda.js): o horário da semana na app, uma hora pedida no site («Ficou marcado?») e as
     // horas no site. Com as vagas abertas outra vez; o aviso de férias vem depois (fecharia os dias dele).
     const horarioDaSemana = { 2: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 4: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 5: [{ de: '09:00', ate: '13:00', onde: 'online' }] };
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', formaDeMarcar: 'horas', agenda: { semanas: 2, profissionais: { eu: { duracao: 50, intervalo: 10, horario: horarioDaSemana } } } }, cliente) });

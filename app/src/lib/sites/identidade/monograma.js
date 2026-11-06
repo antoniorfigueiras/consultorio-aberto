@@ -8,7 +8,7 @@ import { gerador } from './aleatorio.js';
 const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'd', 'del', 'van', 'von']);
 const GENERICAS = new Set([
   'clinica', 'centro', 'consultorio', 'consultorios', 'gabinete', 'espaco', 'instituto', 'casa', 'saude', 'clinico', 'unidade',
-  // As palavras das profissões (lib/profissao.js)
+  // As palavras das profissões (lib/pedido/profissao.js)
   'psicologia', 'psicologica', 'psicologico', 'mental', 'nutricao', 'nutricional', 'dietetica', 'fisioterapia', 'reabilitacao', 'terapia', 'terapias', 'fala',
 ]);
 

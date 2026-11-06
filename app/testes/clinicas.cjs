@@ -1,6 +1,6 @@
 // A diferença entre uma clínica e um consultório nas fotografias e na abertura: numa clínica não há retrato (a abertura
 // com pessoas são as caras da equipa, em cada família: lib/sites/familias/comuns.js, carasDaEquipa), a fotografia de
-// grupo vai com as do espaço, e a de antes passa para lá ao abrir a base de dados (lib/bd.js). Num consultório, tudo
+// grupo vai com as do espaço, e a de antes passa para lá ao abrir a base de dados (lib/base/bd.js). Num consultório, tudo
 // como antes.
 const fs = require('node:fs');
 const path = require('node:path');

@@ -1,7 +1,7 @@
-import { guardarNoCliente, obterCliente } from '@/lib/bd';
-import { googleDoCliente, normalizarGoogle, temConsultorio } from '@/lib/google';
-import { notificarCliente } from '@/lib/notificacoes';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { guardarNoCliente, obterCliente } from '@/lib/base/bd';
+import { googleDoCliente, normalizarGoogle, temConsultorio } from '@/lib/presenca/google';
+import { notificarCliente } from '@/lib/base/notificacoes';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // A vez do cliente (a app dele mostra os passos) e o perfil pronto: o telemóvel dele avisa, se ativou as notificações
 const AVISOS = {

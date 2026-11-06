@@ -1,14 +1,14 @@
 import { redirect } from 'next/navigation';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import EditarMetas from '@/componentes/EditarMetas';
-import MenuPainel from '@/componentes/MenuPainel';
-import MetasDoMes from '@/componentes/MetasDoMes';
-import { metasGuardadas } from '@/lib/bd';
-import { agoraEmLisboa, diaPorExtenso } from '@/lib/disponibilidade';
-import { ANO_DA_META, ETAPAS_DA_LISTA, META, euros } from '@/lib/meta';
-import { INDICADORES, avaliar, mesDe, metasDoMes, nomeDoMes, realPorMes, somarMeses, sugeridas } from '@/lib/metas';
-import { eAdmin } from '@/lib/sessao';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import EditarMetas from '@/componentes/painel/EditarMetas';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import MetasDoMes from '@/componentes/painel/MetasDoMes';
+import { metasGuardadas } from '@/lib/base/bd';
+import { agoraEmLisboa, diaPorExtenso } from '@/lib/agenda/disponibilidade';
+import { ANO_DA_META, ETAPAS_DA_LISTA, META, euros } from '@/lib/numeros/meta';
+import { INDICADORES, avaliar, mesDe, metasDoMes, nomeDoMes, realPorMes, somarMeses, sugeridas } from '@/lib/numeros/metas';
+import { eAdmin } from '@/lib/acesso/sessao';
 
 export const metadata = { title: 'Metas · Consultório Aberto', robots: { index: false } };
 

@@ -31,7 +31,7 @@ As duas já são apps instaláveis (PWA), com notificações.
 
 - **As notificações nativas (os push tokens):**
   - o Firebase Cloud Messaging (grátis) entrega no Android e no iPhone;
-  - o servidor passa a enviar para os dois: as subscrições web de hoje e os tokens das apps (`lib/notificacoes.js`).
+  - o servidor passa a enviar para os dois: as subscrições web de hoje e os tokens das apps (`lib/base/notificacoes.js`).
 - **O link de entrada abre a app,** e não o browser (Universal Links e App Links, com dois ficheiros no domínio).
 - **O ecrã sem rede,** a partilha nativa (a imagem das vagas direta para o Instagram) e, mais tarde, um widget com as próximas horas.
 

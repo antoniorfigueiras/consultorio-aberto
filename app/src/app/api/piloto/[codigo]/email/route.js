@@ -1,6 +1,6 @@
-import { enviarEmailDoPiloto } from '@/lib/piloto';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { enviarEmailDoPiloto } from '@/lib/publico/piloto';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 // Envia a um cliente do piloto o email que pede a opinião ({ tipo: 'opiniao' }) ou o do fim do piloto ({ tipo: 'fim' })
 export async function POST(pedido, { params }) {

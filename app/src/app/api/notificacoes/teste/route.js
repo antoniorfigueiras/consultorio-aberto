@@ -1,5 +1,5 @@
-import { notificarAdmin } from '@/lib/notificacoes';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Envia uma notificação de teste para todos os aparelhos com as notificações ativas
 export async function POST() {

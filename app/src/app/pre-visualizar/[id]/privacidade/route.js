@@ -1,7 +1,7 @@
-import { obterCliente } from '@/lib/bd';
-import { paginasCliente, respostaHtml } from '@/lib/modelo';
-import { eAdmin } from '@/lib/sessao';
-import { ligacoesServidor, naoEncontrado, redirecionar } from '@/lib/vistas';
+import { obterCliente } from '@/lib/base/bd';
+import { paginasCliente, respostaHtml } from '@/lib/sites/modelo';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { ligacoesServidor, naoEncontrado, redirecionar } from '@/lib/base/vistas';
 
 export async function GET(_pedido, { params }) {
   if (!(await eAdmin())) return redirecionar('/painel/entrar');

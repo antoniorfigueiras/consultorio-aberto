@@ -1,7 +1,7 @@
 // A imagem que aparece quando alguém partilha o link do site (no WhatsApp, no Facebook, no LinkedIn): 1200 × 630, com o
 // desenho do site (a família, as cores, o monograma e os padrões, de lib/sites/pecas.js), o nome, o título e a frase de
 // abertura, e a mesma imagem que o topo do site mostra (o retrato, a sala ou, numa clínica, as caras da equipa, com o
-// ponto de foco de cada fotografia); sem fotografias, o monograma. Faz-se ao publicar (lib/publicar.js), com o sharp: as
+// ponto de foco de cada fotografia); sem fotografias, o monograma. Faz-se ao publicar (lib/sites/publicar.js), com o sharp: as
 // formas num SVG e o texto com as letras da família em TTF (modelos/sites/letras-imagem, as mesmas dos sites, com as
 // licenças em modelos/sites/letras: o sharp não lê WOFF2). O nome do ficheiro muda com o que a imagem mostra, para as
 // redes não ficarem com uma antiga em cache. Só no servidor.
@@ -9,9 +9,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { FOTOGRAFIAS, MODELOS } from '../caminhos';
-import { infoDaFotografia } from '../fotografias';
-import { clienteComIdentidade } from '../modelo';
+import { FOTOGRAFIAS, MODELOS } from '../base/caminhos';
+import { infoDaFotografia } from '../imagens/fotografias';
+import { clienteComIdentidade } from './modelo';
 import { azulejos } from './identidade/padroes.js';
 import { comCores, desenhoDasPecas } from './pecas.js';
 

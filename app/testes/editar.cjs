@@ -1,5 +1,5 @@
-// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, as consultas e os preços (lib/servicos.js),
-// o caminho até à consulta e as perguntas próprias (lib/perguntas.js), republicação, fotografia e o aviso que recebes
+// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, as consultas e os preços (lib/pedido/servicos.js),
+// o caminho até à consulta e as perguntas próprias (lib/pedido/perguntas.js), republicação, fotografia e o aviso que recebes
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -115,7 +115,7 @@ executar(async () => {
     r = await obter('/api/meu/site', comoMarta({ ...corpo, formacao: 'Especialista em Psicologia Clínica e da Saúde' }));
     verificar('«especialista» passa por agora (a pergunta do título da Ordem ainda não existe)', r.status === 200);
 
-    // O caminho até à consulta, "quando não sou a pessoa certa" e as perguntas próprias (lib/perguntas.js)
+    // O caminho até à consulta, "quando não sou a pessoa certa" e as perguntas próprias (lib/pedido/perguntas.js)
     const seccao = (id) => site().match(new RegExp(`<section[^>]* id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
     const caminho = {
       comoChegar: 'Fica no 2.º andar, com elevador.\n\nHá estacionamento na rua de trás.',

@@ -29,10 +29,10 @@ registo em nome dele, por um valor. Feito no mesmo dia, a seguir à T9.
 
 | O quê | Onde |
 |---|---|
-| O que se pode pedir (.pt e .com) e as sugestões a partir do nome | `app/src/lib/dominio.js` |
-| Se está livre (WHOIS e RDAP, 15 minutos de cache) | `app/src/lib/dominioLivre.js`, rota `/api/dominios/livre` |
-| O pedido (`dados.dominioPorNos`: pedido → registado) | `app/src/lib/dominiosPedidos.js`, rotas `/api/meu/dominio` (app) e `/api/clientes/[id]/dominio` (painel) |
-| O preço na entrada e na anuidade; o pagamento "Domínio (o primeiro ano)" | `app/src/lib/fundadores.js`, `app/src/lib/pagamentos.js` |
+| O que se pode pedir (.pt e .com) e as sugestões a partir do nome | `app/src/lib/presenca/dominio.js` |
+| Se está livre (WHOIS e RDAP, 15 minutos de cache) | `app/src/lib/presenca/dominioLivre.js`, rota `/api/dominios/livre` |
+| O pedido (`dados.dominioPorNos`: pedido → registado) | `app/src/lib/presenca/dominiosPedidos.js`, rotas `/api/meu/dominio` (app) e `/api/clientes/[id]/dominio` (painel) |
+| O preço na entrada e na anuidade; o pagamento "Domínio (o primeiro ano)" | `app/src/lib/pagamentos/fundadores.js`, `app/src/lib/pagamentos/pagamentos.js` |
 | Os ecrãs | `EscolherDominio.js` (`/comecar` e app), `DominioMeu.js` (app), `DominioCliente.js` (painel) |
 | Os passos na OVHcloud | `app/producao/LEIA-ME.md`, "Quando um cliente tem domínio próprio" |
 | O teste | `npm test -- dominios` (com um WHOIS e um RDAP falsos: os testes não vão à internet) |

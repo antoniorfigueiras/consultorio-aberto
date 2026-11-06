@@ -246,7 +246,7 @@ executar(async () => {
       publicados.slice(0, 8).join('\n'),
     );
 
-    // ---------- Um logótipo branco fica numa placa; um escuro, não (lib/aspeto.js, tomDoLogotipo) ----------
+    // ---------- Um logótipo branco fica numa placa; um escuro, não (lib/sites/aspeto.js, tomDoLogotipo) ----------
     // Um logótipo com um símbolo e duas linhas de texto, transparente à volta e pelo meio
     const logotipoDe = (cor) =>
       sharp({ create: { width: 600, height: 200, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })

@@ -502,7 +502,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 ## 23. Útil: "As horas livres aparecem sozinhas"
 
-**Imagens:** [posts/23-horas-livres-sozinhas/](posts/23-horas-livres-sozinhas/), 5 slides. Na semana 3. As capturas são da app e do site a sério (a agenda, `app/src/lib/agenda.js`).
+**Imagens:** [posts/23-horas-livres-sozinhas/](posts/23-horas-livres-sozinhas/), 5 slides. Na semana 3. As capturas são da app e do site a sério (a agenda, `app/src/lib/agenda/agenda.js`).
 
 1. **Capa:** As horas livres aparecem *sozinhas*. Dizes uma vez o teu horário. O site faz o resto.
 2. O horário, *uma vez*. Os dias, as horas e onde dás consulta. As horas livres das próximas semanas calculam-se sozinhas. (O horário na app e as horas no site.)

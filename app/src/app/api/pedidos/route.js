@@ -1,25 +1,25 @@
 import { after } from 'next/server';
-import { identidadesOcupadas } from '@/lib/aspetoDoSite';
-import { dadosDoAssistente, errosDasRespostas } from '@/lib/assistente';
-import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, listarClientes, usarConvitePiloto } from '@/lib/bd';
-import { arrumarDominio, erroDoDominio } from '@/lib/dominio';
-import { estadoDoDominio } from '@/lib/dominioLivre';
-import { limparOrigem } from '@/lib/campanhas';
-import { quemConvida } from '@/lib/convites';
-import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/fotografias';
-import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/lancamento';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { configPrincipal, profissoesVisiveis } from '@/lib/modelo';
-import { notificarAdmin } from '@/lib/notificacoes';
-import { conviteDePilotoLivre } from '@/lib/piloto';
+import { identidadesOcupadas } from '@/lib/sites/aspetoDoSite';
+import { dadosDoAssistente, errosDasRespostas } from '@/lib/pedido/assistente';
+import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, listarClientes, usarConvitePiloto } from '@/lib/base/bd';
+import { arrumarDominio, erroDoDominio } from '@/lib/presenca/dominio';
+import { estadoDoDominio } from '@/lib/presenca/dominioLivre';
+import { limparOrigem } from '@/lib/numeros/campanhas';
+import { quemConvida } from '@/lib/publico/convites';
+import { MAXIMO_GALERIA, guardarFotografia, lerFotografia, lerLogotipo, temFicheiro } from '@/lib/imagens/fotografias';
+import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/publico/lancamento';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { configPrincipal, profissoesVisiveis } from '@/lib/sites/modelo';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { conviteDePilotoLivre } from '@/lib/publico/piloto';
 import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
 import { desviar } from '@/lib/sites/identidade/unicidade.js';
-import { textosDaBiblioteca, tomDoSite } from '@/lib/textosDoSite';
+import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
 
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
 // Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever". Antes de abrir, só aceita pedidos
-// com um convite do piloto ainda por usar (lib/piloto.js).
+// com um convite do piloto ainda por usar (lib/publico/piloto.js).
 export async function POST(pedido) {
   // Quem pede um site manda um pedido, ou poucos: 20 por hora, em cada IP, chegam e sobram
   const espera = excedeLimite('pedidos', pedido, 20, 60 * 60);
@@ -79,20 +79,20 @@ export async function POST(pedido) {
     return Response.json({ ok: false, erro: 'Há respostas por corrigir.', erros }, { status: 400 });
   }
 
-  // De onde veio (lib/origens.js) e, se veio pelo link de um cliente, quem o convidou (lib/convites.js)
+  // De onde veio (lib/numeros/origens.js) e, se veio pelo link de um cliente, quem o convidou (lib/publico/convites.js)
   const convidou = quemConvida(formulario.get('convite'));
   const origem = limparOrigem(formulario.get('origem')) || (convidou ? 'convite' : 'direto');
   // Quem confirmou a inscrição na lista de lançamento com este email, e pede o site no prazo (os 30 dias a seguir à
-  // abertura), fica com o preço de lançamento (lib/fundadores.js)
+  // abertura), fica com o preço de lançamento (lib/pagamentos/fundadores.js)
   const dados = dadosDoAssistente(respostas);
   // A proposta escolhida (ou a primeira, sem escolha), validada aqui sem confiar no browser; sem uma válida, o site usa a
-  // da migração (lib/modelo.js, clienteComIdentidade)
+  // da migração (lib/sites/modelo.js, clienteComIdentidade)
   // E livre: se outro site da mesma cidade ficou com uma igual entretanto, o tom desvia-se (sites/identidade/unicidade.js)
   const identidade = normalizarIdentidade(dados.identidade);
   if (identidade) dados.identidade = desviar(identidade, dados.cidade ?? '', identidadesOcupadas());
   else delete dados.identidade;
   // Os textos da biblioteca, no tom do gosto: a frase de abertura menos usada na cidade e o texto de cada área
-  // (lib/textosDoSite.js); ficam no site, e mudam-se no painel e na app
+  // (lib/textos/textosDoSite.js); ficam no site, e mudam-se no painel e na app
   Object.assign(dados, textosDaBiblioteca(dados, { tom: tomDoSite({ profissao: dados.profissao, gosto: respostas.gosto }), semente: dados.identidade?.semente, outros: listarClientes().map((outro) => outro.dados) }));
   if (precoDeLancamentoEmVigor() && emailBaseConfirmadoNaLista(emailBase(dados.email))) dados.precoLancamento = 'sim';
   if (piloto) dados.piloto = 'sim';

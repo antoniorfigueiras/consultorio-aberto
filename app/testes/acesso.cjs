@@ -1,4 +1,4 @@
-// O acesso à app (lib/acesso.js): o link do painel vale 7 dias e uma vez; abrir um link só leva à página «Entrar», e
+// O acesso à app (lib/acesso/acesso.js): o link do painel vale 7 dias e uma vez; abrir um link só leva à página «Entrar», e
 // só o toque em «Entrar» o gasta (os programas que abrem os links para os verificar não o gastam); um aparelho novo
 // avisa o profissional (notificação e email); e «Terminar sessão nos outros aparelhos» fecha as outras sessões.
 const {

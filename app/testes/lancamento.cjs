@@ -134,7 +134,7 @@ executar(async () => {
     verificar('mas o teste vai para o teu email', r.status === 200 && (await chegaram(5)) && correio.recebidos[4].para.includes('ola@consultorioaberto.pt'));
     verificar('com "[Teste]" no assunto e o rodapé da lista', correio.recebidos[4].cabecalhos.includes('[Teste] Abrimos!') && correio.recebidos[4].texto.includes('Para saíres da lista'));
 
-    // ---------- O piloto: um convite deixa fazer o pedido antes de abrir (lib/piloto.js) ----------
+    // ---------- O piloto: um convite deixa fazer o pedido antes de abrir (lib/publico/piloto.js) ----------
     const criarConvite = (nota, cookie = admin) => obter('/api/piloto', { method: 'POST', ...json({ nota }, cookie) });
     const apagarConvite = (codigo) => obter(`/api/piloto/${codigo}`, { method: 'DELETE', headers: { cookie: admin } });
     verificar('os convites do piloto só se criam com sessão', (await criarConvite('Rita', '')).status === 401);
@@ -164,6 +164,8 @@ executar(async () => {
     const paraApagar = (await (await criarConvite('Para apagar')).json()).convite;
     verificar('um convite por usar apaga-se', (await apagarConvite(paraApagar.codigo)).status === 200 && (await texto(`/comecar?piloto=${paraApagar.codigo}`)).includes('já não é válido'));
     await publicar(admin, rita.id);
+    // As boas-vindas da Rita (api/clientes/[id]/publicar): o 6.º email
+    verificar('publicado, sai o email de boas-vindas', (await chegaram(6)) && correio.recebidos[5].texto.includes('O teu site está no ar'));
     html = await texto(`/painel/${rita.id}`, admin);
     verificar('publicado, o site do piloto não fica "a cobrar"', html.includes('Piloto: grátis até ao fim do preço de lançamento') && !html.includes('Sem pagamentos registados'));
     verificar('nem aparece no filtro', !(await texto('/painel/clientes?ver=a_cobrar', admin)).includes('Rita Piloto'));
@@ -202,8 +204,8 @@ executar(async () => {
     let r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
     let resultado = await r.json();
     verificar('o envio respeita o limite diário do serviço de email', r.status === 200 && resultado.enviados === 2 && resultado.faltam === 1, JSON.stringify(resultado));
-    await chegaram(7);
-    const doLancamento = correio.recebidos.slice(5);
+    await chegaram(8);
+    const doLancamento = correio.recebidos.slice(6);
     verificar('só para os confirmados, pela ordem de inscrição', doLancamento.length === 2 && doLancamento[0].para.includes('ana@exemplo.test') && doLancamento[1].para.includes('bruno@exemplo.test'));
     verificar(
       'com a ligação para sair e o botão de sair dos programas de email',
@@ -242,7 +244,7 @@ executar(async () => {
   app = await arrancarApp({ pasta: app.pasta, env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao', EMAIL_MAXIMO_POR_DIA: '2', URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '1' } });
   try {
     base = abrirBaseDeDados(app);
-    verificar('as tarefas enviam a quem faltava', (await chegaram(8)) && correio.recebidos[7].para.includes('carla@exemplo.test'));
+    verificar('as tarefas enviam a quem faltava', (await chegaram(9)) && correio.recebidos[8].para.includes('carla@exemplo.test'));
     await esperarPor(() => !base.bd.prepare('SELECT 1 FROM envio_lancamento').get(), 5000);
     verificar('e dão o envio por acabado', !base.bd.prepare('SELECT 1 FROM envio_lancamento').get());
     const emails = inscritos().map((inscrito) => inscrito.email);

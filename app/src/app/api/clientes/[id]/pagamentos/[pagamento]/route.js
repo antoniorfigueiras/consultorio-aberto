@@ -1,6 +1,6 @@
-import { apagarPagamento, obterCliente, pagamentosDoCliente } from '@/lib/bd';
-import { estadoDoPagamento } from '@/lib/pagamentos';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { apagarPagamento, obterCliente, pagamentosDoCliente } from '@/lib/base/bd';
+import { estadoDoPagamento } from '@/lib/pagamentos/pagamentos';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Apagar um pagamento registado por engano
 export async function DELETE(_pedido, { params }) {

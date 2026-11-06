@@ -1,14 +1,14 @@
-import { contarPorAvisar, envioLancamento, guardarEnvioLancamento } from '@/lib/bd';
-import { emailConfigurado } from '@/lib/email';
-import { LEMBRETES, enviarLote, maximoPorDia, porLembrar, preLancamento } from '@/lib/lancamento';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { contarPorAvisar, envioLancamento, guardarEnvioLancamento } from '@/lib/base/bd';
+import { emailConfigurado } from '@/lib/base/email';
+import { LEMBRETES, enviarLote, maximoPorDia, porLembrar, preLancamento } from '@/lib/publico/lancamento';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 const MAXIMO_ASSUNTO = 120;
 const MAXIMO_TEXTO = 3000;
 
 // O dia do lançamento: envia o email a toda a lista confirmada (no painel). Carregar outra vez continua o envio.
-// Com etapa 1 ou 2, envia um dos lembretes (lib/lancamento.js, LEMBRETES) a quem recebeu o email e ainda não pediu o site.
+// Com etapa 1 ou 2, envia um dos lembretes (lib/publico/lancamento.js, LEMBRETES) a quem recebeu o email e ainda não pediu o site.
 export async function POST(pedido) {
   if (!(await eAdmin())) return naoAutorizado();
   if (!emailConfigurado()) return Response.json({ ok: false, erro: 'O envio de emails ainda não está ligado (ver producao/LEIA-ME.md, passo 9).' }, { status: 503 });

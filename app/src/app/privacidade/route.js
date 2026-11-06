@@ -1,4 +1,4 @@
-import { paginaPrincipal, respostaHtml } from '@/lib/modelo';
+import { paginaPrincipal, respostaHtml } from '@/lib/sites/modelo';
 
 export const dynamic = 'force-dynamic';
 

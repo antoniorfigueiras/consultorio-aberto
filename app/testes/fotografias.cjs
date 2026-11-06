@@ -113,7 +113,7 @@ executar(async () => {
     verificar('as versões WebP fazem-se uma vez, em dados/derivadas, e publicar outra vez só as copia', fs.statSync(derivada).mtimeMs === antes);
     verificar('o texto alternativo da fotografia do espaço diz de quem é', site().includes(`alt="O consultório de Eva Foco"`));
 
-    // Marcado à mão no painel (componentes/AcertarFoco.js): o site segue-o depois de publicar, e volta-se ao automático
+    // Marcado à mão no painel (componentes/editar/AcertarFoco.js): o site segue-o depois de publicar, e volta-se ao automático
     const api = `/api/clientes/${eva.id}/foco`;
     verificar('sem sessão, o foco não se muda', (await obter(api, { method: 'PUT', ...json({ nome: eva.dados.fotografia, foco: [20, 30] }) })).status === 401);
     r = await obter(api, { method: 'PUT', ...json({ nome: 'outra-pessoa-123.jpg', foco: [20, 30] }, admin) });

@@ -1,6 +1,6 @@
-import { obterCliente, pagamentosDoCliente, registarPagamento } from '@/lib/bd';
-import { estadoDoPagamento, normalizarPagamento } from '@/lib/pagamentos';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { obterCliente, pagamentosDoCliente, registarPagamento } from '@/lib/base/bd';
+import { estadoDoPagamento, normalizarPagamento } from '@/lib/pagamentos/pagamentos';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Registar um pagamento do cliente (a fatura faz-se no programa de faturação)
 export async function POST(pedido, { params }) {

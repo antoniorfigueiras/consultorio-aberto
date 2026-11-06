@@ -1,6 +1,6 @@
-import { registarEvento, registarVisitaPrincipal } from '@/lib/estatisticas';
-import { excedeLimite, ipDoPedido } from '@/lib/limites';
-import { pedirHoraDoSite } from '@/lib/pedidas';
+import { registarEvento, registarVisitaPrincipal } from '@/lib/numeros/estatisticas';
+import { excedeLimite, ipDoPedido } from '@/lib/base/limites';
+import { pedirHoraDoSite } from '@/lib/agenda/pedidas';
 
 // Robôs, pré-visualizações de links e browsers sem janela: não são visitas
 const ROBO = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|whatsapp|lighthouse/i;

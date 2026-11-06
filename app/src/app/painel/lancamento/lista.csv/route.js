@@ -1,6 +1,6 @@
-import { listaDeLancamento } from '@/lib/bd';
-import { colegasConvidados, filaDoLancamento, profissoesDaLista } from '@/lib/lancamento';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { listaDeLancamento } from '@/lib/base/bd';
+import { colegasConvidados, filaDoLancamento, profissoesDaLista } from '@/lib/publico/lancamento';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Entre aspas, com as aspas de dentro dobradas: abre bem no Excel e no Google Sheets
 const celula = (valor) => `"${String(valor ?? '').replace(/"/g, '""')}"`;

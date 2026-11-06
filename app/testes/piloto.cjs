@@ -1,4 +1,4 @@
-// O piloto por email (lib/piloto.js): quem confirma a inscrição na lista pode pedir para entrar, e só a esses o convite
+// O piloto por email (lib/publico/piloto.js): quem confirma a inscrição na lista pode pedir para entrar, e só a esses o convite
 // vai por email; depois do pedido, o painel envia o email que pede a opinião e o do fim do piloto
 const { BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, esperarPor, executar, fazerPedido, json, obter, publicar, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
@@ -65,16 +65,17 @@ executar(async () => {
     const emailDoPiloto = (tipo, cookie = admin) => obter(`/api/piloto/${convite.codigo}/email`, { method: 'POST', ...json({ tipo }, cookie) });
     verificar('a opinião só depois de publicar', (await emailDoPiloto('opiniao')).status === 409);
     await publicar(admin, rita.id);
+    verificar('publicado, sai o email de boas-vindas (api/clientes/[id]/publicar)', (await chegaram(antes + 2)) && ultimo().texto.includes('O teu site está no ar'));
     verificar('os emails do piloto só com sessão', (await emailDoPiloto('opiniao', '')).status === 401);
     verificar('e só os que existem', (await emailDoPiloto('outro')).status === 400);
     r = await emailDoPiloto('opiniao');
-    verificar('o email que pede a opinião sai', r.status === 200 && (await chegaram(antes + 2)) && ultimo().para.includes('rita@exemplo.test'));
+    verificar('o email que pede a opinião sai', r.status === 200 && (await chegaram(antes + 3)) && ultimo().para.includes('rita@exemplo.test'));
     verificar(
       'com o site, as cinco perguntas e o preço de lançamento',
       ultimo().texto.includes('Olá, Rita!') && ultimo().texto.includes(`/${rita.slug}/`) && ultimo().texto.includes('5. Na app') && ultimo().texto.includes('149 €'),
     );
     r = await emailDoPiloto('fim');
-    verificar('o do fim do piloto também', r.status === 200 && (await chegaram(antes + 3)) && ultimo().texto.includes('Obrigado por teres entrado no piloto'));
+    verificar('o do fim do piloto também', r.status === 200 && (await chegaram(antes + 4)) && ultimo().texto.includes('Obrigado por teres entrado no piloto'));
     verificar('com o preço de fundador e o que acontece se não ficar', ultimo().texto.includes('99 € de entrada') && ultimo().texto.includes('79 € por ano') && ultimo().texto.includes('enviamos-te os teus textos e fotografias'));
     html = await texto('/painel/lancamento', admin);
     verificar('o painel diz quando saiu cada um', html.includes('Opinião pedida a') && html.includes('Fim avisado a') && html.includes('Pedir a opinião outra vez'));

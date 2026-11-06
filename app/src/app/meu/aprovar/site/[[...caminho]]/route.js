@@ -1,6 +1,6 @@
-import { paginaTexto, paginasCliente } from '@/lib/modelo';
-import { clienteDaSessao } from '@/lib/sessao';
-import { ligacoesServidor, naoEncontrado } from '@/lib/vistas';
+import { paginaTexto, paginasCliente } from '@/lib/sites/modelo';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
+import { ligacoesServidor, naoEncontrado } from '@/lib/base/vistas';
 
 const BASE = '/meu/aprovar/site';
 

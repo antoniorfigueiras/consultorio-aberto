@@ -1,4 +1,4 @@
-// A rede de colegas (lib/rede.js): a página dos colegas com vagas e os colegas que cada um escolhe indicar na app
+// A rede de colegas (lib/publico/rede.js): a página dos colegas com vagas e os colegas que cada um escolhe indicar na app
 // (/api/meu/rede): só da rede e da mesma profissão, até 3; na página, primeiro os indicados com vagas, e depois os
 // outros, automáticos, sem repetir, com o aviso de que não são uma recomendação.
 const { abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
@@ -73,7 +73,7 @@ executar(async () => {
     verificar('quem não está na rede não indica ninguém', (await guardar([bruno.id], sessaoEva)).status === 400);
     verificar('e a app não lhe mostra a escolha', !(await texto('/meu/', sessaoEva)).includes('Colegas que indicas'));
 
-    // ---------- Um diretório só se mostra com profissionais suficientes (lib/diretorio.js, diretorioAberto) ----------
+    // ---------- Um diretório só se mostra com profissionais suficientes (lib/publico/diretorio.js, diretorioAberto) ----------
     const sitemap = await texto('/sitemap.xml');
     verificar('o diretório com profissionais suficientes entra no sitemap.xml, o quase vazio não', sitemap.includes('/psicologos<') && !sitemap.includes('/nutricionistas'));
     const semIndexar = (pagina) => pagina.includes('<meta name="robots" content="noindex"');

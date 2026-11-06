@@ -1,4 +1,4 @@
-// Os pagamentos pela app, depois de aprovar o site (src/lib/cobrancas.js e src/lib/eupago.js), com uma Eupago a
+// Os pagamentos pela app, depois de aprovar o site (src/lib/pagamentos/cobrancas.js e src/lib/pagamentos/eupago.js), com uma Eupago a
 // fingir (um servidor local com as duas chamadas da API): a referência Multibanco (a mesma, enquanto não for paga), o
 // pedido MB Way (o telemóvel validado), o aviso de pagamento (só com a nossa chave, o pedido e o valor certos, e uma vez
 // só) e o pagamento registado, como no painel.
@@ -40,7 +40,7 @@ function eupagoFalsa() {
 }
 
 executar(async () => {
-  const { versaoDoSite } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'aprovacao.js')).href);
+  const { versaoDoSite } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'pagamentos', 'aprovacao.js')).href);
   const eupago = await eupagoFalsa();
   const app = await arrancarApp({ env: { EUPAGO_CHAVE: CHAVE, EUPAGO_URL: `http://127.0.0.1:${eupago.porta}` } });
   let base;

@@ -136,7 +136,7 @@ executar(async () => {
     verificar('e o prazo dos registos do Código Deontológico', html.includes('guardados durante 5 anos depois do fim do acompanhamento'));
     const sessao = await entrarComoCliente(admin, joana.id);
     // Sem os sítios que não partem (nos cartões e no cartaz, o «n.º» fica colado ao número e o código postal inteiro:
-    // lib/imprimir.js)
+    // lib/documentos/imprimir.js)
     const documento = async (peca) => (await texto(`/meu/imprimir/${peca}`, sessao)).replace(/\u00A0/g, ' ').replace(/\u2060/g, '');
     html = await documento('consentimento');
     verificar('consentimento: os dois pais assinam pelos menores, mesmo separados', html.includes('em regra, os dois pais, mesmo que estejam separados'));

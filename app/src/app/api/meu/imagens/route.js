@@ -1,8 +1,8 @@
 import { after } from 'next/server';
-import { juntarImagem, porEmPrimeiro, tirarImagem, TIPOS_DE_IMAGEM } from '@/lib/imagens';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { republicarSePublicado } from '@/lib/publicar';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { juntarImagem, porEmPrimeiro, tirarImagem, TIPOS_DE_IMAGEM } from '@/lib/imagens/imagens';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente muda o logótipo e as fotografias do consultório na app "O meu consultório". O site atualiza-se logo.
 

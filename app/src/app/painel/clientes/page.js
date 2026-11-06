@@ -1,15 +1,15 @@
 import Form from 'next/form';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import MenuPainel from '@/componentes/MenuPainel';
-import { lerDeTodos, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/bd';
-import { dataPorExtenso, profissoes } from '@/lib/modelo';
-import { FILTROS_DE_CLIENTES } from '@/lib/painel';
-import { estadoDoPagamento } from '@/lib/pagamentos';
-import { eAdmin } from '@/lib/sessao';
-import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/etapas';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import { lerDeTodos, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/base/bd';
+import { dataPorExtenso, profissoes } from '@/lib/sites/modelo';
+import { FILTROS_DE_CLIENTES } from '@/lib/numeros/painel';
+import { estadoDoPagamento } from '@/lib/pagamentos/pagamentos';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/pagamentos/etapas';
 
 export const metadata = { title: 'Clientes · Consultório Aberto', robots: { index: false } };
 
@@ -41,7 +41,7 @@ const comFiltros = (filtros) => {
   return pesquisa ? `/painel/clientes?${pesquisa}` : '/painel/clientes';
 };
 
-// Os clientes: a pesquisa, os filtros (lib/painel.js, os mesmos que o Início conta) e a lista
+// Os clientes: a pesquisa, os filtros (lib/numeros/painel.js, os mesmos que o Início conta) e a lista
 export default async function Clientes({ searchParams }) {
   if (!(await eAdmin())) redirect('/painel/entrar');
   const { q = '', ver = '' } = await searchParams;

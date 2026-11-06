@@ -1,6 +1,6 @@
-import { clienteDeExemplo } from '@/lib/exemplo';
-import { contactoDoCliente, respostaVcard } from '@/lib/vcard';
-import { naoEncontrado } from '@/lib/vistas';
+import { clienteDeExemplo } from '@/lib/sites/exemplo';
+import { contactoDoCliente, respostaVcard } from '@/lib/sites/vcard';
+import { naoEncontrado } from '@/lib/base/vistas';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,5 +1,5 @@
-import { inscritoPorToken } from '@/lib/bd';
-import { escapar, paginaPrincipal, respostaHtml } from '@/lib/modelo';
+import { inscritoPorToken } from '@/lib/base/bd';
+import { escapar, paginaPrincipal, respostaHtml } from '@/lib/sites/modelo';
 
 export const dynamic = 'force-dynamic';
 

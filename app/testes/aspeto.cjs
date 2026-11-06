@@ -1,4 +1,4 @@
-// O aspeto de um site do novo desenho, depois do pedido (lib/aspetoDoSite.js, componentes/AspetoDoSite.js): a
+// O aspeto de um site do novo desenho, depois do pedido (lib/sites/aspetoDoSite.js, componentes/editar/AspetoDoSite.js): a
 // pré-visualização sem guardar, guardar no painel e na app (e publicar), as 3 versões anteriores, um site sem identidade
 // (de antes de 3/11/2026, até a base de dados o migrar) e o aspeto escolhido que vai com o "Guardar" dos outros campos.
 const fs = require('node:fs');

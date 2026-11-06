@@ -71,7 +71,7 @@ executar(async () => {
       const g = await guardarNoPainel(admin, base, 'Ana Braga', { slug: pagina });
       if (g.status !== 400 || !/página do Consultório Aberto/.test(g.corpo.erros?.slug ?? '')) aceites.push(pagina);
     }
-    verificar(`nenhuma página da app pode ser o endereço de um cliente (${paginasDaApp.length} páginas)`, aceites.length === 0, `aceites: ${aceites.join(', ')} (junta-as a src/lib/enderecos.js)`);
+    verificar(`nenhuma página da app pode ser o endereço de um cliente (${paginasDaApp.length} páginas)`, aceites.length === 0, `aceites: ${aceites.join(', ')} (junta-as a src/lib/sites/enderecos.js)`);
 
     // ---------- As nossas ligações dizem de onde vem a visita ----------
     verificar('o diretório liga com ?de=diretorio', (await texto('/psicologos/braga')).includes(`href="/${ana.slug}/?de=diretorio"`));
@@ -104,7 +104,7 @@ executar(async () => {
     verificar('as visitas do diretório, da rede e da página principal contam à parte', origens['de:diretorio'] === 2 && origens['de:rede'] === 1 && origens['de:principal'] === 1, JSON.stringify(origens));
 
     // ---------- Sem o envio de emails ligado ----------
-    verificar('o ecrã de entrada da app não oferece o link por email', !(await texto('/meu/')).includes('Não tens o link?'));
+    verificar('o ecrã de entrada da app não oferece o código por email', !(await texto('/meu/')).includes('Entrar com um código por email'));
     r = await obter('/api/meu/link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'ana@exemplo.test' }) });
     verificar('e pedir um link por email diz que não está ligado', r.status === 503);
     base.fechar();

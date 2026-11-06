@@ -1,12 +1,12 @@
 import { after } from 'next/server';
-import { guardarIdentidade, previaComIdentidade } from '@/lib/aspetoDoSite';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { respostaHtml } from '@/lib/modelo';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { republicarSePublicado } from '@/lib/publicar';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { guardarIdentidade, previaComIdentidade } from '@/lib/sites/aspetoDoSite';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { respostaHtml } from '@/lib/sites/modelo';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
-// Na app, o aspeto do site (lib/aspetoDoSite.js): POST { identidade } devolve a pré-visualização, sem guardar; PUT
+// Na app, o aspeto do site (lib/sites/aspetoDoSite.js): POST { identidade } devolve a pré-visualização, sem guardar; PUT
 // { identidade } guarda-a, publica o site e avisa-te
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();

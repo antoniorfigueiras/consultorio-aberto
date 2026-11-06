@@ -1,5 +1,5 @@
 // O aviso de privacidade do site de cada cliente, com a voz certa numa clínica, também nos títulos.
-import { conservacaoDoSite, dataPorExtenso } from '../modelo';
+import { conservacaoDoSite, dataPorExtenso } from './modelo';
 import { html, cru } from './html.js';
 
 export function avisoDePrivacidade(ctx) {

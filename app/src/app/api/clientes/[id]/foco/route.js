@@ -1,9 +1,9 @@
-import { obterCliente } from '@/lib/bd';
-import { definirFoco, fotografiasDoCliente, infoDaFotografia } from '@/lib/fotografias';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { obterCliente } from '@/lib/base/bd';
+import { definirFoco, fotografiasDoCliente, infoDaFotografia } from '@/lib/imagens/fotografias';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
-// O ponto de foco de uma fotografia do cliente, no painel (componentes/AcertarFoco.js): o mais importante dela, que os
-// cortes do site seguem (lib/fotografias.js). Como as outras mudanças das imagens no painel, aparece no site depois de
+// O ponto de foco de uma fotografia do cliente, no painel (componentes/editar/AcertarFoco.js): o mais importante dela, que os
+// cortes do site seguem (lib/imagens/fotografias.js). Como as outras mudanças das imagens no painel, aparece no site depois de
 // publicar.
 
 async function fotografiaDoPedido(params, nome) {

@@ -1,4 +1,4 @@
-import { respostaManifesto } from '@/lib/pwa';
+import { respostaManifesto } from '@/lib/base/pwa';
 
 // Manifesto da PWA "O meu consultório": a app do profissional para mudar as vagas
 export function GET() {

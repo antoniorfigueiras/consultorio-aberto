@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { obterClientePorSlug } from '@/lib/bd';
-import { FOTOGRAFIAS, PUBLICAR, TIPOS, dentroDe } from '@/lib/caminhos';
-import { LARGURAS_WEBP, fotografiasDoCliente, imagensDoCliente, nomeWebp } from '@/lib/fotografias';
-import { clienteDaSessao, eAdmin } from '@/lib/sessao';
-import { naoEncontrado } from '@/lib/vistas';
+import { obterClientePorSlug } from '@/lib/base/bd';
+import { FOTOGRAFIAS, PUBLICAR, TIPOS, dentroDe } from '@/lib/base/caminhos';
+import { LARGURAS_WEBP, fotografiasDoCliente, imagensDoCliente, nomeWebp } from '@/lib/imagens/fotografias';
+import { clienteDaSessao, eAdmin } from '@/lib/acesso/sessao';
+import { naoEncontrado } from '@/lib/base/vistas';
 
 const resposta = async (caminho, tipo) => {
   try {

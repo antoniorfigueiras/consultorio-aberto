@@ -1,24 +1,25 @@
 import { cookies } from 'next/headers';
-import EntrarComLink from '@/componentes/EntrarComLink';
-import { COOKIE_APARELHO, resumoDoAparelho } from '@/lib/acesso';
-import { aparelhosDoCliente } from '@/lib/bd';
-import MeuConsultorio from '@/componentes/MeuConsultorio';
-import PedirLinkPorEmail from '@/componentes/PedirLinkPorEmail';
-import { urlPublico } from '@/lib/caminhos';
-import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/convites';
-import { formaDeMarcar, minutosDaDuracao, pessoasDaAgenda } from '@/lib/agenda';
-import { emailConfigurado } from '@/lib/email';
-import { resumoEstatisticas } from '@/lib/estatisticas';
-import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
-import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
-import { listaDePecas } from '@/lib/imprimir';
-import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/modelo';
-import { infoDaFotografia } from '@/lib/fotografias';
+import EntrarComLink from '@/componentes/entrar/EntrarComLink';
+import EntrarComPasskey from '@/componentes/entrar/EntrarComPasskey';
+import { COOKIE_APARELHO, resumoDoAparelho } from '@/lib/acesso/acesso';
+import { aparelhosDoCliente, passkeysDoCliente } from '@/lib/base/bd';
+import MeuConsultorio from '@/componentes/app/MeuConsultorio';
+import PedirLinkPorEmail from '@/componentes/entrar/PedirLinkPorEmail';
+import { urlPublico } from '@/lib/base/caminhos';
+import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/publico/convites';
+import { formaDeMarcar, minutosDaDuracao, pessoasDaAgenda } from '@/lib/agenda/agenda';
+import { emailConfigurado } from '@/lib/base/email';
+import { resumoEstatisticas } from '@/lib/numeros/estatisticas';
+import { fundadorDoCliente, precosDoCliente } from '@/lib/pagamentos/fundadores';
+import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/presenca/google';
+import { listaDePecas } from '@/lib/documentos/imprimir';
+import { configPrincipal, linkDeMensagem, profissoes } from '@/lib/sites/modelo';
+import { infoDaFotografia } from '@/lib/imagens/fotografias';
 import { desenhoDasPecas } from '@/lib/sites/pecas';
-import { chavePublica } from '@/lib/notificacoes';
-import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/rede';
-import { clienteDaSessao } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { chavePublica } from '@/lib/base/notificacoes';
+import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/publico/rede';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 export const metadata = { title: 'O meu consultório' };
 
@@ -41,9 +42,10 @@ export default async function Meu({ searchParams }) {
       <main className="contentor contentor--estreito meu-entrada">
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
         <h1 className="titulo-pagina">O meu consultório</h1>
-        <p className="intro">{erros(comEmail)[erro] ?? 'Para entrares, abre o link que te enviámos por mensagem.'}</p>
-        <EntrarComLink />
+        <p className="intro">{erros(comEmail)[erro] ?? 'Entra com o Face ID, com um código por email ou com o link que te enviámos.'}</p>
+        <EntrarComPasskey />
         {comEmail && <PedirLinkPorEmail />}
+        <EntrarComLink />
       </main>
     );
   }
@@ -92,7 +94,9 @@ export default async function Meu({ searchParams }) {
       inicial={{ nome, clinica, vagas, rede, diretorio, vagasAtualizadoEm }}
       vagasPorConfirmar={vagas !== 'oculto' && Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
-      // O site enviado para aprovar (lib/aprovacao.js), enquanto não está publicado
+      // No primeiro mês, o cartão «Põe a app pronta» começa por «O teu site está no ar» (componentes/app/AppPronta.js)
+      publicadoHaPouco={publicado && Date.now() - Date.parse(cliente.publicadoEm ?? 0) < 30 * 86_400_000}
+      // O site enviado para aprovar (lib/pagamentos/aprovacao.js), enquanto não está publicado
       aprovacao={
         cliente.estado === 'por_rever' && cliente.dados.aprovacao?.estado ? { estado: cliente.dados.aprovacao.estado, piloto: cliente.dados.piloto === 'sim' } : null
       }
@@ -107,7 +111,7 @@ export default async function Meu({ searchParams }) {
               online,
               areas: dados.areas ?? [],
               fotografia: fotografiaDaImagem ? `/api/fotografias/${fotografiaDaImagem}` : '',
-              // O ponto mais importante dela (a cara), para o recorte (lib/fotografias.js)
+              // O ponto mais importante dela (a cara), para o recorte (lib/imagens/fotografias.js)
               foco: infoDaFotografia(fotografiaDaImagem)?.foco ?? null,
               identificacao,
               clinica,
@@ -119,15 +123,19 @@ export default async function Meu({ searchParams }) {
       }
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
-      // A agenda (lib/agenda.js): como se marca consulta, o link da agenda online e o horário de cada pessoa
+      // A agenda (lib/agenda/agenda.js): como se marca consulta, o link da agenda online e o horário de cada pessoa
       agenda={{ forma: formaDeMarcar(dados), link: dados.marcacaoOnline ?? '', agenda: dados.agenda ?? null, pessoas: pessoasDaAgenda(dados), duracao: minutosDaDuracao(dados.duracao), morada: dados.morada ?? '' }}
       // Sem morada, só online; sem consultas online, só no consultório
       opcoesOnde={[(dados.morada || !online) && 'consultorio', online && 'online'].filter(Boolean)}
       aviso={dados.aviso ?? null}
       totalTextos={(dados.textos ?? []).length}
       chavePublica={chavePublica()}
-      // A segurança (lib/acesso.js): os aparelhos onde se entrou, e qual é este
-      seguranca={{ aparelhos: aparelhosDoCliente(cliente.id), atual: resumoDoAparelho((await cookies()).get(COOKIE_APARELHO)?.value ?? '') }}
+      // A segurança (lib/acesso/acesso.js): os aparelhos onde se entrou, e qual é este
+      seguranca={{
+        aparelhos: aparelhosDoCliente(cliente.id),
+        atual: resumoDoAparelho((await cookies()).get(COOKIE_APARELHO)?.value ?? ''),
+        passkeys: passkeysDoCliente(cliente.id).map(({ id, descricao, criadaEm, usadaEm }) => ({ id, descricao, criadaEm, usadaEm })),
+      }}
       google={
         google && google.estado !== 'por_fazer'
           ? {

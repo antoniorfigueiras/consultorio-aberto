@@ -1,9 +1,9 @@
-import { linkDeEntrada } from '@/lib/acesso';
-import { excedeLimite } from '@/lib/limites';
-import { redirecionar } from '@/lib/vistas';
+import { linkDeEntrada } from '@/lib/acesso/acesso';
+import { excedeLimite } from '@/lib/base/limites';
+import { redirecionar } from '@/lib/base/vistas';
 
 // O cliente abre o link que lhe enviámos (/meu/entrar?t=...). Aqui ainda não entra nem se gasta o link: vai para a
-// página «Entrar» (/meu/entrar/confirmar), e só o toque em «Entrar» o gasta (lib/acesso.js). Assim, os programas que
+// página «Entrar» (/meu/entrar/confirmar), e só o toque em «Entrar» o gasta (lib/acesso/acesso.js). Assim, os programas que
 // abrem os links para os pré-visualizar ou verificar (o WhatsApp, o Gmail, o Outlook) não o gastam.
 export function GET(pedido) {
   // Os links não se adivinham, mas assim nem vale a pena tentar

@@ -1,6 +1,6 @@
-import { obterCliente } from '@/lib/bd';
-import { juntarImagem, porEmPrimeiro, tirarImagem, TIPOS_DE_IMAGEM } from '@/lib/imagens';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { obterCliente } from '@/lib/base/bd';
+import { juntarImagem, porEmPrimeiro, tirarImagem, TIPOS_DE_IMAGEM } from '@/lib/imagens/imagens';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O logótipo e as fotografias do consultório, no painel. Como o retrato, só aparecem no site depois de publicar.
 

@@ -1,0 +1,189 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { EVENTO_NOTIFICACOES, TRABALHADORES, ativarNotificacoes, eAppInstalada, eIphone, notificacoesAtivas, suportaNotificacoes } from './notificacoesNoBrowser';
+
+// As duas apps com notificações: o painel (para ti) e "O meu consultório" (para os clientes)
+const APPS = {
+  painel: {
+    ...TRABALHADORES.painel,
+    entrar: '/painel/entrar',
+    titulo: 'No telemóvel',
+    inativa: 'Instala o painel como app e recebe uma notificação sempre que chega um pedido.',
+    ativa: 'Notificações ativas neste aparelho. Recebes uma por cada pedido novo.',
+    nome: 'o painel',
+    instalar: true,
+  },
+  meu: {
+    ...TRABALHADORES.meu,
+    entrar: '/meu/',
+    titulo: 'Notificações',
+    inativa: 'Recebe à segunda-feira o resumo da semana do teu site, com um lembrete quando as vagas ou os horários livres precisarem de ti.',
+    ativa: 'Notificações ativas neste aparelho. O resumo da semana chega à segunda-feira de manhã.',
+    nome: 'a app',
+    instalar: false,
+  },
+};
+
+// Ativar, testar e desativar as notificações num aparelho. No painel, também instalar como app.
+export default function NotificacoesNoTelemovel({ chavePublica, app = 'painel' }) {
+  const config = APPS[app];
+  const [aparelho, setAparelho] = useState(null);
+  const [ativa, setAtiva] = useState(false);
+  const [instalar, setInstalar] = useState(null);
+  const [mensagem, setMensagem] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+
+  useEffect(() => {
+    setAparelho({
+      suporta: suportaNotificacoes(),
+      permissao: 'Notification' in window ? Notification.permission : 'default',
+      instalada: eAppInstalada(),
+      iphone: eIphone(),
+    });
+    notificacoesAtivas(app).then(setAtiva);
+    // Ligadas no cartão «Põe a app pronta», na mesma página
+    const ligadasNoutroSitio = (evento) => evento.detail?.app === app && setAtiva(true);
+    window.addEventListener(EVENTO_NOTIFICACOES, ligadasNoutroSitio);
+
+    if (!config.instalar) return () => window.removeEventListener(EVENTO_NOTIFICACOES, ligadasNoutroSitio);
+    const quandoPuder = (evento) => {
+      evento.preventDefault();
+      setInstalar(evento);
+    };
+    window.addEventListener('beforeinstallprompt', quandoPuder);
+    return () => {
+      window.removeEventListener(EVENTO_NOTIFICACOES, ligadasNoutroSitio);
+      window.removeEventListener('beforeinstallprompt', quandoPuder);
+    };
+  }, [app, config]);
+
+  async function pedir(url, opcoes) {
+    const resposta = await fetch(url, opcoes);
+    if (resposta.status === 401) {
+      window.location.href = config.entrar;
+      return null;
+    }
+    return resposta.json();
+  }
+
+  async function ativar() {
+    setOcupado(true);
+    setMensagem(null);
+    try {
+      const resultado = await ativarNotificacoes(app, chavePublica);
+      setAparelho((atual) => ({ ...atual, permissao: resultado.permissao }));
+      if (resultado.sair) {
+        window.location.href = config.entrar;
+        return;
+      }
+      if (resultado.permissao !== 'granted') return;
+      if (resultado.ok) {
+        setAtiva(true);
+        setMensagem({ tipo: 'ok', texto: 'Notificações ativas neste aparelho.' });
+      } else {
+        setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível ativar.' });
+      }
+    } catch {
+      setMensagem({ tipo: 'erro', texto: 'Não foi possível ativar as notificações neste aparelho.' });
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function desativar() {
+    setOcupado(true);
+    setMensagem(null);
+    try {
+      const registo = await navigator.serviceWorker.getRegistration(config.escopo);
+      const subscricao = await registo?.pushManager.getSubscription();
+      if (subscricao) {
+        await pedir(config.api, {
+          method: 'DELETE',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ endpoint: subscricao.endpoint }),
+        });
+        await subscricao.unsubscribe();
+      }
+      setAtiva(false);
+      setMensagem({ tipo: 'ok', texto: 'Notificações desativadas neste aparelho.' });
+    } catch {
+      setMensagem({ tipo: 'erro', texto: 'Não foi possível desativar.' });
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function testar() {
+    setOcupado(true);
+    setMensagem(null);
+    try {
+      const resultado = await pedir(`${config.api}/teste`, { method: 'POST' });
+      if (resultado) setMensagem(resultado.ok ? { tipo: 'ok', texto: 'Enviada. Deve chegar dentro de segundos.' } : { tipo: 'erro', texto: resultado.erro });
+    } catch {
+      setMensagem({ tipo: 'erro', texto: 'Sem ligação ao servidor.' });
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function instalarApp() {
+    instalar.prompt();
+    await instalar.userChoice.catch(() => {});
+    setInstalar(null);
+  }
+
+  // Só se sabe o que o aparelho permite depois de a página abrir no browser
+  if (!aparelho) return null;
+
+  return (
+    <section className="grupo" aria-labelledby={`t-notificacoes-${app}`}>
+      <h2 id={`t-notificacoes-${app}`}>{config.titulo}</h2>
+      <p className="campo__ajuda">{ativa ? config.ativa : config.inativa}</p>
+
+      {!chavePublica && (
+        <p className="aviso aviso--erro">{app === 'painel' ? 'Faltam as chaves VAPID no .env.local. Vê o .env.exemplo.' : 'As notificações ainda não estão disponíveis.'}</p>
+      )}
+
+      {aparelho.iphone && !aparelho.instalada && (
+        <p className="campo__ajuda painel-telemovel__dica">
+          No iPhone, as notificações só funcionam com {config.nome} instalada: no Safari, carrega em Partilhar e depois em Adicionar ao ecrã principal.
+          Abre {config.nome} a partir do ícone e ativa aqui.
+        </p>
+      )}
+
+      {aparelho.permissao === 'denied' && (
+        <p className="campo__ajuda painel-telemovel__dica">Bloqueaste as notificações neste aparelho. Para as ativares, muda nas definições do browser.</p>
+      )}
+
+      <div className="acoes">
+        {instalar && (
+          <button className="botao botao--luz botao--pequeno" type="button" onClick={instalarApp}>
+            Instalar no telemóvel
+          </button>
+        )}
+        {chavePublica && aparelho.suporta && aparelho.permissao !== 'denied' && !ativa && (
+          <button className="botao botao--tinta botao--pequeno" type="button" onClick={ativar} disabled={ocupado}>
+            Ativar notificações
+          </button>
+        )}
+        {ativa && (
+          <>
+            <button className="botao botao--contorno botao--pequeno" type="button" onClick={testar} disabled={ocupado}>
+              Enviar um teste
+            </button>
+            <button className="botao botao--contorno botao--pequeno" type="button" onClick={desativar} disabled={ocupado}>
+              Desativar
+            </button>
+          </>
+        )}
+      </div>
+
+      {mensagem && (
+        <p className={`aviso aviso--${mensagem.tipo}`} role="status">
+          {mensagem.texto}
+        </p>
+      )}
+    </section>
+  );
+}

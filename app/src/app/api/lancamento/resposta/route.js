@@ -1,10 +1,10 @@
-import { inscritoPorToken, responderNaLista } from '@/lib/bd';
-import { normalizarResposta } from '@/lib/lancamento';
-import { excedeLimite } from '@/lib/limites';
-import { redirecionar } from '@/lib/vistas';
+import { inscritoPorToken, responderNaLista } from '@/lib/base/bd';
+import { normalizarResposta } from '@/lib/publico/lancamento';
+import { excedeLimite } from '@/lib/base/limites';
+import { redirecionar } from '@/lib/base/vistas';
 
 /**
- * A resposta à pergunta opcional da página de confirmação (lib/lancamento.js, DIFICULDADES). Chega do formulário, que
+ * A resposta à pergunta opcional da página de confirmação (lib/publico/lancamento.js, DIFICULDADES). Chega do formulário, que
  * funciona sem JavaScript, e volta sempre à página de confirmação, que agradece. Só responde quem confirmou a inscrição,
  * uma vez; a resposta fica à parte, sem o email.
  */

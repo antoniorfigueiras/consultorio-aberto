@@ -1,6 +1,6 @@
-import { apagarSubscricao, guardarSubscricao } from '@/lib/bd';
-import { subscricaoValida } from '@/lib/notificacoes';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { apagarSubscricao, guardarSubscricao } from '@/lib/base/bd';
+import { subscricaoValida } from '@/lib/base/notificacoes';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Ativar as notificações neste aparelho
 export async function POST(pedido) {

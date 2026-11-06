@@ -1,10 +1,10 @@
-import { guardarIdentidade, previaComIdentidade } from '@/lib/aspetoDoSite';
-import { obterCliente } from '@/lib/bd';
-import { respostaHtml } from '@/lib/modelo';
-import { republicarSePublicado } from '@/lib/publicar';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { guardarIdentidade, previaComIdentidade } from '@/lib/sites/aspetoDoSite';
+import { obterCliente } from '@/lib/base/bd';
+import { respostaHtml } from '@/lib/sites/modelo';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
-// No painel, o aspeto do site (lib/aspetoDoSite.js): POST { identidade } devolve a pré-visualização, sem guardar;
+// No painel, o aspeto do site (lib/sites/aspetoDoSite.js): POST { identidade } devolve a pré-visualização, sem guardar;
 // PUT { identidade } guarda-a e, com o site publicado, publica-o logo
 async function clienteDoPedido(params) {
   if (!(await eAdmin())) return { resposta: naoAutorizado() };

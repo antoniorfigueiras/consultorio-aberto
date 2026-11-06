@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
-import Cabecalho from '@/componentes/Cabecalho';
-import FormularioEntrar from '@/componentes/FormularioEntrar';
-import { eAdmin } from '@/lib/sessao';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import FormularioEntrar from '@/componentes/entrar/FormularioEntrar';
+import { eAdmin } from '@/lib/acesso/sessao';
 
 export const metadata = { title: 'Entrar · Consultório Aberto', robots: { index: false } };
 

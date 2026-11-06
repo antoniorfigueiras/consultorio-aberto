@@ -1,9 +1,9 @@
-import { obterCliente } from '@/lib/bd';
-import { marcarDominio } from '@/lib/dominiosPedidos';
-import { republicarSePublicado } from '@/lib/publicar';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { obterCliente } from '@/lib/base/bd';
+import { marcarDominio } from '@/lib/presenca/dominiosPedidos';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
-// No painel, o domínio tratado por nós (lib/dominiosPedidos.js): { acao: 'registado' } depois de o registares na
+// No painel, o domínio tratado por nós (lib/presenca/dominiosPedidos.js): { acao: 'registado' } depois de o registares na
 // OVHcloud e de apontares o DNS (passa a ser o domínio do site, e um site publicado publica-se logo nele), ou
 // { acao: 'cancelar' } para tirar o pedido
 export async function POST(pedido, { params }) {

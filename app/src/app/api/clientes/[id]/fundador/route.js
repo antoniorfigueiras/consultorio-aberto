@@ -1,6 +1,6 @@
-import { guardarNoCliente, obterCliente } from '@/lib/bd';
-import { fundadorDoCliente, normalizarFundador } from '@/lib/fundadores';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { guardarNoCliente, obterCliente } from '@/lib/base/bd';
+import { fundadorDoCliente, normalizarFundador } from '@/lib/pagamentos/fundadores';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O acordo de fundador: o preço combinado e, com autorização, a frase na página principal (só no painel)
 export async function PUT(pedido, { params }) {

@@ -1,4 +1,4 @@
-import { respostaManifesto } from '@/lib/pwa';
+import { respostaManifesto } from '@/lib/base/pwa';
 
 // Manifesto do painel: a tua app no telemóvel para veres os pedidos e receberes notificações
 export function GET() {

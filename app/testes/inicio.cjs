@@ -1,5 +1,5 @@
 // O painel: o Início (antes de abrir, a lista a caminho dos 180; depois, a faturação face ao plano), as metas de cada
-// mês, o menu, a lista de clientes em /painel/clientes e as definições. E as contas do plano (lib/meta.js).
+// mês, o menu, a lista de clientes em /painel/clientes e as definições. E as contas do plano (lib/numeros/meta.js).
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { APP, abrirBaseDeDados, arrancarApp, diaLisboa, entrarNoPainel, executar, fazerPedido, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
@@ -12,7 +12,7 @@ const marcada = (html, nome) => new RegExp(`<a[^>]*aria-current="page"[^>]*>${no
 
 executar(async () => {
   // ---------- As contas do plano ----------
-  const { euros, faturacaoEsperada, clientesEsperados, listaEsperada } = await import(pathToFileURL(path.join(APP, 'src/lib/meta.js')).href);
+  const { euros, faturacaoEsperada, clientesEsperados, listaEsperada } = await import(pathToFileURL(path.join(APP, 'src/lib/numeros/meta.js')).href);
   verificar(
     'o caminho da lista: 0 a 27 de fevereiro, 68 três semanas depois e as etapas, sem pausa',
     [['2027-02-27', 0], ['2027-03-21', 68], ['2027-03-28', 90], ['2027-04-11', 135], ['2027-04-18', 180], ['2027-06-01', 180]].every(([dia, total]) => Math.round(listaEsperada(dia)) === total),

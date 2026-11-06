@@ -1,11 +1,11 @@
 import { after } from 'next/server';
-import { aprovar, pedirAlteracoes } from '@/lib/aprovacao';
-import { atualizarCliente } from '@/lib/bd';
-import { notificarAdmin } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { aprovar, pedirAlteracoes } from '@/lib/pagamentos/aprovacao';
+import { atualizarCliente } from '@/lib/base/bd';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente responde na página de aprovação (/meu/aprovar): { acao: 'aprovar', versao, confirmo } ou
-// { acao: 'alteracoes', seccoes, texto } (lib/aprovacao.js). Recebes uma notificação com a resposta.
+// { acao: 'alteracoes', seccoes, texto } (lib/pagamentos/aprovacao.js). Recebes uma notificação com a resposta.
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();

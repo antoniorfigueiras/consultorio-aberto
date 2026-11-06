@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { linkDeEntrada } from '@/lib/acesso';
+import { linkDeEntrada } from '@/lib/acesso/acesso';
 
 export const metadata = { title: 'Entrar · O meu consultório', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';

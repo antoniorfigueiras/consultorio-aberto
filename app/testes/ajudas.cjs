@@ -156,7 +156,7 @@ async function entrarComoCliente(admin, clienteId) {
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
-// Entra na app por um link, como uma pessoa: abre o link (que leva à página «Entrar») e toca em «Entrar» (lib/acesso.js).
+// Entra na app por um link, como uma pessoa: abre o link (que leva à página «Entrar») e toca em «Entrar» (lib/acesso/acesso.js).
 // aparelho: o cookie ca_aparelho de uma entrada anterior (o mesmo aparelho). Devolve { estado, local, sessao, aparelho }:
 // o estado e o Location do toque em «Entrar» (ou, se o link não serve, os da abertura) e os cookies novos.
 async function entrarPeloLink(link, { aparelho = '', agente = IPHONE } = {}) {

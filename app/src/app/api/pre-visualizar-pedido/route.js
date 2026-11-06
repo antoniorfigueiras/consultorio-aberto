@@ -1,8 +1,8 @@
-import { dadosDoAssistente } from '@/lib/assistente';
-import { clienteDeExemplo } from '@/lib/exemplo';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { paginasCliente, respostaHtml } from '@/lib/modelo';
-import { textosDaBiblioteca, tomDoSite } from '@/lib/textosDoSite';
+import { dadosDoAssistente } from '@/lib/pedido/assistente';
+import { clienteDeExemplo } from '@/lib/sites/exemplo';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { paginasCliente, respostaHtml } from '@/lib/sites/modelo';
+import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
 
 // Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada, por isso também
 // funciona antes de abrir, para experimentar (os pedidos, esses, só depois).
@@ -23,7 +23,7 @@ export async function POST(pedido) {
 
   const respostas = corpo?.respostas ?? {};
   const dados = dadosDoAssistente(respostas, { rascunho: true });
-  // Os textos da biblioteca, como no pedido (lib/textosDoSite.js), sem contar com os outros sites: sem cidade ainda,
+  // Os textos da biblioteca, como no pedido (lib/textos/textosDoSite.js), sem contar com os outros sites: sem cidade ainda,
   // a frase diz "na tua cidade"
   Object.assign(
     dados,
@@ -35,7 +35,7 @@ export async function POST(pedido) {
   // O logótipo e as fotografias do consultório, também só no browser
   if (blob(corpo?.logotipoPrevia)) {
     dados.logotipo = corpo.logotipoPrevia;
-    // O tom, medido no browser (lib/aspeto.js, tomDoLogotipo)
+    // O tom, medido no browser (lib/sites/aspeto.js, tomDoLogotipo)
     if (['escuro', 'claro'].includes(corpo?.logotipoTom)) dados.logotipoTom = corpo.logotipoTom;
   }
   if (Array.isArray(corpo?.galeriaPrevia)) dados.galeria = corpo.galeriaPrevia.filter(blob).slice(0, 4);

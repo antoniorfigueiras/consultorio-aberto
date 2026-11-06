@@ -236,10 +236,10 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
 - os dias do aviso e «Sem vagas» a tirar as horas;
 - no site, até 8 horas, com o nome de quem dá a consulta numa clínica;
 - a publicação diária dos sites com agenda;
-- as pedidas que voltam ao site depois de 24 horas (`lib/agenda.js`, `componentes/AgendaMeu.js`, teste `agenda`).
+- as pedidas que voltam ao site depois de 24 horas (`lib/agenda/agenda.js`, `componentes/app/AgendaMeu.js`, teste `agenda`).
 
 **Feito depois, no mesmo dia:**
-- a hora tocada no site fica pedida e sai do site durante 24 horas (`lib/pedidas.js`);
+- a hora tocada no site fica pedida e sai do site durante 24 horas (`lib/agenda/pedidas.js`);
 - a notificação «Ficou marcado?», com os botões «Sim, tirar do site» e «Ainda não»;
 - a mensagem de confirmação, enviada pelo WhatsApp sem precisarmos do número do paciente;
 - a página «A sua consulta» (`marcado.html`), que guarda a consulta no calendário do paciente, com um lembrete na véspera, e monta-se no telemóvel dele.

@@ -8,7 +8,7 @@ import { atributos, html } from '../html.js';
  */
 export function imagemHtml(imagem, { tamanhos = '100vw', prioridade = false, largura = 1200, altura = 900, classe = '' } = {}) {
   if (!imagem) return '';
-  // O corte (o arco, o círculo, o quadrado) centra-se no foco da fotografia, quando se sabe (lib/fotografias.js)
+  // O corte (o arco, o círculo, o quadrado) centra-se no foco da fotografia, quando se sabe (lib/imagens/fotografias.js)
   const foco = imagem.foco ? `object-position:${imagem.foco[0]}% ${imagem.foco[1]}%` : false;
   // O alt vai sempre, mesmo vazio (uma fotografia decorativa): sem ele, os leitores de ecrã leem o nome do ficheiro
   const img = html`<img${atributos({ class: classe, src: imagem.src })} alt="${imagem.alt ?? ''}"${atributos({ width: largura, height: altura, style: foco, loading: prioridade ? false : 'lazy', fetchpriority: prioridade ? 'high' : false, decoding: 'async' })}>`;

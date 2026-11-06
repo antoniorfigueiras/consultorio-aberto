@@ -1,7 +1,7 @@
-import { guardarNoCliente } from '@/lib/bd';
-import { googleDoCliente } from '@/lib/google';
-import { notificarAdmin } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { guardarNoCliente } from '@/lib/base/bd';
+import { googleDoCliente } from '@/lib/presenca/google';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente diz na app que já confirmou o consultório e nos juntou como gestores: é a nossa vez de completar o perfil
 export async function POST() {

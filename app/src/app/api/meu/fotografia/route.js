@@ -1,9 +1,9 @@
 import { after } from 'next/server';
-import { atualizarCliente } from '@/lib/bd';
-import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { republicarSePublicado } from '@/lib/publicar';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { atualizarCliente } from '@/lib/base/bd';
+import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/imagens/fotografias';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente troca a fotografia na app "O meu consultório"
 export async function POST(pedido) {

@@ -1,7 +1,7 @@
 // O novo desenho dos sites dos clientes: famílias de desenho com uma identidade gerada para cada pessoa (ver o plano em
 // README, "Sites dos clientes"). Todos os sites o usam: um sem dados.identidade válida recebe a da migração antes de chegar
-// aqui (lib/modelo.js, clienteComIdentidade).
-import { corpoHtml } from '../modelo';
+// aqui (lib/sites/modelo.js, clienteComIdentidade).
+import { corpoHtml } from './modelo';
 import { contextoDoSite } from './contexto.js';
 import { familiaDe } from './familias/index.js';
 import { imagemHtml } from './familias/comuns.js';
@@ -11,7 +11,7 @@ import { botao, documento } from './pagina.js';
 import { paginaDaConsulta } from './marcado.js';
 import { avisoDePrivacidade } from './privacidade.js';
 
-/** Se a identidade guardada deste cliente serve (senão, lib/modelo.js dá-lhe a da migração) */
+/** Se a identidade guardada deste cliente serve (senão, lib/sites/modelo.js dá-lhe a da migração) */
 export const usaNovoDesenho = (dados) => {
   const identidade = normalizarIdentidade(dados?.identidade);
   return Boolean(identidade && familiaDe(identidade.familia));

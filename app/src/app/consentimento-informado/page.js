@@ -1,18 +1,18 @@
 import { headers } from 'next/headers';
-import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
-import CampoTelefone from '@/componentes/CampoTelefone';
-import CamposDaProfissao from '@/componentes/CamposDaProfissao';
-import LembrarDados from '@/componentes/LembrarDados';
-import SugestoesDoCampo from '@/componentes/SugestoesDoCampo';
-import VerificarFormulario from '@/componentes/VerificarFormulario';
-import PreVisualizacaoDocumento from '@/componentes/PreVisualizacaoDocumento';
-import ScriptOrigem from '@/componentes/ScriptOrigem';
-import { DURACOES, ONDE, TITULOS } from '@/lib/assistente';
-import { PROFISSOES } from '@/lib/profissao';
-import { ERROS_DO_FORMULARIO } from '@/lib/consentimento';
-import { preLancamento } from '@/lib/lancamento';
-import { profissoesVisiveis } from '@/lib/modelo';
-import { origemPrincipal } from '@/lib/origens';
+import CabecalhoDoSite from '@/componentes/publico/CabecalhoDoSite';
+import CampoTelefone from '@/componentes/comuns/CampoTelefone';
+import CamposDaProfissao from '@/componentes/publico/CamposDaProfissao';
+import LembrarDados from '@/componentes/publico/LembrarDados';
+import SugestoesDoCampo from '@/componentes/publico/SugestoesDoCampo';
+import VerificarFormulario from '@/componentes/publico/VerificarFormulario';
+import PreVisualizacaoDocumento from '@/componentes/publico/PreVisualizacaoDocumento';
+import ScriptOrigem from '@/componentes/publico/ScriptOrigem';
+import { DURACOES, ONDE, TITULOS } from '@/lib/pedido/assistente';
+import { PROFISSOES } from '@/lib/pedido/profissao';
+import { ERROS_DO_FORMULARIO } from '@/lib/publico/consentimento';
+import { preLancamento } from '@/lib/publico/lancamento';
+import { profissoesVisiveis } from '@/lib/sites/modelo';
+import { origemPrincipal } from '@/lib/numeros/origens';
 
 export const metadata = {
   title: 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis · Consultório Aberto',
@@ -56,7 +56,7 @@ const Certo = () => (
   </svg>
 );
 
-// Ferramenta grátis para atrair profissionais (lib/consentimento.js): escolhe-se o documento, escrevem-se os dados e o
+// Ferramenta grátis para atrair profissionais (lib/publico/consentimento.js): escolhe-se o documento, escrevem-se os dados e o
 // documento abre num separador novo, para o formulário ficar preenchido. Funciona sem JavaScript; com ele, a folha ao
 // lado (no computador) preenche-se enquanto se escreve. No fim, leva à lista ou ao /comecar.
 export default async function ConsentimentoInformado({ searchParams }) {

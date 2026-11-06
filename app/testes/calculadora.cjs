@@ -1,4 +1,4 @@
-// A calculadora "Quanto cobrar por consulta?" (/quanto-cobrar): as contas de lib/calculadora.js com os valores de
+// A calculadora "Quanto cobrar por consulta?" (/quanto-cobrar): as contas de lib/publico/calculadora.js com os valores de
 // modelos/fiscal.json, comparadas com contas feitas à mão, e a página (as duas perguntas e as ligações partilhadas).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -12,7 +12,7 @@ const SEM_SALARIO = { salarioMes: 0, anoAtividade: 3, irsJovemAno: 0 };
 const NUMEROS = { consultasSemana: 15, semanasAno: 44, faltas: 0, custosMes: 250 };
 
 executar(async () => {
-  const contas = await import(pathToFileURL(path.join(APP, 'src/lib/calculadora.js')).href);
+  const contas = await import(pathToFileURL(path.join(APP, 'src/lib/publico/calculadora.js')).href);
   const { contasDoAno, irsDoAno, liquidoPorPreco, parametrosDaLigacao, precoPorConsulta, salarioEquivalente, segurancaSocialDoAno, valoresDaLigacao } = contas;
 
   // A Segurança Social: 21,4 % sobre 70 %, o mínimo de 20 € por mês, o teto de 12 IAS e as isenções

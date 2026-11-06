@@ -1,7 +1,7 @@
-import { propostasDaExperiencia } from '@/lib/experimenta';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
+import { propostasDaExperiencia } from '@/lib/publico/experimenta';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
 
-// As três propostas da secção "Experimenta" da página principal (lib/experimenta.js), em HTML, para o nome que se está a
+// As três propostas da secção "Experimenta" da página principal (lib/publico/experimenta.js), em HTML, para o nome que se está a
 // escrever. GET ?nome=Joana%20Silva&ronda=0&escolhida=0. Pede-se a cada nome (com uma pausa entre teclas) e a cada
 // "Outras três".
 export async function GET(pedido) {

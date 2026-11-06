@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { TIPOS } from '@/lib/caminhos';
-import { clienteDeExemploNovo, imagemDeExemplo } from '@/lib/exemplos';
-import { comFaixaDeExemplo } from '@/lib/exemplo';
-import { paginaTexto, paginasCliente, respostaHtml } from '@/lib/modelo';
-import { ligacoesServidor, naoEncontrado } from '@/lib/vistas';
+import { TIPOS } from '@/lib/base/caminhos';
+import { clienteDeExemploNovo, imagemDeExemplo } from '@/lib/sites/exemplos';
+import { comFaixaDeExemplo } from '@/lib/sites/exemplo';
+import { paginaTexto, paginasCliente, respostaHtml } from '@/lib/sites/modelo';
+import { ligacoesServidor, naoEncontrado } from '@/lib/base/vistas';
 
 export const dynamic = 'force-dynamic';
 
-// Os sites de exemplo do novo desenho (lib/exemplos.js): /exemplos/<nome>, a privacidade, os textos e as imagens
+// Os sites de exemplo do novo desenho (lib/sites/exemplos.js): /exemplos/<nome>, a privacidade, os textos e as imagens
 export async function GET(_pedido, { params }) {
   const [nome, ...resto] = (await params).caminho;
   const cliente = clienteDeExemploNovo(nome);

@@ -1,8 +1,8 @@
-import { emailConfigurado, enviarEmail } from '@/lib/email';
-import { mensagemDeLancamento } from '@/lib/lancamento';
-import { configPrincipal } from '@/lib/modelo';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { emailConfigurado, enviarEmail } from '@/lib/base/email';
+import { mensagemDeLancamento } from '@/lib/publico/lancamento';
+import { configPrincipal } from '@/lib/sites/modelo';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 // Envia-te o email do lançamento, tal como vai sair, para o veres antes de o mandares à lista (email em config.json)
 export async function POST(pedido) {

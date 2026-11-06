@@ -1,6 +1,6 @@
 // A passagem do desenho antigo (o estilo, a cor e a letra que os sites tinham até 3/11/2026) para uma identidade do novo
 // desenho: a família vem do estilo e da letra, e o tom e o croma da cor, para o site mudar o menos possível. Corre ao abrir
-// a base de dados (lib/bd.js, migrarIdentidades) e nos pedidos sem proposta (lib/assistente.js). O desenho antigo foi
+// a base de dados (lib/base/bd.js, migrarIdentidades) e nos pedidos sem proposta (lib/pedido/assistente.js). O desenho antigo foi
 // apagado: as cores dele ficam só aqui. Corre no browser e no servidor.
 import { hexParaRgb, rgbParaOklch } from './cor.js';
 

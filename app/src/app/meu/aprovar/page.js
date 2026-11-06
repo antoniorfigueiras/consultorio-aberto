@@ -1,16 +1,16 @@
 import { redirect } from 'next/navigation';
-import AprovarSite from '@/componentes/AprovarSite';
-import { MAXIMO_TEXTO_DAS_ALTERACOES, SECCOES_DAS_ALTERACOES, faltaLegal, listaDoQueFalta, versaoDoSite } from '@/lib/aprovacao';
-import { cobrancasDoCliente, pagamentosDoCliente } from '@/lib/bd';
-import { cobrancaParaOBrowser } from '@/lib/cobrancas';
-import { eupagoLigado, telemovelPortugues } from '@/lib/eupago';
-import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
-import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
-import { clienteDaSessao } from '@/lib/sessao';
+import AprovarSite from '@/componentes/app/AprovarSite';
+import { MAXIMO_TEXTO_DAS_ALTERACOES, SECCOES_DAS_ALTERACOES, faltaLegal, listaDoQueFalta, versaoDoSite } from '@/lib/pagamentos/aprovacao';
+import { cobrancasDoCliente, pagamentosDoCliente } from '@/lib/base/bd';
+import { cobrancaParaOBrowser } from '@/lib/pagamentos/cobrancas';
+import { eupagoLigado, telemovelPortugues } from '@/lib/pagamentos/eupago';
+import { fundadorDoCliente, precosDoCliente } from '@/lib/pagamentos/fundadores';
+import { configPrincipal, linkDeMensagem } from '@/lib/sites/modelo';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
 
 export const metadata = { title: 'Aprovar o site · O meu consultório' };
 
-// A página de aprovação (lib/aprovacao.js): o site antes de publicado, só para o cliente, com "Aprovar" e "Pedir
+// A página de aprovação (lib/pagamentos/aprovacao.js): o site antes de publicado, só para o cliente, com "Aprovar" e "Pedir
 // alterações". Chega-se a ela pelo link de "Enviar para aprovação" (no painel) ou pelo aviso no topo da app.
 export default async function Aprovar() {
   const cliente = await clienteDaSessao();
@@ -23,7 +23,7 @@ export default async function Aprovar() {
   const aprovacao = dados.aprovacao;
   const quemEscreve = clinica ? `Olá! Escrevo em nome de ${dados.nome}.` : `Olá, sou ${dados.nome}.`;
   const precos = precosDoCliente(fundadorDoCliente(cliente.id), cliente);
-  // A entrada pela app (lib/cobrancas.js): a referência por pagar, se já houver, e o pagamento, se já chegou (por
+  // A entrada pela app (lib/pagamentos/cobrancas.js): a referência por pagar, se já houver, e o pagamento, se já chegou (por
   // aqui ou registado no painel)
   const cobrancas = cobrancasDoCliente(cliente.id);
   const pagaPorAqui = cobrancas.find((cobranca) => cobranca.tipo === 'entrada' && cobranca.estado === 'paga');

@@ -1,10 +1,10 @@
 import { after } from 'next/server';
-import { desistirDoDominio, pedirDominio } from '@/lib/dominiosPedidos';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { notificarAdmin } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { desistirDoDominio, pedirDominio } from '@/lib/presenca/dominiosPedidos';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
-// Na app: o cliente pede o domínio tratado por nós (lib/dominiosPedidos.js), ou desiste enquanto não está registado
+// Na app: o cliente pede o domínio tratado por nós (lib/presenca/dominiosPedidos.js), ou desiste enquanto não está registado
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();

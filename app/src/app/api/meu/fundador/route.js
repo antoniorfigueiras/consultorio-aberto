@@ -1,7 +1,7 @@
-import { guardarNoCliente } from '@/lib/bd';
-import { fundadorDoCliente } from '@/lib/fundadores';
-import { notificarAdmin } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { guardarNoCliente } from '@/lib/base/bd';
+import { fundadorDoCliente } from '@/lib/pagamentos/fundadores';
+import { notificarAdmin } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente retira, na app, a autorização para aparecer na página principal. Sai logo da página; o preço combinado fica.
 export async function DELETE() {

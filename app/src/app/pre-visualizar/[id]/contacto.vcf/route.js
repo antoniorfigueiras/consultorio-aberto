@@ -1,7 +1,7 @@
-import { obterCliente } from '@/lib/bd';
-import { eAdmin } from '@/lib/sessao';
-import { contactoDoCliente, respostaVcard } from '@/lib/vcard';
-import { naoEncontrado, redirecionar } from '@/lib/vistas';
+import { obterCliente } from '@/lib/base/bd';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { contactoDoCliente, respostaVcard } from '@/lib/sites/vcard';
+import { naoEncontrado, redirecionar } from '@/lib/base/vistas';
 
 // "Guardar nos contactos" na pré-visualização do painel
 export async function GET(_pedido, { params }) {

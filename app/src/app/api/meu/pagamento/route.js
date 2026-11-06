@@ -1,8 +1,8 @@
-import { cobrancaDoCliente, cobrancaParaOBrowser, pagar } from '@/lib/cobrancas';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { cobrancaDoCliente, cobrancaParaOBrowser, pagar } from '@/lib/pagamentos/cobrancas';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
-// Pagar a entrada na página de aprovação (lib/cobrancas.js): POST { metodo: 'multibanco' } ou { metodo: 'mbway', telemovel }
+// Pagar a entrada na página de aprovação (lib/pagamentos/cobrancas.js): POST { metodo: 'multibanco' } ou { metodo: 'mbway', telemovel }
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();

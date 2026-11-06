@@ -235,8 +235,8 @@ executar(async () => {
     verificar('guardar a equipa outra vez não lhe tira a fotografia', r.status === 200 && Boolean(base.cliente('Clínica Mente Serena').dados.equipa[1].fotografia));
     await publicar(admin, clinica.id);
     verificar('e ela aparece na equipa do site', lerPublicado(app, clinica.slug).includes(`alt="Fotografia de ${segundo.nome}"`));
-    // Como as outras fotografias (lib/fotografias.js): o foco ao lado dela, o corte no site e as versões WebP; no painel,
-    // a marcação do ponto (componentes/AcertarFoco.js)
+    // Como as outras fotografias (lib/imagens/fotografias.js): o foco ao lado dela, o corte no site e as versões WebP; no painel,
+    // a marcação do ponto (componentes/editar/AcertarFoco.js)
     const daEquipa = base.cliente('Clínica Mente Serena').dados.equipa[1].fotografia;
     const { foco: focoDaEquipa } = JSON.parse(fs.readFileSync(path.join(app.dados, 'fotografias', `${daEquipa}.json`), 'utf8'));
     const doMembro = lerPublicado(app, clinica.slug).match(new RegExp(`<img[^>]*alt="Fotografia de ${segundo.nome}"[^>]*>`))?.[0] ?? segundo.nome;

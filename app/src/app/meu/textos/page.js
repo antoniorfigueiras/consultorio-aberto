@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
-import { dataPorExtenso } from '@/lib/modelo';
-import { clienteDaSessao } from '@/lib/sessao';
-import { MAXIMO_TEXTOS, textosOrdenados } from '@/lib/textos';
+import { dataPorExtenso } from '@/lib/sites/modelo';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
+import { MAXIMO_TEXTOS, textosOrdenados } from '@/lib/textos/textos';
 
 export const metadata = { title: 'Os meus textos · O meu consultório' };
 

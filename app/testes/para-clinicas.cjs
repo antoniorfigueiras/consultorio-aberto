@@ -1,4 +1,4 @@
-// A página para clínicas e equipas (/clinicas, src/lib/paginaDasClinicas.js) e a inscrição de clínicas na lista: antes de
+// A página para clínicas e equipas (/clinicas, src/lib/publico/paginaDasClinicas.js) e a inscrição de clínicas na lista: antes de
 // abrir, os botões levam à lista, com "É para uma clínica" já marcado, e o painel conta as clínicas; depois de abrir,
 // levam ao pedido da clínica. A página principal liga para ela, e está no sitemap e nos endereços reservados.
 const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');

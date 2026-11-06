@@ -1,5 +1,5 @@
-import { guardarNotas, obterCliente } from '@/lib/bd';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { guardarNotas, obterCliente } from '@/lib/base/bd';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 const MAXIMO_NOTAS = 5000;
 

@@ -1,38 +1,50 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import { after } from 'next/server';
-import { clientePorEmail, guardarLinkDeEmail } from '@/lib/bd';
-import { urlPublico } from '@/lib/caminhos';
-import { emailConfigurado, enviarEmail } from '@/lib/email';
-import { demasiadosPedidos, excedeLimite, excedeLimitePorChave } from '@/lib/limites';
-import { escapar } from '@/lib/modelo';
-import { hashToken } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { resumoDoCodigo } from '@/lib/acesso/acesso';
+import { clientePorEmail, guardarCodigoDeEntrada, guardarLinkDeEmail } from '@/lib/base/bd';
+import { urlPublico } from '@/lib/base/caminhos';
+import { emailConfigurado, enviarEmail } from '@/lib/base/email';
+import { demasiadosPedidos, excedeLimite, excedeLimitePorChave } from '@/lib/base/limites';
+import { escapar } from '@/lib/sites/modelo';
+import { hashToken } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
-// O link vale durante meia hora e serve uma vez: só o toque em «Entrar» o gasta, e os programas de email que abrem os
-// links para os verificar não o gastam (lib/acesso.js)
+// O código e o link valem meia hora e servem uma vez: o link só se gasta com o toque em «Entrar», por isso os programas
+// de email que abrem os links para os verificar não o gastam (lib/acesso/acesso.js)
 const VALIDADE = 30 * 60_000;
 
-// A mensagem com o link, em texto e em HTML
-function mensagem(cliente, link) {
+// A mensagem com o código e o link, em texto e em HTML
+function mensagem(cliente, codigo, link) {
   const primeiroNome = cliente.dados.nome.trim().split(/\s+/)[0];
+  const codigoLegivel = `${codigo.slice(0, 3)} ${codigo.slice(3)}`;
   const paragrafos = [
     `Olá, ${primeiroNome}!`,
-    'Para entrares na app O meu consultório, abre este link:',
+    'Para entrares na app O meu consultório, escreve este código no ecrã de entrada:',
+    codigoLegivel,
+    'Ou abre este link:',
     link,
-    'O link funciona durante 30 minutos e serve uma vez. Se usas a app instalada no iPhone, copia o link e cola-o no ecrã de entrada da app.',
-    'Se não pediste este email, podes ignorá-lo: sem o link, ninguém entra.',
+    'O código e o link funcionam durante 30 minutos e servem uma vez.',
+    'Se não pediste este email, podes ignorá-lo: sem o código ou o link, ninguém entra.',
     'Consultório Aberto',
   ];
   return {
-    assunto: 'O teu link para entrar na app O meu consultório',
+    assunto: 'O teu código para entrar na app O meu consultório',
     texto: paragrafos.join('\n\n'),
-    html: paragrafos.map((paragrafo) => (paragrafo === link ? `<p><a href="${escapar(link)}">${escapar(link)}</a></p>` : `<p>${escapar(paragrafo)}</p>`)).join('\n'),
+    html: paragrafos
+      .map((paragrafo) =>
+        paragrafo === link
+          ? `<p><a href="${escapar(link)}">${escapar(link)}</a></p>`
+          : paragrafo === codigoLegivel
+            ? `<p style="font-size:28px;font-weight:700;letter-spacing:4px">${escapar(codigoLegivel)}</p>`
+            : `<p>${escapar(paragrafo)}</p>`,
+      )
+      .join('\n'),
   };
 }
 
-// Quem perdeu o acesso à app pede um link novo, para o email que nos deu. A resposta é sempre a mesma, exista ou não
-// o email, e o email sai depois de responder: assim ninguém fica a saber quem é cliente. O link novo não termina
-// as sessões abertas nem desativa o link enviado pelo painel.
+// Quem quer entrar noutro aparelho (ou perdeu o acesso) pede um código, para o email que nos deu. A resposta é sempre
+// a mesma, exista ou não o email, e o email sai depois de responder: assim ninguém fica a saber quem é cliente. O
+// pedido não termina as sessões abertas nem desativa o link enviado pelo painel.
 export async function POST(pedido) {
   if (!emailConfigurado()) {
     return Response.json({ ok: false, erro: 'O envio de emails ainda não está ligado. Pede-nos o link por mensagem.' }, { status: 503 });
@@ -47,12 +59,14 @@ export async function POST(pedido) {
   }
 
   const cliente = clientePorEmail(email);
-  // No máximo três links por hora para o mesmo email: ninguém consegue encher a caixa de outra pessoa
+  // No máximo três emails por hora para o mesmo endereço: ninguém consegue encher a caixa de outra pessoa
   if (cliente && !excedeLimitePorChave('link-email-destino', email, 3, 60 * 60)) {
     const token = randomBytes(24).toString('base64url');
+    const codigo = String(randomInt(0, 1_000_000)).padStart(6, '0');
     guardarLinkDeEmail(cliente.id, hashToken(token), Date.now() + VALIDADE);
+    guardarCodigoDeEntrada(cliente.id, resumoDoCodigo(cliente.id, codigo), Date.now() + VALIDADE);
     const link = `${urlPublico() || (await origemDoPedido())}/meu/entrar?t=${token}`;
-    const { assunto, texto, html } = mensagem(cliente, link);
+    const { assunto, texto, html } = mensagem(cliente, codigo, link);
     after(() => enviarEmail({ para: email, assunto, texto, html }));
   }
   return Response.json({ ok: true });

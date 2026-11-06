@@ -1,9 +1,9 @@
 // O que o site de um cliente diz, já decidido e organizado, para cada família de desenho só se ocupar da forma: os
 // textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
-// metadados e o script. As regras e as peças partilhadas vêm de lib/modelo.js.
-import { MAXIMO_NO_SITE, formaDeMarcar, horasLivresDe } from '../agenda';
-import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, mensagemHorario } from '../disponibilidade';
-import { infoDaFotografia, nomeWebp, versoesWebp } from '../fotografias';
+// metadados e o script. As regras e as peças partilhadas vêm de lib/sites/modelo.js.
+import { MAXIMO_NO_SITE, formaDeMarcar, horasLivresDe } from '../agenda/agenda';
+import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, mensagemHorario } from '../agenda/disponibilidade';
+import { infoDaFotografia, nomeWebp, versoesWebp } from '../imagens/fotografias';
 import {
   LINGUAS,
   TEXTO_VAGAS,
@@ -24,10 +24,10 @@ import {
   seloDaEquipa,
   simboloDecorativo,
   tipoDoJsonLd,
-} from '../modelo';
-import { daProfissao } from '../profissao';
-import { servicosDe } from '../servicos';
-import { resumo, textosOrdenados } from '../textos';
+} from './modelo';
+import { daProfissao } from '../pedido/profissao';
+import { servicosDe } from '../pedido/servicos';
+import { resumo, textosOrdenados } from '../textos/textos';
 import { escapar } from './html.js';
 import { identidadeDoSite } from './identidade/index.js';
 import { iniciaisDe } from './identidade/monograma.js';
@@ -40,7 +40,7 @@ const passosOnline = (voz) => [
 ];
 
 /**
- * O contexto do site de um cliente. ligacoes: os caminhos (ver lib/vistas.js e lib/publicar.js), com raizSites para os
+ * O contexto do site de um cliente. ligacoes: os caminhos (ver lib/base/vistas.js e lib/sites/publicar.js), com raizSites para os
  * ficheiros do novo desenho (CSS, letras), raizFotografia, links das páginas, urlSite, urlRede, urlEstatisticas,
  * comWebp, semScripts e imagemDePartilha (o ficheiro da imagem da partilha do link, lib/sites/partilha.js).
  */
@@ -54,7 +54,7 @@ export function contextoDoSite(cliente, ligacoes) {
   const clinica = dados.tipo === 'clinica';
   const whatsapp = dados.whatsapp || dados.telefone;
   const online = dados.online !== 'nao';
-  // "Consulta" ou "sessão", como cada profissão diz (lib/profissao.js): na fisioterapia e na terapia da fala, sessões
+  // "Consulta" ou "sessão", como cada profissão diz (lib/pedido/profissao.js): na fisioterapia e na terapia da fala, sessões
   const { sessao, sessoes } = daProfissao(dados.profissao);
   const palavras = {
     sessao,
@@ -90,7 +90,7 @@ export function contextoDoSite(cliente, ligacoes) {
       };
 
   // ---------- Imagens: a JPG e, no site publicado, também WebP nas larguras que a fotografia tem ----------
-  // foco: o ponto mais importante da fotografia (a cara, num retrato), em percentagem (lib/fotografias.js); os cortes de
+  // foco: o ponto mais importante da fotografia (a cara, num retrato), em percentagem (lib/imagens/fotografias.js); os cortes de
   // cada família centram-se nele (comuns.js, imagemHtml)
   const srcDe = (nome) => ligacoes.raizFotografia + nome;
   const imagem = (nome, alt) =>
@@ -125,7 +125,7 @@ export function contextoDoSite(cliente, ligacoes) {
   const vagas = TEXTO_VAGAS[dados.vagas] || dados.vagas === 'oculto' ? dados.vagas : 'sim';
   const semVagas = vagas === 'nao';
   const naRede = dados.rede === 'sim';
-  // O botão «Marcar online» só com a forma «Na minha agenda online» (lib/agenda.js)
+  // O botão «Marcar online» só com a forma «Na minha agenda online» (lib/agenda/agenda.js)
   const marcacao = semVagas || formaDeMarcar(dados) !== 'link' ? '' : dados.marcacaoOnline || '';
   const whatsappLink = linkWhatsapp(whatsapp, 'Olá, gostaria de marcar uma consulta.');
   const telLink = `tel:+${numeroInternacional(dados.telefone)}`;
@@ -166,7 +166,7 @@ export function contextoDoSite(cliente, ligacoes) {
   const outrasLinguas = linguas.filter((nome) => nome !== 'Português');
   const frasesDasLinguas = outrasLinguas.filter((nome) => LINGUAS[nome]?.frase).map((nome) => ({ codigo: LINGUAS[nome].codigo, frase: LINGUAS[nome].frase }));
 
-  // ---------- Serviços: os que houver, ou um só feito da duração e do preço (lib/servicos.js) ----------
+  // ---------- Serviços: os que houver, ou um só feito da duração e do preço (lib/pedido/servicos.js) ----------
   const servicos = servicosDe(dados);
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
@@ -188,7 +188,7 @@ export function contextoDoSite(cliente, ligacoes) {
     criadoEm: texto.criadoEm,
     atualizadoEm: texto.atualizadoEm,
   }));
-  // As próprias (lib/perguntas.js) primeiro; uma da profissão que a pessoa escreveu à sua maneira sai, para não repetir
+  // As próprias (lib/pedido/perguntas.js) primeiro; uma da profissão que a pessoa escreveu à sua maneira sai, para não repetir
   const proprias = Array.isArray(dados.perguntas) ? dados.perguntas.filter((item) => item?.pergunta && item?.resposta) : [];
   const chave = (texto) => texto.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase().trim();
   const escritas = new Set(proprias.map((item) => chave(item.pergunta)));
@@ -211,7 +211,7 @@ export function contextoDoSite(cliente, ligacoes) {
     dados.licenca && { rotulo: 'Licença de funcionamento', valor: escapar(`N.º ${dados.licenca}`) },
     dados.nif && { rotulo: 'NIF', valor: escapar(dados.nif) },
     (dados.morada || dados.moradaProfissional) && { rotulo: 'Morada', valor: escapar(dados.morada || dados.moradaProfissional) },
-    // As regras de cada profissão do site; sem ordem (a terapia da fala), a lei que a regula (lib/modelo.js, regrasDoSite)
+    // As regras de cada profissão do site; sem ordem (a terapia da fala), a lei que a regula (lib/sites/modelo.js, regrasDoSite)
     regras.length > 0 && { rotulo: regras.length > 1 ? 'Regras das profissões' : 'Regras da profissão', valor: regras.join('<br>') },
   ].filter(Boolean);
 
@@ -285,7 +285,7 @@ export function contextoDoSite(cliente, ligacoes) {
     linguas: { todas: linguas, outras: outrasLinguas, frases: frasesDasLinguas, texto: comMaiuscula(porExtenso(linguas.map(nomeDaLingua))) },
     selos,
     areas: dados.areas ?? [],
-    // O texto de cada área, se o tiver (da biblioteca, lib/textosDoSite.js, ou escrito no painel e na app). Com algum, as
+    // O texto de cada área, se o tiver (da biblioteca, lib/textos/textosDoSite.js, ou escrito no painel e na app). Com algum, as
     // famílias mostram as áreas com o texto por baixo do nome.
     textosDasAreas: Object.fromEntries((dados.areas ?? []).map((area) => [area, String(dados.textosDasAreas?.[area] ?? '').trim()]).filter(([, texto]) => texto)),
     paraQuem: dados.paraQuem ?? [],

@@ -1,12 +1,12 @@
 import { redirect } from 'next/navigation';
-import AspetoDoSite from '@/componentes/AspetoDoSite';
-import EditarSite from '@/componentes/EditarSite';
-import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
-import { NOMES_CLIENTE } from '@/lib/campos';
-import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/modelo';
-import { servicosDe } from '@/lib/servicos';
-import { textosParaOEditor } from '@/lib/textosDoSite';
-import { clienteDaSessao } from '@/lib/sessao';
+import AspetoDoSite from '@/componentes/editar/AspetoDoSite';
+import EditarSite from '@/componentes/app/EditarSite';
+import { ocupadasParaOBrowser } from '@/lib/sites/aspetoDoSite';
+import { NOMES_CLIENTE } from '@/lib/pedido/campos';
+import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/sites/modelo';
+import { servicosDe } from '@/lib/pedido/servicos';
+import { textosParaOEditor } from '@/lib/textos/textosDoSite';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
 
@@ -35,7 +35,7 @@ export default async function MeuSite() {
           O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
         </p>
         <AspetoDoSite
-          // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/modelo.js)
+          // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
           inicial={clienteComIdentidade(cliente).dados.identidade}
           anteriores={cliente.dados.identidadesAnteriores ?? []}
           nome={nome}

@@ -1,4 +1,4 @@
-// A aprovação do site pelo cliente, antes de pagar e de publicar (src/lib/aprovacao.js): o painel envia o site, o
+// A aprovação do site pelo cliente, antes de pagar e de publicar (src/lib/pagamentos/aprovacao.js): o painel envia o site, o
 // cliente abre-o na app (só ele o vê), pede alterações ou aprova; uma versão antiga não se aprova, sem o que a lei pede
 // também não; o painel mostra a etapa de cada pedido.
 const path = require('node:path');
@@ -8,7 +8,7 @@ const { APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, e
 const LEGAL = { ers: 'E123456', nif: '123456789' };
 
 executar(async () => {
-  const { versaoDoSite } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'aprovacao.js')).href);
+  const { versaoDoSite } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'pagamentos', 'aprovacao.js')).href);
   const app = await arrancarApp();
   let base;
   try {

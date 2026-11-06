@@ -1,4 +1,4 @@
-// O domínio tratado por nós (lib/dominio.js, lib/dominioLivre.js, lib/dominiosPedidos.js): o que se pode pedir, a
+// O domínio tratado por nós (lib/presenca/dominio.js, lib/presenca/dominioLivre.js, lib/presenca/dominiosPedidos.js): o que se pode pedir, a
 // verificação de que está livre (com um WHOIS do .pt e um RDAP do .com falsos, para os testes não dependerem da
 // internet), o pedido no /comecar e na app, o cartão no painel e "Já registei", que publica o site no domínio.
 const fs = require('node:fs');
@@ -29,7 +29,7 @@ function rdapFalso() {
 
 executar(async () => {
   // ---------- O que se pode pedir e as sugestões (sem a app) ----------
-  const { arrumarDominio, erroDoDominio, sugestoesDeDominio } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'dominio.js')).href);
+  const { arrumarDominio, erroDoDominio, sugestoesDeDominio } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'presenca', 'dominio.js')).href);
   verificar('arruma o que se escreve (https://, www., maiúsculas, barras)', arrumarDominio(' https://www.JoanaSilva.pt/contactos ') === 'joanasilva.pt');
   verificar('aceita .pt e .com', !erroDoDominio('joanasilva.pt') && !erroDoDominio('joana-silva.com'));
   verificar('recusa outras terminações, acentos, hífenes nas pontas, dois hífenes e nomes de uma letra', ['joana.org', 'joão.pt', '-joana.pt', 'joana-.pt', 'jo--ana.pt', 'a.pt', 'joanasilva'].every((dominio) => erroDoDominio(dominio)));

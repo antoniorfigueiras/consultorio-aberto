@@ -133,7 +133,7 @@ executar(async () => {
     verificar('e não publica quem está por rever', !existe(app.publicar, rui.slug));
 
     // ---------- O cartaz com QR aponta para o domínio, ou para /<endereço>/ no endereço público ----------
-    // Sem os sítios onde o endereço pode partir (<wbr> e o fim numa linha só: lib/imprimir.js, enderecoParaPartir)
+    // Sem os sítios onde o endereço pode partir (<wbr> e o fim numa linha só: lib/documentos/imprimir.js, enderecoParaPartir)
     const cartaz = async (pessoa) =>
       (await pedirPeloProxy(`/meu/imprimir/cartaz-qr?cliente=${pessoa.id}`, '192.0.2.1', { headers: { cookie: admin } })).corpo.replace(/<wbr>|<span class="sem-partir">|<\/span>/g, '');
     verificar('cartaz da Joana mostra o domínio', (await cartaz(joana)).includes('joana.test'));

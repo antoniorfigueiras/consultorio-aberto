@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { COOKIE_SESSAO, DURACAO_SESSAO, criarToken, palavraPasseCerta } from '@/lib/sessao';
+import { emailEscondido, estadoDosDoisPassos } from '@/lib/acesso/doisPassos';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { COOKIE_MEIO, COOKIE_SESSAO, DURACAO_MEIO, DURACAO_SESSAO, criarToken, criarTokenMeio, palavraPasseCerta } from '@/lib/acesso/sessao';
 
-// Entrar no painel
+// Entrar no painel: a palavra-passe e, com os dois passos ativos (lib/acesso/doisPassos.js), o segundo passo
+// (app/api/sessao/segundo-passo). Até lá, a palavra-passe certa só abre o caminho para ele, durante 5 minutos.
 export async function POST(pedido) {
   // 10 tentativas por quarto de hora, em cada IP
   const espera = excedeLimite('painel', pedido, 10, 15 * 60);
@@ -23,14 +25,16 @@ export async function POST(pedido) {
     return Response.json({ ok: false, erro: 'Palavra-passe errada.' }, { status: 401 });
   }
 
+  const seguro = process.env.NODE_ENV === 'production';
+  const estado = estadoDosDoisPassos();
+  if (estado.ativos) {
+    const resposta = NextResponse.json({ ok: true, segundoPasso: { chave: estado.chaves > 0, app: estado.app, recuperacao: estado.recuperacao > 0, email: estado.email ? emailEscondido() : '' } });
+    resposta.cookies.set(COOKIE_MEIO, criarTokenMeio(), { httpOnly: true, sameSite: 'strict', secure: seguro, path: '/', maxAge: DURACAO_MEIO });
+    return resposta;
+  }
+
   const resposta = NextResponse.json({ ok: true });
-  resposta.cookies.set(COOKIE_SESSAO, criarToken(), {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: DURACAO_SESSAO,
-  });
+  resposta.cookies.set(COOKIE_SESSAO, criarToken(), { httpOnly: true, sameSite: 'lax', secure: seguro, path: '/', maxAge: DURACAO_SESSAO });
   return resposta;
 }
 

@@ -1,15 +1,15 @@
-import { comIdentidadeNova } from '@/lib/aspetoDoSite';
-import { GRUPOS_EDITOR, normalizar } from '@/lib/campos';
-import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/bd';
-import { ENDERECOS_RESERVADOS } from '@/lib/enderecos';
-import { normalizarEquipa } from '@/lib/equipa';
-import { apagarFotografias } from '@/lib/fotografias';
-import { profissoes } from '@/lib/modelo';
-import { retirarSite } from '@/lib/publicar';
-import { normalizarPerguntas } from '@/lib/perguntas';
-import { espelhoDaPrincipal, normalizarServicos } from '@/lib/servicos';
-import { normalizarTextosDasAreas } from '@/lib/textosDoSite';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { comIdentidadeNova } from '@/lib/sites/aspetoDoSite';
+import { GRUPOS_EDITOR, normalizar } from '@/lib/pedido/campos';
+import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/base/bd';
+import { ENDERECOS_RESERVADOS } from '@/lib/sites/enderecos';
+import { normalizarEquipa } from '@/lib/pedido/equipa';
+import { apagarFotografias } from '@/lib/imagens/fotografias';
+import { profissoes } from '@/lib/sites/modelo';
+import { retirarSite } from '@/lib/sites/publicar';
+import { normalizarPerguntas } from '@/lib/pedido/perguntas';
+import { espelhoDaPrincipal, normalizarServicos } from '@/lib/pedido/servicos';
+import { normalizarTextosDasAreas } from '@/lib/textos/textosDoSite';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
 
@@ -36,7 +36,7 @@ export async function PUT(pedido, { params }) {
   const profissao = Object.hasOwn(profissoes(), corpo.profissao) ? profissoes()[corpo.profissao] : null;
   if (!profissao || (profissao.oculta && corpo.profissao !== cliente.dados.profissao)) erros.profissao = 'Escolhe uma profissão.';
 
-  // Numa clínica, a cédula é de cada pessoa da equipa (lib/equipa.js), e a equipa tem de ter alguém
+  // Numa clínica, a cédula é de cada pessoa da equipa (lib/pedido/equipa.js), e a equipa tem de ter alguém
   const clinica = dados.tipo === 'clinica';
   if (clinica) delete erros.cedula;
   let equipa = cliente.dados.equipa;
@@ -47,7 +47,7 @@ export async function PUT(pedido, { params }) {
   }
   if (clinica && !equipa?.length && !erros.equipa) erros.equipa = 'Junta pelo menos um profissional à equipa.';
 
-  // Os serviços (componentes/EditarServicos.js, lib/servicos.js): a duração e o preço da consulta principal ficam também
+  // Os serviços (componentes/editar/EditarServicos.js, lib/pedido/servicos.js): a duração e o preço da consulta principal ficam também
   // em duracao e preco, para o diretório e os cartões
   let servicos = null;
   if (corpo.servicos !== undefined && corpo.servicos !== '') {
@@ -56,7 +56,7 @@ export async function PUT(pedido, { params }) {
     else servicos = lidos.servicos;
   }
 
-  // As perguntas frequentes próprias (componentes/EditarPerguntas.js, lib/perguntas.js)
+  // As perguntas frequentes próprias (componentes/editar/EditarPerguntas.js, lib/pedido/perguntas.js)
   let perguntas = null;
   if (corpo.perguntas !== undefined) {
     const lidas = normalizarPerguntas(corpo.perguntas, { profissao: corpo.profissao ?? cliente.dados.profissao });
@@ -64,7 +64,7 @@ export async function PUT(pedido, { params }) {
     else perguntas = lidas.perguntas;
   }
 
-  // O texto de cada área (componentes/EditarTextosDasAreas.js, lib/textosDoSite.js): só os das áreas guardadas agora
+  // O texto de cada área (componentes/editar/EditarTextosDasAreas.js, lib/textos/textosDoSite.js): só os das áreas guardadas agora
   let textosDasAreas = null;
   if (corpo.textosDasAreas !== undefined) {
     const lidos = normalizarTextosDasAreas(corpo.textosDasAreas, { areas: dados.areas ?? cliente.dados.areas ?? [], profissao: corpo.profissao ?? cliente.dados.profissao });
@@ -77,7 +77,7 @@ export async function PUT(pedido, { params }) {
     erros.dominio = 'Já existe outro cliente com este domínio.';
   }
 
-  // O aspeto escolhido em "O aspeto do site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem isto,
+  // O aspeto escolhido em "O aspeto do site" e ainda não guardado vem junto (componentes/editar/AspetoDoSite.js): sem isto,
   // o "Guardar" e o "Publicar" deixavam-no para trás
   let aspeto = {};
   if (corpo.identidade != null) {

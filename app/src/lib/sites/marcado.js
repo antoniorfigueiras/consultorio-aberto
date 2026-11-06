@@ -1,4 +1,4 @@
-// A página «A sua consulta» (marcado.html) de cada site com agenda (lib/agenda.js). O profissional envia-a ao paciente
+// A página «A sua consulta» (marcado.html) de cada site com agenda (lib/agenda/agenda.js). O profissional envia-a ao paciente
 // na mensagem de confirmação, com a consulta no fim da ligação: marcado.html#d=2026-11-10T15:00&m=50&o=consultorio&c=…
 // A página monta-se no telemóvel do paciente, a partir dessa ligação: a data e a hora nunca chegam ao servidor (o que
 // vem depois do # não sai do browser). «Guardar no meu calendário» cria lá mesmo um ficheiro .ics, com um lembrete na

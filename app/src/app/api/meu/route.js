@@ -1,8 +1,8 @@
-import { FORMAS_DE_MARCAR, formaDeMarcar, normalizarAgenda, pessoasDaAgenda } from '@/lib/agenda';
-import { atualizarCliente } from '@/lib/bd';
-import { normalizarAviso, normalizarHorarios } from '@/lib/disponibilidade';
-import { republicarSePublicado } from '@/lib/publicar';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { FORMAS_DE_MARCAR, formaDeMarcar, normalizarAgenda, pessoasDaAgenda } from '@/lib/agenda/agenda';
+import { atualizarCliente } from '@/lib/base/bd';
+import { normalizarAviso, normalizarHorarios } from '@/lib/agenda/disponibilidade';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 const VAGAS = ['sim', 'poucas', 'nao', 'oculto'];
 const REDE = ['sim', 'nao'];
@@ -49,7 +49,7 @@ export async function PATCH(pedido) {
     if (erro) return invalido(erro);
     dados.horariosLivres = horarios;
   }
-  // A agenda (lib/agenda.js): o link da agenda online, a forma de marcar e o horário de cada um
+  // A agenda (lib/agenda/agenda.js): o link da agenda online, a forma de marcar e o horário de cada um
   if (corpo.marcacaoOnline !== undefined) {
     const link = String(corpo.marcacaoOnline ?? '').trim();
     if (link && (link.length > 500 || !/^https?:\/\/\S+\.\S+$/.test(link))) return invalido('O link da agenda online tem de começar por https://.');

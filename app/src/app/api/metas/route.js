@@ -1,6 +1,6 @@
-import { guardarMetasDoMes } from '@/lib/bd';
-import { normalizarMetas } from '@/lib/metas';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { guardarMetasDoMes } from '@/lib/base/bd';
+import { normalizarMetas } from '@/lib/numeros/metas';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 // As metas de um mês, marcadas no painel (/painel/metas): { mes: 'AAAA-MM', alvos: { indicador: '12' } }.
 // Em branco, a meta volta a ser a sugerida pelo plano; 0, o mês fica sem essa meta.

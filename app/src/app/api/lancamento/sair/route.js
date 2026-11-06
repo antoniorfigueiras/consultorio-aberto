@@ -1,5 +1,5 @@
-import { sairDaLista } from '@/lib/bd';
-import { redirecionar } from '@/lib/vistas';
+import { sairDaLista } from '@/lib/base/bd';
+import { redirecionar } from '@/lib/base/vistas';
 
 /**
  * Sair da lista de lançamento. Chega de três sítios:

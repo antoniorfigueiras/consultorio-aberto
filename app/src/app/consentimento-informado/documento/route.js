@@ -1,10 +1,10 @@
-import { urlPublico } from '@/lib/caminhos';
-import { DOCUMENTOS_GRATIS, documentoGratis, lerFormulario } from '@/lib/consentimento';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
-import { respostaHtml } from '@/lib/modelo';
-import { origemDoPedido, redirecionar } from '@/lib/vistas';
+import { urlPublico } from '@/lib/base/caminhos';
+import { DOCUMENTOS_GRATIS, documentoGratis, lerFormulario } from '@/lib/publico/consentimento';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
+import { respostaHtml } from '@/lib/sites/modelo';
+import { origemDoPedido, redirecionar } from '@/lib/base/vistas';
 
-// O documento da ferramenta grátis (lib/consentimento.js). Chega por POST, para os dados não ficarem no endereço
+// O documento da ferramenta grátis (lib/publico/consentimento.js). Chega por POST, para os dados não ficarem no endereço
 // (nem nos registos do servidor). Não guarda nada.
 export async function POST(pedido) {
   const espera = excedeLimite('consentimento', pedido, 60, 60 * 60);

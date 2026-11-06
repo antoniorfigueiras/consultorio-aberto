@@ -1,10 +1,10 @@
 import { randomBytes } from 'node:crypto';
 import { after } from 'next/server';
-import { emailBase, emailBaseNaLista, inscreverNaLista } from '@/lib/bd';
-import { emailConfigurado, enviarEmail } from '@/lib/email';
-import { colegaQueConvida, mensagemDeConfirmacao, normalizarInscricao } from '@/lib/lancamento';
-import { demasiadosPedidos, excedeLimite, excedeLimitePorChave } from '@/lib/limites';
-import { origemDoPedido, redirecionar } from '@/lib/vistas';
+import { emailBase, emailBaseNaLista, inscreverNaLista } from '@/lib/base/bd';
+import { emailConfigurado, enviarEmail } from '@/lib/base/email';
+import { colegaQueConvida, mensagemDeConfirmacao, normalizarInscricao } from '@/lib/publico/lancamento';
+import { demasiadosPedidos, excedeLimite, excedeLimitePorChave } from '@/lib/base/limites';
+import { origemDoPedido, redirecionar } from '@/lib/base/vistas';
 
 /**
  * Inscrição na lista de lançamento. Chega do formulário da página principal (funciona sem JavaScript: volta para

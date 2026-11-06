@@ -1,8 +1,8 @@
 import { constants } from 'node:fs';
 import { access, statfs } from 'node:fs/promises';
-import { baseDeDadosResponde } from '@/lib/bd';
-import { DADOS, urlPublico } from '@/lib/caminhos';
-import { horasDesdeAUltimaCopia } from '@/lib/copias';
+import { baseDeDadosResponde } from '@/lib/base/bd';
+import { DADOS, urlPublico } from '@/lib/base/caminhos';
+import { horasDesdeAUltimaCopia } from '@/lib/base/copias';
 
 export const dynamic = 'force-dynamic';
 

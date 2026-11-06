@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { MODELOS, TIPOS, dentroDe } from '@/lib/caminhos';
-import { naoEncontrado } from '@/lib/vistas';
+import { MODELOS, TIPOS, dentroDe } from '@/lib/base/caminhos';
+import { naoEncontrado } from '@/lib/base/vistas';
 
 // Ficheiros dos modelos que o browser pode pedir: tudo em partilhado/ (dos scripts, só o do menu), de principal/ o CSS e
 // as imagens dos exemplos (scripts/exemplos.cjs), de imprimir/ só o CSS, e do novo desenho (sites/) só o CSS e as letras
@@ -22,7 +22,7 @@ export async function GET(_pedido, { params }) {
   if (typeof permitido === 'function' ? !permitido(resto.join('/')) : permitido && !permitido.includes(resto.join('/'))) return naoEncontrado();
 
   const ficheiro = dentroDe(path.join(MODELOS, pasta), ...resto);
-  // O único script servido daqui: o do menu do cabeçalho comum (lib/cabecalho.js). TIPOS não tem .js de propósito.
+  // O único script servido daqui: o do menu do cabeçalho comum (lib/publico/cabecalho.js). TIPOS não tem .js de propósito.
   const doMenu = pasta === 'partilhado' && resto.join('/') === 'cabecalho.js';
   const tipo = ficheiro && (doMenu ? 'text/javascript; charset=utf-8' : TIPOS[path.extname(ficheiro).toLowerCase()]);
   if (!tipo || tipo.startsWith('text/html')) return naoEncontrado();

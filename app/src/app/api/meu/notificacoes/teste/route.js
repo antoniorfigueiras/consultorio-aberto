@@ -1,5 +1,5 @@
-import { notificarCliente } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { notificarCliente } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // Envia uma notificação de teste para os aparelhos do cliente
 export async function POST() {

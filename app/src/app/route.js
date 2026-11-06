@@ -1,14 +1,14 @@
-import { conviteHtml, quemConvida } from '@/lib/convites';
-import { fundadoresHtml } from '@/lib/fundadores';
-import { valoresDaExperiencia } from '@/lib/experimenta';
-import { colegaHtml, colegaQueConvida, valoresDaPaginaPrincipal } from '@/lib/lancamento';
-import { ler, paginaPrincipal, respostaHtml } from '@/lib/modelo';
-import { origemPrincipal, scriptOrigem } from '@/lib/origens';
+import { conviteHtml, quemConvida } from '@/lib/publico/convites';
+import { fundadoresHtml } from '@/lib/pagamentos/fundadores';
+import { valoresDaExperiencia } from '@/lib/publico/experimenta';
+import { colegaHtml, colegaQueConvida, valoresDaPaginaPrincipal } from '@/lib/publico/lancamento';
+import { ler, paginaPrincipal, respostaHtml } from '@/lib/sites/modelo';
+import { origemPrincipal, scriptOrigem } from '@/lib/numeros/origens';
 
 export const dynamic = 'force-dynamic';
 
 // A página principal. Com ?convite=<código>, mostra quem convidou; com ?de=<campanha>, conta a visita nessa origem.
-// Antes de abrir (preLancamento em config.json), mostra a lista de lançamento (lib/lancamento.js), e com
+// Antes de abrir (preLancamento em config.json), mostra a lista de lançamento (lib/publico/lancamento.js), e com
 // ?colega=<código> a inscrição fica ligada ao colega da lista que convidou.
 export function GET(pedido) {
   const parametros = new URL(pedido.url).searchParams;

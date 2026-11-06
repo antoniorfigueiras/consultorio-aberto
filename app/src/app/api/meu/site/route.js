@@ -1,14 +1,14 @@
 import { after } from 'next/server';
-import { comIdentidadeNova } from '@/lib/aspetoDoSite';
-import { atualizarCliente } from '@/lib/bd';
-import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/campos';
-import { normalizarEquipa } from '@/lib/equipa';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { normalizarPerguntas, semIds } from '@/lib/perguntas';
-import { republicarSePublicado } from '@/lib/publicar';
-import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/servicos';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
-import { normalizarTextosDasAreas } from '@/lib/textosDoSite';
+import { comIdentidadeNova } from '@/lib/sites/aspetoDoSite';
+import { atualizarCliente } from '@/lib/base/bd';
+import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/pedido/campos';
+import { normalizarEquipa } from '@/lib/pedido/equipa';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { normalizarPerguntas, semIds } from '@/lib/pedido/perguntas';
+import { republicarSePublicado } from '@/lib/sites/publicar';
+import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/pedido/servicos';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
+import { normalizarTextosDasAreas } from '@/lib/textos/textosDoSite';
 
 // Um campo nunca preenchido (undefined) e um campo vazio ('' ou []) contam como iguais
 const valorComparavel = (valor) => JSON.stringify(valor == null || (Array.isArray(valor) && !valor.length) ? '' : valor);
@@ -35,7 +35,7 @@ export async function PUT(pedido) {
     else if (!lida.equipa.length) erros.equipa = 'A equipa precisa de pelo menos um profissional.';
     else dados.equipa = lida.equipa;
   }
-  // Os serviços (componentes/EditarServicos.js, lib/servicos.js): a duração e o preço da consulta principal ficam também
+  // Os serviços (componentes/editar/EditarServicos.js, lib/pedido/servicos.js): a duração e o preço da consulta principal ficam também
   // em duracao e preco, para o diretório e os cartões
   let servicos = null;
   if (corpo.servicos !== undefined && corpo.servicos !== '') {
@@ -43,21 +43,21 @@ export async function PUT(pedido) {
     if (lidos.erro) erros.servicos = lidos.erro;
     else servicos = lidos.servicos;
   }
-  // As perguntas frequentes próprias (componentes/EditarPerguntas.js, lib/perguntas.js); uma lista vazia tira-as todas
+  // As perguntas frequentes próprias (componentes/editar/EditarPerguntas.js, lib/pedido/perguntas.js); uma lista vazia tira-as todas
   let perguntas = null;
   if (corpo.perguntas !== undefined) {
     const lidas = normalizarPerguntas(corpo.perguntas, { profissao: cliente.dados.profissao });
     if (lidas.erro) erros.perguntas = lidas.erro;
     else perguntas = lidas.perguntas;
   }
-  // O texto de cada área (componentes/EditarTextosDasAreas.js, lib/textosDoSite.js): só os das áreas guardadas agora
+  // O texto de cada área (componentes/editar/EditarTextosDasAreas.js, lib/textos/textosDoSite.js): só os das áreas guardadas agora
   let textosDasAreas = null;
   if (corpo.textosDasAreas !== undefined) {
     const lidos = normalizarTextosDasAreas(corpo.textosDasAreas, { areas: dados.areas ?? [], profissao: cliente.dados.profissao });
     if (lidos.erro) erros.textosDasAreas = lidos.erro;
     else textosDasAreas = lidos.textosDasAreas;
   }
-  // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/AspetoDoSite.js): sem
+  // O aspeto escolhido em "O aspeto do teu site" e ainda não guardado vem junto (componentes/editar/AspetoDoSite.js): sem
   // isto, o "Guardar" deixava-o para trás
   let aspeto = null;
   if (corpo.identidade != null) {

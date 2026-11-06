@@ -1,10 +1,10 @@
-import { apagarDocumentoEditado, guardarDocumentoEditado } from '@/lib/bd';
-import { TAMANHO_MAXIMO, limparDocumento } from '@/lib/documentos';
-import { membroDosDocumentos, pecaEditavel } from '@/lib/imprimir';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
+import { apagarDocumentoEditado, guardarDocumentoEditado } from '@/lib/base/bd';
+import { TAMANHO_MAXIMO, limparDocumento } from '@/lib/documentos/documentos';
+import { membroDosDocumentos, pecaEditavel } from '@/lib/documentos/imprimir';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
 // O cliente muda um documento na app (a barra de formatação, modelos/imprimir/editor.js): a versão dele fica guardada,
-// limpa de tudo o que um documento não pode ter (lib/documentos.js). Numa clínica, uma por psicólogo da equipa.
+// limpa de tudo o que um documento não pode ter (lib/documentos/documentos.js). Numa clínica, uma por psicólogo da equipa.
 // PUT guarda (POST também, para o que o browser manda ao sair da página); DELETE apaga e volta ao modelo.
 
 export async function PUT(pedido, { params }) {

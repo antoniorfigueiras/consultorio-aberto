@@ -1,5 +1,5 @@
-import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
-import { demasiadosPedidos, excedeLimite } from '@/lib/limites';
+import { ocupadasParaOBrowser } from '@/lib/sites/aspetoDoSite';
+import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
 
 // As identidades que os sites existentes já usam, para as propostas do /comecar não repetirem um site da mesma cidade
 // (lib/sites/identidade/unicidade.js). GET ?cidade=Braga devolve [{ identidade: { familia, matiz, estrategia,

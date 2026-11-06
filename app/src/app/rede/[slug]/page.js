@@ -1,17 +1,17 @@
 import { notFound } from 'next/navigation';
-import Cabecalho from '@/componentes/Cabecalho';
-import CartaoColega from '@/componentes/CartaoColega';
-import { obterClientePorSlug } from '@/lib/bd';
-import { linkWhatsapp } from '@/lib/modelo';
-import { diretorioAberto, palavrasDoDiretorio } from '@/lib/diretorio';
-import { colegasComVagas, colegasIndicados, urlDoSite } from '@/lib/rede';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import CartaoColega from '@/componentes/publico/CartaoColega';
+import { obterClientePorSlug } from '@/lib/base/bd';
+import { linkWhatsapp } from '@/lib/sites/modelo';
+import { diretorioAberto, palavrasDoDiretorio } from '@/lib/publico/diretorio';
+import { colegasComVagas, colegasIndicados, urlDoSite } from '@/lib/publico/rede';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Colegas com vagas · Consultório Aberto', robots: { index: false } };
 
 // Página para onde o site de um profissional sem vagas envia os pacientes. É calculada a cada visita. Diz de onde o
 // paciente veio (com o caminho de volta e a lista de espera). Primeiro, os colegas que o profissional escolheu indicar
-// (lib/rede.js, colegasIndicados), e depois os outros, automáticos, com o aviso de que não são uma recomendação dele.
+// (lib/publico/rede.js, colegasIndicados), e depois os outros, automáticos, com o aviso de que não são uma recomendação dele.
 // Cada colega mostra porque aparece: as áreas em comum.
 export default async function ColegasComVagas({ params }) {
   const { slug } = await params;

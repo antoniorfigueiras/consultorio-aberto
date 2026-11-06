@@ -1,4 +1,4 @@
-// As quatro profissões (lib/profissao.js e modelos/site/profissoes.json): cada uma tem tudo o que o assistente, a validação
+// As quatro profissões (lib/pedido/profissao.js e modelos/site/profissoes.json): cada uma tem tudo o que o assistente, a validação
 // e os sites precisam, a cédula de cada uma segue o formato da sua ordem, e as perguntas frequentes não prometem nada.
 // Depois, na app: a pré-visualização sai com a ordem e as regras certas, o /comecar começa pela profissão, e os pedidos de
 // cada profissão (e de uma clínica com duas) seguem as regras de cada uma.
@@ -18,7 +18,7 @@ const CEDULAS = {
 };
 
 executar(async () => {
-  const { PROFISSOES, PROFISSAO_PREDEFINIDA, cedulaValida, daProfissao } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'profissao.js')).href);
+  const { PROFISSOES, PROFISSAO_PREDEFINIDA, cedulaValida, daProfissao } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'pedido', 'profissao.js')).href);
   const doJson = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'site', 'profissoes.json'), 'utf8'));
 
   // ---------- Os dados de cada profissão ----------

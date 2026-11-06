@@ -1,4 +1,4 @@
-import { listarClientes } from '@/lib/bd';
+import { listarClientes } from '@/lib/base/bd';
 
 // O Caddy pergunta aqui antes de pedir o certificado HTTPS de um domínio que chega pela primeira vez (ver producao/Caddyfile).
 // Só têm certificado os domínios dos sites publicados, com e sem www.: assim ninguém põe o servidor a pedir certificados

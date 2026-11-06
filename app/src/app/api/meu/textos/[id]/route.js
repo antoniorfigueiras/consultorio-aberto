@@ -1,8 +1,8 @@
 import { after } from 'next/server';
-import { avisarAlteracao } from '@/lib/notificacoes';
-import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
-import { normalizarTexto } from '@/lib/textos';
-import { guardarTextos } from '@/lib/textosDoCliente';
+import { avisarAlteracao } from '@/lib/base/notificacoes';
+import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
+import { normalizarTexto } from '@/lib/textos/textos';
+import { guardarTextos } from '@/lib/textos/textosDoCliente';
 
 const naoExiste = () => Response.json({ ok: false, erro: 'Este texto já não existe.' }, { status: 404 });
 const naoAtualizado = () => Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });

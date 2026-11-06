@@ -1,21 +1,21 @@
-import { listarClientes } from '@/lib/bd';
-import { cidades, diretorios, minimoNoDiretorio, noDiretorio, online } from '@/lib/diretorio';
-import { listaDeGuias } from '@/lib/guias';
-import { preLancamento } from '@/lib/lancamento';
-import { enderecoDaApp } from '@/lib/rede';
+import { listarClientes } from '@/lib/base/bd';
+import { cidades, diretorios, minimoNoDiretorio, noDiretorio, online } from '@/lib/publico/diretorio';
+import { listaDeGuias } from '@/lib/publico/guias';
+import { preLancamento } from '@/lib/publico/lancamento';
+import { enderecoDaApp } from '@/lib/publico/rede';
 
 // Gerado a cada pedido: os sites e as cidades novas entram logo
 export const dynamic = 'force-dynamic';
 
 // O mapa do site para o Google (consultorioaberto.pt/sitemap.xml): a página principal, os diretórios de cada profissão (por cidade)
 // e os sites dos clientes que ainda não têm domínio próprio. Os que têm, têm o seu sitemap.xml no domínio deles.
-// Antes de abrir (lib/lancamento.js), o diretório está fechado e fica de fora.
+// Antes de abrir (lib/publico/lancamento.js), o diretório está fechado e fica de fora.
 export default function sitemap() {
   const base = enderecoDaApp();
   const doDiretorio = preLancamento()
     ? []
     : diretorios().flatMap(({ profissao, caminho }) => {
-        // Um diretório com poucos profissionais fica de fora (lib/diretorio.js, diretorioAberto): parecia abandonado
+        // Um diretório com poucos profissionais fica de fora (lib/publico/diretorio.js, diretorioAberto): parecia abandonado
         const diretorio = noDiretorio(profissao);
         if (diretorio.length < minimoNoDiretorio()) return [];
         return [

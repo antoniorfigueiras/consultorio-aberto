@@ -1,24 +1,25 @@
+import { estadoDosDoisPassos } from '@/lib/acesso/doisPassos';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import Funil from '@/componentes/Funil';
-import GraficoColunas from '@/componentes/GraficoColunas';
-import GraficoTendencia from '@/componentes/GraficoTendencia';
-import MenuPainel from '@/componentes/MenuPainel';
-import MetasDoMes from '@/componentes/MetasDoMes';
-import NumeroDoPainel from '@/componentes/NumeroDoPainel';
-import Partes from '@/componentes/Partes';
-import { lerDeTodos, listarClientes, pagamentosPorCliente } from '@/lib/bd';
-import { urlPublico } from '@/lib/caminhos';
-import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
-import { agoraEmLisboa, comMaiuscula, diaPorExtenso, somarDias } from '@/lib/disponibilidade';
-import { dataDoLancamento, preLancamento } from '@/lib/lancamento';
-import { ANO_DA_META, LANCAMENTO_PREVISTO, LIMITE_DO_IVA, LIMITE_DO_IVA_IMEDIATO, META, euros } from '@/lib/meta';
-import { mesDe, metasDoMes, nomeDoMes } from '@/lib/metas';
-import { FILTROS_DE_CLIENTES, numerosDaFaturacao, numerosDaLista } from '@/lib/painel';
-import { estadoDoPagamento } from '@/lib/pagamentos';
-import { eAdmin } from '@/lib/sessao';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import Funil from '@/componentes/painel/Funil';
+import GraficoColunas from '@/componentes/comuns/GraficoColunas';
+import GraficoTendencia from '@/componentes/painel/GraficoTendencia';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import MetasDoMes from '@/componentes/painel/MetasDoMes';
+import NumeroDoPainel from '@/componentes/painel/NumeroDoPainel';
+import Partes from '@/componentes/comuns/Partes';
+import { lerDeTodos, listarClientes, pagamentosPorCliente } from '@/lib/base/bd';
+import { urlPublico } from '@/lib/base/caminhos';
+import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/base/copias';
+import { agoraEmLisboa, comMaiuscula, diaPorExtenso, somarDias } from '@/lib/agenda/disponibilidade';
+import { dataDoLancamento, preLancamento } from '@/lib/publico/lancamento';
+import { ANO_DA_META, LANCAMENTO_PREVISTO, LIMITE_DO_IVA, LIMITE_DO_IVA_IMEDIATO, META, euros } from '@/lib/numeros/meta';
+import { mesDe, metasDoMes, nomeDoMes } from '@/lib/numeros/metas';
+import { FILTROS_DE_CLIENTES, numerosDaFaturacao, numerosDaLista } from '@/lib/numeros/painel';
+import { estadoDoPagamento } from '@/lib/pagamentos/pagamentos';
+import { eAdmin } from '@/lib/acesso/sessao';
 
 export const metadata = { title: 'Painel · Consultório Aberto', robots: { index: false } };
 
@@ -83,6 +84,8 @@ async function paraFazer() {
   if (horas !== undefined && estadoDasCopias(horas).atrasada) {
     itens.push({ texto: horas === null ? 'Ainda não há cópias de segurança' : 'A cópia de segurança está atrasada', ligacao: '/painel/definicoes' });
   }
+  // No servidor, a entrada com dois passos (lib/acesso/doisPassos.js): sem ela, quem souber a palavra-passe entra
+  if (urlPublico() && !estadoDosDoisPassos().ativos) itens.push({ texto: 'Liga a entrada com dois passos no painel', ligacao: '/painel/definicoes' });
   return itens;
 }
 
@@ -165,7 +168,7 @@ function AntesDeAbrir({ hoje }) {
   );
 }
 
-// Depois de abrir: a faturação e os clientes de 2027 face ao plano (a meta: lib/meta.js)
+// Depois de abrir: a faturação e os clientes de 2027 face ao plano (a meta: lib/numeros/meta.js)
 function DepoisDeAbrir({ hoje, abertura }) {
   const contas = numerosDaFaturacao(abertura, hoje);
   const faturado = contas.centimos / 100;

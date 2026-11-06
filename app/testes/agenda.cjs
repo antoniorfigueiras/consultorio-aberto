@@ -1,4 +1,4 @@
-// A agenda sem dados de pacientes (lib/agenda.js, componentes/AgendaMeu.js, pesquisa/14-agenda-e-marcacoes.md): a forma
+// A agenda sem dados de pacientes (lib/agenda/agenda.js, componentes/app/AgendaMeu.js, pesquisa/14-agenda-e-marcacoes.md): a forma
 // de marcar (pelo contacto, com horas livres no site, ou numa agenda online), o horário da semana que dá as horas
 // sozinho, as ocupadas, os dias fechados, o aviso (férias) e «Sem vagas» a tirá-las do site, e numa clínica um horário
 // por pessoa, com o nome em cada hora. A hora tocada no site fica pedida (sai do site 24 horas) e o profissional recebe

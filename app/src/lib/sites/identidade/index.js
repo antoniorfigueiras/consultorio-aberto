@@ -3,7 +3,7 @@
 // de modelos/sites/glifos/ (gerados por scripts/glifos.cjs).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { MODELOS } from '../../caminhos';
+import { MODELOS } from '../../base/caminhos';
 import { tom } from './cor.js';
 import { iniciaisDe, monogramaSvg } from './monograma.js';
 import { cssDaPaleta, paletaDe } from './paleta.js';
@@ -25,7 +25,7 @@ const numeroEntre = (valor, min, max, predefinido) => {
 
 /**
  * A identidade guardada, validada: só famílias, estratégias e variantes que existem; números dentro dos limites; a
- * semente com até 40 caracteres simples. Sem família válida, null (o site usa a da migração: lib/modelo.js, clienteComIdentidade).
+ * semente com até 40 caracteres simples. Sem família válida, null (o site usa a da migração: lib/sites/modelo.js, clienteComIdentidade).
  */
 export function normalizarIdentidade(bruta) {
   if (!bruta || typeof bruta !== 'object' || !Object.hasOwn(FAMILIAS, bruta.familia)) return null;

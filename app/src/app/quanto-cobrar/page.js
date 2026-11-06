@@ -1,13 +1,13 @@
 import { headers } from 'next/headers';
-import CalculadoraPreco from '@/componentes/CalculadoraPreco';
-import CabecalhoDoSite from '@/componentes/CabecalhoDoSite';
-import ScriptOrigem from '@/componentes/ScriptOrigem';
-import { valoresDaLigacao } from '@/lib/calculadora';
-import { quemConvida } from '@/lib/convites';
-import { colegaQueConvida, preLancamento, profissoesParaEscolher } from '@/lib/lancamento';
-import { configPrincipal, dadosFiscais } from '@/lib/modelo';
-import { origemPrincipal } from '@/lib/origens';
-import { enderecoDaApp } from '@/lib/rede';
+import CalculadoraPreco from '@/componentes/publico/CalculadoraPreco';
+import CabecalhoDoSite from '@/componentes/publico/CabecalhoDoSite';
+import ScriptOrigem from '@/componentes/publico/ScriptOrigem';
+import { valoresDaLigacao } from '@/lib/publico/calculadora';
+import { quemConvida } from '@/lib/publico/convites';
+import { colegaQueConvida, preLancamento, profissoesParaEscolher } from '@/lib/publico/lancamento';
+import { configPrincipal, dadosFiscais } from '@/lib/sites/modelo';
+import { origemPrincipal } from '@/lib/numeros/origens';
+import { enderecoDaApp } from '@/lib/publico/rede';
 
 // Lê os valores fiscais de modelos/fiscal.json a cada pedido
 export const dynamic = 'force-dynamic';

@@ -1,35 +1,35 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import BotaoSair from '@/componentes/BotaoSair';
-import Cabecalho from '@/componentes/Cabecalho';
-import AprovacaoCliente from '@/componentes/AprovacaoCliente';
-import AspetoDoSite from '@/componentes/AspetoDoSite';
-import CancelarCliente from '@/componentes/CancelarCliente';
-import DominioCliente from '@/componentes/DominioCliente';
-import ConvitesCliente from '@/componentes/ConvitesCliente';
-import EditorCliente from '@/componentes/EditorCliente';
-import EstatisticasSite from '@/componentes/EstatisticasSite';
-import FundadorCliente from '@/componentes/FundadorCliente';
-import MenuPainel from '@/componentes/MenuPainel';
-import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
-import NotasCliente from '@/componentes/NotasCliente';
-import PagamentosCliente from '@/componentes/PagamentosCliente';
-import { SECCOES_DAS_ALTERACOES, versaoDoSite } from '@/lib/aprovacao';
-import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
-import { emailConfigurado } from '@/lib/email';
-import { textosParaOEditor } from '@/lib/textosDoSite';
-import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
-import { nomeDaOrigem } from '@/lib/campanhas';
-import { convitesDoCliente } from '@/lib/convites';
-import { estadoDoDominio } from '@/lib/dominioLivre';
-import { resumoEstatisticas } from '@/lib/estatisticas';
-import { MAXIMO_FRASE, fundadorDoCliente, precoBase, precosDoCliente } from '@/lib/fundadores';
-import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/google';
-import { listaDePecas } from '@/lib/imprimir';
-import { clienteComIdentidade, configPrincipal, numeroInternacional, profissoes } from '@/lib/modelo';
-import { estadoDoPagamento, euros } from '@/lib/pagamentos';
-import { eAdmin } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import BotaoSair from '@/componentes/entrar/BotaoSair';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import AprovacaoCliente from '@/componentes/painel/AprovacaoCliente';
+import AspetoDoSite from '@/componentes/editar/AspetoDoSite';
+import CancelarCliente from '@/componentes/painel/CancelarCliente';
+import DominioCliente from '@/componentes/painel/DominioCliente';
+import ConvitesCliente from '@/componentes/painel/ConvitesCliente';
+import EditorCliente from '@/componentes/painel/EditorCliente';
+import EstatisticasSite from '@/componentes/app/EstatisticasSite';
+import FundadorCliente from '@/componentes/painel/FundadorCliente';
+import MenuPainel from '@/componentes/painel/MenuPainel';
+import GoogleMapsCliente from '@/componentes/painel/GoogleMapsCliente';
+import NotasCliente from '@/componentes/painel/NotasCliente';
+import PagamentosCliente from '@/componentes/painel/PagamentosCliente';
+import { SECCOES_DAS_ALTERACOES, versaoDoSite } from '@/lib/pagamentos/aprovacao';
+import { ocupadasParaOBrowser } from '@/lib/sites/aspetoDoSite';
+import { emailConfigurado } from '@/lib/base/email';
+import { textosParaOEditor } from '@/lib/textos/textosDoSite';
+import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/base/bd';
+import { nomeDaOrigem } from '@/lib/numeros/campanhas';
+import { convitesDoCliente } from '@/lib/publico/convites';
+import { estadoDoDominio } from '@/lib/presenca/dominioLivre';
+import { resumoEstatisticas } from '@/lib/numeros/estatisticas';
+import { MAXIMO_FRASE, fundadorDoCliente, precoBase, precosDoCliente } from '@/lib/pagamentos/fundadores';
+import { ESTADOS_GOOGLE, dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/presenca/google';
+import { listaDePecas } from '@/lib/documentos/imprimir';
+import { clienteComIdentidade, configPrincipal, numeroInternacional, profissoes } from '@/lib/sites/modelo';
+import { estadoDoPagamento, euros } from '@/lib/pagamentos/pagamentos';
+import { eAdmin } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 export const metadata = { title: 'Cliente · Consultório Aberto', robots: { index: false } };
 
@@ -83,7 +83,7 @@ export default async function PaginaCliente({ params }) {
         {cliente.estado === 'publicado' && (
           <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
         )}
-        {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/aprovacao.js) */}
+        {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/pagamentos/aprovacao.js) */}
         {cliente.estado === 'por_rever' && (
           <AprovacaoCliente
             key={`aprovacao-${cliente.atualizadoEm}`}
@@ -111,7 +111,7 @@ export default async function PaginaCliente({ params }) {
         {!exemplo && (
           <AspetoDoSite
             key={cliente.id}
-            // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/modelo.js)
+            // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
             inicial={clienteComIdentidade(cliente).dados.identidade}
             anteriores={cliente.dados.identidadesAnteriores ?? []}
             nome={cliente.dados.nome}

@@ -2729,6 +2729,89 @@ a {
   padding-top: 48px;
 }
 
+.seguranca__titulo {
+  margin: 22px 0 4px;
+  font-size: 22px;
+}
+
+h2 + .seguranca__titulo {
+  margin-top: 4px;
+}
+
+.entrar-codigo {
+  margin-top: 18px;
+}
+
+/* O painel com dois passos: a entrada (componentes/entrar/FormularioEntrar.js) e as Definições (componentes/painel/DoisPassos.js) */
+.segundo-passo__codigo {
+  margin-top: 16px;
+}
+
+.segundo-passo__outras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 18px 0 0;
+}
+
+.dois-passos__codigos {
+  margin: 16px 0;
+  padding: 16px;
+  border: 2px solid var(--luz);
+  border-radius: 18px;
+  background: #FDF0E2;
+}
+
+.dois-passos__codigos h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.dois-passos__codigos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 17px;
+}
+
+.dois-passos__qr svg {
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 8px 0 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+/* O segredo em grupos de 4, numa linha à parte: só quebra entre grupos, para se copiar sem enganos */
+.dois-passos__app code {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  word-spacing: 4px;
+}
+
+.dois-passos__app .campo {
+  margin-top: 16px;
+}
+
+.etiqueta-ligado {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--salva);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entrar-passkey .campo__ajuda {
+  margin-top: 10px;
+}
+
 .entrar-confirmar__nota {
   margin-top: 16px;
 }
@@ -5374,4 +5457,68 @@ a {
 
 .resumo-dobravel .resumo {
   margin-top: 10px;
+}
+
+/* «Põe a app pronta», no topo da app com o site no ar (componentes/app/AppPronta.js): os passos das boas-vindas,
+   cada um com o seu botão, marcados quando estão feitos */
+.app-pronta__passos {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.app-pronta__passo {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.app-pronta__passo strong {
+  display: inline-block;
+  padding-top: 4px;
+}
+
+.app-pronta__passo p {
+  margin: 2px 0 10px;
+  font-size: 15px;
+  color: var(--grafite);
+}
+
+.app-pronta__marca {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.app-pronta__passo--feito .app-pronta__marca {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.app-pronta__passo--feito strong {
+  color: var(--grafite);
+}
+
+.app-pronta__feito {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grafico);
+}
+
+.app-pronta__fechar {
+  margin-top: 16px;
+}
+
+/* No painel, em «Acesso do cliente», o aviso das boas-vindas antes do link */
+.acesso__boas-vindas {
+  margin-bottom: 16px;
 }

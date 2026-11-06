@@ -1,5 +1,5 @@
-import { paraODominio } from '@/lib/sites';
-import { redirecionar } from '@/lib/vistas';
+import { paraODominio } from '@/lib/presenca/sites';
+import { redirecionar } from '@/lib/base/vistas';
 
 // O endereço antigo dos sites, /sites/<endereço>/, que está nos cartões e cartazes já impressos: leva ao novo,
 // consultorioaberto.pt/<endereço>/, com o mesmo caminho, ou ao domínio do cliente, se tiver um (em produção)

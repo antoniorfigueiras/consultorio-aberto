@@ -4,7 +4,7 @@ Escrito a 30/10/2026 e revisto a 3/11/2026, com as quatro profissões (psicologi
 
 ## A meta: 15.000 € em 2027
 
-Decidida a 30/10/2026 como 12.000 € no ano a seguir ao lançamento; **a 6/11/2026 passou a 15.000 € faturados em 2027**, do lançamento (20 de abril) a 31 de dezembro. É também o limite da isenção de IVA, contado por ano civil (`13-atividade-conta-e-pagamentos.md`): passar dos 15.000 € põe IVA nos preços a partir de 1 de janeiro de 2028 (e, acima de 18.750 €, logo). São ~73 clientes, com os mesmos 180 confirmados na lista ao lançar. As contas estão mais abaixo, em "Para faturar 15.000 € em 2027"; o Início do painel segue este plano (`app/src/lib/meta.js`) e avisa quando o ano se aproxima dos 15.000 €. As metas de cada etapa, para saber a tempo se vamos no caminho:
+Decidida a 30/10/2026 como 12.000 € no ano a seguir ao lançamento; **a 6/11/2026 passou a 15.000 € faturados em 2027**, do lançamento (20 de abril) a 31 de dezembro. É também o limite da isenção de IVA, contado por ano civil (`13-atividade-conta-e-pagamentos.md`): passar dos 15.000 € põe IVA nos preços a partir de 1 de janeiro de 2028 (e, acima de 18.750 €, logo). São ~73 clientes, com os mesmos 180 confirmados na lista ao lançar. As contas estão mais abaixo, em "Para faturar 15.000 € em 2027"; o Início do painel segue este plano (`app/src/lib/numeros/meta.js`) e avisa quando o ano se aproxima dos 15.000 €. As metas de cada etapa, para saber a tempo se vamos no caminho:
 
 | Quando | Meta | Onde se vê |
 |---|---|---|
@@ -200,4 +200,4 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 - **A aplicação aguenta centenas de clientes num servidor de 5 a 8 € por mês:** os sites são estáticos, a base de dados é pequena e há cópias de segurança.
 - **Medir já está feito:** de onde vêm os inscritos e os pedidos (`/painel/origens`), os pagamentos e as renovações (painel de cada cliente) e o que os profissionais querem (a pergunta da lista).
 - **Sem dados de pacientes**, não há nada a reconstruir quando a agenda chegar: entra ao lado, com a sua base à parte.
-- **As quatro profissões e as clínicas com várias profissões** já estão na aplicação desde 3/11/2026; outras abrem-se da mesma forma (`app/src/lib/profissao.js` e `app/modelos/site/profissoes.json`).
+- **As quatro profissões e as clínicas com várias profissões** já estão na aplicação desde 3/11/2026; outras abrem-se da mesma forma (`app/src/lib/pedido/profissao.js` e `app/modelos/site/profissoes.json`).

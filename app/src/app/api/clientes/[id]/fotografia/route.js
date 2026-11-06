@@ -1,6 +1,6 @@
-import { atualizarCliente, obterCliente } from '@/lib/bd';
-import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/fotografias';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
+import { atualizarCliente, obterCliente } from '@/lib/base/bd';
+import { guardarFotografia, lerFotografia, temFicheiro } from '@/lib/imagens/fotografias';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
 
 async function clienteDoPedido(params) {
   const { id } = await params;

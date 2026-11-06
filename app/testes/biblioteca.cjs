@@ -1,4 +1,4 @@
-// Os textos da biblioteca nos sites (src/lib/textosDoSite.js): ao receber o pedido, a frase de abertura e o texto de
+// Os textos da biblioteca nos sites (src/lib/textos/textosDoSite.js): ao receber o pedido, a frase de abertura e o texto de
 // cada área saem da biblioteca, no tom do gosto (e sóbrio na terapia da fala); dois sites da mesma cidade não ficam com
 // a mesma frase; as quatro famílias mostram o texto por baixo do nome da área; e no painel e na app cada texto muda-se
 // (com "Outra versão"), passando pelo verificador.
@@ -13,7 +13,7 @@ const escapar = (valor) => String(valor).replace(/[&<>"']/g, (c) => ({ '&': '&am
 const seccaoDasAreas = (html) => html.match(/<section[^>]*id="ajuda"[\s\S]*?<\/section>/)?.[0] ?? '';
 
 executar(async () => {
-  const { aberturas } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'biblioteca.js')).href);
+  const { aberturas } = await import(pathToFileURL(path.join(APP, 'src', 'lib', 'textos', 'biblioteca.js')).href);
   const psicologia = lerJson('textos', 'psicologia.json');
   const terapiaDaFala = lerJson('textos', 'terapia-da-fala.json');
   const app = await arrancarApp();

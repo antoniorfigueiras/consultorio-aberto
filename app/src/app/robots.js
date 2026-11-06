@@ -1,4 +1,4 @@
-import { enderecoDaApp } from '@/lib/rede';
+import { enderecoDaApp } from '@/lib/publico/rede';
 
 export const dynamic = 'force-dynamic';
 

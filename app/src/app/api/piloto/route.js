@@ -1,6 +1,6 @@
-import { enviarConviteDePiloto, novoConviteDePiloto } from '@/lib/piloto';
-import { eAdmin, naoAutorizado } from '@/lib/sessao';
-import { origemDoPedido } from '@/lib/vistas';
+import { enviarConviteDePiloto, novoConviteDePiloto } from '@/lib/publico/piloto';
+import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
+import { origemDoPedido } from '@/lib/base/vistas';
 
 // Um convite novo para o piloto (só no painel). { nota }: para mandares à mão, com o nome ou o email de quem o recebe.
 // { inscrito }: para quem pediu para entrar, na página de confirmação da lista; vai logo por email.

@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation';
-import Cabecalho from '@/componentes/Cabecalho';
-import { preLancamento } from '@/lib/lancamento';
-import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
-import { ateQuandoEGratis } from '@/lib/piloto';
+import Cabecalho from '@/componentes/comuns/Cabecalho';
+import { preLancamento } from '@/lib/publico/lancamento';
+import { configPrincipal, linkDeMensagem } from '@/lib/sites/modelo';
+import { ateQuandoEGratis } from '@/lib/publico/piloto';
 
 export const metadata = { title: 'Recebemos os teus dados · Consultório Aberto' };
 
@@ -10,7 +10,7 @@ export const metadata = { title: 'Recebemos os teus dados · Consultório Aberto
 export const dynamic = 'force-dynamic';
 
 export default async function Obrigado({ searchParams }) {
-  // Antes de abrir, só há os pedidos do piloto (lib/piloto.js): os outros vão para a lista de lançamento
+  // Antes de abrir, só há os pedidos do piloto (lib/publico/piloto.js): os outros vão para a lista de lançamento
   const piloto = (await searchParams).piloto === '1';
   if (preLancamento() && !piloto) redirect('/#lista');
   const config = configPrincipal();

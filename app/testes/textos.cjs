@@ -1,5 +1,5 @@
 // A biblioteca de textos (modelos/textos/) e o verificador das palavras que os códigos das profissões não deixam usar
-// (src/lib/verificador.js): todas as áreas têm texto nos 3 tons, nenhum bloco falha o verificador, e o verificador
+// (src/lib/textos/verificador.js): todas as áreas têm texto nos 3 tons, nenhum bloco falha o verificador, e o verificador
 // apanha o que deve sem apanhar palavras parecidas. Não precisa da app a correr.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,9 +10,9 @@ const modulo = (nome) => import(pathToFileURL(path.join(APP, 'src', 'lib', `${no
 const lerJson = (...partes) => JSON.parse(fs.readFileSync(path.join(APP, 'modelos', ...partes), 'utf8'));
 
 executar(async () => {
-  const { verificarTexto } = await modulo('verificador');
-  const { TONS, aberturas, textoDaArea, escolherVersao, ondeDaFrase } = await modulo('biblioteca');
-  const { PROFISSOES } = await modulo('profissao');
+  const { verificarTexto } = await modulo('textos/verificador');
+  const { TONS, aberturas, textoDaArea, escolherVersao, ondeDaFrase } = await modulo('textos/biblioteca');
+  const { PROFISSOES } = await modulo('pedido/profissao');
 
   // ---------- O verificador: o que bloqueia, o que avisa e o que deixa passar ----------
   const bloqueia = (texto, opcoes) => verificarTexto(texto, opcoes).bloqueios.length > 0;

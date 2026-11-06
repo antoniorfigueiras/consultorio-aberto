@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
-import EditarTexto from '@/componentes/EditarTexto';
-import { clienteDaSessao } from '@/lib/sessao';
-import { pastaDosTextos } from '@/lib/textosDoCliente';
+import EditarTexto from '@/componentes/app/EditarTexto';
+import { clienteDaSessao } from '@/lib/acesso/sessao';
+import { pastaDosTextos } from '@/lib/textos/textosDoCliente';
 
 export const metadata = { title: 'Texto · O meu consultório' };
 
