@@ -4,8 +4,8 @@ import { resumoDoCodigo } from '@/lib/acesso/acesso';
 import { clientePorEmail, guardarCodigoDeEntrada, guardarLinkDeEmail } from '@/lib/base/bd';
 import { urlPublico } from '@/lib/base/caminhos';
 import { emailConfigurado, enviarEmail } from '@/lib/base/email';
+import { emailComMarca } from '@/lib/base/emailHtml';
 import { demasiadosPedidos, excedeLimite, excedeLimitePorChave } from '@/lib/base/limites';
-import { escapar } from '@/lib/sites/modelo';
 import { hashToken } from '@/lib/acesso/sessao';
 import { origemDoPedido } from '@/lib/base/vistas';
 
@@ -27,18 +27,23 @@ function mensagem(cliente, codigo, link) {
     'Se não pediste este email, podes ignorá-lo: sem o código ou o link, ninguém entra.',
     'Consultório Aberto',
   ];
+  const assunto = 'O teu código para entrar na app O meu consultório';
   return {
-    assunto: 'O teu código para entrar na app O meu consultório',
+    assunto,
     texto: paragrafos.join('\n\n'),
-    html: paragrafos
-      .map((paragrafo) =>
-        paragrafo === link
-          ? `<p><a href="${escapar(link)}">${escapar(link)}</a></p>`
-          : paragrafo === codigoLegivel
-            ? `<p style="font-size:28px;font-weight:700;letter-spacing:4px">${escapar(codigoLegivel)}</p>`
-            : `<p>${escapar(paragrafo)}</p>`,
-      )
-      .join('\n'),
+    html: emailComMarca({
+      assunto,
+      resumo: `O código: ${codigoLegivel}. Vale 30 minutos.`,
+      origem: new URL(link).origin,
+      blocos: [
+        paragrafos[0],
+        paragrafos[1],
+        { codigo: codigoLegivel },
+        'Ou toca no botão:',
+        { botao: 'Entrar na app', url: link },
+        { nota: `${paragrafos[5]} ${paragrafos[6]}` },
+      ],
+    }),
   };
 }
 

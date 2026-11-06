@@ -7,6 +7,7 @@ import { limparOrigem } from '../numeros/campanhas';
 import { urlPublico } from '../base/caminhos';
 import { agoraEmLisboa, diaPorExtenso, somarDias } from '../agenda/disponibilidade';
 import { enviarEmail } from '../base/email';
+import { emailComMarca } from '../base/emailHtml';
 import { diretorioAberto, diretorios } from './diretorio';
 import { configPrincipal, escapar, preLancamento, profissoes, profissoesVisiveis } from '../sites/modelo';
 
@@ -125,10 +126,22 @@ export function mensagemDeConfirmacao(token, origem) {
     'Se não foste tu, ignora este email: sem confirmação, não te inscrevemos.',
     'Consultório Aberto',
   ];
+  const assunto = 'Confirma a tua inscrição no Consultório Aberto';
   return {
-    assunto: 'Confirma a tua inscrição no Consultório Aberto',
+    assunto,
     texto: paragrafos.join('\n\n'),
-    html: paragrafos.map((paragrafo) => (paragrafo === link ? `<p><a href="${escapar(link)}">Confirmar a inscrição</a></p>` : `<p>${escapar(paragrafo)}</p>`)).join('\n'),
+    html: emailComMarca({
+      assunto,
+      resumo: 'Falta um toque para entrares na lista.',
+      origem: endereco(origem),
+      blocos: [
+        'Olá!',
+        'Pediste para te avisarmos quando o Consultório Aberto abrir. Para confirmares, toca no botão:',
+        { botao: 'Confirmar a inscrição', url: link },
+        paragrafos[3],
+        { nota: paragrafos[4] },
+      ],
+    }),
   };
 }
 
@@ -351,10 +364,13 @@ export function porLembrar(etapa) {
 export function mensagemDeLancamento({ assunto, texto }, inscrito, origem = '') {
   const sair = `${endereco(origem)}/lancamento/sair?t=${inscrito.token}`;
   const rodape = `Recebes este email porque te inscreveste na lista de lançamento do Consultório Aberto. Para saíres da lista: ${sair}`;
-  const html = [
-    ...texto.split(/\n{2,}/).map((paragrafo) => `<p>${escapar(paragrafo).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')}</p>`),
-    `<p style="color:#666;font-size:13px">Recebes este email porque te inscreveste na lista de lançamento do Consultório Aberto. <a href="${escapar(sair)}">Sair da lista</a></p>`,
-  ].join('\n');
+  const html = emailComMarca({
+    assunto,
+    origem: endereco(origem),
+    blocos: texto.split(/\n{2,}/),
+    rodape: 'Recebes este email porque te inscreveste na lista de lançamento do Consultório Aberto.',
+    sair: { texto: 'Sair da lista', url: sair },
+  });
   return { assunto, texto: `${texto}\n\n--\n${rodape}`, html, sair: `${endereco(origem)}/api/lancamento/sair?t=${inscrito.token}` };
 }
 

@@ -45,6 +45,7 @@ Abre http://localhost:3000.
 - Quando o profissional muda as vagas na app, o site dele é publicado de novo, sozinho.
 - No painel, em cada cliente, "Criar link de acesso" gera o link para a app. Um link novo desativa o anterior e termina as sessões abertas com ele.
 - Com o envio de emails ligado (`EMAIL_SMTP_HOST` e `EMAIL_REMETENTE` no `.env.local`, ver `producao/LEIA-ME.md`, passo 9), o ecrã de entrada da app tem «Entrar com um código por email»: o profissional escreve o email que deu e recebe um código de 6 algarismos e um link, que servem uma vez e valem 30 minutos. Esse link não desativa o do painel nem termina sessões. A resposta é sempre a mesma, exista ou não o email, e há limites: 5 pedidos por quarto de hora em cada IP e 3 emails por hora para o mesmo endereço.
+- Todos os emails da app têm o mesmo aspeto (`lib/base/emailHtml.js`): o símbolo e o nome em cima, o texto num cartão branco, um botão para o que se tem de fazer (com o endereço por baixo, para quem não vê o botão) e o rodapé. É HTML feito para os programas de email (tabelas e estilos no próprio HTML, sem imagens além do símbolo, que só vai com o `URL_PUBLICO`), e a versão em texto continua lá.
 
 O aviso "ExperimentalWarning: SQLite" no terminal é normal: a base de dados usa o SQLite que vem com o Node.
 

@@ -3,8 +3,9 @@ import { convitePiloto, convitePilotoDoInscrito, criarConvitePiloto, inscritoPor
 import { urlPublico } from '../base/caminhos';
 import { diaPorExtenso } from '../agenda/disponibilidade';
 import { enviarEmail } from '../base/email';
+import { emailComMarca } from '../base/emailHtml';
 import { fimDoPrecoDeLancamento, preLancamento } from './lancamento';
-import { configPrincipal, escapar } from '../sites/modelo';
+import { configPrincipal } from '../sites/modelo';
 import { urlDoSite } from './rede';
 
 // O piloto (decidido a 3/11/2026): antes de abrirmos, 5 psicólogos fazem o site sem pagar, em troca da opinião deles,
@@ -63,14 +64,12 @@ export const mensagemDoPiloto = (ligacao) =>
     `Este link é só teu e serve para um pedido: ${ligacao}`,
   ].join('\n\n');
 
-// Texto em parágrafos, com as ligações clicáveis, para a parte HTML do email
-const paraHtml = (texto, rodape) =>
-  [
-    ...texto.split(/\n{2,}/).map((paragrafo) => `<p>${escapar(paragrafo).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')}</p>`),
-    `<p style="color:#666;font-size:13px">${escapar(rodape)}</p>`,
-  ].join('\n');
-
-const email = (assunto, texto, rodape) => ({ assunto, texto: `${texto}\n\n--\n${rodape}`, html: paraHtml(texto, rodape) });
+// A parte HTML com o modelo da marca (lib/base/emailHtml.js): os parágrafos, com as ligações clicáveis, e o rodapé
+const email = (assunto, texto, rodape) => ({
+  assunto,
+  texto: `${texto}\n\n--\n${rodape}`,
+  html: emailComMarca({ assunto, origem: urlPublico(), blocos: texto.split(/\n{2,}/), rodape }),
+});
 
 // O convite, para quem pediu para entrar no piloto
 export const emailDoConvite = (ligacao) =>

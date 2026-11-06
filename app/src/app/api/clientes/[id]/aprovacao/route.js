@@ -4,7 +4,7 @@ import { aprovacaoEnviada } from '@/lib/pagamentos/aprovacao';
 import { atualizarCliente, definirLinkDeAprovacao, obterCliente } from '@/lib/base/bd';
 import { urlPublico } from '@/lib/base/caminhos';
 import { emailConfigurado, enviarEmail } from '@/lib/base/email';
-import { escapar } from '@/lib/sites/modelo';
+import { emailComMarca } from '@/lib/base/emailHtml';
 import { eAdmin, hashToken, naoAutorizado } from '@/lib/acesso/sessao';
 import { origemDoPedido } from '@/lib/base/vistas';
 
@@ -21,10 +21,15 @@ function mensagem(cliente, link, envios) {
     `O link abre a app O meu consultório, onde vês o site como os pacientes o vão ver. Se gostares, aprovas; se quiseres mudar alguma coisa, pedes lá. ${cliente.dados.piloto === 'sim' ? 'Depois de o aprovares, publicamos.' : 'Depois de o aprovares, pagas a entrada e publicamos.'}`,
     'Consultório Aberto',
   ];
+  const assunto = envios > 1 ? `O ${clinica ? 'vosso' : 'teu'} site, com as alterações` : `O ${clinica ? 'vosso' : 'teu'} site está pronto`;
   return {
-    assunto: envios > 1 ? `O ${clinica ? 'vosso' : 'teu'} site, com as alterações` : `O ${clinica ? 'vosso' : 'teu'} site está pronto`,
+    assunto,
     texto: paragrafos.join('\n\n'),
-    html: paragrafos.map((paragrafo) => (paragrafo === link ? `<p><a href="${escapar(link)}">${escapar(link)}</a></p>` : `<p>${escapar(paragrafo)}</p>`)).join('\n'),
+    html: emailComMarca({
+      assunto,
+      origem: new URL(link).origin,
+      blocos: [paragrafos[0], paragrafos[1], { botao: envios > 1 ? 'Ver o site com as alterações' : 'Ver e aprovar o site', url: link }, paragrafos[3], paragrafos[4]],
+    }),
   };
 }
 

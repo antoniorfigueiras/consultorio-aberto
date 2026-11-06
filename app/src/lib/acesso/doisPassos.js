@@ -9,7 +9,9 @@ import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthe
 import { descricaoDoAparelho } from './acesso';
 import { dominioDasChaves } from './passkeys';
 import { chaveDoPainelPorCredencial, chaveDoPainelUsada, chavesDoPainel, definicaoDoPainel, guardarChaveDoPainel, guardarDefinicaoDoPainel } from '../base/bd';
+import { urlPublico } from '../base/caminhos';
 import { emailConfigurado, enviarEmail } from '../base/email';
+import { emailComMarca } from '../base/emailHtml';
 
 const resumo = (texto) => createHash('sha256').update(String(texto)).digest('hex');
 const iguais = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
@@ -129,7 +131,15 @@ export async function enviarCodigoDoPainel() {
     para: emailDoPainel(),
     assunto: 'O teu código para entrar no painel do Consultório Aberto',
     texto: `O teu código para entrar no painel:\n\n${legivel}\n\nVale 10 minutos. Se não foste tu, alguém sabe a palavra-passe do painel: muda-a no .env.local do servidor.`,
-    html: `<p>O teu código para entrar no painel:</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${legivel}</p><p>Vale 10 minutos. Se não foste tu, alguém sabe a palavra-passe do painel: muda-a no .env.local do servidor.</p>`,
+    html: emailComMarca({
+      assunto: 'O teu código para entrar no painel do Consultório Aberto',
+      origem: urlPublico(),
+      blocos: [
+        'O teu código para entrar no painel:',
+        { codigo: legivel },
+        { nota: 'Vale 10 minutos. Se não foste tu, alguém sabe a palavra-passe do painel: muda-a no .env.local do servidor.' },
+      ],
+    }),
   });
 }
 

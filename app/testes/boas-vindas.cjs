@@ -43,7 +43,7 @@ executar(async () => {
     verificar('a mensagem tem o site, o link e os passos', ['Olá, Ana!', 'O teu site está no ar:', `/${ana.slug}/`, boasVindas.link, 'impressão digital ou o rosto', 'Adicionar ao ecrã principal', 'liga as notificações', 'pede um código por email'].every((parte) => boasVindas.texto.includes(parte)), boasVindas.texto);
     await esperarPor(() => correio.recebidos.some((mensagem) => mensagem.para.includes('ana@vindas.test')), 8000);
     const email = correio.recebidos.find((mensagem) => mensagem.para.includes('ana@vindas.test'));
-    verificar('o email sai, com a mensagem e o link clicável', email.texto.includes('O teu site está no ar:') && email.texto.includes(boasVindas.link) && email.texto.includes(`<a href="${boasVindas.link}">`));
+    verificar('o email sai, com a mensagem e o link clicável', email.texto.includes('O teu site está no ar:') && email.texto.includes(boasVindas.link) && email.texto.includes(`href="${boasVindas.link}"`) && email.texto.includes(">Entrar na app</a>"));
     await esperarPor(() => push.recebidas('/ana').length >= 1, 8000);
     verificar('e a notificação na app', push.recebidas('/ana').at(-1)?.titulo === 'O teu site está no ar');
     const naApp = async (sessao) => (await texto('/meu/', sessao)).includes('Olá, Ana');

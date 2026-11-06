@@ -5,6 +5,7 @@
 //
 // A ordem dos passos é a que funciona no iPhone: a app instalada não fica com a sessão do Safari, mas a chave de
 // acesso (a impressão digital ou o rosto) serve nas duas, e as notificações só funcionam na app instalada.
+import { emailComMarca } from '../base/emailHtml.js';
 
 const primeiroNome = (nome = '') => String(nome).trim().split(/\s+/)[0] ?? '';
 
@@ -18,14 +19,6 @@ export function passosDaApp({ link, app }) {
     `Noutro aparelho, ou se o link passar do prazo, abre ${app} e pede um código por email.`,
   ];
 }
-
-const escapar = (texto) => String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-// Em HTML, cada parágrafo num <p>, com as ligações clicáveis e as quebras de linha
-const emHtml = (paragrafos) =>
-  paragrafos
-    .map((paragrafo) => `<p>${escapar(paragrafo).replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}">${url}</a>`).replace(/\n/g, '<br>')}</p>`)
-    .join('\n');
 
 /**
  * O site está no ar: { assunto, texto, html }. O texto é o mesmo do WhatsApp.
@@ -41,7 +34,16 @@ export function mensagemDeBoasVindas({ nome, clinica = false, site, link, app })
     'Qualquer dúvida, responde a esta mensagem.',
     'Consultório Aberto',
   ];
-  return { assunto: `O ${vosso} site está no ar`, texto: paragrafos.join('\n\n'), html: emHtml(paragrafos) };
+  const assunto = `O ${vosso} site está no ar`;
+  // No email, o link do passo 1 é um botão (com o modelo da marca, lib/base/emailHtml.js)
+  const [passo1, ...outrosPassos] = passosDaApp({ link, app });
+  const html = emailComMarca({
+    assunto,
+    resumo: 'E a app fica pronta em 2 minutos.',
+    origem: new URL(app).origin,
+    blocos: [paragrafos[0], paragrafos[1], paragrafos[2], passo1.split('\n')[0], { botao: 'Entrar na app', url: link }, ...outrosPassos, ...paragrafos.slice(-2)],
+  });
+  return { assunto, texto: paragrafos.join('\n\n'), html };
 }
 
 /** Um link novo do painel, para enviar por WhatsApp: o mesmo, sem a notícia do site */

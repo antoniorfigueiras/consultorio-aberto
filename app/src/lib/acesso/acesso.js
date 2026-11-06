@@ -18,8 +18,9 @@ import {
   linkDoPainel,
   marcarLinkDoPainelUsado,
 } from '../base/bd';
+import { urlPublico } from '../base/caminhos';
 import { emailConfigurado, enviarEmail } from '../base/email';
-import { escapar } from '../sites/modelo';
+import { emailComMarca } from '../base/emailHtml';
 import { notificarCliente } from '../base/notificacoes';
 import { COOKIE_CLIENTE, DURACAO_CLIENTE, criarTokenCliente, hashToken } from './sessao';
 
@@ -131,6 +132,15 @@ export async function avisarAparelhoNovo(cliente, descricao) {
     para: email,
     assunto: 'Entrou um aparelho novo na tua app O meu consultório',
     texto: paragrafos.join('\n\n'),
-    html: paragrafos.map((paragrafo) => `<p>${escapar(paragrafo)}</p>`).join('\n'),
+    html: emailComMarca({
+      assunto: 'Entrou um aparelho novo na tua app O meu consultório',
+      origem: urlPublico(),
+      blocos: [
+        ...paragrafos.slice(0, 4),
+        // Com o endereço público, o botão leva direto à «Segurança» (a aba «Mais» da app)
+        ...(urlPublico() ? [{ botao: 'Abrir a segurança da app', url: `${urlPublico()}/meu/#t-seguranca` }] : []),
+        paragrafos[4],
+      ],
+    }),
   }).catch((erro) => console.error(`O aviso do aparelho novo não foi enviado: ${erro.message}`));
 }
