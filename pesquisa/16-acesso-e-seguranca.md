@@ -60,3 +60,21 @@ Quando o site vai para o ar pela primeira vez (no painel, «Publicar»), a app d
   Noutro aparelho, ou com o link fora do prazo, pede-se um código por email no ecrã de entrada.
 - **Na app, «Põe a app pronta»** (`componentes/app/AppPronta.js`): no topo, com o site no ar, os mesmos passos neste aparelho, cada um com o seu botão e marcado quando está feito. No primeiro mês, o título é «O teu site está no ar». Some quando está tudo feito, ou com «Fechar» (só nesse aparelho). Substitui o convite da chave, que fica para antes de o site estar no ar.
 - **Os textos** falam da impressão digital, do rosto ou do PIN, e não só do Face ID, porque muitos telemóveis Android não o têm.
+
+## Os textos legais (feito a 6/11/2026, teste `legal`)
+
+O que mudou com a entrada sem palavras-passe e com a agenda, para os textos dizerem só o que a app faz:
+
+- **O aviso de privacidade** (`modelos/principal/privacidade.html`):
+  - os dados: os aparelhos (o tipo e o browser, a primeira e a última entrada), a chave pública da impressão digital, do rosto ou do PIN (a impressão digital e o rosto nunca saem do telemóvel), e só um resumo dos links e dos códigos;
+  - o fundamento: o contrato e o interesse legítimo em proteger a conta;
+  - os prazos: os aparelhos sem entradas há um ano apagam-se sozinhos (a tarefa diária `apagarAcessosAntigos`, que apaga também os códigos e os links por email fora do prazo); as chaves ficam até se apagarem na app;
+  - os emails da app (o código, as boas-vindas, o aviso de um aparelho novo) e os cookies da entrada: a sessão (180 dias), o aparelho (2 anos) e o desafio da chave (5 minutos), necessários e sem consentimento; e o que a app guarda só no browser;
+  - as horas pedidas nos sites: recebemos só a hora e com quem é.
+- **O acordo de tratamento de dados** (`acordo-dados.html`): as horas pedidas (só a hora e com quem é, 24 horas, o IP só em memória, até 4 por hora), a página «A sua consulta» (os dados vão na parte da ligação que o browser não envia) e, nas medidas de segurança, a entrada sem palavras-passe, os avisos de aparelho novo e o painel com dois passos. **Por isso, os dois passos do painel têm de estar ligados antes de abrir** (está na lista da fase 1 do README).
+- **Os termos** (`termos.html`, «O que te cabe a ti»): guardar o acesso ao email e ao telemóvel, não reenviar os links e terminar a sessão num aparelho perdido.
+- **O aviso de privacidade de cada site** (`lib/sites/privacidade.js`): só nos sites com horas livres, o que acontece ao tocar numa hora e a página «A sua consulta».
+- **O registo de tratamentos para imprimir** (`modelos/imprimir/registo-tratamentos.html`): as horas pedidas, nas estatísticas do site.
+- **A data** dos textos passou a 6 de novembro de 2026 (`config.json`, que é também a versão dos termos aceites nos pedidos).
+
+Ficam para a revisão final dos textos legais, antes do lançamento, como o resto da `pesquisa/06-revisao-juridica.md`.

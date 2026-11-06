@@ -1,5 +1,6 @@
 // Os textos legais revistos (termos, acordo de dados, avisos de privacidade e documentos para os pacientes),
-// o consentimento no /comecar e a limpeza dos pedidos parados há mais de um ano, que o aviso de privacidade promete
+// o consentimento no /comecar e as limpezas que o aviso de privacidade promete (os pedidos parados há mais de um ano, os
+// aparelhos sem entradas há um ano e os códigos de entrada fora do prazo)
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -50,6 +51,10 @@ executar(async () => {
     html = await texto('/acordo-dados');
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));
     verificar('e tem o que o artigo 28.º pede', ['dura enquanto durar o serviço', 'avisamos-te', 'avaliação de impacto', 'auditorias e inspeções', 'nunca é gravado em disco'].every((parte) => html.includes(parte)));
+    verificar(
+      'o acordo explica as horas pedidas, a página «A sua consulta» e a segurança da entrada',
+      ['tirarmos do site durante 24 horas', 'só a hora e, numa clínica, com quem é', 'que o browser não envia a nenhum servidor', 'links e códigos que servem uma vez', 'pede dois passos'].every((parte) => html.includes(parte)),
+    );
 
     // ---------- Aviso de privacidade do Consultório Aberto ----------
     html = await texto('/privacidade');
@@ -57,7 +62,15 @@ executar(async () => {
     verificar('com o fundamento de cada coisa', ['alínea b)', 'alínea c)', 'alínea f)', 'alínea a)'].every((parte) => html.includes(parte)));
     verificar('diz quanto tempo ficam os pedidos que não avançam', html.includes('apagamo-lo ao fim de um ano sem novidades'));
     verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Quadro de Privacidade de Dados UE-EUA'));
-    verificar('e explica o cookie da sessão e as respostas guardadas no browser', html.includes('usam um cookie para manter a sessão iniciada') && html.includes('as respostas ficam guardadas no teu browser'));
+    verificar(
+      'e explica os cookies da entrada e o que fica guardado no browser',
+      ['um mantém a sessão iniciada (até 180 dias)', 'reconhece o aparelho', 'de 5 minutos', 'as respostas ficam guardadas no teu browser', 'se fechaste os convites'].every((parte) => html.includes(parte)),
+    );
+    verificar(
+      'a entrada sem palavra-passe: os aparelhos, as chaves e os códigos, com o fundamento e o prazo',
+      ['os aparelhos onde entraste', 'a chave pública que o teu aparelho cria', 'nunca saem do teu telemóvel', 'só um resumo', 'proteger a tua conta', 'onde não entras há um ano apagam-se sozinhos', 'o aviso de um aparelho novo'].every((parte) => html.includes(parte)),
+    );
+    verificar('e as horas pedidas nos sites', html.includes('Recebemos só a hora') && html.includes('não passam por nós'));
     verificar('com todos os direitos', ['a portabilidade', 'opor-te', 'retirá-lo'].every((parte) => html.includes(parte)));
 
     // ---------- O consentimento no /comecar (a caixa só aparece no último passo, no browser) ----------
@@ -134,6 +147,7 @@ executar(async () => {
       ['artigo 29.º da Lei n.º 58/2019', 'alínea f)', 'portabilidade', 'trata estes dados só por minha conta'].every((parte) => html.includes(parte)),
     );
     verificar('e o prazo dos registos do Código Deontológico', html.includes('guardados durante 5 anos depois do fim do acompanhamento'));
+    verificar('sem horas no site, o aviso não fala das horas pedidas', !html.includes('Quando toca numa hora livre') && !html.includes('horas pedidas'));
     const sessao = await entrarComoCliente(admin, joana.id);
     // Sem os sítios que não partem (nos cartões e no cartaz, o «n.º» fica colado ao número e o código postal inteiro:
     // lib/documentos/imprimir.js)
@@ -171,6 +185,11 @@ executar(async () => {
     for (const nome of ['Velho Sem Pagar', 'Velho Com Pagamento', 'Velho Publicado']) envelhecer(nome, 400);
     envelhecer('Recente Por Rever', 100);
     subscreverAdmin(base, push.subscricao('/admin'));
+    const recente = base.cliente('Recente Por Rever').id;
+    const aparelho = base.bd.prepare('INSERT INTO aparelhos (cliente_id, chave_hash, descricao, criado_em, visto_em) VALUES (?, ?, ?, ?, ?)');
+    aparelho.run(recente, 'antigo', 'Android · Chrome', `${diaLisboa(-500)}T10:00:00.000Z`, `${diaLisboa(-370)}T10:00:00.000Z`);
+    aparelho.run(recente, 'recente', 'iPhone · Safari', `${diaLisboa(-500)}T10:00:00.000Z`, `${diaLisboa(-300)}T10:00:00.000Z`);
+    base.bd.prepare('INSERT INTO codigos_entrada (cliente_id, hash, expira, tentativas) VALUES (?, ?, ?, 0)').run(recente, 'resumo', Date.now() - 60_000);
     base.fechar();
     base = null;
   } catch (erro) {
@@ -190,6 +209,12 @@ executar(async () => {
     verificar('o pedido parado há mais de um ano, sem pagamentos, é apagado', apagou);
     verificar('com a fotografia', !fs.readdirSync(path.join(app.dados, 'fotografias')).some((nome) => nome.startsWith('velho-sem-pagar')));
     verificar('os que pagaram, os recentes e os publicados ficam', ['Velho Com Pagamento', 'Recente Por Rever', 'Velho Publicado'].every((nome) => base.cliente(nome)));
+    // A limpeza dos acessos corre depois da dos pedidos (lib/base/tarefas.js): espera-se por ela
+    const chaves = () => base.bd.prepare('SELECT chave_hash FROM aparelhos').all().map((linha) => linha.chave_hash);
+    await esperarPor(() => !chaves().includes('antigo') && base.bd.prepare('SELECT COUNT(*) AS n FROM codigos_entrada').get().n === 0, 10000);
+    const aparelhos = chaves();
+    verificar('o aparelho sem entradas há mais de um ano é apagado, e o de há 300 dias fica', !aparelhos.includes('antigo') && aparelhos.includes('recente'), aparelhos.join(', '));
+    verificar('e o código de entrada fora do prazo também', base.bd.prepare('SELECT COUNT(*) AS n FROM codigos_entrada').get().n === 0);
     verificar(
       'e tu és avisado',
       (await esperarPor(() => push.recebidas('/admin').some((aviso) => aviso.titulo === 'Pedidos antigos apagados'))) &&

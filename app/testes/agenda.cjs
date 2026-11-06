@@ -28,6 +28,7 @@ executar(async () => {
     await publicar(admin, clinica.id);
     const sessao = await entrarComoCliente(admin, ana.id);
     const site = (cliente) => fs.readFileSync(path.join(app.publicar, cliente.slug, 'index.html'), 'utf8');
+    const privacidade = (cliente) => fs.readFileSync(path.join(app.publicar, cliente.slug, 'privacidade.html'), 'utf8');
     const meu = async (mudanca, cookie = sessao) => {
       const r = await obter('/api/meu', { method: 'PATCH', ...json(mudanca, cookie) });
       return { status: r.status, corpo: await r.json() };
@@ -57,6 +58,10 @@ executar(async () => {
     let s = site(ana);
     verificar('o horário da semana dá as horas sozinho: 14h, 15h e 16h (a das 17h já não cabe)', r.status === 200 && ['14:00', '15:00', '16:00'].every((h) => s.includes(`data-quando="${dia}T${h}"`)) && !s.includes(`data-quando="${dia}T17:00"`));
     verificar('e o botão deixa de levar à agenda online', !s.includes('Marcar online'));
+    verificar(
+      'o aviso de privacidade do site explica as horas pedidas (só com horas no site)',
+      privacidade(ana).includes('Quando toca numa hora livre') && privacidade(ana).includes('o seu nome e o seu contacto não são enviados') && privacidade(ana).includes('e as horas pedidas, descritas'),
+    );
     verificar('cada hora leva ao WhatsApp, com a hora escrita, e diz de quem é', /data-quando="[^"]+T14:00" data-quem="eu"><a [^>]*href="https:\/\/wa\.me\/[^"]*14%3A00/.test(s));
     const proximaSemana = diaLisboa(9);
     verificar('e repete na semana seguinte (o site mostra 2 semanas)', s.includes(`data-quando="${proximaSemana}T14:00"`));

@@ -64,7 +64,7 @@ Na app, o psicólogo pode ativar as notificações (precisam das mesmas chaves V
 
 O relógio destas tarefas corre dentro da própria app (`src/instrumentation.js` e `src/lib/base/tarefas.js`), só com o `URL_PUBLICO` definido. A tabela `tarefas` da base de dados garante que cada resumo só sai uma vez.
 
-As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses e os pedidos que estão por rever há mais de um ano sem mudanças e sem pagamentos, com a fotografia (o aviso de privacidade promete-o). Quando apagam algum pedido, recebes uma notificação.
+As mesmas tarefas apagam, uma vez por dia, as estatísticas com mais de 13 meses e os pedidos que estão por rever há mais de um ano sem mudanças e sem pagamentos, com a fotografia, os aparelhos da app sem entradas há um ano e os códigos de entrada fora do prazo (o aviso de privacidade promete-o; teste `legal`). Quando apagam algum pedido, recebes uma notificação.
 
 ## O painel: Início, metas e clientes
 

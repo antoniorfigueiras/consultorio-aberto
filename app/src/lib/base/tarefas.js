@@ -1,5 +1,6 @@
 import { semPedidasAntigas } from '../agenda/agenda';
 import {
+  apagarAcessosAntigos,
   apagarCliente,
   apagarEstatisticasAntes,
   apagarInscricoesAntigas,
@@ -147,6 +148,8 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
   if (marcarTarefa(`limpar-pedidos-${agora.dia}`)) await apagarPedidosParados(agora.dia);
   // A lista de lançamento: as inscrições por confirmar há mais de 7 dias, e as avisadas há mais de 90, saem
   if (marcarTarefa(`limpar-lista-${agora.dia}`)) apagarInscricoesAntigas();
+  // A entrada nas apps: os aparelhos sem entradas há um ano, e os links e códigos por email fora do prazo
+  if (marcarTarefa(`limpar-acessos-${agora.dia}`)) apagarAcessosAntigos();
 
   // A agenda: as pedidas com mais de 24 horas voltam ao site (de hora a hora), e os dias novos aparecem (uma vez por dia)
   await atualizarAgendas(marcarTarefa(`agendas-${agora.dia}`));

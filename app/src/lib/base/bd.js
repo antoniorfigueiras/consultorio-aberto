@@ -529,6 +529,14 @@ export function apagarOutrosAparelhos(clienteId, chaveHash) {
   bd().prepare('DELETE FROM aparelhos WHERE cliente_id = ? AND chave_hash <> ?').run(Number(clienteId), String(chaveHash));
 }
 
+// Uma vez por dia (lib/base/tarefas.js), como promete o aviso de privacidade: os aparelhos sem entradas há um ano (a
+// sessão dura 180 dias, por isso já não têm nenhuma aberta) e os links e códigos por email fora do prazo
+export function apagarAcessosAntigos(agora = Date.now()) {
+  bd().prepare('DELETE FROM aparelhos WHERE visto_em < ?').run(new Date(agora - 365 * 86_400_000).toISOString());
+  bd().prepare('DELETE FROM links_email WHERE expira < ?').run(agora);
+  bd().prepare('DELETE FROM codigos_entrada WHERE expira < ?').run(agora);
+}
+
 // O link de "Enviar para aprovação" (lib/pagamentos/aprovacao.js): o resumo fica à parte do token_hash do painel, para um envio
 // novo não terminar as sessões abertas na app nem desativar o link de acesso; e fora dos dados, que vão para o painel.
 // Vale até ao envio seguinte, enquanto o site não estiver publicado.
