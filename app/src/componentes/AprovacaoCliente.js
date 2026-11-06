@@ -12,7 +12,8 @@ const data = (iso) => (iso ? new Intl.DateTimeFormat('pt-PT', { day: 'numeric', 
  * cliente: { id, estado, dados }; versao: a do site agora; seccoes: os nomes das secções das alterações;
  * whatsapp: o número do cliente (351…), para enviar o link.
  */
-export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, whatsapp, email = false }) {
+// entradaPaga: o dia em que a entrada foi paga (pela app, lib/cobrancas.js, ou registada à mão), se já foi
+export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, whatsapp, email = false, entradaPaga = '' }) {
   const [cliente, setCliente] = useState(inicial);
   const [link, setLink] = useState('');
   const [mensagem, setMensagem] = useState(null);
@@ -67,12 +68,15 @@ export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, wh
         <span className={`estado estado--${etapa}`}>{NOMES_DAS_ETAPAS[etapa]}</span>
         {aprovacao?.enviadoEm && <span>Enviado a {data(aprovacao.enviadoEm)}{aprovacao.envios > 1 ? ` (${aprovacao.envios}.ª vez)` : ''}</span>}
         {etapa === 'aprovado' && <span>Aprovado a {data(aprovacao.aprovadoEm)}</span>}
+        {etapa === 'aprovado' && entradaPaga && <span>Entrada paga a {entradaPaga}</span>}
       </p>
       <p className="campo__ajuda">
         {etapa === 'por_rever'
           ? 'Quando o site estiver pronto, envia-o ao cliente: abre na app dele, só para ele, com "Aprovar" e "Pedir alterações". Só paga se aprovar.'
           : etapa === 'aprovado'
-            ? 'O cliente aprovou o site e confirmou os dados e as fotografias. Regista o pagamento e publica.'
+            ? entradaPaga
+              ? 'O cliente aprovou o site e pagou a entrada. Já podes publicar.'
+              : 'O cliente aprovou o site e confirmou os dados e as fotografias. Falta a entrada: paga-a na app (referência ou MB Way, e aparece sozinha em Pagamentos) ou, por transferência, regista-a tu. Depois, publica.'
             : etapa === 'alteracoes'
               ? 'O cliente pediu alterações. Faz as mudanças e envia a versão nova.'
               : 'À espera da resposta do cliente.'}

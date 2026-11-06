@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PagarEntrada from './PagarEntrada';
 
 const LARGURA_DO_SITE = 390;
 const dataPorExtenso = (iso) => (iso ? new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', timeZone: 'Europe/Lisbon' }).format(new Date(iso)) : '');
@@ -10,9 +11,10 @@ const dataPorExtenso = (iso) => (iso ? new Intl.DateTimeFormat('pt-PT', { day: '
  * "Aprovar o site" (com a confirmação dos dados e das fotografias, o preço e como pagar) e "Pedir alterações".
  * inicial: { estado, aprovadoEm, ultimaAlteracao }; versao: a do site à vista (a aprovação confere-a no servidor);
  * falta: o que a lei pede e falta no site ("o registo na ERS e o NIF"); precos: { entrada, anuidade } (null no piloto);
- * pagamento: { iban, titular, mbway }, vazios enquanto não houver.
+ * pagamento: { iban, titular, mbway }, vazios enquanto não houver; online: com o serviço de pagamentos ligado
+ * (lib/cobrancas.js), { referencia (a por pagar, se houver), pagoEm (se já pagou), telemovel (para o MB Way) }.
  */
-export default function AprovarSite({ inicial, versao, nome, clinica, falta, precos, pagamento, seccoes, maximo, linkAjuda }) {
+export default function AprovarSite({ inicial, versao, nome, clinica, falta, precos, pagamento, online = null, seccoes, maximo, linkAjuda }) {
   const [estado, setEstado] = useState(inicial.estado);
   const [aprovadoEm, setAprovadoEm] = useState(inicial.aprovadoEm);
   const [ultimaAlteracao, setUltimaAlteracao] = useState(inicial.ultimaAlteracao);
@@ -107,8 +109,14 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
       {estado === 'aprovado' ? (
         precos && (
           <section className="grupo" aria-labelledby="t-pagar">
-            <h2 id="t-pagar">Como pagar</h2>
-            <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} />
+            {online ? (
+              <PagarEntrada precos={precos} pagamento={pagamento} online={online} />
+            ) : (
+              <>
+                <h2 id="t-pagar">Como pagar</h2>
+                <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} />
+              </>
+            )}
           </section>
         )
       ) : (
@@ -124,7 +132,20 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
               </div>
             ) : (
               <>
-                {precos ? <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} depois /> : <p>No piloto, o site é grátis.</p>}
+                {precos ? (
+                  online ? (
+                    <div className="aprovar__pagamento">
+                      <p>
+                        <strong>{precos.entrada} € de entrada</strong>, e depois {precos.anuidade} € por ano para manter o site no ar.
+                      </p>
+                      <p className="campo__ajuda">Depois de aprovares, pagas a entrada aqui mesmo: por referência Multibanco, MB Way{pagamento.iban ? ' ou transferência' : ''}.</p>
+                    </div>
+                  ) : (
+                    <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} depois />
+                  )
+                ) : (
+                  <p>No piloto, o site é grátis.</p>
+                )}
                 <label className="escolha aprovar__confirmar">
                   <input type="checkbox" checked={confirmo} onChange={(evento) => setConfirmo(evento.target.checked)} />
                   <span>Confirmo que os dados e os textos estão certos e que posso usar estas fotografias (sem pacientes, documentos nem ecrãs).</span>

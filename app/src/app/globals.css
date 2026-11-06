@@ -2788,6 +2788,65 @@ a {
   margin-top: 4px;
 }
 
+/* Pagar a entrada (componentes/PagarEntrada.js): as formas de pagar, a referência como no multibanco e o MB Way */
+.aprovar__metodos {
+  margin: 12px 0;
+}
+
+.aprovar__referencia {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--areia);
+}
+
+.aprovar__referencia dl {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 4px 28px;
+  margin: 0 0 10px;
+}
+
+.aprovar__referencia dt {
+  color: var(--grafite);
+  font-size: 13px;
+}
+
+.aprovar__referencia dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aprovar__referencia p {
+  margin: 0;
+}
+
+/* No telemóvel, os três números cabem lado a lado, um pouco mais pequenos */
+@media (max-width: 479.98px) {
+  .aprovar__referencia dl {
+    column-gap: 18px;
+  }
+
+  .aprovar__referencia dd {
+    font-size: 17px;
+  }
+}
+
+.aprovar__mbway {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.aprovar__mbway .campo {
+  width: min(100%, 260px);
+}
+
 .aprovar__iban {
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;

@@ -6,7 +6,7 @@ import { ENDERECOS_RESERVADOS } from './enderecos';
 import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 12;
+const ESQUEMA = 13;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -137,6 +137,24 @@ function bd() {
   // usou). inscrito_id: a inscrição da lista que pediu para entrar, se o convite foi por email; os _em: quando saiu o
   // email do convite, o que pede a opinião e o do fim do piloto.
   ligacao.exec('CREATE TABLE IF NOT EXISTS convites_piloto (codigo TEXT PRIMARY KEY, nota TEXT NOT NULL, criado_em TEXT NOT NULL, cliente_id INTEGER)');
+  // Os pedidos de pagamento pelo serviço de pagamentos (lib/cobrancas.js): uma referência Multibanco ou um pedido MB Way.
+  // O identificador é nosso e vai para o serviço; quando o pagamento entra, regista-se em pagamentos.
+  ligacao.exec(`
+    CREATE TABLE IF NOT EXISTS cobrancas (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cliente_id INTEGER NOT NULL,
+      identificador TEXT NOT NULL UNIQUE,
+      metodo TEXT NOT NULL,
+      tipo TEXT NOT NULL,
+      valor_centimos INTEGER NOT NULL,
+      entidade TEXT NOT NULL DEFAULT '',
+      referencia TEXT NOT NULL DEFAULT '',
+      transacao TEXT NOT NULL DEFAULT '',
+      estado TEXT NOT NULL DEFAULT 'pendente',
+      criado_em TEXT NOT NULL,
+      pago_em TEXT
+    )
+  `);
   const colunasDoPiloto = ligacao.prepare('PRAGMA table_info(convites_piloto)').all().map((coluna) => coluna.name);
   for (const coluna of ['inscrito_id INTEGER', 'enviado_em TEXT', 'opiniao_em TEXT', 'fim_em TEXT']) {
     if (!colunasDoPiloto.includes(coluna.split(' ')[0])) ligacao.exec(`ALTER TABLE convites_piloto ADD COLUMN ${coluna}`);
@@ -713,6 +731,40 @@ const paraPagamento = (linha) => ({
   nota: linha.nota,
 });
 
+// ---------- Os pedidos de pagamento pelo serviço de pagamentos (lib/cobrancas.js) ----------
+
+const paraCobranca = (linha) =>
+  linha && {
+    id: Number(linha.id),
+    clienteId: Number(linha.cliente_id),
+    identificador: linha.identificador,
+    metodo: linha.metodo,
+    tipo: linha.tipo,
+    valorCentimos: Number(linha.valor_centimos),
+    entidade: linha.entidade,
+    referencia: linha.referencia,
+    transacao: linha.transacao,
+    estado: linha.estado,
+    criadoEm: linha.criado_em,
+    pagoEm: linha.pago_em,
+  };
+
+export function criarCobranca(clienteId, { identificador, metodo, tipo, valorCentimos, entidade = '', referencia = '', transacao = '' }) {
+  bd()
+    .prepare('INSERT INTO cobrancas (cliente_id, identificador, metodo, tipo, valor_centimos, entidade, referencia, transacao, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(Number(clienteId), identificador, metodo, tipo, valorCentimos, entidade, referencia, transacao, new Date().toISOString());
+  return cobrancaPorIdentificador(identificador);
+}
+
+export const cobrancaPorIdentificador = (identificador) => paraCobranca(bd().prepare('SELECT * FROM cobrancas WHERE identificador = ?').get(String(identificador)));
+
+export const cobrancasDoCliente = (clienteId) => bd().prepare('SELECT * FROM cobrancas WHERE cliente_id = ? ORDER BY id').all(Number(clienteId)).map(paraCobranca);
+
+// Marca um pedido como pago, uma vez só: devolve true se estava por pagar (um aviso repetido não conta duas vezes)
+export function marcarCobrancaPaga(identificador, pagoEm = new Date().toISOString()) {
+  return bd().prepare("UPDATE cobrancas SET estado = 'paga', pago_em = ? WHERE identificador = ? AND estado = 'pendente'").run(pagoEm, String(identificador)).changes > 0;
+}
+
 export function registarPagamento(clienteId, { dia, tipo, valorCentimos, nota }) {
   bd()
     .prepare('INSERT INTO pagamentos (cliente_id, dia, tipo, valor_centimos, nota, criado_em) VALUES (?, ?, ?, ?, ?, ?)')
@@ -781,7 +833,7 @@ export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'convites', 'links_email', 'documentos_editados']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'cobrancas', 'convites', 'links_email', 'documentos_editados']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
     ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));

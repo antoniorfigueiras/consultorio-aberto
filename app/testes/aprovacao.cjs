@@ -96,6 +96,10 @@ executar(async () => {
     r = await responder(sessao, { acao: 'aprovar', versao, confirmo: true });
     aprovacao = base.cliente('Ana Aprova').dados.aprovacao;
     verificar('aprovar guarda o dia e a versão aprovada', r.status === 200 && aprovacao.estado === 'aprovado' && aprovacao.aprovadaVersao === versao && Boolean(aprovacao.aprovadoEm));
+    verificar(
+      'sem o serviço de pagamentos ligado, a app não cria referências (fica a transferência)',
+      (await obter('/api/meu/pagamento', { method: 'POST', ...json({ metodo: 'multibanco' }, sessao) })).status === 503,
+    );
     verificar('aprovado uma vez, não volta a aprovar nem pede alterações', (await responder(sessao, { acao: 'aprovar', versao, confirmo: true })).status === 409 && (await responder(sessao, { acao: 'alteracoes', texto: 'Já agora…' })).status === 409);
     html = await texto(`/painel/${ana.id}`, admin);
     verificar('o painel mostra "Aprovado, por publicar", sem enviar outra vez', html.includes('Aprovado, por publicar') && !html.includes('Enviar a versão nova'));

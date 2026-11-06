@@ -89,6 +89,10 @@ export default async function PaginaCliente({ params }) {
             key={`aprovacao-${cliente.atualizadoEm}`}
             cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null } }}
             versao={versaoDoSite(cliente)}
+            entradaPaga={(() => {
+              const dia = pagamentos.find((pagamento) => pagamento.tipo === 'entrada')?.dia;
+              return dia ? dia.split('-').reverse().join('/') : '';
+            })()}
             seccoes={SECCOES_DAS_ALTERACOES}
             whatsapp={numeroWhatsapp}
             email={emailConfigurado() && Boolean(cliente.dados.email)}

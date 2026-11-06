@@ -1,6 +1,9 @@
 import { redirect } from 'next/navigation';
 import AprovarSite from '@/componentes/AprovarSite';
 import { MAXIMO_TEXTO_DAS_ALTERACOES, SECCOES_DAS_ALTERACOES, faltaLegal, listaDoQueFalta, versaoDoSite } from '@/lib/aprovacao';
+import { cobrancasDoCliente, pagamentosDoCliente } from '@/lib/bd';
+import { cobrancaParaOBrowser } from '@/lib/cobrancas';
+import { eupagoLigado, telemovelPortugues } from '@/lib/eupago';
 import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
 import { configPrincipal, linkDeMensagem } from '@/lib/modelo';
 import { clienteDaSessao } from '@/lib/sessao';
@@ -20,6 +23,20 @@ export default async function Aprovar() {
   const aprovacao = dados.aprovacao;
   const quemEscreve = clinica ? `Olá! Escrevo em nome de ${dados.nome}.` : `Olá, sou ${dados.nome}.`;
   const precos = precosDoCliente(fundadorDoCliente(cliente.id), cliente);
+  // A entrada pela app (lib/cobrancas.js): a referência por pagar, se já houver, e o pagamento, se já chegou (por
+  // aqui ou registado no painel)
+  const cobrancas = cobrancasDoCliente(cliente.id);
+  const pagaPorAqui = cobrancas.find((cobranca) => cobranca.tipo === 'entrada' && cobranca.estado === 'paga');
+  const entradaPaga = pagamentosDoCliente(cliente.id).find((pagamento) => pagamento.tipo === 'entrada');
+  const pagoEm = pagaPorAqui?.pagoEm ?? (entradaPaga ? `${entradaPaga.dia}T12:00:00Z` : '');
+  const online =
+    eupagoLigado() || pagoEm
+      ? {
+          referencia: cobrancaParaOBrowser(cobrancas.findLast((cobranca) => cobranca.metodo === 'multibanco' && cobranca.estado === 'pendente')) ?? null,
+          pagoEm,
+          telemovel: telemovelPortugues(dados.whatsapp || dados.telefone),
+        }
+      : null;
 
   return (
     <div className="meu">
@@ -39,6 +56,7 @@ export default async function Aprovar() {
             falta={listaDoQueFalta(faltaLegal(dados))}
             precos={dados.piloto === 'sim' ? null : precos}
             pagamento={{ iban: config.iban ?? '', titular: config.titularIban || config.responsavel || '', mbway: config.mbway ?? '' }}
+            online={online}
             seccoes={SECCOES_DAS_ALTERACOES}
             maximo={MAXIMO_TEXTO_DAS_ALTERACOES}
             linkAjuda={linkDeMensagem(config, `${quemEscreve} Sobre o ${clinica ? 'nosso' : 'meu'} site: `)}

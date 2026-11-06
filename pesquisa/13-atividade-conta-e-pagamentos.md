@@ -17,7 +17,8 @@ confirma o código da atividade, a Segurança Social e o IRS Jovem com um contab
 - [ ] Abrir a conta à ordem do projeto (ver 1).
 - [ ] Pôr em `app/modelos/principal/config.json` o `iban` e o `titularIban`. Enquanto estiverem vazios, a página de aprovação diz que os dados de pagamento vão por email.
 - [ ] Abrir a atividade nas Finanças, antes do primeiro pedido pago (ver 4).
-- [ ] Logo a seguir, aderir a um serviço de pagamentos (ifthenpay ou Eupago), para a referência Multibanco e o MB Way (ver 3). A ligação à app pode ficar feita antes, em modo de testes.
+- [ ] Já (sem atividade): criar a conta de testes da Eupago em sandbox.eupago.pt e experimentar a página de aprovação com ela (ver 3).
+- [ ] Logo a seguir a abrir a atividade, criar a conta a sério na Eupago e ligá-la (ver 3).
 - [ ] Na Segurança Social Direta, confirmar o enquadramento e a isenção (ver 5).
 - [ ] Registar o Consultório Aberto no Livro de Reclamações Eletrónico (está na lista do `app/README.md`).
 
@@ -60,7 +61,13 @@ Decidido a 6/11/2026: os clientes pagam por transferência, por MB Way ou por re
   - referência Multibanco: 0,20 € + 1,5%, uns 3 € numa entrada de 149 €;
   - sem mensalidade nem custo de adesão (confirmado no site da ifthenpay; a Eupago diz que não tem mensalidade);
   - a Easypay cobra 0,25 € + 1,5% em tudo, mais caro no MB Way.
-- **Quando:** a adesão pede a atividade aberta e a conta do projeto, por isso faz-se no lançamento. A ligação à app pode ficar feita antes, em modo de testes.
+- **Escolhida a Eupago (6/11/2026):** os mesmos preços da ifthenpay, e um ambiente de testes oficial (sandbox.eupago.pt), para experimentar tudo antes de ter a atividade aberta.
+- **Já está na app** (`app/src/lib/eupago.js` e `cobrancas.js`): depois de aprovar o site, a página de aprovação mostra "Referência Multibanco", "MB Way" e "Transferência". A referência é a mesma enquanto não for paga; o MB Way envia o pedido e a página espera que o cliente o aprove (5 minutos). O aviso de pagamento da Eupago (`/api/pagamentos/eupago`) só conta com a nossa chave, o nosso identificador e o valor certo, e uma vez só; o pagamento regista-se como no painel, e recebes uma notificação para publicar. Sem a chave, a página mostra só a transferência. Teste `cobrancas`, com uma Eupago a fingir.
+- **Para ligar:**
+  1. Já: criar a conta de testes em sandbox.eupago.pt, copiar a chave do canal (Canais → Listagem de Canais) e pô-la no `.env.local` do teu computador: `EUPAGO_CHAVE=…` e `EUPAGO_URL=https://sandbox.eupago.pt`. Para o aviso de pagamento chegar ao teu computador, é preciso o túnel do README (o endereço público); sem ele, a referência e o pedido MB Way funcionam, mas o "pago" não aparece sozinho.
+  2. No lançamento, depois de abrir a atividade: a conta a sério em eupago.pt (com o NIF, a atividade e o IBAN da conta do projeto), a chave nova no `.env.local` do servidor, `EUPAGO_URL=https://clientes.eupago.pt`, e no canal "Receber notificação para um URL" com `https://consultorioaberto.pt/api/pagamentos/eupago`.
+  3. Um pagamento de teste de ponta a ponta: uma referência de 1 € e um MB Way, pagos por ti.
+- **Por confirmar com a conta de testes:** a documentação da Eupago é inconsistente nalguns pontos (onde vai a chave na referência Multibanco, o formato do aviso). A app manda a chave no corpo e no cabeçalho e aceita o aviso no endereço ou no corpo; se o teste de ponta a ponta mostrar outra coisa, muda-se só `lib/eupago.js`.
 - **Se fosse sem o serviço,** com o MB Way do projeto no teu telemóvel:
   - as perguntas frequentes oficiais dizem que cada conta MB Way tem um só número, e não encontrei como ter duas contas (a pessoal e a do projeto) no mesmo telemóvel;
   - o que os utilizadores fazem é outra coisa: no mesmo número, juntar o cartão da conta do projeto e escolhê-lo para receber, mas aí o que te enviam a título pessoal também cai lá;
@@ -124,6 +131,23 @@ Decidido a 6/11/2026: os clientes pagam por transferência, por MB Way ou por re
   - no limite de algumas deduções (saúde, educação, casa), que baixa à medida que o rendimento sobe (confirmar);
   - se entregares o IRS em conjunto com alguém, o imposto do projeto entra no do agregado;
   - nos apoios que dependem do rendimento (abono, bolsas, tarifas sociais), se tiveres algum.
+
+## 6a. Quanto fica, por faturação
+
+Com uma taxa marginal de IRS de 30% (com uma mais alta, fica menos), o coeficiente 0,35 e as comissões do serviço de
+pagamentos. O IRS vai de "com as despesas justificadas" a "sem nenhuma" (a regra dos 15%).
+
+| Faturação no ano | IVA | IRS | Comissões | Fica |
+|---|---|---|---|---|
+| 12.000 € (a meta, sem IVA) | 0 € | 1.260 a 1.800 € | ~150 € | ~10.000 a 10.600 € |
+| 20.000 €, no ano em que passa os 18.750 € | ~230 € (só sobre o que passa) | 2.075 a 2.965 € | ~250 € | ~16.500 a 17.400 € |
+| 20.000 €, com IVA o ano todo e os mesmos preços | ~3.740 € | 1.700 a 2.440 € | ~250 € | ~13.600 a 14.300 € |
+
+O que pesa é o IVA: os preços já o incluem, por isso tira 23/123 (cerca de 19%) de cada pagamento a partir do ano a
+seguir a passar os 15.000 € (ou logo que passe os 18.750 €). Quando a faturação chegar perto dos 15.000 €, decidir:
+subir os preços para manter o que fica (a entrada de 199 € passava a uns 245 €; os clientes também estão isentos de IVA
+e não o recuperam) ou aceitar a margem mais baixa. A Segurança Social continua isenta com 20.000 € (o rendimento
+relevante, 70%, fica abaixo de 4 vezes o IAS).
 
 ## 7. Vale a pena?
 
