@@ -49,6 +49,7 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `13-atividade-conta-e-pagamentos.md` | Antes do lançamento: o número do projeto, a conta à ordem, o MB Way e os limites, abrir atividade (o código, o IVA, o IRS, a Segurança Social) e o que muda no ordenado, com uma lista do que fazer e quando |
 | `14-agenda-e-marcacoes.md` | A agenda e as marcações: guardar ou não os dados dos pacientes. O protótipo da agenda nova está em `agenda/prototipo.html`. Os caminhos, o que cada um exige (RGPD, segurança, o teu património), o mercado (Doctoralia, 24agenda, Google), a agenda sem dados para o lançamento e os sinais para a marcação completa |
 | `15-apps-nas-lojas.md` | As apps na App Store e na Play Store: a dos profissionais numa casca nativa (Capacitor) com notificações pelo Firebase, a tua fica a PWA do painel; as regras das lojas (a conta individual ou de organização, o teste dos 12 na Google, a revisão da Apple), o calendário e o que falta decidir |
+| `16-acesso-e-seguranca.md` | O acesso às apps: porque não palavras-passe, os links de uso único com a página «Entrar», os avisos de aparelhos novos e «Terminar sessão nos outros aparelhos» (feito), as passkeys e o código por email (a seguir) e o painel com dois passos (depois) |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca. Em `marca/mascote/`, o Ó (a mascote) e o chat de apoio, para depois do lançamento |
 
 O código da aplicação fica na pasta `../app`.

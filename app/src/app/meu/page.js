@@ -1,4 +1,7 @@
+import { cookies } from 'next/headers';
 import EntrarComLink from '@/componentes/EntrarComLink';
+import { COOKIE_APARELHO, resumoDoAparelho } from '@/lib/acesso';
+import { aparelhosDoCliente } from '@/lib/bd';
 import MeuConsultorio from '@/componentes/MeuConsultorio';
 import PedirLinkPorEmail from '@/componentes/PedirLinkPorEmail';
 import { urlPublico } from '@/lib/caminhos';
@@ -123,6 +126,8 @@ export default async function Meu({ searchParams }) {
       aviso={dados.aviso ?? null}
       totalTextos={(dados.textos ?? []).length}
       chavePublica={chavePublica()}
+      // A segurança (lib/acesso.js): os aparelhos onde se entrou, e qual é este
+      seguranca={{ aparelhos: aparelhosDoCliente(cliente.id), atual: resumoDoAparelho((await cookies()).get(COOKIE_APARELHO)?.value ?? '') }}
       google={
         google && google.estado !== 'por_fazer'
           ? {

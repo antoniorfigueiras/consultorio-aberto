@@ -6,7 +6,7 @@ import { ENDERECOS_RESERVADOS } from './enderecos';
 import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 14;
+const ESQUEMA = 15;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -140,6 +140,15 @@ function bd() {
   // Os pedidos de pagamento pelo serviço de pagamentos (lib/cobrancas.js): uma referência Multibanco ou um pedido MB Way.
   // O identificador é nosso e vai para o serviço; quando o pagamento entra, regista-se em pagamentos.
   ligacao.exec(`
+    CREATE TABLE IF NOT EXISTS aparelhos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cliente_id INTEGER NOT NULL,
+      chave_hash TEXT NOT NULL,
+      descricao TEXT NOT NULL DEFAULT '',
+      criado_em TEXT NOT NULL,
+      visto_em TEXT NOT NULL,
+      UNIQUE (cliente_id, chave_hash)
+    );
     CREATE TABLE IF NOT EXISTS cobrancas (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       cliente_id INTEGER NOT NULL,
@@ -164,6 +173,14 @@ function bd() {
   if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
   // O resumo do link do último "Enviar para aprovação" (lib/aprovacao.js), à parte do token_hash do painel
   if (!colunas.includes('aprovacao_hash')) ligacao.exec('ALTER TABLE clientes ADD COLUMN aprovacao_hash TEXT');
+  // A segurança da app (lib/acesso.js): o link do painel vale 7 dias e uma vez (quando foi criado e quando se usou), e
+  // a versão das sessões (para terminar as dos outros aparelhos). Os links que já existiam contam a partir de agora.
+  if (!colunas.includes('token_criado_em')) {
+    ligacao.exec('ALTER TABLE clientes ADD COLUMN token_criado_em TEXT');
+    ligacao.prepare('UPDATE clientes SET token_criado_em = ? WHERE token_hash IS NOT NULL').run(new Date().toISOString());
+  }
+  if (!colunas.includes('token_usado_em')) ligacao.exec('ALTER TABLE clientes ADD COLUMN token_usado_em TEXT');
+  if (!colunas.includes('sessao_versao')) ligacao.exec('ALTER TABLE clientes ADD COLUMN sessao_versao INTEGER NOT NULL DEFAULT 0');
   // Os convites para a lista de lançamento (lib/lancamento.js): o código da ligação de cada inscrito, quem convidou
   // (o id de outra inscrição) e o email sem variantes (emailBase), para cada colega contar uma vez
   const colunasDaLista = ligacao.prepare('PRAGMA table_info(lista_lancamento)').all().map((coluna) => coluna.name);
@@ -334,17 +351,51 @@ export function atualizarCliente(id, { slug, dados }) {
   return obterCliente(id);
 }
 
-// Guarda só o resumo (hash) do link de acesso: quem tiver a base de dados não consegue entrar como o cliente
+// Guarda só o resumo (hash) do link de acesso: quem tiver a base de dados não consegue entrar como o cliente.
+// Um link novo vale 7 dias e uma vez (lib/acesso.js), e termina as sessões abertas (a marca muda).
 export function definirToken(id, hash) {
-  bd().prepare('UPDATE clientes SET token_hash = ? WHERE id = ?').run(hash, Number(id));
+  bd().prepare('UPDATE clientes SET token_hash = ?, token_criado_em = ?, token_usado_em = NULL WHERE id = ?').run(hash, new Date().toISOString(), Number(id));
 }
 
-export function obterClientePorToken(hash) {
-  return paraCliente(bd().prepare('SELECT * FROM clientes WHERE token_hash = ?').get(String(hash)));
+// O link do painel: o cliente, quando foi criado e quando se usou (null se ainda não)
+export function linkDoPainel(hash) {
+  const linha = bd().prepare('SELECT * FROM clientes WHERE token_hash = ?').get(String(hash));
+  return linha ? { cliente: paraCliente(linha), criadoEm: linha.token_criado_em, usadoEm: linha.token_usado_em } : null;
 }
 
+export function marcarLinkDoPainelUsado(id) {
+  bd().prepare('UPDATE clientes SET token_usado_em = ? WHERE id = ?').run(new Date().toISOString(), Number(id));
+}
+
+// A marca das sessões da app: muda com um link novo do painel e com «Terminar sessão nos outros aparelhos»
 export function marcaDoToken(id) {
-  return bd().prepare('SELECT token_hash FROM clientes WHERE id = ?').get(Number(id))?.token_hash?.slice(0, 12) ?? null;
+  const linha = bd().prepare('SELECT token_hash, sessao_versao FROM clientes WHERE id = ?').get(Number(id));
+  return `${linha?.token_hash?.slice(0, 12) ?? 'sem'}~${linha?.sessao_versao ?? 0}`;
+}
+
+export function novaVersaoDasSessoes(id) {
+  bd().prepare('UPDATE clientes SET sessao_versao = sessao_versao + 1 WHERE id = ?').run(Number(id));
+}
+
+// ---------- Os aparelhos onde o cliente entrou na app (lib/acesso.js) ----------
+// Só o resumo da chave do aparelho (o cookie fica no aparelho) e uma descrição como «iPhone · Safari».
+
+export const aparelhosDoCliente = (clienteId) =>
+  bd()
+    .prepare('SELECT chave_hash AS chaveHash, descricao, criado_em AS criadoEm, visto_em AS vistoEm FROM aparelhos WHERE cliente_id = ? ORDER BY visto_em DESC')
+    .all(Number(clienteId))
+    // Objetos simples: as linhas do node:sqlite não passam para os componentes do browser
+    .map((linha) => ({ ...linha }));
+
+export function guardarAparelho(clienteId, chaveHash, descricao) {
+  const agora = new Date().toISOString();
+  bd()
+    .prepare('INSERT INTO aparelhos (cliente_id, chave_hash, descricao, criado_em, visto_em) VALUES (?, ?, ?, ?, ?) ON CONFLICT (cliente_id, chave_hash) DO UPDATE SET visto_em = excluded.visto_em, descricao = excluded.descricao')
+    .run(Number(clienteId), chaveHash, descricao, agora, agora);
+}
+
+export function apagarOutrosAparelhos(clienteId, chaveHash) {
+  bd().prepare('DELETE FROM aparelhos WHERE cliente_id = ? AND chave_hash <> ?').run(Number(clienteId), String(chaveHash));
 }
 
 // O link de "Enviar para aprovação" (lib/aprovacao.js): o resumo fica à parte do token_hash do painel, para um envio
@@ -372,6 +423,11 @@ export const clientePorEmail = (email) =>
 export function guardarLinkDeEmail(clienteId, hash, expira) {
   bd().prepare('DELETE FROM links_email WHERE expira < ?').run(Date.now());
   bd().prepare('INSERT INTO links_email (hash, cliente_id, expira) VALUES (?, ?, ?)').run(hash, Number(clienteId), expira);
+}
+
+// Um link pedido por email serve uma vez: depois de entrar, sai
+export function apagarLinkDeEmail(hash) {
+  bd().prepare('DELETE FROM links_email WHERE hash = ?').run(String(hash));
 }
 
 // O cliente de um link pedido por email que ainda está dentro do prazo, ou null
@@ -836,7 +892,7 @@ export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'cobrancas', 'convites', 'links_email', 'documentos_editados']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'cobrancas', 'convites', 'links_email', 'documentos_editados', 'aparelhos']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
     ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));

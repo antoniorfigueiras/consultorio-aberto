@@ -75,11 +75,34 @@ As duas já são apps instaláveis (PWA), com notificações.
 
 **Se apertar:** lança-se com as PWA, como estão, e as apps das lojas entram em maio. Nada no produto depende delas.
 
+## Sem estar à vista de todos: a «lista» de quem pode instalar
+
+**A lista de quem pode usar a app já existe:** só entra quem tem o link de acesso que o painel cria para cada cliente. Por isso, estar numa loja pública não deixa ninguém entrar. O que se escolhe aqui é só quem consegue encontrar e instalar a app.
+
+| Caminho | iPhone | Android | Para quê |
+|---|---|---|---|
+| Teste interno | TestFlight, só pessoas da tua conta de programador. Sem revisão da Apple. Cada versão dura 90 dias | Teste interno, até 100 emails. Sem revisão | **A tua app.** Só tu |
+| Teste com uma lista de convidados | TestFlight externo: até 10.000 pessoas, por email ou por link. A primeira versão tem uma revisão rápida. É preciso a app TestFlight, a app aparece como «beta» e cada versão dura 90 dias | Teste fechado, com uma lista de emails: cada pessoa dá o email da conta Google e aceita o convite. Conta para o teste dos 12 | **O piloto** (março e abril) |
+| Na loja, mas escondida | «Não listada»: está na App Store, mas não aparece em pesquisas nem categorias; só se instala pelo link que envias. Revisão normal, e pede-se à Apple | Fica no teste fechado (com a lista de emails) ou passa a público | **Os clientes,** depois do piloto |
+| Na loja, à vista | Pública, com revisão normal | Pública (depois do teste dos 12) | Mais tarde, se quiseres que a loja também traga clientes |
+
+**A recomendação:**
+- **A tua app:** teste interno nas duas (TestFlight e Play Console). Eu envio uma versão nova antes de cada 90 dias, no iPhone.
+- **A app dos profissionais, no piloto:** TestFlight externo e teste fechado na Google, só com os convidados. Conta para os 12 testadores.
+- **A app dos profissionais, no lançamento:** «não listada» na App Store e o teste fechado na Google. Os clientes recebem o link da loja junto com o link de acesso.
+
+**Em todos os caminhos, precisas das duas contas:**
+- de programador da Apple, 99 USD por ano;
+- da Play Console, 25 USD uma vez.
+
+O nome de vendedor (o teu, numa conta individual) aparece também no TestFlight e na página «não listada».
+
 ## Por decidir (tu)
 
 1. **A conta:** individual agora (com o teu nome como vendedor na App Store) ou de organização mais tarde (com a sociedade).
 2. **Quando:** a tempo do lançamento, ou em maio.
-3. **A tua app:** fica a PWA do painel (recomendo), ou também uma casca nativa só para ti.
+3. **A tua app:** teste interno nas duas lojas (recomendo, já que queres uma app), ou só a PWA do painel.
+4. **A dos profissionais:** com uma lista de convidados no piloto e, no lançamento, «não listada» na App Store (recomendo), ou pública desde o início.
 
 ## Fontes
 

@@ -8,7 +8,8 @@ import { escapar } from '@/lib/modelo';
 import { hashToken } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
-// O link vale durante meia hora, as vezes que for preciso (há programas de email que abrem os links para os verificar)
+// O link vale durante meia hora e serve uma vez: só o toque em «Entrar» o gasta, e os programas de email que abrem os
+// links para os verificar não o gastam (lib/acesso.js)
 const VALIDADE = 30 * 60_000;
 
 // A mensagem com o link, em texto e em HTML
@@ -18,7 +19,7 @@ function mensagem(cliente, link) {
     `Olá, ${primeiroNome}!`,
     'Para entrares na app O meu consultório, abre este link:',
     link,
-    'O link funciona durante 30 minutos. Se usas a app instalada no iPhone, copia o link e cola-o no ecrã de entrada da app.',
+    'O link funciona durante 30 minutos e serve uma vez. Se usas a app instalada no iPhone, copia o link e cola-o no ecrã de entrada da app.',
     'Se não pediste este email, podes ignorá-lo: sem o link, ninguém entra.',
     'Consultório Aberto',
   ];

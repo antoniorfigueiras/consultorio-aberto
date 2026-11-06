@@ -3,7 +3,7 @@
 // também não; o painel mostra a etapa de cada pedido.
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, guardarNoPainel, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
+const { APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, entrarPeloLink, executar, fazerPedido, guardarNoPainel, json, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
 const LEGAL = { ers: 'E123456', nif: '123456789' };
 
@@ -35,9 +35,9 @@ executar(async () => {
     verificar('o resumo do link fica numa coluna à parte (nem nos dados, que vão para o painel)', Boolean(base.bd.prepare('SELECT aprovacao_hash FROM clientes WHERE id = ?').get(ana.id).aprovacao_hash) && !JSON.stringify(base.cliente('Ana Aprova').dados).includes('Hash'));
     verificar('sem sessão do painel, não se envia', (await obter(`/api/clientes/${ana.id}/aprovacao`, { method: 'POST' })).status === 401);
     const primeiroLink = corpo.link;
-    r = await obter(new URL(corpo.link).pathname + new URL(corpo.link).search);
-    const sessao = r.headers.get('set-cookie')?.split(';')[0] ?? '';
-    verificar('o link entra na app e abre a página de aprovação', r.status === 303 && r.headers.get('location') === '/meu/aprovar' && sessao.length > 0);
+    const entrada = await entrarPeloLink(corpo.link);
+    const { sessao } = entrada;
+    verificar('o link entra na app e abre a página de aprovação', entrada.estado === 303 && entrada.local === '/meu/aprovar' && sessao.length > 0);
 
     html = await texto('/meu/aprovar', sessao);
     verificar(

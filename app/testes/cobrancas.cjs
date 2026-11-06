@@ -5,7 +5,7 @@
 const http = require('node:http');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { APP, abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, json, obter, texto, verificar } = require('./ajudas.cjs');
+const { APP, abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, executar, fazerPedido, json, obter, texto, verificar } = require('./ajudas.cjs');
 
 const CHAVE = 'chave-de-teste-eupago';
 
@@ -53,8 +53,7 @@ executar(async () => {
     // Enviar para aprovação e entrar pelo link (a sessão da app); aprovar, se for preciso
     const enviar = async (nome) => {
       const { link } = await (await obter(`/api/clientes/${base.cliente(nome).id}/aprovacao`, { method: 'POST', headers: { cookie: admin } })).json();
-      const resposta = await obter(new URL(link).pathname + new URL(link).search);
-      return resposta.headers.get('set-cookie').split(';')[0];
+      return (await entrarPeloLink(link)).sessao;
     };
     const aprovar = (nome, sessao) => obter('/api/meu/aprovacao', { method: 'POST', ...json({ acao: 'aprovar', versao: versaoDoSite(base.cliente(nome)), confirmo: true }, sessao) });
     const pagar = async (sessao, corpo) => {

@@ -1,6 +1,6 @@
 // O link de acesso por email: quem perdeu o acesso à app pede um link novo no ecrã de entrada, e recebe-o no email
-// que nos deu. A resposta é sempre a mesma, o link vale meia hora e não termina as outras sessões.
-const { abrirBaseDeDados, arrancarApp, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+// que nos deu. A resposta é sempre a mesma, o link vale meia hora e uma vez, e não termina as outras sessões.
+const { abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperar, esperarPor, executar, fazerPedido, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const linkDoEmail = (mensagem) => mensagem?.texto.match(/https?:\/\/[^\s"<]+\/meu\/entrar\?t=[A-Za-z0-9_-]+/)?.[0];
 const caminho = (link) => new URL(link).pathname + new URL(link).search;
@@ -20,7 +20,8 @@ executar(async () => {
 
     // A Ana já tem o link do painel e uma sessão aberta com ele
     const { link: linkDoPainel } = await (await obter(`/api/clientes/${ana.id}/link`, { method: 'POST', headers: { cookie: admin } })).json();
-    const sessaoDoPainel = (await obter(caminho(linkDoPainel))).headers.get('set-cookie').split(';')[0];
+    const entradaDoPainel = await entrarPeloLink(linkDoPainel);
+    const sessaoDoPainel = entradaDoPainel.sessao;
 
     // ---------- O ecrã de entrada ----------
     verificar('o ecrã de entrada oferece o link por email', (await texto('/meu/')).includes('Não tens o link?'));
@@ -39,20 +40,22 @@ executar(async () => {
     verificar('com o link e a explicação', Boolean(link) && correio.recebidos[0].texto.includes('Olá, Ana!') && correio.recebidos[0].texto.includes('O link funciona durante 30 minutos'));
 
     // ---------- Entrar ----------
-    r = await obter(caminho(link));
-    verificar('o link do email abre a app', r.status === 303 && r.headers.get('location') === '/meu/');
-    const sessaoDoEmail = r.headers.get('set-cookie').split(';')[0];
+    const abrir = async () => (await obter(caminho(link))).headers.get('location') ?? '';
+    verificar('abrir o link (como os programas de email que o verificam) não o gasta', (await abrir()).startsWith('/meu/entrar/confirmar') && (await abrir()).startsWith('/meu/entrar/confirmar'));
+    // No mesmo aparelho em que entrou pelo link do painel: sem o aviso de um aparelho novo
+    const entrada = await entrarPeloLink(link, { aparelho: entradaDoPainel.aparelho });
+    verificar('o link do email abre a app', entrada.estado === 303 && entrada.local === '/meu/');
+    const sessaoDoEmail = entrada.sessao;
     verificar('com a sessão da Ana', (await texto('/meu/', sessaoDoEmail)).includes('Olá, Ana'));
-    verificar('serve mais do que uma vez dentro da meia hora', (await obter(caminho(link))).headers.get('location') === '/meu/');
+    verificar('depois de entrar, já não serve', (await abrir()) === '/meu/?erro=link');
     verificar('a sessão aberta com o link do painel continua', (await texto('/meu/', sessaoDoPainel)).includes('Olá, Ana'));
-    verificar('e o link do painel também', (await obter(caminho(linkDoPainel))).headers.get('location') === '/meu/');
+    verificar('e o link do painel, já usado, também não serve outra vez', (await obter(caminho(linkDoPainel))).headers.get('location') === '/meu/?erro=link');
 
     // ---------- Quem nunca teve link do painel ----------
     await pedirLink('bruno@exemplo.test', '198.51.100.5');
     await chegaram(2);
     const linkDoBruno = linkDoEmail(correio.recebidos.find((mensagem) => mensagem.para.includes('bruno@exemplo.test')));
-    r = await obter(caminho(linkDoBruno));
-    const sessaoDoBruno = r.headers.get('set-cookie')?.split(';')[0] ?? '';
+    const sessaoDoBruno = (await entrarPeloLink(linkDoBruno)).sessao;
     verificar('quem nunca recebeu link do painel também entra', (await texto('/meu/', sessaoDoBruno)).includes('Olá, Bruno'));
 
     // ---------- Fora do prazo ----------

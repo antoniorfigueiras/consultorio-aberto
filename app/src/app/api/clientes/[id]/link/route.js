@@ -4,7 +4,8 @@ import { urlPublico } from '@/lib/caminhos';
 import { eAdmin, hashToken, naoAutorizado } from '@/lib/sessao';
 import { origemDoPedido } from '@/lib/vistas';
 
-// Cria o link de acesso do cliente à app "O meu consultório". Um link novo desativa o anterior.
+// Cria o link de acesso do cliente à app "O meu consultório". Vale 7 dias e uma vez (lib/acesso.js). Um link novo
+// desativa o anterior e termina as sessões abertas.
 export async function POST(_pedido, { params }) {
   if (!(await eAdmin())) return naoAutorizado();
   const { id } = await params;

@@ -147,7 +147,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
   const contactoCliente = String(cliente.dados.whatsapp || cliente.dados.telefone || '').replace(/\D/g, '');
   const whatsappCliente = linkAcesso
     ? `https://wa.me/${contactoCliente.length === 9 ? `351${contactoCliente}` : contactoCliente}?text=${encodeURIComponent(
-        `Olá ${cliente.dados.nome.split(/\s+/)[0]}! Este é o teu acesso à app O meu consultório, onde mudas as tuas vagas e o teu site: ${linkAcesso}\n\nSe a app te pedir para entrares, cola lá este link.`,
+        `Olá ${cliente.dados.nome.split(/\s+/)[0]}! Este é o teu acesso à app O meu consultório, onde mudas as tuas vagas e o teu site: ${linkAcesso}\n\nO link serve uma vez e vale 7 dias. Se a app te pedir para entrares, cola lá este link.`,
       )}`
     : '';
 
@@ -287,7 +287,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
         <h2 id="grupo-acesso">Acesso do cliente</h2>
         <p className="campo__ajuda">
           Na app O meu consultório, o cliente muda no telemóvel as vagas, a rede, os textos, os contactos e a fotografia. Não muda o nome, o título, a
-          cédula, o registo na ERS nem o NIF. Quando muda alguma coisa, recebes uma notificação. Entra com um link, sem palavra-passe. Criar um link novo desativa o anterior.
+          cédula, o registo na ERS nem o NIF. Quando muda alguma coisa, recebes uma notificação. Entra com um link, sem palavra-passe. Por segurança, o link serve uma vez e vale 7 dias; depois, o cliente pede um link novo por email no ecrã de entrada. Criar um link novo desativa o anterior e termina as sessões abertas.
         </p>
         {linkAcesso && (
           <div className="campo">

@@ -2700,6 +2700,39 @@ a {
   min-height: 36px;
 }
 
+/* ---------- A segurança da app (componentes/SegurancaMeu.js) e a página «Entrar» (/meu/entrar/confirmar) ---------- */
+.aparelhos {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.aparelhos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--areia);
+}
+
+.aparelhos li span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.entrar-confirmar {
+  padding-top: 48px;
+}
+
+.entrar-confirmar__nota {
+  margin-top: 16px;
+}
+
 /* ---------- A agenda (/meu, componentes/AgendaMeu.js): como se marca, o horário da semana e as próximas horas ---------- */
 .formas {
   display: grid;

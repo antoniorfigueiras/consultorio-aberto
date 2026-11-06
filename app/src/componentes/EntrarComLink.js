@@ -21,7 +21,18 @@ export default function EntrarComLink() {
       setErro('Isto não parece o link que te enviámos. Copia-o outra vez da mensagem.');
       return;
     }
-    window.location.href = `/meu/entrar?t=${encodeURIComponent(codigo)}`;
+    // Colado aqui, é a própria pessoa: entra logo, sem a página «Entrar» (que serve para os programas que abrem os links
+    // não os gastarem; lib/acesso.js)
+    const formulario = document.createElement('form');
+    formulario.method = 'post';
+    formulario.action = '/api/meu/entrar';
+    const campo = document.createElement('input');
+    campo.type = 'hidden';
+    campo.name = 't';
+    campo.value = codigo;
+    formulario.append(campo);
+    document.body.append(formulario);
+    formulario.submit();
   }
 
   return (

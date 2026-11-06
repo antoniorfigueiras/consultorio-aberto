@@ -151,8 +151,29 @@ async function entrarNoPainel() {
 // Cria o link de acesso no painel e abre-o, como o cliente faria. Devolve o cookie da sessão do cliente.
 async function entrarComoCliente(admin, clienteId) {
   const { link } = await (await obter(`/api/clientes/${clienteId}/link`, { method: 'POST', headers: { cookie: admin } })).json();
-  const resposta = await obter(new URL(link).pathname + new URL(link).search);
-  return resposta.headers.get('set-cookie').split(';')[0];
+  return (await entrarPeloLink(link)).sessao;
+}
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+
+// Entra na app por um link, como uma pessoa: abre o link (que leva à página «Entrar») e toca em «Entrar» (lib/acesso.js).
+// aparelho: o cookie ca_aparelho de uma entrada anterior (o mesmo aparelho). Devolve { estado, local, sessao, aparelho }:
+// o estado e o Location do toque em «Entrar» (ou, se o link não serve, os da abertura) e os cookies novos.
+async function entrarPeloLink(link, { aparelho = '', agente = IPHONE } = {}) {
+  const url = new URL(link, BASE);
+  const aberto = await obter(url.pathname + url.search);
+  const local = aberto.headers.get('location') ?? '';
+  if (!local.startsWith('/meu/entrar/confirmar')) return { estado: aberto.status, local, sessao: '', aparelho: '' };
+  const pagina = new URL(local, BASE);
+  const corpo = new URLSearchParams({ t: pagina.searchParams.get('t') ?? '', para: pagina.searchParams.get('para') ?? '' });
+  const resposta = await obter('/api/meu/entrar', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': agente, ...(aparelho ? { cookie: aparelho } : {}) },
+    body: corpo.toString(),
+  });
+  const cookies = resposta.headers.getSetCookie();
+  const cookie = (nome) => cookies.find((linha) => linha.startsWith(`${nome}=`))?.split(';')[0] ?? '';
+  return { estado: resposta.status, local: resposta.headers.get('location') ?? '', sessao: cookie('ca_cliente'), aparelho: cookie('ca_aparelho') };
 }
 
 // ---------- Pedidos pelo assistente (/comecar) ----------
@@ -340,6 +361,7 @@ module.exports = {
   diaLisboa,
   entrarComoCliente,
   entrarNoPainel,
+  entrarPeloLink,
   esperar,
   esperarPor,
   executar,

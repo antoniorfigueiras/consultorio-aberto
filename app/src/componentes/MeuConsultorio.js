@@ -10,6 +10,7 @@ import GoogleMapsMeu from './GoogleMapsMeu';
 import AgendaMeu from './AgendaMeu';
 import ImagemParaPartilhar from './ImagemParaPartilhar';
 import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
+import SegurancaMeu from './SegurancaMeu';
 import PaginaPrincipalMeu from './PaginaPrincipalMeu';
 import { pedirMeu } from './pedirMeu';
 
@@ -83,6 +84,7 @@ export default function MeuConsultorio({
   aviso,
   totalTextos,
   chavePublica,
+  seguranca,
   google,
   fraseNaPaginaPrincipal,
   convite,
@@ -287,6 +289,8 @@ export default function MeuConsultorio({
         </section>
 
         <NotificacoesNoTelemovel chavePublica={chavePublica} app="meu" />
+
+        {seguranca && <SegurancaMeu {...seguranca} clinica={estado.clinica} />}
 
         <div className="acoes">
           <a className="botao botao--contorno" href={linkAjuda}>
