@@ -323,9 +323,13 @@ Até 26 de fevereiro de 2027: a publicidade no Instagram começa a 27 (as datas 
 
 Na semana de 12 a 18 de abril de 2027, para lançar na terça, 20 de abril.
 
+- [ ] Tudo o que é preciso para a atividade, a conta e os pagamentos, com o porquê e as fontes, está em `pesquisa/13-atividade-conta-e-pagamentos.md` (a lista de cima a baixo).
 - [ ] Abrir atividade no Portal das Finanças (é grátis), antes de aceitares o primeiro pedido pago: a lei pede a declaração antes de começares a trabalhar, e não só antes de receberes (artigo 31.º do Código do IVA; a falta dá coima de 300 a 7.500 €, pelo artigo 117.º do RGIT). Regime simplificado, com a isenção de IVA do artigo 53.º. As faturas-recibo passam-se no próprio portal.
+  - A atividade regista-se com um CAE (por exemplo, 62100, programação informática), e não com um código da tabela do artigo 151.º do CIRS: os serviços fora dessa tabela pagam IRS sobre 35% do que recebes (coeficiente 0,35), e os da tabela sobre 75%. Confirma o código com a AT ou com um contabilista antes de submeter.
+  - Antes, confirma que o teu contrato de trabalho não tem cláusula de exclusividade.
+  - Na previsão de faturação, a de abril a dezembro (abaixo de 15.000 €, para a isenção de IVA e a dispensa de retenção na fonte).
 - [ ] Depois de abrir atividade, registar o Consultório Aberto no Livro de Reclamações Eletrónico (livroreclamacoes.pt, grátis). Para um serviço só para profissionais, a obrigação é discutível, e o registo tira a dúvida (`pesquisa/06-revisao-juridica.md`, ponto 3).
-- [ ] Abrir uma conta à ordem só para o projeto, num banco português (em teu nome: o Consultório Aberto é o nome da tua atividade, não uma empresa), com IBAN PT e um cartão para o MB Way. O MB Way fica no número do projeto (fase 1), para o que te enviam a título pessoal não cair nesta conta. Depois, pôr em `modelos/principal/config.json` o `iban`, o `titularIban` (o nome que aparece na transferência) e o `mbway` (o número). Enquanto estiverem vazios, a página de aprovação diz que os dados de pagamento vão por email.
+- [ ] Abrir uma conta à ordem só para o projeto, num banco português (em teu nome: o Consultório Aberto é o nome da tua atividade, não uma empresa), com IBAN PT. Depois, pôr em `modelos/principal/config.json` o `iban` e o `titularIban` (o nome que aparece na transferência). Enquanto estiverem vazios, a página de aprovação diz que os dados de pagamento vão por email. A referência Multibanco e o MB Way vêm de um serviço de pagamentos (ifthenpay ou Eupago), a que se adere depois de abrir a atividade (`pesquisa/13-atividade-conta-e-pagamentos.md`, ponto 3).
 - [ ] Confirmar a isenção de contribuições para a Segurança Social: nos primeiros 12 meses e, depois, por acumulares com o emprego. Confirma tudo isto com as Finanças ou com um contabilista.
 - [ ] Confirmar os preços:
   - 199 € de entrada e 119 € por ano, finais (com o IVA incluído, se um dia for devido);

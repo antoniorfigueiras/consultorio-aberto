@@ -7,6 +7,7 @@ Notas da pesquisa. Não substituem um contabilista nem um advogado. A revisão j
 - **IVA:** isenção do art. 53.º do CIVA até 15.000€ por ano. Acima disso, cobra-se 23%.
 - **Os psicólogos estão isentos de IVA (art. 9.º) e não o recuperam.** Por isso, define preços finais que já aguentem o IVA quando passares o limite.
 - **Segurança Social:** há isenção por acumulação com trabalho por conta de outrem quando o rendimento relevante fica abaixo de 4 vezes o IAS. Confirmar o valor.
+- **Atualizado a 6/11/2026 em `13-atividade-conta-e-pagamentos.md`** (o código da atividade e o coeficiente 0,35, a isenção da Segurança Social, os pagamentos por conta e o que muda no ordenado).
 - **IRS:** estes rendimentos somam ao salário. Conforme a atividade e o coeficiente, podem pesar entre 10% e 30% da faturação. Confirmar com um contabilista.
 - **Faturas:** com poucos clientes, as faturas-recibo do Portal das Finanças chegam. Com mais volume, usa um programa de faturação certificado. Planos anuais reduzem o número de faturas.
 - **Faturação alta (~3.000€/mês ou mais):** fala com um contabilista sobre abrir uma empresa.
