@@ -81,7 +81,7 @@ executar(async () => {
     html = await texto('/painel/lancamento', admin);
     verificar('o painel mostra o lugar na fila e os colegas de cada um', html.includes('1.º na fila') && html.includes('trouxe 2 colegas') && html.includes('2 entraram pela ligação de um colega'));
     const csv = await (await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } })).text();
-    verificar('e o CSV também', csv.includes('"lugar_na_fila","colegas_que_trouxe"') && csv.includes('"ana.tres@gmail.com","Psicologia","instagram"'));
+    verificar('e o CSV também', csv.includes('"lugar_na_fila","colegas_que_trouxe"') && csv.includes('"ana.tres@gmail.com","Psicologia","","instagram"'));
     verificar('as origens contam os convites de colegas', (await texto('/painel/origens', admin)).includes('Convites de colegas da lista'));
     verificar('o aviso de privacidade explica os convites', (await texto('/privacidade')).includes('guardamos quem te convidou'));
     base.fechar();

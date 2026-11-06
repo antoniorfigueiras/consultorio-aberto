@@ -5,6 +5,7 @@ export const ENDERECOS_RESERVADOS = new Set([
   // As páginas e rotas que existem
   'acordo-dados',
   'api',
+  'clinicas',
   'comecar',
   'consentimento-informado',
   'exemplo',

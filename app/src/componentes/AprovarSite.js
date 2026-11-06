@@ -75,7 +75,7 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
           A {dataPorExtenso(aprovadoEm)}. {precos ? 'Assim que o pagamento chegar, publicamos o site e avisamos-te.' : 'Publicamos o site em breve e avisamos-te.'}
         </p>
       ) : (
-        <p className="intro">Vê-o como os pacientes o vão ver. Se gostares, aprova-o; se quiseres mudar alguma coisa, diz-nos. Só pagas se aprovares.</p>
+        <p className="intro">Vê-o como os pacientes o vão ver. Se gostares, aprova-o; se quiseres mudar alguma coisa, diz-nos. Só pagas depois de o aprovares.</p>
       )}
       {mensagem && (
         <div className={`aviso aviso--${mensagem.tipo}`} role={mensagem.tipo === 'erro' ? 'alert' : 'status'}>

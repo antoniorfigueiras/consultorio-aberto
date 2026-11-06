@@ -1,4 +1,4 @@
-// A aprovação do site pelo cliente, antes de pagar e de publicar ("Só pagas se aprovares"). No painel, "Enviar para
+// A aprovação do site pelo cliente, antes de pagar e de publicar ("Vês o site pronto antes de pagar"). No painel, "Enviar para
 // aprovação" guarda a versão do site e manda ao cliente o link da app, que abre /meu/aprovar: o site, só para ele, com
 // "Aprovar" e "Pedir alterações". Tudo fica em dados.aprovacao:
 //   { estado: 'enviado' | 'alteracoes' | 'aprovado', versao, enviadoEm, envios, alteracoes: [{ em, seccoes, texto }],

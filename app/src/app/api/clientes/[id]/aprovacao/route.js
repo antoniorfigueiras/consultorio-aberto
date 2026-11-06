@@ -18,7 +18,7 @@ function mensagem(cliente, link, envios) {
       ? `Fizemos as alterações que pediste. O ${clinica ? 'vosso' : 'teu'} site está pronto para veres outra vez:`
       : `O ${clinica ? 'vosso' : 'teu'} site está pronto. Vê-o e diz-nos se o aprovas:`,
     link,
-    'O link abre a app O meu consultório, onde vês o site como os pacientes o vão ver. Se gostares, aprovas; se quiseres mudar alguma coisa, pedes lá. Só pagas se aprovares.',
+    'O link abre a app O meu consultório, onde vês o site como os pacientes o vão ver. Se gostares, aprovas; se quiseres mudar alguma coisa, pedes lá. Só pagas depois de o aprovares.',
     'Consultório Aberto',
   ];
   return {

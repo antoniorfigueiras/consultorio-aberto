@@ -59,7 +59,7 @@ export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, wh
   const textoDoWhatsapp =
     (aprovacao?.envios ?? 1) > 1
       ? `Olá ${primeiroNome}! O teu site já tem as alterações. Vê-o e diz-nos se o aprovas: ${link}`
-      : `Olá ${primeiroNome}! O teu site está pronto. Vê-o e diz-nos se o aprovas: ${link}\n\nSe quiseres mudar alguma coisa, pedes lá mesmo. Só pagas se aprovares.`;
+      : `Olá ${primeiroNome}! O teu site está pronto. Vê-o e diz-nos se o aprovas: ${link}\n\nSe quiseres mudar alguma coisa, pedes lá mesmo. Só pagas depois de o aprovares.`;
 
   return (
     <section className="grupo aprovacao-cliente" aria-labelledby="t-aprovacao">
@@ -72,7 +72,7 @@ export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, wh
       </p>
       <p className="campo__ajuda">
         {etapa === 'por_rever'
-          ? 'Quando o site estiver pronto, envia-o ao cliente: abre na app dele, só para ele, com "Aprovar" e "Pedir alterações". Só paga se aprovar.'
+          ? 'Quando o site estiver pronto, envia-o ao cliente: abre na app dele, só para ele, com "Aprovar" e "Pedir alterações". Só paga depois de aprovar.'
           : etapa === 'aprovado'
             ? entradaPaga
               ? 'O cliente aprovou o site e pagou a entrada. Já podes publicar.'

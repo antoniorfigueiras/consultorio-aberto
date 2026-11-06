@@ -157,7 +157,7 @@ export default function MeuConsultorio({
           <div className={`nota-app aprovacao-app aprovacao-app--${aprovacao.estado}`}>
             <p>
               {aprovacao.estado === 'enviado'
-                ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está pronto. Vê-o e aprova-o: só pagas se aprovares.`
+                ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está pronto. Vê-o e aprova-o antes de pagar.`
                 : aprovacao.estado === 'alteracoes'
                   ? `Pediste alterações a ${t.site}. Avisamos-te quando estiverem feitas.`
                   : `Aprovaste ${t.site}. ${aprovacao.piloto ? 'Publicamos em breve.' : 'Publicamos assim que o pagamento chegar.'}`}

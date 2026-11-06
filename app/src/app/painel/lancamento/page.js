@@ -37,6 +37,8 @@ export default async function Lancamento() {
   const porProfissao = Object.entries(nomes)
     .map(([valor, nome]) => ({ nome, total: confirmados.filter((inscrito) => inscrito.profissao === valor).length }))
     .filter((linha) => linha.total);
+  // As clínicas (a caixa "É para uma clínica"): no lançamento, contacta-as uma a uma (marketing/clinicas/LEIA-ME.md)
+  const clinicas = confirmados.filter((inscrito) => inscrito.clinica).length;
   const respostas = resumoDasRespostas(respostasDaLista());
   const emCurso = envioLancamento();
   const origem = await origemDoPedido();
@@ -88,6 +90,7 @@ export default async function Lancamento() {
         <p className="intro">
           {contar(confirmados.length, 'pessoa confirmada', 'pessoas confirmadas')}, {contar(lista.length - confirmados.length, 'por confirmar', 'por confirmar')}.
           {porProfissao.length > 0 && ` ${porProfissao.map((linha) => `${linha.nome}: ${linha.total}`).join(' · ')}.`}
+          {clinicas > 0 && ` ${contar(clinicas, 'é para uma clínica', 'são para clínicas')}: no lançamento, escreve-lhes uma a uma, com o link do pedido da clínica (/comecar?para=clinica).`}
           {trazidos > 0 && ` ${contar(trazidos, 'entrou', 'entraram')} pela ligação de um colega.`}
         </p>
         <div className="acoes painel-atalhos">

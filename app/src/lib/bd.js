@@ -6,7 +6,7 @@ import { ENDERECOS_RESERVADOS } from './enderecos';
 import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 13;
+const ESQUEMA = 14;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -168,6 +168,8 @@ function bd() {
   // (o id de outra inscrição) e o email sem variantes (emailBase), para cada colega contar uma vez
   const colunasDaLista = ligacao.prepare('PRAGMA table_info(lista_lancamento)').all().map((coluna) => coluna.name);
   if (!colunasDaLista.includes('codigo')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN codigo TEXT');
+  // Se a inscrição é para uma clínica, com uma equipa (a página /clinicas e a caixa do formulário)
+  if (!colunasDaLista.includes('clinica')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN clinica INTEGER NOT NULL DEFAULT 0');
   if (!colunasDaLista.includes('convidado_por')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN convidado_por INTEGER');
   if (!colunasDaLista.includes('email_base')) ligacao.exec("ALTER TABLE lista_lancamento ADD COLUMN email_base TEXT NOT NULL DEFAULT ''");
   if (!colunasDaLista.includes('respondeu')) ligacao.exec('ALTER TABLE lista_lancamento ADD COLUMN respondeu INTEGER NOT NULL DEFAULT 0');
@@ -481,6 +483,7 @@ const paraInscrito = (linha) =>
     respondeu: Boolean(linha.respondeu),
     lembretes: Number(linha.lembretes ?? 0),
     pilotoEm: linha.piloto_em ?? null,
+    clinica: Boolean(linha.clinica),
   };
 
 // O email sem as variantes que vão dar à mesma caixa (as maiúsculas, a +etiqueta e, no Gmail, os pontos):
@@ -493,10 +496,10 @@ export function emailBase(email) {
 
 // Junta o email à lista, se ainda lá não estiver. Devolve a inscrição (a nova ou a que já existia).
 // convidadoPor: o id da inscrição de quem o convidou (lib/lancamento.js), ou null.
-export function inscreverNaLista({ email, profissao, origem, token, convidadoPor = null }) {
+export function inscreverNaLista({ email, profissao, origem, token, convidadoPor = null, clinica = false }) {
   bd()
-    .prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, convidado_por, email_base) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
-    .run(email, profissao, origem, token, new Date().toISOString(), convidadoPor, emailBase(email));
+    .prepare('INSERT INTO lista_lancamento (email, profissao, origem, token, criado_em, convidado_por, email_base, clinica) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
+    .run(email, profissao, origem, token, new Date().toISOString(), convidadoPor, emailBase(email), clinica ? 1 : 0);
   return paraInscrito(bd().prepare('SELECT * FROM lista_lancamento WHERE email = ?').get(email));
 }
 

@@ -26,6 +26,7 @@ export default function sitemap() {
       });
   const paginas = [
     { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/clinicas`, changeFrequency: 'monthly', priority: 0.8 },
     ...doDiretorio,
     { url: `${base}/quanto-cobrar`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/consentimento-informado`, changeFrequency: 'yearly', priority: 0.6 },

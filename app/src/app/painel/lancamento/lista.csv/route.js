@@ -13,9 +13,9 @@ export async function GET() {
   const lugares = new Map(filaDoLancamento().map((inscrito) => [inscrito.id, inscrito.lugar]));
   const colegas = colegasConvidados(lista);
   const linhas = [
-    ['email', 'profissao', 'origem', 'inscrito_em', 'confirmado_em', 'avisado_em', 'lugar_na_fila', 'colegas_que_trouxe'],
+    ['email', 'profissao', 'clinica', 'origem', 'inscrito_em', 'confirmado_em', 'avisado_em', 'lugar_na_fila', 'colegas_que_trouxe'],
     ...lista.map((inscrito) => [
-      inscrito.email, nomes[inscrito.profissao] ?? inscrito.profissao, inscrito.origem, inscrito.criadoEm, inscrito.confirmadoEm, inscrito.avisadoEm,
+      inscrito.email, nomes[inscrito.profissao] ?? inscrito.profissao, inscrito.clinica ? 'sim' : '', inscrito.origem, inscrito.criadoEm, inscrito.confirmadoEm, inscrito.avisadoEm,
       lugares.get(inscrito.id) ?? '', colegas.get(inscrito.id) ?? 0,
     ]),
   ];

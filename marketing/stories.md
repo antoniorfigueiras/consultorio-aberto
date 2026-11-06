@@ -185,7 +185,7 @@ Duas stories seguidas.
 ## 27. Tens uma clínica? (semana do lançamento)
 
 - **Imagem:** `27-tens-uma-clinica.png`: "Tens uma clínica?" (O site de uma clínica, no telemóvel.)
-- **Autocolante de ligação:** "Para clínicas", para `consultorioaberto.pt/?de=instagram-stories#clinicas` (antes de abrir, o cartão das clínicas leva à lista; depois, ao pedido).
+- **Autocolante de ligação:** "Para clínicas", para `consultorioaberto.pt/clinicas?de=instagram-stories` (a página das clínicas: antes de abrir, leva à lista com "É para uma clínica" marcado; depois, ao pedido da clínica).
 
 ## 28. Escreve o teu nome (vídeo, semana 1)
 

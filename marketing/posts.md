@@ -138,13 +138,13 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas. (O diretório.)
-6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site. Entra na lista: ligação na bio.
+6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Vês o site pronto antes de pagar. Entra na lista: ligação na bio.
 
 **Legenda:**
 
 > Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões, o Google Maps, o diretório e a rede de colegas.
 >
-> Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois, o preço passa a 199 € e 119 € por ano. Só pagas se aprovares o site.
+> Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois, o preço passa a 199 € e 119 € por ano. Vês o site pronto antes de pagar.
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
@@ -269,7 +269,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em até 3 dias úteis.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
-6. Sites para profissionais de saúde, *sem complicações*. Só pagas se aprovares o site. Abrimos em breve. Entra na lista: ligação na bio.
+6. Sites para profissionais de saúde, *sem complicações*. Vês o site pronto antes de pagar. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -285,18 +285,21 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 ## 13. Novidade: "Também para clínicas"
 
-**Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 4 slides. Para a semana do lançamento, ou logo que haja a primeira clínica interessada.
+**Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 5 slides. Desde a semana 2 do Instagram (as clínicas são a alavanca da meta de 2027, `pesquisa/07`), e outra vez na semana do lançamento. Leva à página das clínicas, `consultorioaberto.pt/clinicas`.
 
 1. **Capa:** Também para *clínicas*.
 2. A *equipa*, com a cédula de cada um. Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões. (A equipa, no telemóvel.)
-3. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
-4. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site. Entra na lista: ligação na bio.
+3. Várias profissões, *as regras de cada uma*: cada um com a sua Ordem, ou a ACSS; o registo na ERS e a licença à vista; a ajuda em crise só onde faz sentido; sem testemunhos nem promessas; o site não guarda dados de pacientes.
+4. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
+5. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Tudo em consultorioaberto.pt/clinicas. (O preço de cada profissional a mais está na página.)
 
 **Legenda:**
 
 > O Consultório Aberto também faz o site de clínicas, de uma profissão ou de várias (psicologia, nutrição, fisioterapia e terapia da fala): a equipa com a cédula de cada um e a Ordem de cada profissão, as caras da equipa no topo, o logótipo, as fotografias do espaço e o aspeto da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
 >
-> 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais. Só pagam se aprovarem o site.
+> 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais.
+>
+> Tudo sobre o site da clínica em consultorioaberto.pt/clinicas (ligação na bio).
 >
 > Conheces uma clínica que precise? Partilha com ela.
 >
@@ -448,7 +451,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "É real.")
 2. Agora também tratas *de*… As contas e os recibos. As mensagens às 23h. O site. O Instagram. O IRS em abril. (Em etiquetas tortas, cada uma com o seu ícone: a calculadora, o balão, a janela, a máquina fotográfica e o calendário.)
 3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
-4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Só pagas se aprovares.
+4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Vês o site antes de pagar.
 5. Marca quem vive *isto*. Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos. Entra na lista: ligação na bio.
 
 **Legenda:**

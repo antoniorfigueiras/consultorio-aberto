@@ -86,20 +86,20 @@ Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábad
 |---|---|---|---|---|
 | 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
 | 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 31 (que profissão?), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria: psicólogos e nutricionistas com seguidores, e uma associação de estudantes de cada profissão (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
-| 2 | 8 a 14 de março | Posts 4 (agenda cheia), 15 (nutricionistas) e 18 (sabias que?) | Stories 2, 3a e 3b, 32 (com o post 15), 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos |
+| 2 | 8 a 14 de março | Posts 4 (agenda cheia), 15 (nutricionistas), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 32 (com o post 15), 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas: 5 a 10 por semana até ao lançamento (`clinicas/LEIA-ME.md`) |
 | 3 | 15 a 21 de março | Posts 5 (Google Maps), 16 (fisioterapeutas) e 20 (POV) | Stories 4, 5, 33 (com o post 16), 39a e 39b (quiz), 45 (mostra o teu consultório) e 12 | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria, das quatro profissões |
 | 4 | 22 a 28 de março (Páscoa) | Posts 7 (plataformas), 17 (terapeutas da fala) e 19 (só quem tem consultório) | Stories 8, 34 (com o post 17), 40a e 40b (quiz), 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, de onde e de que profissão. As opiniões do piloto, até ao fim do mês |
 | 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 38a e 38b (quiz), 36 (a licença), 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Os grupos de Facebook das profissões que ainda não trouxeram inscritos |
 | 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) e 22 (opinião impopular) | Stories 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
 | 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) e o post 8 (a primeira página) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
-| 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel |
+| 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) outra vez | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel. Escrever às clínicas da lista, uma a uma, com o link do pedido da clínica |
 
 ## Mais ideias, para depois
 
 As publicações das semanas 4 a 6 já estão feitas (da 7 à 12). Para as seguintes:
 
 1. IRS Jovem explicado para profissionais de saúde (até aos 35 anos), mais a fundo do que na publicação 2
-2. Uma publicação para clínicas com várias profissões (a equipa com a Ordem de cada um)
+2. ~~Uma publicação para clínicas com várias profissões~~: o post 13 passou a tê-la (6/11/2026), com a página `consultorioaberto.pt/clinicas`
 3. Bastidores: porque criámos o Consultório Aberto (com a tua história, e uma fotografia tua)
 4. O que é a rede de colegas, e porque ninguém paga nem recebe por ela
 5. O consentimento informado: o que deve ter (com a ligação para o modelo grátis)

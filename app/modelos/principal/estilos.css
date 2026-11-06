@@ -3266,3 +3266,85 @@ main.seccao {
   font-size: 15px;
   color: var(--grafite);
 }
+
+/* ---------- A página para clínicas (/clinicas, modelos/principal/clinicas.html) ---------- */
+/* Na abertura, a clínica de exemplo num telemóvel, com a legenda por baixo */
+.clinicas__exemplo {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--grafite);
+  text-decoration: none;
+}
+
+.clinicas__exemplo .desenho__ecra {
+  width: min(72vw, 300px);
+  margin: 0;
+}
+
+.clinicas__exemplo:hover .desenho__ecra,
+.clinicas__exemplo:focus-visible .desenho__ecra {
+  transform: translateY(-6px);
+}
+
+.clinicas__legenda {
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* O que muda numa clínica: seis pontos, cada um com um traço alperce por cima */
+.pontos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ponto {
+  padding: 26px 26px 28px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: var(--branco);
+}
+
+.ponto::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 4px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+  background: var(--luz);
+}
+
+.ponto h3 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.ponto p {
+  margin: 0;
+  color: var(--grafite);
+  line-height: 1.55;
+}
+
+/* No preço, um cartão só (a página das clínicas): no computador, ao lado do texto, sem deixar uma coluna vazia */
+@media (min-width: 860px) {
+  .preco__cartoes:has(> .preco__cartao:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .preco:has(.preco__cartao:only-child) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    align-items: start;
+    column-gap: 64px;
+  }
+}
+

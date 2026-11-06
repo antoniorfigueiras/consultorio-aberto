@@ -633,7 +633,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: '',
           antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, a partir do segundo.</span></p></div>`,
-          texto: 'Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Só pagas se aprovares o site.',
+          texto: 'Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Vês o site pronto antes de pagar.',
         }),
     ],
   },
@@ -856,7 +856,7 @@ const PUBLICACOES = [
         final({
           numero: n, total: t,
           titulo: 'Sites para profissionais de saúde, *sem complicações*.',
-          texto: 'Só pagas se aprovares o site. Abrimos em breve.',
+          texto: 'Vês o site pronto antes de pagar. Abrimos\u00a0em\u00a0breve.',
         }),
     ],
   },
@@ -875,7 +875,13 @@ const PUBLICACOES = [
         }),
       (n, t) =>
         conteudo({
-          numero: n, total: t, fundo: 'linho',
+          numero: n, total: t, fundo: 'linho', centrar: true,
+          titulo: 'Várias profissões, *as regras de cada uma*.',
+          visual: lista(['Cada um com a sua Ordem, ou a ACSS', 'O registo na ERS e a licença à vista', 'A ajuda em crise só onde faz sentido', 'Sem testemunhos nem promessas', 'O site não guarda dados de pacientes'], { topo: 72 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
           titulo: 'O *aspeto* da clínica.',
           texto: 'As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo.',
           visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
@@ -885,7 +891,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: '',
           antes: `<div class="preco"><p><strong>499 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>249 €</strong><span>por ano, com até 5 profissionais.</span></p></div>`,
-          texto: 'Cada profissional a mais soma 30 € por ano. Só pagam se aprovarem o site.',
+          pedido: 'Tudo em consultorioaberto.pt/clinicas',
         }),
     ],
   },
@@ -1114,7 +1120,7 @@ const PUBLICACOES = [
           numero: n, total: t, centrar: true,
           titulo: 'Uma coisa a menos: *o site*.',
           texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão.',
-          visual: lista(['As vagas mudam no telemóvel', 'A cédula e a ERS à vista', 'Só pagas se aprovares'], { topo: 56 }),
+          visual: lista(['As vagas mudam no telemóvel', 'A cédula e a ERS à vista', 'Vês o site antes de pagar'], { topo: 56 }),
         }),
       (n, t) =>
         final({

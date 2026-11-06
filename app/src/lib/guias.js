@@ -38,7 +38,7 @@ export function paginaDoGuia(guia, { origem, de }) {
     chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 3 dias úteis',
     chamadaTexto: antesDeAbrir
       ? 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'
-      : 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Só pagas se aprovares o site.',
+      : 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Vês o site pronto antes de pagar.',
     chamadaLigacao: antesDeAbrir ? '/#lista' : '/comecar',
     chamadaBotao: antesDeAbrir ? 'Avisa-me no lançamento' : 'Vê o teu site em 3 minutos',
     outrosHtml: listaDeGuias()

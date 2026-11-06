@@ -123,9 +123,9 @@ executar(async () => {
     );
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
     const csv = await r.text();
-    verificar('a lista descarrega-se em CSV', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","instagram"'));
+    verificar('a lista descarrega-se em CSV, com a coluna da clínica', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","","instagram"'));
     verificar('só com sessão', (await obter('/painel/lancamento/lista.csv')).status === 401);
-    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td>'));
+    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td>'));
 
     // ---------- Ainda em pré-lançamento: o teste sai, o envio espera ----------
     r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });

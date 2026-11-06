@@ -8,6 +8,7 @@ export const PAGINAS_PRINCIPAIS = {
   comecar: 'Começaram o site',
   consentimento: 'Consentimento grátis',
   guias: 'Guias',
+  clinicas: 'Para clínicas',
 };
 
 // Os nomes das origens conhecidas. As outras são os nomes das tuas campanhas, como os escreveste no ?de=.

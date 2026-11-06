@@ -57,7 +57,7 @@ export function normalizarInscricao(corpo) {
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { erro: 'Escreve o teu email.' };
   if (!Object.hasOwn(profissoesParaEscolher(), profissao)) return { erro: 'Escolhe a tua profissão.' };
   if (![true, 'sim', 'on'].includes(corpo?.consentimento)) return { erro: 'Para te avisarmos, marca a caixa a aceitar o email do lançamento.' };
-  return { inscricao: { email, profissao, origem: limparOrigem(corpo?.origem) || 'direto' } };
+  return { inscricao: { email, profissao, origem: limparOrigem(corpo?.origem) || 'direto', clinica: [true, 'sim', 'on'].includes(corpo?.clinica) } };
 }
 
 const endereco = (origem) => urlPublico() || origem;
@@ -446,7 +446,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       secundarioLigacao: '/exemplo',
       secundarioBotao: 'Ver um site de exemplo',
       chamadaTituloHtml: 'Abre o teu consultório <em>esta semana</em>.',
-      chamadaTexto: 'Grátis para experimentar. Só pagas se aprovares o site.',
+      chamadaTexto: 'Grátis para experimentar. Vês o site pronto antes de pagar.',
       chamadaLigacao: '/comecar',
       chamadaBotao: 'Vê o teu site em 3 minutos',
       // Um diretório por profissão (lib/diretorio.js): só os abertos (com profissionais suficientes) levam ligação
@@ -457,9 +457,6 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       listaLancamentoHtml: '',
     };
   }
-  const opcoes = Object.entries(profissoesParaEscolher())
-    .map(([valor, nome]) => `<option value="${escapar(valor)}">${escapar(nome)}</option>`)
-    .join('');
   return {
     ...precosDaPaginaPrincipal(true),
     seloTexto: 'Abrimos em breve · Sites em 3 dias úteis',
@@ -485,17 +482,29 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
         <p>O email do lançamento sai pela ordem da lista. Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente.</p>
         <p>Entretanto, experimenta: <a href="/comecar">responde às perguntas e vê o teu site a nascer</a>. Ou vê <a href="/exemplo">o site de exemplo</a>.</p>
       </div>
-      <form class="lista__formulario" method="post" action="/api/lancamento">
-        <input type="hidden" name="origem" value="${escapar(de)}">${colega ? `\n        <input type="hidden" name="colega" value="${escapar(colega)}">` : ''}
-        <p class="lista__isco" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
-        <label for="lista-email">O teu email</label>
-        <input id="lista-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        <label for="lista-profissao">A tua profissão</label>
-        <select id="lista-profissao" name="profissao" required>${opcoes}</select>
-        <label class="lista__consentimento"><input type="checkbox" name="consentimento" value="sim" required> <span>Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (<a href="/privacidade">aviso de privacidade</a>).</span></label>
-        <button class="botao botao--primario" type="submit">Avisa-me no lançamento</button>
-      </form>
+      ${formularioDaLista({ de, colega })}
     </div>
   </section>`,
   };
+}
+
+/**
+ * O formulário da lista de lançamento (na página principal e na das clínicas): o email, a profissão, se é para uma
+ * clínica e o consentimento. de: a origem da visita; colega: o código de quem convidou; clinica: a caixa já marcada.
+ */
+export function formularioDaLista({ de = '', colega = '', clinica = false } = {}) {
+  const opcoes = Object.entries(profissoesParaEscolher())
+    .map(([valor, nome]) => `<option value="${escapar(valor)}">${escapar(nome)}</option>`)
+    .join('');
+  return `<form class="lista__formulario" method="post" action="/api/lancamento">
+        <input type="hidden" name="origem" value="${escapar(de)}">${colega ? `\n        <input type="hidden" name="colega" value="${escapar(colega)}">` : ''}
+        <p class="lista__isco" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+        <label for="lista-email">${clinica ? 'O email da clínica' : 'O teu email'}</label>
+        <input id="lista-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <label for="lista-profissao">${clinica ? 'A profissão principal da clínica' : 'A tua profissão'}</label>
+        <select id="lista-profissao" name="profissao" required>${opcoes}</select>
+        <label class="lista__consentimento lista__clinica"><input type="checkbox" name="clinica" value="sim"${clinica ? ' checked' : ''}> <span>É para uma clínica, com uma equipa</span></label>
+        <label class="lista__consentimento"><input type="checkbox" name="consentimento" value="sim" required> <span>Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (<a href="/privacidade">aviso de privacidade</a>).</span></label>
+        <button class="botao botao--primario" type="submit">Avisa-me no lançamento</button>
+      </form>`;
 }
