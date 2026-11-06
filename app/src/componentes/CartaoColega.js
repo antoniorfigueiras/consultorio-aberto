@@ -1,4 +1,5 @@
-import { diaPorExtenso, horariosFuturos } from '@/lib/disponibilidade';
+import { horasLivresDe } from '@/lib/agenda';
+import { diaPorExtenso } from '@/lib/disponibilidade';
 import { nomeWebp } from '@/lib/fotografias';
 import { clienteComIdentidade, nomesDaEquipa, profissoes } from '@/lib/modelo';
 import { daProfissao } from '@/lib/profissao';
@@ -26,10 +27,11 @@ function Rosto({ cliente }) {
 // partilha com quem está cheio (lib/rede.js), em destaque no lugar das áreas.
 export default function CartaoColega({ cliente, de, Titulo = 'h2', comum = [] }) {
   const { dados } = cliente;
-  const vagas = VAGAS[dados.vagas] ? dados.vagas : 'sim';
+  // «Não mostrar» (oculto): o cartão não diz nada sobre as vagas
+  const vagas = VAGAS[dados.vagas] || dados.vagas === 'oculto' ? dados.vagas : 'sim';
   const consulta = [dados.duracao && `${daProfissao(dados.profissao).sessoes} de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
   const linguas = outrasLinguas(dados);
-  const [proximo] = vagas === 'nao' ? [] : horariosFuturos(dados.horariosLivres);
+  const [proximo] = vagas === 'nao' ? [] : horasLivresDe(dados);
   // Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS
   // vão em cada cartão (Regulamento da ERS n.º 1058/2016)
   const ordem = profissoes()[dados.profissao]?.ordem;
@@ -53,7 +55,7 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2', comum = [] })
           <p className="colega__titulo">
             {dados.titulo} · {ondeAtende(dados)}
           </p>
-          <span className={`estado-vagas estado-vagas--${vagas}`}>{VAGAS[vagas]}</span>
+          {VAGAS[vagas] && <span className={`estado-vagas estado-vagas--${vagas}`}>{VAGAS[vagas]}</span>}
         </div>
       </div>
       {comum.length > 0 ? (

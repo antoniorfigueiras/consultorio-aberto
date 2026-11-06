@@ -9,7 +9,7 @@ const net = require('node:net');
 const path = require('node:path');
 const { APP, PASTA_COMPILADA, PORTA } = require('./ajudas.cjs');
 
-const TESTES = ['identidade', 'textos', 'dominios', 'aspeto', 'rede', 'profissoes', 'familias', 'pwa', 'fotografias', 'editar', 'funcionalidades', 'producao', 'novidades', 'clientes', 'pagamentos', 'saude', 'google', 'painel', 'inicio', 'google-maps', 'fundadores', 'origens', 'convites', 'legal', 'enderecos', 'email', 'lancamento', 'piloto', 'convites-lista', 'consentimento', 'guias', 'personalizar', 'clinicas', 'unicidade', 'biblioteca', 'aprovacao', 'cobrancas', 'para-clinicas', 'pesos', 'calculadora'];
+const TESTES = ['identidade', 'textos', 'dominios', 'aspeto', 'rede', 'profissoes', 'familias', 'pwa', 'fotografias', 'editar', 'funcionalidades', 'producao', 'novidades', 'clientes', 'pagamentos', 'saude', 'google', 'painel', 'inicio', 'google-maps', 'fundadores', 'origens', 'convites', 'legal', 'enderecos', 'email', 'lancamento', 'piloto', 'convites-lista', 'consentimento', 'guias', 'personalizar', 'clinicas', 'unicidade', 'biblioteca', 'aprovacao', 'cobrancas', 'para-clinicas', 'pesos', 'calculadora', 'vagas', 'agenda'];
 
 const argumentos = process.argv.slice(2);
 const escolhidos = argumentos.filter((argumento) => !argumento.startsWith('--'));

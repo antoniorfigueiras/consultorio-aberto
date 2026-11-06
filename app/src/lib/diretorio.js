@@ -31,7 +31,8 @@ export function palavrasDoDiretorio(profissao) {
 }
 
 // Quem tem vagas aparece primeiro. Ninguém paga para subir.
-const ORDEM_VAGAS = { sim: 0, poucas: 1, nao: 2 };
+// «Não mostrar» fica entre as poucas vagas e sem vagas: não se sabe
+const ORDEM_VAGAS = { sim: 0, poucas: 1, oculto: 1.5, nao: 2 };
 
 // Sites publicados de uma profissão que não pediram para sair do diretório. Uma clínica aparece no diretório da sua
 // profissão principal.
@@ -83,7 +84,7 @@ export const comLingua = (lista, lingua) => (lingua ? lista.filter((cliente) => 
 // "12 psicólogos, 8 com vagas agora. ", para a descrição que o Google mostra nos resultados ('' com a lista vazia)
 export function resumoParaOGoogle(lista, profissao = 'psicologia') {
   if (!lista.length) return '';
-  const comVagas = lista.filter((cliente) => (cliente.dados.vagas ?? 'sim') !== 'nao').length;
+  const comVagas = lista.filter((cliente) => ['sim', 'poucas'].includes(cliente.dados.vagas ?? 'sim')).length;
   const total = palavrasDoDiretorio(profissao).total(lista.length);
   return comVagas && comVagas < lista.length ? `${total}, ${comVagas} com vagas agora. ` : `${total}. `;
 }

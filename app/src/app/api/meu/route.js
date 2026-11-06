@@ -1,9 +1,10 @@
+import { FORMAS_DE_MARCAR, formaDeMarcar, normalizarAgenda, pessoasDaAgenda } from '@/lib/agenda';
 import { atualizarCliente } from '@/lib/bd';
 import { normalizarAviso, normalizarHorarios } from '@/lib/disponibilidade';
 import { republicarSePublicado } from '@/lib/publicar';
 import { clienteDaSessao, naoAutorizado } from '@/lib/sessao';
 
-const VAGAS = ['sim', 'poucas', 'nao'];
+const VAGAS = ['sim', 'poucas', 'nao', 'oculto'];
 const REDE = ['sim', 'nao'];
 
 const invalido = (erro) => Response.json({ ok: false, erro }, { status: 400 });
@@ -16,9 +17,12 @@ const estadoDaApp = (dados) => ({
   vagasAtualizadoEm: dados.vagasAtualizadoEm ?? '',
   horariosLivres: dados.horariosLivres ?? [],
   aviso: dados.aviso ?? null,
+  formaDeMarcar: formaDeMarcar(dados),
+  marcacaoOnline: dados.marcacaoOnline ?? '',
+  agenda: dados.agenda ?? null,
 });
 
-// O cliente muda na app "O meu consultório" as vagas, a rede, o diretório, os horários livres ou o aviso no site
+// O cliente muda na app "O meu consultório" as vagas, a rede, o diretório, os horários livres, a agenda ou o aviso no site
 export async function PATCH(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();
@@ -44,6 +48,22 @@ export async function PATCH(pedido) {
     const { horarios, erro } = normalizarHorarios(corpo.horariosLivres);
     if (erro) return invalido(erro);
     dados.horariosLivres = horarios;
+  }
+  // A agenda (lib/agenda.js): o link da agenda online, a forma de marcar e o horário de cada um
+  if (corpo.marcacaoOnline !== undefined) {
+    const link = String(corpo.marcacaoOnline ?? '').trim();
+    if (link && (link.length > 500 || !/^https?:\/\/\S+\.\S+$/.test(link))) return invalido('O link da agenda online tem de começar por https://.');
+    dados.marcacaoOnline = link;
+  }
+  if (corpo.formaDeMarcar !== undefined) {
+    if (!FORMAS_DE_MARCAR.includes(corpo.formaDeMarcar)) return invalido('Forma de marcar inválida.');
+    if (corpo.formaDeMarcar === 'link' && !dados.marcacaoOnline) return invalido('Escreve o link da tua agenda online.');
+    dados.formaDeMarcar = corpo.formaDeMarcar;
+  }
+  if (corpo.agenda !== undefined) {
+    const { agenda, erro } = normalizarAgenda(corpo.agenda, pessoasDaAgenda(dados));
+    if (erro) return invalido(erro);
+    dados.agenda = agenda;
   }
   // null tira o aviso
   if (corpo.aviso !== undefined) {

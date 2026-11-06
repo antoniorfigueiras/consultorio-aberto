@@ -973,6 +973,12 @@ a {
   background: #8A8F9C;
 }
 
+/* «Não mostrar»: um ponto vazio, porque o site não mostra nada */
+.opcao-vagas--oculto .opcao-vagas__ponto {
+  border: 2px solid #8A8F9C;
+  background: transparent;
+}
+
 .opcao-vagas__texto {
   display: grid;
   gap: 2px;
@@ -2692,6 +2698,280 @@ a {
 .lista-horarios .botao {
   flex: none;
   min-height: 36px;
+}
+
+/* ---------- A agenda (/meu, componentes/AgendaMeu.js): como se marca, o horário da semana e as próximas horas ---------- */
+.formas {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.forma {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forma strong {
+  font-size: 16px;
+}
+
+.forma span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.forma[aria-checked='true'] {
+  border-color: var(--tinta);
+  background: #F3F7F2;
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+
+.forma[disabled] {
+  cursor: progress;
+}
+
+.agenda-pessoas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.agenda-pessoa {
+  padding: 8px 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agenda-pessoa[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.agenda-titulo {
+  margin: 28px 0 6px;
+  font-size: 24px;
+}
+
+.agenda-duas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+
+.agenda-dias {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-dia {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--areia);
+}
+
+.agenda-dia .interruptor {
+  margin-top: 0;
+}
+
+.agenda-dia__fora {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+/* A hora de início, «às», a de fim e o ×; o sítio por baixo, na largura toda */
+.agenda-periodo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.agenda-periodo input,
+.agenda-periodo select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 16px;
+}
+
+.agenda-periodo select {
+  grid-column: 1 / -1;
+}
+
+.agenda-periodo span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.agenda-tirar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--grafite);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.agenda-mais,
+.agenda-texto {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.agenda-mais {
+  margin-top: 8px;
+}
+
+.agenda-resumo {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--salva);
+}
+
+.agenda-resumo select {
+  min-height: 36px;
+  padding: 2px 6px;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.agenda-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.agenda-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agenda-amostra {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 5px;
+  background: var(--branco);
+}
+
+.agenda-amostra--pedida {
+  border-color: var(--luz);
+  background: #FDF0E2;
+}
+
+.agenda-amostra--ocupada {
+  border-color: var(--borda);
+  background: var(--linho);
+}
+
+.agenda-dia-horas {
+  padding: 12px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.agenda-dia-horas__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.agenda-horas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.agenda-hora {
+  display: grid;
+  justify-items: center;
+  padding: 8px 4px 7px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.agenda-hora b {
+  font-size: 16px;
+}
+
+.agenda-hora small {
+  font-size: 12px;
+  color: var(--grafite);
+}
+
+.agenda-hora--pedida {
+  border-color: var(--luz);
+  background: #FDF0E2;
+}
+
+.agenda-hora--ocupada {
+  border-color: var(--borda);
+  background: var(--linho);
+  color: var(--grafite);
+}
+
+.agenda-hora--ocupada b {
+  text-decoration: line-through;
 }
 
 /* Campos lado a lado enquanto couberem, cada um com a largura de que precisa: a data com «dd/mm/aaaa» e o calendário,

@@ -60,7 +60,7 @@ function renderizar(ctx) {
       <p class="abertura__entrada">${ctx.apresentacao}</p>
       ${linguas}
       <div class="abertura__estado">
-        <p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>
+        ${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}
         ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
       </div>
       <div class="botoes">${botao('botao--escuro', ctx.botoes.principal)}${botao('botao--linha-escura', ctx.botoes.secundario)}</div>

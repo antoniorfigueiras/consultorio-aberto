@@ -3,7 +3,7 @@ import MeuConsultorio from '@/componentes/MeuConsultorio';
 import PedirLinkPorEmail from '@/componentes/PedirLinkPorEmail';
 import { urlPublico } from '@/lib/caminhos';
 import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/convites';
-import { horariosFuturos } from '@/lib/disponibilidade';
+import { formaDeMarcar, minutosDaDuracao, pessoasDaAgenda } from '@/lib/agenda';
 import { emailConfigurado } from '@/lib/email';
 import { resumoEstatisticas } from '@/lib/estatisticas';
 import { fundadorDoCliente, precosDoCliente } from '@/lib/fundadores';
@@ -87,7 +87,7 @@ export default async function Meu({ searchParams }) {
   return (
     <MeuConsultorio
       inicial={{ nome, clinica, vagas, rede, diretorio, vagasAtualizadoEm }}
-      vagasPorConfirmar={Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
+      vagasPorConfirmar={vagas !== 'oculto' && Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
       // O site enviado para aprovar (lib/aprovacao.js), enquanto não está publicado
       aprovacao={
@@ -116,7 +116,8 @@ export default async function Meu({ searchParams }) {
       }
       pecas={listaDePecas()}
       estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
-      horariosLivres={horariosFuturos(dados.horariosLivres)}
+      // A agenda (lib/agenda.js): como se marca consulta, o link da agenda online e o horário de cada pessoa
+      agenda={{ forma: formaDeMarcar(dados), link: dados.marcacaoOnline ?? '', agenda: dados.agenda ?? null, pessoas: pessoasDaAgenda(dados), duracao: minutosDaDuracao(dados.duracao) }}
       // Sem morada, só online; sem consultas online, só no consultório
       opcoesOnde={[(dados.morada || !online) && 'consultorio', online && 'online'].filter(Boolean)}
       aviso={dados.aviso ?? null}

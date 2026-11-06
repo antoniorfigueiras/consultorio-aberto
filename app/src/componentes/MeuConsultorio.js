@@ -7,7 +7,7 @@ import ConviteMeu from './ConviteMeu';
 import DominioMeu from './DominioMeu';
 import EstatisticasSite from './EstatisticasSite';
 import GoogleMapsMeu from './GoogleMapsMeu';
-import HorariosLivres from './HorariosLivres';
+import AgendaMeu from './AgendaMeu';
 import ImagemParaPartilhar from './ImagemParaPartilhar';
 import NotificacoesNoTelemovel from './NotificacoesNoTelemovel';
 import PaginaPrincipalMeu from './PaginaPrincipalMeu';
@@ -27,6 +27,7 @@ const TEXTOS = {
       { valor: 'sim', nome: 'Aceito novos pacientes', ajuda: 'O teu site mostra que tens vagas.' },
       { valor: 'poucas', nome: 'Poucas vagas', ajuda: 'O teu site mostra que tens poucas vagas.' },
       { valor: 'nao', nome: 'Sem vagas', ajuda: 'O teu site passa a oferecer a lista de espera e, se estiveres na rede, colegas com vagas.' },
+      { valor: 'oculto', nome: 'Não mostrar', ajuda: 'O teu site não diz nada sobre as vagas, e a app deixa de te perguntar por elas.' },
     ],
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que acompanhas. Cada um ganha uma página no teu site e ajuda-te a aparecer no Google.',
     comTextos: 'ajuda-te a aparecer no Google',
@@ -46,6 +47,7 @@ const TEXTOS = {
       { valor: 'sim', nome: 'Aceitamos novos pacientes', ajuda: 'O site mostra que a clínica tem vagas.' },
       { valor: 'poucas', nome: 'Poucas vagas', ajuda: 'O site mostra que a clínica tem poucas vagas.' },
       { valor: 'nao', nome: 'Sem vagas', ajuda: 'O site passa a oferecer a lista de espera e, se a clínica estiver na rede, colegas com vagas.' },
+      { valor: 'oculto', nome: 'Não mostrar', ajuda: 'O site não diz nada sobre as vagas, e a app deixa de perguntar por elas.' },
     ],
     semTextos: 'Escreve textos curtos para os pacientes, sobre o que a clínica acompanha. Cada um ganha uma página no site e ajuda a clínica a aparecer no Google.',
     comTextos: 'ajuda a clínica a aparecer no Google',
@@ -60,7 +62,7 @@ const dataPorExtenso = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /**
- * A app do profissional no telemóvel (PWA): as estatísticas do site, as vagas, os horários livres, o aviso, os textos…
+ * A app do profissional no telemóvel (PWA): as estatísticas do site, as vagas, a agenda (componentes/AgendaMeu.js), o aviso, os textos…
  * pecas: o que se pode imprimir ou guardar em PDF (lib/imprimir.js). estatisticas: lib/estatisticas.js (null sem site publicado).
  * google: o perfil no Google Maps (null enquanto não é a vez do cliente). fraseNaPaginaPrincipal: só para os fundadores que autorizaram.
  * convite: o link de convite e o que ele já deu (null antes de o site ser publicado). dominio: o domínio do site e o
@@ -76,7 +78,7 @@ export default function MeuConsultorio({
   partilha,
   pecas,
   estatisticas,
-  horariosLivres,
+  agenda,
   opcoesOnde,
   aviso,
   totalTextos,
@@ -209,7 +211,7 @@ export default function MeuConsultorio({
           )}
         </section>
 
-        <HorariosLivres inicial={horariosLivres} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} />
+        <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} />
 
         <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
 
@@ -268,7 +270,7 @@ export default function MeuConsultorio({
 
         {convite && <ConviteMeu {...convite} />}
 
-        {partilha && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
+        {partilha && estado.vagas !== 'oculto' && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
 
         <section className="grupo" aria-labelledby="t-imprimir">
           <h2 id="t-imprimir">Imprimir</h2>

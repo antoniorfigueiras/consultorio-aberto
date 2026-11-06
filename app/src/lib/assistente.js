@@ -25,6 +25,7 @@ export const VAGAS = [
   { valor: 'sim', nome: 'Sim, aceito' },
   { valor: 'poucas', nome: 'Tenho poucas vagas' },
   { valor: 'nao', nome: 'Não, tenho a agenda cheia' },
+  { valor: 'oculto', nome: 'Prefiro não mostrar' },
 ];
 
 export const REDE = [

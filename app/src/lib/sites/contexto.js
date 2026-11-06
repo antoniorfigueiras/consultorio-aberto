@@ -1,7 +1,8 @@
 // O que o site de um cliente diz, já decidido e organizado, para cada família de desenho só se ocupar da forma: os
 // textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
 // metadados e o script. As regras e as peças partilhadas vêm de lib/modelo.js.
-import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, horariosFuturos, mensagemHorario } from '../disponibilidade';
+import { MAXIMO_NO_SITE, formaDeMarcar, horasLivresDe } from '../agenda';
+import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, mensagemHorario } from '../disponibilidade';
 import { infoDaFotografia, nomeWebp, versoesWebp } from '../fotografias';
 import {
   LINGUAS,
@@ -120,10 +121,12 @@ export function contextoDoSite(cliente, ligacoes) {
     : [];
 
   // ---------- Vagas e botões ----------
-  const vagas = TEXTO_VAGAS[dados.vagas] ? dados.vagas : 'sim';
+  // 'oculto' («Não mostrar»): o site não diz nada sobre as vagas, e os botões ficam como com vagas
+  const vagas = TEXTO_VAGAS[dados.vagas] || dados.vagas === 'oculto' ? dados.vagas : 'sim';
   const semVagas = vagas === 'nao';
   const naRede = dados.rede === 'sim';
-  const marcacao = semVagas ? '' : dados.marcacaoOnline || '';
+  // O botão «Marcar online» só com a forma «Na minha agenda online» (lib/agenda.js)
+  const marcacao = semVagas || formaDeMarcar(dados) !== 'link' ? '' : dados.marcacaoOnline || '';
   const whatsappLink = linkWhatsapp(whatsapp, 'Olá, gostaria de marcar uma consulta.');
   const telLink = `tel:+${numeroInternacional(dados.telefone)}`;
   const principal = semVagas
@@ -139,17 +142,23 @@ export function contextoDoSite(cliente, ligacoes) {
 
   // ---------- Aviso (férias) e horários livres ----------
   const aviso = dados.aviso ? { texto: dados.aviso.texto, de: dados.aviso.de, ate: dados.aviso.ate, visivel: avisoVisivel(dados.aviso) } : null;
+  // As horas livres da agenda (o horário da semana, menos as ocupadas, as pedidas e os dias fechados), ou os
+  // horários soltos antigos. Numa clínica, cada hora diz com quem é.
+  const nomesDaEquipa = Object.fromEntries((dados.equipa ?? []).map((membro) => [membro.id, membro.nome]));
   const horarios = semVagas
     ? []
-    : horariosFuturos(dados.horariosLivres)
-        .slice(0, 12)
-        .map((horario) => ({
-          quando: `${horario.dia}T${horario.hora}`,
-          dia: comMaiuscula(diaPorExtenso(horario.dia)),
-          hora: horario.hora,
-          onde: ONDE[horario.onde],
-          link: linkWhatsapp(whatsapp, mensagemHorario(horario)),
-        }));
+    : horasLivresDe(dados)
+        .slice(0, MAXIMO_NO_SITE)
+        .map((horario) => {
+          const com = clinica ? (nomesDaEquipa[horario.quem] ?? '') : '';
+          return {
+            quando: `${horario.dia}T${horario.hora}`,
+            dia: comMaiuscula(diaPorExtenso(horario.dia)),
+            hora: horario.hora,
+            onde: com ? `${com} · ${ONDE[horario.onde]}` : ONDE[horario.onde],
+            link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com })),
+          };
+        });
 
   // ---------- Línguas ----------
   const linguas = linguasDe(dados);
@@ -262,7 +271,7 @@ export function contextoDoSite(cliente, ligacoes) {
     descricao: `${dados.titulo}. ${dados.apresentacao}`,
     cidade: dados.cidade || '',
     imagens: { retrato, galeria, logotipo },
-    vagas: { estado: vagas, texto: vagas === 'sim' ? voz.vagasSim : TEXTO_VAGAS[vagas] },
+    vagas: { estado: vagas, texto: vagas === 'oculto' ? '' : vagas === 'sim' ? voz.vagasSim : TEXTO_VAGAS[vagas] },
     botoes: {
       principal,
       secundario,

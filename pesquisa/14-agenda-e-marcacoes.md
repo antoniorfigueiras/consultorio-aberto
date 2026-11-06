@@ -229,12 +229,27 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
 
    O `/comecar` não pergunta nada sobre a agenda, para continuar em 3 minutos. Quem não a usa não recebe notificações nem lembretes dela. Está no protótipo (capturas 02, 16 e 17).
 
-**As vagas, por decidir.** Hoje são quase obrigatórias:
+**O que já está na app (6/11/2026):**
+- a escolha «Como te marcam consulta?»;
+- o horário da semana de cada pessoa (numa clínica, um por pessoa da equipa), com as horas calculadas sozinhas;
+- «Ocupada» e «Fechar este dia»;
+- os dias do aviso e «Sem vagas» a tirar as horas;
+- no site, até 8 horas, com o nome de quem dá a consulta numa clínica;
+- a publicação diária dos sites com agenda;
+- as pedidas que voltam ao site depois de 24 horas (`lib/agenda.js`, `componentes/AgendaMeu.js`, teste `agenda`).
+
+**Falta:**
+- marcar a hora como pedida quando o paciente toca nela no site;
+- a notificação «Ficou marcado?»;
+- a mensagem de confirmação com «Guardar no calendário»;
+- o Google Calendar, a partir de janeiro.
+
+**As vagas: «Não mostrar» feito a 6/11/2026** (teste `vagas`). Antes eram quase obrigatórias:
 - o `/comecar` pergunta-as;
 - o site mostra sempre o selo, e sem resposta fica «Aceito novos pacientes»;
 - a app pede, de 30 em 30 dias, para confirmar se continuam certas, também no resumo da semana.
 
-A proposta é uma quarta escolha, «Não mostrar», a juntar a «Aceito novos pacientes», «Poucas vagas» e «Sem vagas». Com ela:
+Passou a haver uma quarta escolha, «Não mostrar» («Prefiro não mostrar» no `/comecar`), a juntar a «Aceito novos pacientes», «Poucas vagas» e «Sem vagas». Com ela:
 - o site fica sem selo;
 - não há lembretes;
 - não entra nas listas de «colegas com vagas».

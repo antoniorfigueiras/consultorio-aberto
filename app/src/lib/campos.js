@@ -127,8 +127,9 @@ export const CAMPOS = {
       { valor: 'sim', nome: 'Aceito novos pacientes' },
       { valor: 'poucas', nome: 'Poucas vagas' },
       { valor: 'nao', nome: 'Sem vagas' },
+      { valor: 'oculto', nome: 'Não mostrar' },
     ],
-    ajuda: 'O cliente também muda isto na app O meu consultório.',
+    ajuda: 'O cliente também muda isto na app O meu consultório. Com «Não mostrar», o site não diz nada sobre as vagas e a app não pergunta por elas.',
   },
   rede: {
     rotulo: 'Rede de colegas',

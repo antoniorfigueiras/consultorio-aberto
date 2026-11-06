@@ -203,7 +203,7 @@ executar(async () => {
     verificar('a app mostra as estatísticas', pagina.includes('O teu site') && /numero__valor">5</.test(pagina) && /numero__valor">3</.test(pagina));
     verificar('com as origens, os contactos e os textos', ['Google', 'Diretório do Consultório Aberto', 'Pedidos de horário', 'Ansiedade em época de exames'].every((parte) => pagina.includes(parte)));
     verificar('e quem foi ver colegas', pagina.includes('1 pessoa foi ver colegas com vagas'));
-    verificar('a app tem as secções novas', ['Horários livres', 'Aviso no site', 'Os meus textos', 'Visitas por dia'].every((parte) => pagina.includes(parte)));
+    verificar('a app tem as secções novas', ['Como te marcam consulta', 'Aviso no site', 'Os meus textos', 'Visitas por dia'].every((parte) => pagina.includes(parte)));
     verificar('o painel mostra as estatísticas do cliente', (await texto(`/painel/${joana.id}`, admin)).includes('O site nos últimos 30 dias'));
 
     // ---------- Diretório: línguas e próximo horário (os filtros só aparecem com 6 ou mais: juntam-se mais quatro) ----------
