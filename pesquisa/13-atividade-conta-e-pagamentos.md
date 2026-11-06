@@ -91,16 +91,17 @@ Decidido a 6/11/2026: os clientes pagam por transferência, por MB Way ou por re
 
 ## 5. Os impostos e a Segurança Social
 
-- **O IRS do projeto.** O que recebes soma-se ao ordenado e paga à taxa do teu escalão. Um exemplo com os 12.000 € da meta:
-  - pagas IRS sobre 4.200 € (35%);
-  - a lei pede ainda 15% do que recebes em despesas da atividade: o que faltar soma-se, até mais 1.800 €;
+- **O IRS do projeto.** O que recebes soma-se ao ordenado e paga à taxa do teu escalão. Um exemplo com os 15.000 € da meta (2027):
+  - pagas IRS sobre 5.250 € (35%);
+  - a lei pede ainda 15% do que recebes em despesas da atividade: o que faltar soma-se, até mais 2.250 €;
   - contam o servidor, os domínios, o telemóvel e a conta do projeto, com fatura em teu nome;
-  - com uma taxa marginal de 30%, dá entre uns 1.300 € e 1.800 € por ano.
+  - com uma taxa marginal de 30%, dá entre uns 1.575 € e 2.250 € por ano;
+  - a redução do 1.º e do 2.º ano de atividade (50% e 25%, artigo 31.º, n.º 10) não se aplica a ti: segundo a AT, fica suspensa enquanto tiveres salário.
 - **O IRS Jovem:** se tiveres 35 anos ou menos, pode isentar parte deste rendimento (e do ordenado). Confirmar se se aplica e em que ano estás.
 - **O IVA:** isento até 15.000 € por ano. Entre 15.000 € e 18.750 €, a isenção mantém-se até 31 de dezembro. Acima de 18.750 €, passas logo a cobrar IVA (23%) e tens 15 dias úteis para o comunicar. Como os preços já incluem o IVA, perderias cerca de 19% de cada pagamento, ou terias de subir os preços.
 - **A Segurança Social, provavelmente nada:**
   - os primeiros 12 meses costumam ser isentos (confirmar: não encontrei as condições oficiais);
-  - depois, a isenção por acumular com o emprego, se o rendimento relevante da atividade (70% do que recebes) ficar abaixo de 2.148,52 € por mês em 2026, se o emprego te pagar pelo menos 537,13 € por mês, e se o emprego e o projeto não tiverem nada a ver um com o outro. Com 12.000 € por ano ficas muito abaixo;
+  - depois, a isenção por acumular com o emprego, se o rendimento relevante da atividade (70% do que recebes) ficar abaixo de 2.148,52 € por mês em 2026, se o emprego te pagar pelo menos 537,13 € por mês, e se o emprego e o projeto não tiverem nada a ver um com o outro. Com 15.000 € por ano ficas muito abaixo;
   - pede-se na Segurança Social Direta (ou com o modelo RC3001-DGSS), e enquanto estiveres isento não entregas a declaração trimestral;
   - a contrapartida: esta atividade não conta para a reforma (o emprego conta).
 - **O contrato de trabalho:** confirmar que não tem cláusula de exclusividade. É o único problema que pode vir do lado do emprego.
@@ -139,7 +140,7 @@ pagamentos. O IRS vai de "com as despesas justificadas" a "sem nenhuma" (a regra
 
 | Faturação no ano | IVA | IRS | Comissões | Fica |
 |---|---|---|---|---|
-| 12.000 € (a meta, sem IVA) | 0 € | 1.260 a 1.800 € | ~150 € | ~10.000 a 10.600 € |
+| 15.000 € (a meta de 2027, sem IVA) | 0 € | 1.575 a 2.250 € | ~200 € | ~12.550 a 13.225 € |
 | 20.000 €, no ano em que passa os 18.750 € | ~230 € (só sobre o que passa) | 2.075 a 2.965 € | ~250 € | ~16.500 a 17.400 € |
 | 20.000 €, com IVA o ano todo e os mesmos preços | ~3.740 € | 1.700 a 2.440 € | ~250 € | ~13.600 a 14.300 € |
 
@@ -154,7 +155,7 @@ relevante, 70%, fica abaixo de 4 vezes o IAS).
 - **É a forma legal de receber.** Não é opcional quando se cobra um serviço que se repete.
 - **Custo zero:** não precisas de contabilista nem de programa de faturação.
 - **Um argumento de venda:** os teus clientes também são independentes, e a tua fatura conta como despesa da atividade deles.
-- **Uma empresa não compensa** com 12.000 € por ano: o contabilista e a contabilidade custavam boa parte do lucro. Volta-se a pensar nisso quando a faturação passar dos 15.000 € (ver `07-crescimento-e-numeros.md`).
+- **Uma empresa não compensa** com 15.000 € por ano: o contabilista e a contabilidade custavam boa parte do lucro. Volta-se a pensar nisso quando a faturação passar dos 15.000 € (ver `07-crescimento-e-numeros.md`).
 
 ## Fontes
 
@@ -187,3 +188,4 @@ relevante, 70%, fica abaixo de 4 vezes o IAS).
 - [Shelf: Easypay, taxas](https://shelf.pt/blog/easypay-review)
 - [Shelf: ifthenpay, taxas e alternativas](https://shelf.pt/blog/ifthenpay-review)
 - [Banco Best: perguntas frequentes do MB Way](https://www.bancobest.pt/ptg/bestsite/best_docs/FAQ_MBWAY.pdf)
+- [AT: informação vinculativa sobre a redução do início de atividade com salário (PIV 29288)](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/informacoes_vinculativas/rendimento/cirs/Documents/PIV_29288.pdf)

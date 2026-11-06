@@ -279,7 +279,7 @@ executar(async () => {
     const inicio = (await texto('/painel/', admin)).replace(/<!-- -->/g, '');
     verificar(
       'depois de abrir, o Início compara o faturado com o que o plano contava',
-      /Faturado desde a abertura<\/p><p class="numero__valor">0\s€ <span class="numero__de">de 12\s000\s€<\/span>/u.test(inicio) && inicio.includes('atrás do plano') && inicio.includes('Faturação do 1.º ano'),
+      /Faturado em 2027<\/p><p class="numero__valor">0\s€ <span class="numero__de">de 15\s000\s€<\/span>/u.test(inicio) && inicio.includes('atrás do plano') && inicio.includes('Faturação de 2027'),
     );
 
     // Um lembrete não interrompe outro envio a meio

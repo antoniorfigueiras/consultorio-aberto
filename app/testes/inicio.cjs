@@ -18,8 +18,12 @@ executar(async () => {
     [['2027-02-27', 0], ['2027-03-21', 68], ['2027-03-28', 90], ['2027-04-11', 135], ['2027-04-18', 180], ['2027-06-01', 180]].every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
   );
   verificar(
-    'a faturação e os clientes do plano: o lançamento nas duas primeiras semanas e o ano inteiro',
-    faturacaoEsperada('2027-04-19', '2027-05-03') === 2978 && faturacaoEsperada('2027-04-19', '2028-04-19') === 12000 && Math.round(clientesEsperados('2027-04-19', '2027-05-03')) === 22,
+    'a faturação e os clientes do plano: o lançamento nas duas primeiras semanas e, a 31 de dezembro, os 15 000 € e os 73 clientes',
+    faturacaoEsperada('2027-04-19', '2027-05-03') === 2978 &&
+      faturacaoEsperada('2027-04-19', '2027-12-31') === 15000 &&
+      faturacaoEsperada('2027-04-19', '2028-04-19') === 15000 &&
+      Math.round(clientesEsperados('2027-04-19', '2027-05-03')) === 22 &&
+      Math.round(clientesEsperados('2027-04-19', '2027-12-31')) === 73,
   );
   verificar('os euros têm sempre o separador dos milhares', /^3\s804\s€$/u.test(euros(3804)) && /^12\s000\s€$/u.test(euros(12000)), euros(3804));
 
@@ -96,15 +100,15 @@ executar(async () => {
     await obter(`/api/clientes/${ana.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(0), tipo: 'entrada', valor: '149' }, admin) });
 
     let html = await pagina('/painel/', admin);
-    verificar('depois de abrir, o faturado desde a abertura, face ao plano', /Faturado desde a abertura<\/p><p class="numero__valor">149\s€ <span class="numero__de">de 12\s000\s€<\/span>/u.test(html) && html.includes('atrás do plano'));
-    verificar('os clientes contra os 63, e os pedidos do mês', /class="numero__valor">1 <span class="numero__de">de 63<\/span>/.test(html) && /Pedidos este mês<\/p><p class="numero__valor">3<\/p>/.test(html));
+    verificar('depois de abrir, o faturado em 2027, face ao plano', /Faturado em 2027<\/p><p class="numero__valor">149\s€ <span class="numero__de">de 15\s000\s€<\/span>/u.test(html) && html.includes('atrás do plano'));
+    verificar('os clientes contra os 73, e os pedidos do mês', /class="numero__valor">1 <span class="numero__de">de 73<\/span>/.test(html) && /Pedidos este mês<\/p><p class="numero__valor">3<\/p>/.test(html));
     verificar('o que há por receber: o Bruno ainda sem a entrada', html.includes('1 sem a entrada'));
     verificar(
       'o que pede uma ação liga à lista já filtrada',
       html.includes('href="/painel/clientes?ver=por_rever">1 pedido por rever') && html.includes('href="/painel/clientes?ver=a_cobrar">1 cliente a cobrar'),
     );
     verificar('o menu diz quantos pedidos estão por rever', html.includes('class="menu-painel__conta">1<span class="escondido"> por rever</span>'));
-    verificar('o gráfico da faturação e o funil', html.includes('Faturação do 1.º ano') && html.includes('De quem visita a quem paga') && /Pediram o site<\/span><span class="partes__valor">3</.test(html));
+    verificar('o gráfico da faturação e o funil', html.includes('Faturação de 2027') && html.includes('De quem visita a quem paga') && /Pediram o site<\/span><span class="partes__valor">3</.test(html));
 
     html = await pagina('/painel/clientes', admin);
     verificar('a lista de clientes está em /painel/clientes, com os filtros', marcada(html, 'Clientes') && html.includes('Todos (4)') && html.includes('Por rever (1)'));
@@ -113,6 +117,19 @@ executar(async () => {
     html = await pagina('/painel/definicoes', admin);
     // (O telemóvel e as notificações só aparecem no browser, depois de se saber o que o aparelho permite)
     verificar('as definições têm publicar todos e as cópias de segurança', ['Sites publicados', 'Cópias de segurança'].every((parte) => html.includes(parte)));
+
+    // ---------- A isenção de IVA: o faturado no ano, perto e depois dos 15 000 € e dos 18 750 € ----------
+    const pagar = (valor) => obter(`/api/clientes/${ana.id}/pagamentos`, { method: 'POST', ...json({ dia: diaLisboa(0), tipo: 'anuidade', valor }, admin) });
+    verificar('longe dos 15 000 €, nada sobre o IVA', !(await pagina('/painel/', admin)).includes('isenção de IVA'));
+    await pagar('13400');
+    html = await pagina('/painel/', admin);
+    verificar('a 90% do limite, avisa quanto falta para os 15 000 €', /Faltam 1\s451\s€ para os 15\s000\s€ da isenção de IVA/u.test(html));
+    await pagar('1500');
+    html = await pagina('/painel/', admin);
+    verificar('passados os 15 000 €, o IVA começa a 1 de janeiro', /Passaste os 15\s000\s€ em \d{4}: a isenção de IVA dura até 31 de dezembro/u.test(html));
+    await pagar('4000');
+    html = await pagina('/painel/', admin);
+    verificar('passados os 18 750 €, a isenção acaba logo', /Passaste os 18\s750\s€ em \d{4}: a isenção de IVA acabou/u.test(html));
     const semSessao = await obter('/painel/metas', { redirect: 'manual' });
     verificar('sem sessão, as páginas do painel levam à entrada', semSessao.status === 307 && semSessao.headers.get('location').includes('/painel/entrar'));
     base.fechar();

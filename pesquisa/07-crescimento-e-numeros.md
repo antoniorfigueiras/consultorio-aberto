@@ -2,9 +2,9 @@
 
 Escrito a 30/10/2026 e revisto a 3/11/2026, com as quatro profissões (psicologia, nutrição, fisioterapia e terapia da fala). São estimativas, para decidir com os pés no chão: confirma os impostos com um contabilista antes de contares com eles.
 
-## A meta: 12.000 € no 1.º ano
+## A meta: 15.000 € em 2027
 
-Decidida a 30/10/2026: faturar 12.000 € no ano a seguir ao lançamento, com uns 63 clientes. A 3/11/2026, o calendário passou para a frente: o lançamento é a 20 de abril de 2027, e o ano vai daí até abril de 2028. As contas estão mais abaixo, em "Para faturar 12.000 € no 1.º ano". As metas de cada etapa, para saber a tempo se vamos no caminho:
+Decidida a 30/10/2026 como 12.000 € no ano a seguir ao lançamento; **a 6/11/2026 passou a 15.000 € faturados em 2027**, do lançamento (20 de abril) a 31 de dezembro. É também o limite da isenção de IVA, contado por ano civil (`13-atividade-conta-e-pagamentos.md`): passar dos 15.000 € põe IVA nos preços a partir de 1 de janeiro de 2028 (e, acima de 18.750 €, logo). São ~73 clientes, com os mesmos 180 confirmados na lista ao lançar. As contas estão mais abaixo, em "Para faturar 15.000 € em 2027"; o Início do painel segue este plano (`app/src/lib/meta.js`) e avisa quando o ano se aproxima dos 15.000 €. As metas de cada etapa, para saber a tempo se vamos no caminho:
 
 | Quando | Meta | Onde se vê |
 |---|---|---|
@@ -12,10 +12,10 @@ Decidida a 30/10/2026: faturar 12.000 € no ano a seguir ao lançamento, com un
 | Semana 6 (5 a 11 de abril) | 135 confirmados | `/painel/lancamento` |
 | Antes de lançar (até 18 de abril) | 180 confirmados | `/painel/lancamento` |
 | Semana do lançamento (19 a 25 de abril) | 22 vendas (das quais 6 fundadores) | Painel, nos pagamentos |
-| Meados de agosto de 2027 (4 meses depois de abrir) | ~5.500 € faturados | Painel, nos pagamentos |
-| Meados de novembro de 2027 | ~8.000 € | Painel, nos pagamentos |
-| Meados de janeiro de 2028 | ~10.000 € (e 3 clínicas no ano) | Painel, nos pagamentos |
-| Meados de abril de 2028 (o ano completo) | ~12.000 € | Painel, nos pagamentos |
+| Meados de junho de 2027 | ~5.100 € faturados | Painel, nos pagamentos |
+| Meados de agosto de 2027 | ~8.100 € (julho e agosto são fracos: setembro compensa) | Painel, nos pagamentos |
+| Meados de outubro de 2027 | ~11.200 € (e 4 clínicas) | Painel, nos pagamentos |
+| 31 de dezembro de 2027 | 15.000 € (73 clientes, 6 clínicas) | Painel, nos pagamentos |
 
 **A lista por profissão** (`/painel/lancamento` mostra os confirmados de cada uma; uma clínica conta na profissão principal):
 
@@ -46,7 +46,7 @@ Desde 3/11/2026, o lançamento é para quatro profissões (`11-quatro-profissoes
 | **Total** | **Cerca de 46.000, mais os terapeutas da fala: uns 80% mais do que só os psicólogos** | |
 
 - **O que muda:** o mercado quase duplica, e as clínicas com várias profissões passam a contar. O esforço de marketing é o mesmo (um só perfil, o mesmo calendário), por isso a lista não cresce 80%: cresce o alcance de cada publicação e o número de grupos e parcerias.
-- **A meta continua a ser 180 confirmados e 12.000 € no 1.º ano** (decidido a 3/11/2026): o mercado maior torna-a mais segura, não maior.
+- **A meta continua a ser 180 confirmados e 12.000 € no 1.º ano** (decidido a 3/11/2026): o mercado maior torna-a mais segura, não maior. A 6/11/2026, passou a 15.000 € em 2027 (ver acima).
 - **A divisão da lista** (a tabela da meta): os psicólogos são mais de metade do mercado e o produto nasceu para eles (61%). Os nutricionistas são poucos, mas encaixam muito e têm peso no marketing (22%). Os fisioterapeutas são muitos, mas encaixam menos (11%). Os terapeutas da fala são poucos (6%).
 
 ## O primeiro ano, em três cenários
@@ -109,37 +109,38 @@ No cenário realista, dos ~7.000 € saem ~200 € de custos fixos, ~150 € de 
 
 - **Ninguém o desconta por ti.** A empresa onde trabalhas só retém sobre o salário. Os profissionais que te pagam, quase todos sem contabilidade organizada, não têm de reter; e, abaixo dos 15.000 € por ano, estás provavelmente dispensado de retenção mesmo com as clínicas que forem empresas.
 - **Paga-se no ano seguinte**, na declaração de IRS: o de 2027 entra no IRS entregue em 2028, somado ao salário. A partir do 2.º ano podem pedir-te pagamentos por conta (adiantamentos a meio do ano).
-- **Deve ser menos do que um quarto:** no regime simplificado, só 75% ou 35% da faturação contam como rendimento (conforme o código da atividade); no ano em que abres atividade e no seguinte, essa parte ainda é reduzida (em 50% e 25%, se cumprires as condições); e, até aos 35 anos, o IRS Jovem pode isentar uma boa parte. Com 12.000 € faturados, a conta pode ir de algumas centenas a uns 2.500 €.
+- **Deve ser menos do que um quarto:** no regime simplificado, só 75% ou 35% da faturação contam como rendimento (conforme o código da atividade); a redução dessa parte no ano em que abres atividade e no seguinte (50% e 25%, artigo 31.º, n.º 10) não se aplica a quem tem salário nesses anos: segundo uma informação vinculativa da AT (PIV 29288), fica suspensa enquanto houver rendimentos da categoria A (corrigido a 6/11/2026); e, até aos 35 anos, o IRS Jovem pode isentar uma boa parte. Com 15.000 € faturados e o coeficiente 0,35, a conta anda pelos 1.600 a 2.250 € com uma taxa marginal de 30% (`13-atividade-conta-e-pagamentos.md`).
 - **Por isso guarda-se um quarto numa conta à parte**, como teto prudente, e acerta-se o valor com uma simulação (contabilista ou simulador do Portal das Finanças, com o teu salário) antes de abrires atividade. Se a conta for mais baixa, sobra mais: no realista, perto de 6.000 €.
 
 A Segurança Social é isenta no 1.º ano.
 
-### Para faturar 12.000 € no 1.º ano
+### Para faturar 15.000 € em 2027
 
-Fica entre o realista e o excelente. Uma combinação que lá chega:
+Decidido a 6/11/2026. É mais exigente do que os 12.000 € em 12 meses: depois do lançamento, o ritmo quase duplica (de 3,5 para ~6,4 clientes por mês), em pouco mais de 8 meses. Uma combinação que lá chega:
 
 | | |
 |---|---|
 | Confirmados na lista ao lançar | 180 |
-| Compram no lançamento | 12% (22: 6 fundadores a 99 € e 16 a 149 €) = 2.978 € |
-| Clientes novos por mês, nos 11 meses seguintes | 3,5 (38 a 199 €) = 7.562 € |
-| Clínicas | 3 (a 499 €) = 1.497 € |
-| **Total** | **~63 clientes, ~12.000 €** |
+| Compram no lançamento (as duas primeiras semanas) | 12% (22: 6 fundadores a 99 € e 16 a 149 €) = 2.978 € |
+| Sites novos, de maio a dezembro | 45 a 199 € (~5,6 por mês) = 8.955 € |
+| Clínicas | 6 a 499 € (uma a cada mês e meio) = 2.994 € |
+| **Total** | **~73 clientes, ~15.000 €** (mais os domínios, a 30 € cada) |
 
 Por profissão, com a mesma divisão da lista:
 
-| | Psicologia | Nutrição | Fisioterapia | Terapia da fala | Total |
-|---|---|---|---|---|---|
-| Compram no lançamento | 13 | 5 | 3 | 1 | 22 |
-| Clientes novos no resto do ano | 23 | 8 | 5 | 2 | 38 |
-| Clínicas (por exemplo, 2 de psicologia e 1 com várias profissões) | 2 | | | | 3 |
-| **Ao fim do ano** | **~38** | **~13** | **~8** | **~3** | **~63** |
+| | Psicologia | Nutrição | Fisioterapia | Terapia da fala | Várias | Total |
+|---|---|---|---|---|---|---|
+| Compram no lançamento | 13 | 5 | 3 | 1 | | 22 |
+| Sites novos, de maio a dezembro | 27 | 10 | 5 | 3 | | 45 |
+| Clínicas | 3 | 1 | | | 2 | 6 |
+| **A 31 de dezembro** | **~43** | **~16** | **~8** | **~4** | **~2** | **~73** |
 
-Se as clínicas com várias profissões pegarem, são elas que mais sobem a faturação: cada uma vale o mesmo que 2,5 sites individuais na entrada e mais de 2 nas anuidades.
+As clínicas são a alavanca: cada uma vale 2,5 sites na entrada. Com 8 clínicas em vez de 6, chegam ~40 sites de maio a dezembro (5 por mês).
 
-- Ficam ~8.700 € para ti (12.000 € menos ~350 € de custos e ~3.000 € guardados para o IRS), com umas 70 horas no ano. Não passa o limite do IVA.
-- **O que tem de correr bem:** a lista chegar aos 180 confirmados nas 8 semanas (mais 30 do que o objetivo de 150), e depois 3 a 4 clientes por mês, que vêm do boca a boca, das parcerias, dos guias no Google e das clínicas.
-- **Os sinais a seguir:** ao fim de 4 semanas de Instagram, ~90 confirmados (é o ponto de situação 1 do plano de marketing); no lançamento, mais de 20 vendas na primeira semana; depois, 1 cliente novo por semana.
+- Ficam ~12.200 € para ti (15.000 € menos ~350 € de custos, ~200 € de comissões dos pagamentos e ~2.250 € guardados para o IRS), com umas 80 horas no ano.
+- **No limite do IVA:** se o ano correr melhor e passar dos 15.000 €, a isenção mantém-se até 31 de dezembro e o IVA começa em janeiro de 2028 (até 18.750 €; acima disso, logo). Nessa altura, decidir o preço com IVA (ver `13-atividade-conta-e-pagamentos.md`, ponto 6a).
+- **O que tem de correr bem:** a lista chegar aos 180 confirmados nas 8 semanas; o preço de lançamento (30 dias) a puxar quem ficou na lista; depois, 5 a 6 sites por mês e uma clínica a cada mês e meio, do boca a boca, das parcerias, dos guias no Google, dos convites (20 € de desconto) e das clínicas.
+- **Os sinais a seguir:** ao fim de 4 semanas de Instagram, ~90 confirmados; no lançamento, mais de 20 vendas nas duas primeiras semanas; depois, 1 a 2 clientes novos por semana (~1.500 € por mês). O Início do painel mostra a marca do plano em cada dia.
 
 ### E 12.000 € por mês?
 

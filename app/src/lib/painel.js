@@ -3,7 +3,7 @@ import { PAGINAS_PRINCIPAIS, nomeDaOrigem } from './campanhas';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
 import { precosDoCliente } from './fundadores';
 import { estadoGoogle, temConsultorio } from './google';
-import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
+import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, FIM_DA_META, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
 import { diaEmLisboa, mesDe, somarMeses } from './metas';
 import { resumoDasOrigens } from './origens';
 import { esperaPorTi, etapaDoPedido } from './etapas.js';
@@ -115,14 +115,15 @@ export function numerosDaLista(hoje = agoraEmLisboa().dia) {
 
 /**
  * Depois de abrir: a faturação e os clientes face ao plano, os pedidos, o que há por receber e o funil.
- * { centimos, clientes, faturacaoEsperada, clientesEsperados, pontos (o 1.º ano, em euros), pedidosMes, pedidosMesPassado,
+ * { centimos, clientes, faturacaoEsperada, clientesEsperados, pontos (até ao fim da meta, em euros), pedidosMes, pedidosMesPassado,
  *   semanas (os pedidos das últimas 12), porReceber: { atraso, renovar, semEntrada } (cada um { numero, centimos }),
  *   funil (dos últimos 30 dias), origens (os pedidos dos últimos 30 dias) }
  */
 export function numerosDaFaturacao(abertura, hoje = agoraEmLisboa().dia) {
   const clientes = listarClientes().filter((cliente) => cliente.estado !== 'exemplo');
   const pagamentos = pagamentosPorCliente();
-  const desdeAbertura = [...pagamentos.values()].flat().filter((pagamento) => pagamento.dia >= abertura && pagamento.dia <= hoje);
+  // Da abertura ao fim da meta (31 de dezembro de 2027; depois, a meta nova muda-se em lib/meta.js)
+  const desdeAbertura = [...pagamentos.values()].flat().filter((pagamento) => pagamento.dia >= abertura && pagamento.dia <= hoje && pagamento.dia <= FIM_DA_META);
   const euroPorDia = new Map();
   for (const pagamento of desdeAbertura) euroPorDia.set(pagamento.dia, (euroPorDia.get(pagamento.dia) ?? 0) + pagamento.valorCentimos / 100);
 
@@ -147,7 +148,7 @@ export function numerosDaFaturacao(abertura, hoje = agoraEmLisboa().dia) {
     clientes: new Set(desdeAbertura.filter((pagamento) => pagamento.tipo === 'entrada').map((pagamento) => pagamento.clienteId)).size,
     faturacaoEsperada: faturacaoEsperada(abertura, hoje),
     clientesEsperados: Math.round(clientesEsperados(abertura, hoje)),
-    pontos: serieAcumulada({ porDia: euroPorDia, de: abertura, ate: [somarDias(abertura, 364), hoje].sort().at(-1), hoje, plano: (dia) => faturacaoEsperada(abertura, dia) }),
+    pontos: serieAcumulada({ porDia: euroPorDia, de: abertura, ate: FIM_DA_META > abertura ? FIM_DA_META : hoje, hoje, plano: (dia) => faturacaoEsperada(abertura, dia) }),
     pedidosMes: pedidos.filter((dia) => mesDe(dia) === mes).length,
     pedidosMesPassado: pedidos.filter((dia) => mesDe(dia) === somarMeses(mes, -1)).length,
     semanas: porSemana(pedidos, hoje, 12),

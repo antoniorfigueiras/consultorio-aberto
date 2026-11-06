@@ -1,7 +1,7 @@
 import { listaDeLancamento, listarClientes, metasGuardadas, pagamentosPorCliente, visitasPrincipalPorDia } from './bd';
 import { agoraEmLisboa, somarDias } from './disponibilidade';
 import { dataDoLancamento } from './lancamento';
-import { LANCAMENTO_PREVISTO, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
+import { FIM_DA_META, LANCAMENTO_PREVISTO, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
 
 // As metas de cada mês, que se marcam no painel (/painel/metas) e aparecem no Início. Cada indicador conta-se a partir
 // da base de dados; sem meta marcada, vale a sugerida pelo plano (lib/meta.js), quando o plano diz alguma coisa
@@ -49,8 +49,8 @@ export function realPorMes() {
   return porMes;
 }
 
-// As metas que o plano sugere para um mês: a parte do caminho da lista que cai nesse mês e, no 1.º ano depois de
-// abrir, a dos clientes e da faturação
+// As metas que o plano sugere para um mês: a parte do caminho da lista que cai nesse mês e, depois de abrir e até ao
+// fim da meta (31 de dezembro de 2027), a dos clientes e da faturação
 export function sugeridas(mes, lancamento = dataDoLancamento() || LANCAMENTO_PREVISTO) {
   const fim = ultimoDia(mes);
   const antes = ultimoDia(somarMeses(mes, -1));
@@ -58,7 +58,7 @@ export function sugeridas(mes, lancamento = dataDoLancamento() || LANCAMENTO_PRE
   const sugestoes = {};
   const inscritos = noMes(listaEsperada);
   if (inscritos > 0) sugestoes.inscritos = inscritos;
-  if (fim >= lancamento && antes < somarDias(lancamento, 365)) {
+  if (fim >= lancamento && antes < FIM_DA_META) {
     sugestoes.clientes = noMes((dia) => clientesEsperados(lancamento, dia));
     sugestoes.faturacao = noMes((dia) => faturacaoEsperada(lancamento, dia));
   }

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-**180 profissionais confirmados na lista de lançamento, das quatro profissões, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta do 1.º ano: 12.000 € de faturação (`pesquisa/07-crescimento-e-numeros.md`).
+**180 profissionais confirmados na lista de lançamento, das quatro profissões, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta: 15.000 € faturados em 2027, até 31 de dezembro (`pesquisa/07-crescimento-e-numeros.md`).
 
 Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar. Por profissão (`pesquisa/07`, "A lista por profissão"): **110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala**; na semana 4, 55, 20, 10 e 5. O painel mostra os confirmados de cada uma. O que conta é o total: se uma ficar muito abaixo, reforçam-se os grupos e as parcerias dela.
 
@@ -193,7 +193,7 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
 ## Quando lançar
 
 - **A meta:** 180 profissionais confirmados, das quatro profissões. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
-- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 12.000 € no 1.º ano. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
+- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 15.000 € em 2027. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
 - **Os pontos de situação:** na semana 4, ~90 confirmados; na semana 6, ~135. Se a semana 4 ficar abaixo de 60, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
 - **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
 - **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas os 3 dias úteisoras.

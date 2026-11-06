@@ -14,7 +14,7 @@ import { urlPublico } from '@/lib/caminhos';
 import { estadoDasCopias, horasDesdeAUltimaCopia } from '@/lib/copias';
 import { agoraEmLisboa, comMaiuscula, diaPorExtenso, somarDias } from '@/lib/disponibilidade';
 import { dataDoLancamento, preLancamento } from '@/lib/lancamento';
-import { LANCAMENTO_PREVISTO, META, euros } from '@/lib/meta';
+import { ANO_DA_META, LANCAMENTO_PREVISTO, LIMITE_DO_IVA, LIMITE_DO_IVA_IMEDIATO, META, euros } from '@/lib/meta';
 import { mesDe, metasDoMes, nomeDoMes } from '@/lib/metas';
 import { FILTROS_DE_CLIENTES, numerosDaFaturacao, numerosDaLista } from '@/lib/painel';
 import { estadoDoPagamento } from '@/lib/pagamentos';
@@ -68,6 +68,16 @@ async function paraFazer() {
   ]
     .filter((item) => item.total > 0)
     .map((item) => ({ texto: contar(item.total, ...item.texto), ligacao: item.ligacao }));
+  // A isenção de IVA (artigo 53.º): o faturado no ano civil, perto e depois dos 15.000 € e dos 18.750 € (pesquisa/13)
+  const ano = agoraEmLisboa().dia.slice(0, 4);
+  const noAno = [...pagamentos.values()].flat().filter((pagamento) => pagamento.dia.startsWith(ano)).reduce((soma, pagamento) => soma + pagamento.valorCentimos, 0) / 100;
+  if (noAno > LIMITE_DO_IVA_IMEDIATO) {
+    itens.push({ texto: `Passaste os ${euros(LIMITE_DO_IVA_IMEDIATO)} em ${ano}: a isenção de IVA acabou. Comunica-o nas Finanças em 15 dias úteis e passa a cobrar IVA` });
+  } else if (noAno > LIMITE_DO_IVA) {
+    itens.push({ texto: `Passaste os ${euros(LIMITE_DO_IVA)} em ${ano}: a isenção de IVA dura até 31 de dezembro, e o IVA começa a 1 de janeiro (acima de ${euros(LIMITE_DO_IVA_IMEDIATO)}, começa logo)` });
+  } else if (noAno >= LIMITE_DO_IVA * 0.9) {
+    itens.push({ texto: `Faltam ${euros(LIMITE_DO_IVA - noAno)} para os ${euros(LIMITE_DO_IVA)} da isenção de IVA, em ${ano}` });
+  }
   // As cópias de segurança só existem no servidor (URL_PUBLICO definido)
   const horas = urlPublico() ? await horasDesdeAUltimaCopia() : undefined;
   if (horas !== undefined && estadoDasCopias(horas).atrasada) {
@@ -155,7 +165,7 @@ function AntesDeAbrir({ hoje }) {
   );
 }
 
-// Depois de abrir: a faturação e os clientes do 1.º ano face ao plano
+// Depois de abrir: a faturação e os clientes de 2027 face ao plano (a meta: lib/meta.js)
 function DepoisDeAbrir({ hoje, abertura }) {
   const contas = numerosDaFaturacao(abertura, hoje);
   const faturado = contas.centimos / 100;
@@ -166,7 +176,7 @@ function DepoisDeAbrir({ hoje, abertura }) {
     <>
       <div className="numeros numeros--painel">
         <NumeroDoPainel
-          rotulo="Faturado desde a abertura"
+          rotulo={`Faturado em ${ANO_DA_META}`}
           valor={euros(faturado)}
           de={`de ${euros(META.faturacao)}`}
           progresso={faturado / META.faturacao}
@@ -199,8 +209,8 @@ function DepoisDeAbrir({ hoje, abertura }) {
         <span className="numeros__marca" aria-hidden="true" /> A marca fina nas barras é onde o plano contava estar hoje.
       </p>
 
-      <section className="grupo" aria-label="A faturação do 1.º ano, face ao plano">
-        <GraficoTendencia titulo={`Faturação do 1.º ano, a caminho dos ${euros(META.faturacao)}`} pontos={contas.pontos} euros vazio="Ainda não há pagamentos desde a abertura." />
+      <section className="grupo" aria-label={`A faturação de ${ANO_DA_META}, face ao plano`}>
+        <GraficoTendencia titulo={`Faturação de ${ANO_DA_META}, a caminho dos ${euros(META.faturacao)}`} pontos={contas.pontos} euros vazio="Ainda não há pagamentos desde a abertura." />
       </section>
 
       <div className="painel-colunas">
@@ -254,7 +264,7 @@ export default async function Inicio() {
   const dias = Math.round((Date.parse(`${quando}T12:00:00Z`) - Date.parse(`${hoje}T12:00:00Z`)) / 86_400_000);
   const contagem = aberto
     ? abertura
-      ? `Dia ${numero(1 - dias)} do 1.º ano.`
+      ? `Dia ${numero(1 - dias)} desde a abertura.`
       : ''
     : dias > 0
       ? `${dias === 1 ? 'Falta 1 dia' : `Faltam ${numero(dias)} dias`} para abrir${abertura ? '' : ' (data prevista)'}.`
@@ -279,10 +289,14 @@ export default async function Inicio() {
           {tarefas.length ? (
             <ul>
               {tarefas.map((tarefa) => (
-                <li key={tarefa.ligacao + tarefa.texto}>
-                  <Link href={tarefa.ligacao}>
-                    {tarefa.texto} <span aria-hidden="true">→</span>
-                  </Link>
+                <li key={(tarefa.ligacao ?? '') + tarefa.texto}>
+                  {tarefa.ligacao ? (
+                    <Link href={tarefa.ligacao}>
+                      {tarefa.texto} <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : (
+                    <span className="para-fazer__aviso">{tarefa.texto}</span>
+                  )}
                 </li>
               ))}
             </ul>

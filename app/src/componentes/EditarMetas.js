@@ -100,7 +100,7 @@ export default function EditarMetas({ meses, indicadores }) {
     <section className="grupo" aria-labelledby="t-marcar-metas">
       <h2 id="t-marcar-metas">Marcar metas</h2>
       <p className="campo__ajuda">
-        Em branco, vale a meta sugerida pelo plano (os 12 000 € do 1.º ano, divididos pelos meses). Escreve 0 para não teres essa meta no mês.
+        Em branco, vale a meta sugerida pelo plano (os 15 000 € de 2027, divididos pelos meses). Escreve 0 para não teres essa meta no mês.
       </p>
       <nav className="diretorio__filtro metas-meses" aria-label="Mês">
         {meses.map((um) => (

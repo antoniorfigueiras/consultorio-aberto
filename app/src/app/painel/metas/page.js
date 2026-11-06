@@ -6,7 +6,7 @@ import MenuPainel from '@/componentes/MenuPainel';
 import MetasDoMes from '@/componentes/MetasDoMes';
 import { metasGuardadas } from '@/lib/bd';
 import { agoraEmLisboa, diaPorExtenso } from '@/lib/disponibilidade';
-import { ETAPAS_DA_LISTA, META, euros } from '@/lib/meta';
+import { ANO_DA_META, ETAPAS_DA_LISTA, META, euros } from '@/lib/meta';
 import { INDICADORES, avaliar, mesDe, metasDoMes, nomeDoMes, realPorMes, somarMeses, sugeridas } from '@/lib/metas';
 import { eAdmin } from '@/lib/sessao';
 
@@ -42,7 +42,7 @@ export default async function Metas() {
       <main className="contentor">
         <h1 className="titulo-pagina">Metas</h1>
         <p className="intro">
-          O que queremos atingir em cada mês, a caminho dos {euros(META.faturacao)} do 1.º ano. Cada meta mede-se sozinha, a partir do que já acontece no
+          O que queremos atingir em cada mês, a caminho dos {euros(META.faturacao)} de {ANO_DA_META}. Cada meta mede-se sozinha, a partir do que já acontece no
           painel.
         </p>
 
@@ -63,7 +63,7 @@ export default async function Metas() {
               <strong>Lançamento (19 a 25 de abril):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.
             </li>
             <li>
-              <strong>Depois:</strong> 3 a 4 clientes novos por mês (~{euros(833)}), até {numero(META.clientes)} clientes e {euros(META.faturacao)} em abril de 2028.
+              <strong>Depois:</strong> 5 a 6 sites e uma clínica a cada mês e meio (~{euros(1500)} por mês), até {numero(META.clientes)} clientes e {euros(META.faturacao)} a 31 de dezembro, o limite da isenção de IVA.
             </li>
           </ul>
           <p className="campo__ajuda">As metas sugeridas saem daqui. As contas estão em pesquisa/07-crescimento-e-numeros.md.</p>

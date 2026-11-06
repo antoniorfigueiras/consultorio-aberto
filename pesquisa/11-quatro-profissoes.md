@@ -36,7 +36,7 @@ fisioterapeutas e terapeutas da fala.
 - **Os preços:** iguais para todas.
 - **Os diretórios:** um por profissão.
 - **A caixa de crise:** só nos sites de psicologia.
-- **As metas:** os mesmos 180 confirmados na lista e os 12.000 € do 1.º ano.
+- **As metas:** os mesmos 180 confirmados na lista e os 12.000 € do 1.º ano (a 6/11/2026, a meta passou a 15.000 € em 2027: `07-crescimento-e-numeros.md`).
 - **A nutrição:** em verde-folha (#4C7D09), em vez do verde-oliva. Os logótipos de cada profissão estão em `marca/logotipo/`.
 
 ## Ficou para mais tarde
