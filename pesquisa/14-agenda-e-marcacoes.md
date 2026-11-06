@@ -11,6 +11,8 @@ parecer jurídico: antes de guardar dados de pacientes, a consulta a um advogado
 
 ## A resposta curta
 
+**Decidido a 6 de novembro de 2026:** segue-se a recomendação (ver 9).
+
 **Recomendo não guardar dados de pacientes antes do lançamento,** e fazer até lá uma agenda sem dados muito boa.
 
 **A agenda sem dados tira quase todo o trabalho manual:**
@@ -120,6 +122,8 @@ próximas semanas.
 
 ## 5. A proposta para o lançamento: a agenda sem dados
 
+**O protótipo:** `pesquisa/agenda/prototipo.html` (abre-se com duplo clique). Tem os três telemóveis ligados entre si: a app, o site e o telemóvel do profissional, com a notificação e o ecrã da Google. Dá para um profissional e para uma clínica.
+
 **O profissional:**
 
 - **O horário da semana, preenchido uma vez.** Por exemplo, às terças e quintas, das 14h às 19h, no consultório, e às sextas, das 9h às 13h, online.
@@ -208,11 +212,56 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
   3. Se o paciente marcasse sozinho e recebesse um lembrete, usavas? Pagavas mais 60 a 90 € por ano?
 - **Na app, depois do lançamento,** um botão «Quero marcação online quando existir», que guarda só o interesse do profissional. Conta os pedidos sem prometer datas.
 
-## 9. Decisões para ti
+## 9. As decisões (6 de novembro de 2026)
 
-1. **A agenda sem dados para o lançamento**, como na secção 5 (recomendo).
-2. **A verificação da Google:** fazes tu o pedido, com a conta do projeto, logo que a página estiver no ar (26 de fevereiro). Eu preparo o texto e o vídeo.
-3. **A marcação completa:** fica como extra pago, com os sinais da secção 6 (recomendo), ou entra antes do lançamento, com tudo o que a secção 4 pede.
+1. **A agenda sem dados entra no lançamento,** como na secção 5. Por esta ordem:
+   - o horário da semana e as horas livres sozinhas;
+   - o toque «Ficou marcado?» e «Ocupado»;
+   - as clínicas com um horário por profissional;
+   - a confirmação com «Guardar no calendário»;
+   - o Google Calendar.
+2. **A verificação da Google:** fazes tu o pedido, com a conta do projeto, quando a página estiver no ar (26 de fevereiro). Eu preparo os textos e o guião do vídeo (secção 10).
+3. **A marcação completa** fica como extra pago, com os sinais da secção 6. Até lá, os sites continuam sem guardar dados de pacientes.
+
+## 10. A verificação da Google, explicada
+
+**O que é:** quando uma app pede a alguém acesso a dados da conta Google dessa pessoa, a Google quer saber antes quem é a app e para que quer os dados. No nosso caso, os dados são as horas ocupadas do calendário. A verificação é esse controlo, feito uma vez para a app inteira, e não por cliente.
+
+**O que o profissional vê, depois de verificada:**
+1. Na app, carrega em «Ligar o meu Google Calendar».
+2. Abre o ecrã da Google: «O Consultório Aberto quer ver a disponibilidade nos seus calendários».
+3. Carrega em «Permitir».
+
+A partir daí, as horas ocupadas saem do site sozinhas. Pode desligar quando quiser, na app ou na conta Google.
+
+**Sem a verificação:**
+- **Em modo de teste:** só funciona para as pessoas que juntarmos à mão (até 100), e a ligação deixa de funcionar ao fim de 7 dias. Serve para eu programar e para tu experimentares com o teu calendário, não para clientes.
+- **Publicada sem verificação:** a Google mostra o aviso «A Google não verificou esta app», que assusta qualquer pessoa, e só deixa entrar 100 pessoas novas no total.
+
+**O que a Google pede:**
+
+| O quê | Quem | Notas |
+|---|---|---|
+| Um projeto na Google Cloud, com o ecrã de autorização (o nome, o logótipo, o site, a política de privacidade e a autorização «só livre/ocupado») | Tu, com a conta do projeto; eu dou os passos (uns 15 minutos) | Grátis. Daqui saem as duas chaves que vão para o `.env.local` |
+| A página principal no domínio, a explicar o que a app faz | Já existe; vai para o ar a 26 de fevereiro | Não pode ser só uma página de entrada |
+| A política de privacidade no mesmo domínio, a dizer o que fazemos com os dados da Google | Eu escrevo, tu revês | Só as horas ocupadas, sem nomes nem títulos; não guardamos, não partilhamos, não usamos para publicidade |
+| Provar que o domínio é nosso, na Google Search Console | Tu | Serve também para o Google (pesquisa) mostrar bem o site, e para ver como o encontram |
+| A justificação: porque é precisa esta autorização e não uma menor | Eu escrevo | É a mais pequena que existe para isto |
+| Um vídeo: o ecrã da Google com a autorização e as horas a sair do site | Tu gravas o ecrã, com o meu guião (uns 2 minutos) | No YouTube, como «não listado» |
+
+**Quanto custa e quanto demora:**
+- **O custo:** é grátis. A auditoria de segurança paga só se exige às autorizações «restritas» (como ler o Gmail). A do calendário deve ser «sensível», e o painel da Google mostra a classificação quando se cria o projeto.
+- **A demora:** a Google não dá prazo. Pode pedir mudanças por email, e cada volta leva dias. Conta com algumas semanas.
+
+**E se a Google demorar ou recusar:** a agenda funciona na mesma, com o horário da semana e o toque «Ficou marcado?». O Google é um extra, para quem o usa.
+
+**O que fazes tu, e quando:**
+- [ ] **Janeiro de 2027:** criar o projeto na Google Cloud com a conta do projeto (consultorioaberto.pt@gmail.com), com os meus passos. Pôr-te como pessoa de teste, para experimentares com o teu calendário.
+- [ ] **26 de fevereiro de 2027** (com a página no ar):
+  - confirmar o domínio na Google Search Console;
+  - gravar o vídeo;
+  - enviar o pedido de verificação.
+- [ ] **Depois:** responder aos emails da Google, se pedirem alguma coisa.
 
 ## Fontes
 
@@ -222,6 +271,10 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
 - [Google: comparar as funcionalidades pagas das marcações](https://support.google.com/calendar/answer/16287038)
 - [Google: as marcações no Google Calendar](https://support.google.com/calendar/answer/11608416)
 - [Google Calendar API: escolher as autorizações (inclui «só livre/ocupado»)](https://developers.google.com/workspace/calendar/api/auth?hl=pt-br)
+- [Google: a verificação das apps (OAuth)](https://support.google.com/cloud/answer/13463073)
+- [Google: o que se pede às autorizações sensíveis](https://support.google.com/cloud/answer/13464321)
+- [Google: as apps não verificadas (o aviso e o limite de 100 pessoas)](https://support.google.com/cloud/answer/7454865)
+- [Google: o OAuth 2.0 (a ligação de 7 dias em modo de teste)](https://developers.google.com/identity/protocols/oauth2)
 - [Unified.to: a verificação de uma app do Google Calendar (fonte secundária)](https://docs.unified.to/skills/google-calendar-oauth-app/SKILL.md)
 - [Calendly e Cal.com: o que dão os planos grátis (fonte secundária)](https://koalendar.com/blog/calcom-vs-calendly)
 - [BMC Health Services Research (2023): intervenções para reduzir as faltas, 61 estudos](https://doi.org/10.1186/s12913-023-10059-9)

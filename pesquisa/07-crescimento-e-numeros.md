@@ -164,6 +164,7 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 
 - A lista de lançamento no Instagram (`marketing/plano.md`) e a fase 1 da produção (`app/README.md`).
 - Melhorar o que existe, sem dados de pacientes. Por exemplo, o pedido de marcação em 3 toques: o paciente escolhe primeira consulta ou não, para quem, presencial ou online e a altura do dia, e o WhatsApp abre com a mensagem completa.
+- A agenda sem dados (decidida a 6/11/2026, `14-agenda-e-marcacoes.md`): o horário da semana, as horas livres no site sozinhas, o Google Calendar só com as horas ocupadas e um toque «Ficou marcado?».
 - **Sinal para lançar:** 180 confirmados (a meta), ou a data marcada (terça, 20 de abril).
 
 ### Fase 1 · Lançar e validar (fim de abril a julho de 2027)
@@ -178,7 +179,7 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 - Os diretórios das quatro profissões e os guias a trazer profissionais e pacientes pelo Google; parcerias; clínicas.
 - Ver que profissões trazem clientes (o painel conta-os) e reforçar as que ficam abaixo; abrir outras se a opção "Outra" da lista o justificar.
 - Registar a marca no INPI (pouco mais de 100 €), antes de o nome valer dinheiro.
-- **Sinal para a agenda:** 40 a 60 clientes, e as marcações e as faltas no topo das respostas.
+- **Sinal para a agenda:** 40 a 60 clientes, e as marcações e as faltas no topo das respostas. Desde 6/11/2026, os sinais estão em `14-agenda-e-marcacoes.md` (secção 6): a procura (a lista, o piloto ou 10 pedidos), a tua proteção e a segurança técnica. Se aparecerem até ao verão, a marcação completa entra no outono de 2027, como extra pago.
 
 ### Fase 3 · A agenda: em vez da Doctoralia (a partir do início de 2028)
 
