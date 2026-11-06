@@ -12,9 +12,9 @@ import ImagensDoSite from './ImagensDoSite';
 import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/campos';
 import { reduzirFotografia } from '@/lib/reduzirFotografia';
 import { servicosDe } from '@/lib/servicos';
+import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/etapas';
 
 const NOMES = GRUPOS_EDITOR.flatMap((grupo) => grupo.campos);
-const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
 
 const dataCurta = (iso) =>
   new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
@@ -164,7 +164,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
   return (
     <form id="editor-cliente" onSubmit={aoGuardar} noValidate>
       <p className="linha-estado">
-        <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
+        <span className={`estado estado--${etapaDoPedido(cliente)}`}>{NOMES_DAS_ETAPAS[etapaDoPedido(cliente)] ?? cliente.estado}</span>
         <span>Guardado a {dataCurta(cliente.atualizadoEm)}</span>
         {cliente.publicadoEm && <span>Publicado a {dataCurta(cliente.publicadoEm)}</span>}
         {/* A prova da aceitação dos termos, guardada no pedido (api/pedidos) */}

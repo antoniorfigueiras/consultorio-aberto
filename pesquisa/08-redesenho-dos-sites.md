@@ -83,6 +83,8 @@ Datas que mandam:
   - `test:larguras`: os quatro exemplos;
   - `test:contraste`: as quatro famílias com tons difíceis (amarelo, ciano, quase cinzento, vermelho) e os quatro exemplos.
 
+**A aprovação pelo cliente (ponto 9 do plano), feita a 6/11:** "Enviar para aprovação" no painel, a página `/meu/aprovar` (o site só para o cliente, "Aprovar o site" com o preço, como pagar e a confirmação, e "Pedir alterações"), a versão conferida (uma que mudou não se aprova), o que a lei pede antes de aprovar, as etapas no painel e o aviso na app (`app/src/lib/aprovacao.js`, teste `aprovacao`). Fica para depois a apresentação animada ("{Nome}, o teu site está pronto", ~25 s). Os dados de pagamento (IBAN e MB Way) entram em `config.json` quando houver a conta do projeto.
+
 ## A seguir: fase 1, até sexta, 26 de fevereiro de 2027
 
 **Pontos de controlo** (tu vês o resultado):

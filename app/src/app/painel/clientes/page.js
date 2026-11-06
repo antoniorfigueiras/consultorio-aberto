@@ -9,10 +9,10 @@ import { dataPorExtenso, profissoes } from '@/lib/modelo';
 import { FILTROS_DE_CLIENTES } from '@/lib/painel';
 import { estadoDoPagamento } from '@/lib/pagamentos';
 import { eAdmin } from '@/lib/sessao';
+import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/etapas';
 
 export const metadata = { title: 'Clientes · Consultório Aberto', robots: { index: false } };
 
-const NOMES_ESTADO = { por_rever: 'Por rever', publicado: 'Publicado', exemplo: 'Exemplo' };
 
 // "12 nov. 2026" (o Intl em português dá "12/11/2026" com o mês curto)
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
@@ -120,7 +120,7 @@ export default async function Clientes({ searchParams }) {
                   <span className="cartao-cliente__nome">{cliente.dados.nome}</span>
                   {fundadores.get(cliente.id) && <span className="cartao-cliente__fundador">Fundador</span>}
                   {cliente.dados.piloto === 'sim' && <span className="cartao-cliente__fundador">Piloto</span>}
-                  <span className={`estado estado--${cliente.estado}`}>{NOMES_ESTADO[cliente.estado] ?? cliente.estado}</span>
+                  <span className={`estado estado--${etapaDoPedido(cliente)}`}>{NOMES_DAS_ETAPAS[etapaDoPedido(cliente)] ?? cliente.estado}</span>
                   <span className="cartao-cliente__info">
                     {cliente.dados.titulo} · {lista[cliente.dados.profissao]?.nome ?? cliente.dados.profissao} · Pedido a{' '}
                     {dataPorExtenso(cliente.criadoEm)}

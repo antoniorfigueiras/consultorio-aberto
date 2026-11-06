@@ -62,6 +62,7 @@ async function paraFazer() {
   const quantos = (valor) => clientes.filter((cliente) => FILTROS_DE_CLIENTES.find((filtro) => filtro.valor === valor).passa(cliente, contexto(cliente))).length;
   const itens = [
     { total: quantos('por_rever'), texto: ['pedido por rever', 'pedidos por rever'], ligacao: '/painel/clientes?ver=por_rever' },
+    { total: quantos('aprovados'), texto: ['site aprovado por publicar', 'sites aprovados por publicar'], ligacao: '/painel/clientes?ver=aprovados' },
     { total: quantos('a_cobrar'), texto: ['cliente a cobrar', 'clientes a cobrar'], ligacao: '/painel/clientes?ver=a_cobrar' },
     { total: quantos('google'), texto: ['perfil do Google Maps por fazer', 'perfis do Google Maps por fazer'], ligacao: '/painel/clientes?ver=google' },
   ]

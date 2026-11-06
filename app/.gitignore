@@ -1,7 +1,7 @@
 node_modules/
 .next/
 .next-testes/
-publicar/
-dados/
-copias/
+/publicar/
+/dados/
+/copias/
 .env*.local

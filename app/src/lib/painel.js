@@ -6,6 +6,7 @@ import { estadoGoogle, temConsultorio } from './google';
 import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
 import { diaEmLisboa, mesDe, somarMeses } from './metas';
 import { resumoDasOrigens } from './origens';
+import { esperaPorTi, etapaDoPedido } from './etapas.js';
 import { estadoDoPagamento, paraCentimos } from './pagamentos';
 
 // Os números do painel: o Início (app/painel/page.js) e os filtros da lista de clientes. Calculados a cada visita, a
@@ -16,7 +17,10 @@ import { estadoDoPagamento, paraCentimos } from './pagamentos';
 // contexto: { pagamento (estadoDoPagamento), google (o passo do Google Maps) }
 export const FILTROS_DE_CLIENTES = [
   { valor: '', nome: 'Todos', passa: () => true },
-  { valor: 'por_rever', nome: 'Por rever', passa: (cliente) => cliente.estado === 'por_rever' },
+  // Os pedidos novos e os que voltaram com alterações; os que estão com o cliente e os aprovados têm o seu filtro
+  { valor: 'por_rever', nome: 'Por rever', passa: (cliente) => esperaPorTi(cliente) },
+  { valor: 'com_o_cliente', nome: 'Com o cliente', passa: (cliente) => etapaDoPedido(cliente) === 'enviado' },
+  { valor: 'aprovados', nome: 'Aprovados', passa: (cliente) => etapaDoPedido(cliente) === 'aprovado' },
   { valor: 'publicados', nome: 'Publicados', passa: (cliente) => cliente.estado === 'publicado' },
   { valor: 'a_cobrar', nome: 'A cobrar', passa: (_cliente, { pagamento }) => ['sem', 'renova', 'atraso'].includes(pagamento?.estado) },
   {

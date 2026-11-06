@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { listarClientes } from '@/lib/bd';
+import { esperaPorTi } from '@/lib/etapas';
 import ACarregar from './ACarregar';
 import MenuDeslizante from './MenuDeslizante';
 
@@ -16,7 +17,7 @@ const ITENS = [
 // Quando não cabe, desliza (componentes/MenuDeslizante.js). As ligações mudam de página sem a recarregar (cada página
 // continua a ser feita no servidor, com os dados do momento).
 export default function MenuPainel({ atual }) {
-  const porRever = listarClientes().filter((cliente) => cliente.estado === 'por_rever').length;
+  const porRever = listarClientes().filter(esperaPorTi).length;
   return (
     <nav className="menu-painel" aria-label="Painel">
       <MenuDeslizante>

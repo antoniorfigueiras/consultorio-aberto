@@ -634,6 +634,22 @@ a {
   color: #4F3F8C;
 }
 
+/* As etapas da aprovação (lib/etapas.js): com o cliente, alterações pedidas e aprovado, por publicar */
+.estado--enviado {
+  background: #E3ECF5;
+  color: #2E4F73;
+}
+
+.estado--alteracoes {
+  background: #FBE3E0;
+  color: #8A3326;
+}
+
+.estado--aprovado {
+  background: #E6F0DA;
+  color: #3F5A1C;
+}
+
 .linha-estado {
   display: flex;
   flex-wrap: wrap;
@@ -2718,6 +2734,101 @@ a {
   border-radius: 12px;
   background: var(--linho);
   font-size: 14px;
+}
+
+/* ---------- A aprovação do site (app/meu/aprovar, componentes/AprovarSite.js) ---------- */
+/* No topo da app: o aviso de que o site está pronto (ou à espera), com a ligação para a página de aprovação */
+.aprovacao-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 8px;
+}
+
+.aprovacao-app p {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.aprovacao-app--enviado {
+  border-left: 4px solid var(--luz);
+  background: var(--areia);
+  font-size: 15px;
+}
+
+/* O site num telemóvel (o mesmo desenho do "aspeto"), ao centro, e o ecrã inteiro por baixo */
+.aprovar__site {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 22px 0 8px;
+}
+
+.aprovar__ecra {
+  width: min(100%, 340px);
+  height: 600px;
+}
+
+.aprovar__ecra iframe {
+  height: calc(600px / var(--escala, 1));
+}
+
+.aprovar__pagamento p {
+  margin: 0 0 8px;
+}
+
+.aprovar__pagamento ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.aprovar__pagamento li + li {
+  margin-top: 4px;
+}
+
+.aprovar__iban {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.aprovar .campo--escolhas {
+  margin-top: 8px;
+}
+
+/* A confirmação: o texto longo ocupa a linha toda, com a caixa no topo */
+.aprovar__confirmar {
+  align-items: flex-start;
+  min-height: 0;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  line-height: 1.45;
+}
+
+.aprovar__confirmar input {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* No painel: os pedidos de alterações, do mais recente para o mais antigo */
+.aprovacao-cliente__pedidos ol {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.aprovacao-cliente__pedidos li {
+  padding: 10px 14px;
+  border-left: 3px solid #CFC6B6;
+}
+
+.aprovacao-cliente__texto {
+  margin: 4px 0 0;
+  white-space: pre-line;
 }
 
 .aviso-atual {

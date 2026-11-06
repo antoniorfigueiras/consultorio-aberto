@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/BotaoSair';
 import Cabecalho from '@/componentes/Cabecalho';
+import AprovacaoCliente from '@/componentes/AprovacaoCliente';
 import AspetoDoSite from '@/componentes/AspetoDoSite';
 import CancelarCliente from '@/componentes/CancelarCliente';
 import DominioCliente from '@/componentes/DominioCliente';
@@ -13,7 +14,9 @@ import MenuPainel from '@/componentes/MenuPainel';
 import GoogleMapsCliente from '@/componentes/GoogleMapsCliente';
 import NotasCliente from '@/componentes/NotasCliente';
 import PagamentosCliente from '@/componentes/PagamentosCliente';
+import { SECCOES_DAS_ALTERACOES, versaoDoSite } from '@/lib/aprovacao';
 import { ocupadasParaOBrowser } from '@/lib/aspetoDoSite';
+import { emailConfigurado } from '@/lib/email';
 import { textosParaOEditor } from '@/lib/textosDoSite';
 import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/bd';
 import { nomeDaOrigem } from '@/lib/campanhas';
@@ -79,6 +82,17 @@ export default async function PaginaCliente({ params }) {
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>
         {cliente.estado === 'publicado' && (
           <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
+        )}
+        {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/aprovacao.js) */}
+        {cliente.estado === 'por_rever' && (
+          <AprovacaoCliente
+            key={`aprovacao-${cliente.atualizadoEm}`}
+            cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null } }}
+            versao={versaoDoSite(cliente)}
+            seccoes={SECCOES_DAS_ALTERACOES}
+            whatsapp={numeroWhatsapp}
+            email={emailConfigurado() && Boolean(cliente.dados.email)}
+          />
         )}
         {dominioPorNos && !exemplo && (
           <DominioCliente

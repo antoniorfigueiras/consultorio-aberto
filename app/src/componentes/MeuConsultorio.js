@@ -86,6 +86,7 @@ export default function MeuConsultorio({
   convite,
   dominio,
   indicados = [],
+  aprovacao = null,
 }) {
   const [estado, setEstado] = useState(inicial);
   const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
@@ -150,6 +151,22 @@ export default function MeuConsultorio({
             </a>
           )}
         </div>
+
+        {/* O site enviado para aprovar, antes de publicado (app/meu/aprovar e lib/aprovacao.js) */}
+        {aprovacao && (
+          <div className={`nota-app aprovacao-app aprovacao-app--${aprovacao.estado}`}>
+            <p>
+              {aprovacao.estado === 'enviado'
+                ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está pronto. Vê-o e aprova-o: só pagas se aprovares.`
+                : aprovacao.estado === 'alteracoes'
+                  ? `Pediste alterações a ${t.site}. Avisamos-te quando estiverem feitas.`
+                  : `Aprovaste ${t.site}. ${aprovacao.piloto ? 'Publicamos em breve.' : 'Publicamos assim que o pagamento chegar.'}`}
+            </p>
+            <a className={`botao ${aprovacao.estado === 'enviado' ? 'botao--tinta' : 'botao--contorno'} botao--pequeno`} href="/meu/aprovar">
+              {aprovacao.estado === 'enviado' ? 'Ver e aprovar' : 'Ver o site'}
+            </a>
+          </div>
+        )}
 
         {estatisticas && <EstatisticasSite resumo={estatisticas} />}
 

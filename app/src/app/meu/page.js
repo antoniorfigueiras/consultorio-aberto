@@ -89,6 +89,10 @@ export default async function Meu({ searchParams }) {
       inicial={{ nome, clinica, vagas, rede, diretorio, vagasAtualizadoEm }}
       vagasPorConfirmar={Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
+      // O site enviado para aprovar (lib/aprovacao.js), enquanto não está publicado
+      aprovacao={
+        cliente.estado === 'por_rever' && cliente.dados.aprovacao?.estado ? { estado: cliente.dados.aprovacao.estado, piloto: cliente.dados.piloto === 'sim' } : null
+      }
       linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkDeMensagem(config, `${quemEscreve} Queria mudar no ${clinica ? 'nosso' : 'meu'} site: `)}
       partilha={

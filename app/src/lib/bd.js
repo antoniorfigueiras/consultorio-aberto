@@ -6,7 +6,7 @@ import { ENDERECOS_RESERVADOS } from './enderecos';
 import { identidadeDoAspetoAntigo } from './sites/identidade/migracao.js';
 
 // Sobe sempre que as tabelas mudam: em desenvolvimento, a ligação guardada volta a preparar as tabelas sem reiniciar o servidor
-const ESQUEMA = 11;
+const ESQUEMA = 12;
 
 // Em desenvolvimento o Next recarrega os módulos: a ligação fica guardada para não abrir várias
 function bd() {
@@ -144,6 +144,8 @@ function bd() {
   // De onde veio o pedido (por exemplo, instagram) e quem o convidou
   if (!colunas.includes('origem')) ligacao.exec("ALTER TABLE clientes ADD COLUMN origem TEXT NOT NULL DEFAULT ''");
   if (!colunas.includes('convidado_por')) ligacao.exec('ALTER TABLE clientes ADD COLUMN convidado_por INTEGER');
+  // O resumo do link do último "Enviar para aprovação" (lib/aprovacao.js), à parte do token_hash do painel
+  if (!colunas.includes('aprovacao_hash')) ligacao.exec('ALTER TABLE clientes ADD COLUMN aprovacao_hash TEXT');
   // Os convites para a lista de lançamento (lib/lancamento.js): o código da ligação de cada inscrito, quem convidou
   // (o id de outra inscrição) e o email sem variantes (emailBase), para cada colega contar uma vez
   const colunasDaLista = ligacao.prepare('PRAGMA table_info(lista_lancamento)').all().map((coluna) => coluna.name);
@@ -323,6 +325,17 @@ export function obterClientePorToken(hash) {
 
 export function marcaDoToken(id) {
   return bd().prepare('SELECT token_hash FROM clientes WHERE id = ?').get(Number(id))?.token_hash?.slice(0, 12) ?? null;
+}
+
+// O link de "Enviar para aprovação" (lib/aprovacao.js): o resumo fica à parte do token_hash do painel, para um envio
+// novo não terminar as sessões abertas na app nem desativar o link de acesso; e fora dos dados, que vão para o painel.
+// Vale até ao envio seguinte, enquanto o site não estiver publicado.
+export function definirLinkDeAprovacao(id, hash) {
+  bd().prepare('UPDATE clientes SET aprovacao_hash = ? WHERE id = ?').run(hash, Number(id));
+}
+
+export function clientePorLinkDeAprovacao(hash) {
+  return paraCliente(bd().prepare("SELECT * FROM clientes WHERE estado = 'por_rever' AND aprovacao_hash = ?").get(String(hash)));
 }
 
 // ---------- Links de acesso pedidos por email (app/api/meu/link) ----------
