@@ -18,6 +18,33 @@
     for (const parte of document.querySelectorAll('[data-com-horarios]')) parte.hidden = true;
   }
 
+  // Numa clínica, «Com quem?» (familias/comuns.js, escolhaDeQuem): «O mais cedo possível» mostra as primeiras 8 horas de
+  // todos, e cada pessoa as suas (até 8). Quem já não tem horas (passaram) sai da escolha; com uma pessoa só, não há escolha.
+  const comQuem = document.querySelector('[data-com-quem]');
+  if (comQuem) {
+    const horas = [...document.querySelectorAll('[data-quando]')];
+    const mostrar = (quem) => {
+      let vistas = 0;
+      for (const hora of horas) {
+        const ver = (!quem || hora.dataset.quem === quem) && vistas < 8;
+        hora.hidden = !ver;
+        if (ver) vistas++;
+      }
+      for (const botao of comQuem.querySelectorAll('[data-quem-escolha]')) botao.setAttribute('aria-pressed', String(botao.dataset.quemEscolha === quem));
+    };
+    for (const botao of comQuem.querySelectorAll('[data-quem-escolha]')) {
+      if (botao.dataset.quemEscolha && !horas.some((hora) => hora.dataset.quem === botao.dataset.quemEscolha)) botao.remove();
+    }
+    if (comQuem.querySelectorAll('[data-quem-escolha]').length > 2) {
+      comQuem.hidden = false;
+      comQuem.addEventListener('click', (evento) => {
+        const botao = evento.target.closest('[data-quem-escolha]');
+        if (botao) mostrar(botao.dataset.quemEscolha);
+      });
+    }
+    mostrar('');
+  }
+
   const enviar = (dados) => {
     if (!config.estatisticas) return;
     const corpo = JSON.stringify({ site: config.site, ...dados });
@@ -30,25 +57,65 @@
   // umas perguntas, e o WhatsApp abre com a mensagem escrita a partir das respostas. Tudo neste telemóvel: as respostas
   // não vão para lado nenhum, e as estatísticas só contam o toque, quando o WhatsApp abre. Sem <dialog>, os botões
   // abrem logo o WhatsApp, como antes.
+  // Numa hora livre, a caixa pergunta só se é a primeira consulta e para quem (o dia, a hora, o sítio e com quem já
+  // estão escolhidos), e a mensagem é a da hora com as respostas. A hora só fica pedida quando o WhatsApp abre.
   const pedido = document.getElementById('pedido');
   if (pedido && typeof pedido.showModal === 'function') {
     const formulario = pedido.querySelector('form');
+    const titulo = pedido.querySelector('#t-pedido');
+    const intro = pedido.querySelector('.pedido__intro');
+    const escrever = pedido.querySelector('.pedido__escrever');
+    const original = { titulo: titulo.textContent, intro: intro.textContent };
+    let hora = null;
+    const abrirComHora = (escolhida) => {
+      hora = escolhida;
+      for (const pergunta of formulario.querySelectorAll('.pedido__pergunta')) {
+        pergunta.hidden = Boolean(hora) && !['primeira', 'para'].includes(pergunta.querySelector('input')?.name);
+      }
+      titulo.textContent = hora ? 'Pedir esta hora' : original.titulo;
+      intro.textContent = hora ? `${hora.dataset.resumo}. Mais uns toques e o WhatsApp abre com a mensagem pronta a enviar.` : original.intro;
+      pedido.showModal();
+    };
+    // Abrir o WhatsApp com a hora: conta como a hora pedida (sai do site enquanto o profissional responde, lib/agenda/pedidas.js)
+    const abrirWhatsappDaHora = (mensagem) => {
+      const ligacao = hora.querySelector('a[data-contacto="horario"]').href;
+      enviar({ tipo: 'horario', quando: hora.dataset.quando, quem: hora.dataset.quem });
+      pedido.close();
+      // Os espaços como %20 (e não como +), como nas outras mensagens
+      location.href = mensagem ? `${ligacao.split('?')[0]}?text=${encodeURIComponent(mensagem)}` : ligacao;
+    };
     document.addEventListener('click', (evento) => {
-      const ligacao = evento.target.closest('a[data-contacto="whatsapp"]');
+      const ligacao = evento.target.closest('a[data-contacto="whatsapp"], a[data-contacto="horario"]');
       if (!ligacao || pedido.contains(ligacao)) return;
+      // Uma hora sem o resumo (de um site publicado antes) abre logo o WhatsApp, como antes
+      const escolhida = ligacao.dataset.contacto === 'horario' ? ligacao.closest('[data-resumo]') : null;
+      if (ligacao.dataset.contacto === 'horario' && !escolhida) return;
       evento.preventDefault();
       // A abertura das perguntas ainda não é um contacto: as estatísticas contam-no ao abrir o WhatsApp
       evento.stopImmediatePropagation();
-      pedido.showModal();
+      abrirComHora(escolhida);
     });
     pedido.querySelector('[data-fechar]').addEventListener('click', () => pedido.close());
     // Um toque fora da caixa fecha-a
     pedido.addEventListener('click', (evento) => {
       if (evento.target === pedido) pedido.close();
     });
+    // «Prefiro escrever a mensagem», numa hora: o WhatsApp abre com a mensagem da hora, para a pessoa a mudar
+    escrever.addEventListener('click', (evento) => {
+      if (!hora) return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      abrirWhatsappDaHora('');
+    });
     formulario.addEventListener('submit', (evento) => {
       evento.preventDefault();
       const frase = (nome) => formulario.querySelector(`input[name="${nome}"]:checked`)?.dataset.frase ?? '';
+      if (hora) {
+        const respostas = [frase('primeira'), frase('para')].filter(Boolean).join(', ');
+        const daHora = new URL(hora.querySelector('a[data-contacto="horario"]').href).searchParams.get('text') ?? '';
+        abrirWhatsappDaHora(`${daHora}${respostas ? ` Seria ${respostas}.` : ''}`);
+        return;
+      }
       const consulta = frase('primeira') || 'uma consulta';
       const detalhes = ['com', 'para', 'onde'].map(frase).filter(Boolean);
       const mensagem = `${formulario.dataset.ola} ${consulta}${detalhes.length ? `, ${detalhes.join(', ')}` : ''}.${frase('horas') ? ` ${frase('horas')}` : ''}`;

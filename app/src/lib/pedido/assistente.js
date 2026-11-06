@@ -6,6 +6,7 @@ import { arrumarDominio, erroDoDominio } from '../presenca/dominio';
 import { identidadeDoAspetoAntigo } from '../sites/identidade/migracao.js';
 import { CORES_DO_GOSTO, FAMILIAS_DAS_PROPOSTAS, SENTIR, propostasPara } from '../sites/identidade/propostas.js';
 import { erroDoTelefone } from './telefone';
+import { emCidade as naCidade } from '../textos/cidades.js';
 
 // As listas de cada profissão (os títulos, os públicos, as áreas e as durações) estão em lib/pedido/profissao.js. Estas são as
 // da psicologia, para quem ainda não escolhe a profissão (o consentimento grátis, por exemplo).
@@ -273,7 +274,7 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const online = onde !== 'consultorio';
   const cidade = texto(r.cidade) || (rascunho ? 'a tua cidade' : '');
   // Sem cidade, a pré-visualização diz "na tua cidade" (e não "em a tua cidade")
-  const emCidade = texto(r.cidade) || !rascunho ? `em ${cidade}` : 'na tua cidade';
+  const emCidade = texto(r.cidade) || !rascunho ? naCidade(cidade) || 'em ' : 'na tua cidade';
   const paraQuem = lista(r.paraQuem);
   const escolhidas = lista(r.areas);
   const areas = escolhidas.length || !rascunho ? escolhidas : daSua.areas.slice(0, 3);

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import AmostraProposta from '../pedido/AmostraProposta';
 import { APRESENTACAO, FAMILIAS_DAS_PROPOSTAS, outraCor, outroPadrao, propostasPara } from '@/lib/sites/identidade/propostas';
 import { conflitos, desviar } from '@/lib/sites/identidade/unicidade';
+import { emCidade } from '@/lib/textos/cidades';
 
 const ESTRATEGIAS = [
   { valor: 'analoga', nome: 'Tons vizinhos' },
@@ -226,8 +227,8 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
             <div className="aviso aviso--nota aviso-abertura" role="status">
               <p>
                 {app
-                  ? `Outro site ${cidade ? `em ${cidade}` : 'do Consultório Aberto'} já tem o desenho ${APRESENTACAO[escolha.familia].titulo} com uma cor muito parecida. Varia a cor, para o ${clinica ? 'vosso' : 'teu'} ser só ${clinica ? 'vosso' : 'teu'}.`
-                  : `Parecido com ${parecidos.map((outro) => outro.nome).filter(Boolean).join(', ') || 'outro site'}${cidade ? `, em ${cidade}` : ''}: o mesmo desenho, com uma cor muito parecida.`}
+                  ? `Outro site ${cidade ? emCidade(cidade) : 'do Consultório Aberto'} já tem o desenho ${APRESENTACAO[escolha.familia].titulo} com uma cor muito parecida. Varia a cor, para o ${clinica ? 'vosso' : 'teu'} ser só ${clinica ? 'vosso' : 'teu'}.`
+                  : `Parecido com ${parecidos.map((outro) => outro.nome).filter(Boolean).join(', ') || 'outro site'}${cidade ? `, ${emCidade(cidade)}` : ''}: o mesmo desenho, com uma cor muito parecida.`}
               </p>
               <button type="button" className="botao botao--contorno botao--pequeno" onClick={() => mudar(desviar(escolha, cidade, ocupadas))}>
                 Variar a cor

@@ -95,6 +95,17 @@ executar(async () => {
   // ---------- Escolher e preencher ----------
   const psicologia = lerJson('textos', 'psicologia.json');
   verificar('o "onde" como no /comecar', ondeDaFrase({ cidade: 'Braga', online: true }) === 'em Braga e online' && ondeDaFrase({ cidade: 'Braga' }) === 'em Braga' && ondeDaFrase({ presencial: false, online: true }) === 'online');
+  // As terras com artigo (lib/textos/cidades.js): «no Porto», «na Maia», e não «em Porto»
+  const { emCidade } = await modulo('textos/cidades');
+  verificar(
+    '«no Porto», «na Maia», «na Póvoa de Varzim», mas «em Braga» (também sem acentos nem maiúsculas)',
+    ondeDaFrase({ cidade: 'Porto', online: true }) === 'no Porto e online' &&
+      emCidade('Maia') === 'na Maia' &&
+      emCidade('Povoa de Varzim') === 'na Povoa de Varzim' &&
+      emCidade(' porto ') === 'no porto' &&
+      emCidade('Lisboa') === 'em Lisboa' &&
+      emCidade('') === '',
+  );
   const [primeira] = aberturas(psicologia, { tom: 'sobrio', cidade: 'Braga', online: true });
   verificar('preenche a frase', primeira === 'Consultas de psicologia em Braga e online.', primeira);
   const [semOnde] = aberturas(psicologia, { tom: 'proximo', presencial: false, online: false });

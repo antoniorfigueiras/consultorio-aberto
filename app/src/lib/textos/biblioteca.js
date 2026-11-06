@@ -3,12 +3,13 @@
 // Aqui só se escolhe e se preenche: a biblioteca de cada profissão chega como argumento, lida no servidor.
 // Corre no browser e no servidor.
 import { resumo } from '../sites/identidade/aleatorio.js';
+import { emCidade } from './cidades.js';
 
 export const TONS = { proximo: 'Próximo', sereno: 'Sereno', sobrio: 'Sóbrio' };
 
-/** O "onde" das frases, como no /comecar (lib/pedido/assistente.js): "em Braga e online", "em Braga" ou "online" */
+/** O "onde" das frases, como no /comecar (lib/pedido/assistente.js): "em Braga e online", "no Porto" ou "online" */
 export function ondeDaFrase({ cidade = '', presencial = true, online = false } = {}) {
-  if (presencial && cidade) return `em ${cidade}${online ? ' e online' : ''}`;
+  if (presencial && cidade) return `${emCidade(cidade)}${online ? ' e online' : ''}`;
   return online ? 'online' : '';
 }
 

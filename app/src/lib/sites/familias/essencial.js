@@ -4,7 +4,7 @@
 // monograma (as iniciais num quadrado da cor do acento).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, colunasComTexto, colunasPara, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -73,8 +73,9 @@ function renderizar(ctx) {
       seccao(
         'horarios',
         html`<div class="contentor">${titulo('horarios', 'Horários livres', `Toque num horário para o pedir por mensagem. ${voz.confirmo}`)}
+      ${escolhaDeQuem(ctx)}
       <ol class="lista-horas">${ctx.horarios.map(
-        (horario) => html`<li data-quando="${horario.quando}" data-quem="${horario.quem}"><a class="hora-livre" href="${horario.link}" data-contacto="horario"><span class="hora-livre__dia">${horario.dia}</span><span class="hora-livre__hora">${horario.hora}</span><span class="hora-livre__onde">${horario.onde}</span></a></li>`,
+        (horario) => html`<li${atributosDaHora(horario)}><a class="hora-livre" href="${horario.link}" data-contacto="horario"><span class="hora-livre__dia">${horario.dia}</span><span class="hora-livre__hora">${horario.hora}</span><span class="hora-livre__onde">${horario.onde}</span></a></li>`,
       )}</ol></div>`,
         { extra: { 'data-com-horarios': true } },
       ),

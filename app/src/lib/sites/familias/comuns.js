@@ -63,3 +63,18 @@ export function menuHtml(ctx, prefixo = '') {
 /** As perguntas frequentes, cada uma a abrir e a fechar (sem JavaScript) */
 export const perguntasHtml = (perguntas) =>
   html`<div class="perguntas">${perguntas.map(({ pergunta, resposta }) => html`<details><summary>${pergunta}</summary><p>${resposta}</p></details>`)}</div>`;
+
+/**
+ * Numa clínica com horas de duas ou mais pessoas, «Com quem?» por cima das horas, igual em todas as famílias (o estilo
+ * está em base.css). Vem escondido: o site.js mostra-o e filtra as horas; sem scripts, vêem-se as primeiras de todas.
+ */
+export const escolhaDeQuem = (ctx) =>
+  ctx.escolhasDeQuem.length > 1
+    ? html`<div class="com-quem" data-com-quem hidden><p class="com-quem__titulo" id="t-com-quem">Com quem?</p><div class="com-quem__opcoes" role="group" aria-labelledby="t-com-quem"><button type="button" aria-pressed="true" data-quem-escolha="">O mais cedo possível</button>${ctx.escolhasDeQuem.map(
+        (pessoa) => html`<button type="button" aria-pressed="false" data-quem-escolha="${pessoa.id}">${pessoa.nome}</button>`,
+      )}</div></div>`
+    : '';
+
+/** Os atributos de cada hora livre: quando é, de quem, o resumo para o pedido e, se só aparece ao escolher a pessoa, escondida */
+export const atributosDaHora = (horario) =>
+  atributos({ 'data-quando': horario.quando, 'data-quem': horario.quem, 'data-resumo': horario.resumo, hidden: horario.escondida });

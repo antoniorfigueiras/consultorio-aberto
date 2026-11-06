@@ -244,6 +244,11 @@ profissional, sem nomes nem títulos, só para o site não mostrar horas ocupada
 - a mensagem de confirmação, enviada pelo WhatsApp sem precisarmos do número do paciente;
 - a página «A sua consulta» (`marcado.html`), que guarda a consulta no calendário do paciente, com um lembrete na véspera, e monta-se no telemóvel dele.
 
+**Feito a 6/11/2026, depois** (teste `agenda`, no browser):
+- **numa clínica, «Com quem?»** por cima das horas: «O mais cedo possível» (as primeiras 8 de todos) e cada pessoa da equipa (as suas, até 8). O site leva até 8 horas de cada pessoa; sem scripts, vêem-se as primeiras 8 de todos;
+- **tocar numa hora** abre o pedido em 3 toques só com o que falta: se é a primeira consulta e para quem (o dia, a hora, o sítio e com quem já estão escolhidos). O WhatsApp abre com a mensagem da hora e as respostas («… Gostava de o marcar. Seria uma primeira consulta, para uma criança.»). A hora só fica pedida quando o WhatsApp abre, e não ao abrir as perguntas. «Prefiro escrever a mensagem» abre o WhatsApp com a mensagem da hora;
+- pelo caminho, as terras com artigo: «no Porto», «na Maia» (e não «em Porto»), nos sites, no diretório e no `/comecar` (`lib/textos/cidades.js`).
+
 **Falta:** o Google Calendar, a partir de janeiro (secção 10).
 
 **As vagas: «Não mostrar» feito a 6/11/2026** (teste `vagas`). Antes eram quase obrigatórias:

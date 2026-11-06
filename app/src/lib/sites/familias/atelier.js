@@ -6,7 +6,7 @@ import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, colunasComTexto, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, colunasComTexto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -110,8 +110,9 @@ function renderizar(ctx) {
         'horarios',
         html`<div class="contentor">${titulo('horarios', 'Horários livres', semente)}
       <p class="intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
+      ${escolhaDeQuem(ctx)}
       <ol class="cartoes-hora">${ctx.horarios.map(
-        (horario) => html`<li data-quando="${horario.quando}" data-quem="${horario.quem}"><a href="${horario.link}" data-contacto="horario"><span class="cartoes-hora__dia">${horario.dia}</span><span class="cartoes-hora__hora">${horario.hora}</span><span class="cartoes-hora__onde">${horario.onde}</span></a></li>`,
+        (horario) => html`<li${atributosDaHora(horario)}><a href="${horario.link}" data-contacto="horario"><span class="cartoes-hora__dia">${horario.dia}</span><span class="cartoes-hora__hora">${horario.hora}</span><span class="cartoes-hora__onde">${horario.onde}</span></a></li>`,
       )}</ol></div>`,
         { extra: { 'data-com-horarios': true } },
       ),

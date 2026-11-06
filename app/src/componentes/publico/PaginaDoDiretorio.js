@@ -6,6 +6,7 @@ import { FILTROS_A_PARTIR_DE, areas, cidades, comArea, comLingua, daCidade, dire
 import { preLancamento } from '@/lib/publico/lancamento';
 import { profissoesVisiveis } from '@/lib/sites/modelo';
 import { enderecoDaApp } from '@/lib/publico/rede';
+import { emCidade } from '@/lib/textos/cidades';
 
 // As páginas de um diretório (/psicologos, /nutricionistas, ...): todos os da profissão e cada cidade (ou online).
 // Cada profissão tem a sua pasta em src/app, com dois ficheiros que só dizem a profissão.
@@ -73,7 +74,7 @@ function paginaDe(profissao, slug) {
   return { todos, nome: cidade.nome, aqui, maisOnline: online(todos).filter((cliente) => !aqui.includes(cliente)) };
 }
 
-const titulo = (p, pagina) => (pagina.nome === 'online' ? `${p.Varios} com consultas online` : `${p.Varios} em ${pagina.nome}`);
+const titulo = (p, pagina) => (pagina.nome === 'online' ? `${p.Varios} com consultas online` : `${p.Varios} ${emCidade(pagina.nome)}`);
 
 export async function metadadosDaCidade(profissao, params) {
   const { cidade: slug } = await params;

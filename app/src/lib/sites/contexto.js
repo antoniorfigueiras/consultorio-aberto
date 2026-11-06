@@ -145,21 +145,28 @@ export function contextoDoSite(cliente, ligacoes) {
   // As horas livres da agenda (o horário da semana, menos as ocupadas, as pedidas e os dias fechados), ou os
   // horários soltos antigos. Numa clínica, cada hora diz com quem é.
   const nomesDaEquipa = Object.fromEntries((dados.equipa ?? []).map((membro) => [membro.id, membro.nome]));
-  const horarios = semVagas
-    ? []
-    : horasLivresDe(dados)
-        .slice(0, MAXIMO_NO_SITE)
-        .map((horario) => {
-          const com = clinica ? (nomesDaEquipa[horario.quem] ?? '') : '';
-          return {
-            quando: `${horario.dia}T${horario.hora}`,
-            quem: horario.quem ?? 'eu',
-            dia: comMaiuscula(diaPorExtenso(horario.dia)),
-            hora: horario.hora,
-            onde: com ? `${com} · ${ONDE[horario.onde]}` : ONDE[horario.onde],
-            link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com })),
-          };
-        });
+  // Numa clínica, até MAXIMO_NO_SITE horas de cada pessoa, para o «Com quem?» (comuns.js, escolhaDeQuem): à partida vêem-se
+  // as primeiras de todas («O mais cedo possível»), e as outras ficam escondidas até se escolher a pessoa (site.js)
+  const livres = semVagas ? [] : horasLivresDe(dados);
+  const porPessoa = {};
+  const escolhidas = clinica ? livres.filter((horario) => (porPessoa[horario.quem] = (porPessoa[horario.quem] ?? 0) + 1) <= MAXIMO_NO_SITE) : livres.slice(0, MAXIMO_NO_SITE);
+  const horarios = escolhidas.map((horario, i) => {
+    const com = clinica ? (nomesDaEquipa[horario.quem] ?? '') : '';
+    const dia = comMaiuscula(diaPorExtenso(horario.dia));
+    return {
+      quando: `${horario.dia}T${horario.hora}`,
+      quem: horario.quem ?? 'eu',
+      dia,
+      hora: horario.hora,
+      onde: com ? `${com} · ${ONDE[horario.onde]}` : ONDE[horario.onde],
+      // Para o pedido em 3 toques, quando se toca na hora (site.js): «Terça-feira, 4 de março, às 15:00, com Ana, no consultório»
+      resumo: `${dia}, às ${horario.hora}${com ? `, com ${com}` : ''}, ${ONDE[horario.onde].toLowerCase()}`,
+      escondida: i >= MAXIMO_NO_SITE,
+      link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com })),
+    };
+  });
+  // As pessoas com horas, pela ordem da equipa: o «Com quem?» só aparece com duas ou mais
+  const escolhasDeQuem = clinica ? (dados.equipa ?? []).filter((membro) => porPessoa[membro.id]).map((membro) => ({ id: membro.id, nome: membro.nome })) : [];
 
   // ---------- Línguas ----------
   const linguas = linguasDe(dados);
@@ -282,6 +289,7 @@ export function contextoDoSite(cliente, ligacoes) {
     },
     aviso,
     horarios,
+    escolhasDeQuem,
     linguas: { todas: linguas, outras: outrasLinguas, frases: frasesDasLinguas, texto: comMaiuscula(porExtenso(linguas.map(nomeDaLingua))) },
     selos,
     areas: dados.areas ?? [],

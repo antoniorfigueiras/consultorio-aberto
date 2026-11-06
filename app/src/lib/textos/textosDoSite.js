@@ -6,6 +6,7 @@
 import { TONS, aberturas, escolherVersao, textoDaArea } from './biblioteca.js';
 import { ler } from '../sites/modelo';
 import { verificarTexto } from './verificador.js';
+import { emCidade } from './cidades.js';
 
 // O tom de cada resposta a "Ao abrir o teu site, as pessoas sentem-se…" (lib/sites/identidade/propostas.js, SENTIR). A
 // terapia da fala fica sempre no sóbrio: o código da APTF pede avisos discretos, sem elogiar a competência.
@@ -37,7 +38,7 @@ function ondeDoSite(dados, { semCidade = false } = {}) {
   const online = dados.online === 'sim';
   const presencial = Boolean(dados.cidade);
   if (semCidade && presencial) return online ? 'na tua cidade e online' : 'na tua cidade';
-  if (presencial) return `em ${dados.cidade}${online ? ' e online' : ''}`;
+  if (presencial) return `${emCidade(dados.cidade)}${online ? ' e online' : ''}`;
   return online ? 'online' : '';
 }
 

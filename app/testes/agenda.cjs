@@ -2,17 +2,23 @@
 // de marcar (pelo contacto, com horas livres no site, ou numa agenda online), o horário da semana que dá as horas
 // sozinho, as ocupadas, os dias fechados, o aviso (férias) e «Sem vagas» a tirá-las do site, e numa clínica um horário
 // por pessoa, com o nome em cada hora. A hora tocada no site fica pedida (sai do site 24 horas) e o profissional recebe
-// «Ficou marcado?»; a página «A sua consulta» (marcado.html) vai em cada site.
+// «Ficou marcado?»; a página «A sua consulta» (marcado.html) vai em cada site. No browser: numa clínica, «Com quem?» por
+// cima das horas, e tocar numa hora abre o pedido em 3 toques só com as perguntas que faltam.
 const fs = require('node:fs');
 const path = require('node:path');
-const { BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, servicoDeNotificacoes, texto, verificar } = require('./ajudas.cjs');
+const { APP, BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, servicoDeNotificacoes, texto, verificar } = require('./ajudas.cjs');
+
+const { abrirNavegador } = require(path.join(APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
 const diaDaSemana = (dia) => new Date(`${dia}T12:00:00Z`).getUTCDay();
+// As estatísticas não contam browsers sem janela (o ROBO de api/estatisticas): o browser dos testes passa por um Android
+const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 
 executar(async () => {
   const push = await servicoDeNotificacoes();
   const app = await arrancarApp({ env: { URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '3600' } });
   let base;
+  let nav;
   try {
     await fazerPedido({ nome: 'Ana Agenda', cidade: 'Braga', onde: 'ambos', morada: 'Rua do Souto, 20, Braga' });
     const equipa = [
@@ -62,7 +68,7 @@ executar(async () => {
       'o aviso de privacidade do site explica as horas pedidas (só com horas no site)',
       privacidade(ana).includes('Quando toca numa hora livre') && privacidade(ana).includes('o seu nome e o seu contacto não são enviados') && privacidade(ana).includes('e as horas pedidas, descritas'),
     );
-    verificar('cada hora leva ao WhatsApp, com a hora escrita, e diz de quem é', /data-quando="[^"]+T14:00" data-quem="eu"><a [^>]*href="https:\/\/wa\.me\/[^"]*14%3A00/.test(s));
+    verificar('cada hora leva ao WhatsApp, com a hora escrita, e diz de quem é', /data-quando="[^"]+T14:00" data-quem="eu" data-resumo="[^"]*"><a [^>]*href="https:\/\/wa\.me\/[^"]*14%3A00/.test(s));
     const proximaSemana = diaLisboa(9);
     verificar('e repete na semana seguinte (o site mostra 2 semanas)', s.includes(`data-quando="${proximaSemana}T14:00"`));
 
@@ -134,8 +140,58 @@ executar(async () => {
     s = site(clinica);
     verificar('cada pessoa tem o seu horário, e quem não é da equipa sai', r.status === 200 && Object.keys(r.corpo.agenda.profissionais).length === 2 && s.includes(`data-quando="${dia}T10:00"`) && s.includes(`data-quando="${dia}T11:00"`) && !s.includes(`data-quando="${dia}T12:00"`));
     verificar('cada hora diz com quem é, também na mensagem', s.includes('Marta Lopes · No consultório') && s.includes('Rui Costa · No consultório') && /com%20Marta%20Lopes/.test(s));
+
+    // ---------- «Com quem?»: até 8 horas de cada pessoa ----------
+    // A Marta com o dia inteiro (10 horas por dia, em 2 semanas), o Rui com uma hora por semana, ao fim da tarde
+    r = await meu(
+      { agenda: { semanas: 2, profissionais: { [ids[0]]: { duracao: 45, intervalo: 15, horario: { [ds]: [{ de: '08:00', ate: '18:00', onde: 'consultorio' }] } }, [ids[1]]: { duracao: 45, intervalo: 15, horario: { [ds]: [{ de: '18:00', ate: '19:00', onde: 'consultorio' }] } } } } },
+      sessaoClinica,
+    );
+    s = site(clinica);
+    const horasDe = (id) => (s.match(new RegExp(`data-quem="${id}"`, 'g')) ?? []).length;
+    verificar('numa clínica, o site leva até 8 horas de cada pessoa', r.status === 200 && horasDe(ids[0]) === 8 && horasDe(ids[1]) === 2);
+    verificar('e as que passam das 8 primeiras de todas ficam escondidas, sem scripts', (s.match(/<li data-quando="[^"]+" data-quem="[^"]+" data-resumo="[^"]+" hidden>/g) ?? []).length === 2);
+    verificar('com «Com quem?», «O mais cedo possível» e as duas pessoas', s.includes('data-com-quem hidden') && s.includes('>O mais cedo possível</button>') && s.includes(`data-quem-escolha="${ids[1]}">Rui Costa</button>`));
+
+    // ---------- No browser: escolher a pessoa e pedir uma hora ----------
+    nav = await abrirNavegador({ porta: 9454 });
+    await nav.pedir('Network.enable');
+    await nav.pedir('Network.setUserAgentOverride', { userAgent: ANDROID });
+    // O WhatsApp não abre a sério: fica-se a saber para onde ia (Page.getNavigationHistory)
+    await nav.pedir('Network.setBlockedURLs', { urls: ['*wa.me*'] });
+    await nav.abrir(`${BASE}/${clinica.slug}/`, { largura: 390, altura: 844, movel: true });
+    const vistas = () => nav.avaliar(`[...document.querySelectorAll('[data-quando]')].filter((hora) => !hora.hidden).map((hora) => hora.dataset.quem)`);
+    let visiveis = await vistas();
+    verificar('no browser, «Com quem?» aparece, e vêem-se as 8 primeiras de todos', (await nav.avaliar(`!document.querySelector('[data-com-quem]').hidden`)) && visiveis.length === 8 && visiveis.every((quem) => quem === ids[0]));
+    await nav.avaliar(`document.querySelector('[data-quem-escolha="${ids[1]}"]').click()`);
+    visiveis = await vistas();
+    verificar('ao escolher o Rui, só as horas dele', visiveis.length === 2 && visiveis.every((quem) => quem === ids[1]) && (await nav.avaliar(`document.querySelector('[data-quem-escolha="${ids[1]}"]').getAttribute('aria-pressed')`)) === 'true');
+    await nav.avaliar(`[...document.querySelectorAll('[data-quando]')].find((hora) => !hora.hidden).querySelector('a').click()`);
+    const caixa = await nav.avaliar(`(() => { const p = document.getElementById('pedido'); return { aberta: p.open, titulo: p.querySelector('#t-pedido').textContent, intro: p.querySelector('.pedido__intro').textContent, perguntas: [...p.querySelectorAll('.pedido__pergunta')].filter((f) => !f.hidden).map((f) => f.querySelector('input').name) }; })()`);
+    verificar(
+      'tocar numa hora abre o pedido em 3 toques, com a hora e só as perguntas que faltam',
+      caixa.aberta && caixa.titulo === 'Pedir esta hora' && caixa.intro.includes(', às 18:00, com Rui Costa, no consultório.') && caixa.perguntas.join() === 'primeira',
+      JSON.stringify(caixa),
+    );
+    verificar('a hora ainda não fica pedida só por abrir as perguntas', !Object.keys(base.cliente('Clínica do Largo').dados.agenda.profissionais[ids[1]].pedidas ?? {}).length);
+    await nav.avaliar(`(() => { document.querySelector('#pedido input[name="primeira"]').click(); document.querySelector('#pedido form').requestSubmit(); })()`);
+    let destino = '';
+    for (let i = 0; i < 30 && !destino.startsWith('https://wa.me/'); i++) {
+      await new Promise((resolver) => setTimeout(resolver, 200));
+      const { entries, currentIndex } = await nav.pedir('Page.getNavigationHistory');
+      destino = entries[currentIndex]?.url ?? '';
+    }
+    const mensagem = decodeURIComponent(new URL(destino || 'https://x/?text=').searchParams.get('text') ?? '');
+    verificar('o WhatsApp abre com a hora, com quem e as respostas', mensagem.includes('às 18:00, com Rui Costa (no consultório). Gostava de o marcar. Seria uma primeira consulta.'), destino);
+    let pedida = false;
+    for (let i = 0; i < 20 && !pedida; i++) {
+      await new Promise((resolver) => setTimeout(resolver, 200));
+      pedida = Object.keys(base.cliente('Clínica do Largo').dados.agenda.profissionais[ids[1]].pedidas ?? {}).length === 1;
+    }
+    verificar('e a hora fica pedida (sai do site)', pedida);
   } finally {
     base?.fechar();
+    await nav?.fechar();
     await app.parar();
     await push.fechar();
   }

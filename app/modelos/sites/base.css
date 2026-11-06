@@ -595,6 +595,49 @@ a[href^='mailto:'] {
   font-size: 15px;
 }
 
+/* ---------- Numa clínica, «Com quem?» por cima das horas livres (comuns.js, escolhaDeQuem; o site.js filtra) ---------- */
+.com-quem {
+  margin-bottom: 20px;
+}
+
+.com-quem__titulo {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.com-quem__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.com-quem__opcoes button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--linha);
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.com-quem__opcoes button:hover {
+  border-color: var(--acento);
+}
+
+.com-quem__opcoes button[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
 /* ---------- O site de exemplo (lib/exemplo.js): a faixa que diz que é um exemplo ---------- */
 .faixa-exemplo {
   padding: 10px 16px;

@@ -5,6 +5,7 @@ import { obterClientePorSlug } from '@/lib/base/bd';
 import { linkWhatsapp } from '@/lib/sites/modelo';
 import { diretorioAberto, palavrasDoDiretorio } from '@/lib/publico/diretorio';
 import { colegasComVagas, colegasIndicados, urlDoSite } from '@/lib/publico/rede';
+import { emCidade } from '@/lib/textos/cidades';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Colegas com vagas · Consultório Aberto', robots: { index: false } };
@@ -25,7 +26,7 @@ export default async function ColegasComVagas({ params }) {
   const algum = indicados.length + colegas.length > 0;
   const nome = origem.dados.nome;
   const cidade = origem.dados.cidade;
-  const onde = cidade ? `em ${cidade} ou online` : 'online';
+  const onde = cidade ? `${emCidade(cidade)} ou online` : 'online';
   // O diretório da profissão de quem enviou o paciente, se já estiver aberto (com profissionais suficientes)
   const diretorio = palavrasDoDiretorio(origem.dados.profissao);
   const comDiretorio = diretorioAberto(origem.dados.profissao);

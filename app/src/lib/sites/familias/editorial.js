@@ -3,7 +3,8 @@
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { carasDaEquipa, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { emCidade } from '../../textos/cidades.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -67,7 +68,7 @@ function renderizar(ctx) {
   </div>`;
   } else if (inicio === 'retrato') {
     capa = html`<div class="contentor capa__grelha">${texto}
-    <figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 440px, 100vw', prioridade: true, largura: 800, altura: 1000 })}<figcaption>${ctx.nome}, ${ctx.titulo.toLowerCase()}${ctx.cidade ? `, em ${ctx.cidade}` : ''}.</figcaption></figure>
+    <figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 440px, 100vw', prioridade: true, largura: 800, altura: 1000 })}<figcaption>${ctx.nome}, ${ctx.titulo.toLowerCase()}${ctx.cidade ? `, ${emCidade(ctx.cidade)}` : ''}.</figcaption></figure>
   </div>`;
   } else if (inicio === 'sala') {
     const sala = ctx.imagens.galeria[0];
@@ -87,8 +88,9 @@ function renderizar(ctx) {
         'horarios',
         html`<div class="contentor">${cabeca(numero(), 'horarios', 'Horários livres')}
       <p class="seccao__intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
+      ${escolhaDeQuem(ctx)}
       <ol class="agenda">${ctx.horarios.map(
-        (horario) => html`<li data-quando="${horario.quando}" data-quem="${horario.quem}"><a class="agenda__linha" href="${horario.link}" data-contacto="horario"><span class="agenda__dia">${horario.dia}</span><span class="agenda__hora">${horario.hora}</span><span class="agenda__onde">${horario.onde}</span>${SETA}</a></li>`,
+        (horario) => html`<li${atributosDaHora(horario)}><a class="agenda__linha" href="${horario.link}" data-contacto="horario"><span class="agenda__dia">${horario.dia}</span><span class="agenda__hora">${horario.hora}</span><span class="agenda__onde">${horario.onde}</span>${SETA}</a></li>`,
       )}</ol></div>`,
         { extra: { 'data-com-horarios': true } },
       ),
