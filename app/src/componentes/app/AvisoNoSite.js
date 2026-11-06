@@ -66,7 +66,7 @@ export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
         </div>
       )}
 
-      <form className="grupo__campos aviso-formulario" onSubmit={enviar} noValidate>
+      <form className="grupo__campos" onSubmit={enviar} noValidate>
         <div className="formulario-linha">
           <div className="campo">
             <label htmlFor="aviso-de">Primeiro dia</label>

@@ -5,14 +5,31 @@
 //
 //   npm run test:larguras                       usa a última compilação de npm test (corre antes npm test, ou npm test -- pwa)
 //   npm run test:larguras -- --capturas <pasta>  guarda também capturas de página inteira (375, 768 e 1280 px)
+//
+// Com os ecrãs novos (6/11/2026): a agenda e «Com quem?» numa clínica, os pedidos de marcação abertos, a aprovação, a
+// entrada na app sem sessão e o painel com dois passos.
 const { spawn } = require('node:child_process');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const {
-  BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, esperar, executar, fazerPedido, fotografia, json, obter, publicar,
-  verificar,
+  BASE, PALAVRA_PASSE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, entrarPeloLink, esperar, executar, fazerPedido, fotografia,
+  json, obter, publicar, verificar,
 } = require('./ajudas.cjs');
+
+// O código da app autenticadora (TOTP), para ligar os dois passos do painel (como no teste dois-passos)
+const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function codigoDaApp(segredo) {
+  const bits = [...segredo.replace(/\s/g, '')].map((letra) => BASE32.indexOf(letra).toString(2).padStart(5, '0')).join('');
+  const chave = Buffer.from(bits.match(/.{8}/g).map((byte) => parseInt(byte, 2)));
+  const contador = Buffer.alloc(8);
+  contador.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)));
+  const hmac = crypto.createHmac('sha1', chave).update(contador).digest();
+  const inicio = hmac[hmac.length - 1] & 0xf;
+  return String((hmac.readUInt32BE(inicio) & 0x7fffffff) % 1_000_000).padStart(6, '0');
+}
+const diaDaSemana = (dia) => new Date(`${dia}T12:00:00Z`).getUTCDay();
 
 // 360 e 390 são os telemóveis mais comuns (Android e iPhone)
 const LARGURAS = [280, 320, 360, 375, 390, 414, 768, 1024, 1280, 1440];
@@ -185,7 +202,39 @@ async function prepararDados(app) {
   base.fechar();
   // A app cria o link de convite da Maria na primeira vez que abre
   const codigo = (await (await obter('/meu/', { headers: { cookie: cliente } })).text()).match(/\?convite=([a-z0-9]{8})/)?.[1];
-  return { admin, cliente, maria, slugTexto: texto.texto.slug, codigo };
+
+  // Uma clínica com horas livres de três pessoas, de nomes compridos («Com quem?», a agenda na app, o pedido de uma hora)
+  const equipa = [
+    { nome: 'Maria Albertina Conceição Vasconcelos', titulo: 'Psicóloga clínica e da saúde', cedula: '22222' },
+    { nome: 'Rui Alexandre Costa Figueiredo', titulo: 'Psicólogo clínico', cedula: '33333' },
+    { nome: 'Joana Mendes', titulo: 'Psicóloga', cedula: '44444' },
+  ];
+  await fazerPedido({
+    ...comuns, tipo: 'clinica', nome: 'Clínica de Psicologia e Bem-Estar do Largo da Póvoa de Varzim', titulo: 'Clínica de psicologia', cedula: '', equipa,
+    entidade: 'Bem-Estar do Largo, Lda.', onde: 'ambos', cidade: 'Póvoa de Varzim', areas: ['Ansiedade', 'Perturbações alimentares'],
+  });
+  const bdClinica = abrirBaseDeDados(app);
+  const clinica = bdClinica.cliente('Clínica de Psicologia e Bem-Estar do Largo da Póvoa de Varzim');
+  bdClinica.fechar();
+  await publicar(admin, clinica.id);
+  const sessaoClinica = await entrarComoCliente(admin, clinica.id);
+  const ids = clinica.dados.equipa.map((membro) => membro.id);
+  const ds = String(diaDaSemana(diaLisboa(2)));
+  const horario = (de, ate, onde) => ({ duracao: 45, intervalo: 15, horario: { [ds]: [{ de, ate, onde }] } });
+  await obter('/api/meu', {
+    method: 'PATCH',
+    ...json({ formaDeMarcar: 'horas', agenda: { semanas: 2, profissionais: { [ids[0]]: horario('09:00', '13:00', 'consultorio'), [ids[1]]: horario('14:00', '17:00', 'online'), [ids[2]]: horario('18:00', '20:00', 'consultorio') } } }, sessaoClinica),
+  });
+
+  // Um pedido enviado para aprovar, aberto no telemóvel do cliente
+  await fazerPedido({ ...comuns, nome: 'Joana Aprovação Ferreira da Silva', titulo: 'Psicóloga clínica', onde: 'online', cidade: '', areas: ['Ansiedade'] });
+  const bdAprovacao = abrirBaseDeDados(app);
+  const paraAprovar = bdAprovacao.cliente('Joana Aprovação Ferreira da Silva');
+  bdAprovacao.fechar();
+  const { link } = await (await obter(`/api/clientes/${paraAprovar.id}/aprovacao`, { method: 'POST', headers: { cookie: admin } })).json();
+  const sessaoAprovacao = (await entrarPeloLink(link)).sessao;
+
+  return { admin, cliente, maria, slugTexto: texto.texto.slug, codigo, clinica, sessaoClinica, sessaoAprovacao };
 }
 
 executar(async () => {
@@ -199,7 +248,7 @@ executar(async () => {
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'consultorio-navegador-'));
   let navegador;
   try {
-    const { admin, cliente, maria, slugTexto, codigo } = await prepararDados(app);
+    const { admin, cliente, maria, slugTexto, codigo, clinica, sessaoClinica, sessaoAprovacao } = await prepararDados(app);
     const PAGINAS = [
       '/', `/?convite=${codigo}`, '/privacidade', '/termos', '/acordo-dados', '/comecar', `/comecar?convite=${codigo}`, '/comecar/obrigado', '/quanto-cobrar', '/exemplo', '/exemplo/privacidade',
       '/exemplos/ines', '/exemplos/rita', '/exemplos/nutricao', '/exemplos/teresa', '/exemplos/nutricao/privacidade', '/exemplos/nutricao/textos/pequeno-almoco-ideias-para-a-semana.html',
@@ -240,35 +289,42 @@ executar(async () => {
     if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 
     // Abre cada página nas 8 larguras. modo: um nome para juntar ao das páginas e das capturas (por exemplo, pré-lançamento).
+    // Cada página é o caminho ou { pagina, nome, depois, larguras }: depois corre no browser antes de medir (abrir uma caixa,
+    // escolher uma pessoa, entrar com a palavra-passe), e larguras troca as 10 por outras
     const verificarPaginas = async (paginas, modo = '') => {
-      for (const pagina of paginas) {
+      for (const entrada of paginas) {
+        const { pagina, nome: nomeDaPagina = pagina, depois = '', larguras = LARGURAS } = typeof entrada === 'string' ? { pagina: entrada } : entrada;
         let cabe = true;
         const cortados = new Map();
-        for (const largura of LARGURAS) {
+        for (const largura of larguras) {
           await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
           await pedir('Page.navigate', { url: BASE + pagina });
           for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
           await avaliar('document.fonts.ready.then(() => true)');
           await esperar(300);
+          if (depois) {
+            await avaliar(depois);
+            await esperar(300);
+          }
           const resultado = await avaliar(DETETAR);
           const culpados = resultado?.culpados ?? [];
           if (culpados.length) {
             cabe = false;
-            verificar(`${pagina}${modo} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
+            verificar(`${nomeDaPagina}${modo} a ${largura} px`, false, `a página tem ${resultado.total} px: ${culpados.join('; ')}`);
           }
           for (const cortado of (await avaliar(CORTADOS)) ?? []) cortados.set(cortado, new Set([...(cortados.get(cortado) ?? []), largura]));
           if (CAPTURAS && [375, 768, 1280].includes(largura)) {
             // Nota: as imagens com loading="lazy" longe do topo saem em branco nestas capturas, mesmo carregadas no browser
             const altura = await avaliar('document.documentElement.scrollHeight');
             const { data } = await pedir('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: largura, height: altura, scale: 1 } });
-            const nome = `${modo ? 'pre-lancamento' : ''}${pagina.replace(/[^a-z0-9]+/gi, '_')}`.slice(0, 60);
+            const nome = `${modo ? modo.replace(/[^a-z0-9]+/gi, '_') : ''}${nomeDaPagina.replace(/[^a-z0-9]+/gi, '_')}`.slice(0, 80);
             fs.writeFileSync(path.join(CAPTURAS, `${nome}-${largura}.png`), Buffer.from(data, 'base64'));
           }
         }
         if (cortados.size) {
-          verificar(`${pagina}${modo}: o que fica cortado ou sem estilo`, false, [...cortados].map(([cortado, larguras]) => `${cortado} a ${[...larguras].join(', ')} px`).join('; '));
+          verificar(`${nomeDaPagina}${modo}: o que fica cortado ou sem estilo`, false, [...cortados].map(([cortado, larguras]) => `${cortado} a ${[...larguras].join(', ')} px`).join('; '));
         }
-        if (cabe && !cortados.size) verificar(`${pagina}${modo}: cabe no ecrã e nada fica cortado nas ${LARGURAS.length} larguras`, true);
+        if (cabe && !cortados.size) verificar(`${nomeDaPagina}${modo}: cabe no ecrã e nada fica cortado nas ${larguras.length} larguras`, true);
       }
     };
     await verificarPaginas(PAGINAS);
@@ -333,10 +389,47 @@ executar(async () => {
       await avaliar(`location.search === '?q=albertina' && window.semRecarregar === true && [...document.querySelectorAll('.cartao-cliente__nome')].map((nome) => nome.textContent).join() === 'Maria Albertina Conceição Vasconcelos'`),
     );
 
+    // ---------- Os ecrãs novos: a clínica com a agenda, a aprovação, a entrada sem sessão e os dois passos do painel ----------
+    const comCookie = async (cookie) => {
+      const [nome, valor] = cookie.split('=');
+      await pedir('Network.setCookie', { name: nome, value: valor, domain: '127.0.0.1', path: '/' });
+    };
+    const ABRIR_HORA = `document.querySelector('[data-quando]:not([hidden]) a').click(), true`;
+    const ULTIMA_PESSOA = `[...document.querySelectorAll('[data-quem-escolha]')].at(-1).click(), true`;
+    await comCookie(sessaoClinica);
+    await verificarPaginas(
+      [
+        '/meu/',
+        { pagina: `/${clinica.slug}/`, nome: `/${clinica.slug}/ com «Com quem?» numa pessoa`, depois: ULTIMA_PESSOA },
+        { pagina: `/${clinica.slug}/`, nome: `/${clinica.slug}/ com o pedido de uma hora aberto`, depois: ABRIR_HORA },
+        { pagina: `/${maria.slug}/`, nome: `/${maria.slug}/ com o pedido de marcação aberto`, depois: `document.querySelector('a[data-contacto="whatsapp"]').click(), true` },
+      ],
+      ' (clínica com agenda)',
+    );
+    await comCookie(sessaoAprovacao);
+    await verificarPaginas(['/meu/', '/meu/aprovar'], ' (por aprovar)');
+    await pedir('Network.deleteCookies', { name: 'ca_cliente', domain: '127.0.0.1' });
+    await verificarPaginas(['/meu/', '/meu/entrar/confirmar?t=um-link-que-ja-nao-serve'], ' (sem sessão)');
+    // Os dois passos do painel: ligados com a app autenticadora; Definições com tudo, e o segundo passo depois da palavra-passe
+    const { segredo } = await (await obter('/api/painel/dois-passos', { method: 'POST', ...json({ acao: 'app-comecar' }, admin) })).json();
+    await obter('/api/painel/dois-passos', { method: 'POST', ...json({ acao: 'app-confirmar', codigo: codigoDaApp(segredo) }, admin) });
+    await verificarPaginas(['/painel/definicoes'], ' (com dois passos)');
+    await pedir('Network.deleteCookies', { name: admin.split('=')[0], domain: '127.0.0.1' });
+    // O limite de 10 entradas por 15 minutos: o segundo passo mede-se em 4 larguras
+    const ENTRAR = `(async () => {
+      const campo = document.getElementById('palavra-passe');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(campo, ${JSON.stringify(PALAVRA_PASSE)});
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      campo.form.requestSubmit();
+      for (let i = 0; i < 30 && !document.querySelector('.segundo-passo'); i++) await new Promise((r) => setTimeout(r, 100));
+      return true;
+    })()`;
+    await verificarPaginas([{ pagina: '/painel/entrar', nome: '/painel/entrar, no segundo passo', depois: ENTRAR, larguras: [320, 360, 390, 1280] }], ' (com dois passos)');
+
     // Antes de abrir: a página principal com a lista de lançamento, a calculadora a levar a ela e o Início do painel
     // com a lista. A app nova tem outro segredo das sessões: entra-se outra vez no painel.
     await app.parar();
-    app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim' } });
+    app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim', CONSULTORIO_SEM_DOIS_PASSOS: 'sim' } });
     const [nomeDaSessao, valorDaSessao] = (await entrarNoPainel()).split('=');
     await pedir('Network.setCookie', { name: nomeDaSessao, value: valorDaSessao, domain: '127.0.0.1', path: '/' });
     await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado', '/comecar', '/painel/'], ' (pré-lançamento)');

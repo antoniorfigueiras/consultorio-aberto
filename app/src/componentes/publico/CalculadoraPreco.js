@@ -482,7 +482,7 @@ function Chamada({ preLancamento, oferta, origem, colega, profissoes, profissao 
         </>
       ) : (
         <>
-          <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Só pagas se o aprovares.</p>
+          <p className="campo__ajuda">Responde a umas perguntas e vê o teu site a ganhar forma. Vês o site pronto antes de pagar.</p>
           <div className="acoes">
             <a className="botao botao--luz" href="/comecar">
               Vê o teu site em 3 minutos

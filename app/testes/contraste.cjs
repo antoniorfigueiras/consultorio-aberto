@@ -2,7 +2,8 @@
 // antigo): em cada família e com os tons difíceis, no telemóvel e no computador, cada texto tem de se ler contra o fundo
 // que fica mesmo por trás dele (4,5:1, ou 3:1 no texto grande, como pedem as regras de acessibilidade), e os símbolos e
 // ícones das ligações e dos botões também (3:1). Mede-se a pré-visualização do /comecar, com as propostas de cada gosto,
-// e sites publicados com tudo ligado: o aviso, os horários livres, um texto, a equipa de uma clínica e um site sem vagas.
+// e sites publicados com tudo ligado: o aviso, os horários livres, um texto, a equipa de uma clínica (com as horas livres
+// de cada pessoa e «Com quem?») e um site sem vagas.
 // Um logótipo branco fica numa placa (os cabeçalhos são claros). E o pedido de marcação em 3 toques funciona num browser:
 // abre, escolhe-se e o WhatsApp abre com a mensagem certa. Precisa do Edge ou do Chrome (ou NAVEGADOR=<caminho>) e da
 // compilação do npm test.
@@ -177,6 +178,14 @@ executar(async () => {
       ),
     });
     const { texto } = await (await obter('/api/meu/textos', { method: 'POST', ...json({ titulo: 'Ansiedade nos exames', corpo: 'Um parágrafo.\n\n## Sinais\n\n- Um\n- Dois' }, sessao) })).json();
+    // As horas livres da clínica, de cada pessoa: o site mostra «Com quem?» (a escolhida no acento) por cima das horas
+    const ids = base.cliente('Clínica Contrastes').dados.equipa.map((membro) => membro.id);
+    const ds = String(new Date(`${diaLisboa(2)}T12:00:00Z`).getUTCDay());
+    const horario = (de, ate) => ({ duracao: 45, intervalo: 15, horario: { [ds]: [{ de, ate, onde: 'consultorio' }] } });
+    await obter('/api/meu', {
+      method: 'PATCH',
+      ...json({ formaDeMarcar: 'horas', agenda: { semanas: 1, profissionais: { [ids[0]]: horario('09:00', '11:00'), [ids[1]]: horario('14:00', '16:00') } } }, await entrarComoCliente(admin, clinica.id)),
+    });
 
     navegador = await abrirNavegador({ porta: 9336 });
     const medir = async (contexto) => {

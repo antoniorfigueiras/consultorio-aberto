@@ -289,11 +289,12 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     : presencial
       ? `Presenciais ${emCidade}.`
       : 'Online, por videochamada.';
+  // «Consultas» ou «Sessões», como cada profissão diz (lib/pedido/profissao.js)
   const fraseConsultas = presencial && online
-    ? `Consultas presenciais ${emCidade} e online.`
+    ? `${daSua.sessoes} presenciais ${emCidade} e online.`
     : presencial
-      ? `Consultas presenciais ${emCidade}.`
-      : 'Consultas online, por videochamada.';
+      ? `${daSua.sessoes} presenciais ${emCidade}.`
+      : `${daSua.sessoes} online, por videochamada.`;
   const trabalho = clinica ? 'Trabalhamos' : 'Trabalho';
   const apresentacao = areas.length ? `${trabalho} sobretudo com ${juntar(areas.slice(0, 3).map(minusculas))}. ${fraseConsultas}` : fraseConsultas;
 

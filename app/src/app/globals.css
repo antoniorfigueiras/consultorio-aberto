@@ -2948,6 +2948,57 @@ h2 + .seguranca__titulo {
   color: var(--grafite);
 }
 
+/* Nos telemóveis estreitos (test:larguras): a duração e o intervalo um por baixo do outro; nas horas, sem o ícone do
+   relógio (tocar no campo abre o relógio do próprio telemóvel) e, nos mais estreitos, o «×» na linha de baixo */
+@media (max-width: 359px) {
+  .agenda-duas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agenda-dia {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 399px) {
+  .agenda-periodo {
+    gap: 6px;
+  }
+
+  .agenda-periodo input {
+    padding: 8px;
+  }
+
+  .agenda-periodo input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 339px) {
+  .agenda-periodo {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 6px 4px;
+  }
+
+  .agenda-periodo input {
+    padding: 8px 6px;
+  }
+
+  /* O sítio na linha de baixo, com a largura toda menos o lugar do «×», que fica ao fim dela */
+  .agenda-periodo select {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    width: calc(100% - 46px);
+  }
+
+  .agenda-periodo .agenda-tirar {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
 .agenda-tirar {
   display: grid;
   place-items: center;

@@ -921,7 +921,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     { passo: 'onde', rotulo: 'Onde', valor: [onde?.nome, respostas.onde !== 'online' && respostas.cidade].filter(Boolean).join(', ') },
     { passo: 'paraQuem', rotulo: 'Com quem trabalhas', valor: respostas.paraQuem.join(', ') },
     { passo: 'areas', rotulo: 'Áreas', valor: respostas.areas.join(', ') },
-    { passo: 'consulta', rotulo: 'Consultas', valor: `${respostas.duracao} minutos · ${respostas.preco} €` },
+    { passo: 'consulta', rotulo: listas.sessoes, valor: `${respostas.duracao} minutos · ${respostas.preco}\u00a0€` },
     { passo: 'contactos', rotulo: 'Contactos', valor: [respostas.telefone, respostas.email].filter(Boolean).join(' · ') },
     {
       passo: 'vagas',
@@ -962,7 +962,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     <details className="dominio-opcional">
       <summary>
         {clinica ? 'Um endereço só da clínica?' : 'Um endereço só teu?'}{' '}
-        <span className="campo__opcional">{respostas.dominioPedido ? `(${respostas.dominioPedido})` : `(opcional, mais ${precoDominio} € por ano)`}</span>
+        <span className="campo__opcional">{respostas.dominioPedido ? `(${respostas.dominioPedido})` : `(opcional, mais ${precoDominio}\u00a0€ por ano)`}</span>
       </summary>
       <p className="passo__ajuda">
         Sem ele, o site fica em {enderecoDe(respostas.nome)}. Com ele, verificamos se está livre, registamo-lo em {clinica ? 'nome da clínica' : 'teu nome'} e
@@ -1422,9 +1422,9 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         {passo === 'onde' && (
           <>
             <h1 ref={titulo} tabIndex={-1}>
-              {clinica ? 'Onde são as consultas?' : 'Onde dás consultas?'}
+              {clinica ? `Onde são as ${listas.sessoes.toLowerCase()}?` : `Onde dás ${listas.sessoes.toLowerCase()}?`}
             </h1>
-            <Fichas rotulo="Onde dás consultas" opcoes={ONDE} escolhidas={[respostas.onde]} aoEscolher={(valor) => mudar('onde', valor)} />
+            <Fichas rotulo={`Onde dás ${listas.sessoes.toLowerCase()}`} opcoes={ONDE} escolhidas={[respostas.onde]} aoEscolher={(valor) => mudar('onde', valor)} />
             {respostas.onde && respostas.onde !== 'online' && (
               <div className="campos-extra">
                 <div className="acrescentar">
@@ -1495,7 +1495,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         {passo === 'consulta' && (
           <>
             <h1 ref={titulo} tabIndex={-1}>
-              {clinica ? 'Como são as consultas?' : 'Como são as tuas consultas?'}
+              {clinica ? `Como são as ${listas.sessoes.toLowerCase()}?` : `Como são as tuas ${listas.sessoes.toLowerCase()}?`}
             </h1>
             <p className="rotulo-grupo" id="r-duracao-rotulo">
               Duração

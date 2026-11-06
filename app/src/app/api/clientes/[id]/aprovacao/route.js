@@ -18,7 +18,7 @@ function mensagem(cliente, link, envios) {
       ? `Fizemos as alterações que pediste. O ${clinica ? 'vosso' : 'teu'} site está pronto para veres outra vez:`
       : `O ${clinica ? 'vosso' : 'teu'} site está pronto. Vê-o e diz-nos se o aprovas:`,
     link,
-    'O link abre a app O meu consultório, onde vês o site como os pacientes o vão ver. Se gostares, aprovas; se quiseres mudar alguma coisa, pedes lá. Só pagas depois de o aprovares.',
+    `O link abre a app O meu consultório, onde vês o site como os pacientes o vão ver. Se gostares, aprovas; se quiseres mudar alguma coisa, pedes lá. ${cliente.dados.piloto === 'sim' ? 'Depois de o aprovares, publicamos.' : 'Depois de o aprovares, pagas a entrada e publicamos.'}`,
     'Consultório Aberto',
   ];
   return {
@@ -51,5 +51,5 @@ export async function POST(_pedido, { params }) {
     const { assunto, texto, html } = mensagem(cliente, link, aprovacao.envios);
     after(() => enviarEmail({ para: email, assunto, texto, html }));
   }
-  return Response.json({ ok: true, link, porEmail, cliente: { id: atualizado.id, estado: atualizado.estado, dados: { nome: atualizado.dados.nome, aprovacao } } });
+  return Response.json({ ok: true, link, porEmail, cliente: { id: atualizado.id, estado: atualizado.estado, dados: { nome: atualizado.dados.nome, aprovacao, piloto: atualizado.dados.piloto ?? '' } } });
 }

@@ -14,6 +14,8 @@ export const ler = (relativo) => readFileSync(path.join(MODELOS, relativo), 'utf
 // Campos deixados em branco ficam com o texto predefinido
 export function comPredefinicoes(dadosCliente) {
   const dados = { ...PREDEFINICOES };
+  // Na fisioterapia e na terapia da fala são sessões: o texto da primeira diz «sessão», como o título da secção
+  if (daProfissao(dadosCliente.profissao).sessao === 'sessão') dados.primeiraConsulta = dados.primeiraConsulta.replace('Na primeira consulta', 'Na primeira sessão');
   for (const [chave, valor] of Object.entries(dadosCliente)) {
     if (valor !== '' && valor != null) dados[chave] = valor;
   }

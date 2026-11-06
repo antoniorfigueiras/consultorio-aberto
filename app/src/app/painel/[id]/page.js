@@ -87,7 +87,7 @@ export default async function PaginaCliente({ params }) {
         {cliente.estado === 'por_rever' && (
           <AprovacaoCliente
             key={`aprovacao-${cliente.atualizadoEm}`}
-            cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null } }}
+            cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null, piloto: cliente.dados.piloto ?? '' } }}
             versao={versaoDoSite(cliente)}
             entradaPaga={(() => {
               const dia = pagamentos.find((pagamento) => pagamento.tipo === 'entrada')?.dia;

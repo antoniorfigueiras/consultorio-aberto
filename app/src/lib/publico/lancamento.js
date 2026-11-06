@@ -325,7 +325,7 @@ export function lembreteSugerido(etapa, origem = '') {
         'Olá!',
         'Há uns dias avisámos-te de que o Consultório Aberto abriu. Se ainda não fizeste o teu site, vais a tempo.',
         frasePrecoDeLancamento(),
-        `Leva uns 3 minutos, vês o site a nascer enquanto respondes e só pagas se o aprovares: ${comecar}`,
+        `Leva uns 3 minutos e vês o site a nascer enquanto respondes. Antes de pagar, vês o site pronto: ${comecar}`,
         ...fecho,
       ].join('\n\n'),
     };
