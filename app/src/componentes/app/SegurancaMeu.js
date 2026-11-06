@@ -63,10 +63,10 @@ export default function SegurancaMeu({ aparelhos, atual, passkeys = [], clinica 
   }
 
   return (
-    <section className="grupo" aria-labelledby="t-seguranca">
+    <section className="grupo seguranca" aria-labelledby="t-seguranca">
       <h2 id="t-seguranca">Segurança</h2>
 
-      <h3 className="seguranca__titulo">Entrar com Face ID ou impressão digital</h3>
+      <h3 className="seguranca__titulo">Entrar com a impressão digital ou o rosto</h3>
       <p className="campo__ajuda">
         Entras sem link nem código: o telemóvel pede a tua cara, o dedo ou o PIN. A cara e o dedo nunca saem do telemóvel; nós guardamos só uma chave que não
         serve para mais nada.

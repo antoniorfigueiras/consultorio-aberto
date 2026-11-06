@@ -5653,3 +5653,66 @@ h2 + .seguranca__titulo {
   line-height: 1;
   color: var(--grafite);
 }
+
+/* O início da app em quatro abas (componentes/app/MeuConsultorio.js): fixas no topo do ecrã, de lado a lado */
+.abas-meu {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 24px calc(-1 * var(--margem, 20px)) 18px;
+  padding: 0 var(--margem, 20px);
+  background: rgba(250, 247, 242, 0.97);
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas-meu button {
+  min-height: 50px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--grafite);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.abas-meu button[aria-selected='true'] {
+  border-bottom-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.abas-meu button:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: -3px;
+}
+
+/* As vagas por confirmar: um ponto alperce na aba */
+.abas-meu__ponto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--luz);
+  vertical-align: 2px;
+}
+
+.meu__mensagem {
+  margin: 0 0 16px;
+}
+
+@media (max-width: 339px) {
+  .abas-meu button {
+    font-size: 14px;
+  }
+}
+
+/* Na secção «Segurança» da app, os botões com espaço por cima, longe do texto */
+.seguranca > .botao {
+  margin-top: 14px;
+}

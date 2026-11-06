@@ -72,6 +72,17 @@ const dataPorExtenso = (iso) =>
  * pedido do domínio tratado por nós (componentes/app/DominioMeu.js). indicados: os colegas que indica quando está sem vagas
  * (componentes/app/ColegasIndicados.js).
  */
+// O início da app em quatro abas (fixas no topo, como as das apps), em vez de tudo seguido. Por cima delas fica só o que
+// pede uma ação: a aprovação, «Põe a app pronta» e o Google Maps na vez do cliente. A aba fica no endereço (#vagas,
+// #site, #divulgar, #mais), e um endereço com o id de uma parte (por exemplo, /meu/#t-seguranca, das notificações) abre
+// a aba onde ela está.
+const ABAS = [
+  { id: 'vagas', nome: 'Vagas' },
+  { id: 'site', nome: 'O site' },
+  { id: 'divulgar', nome: 'Divulgar' },
+  { id: 'mais', nome: 'Mais' },
+];
+
 export default function MeuConsultorio({
   inicial,
   vagasPorConfirmar,
@@ -101,6 +112,7 @@ export default function MeuConsultorio({
   const [ocupado, setOcupado] = useState(false);
   const [instalar, setInstalar] = useState(null);
   const [instalada, setInstalada] = useState(true);
+  const [aba, setAba] = useState('vagas');
   const t = TEXTOS[estado.clinica ? 'clinica' : 'individual'];
 
   useEffect(() => {
@@ -111,8 +123,46 @@ export default function MeuConsultorio({
       setInstalar(evento);
     };
     window.addEventListener('beforeinstallprompt', quandoPuder);
-    return () => window.removeEventListener('beforeinstallprompt', quandoPuder);
+    // A aba do endereço: a própria (#mais) ou a de uma parte (#t-seguranca), que fica à vista
+    const abrirDoEndereco = () => {
+      const alvo = decodeURIComponent(window.location.hash.slice(1));
+      if (!alvo) return;
+      if (ABAS.some((cada) => cada.id === alvo)) return setAba(alvo);
+      const elemento = document.getElementById(alvo);
+      const painel = elemento?.closest('[data-aba]');
+      if (!painel) return;
+      setAba(painel.dataset.aba);
+      requestAnimationFrame(() => elemento.scrollIntoView({ block: 'start' }));
+    };
+    abrirDoEndereco();
+    window.addEventListener('hashchange', abrirDoEndereco);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', quandoPuder);
+      window.removeEventListener('hashchange', abrirDoEndereco);
+    };
   }, []);
+
+  function escolherAba(id) {
+    setAba(id);
+    setMensagem(null);
+    window.history.replaceState(window.history.state, '', `#${id}`);
+    // Com a página já descida, as abas voltam ao topo do ecrã, com o começo da aba nova à vista
+    const abas = document.getElementById('abas-meu');
+    if (abas && abas.getBoundingClientRect().top < 0) abas.scrollIntoView({ block: 'start' });
+  }
+
+  // As setas do teclado mudam de aba (como pedem as regras de acessibilidade das abas)
+  function setas(evento) {
+    const atual = ABAS.findIndex((cada) => cada.id === aba);
+    const passo = evento.key === 'ArrowRight' ? 1 : evento.key === 'ArrowLeft' ? -1 : 0;
+    if (!passo) return;
+    evento.preventDefault();
+    const seguinte = ABAS[(atual + passo + ABAS.length) % ABAS.length];
+    escolherAba(seguinte.id);
+    document.getElementById(`aba-${seguinte.id}`)?.focus();
+  }
+
+  const painel = (id) => ({ role: 'tabpanel', id: `painel-${id}`, 'aria-labelledby': `aba-${id}`, 'data-aba': id, hidden: aba !== id, className: 'painel-meu' });
 
   async function guardar(mudanca) {
     setOcupado(true);
@@ -190,139 +240,171 @@ export default function MeuConsultorio({
           seguranca && <ConviteFaceId temChaves={seguranca.passkeys?.length > 0} />
         )}
 
-        {estatisticas && <EstatisticasSite resumo={estatisticas} />}
-
-        {/* Na vez do cliente, os passos ficam no topo; depois, o estado do perfil fica mais abaixo */}
+        {/* Na vez do cliente, os passos ficam no topo; depois, o estado do perfil fica na aba «Divulgar» */}
         {google?.inicial.estado === 'cliente' && <GoogleMapsMeu {...google} />}
 
-        <section className="grupo" aria-labelledby="t-vagas">
-          <h2 id="t-vagas">{t.tituloVagas}</h2>
-          {porConfirmar && (
-            <div className="nota-app vagas-confirmar">
-              <p>Há algum tempo que não mudas as vagas. Continuam certas? Os pacientes e o diretório confiam nelas.</p>
-              <button type="button" className="botao botao--contorno botao--pequeno" disabled={ocupado} onClick={() => guardar({ vagas: estado.vagas })}>
-                Sim, continuam certas
-              </button>
-            </div>
-          )}
-          <div className="opcoes-vagas" role="group" aria-labelledby="t-vagas">
-            {t.vagas.map((opcao) => (
-              <button
-                key={opcao.valor}
-                type="button"
-                className={`opcao-vagas opcao-vagas--${opcao.valor}`}
-                aria-pressed={estado.vagas === opcao.valor}
-                disabled={ocupado}
-                onClick={() => estado.vagas !== opcao.valor && guardar({ vagas: opcao.valor })}
-              >
-                <span className="opcao-vagas__ponto" aria-hidden="true" />
-                <span className="opcao-vagas__texto">
-                  <strong>{opcao.nome}</strong>
-                  <span>{opcao.ajuda}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-          {estado.vagasAtualizadoEm && <p className="campo__ajuda">Mudado a {dataPorExtenso(estado.vagasAtualizadoEm)}.</p>}
-          {mensagem && (
-            <p className={`aviso aviso--${mensagem.tipo}`} role="status">
-              {mensagem.texto}
-            </p>
-          )}
-        </section>
-
-        <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} linkSite={linkSite ?? ''} />
-
-        <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
-
-        <section className="grupo" aria-labelledby="t-textos">
-          <h2 id="t-textos">Textos</h2>
-          <p className="campo__ajuda">
-            {totalTextos === 0
-              ? t.semTextos
-              : `Tens ${totalTextos === 1 ? '1 texto' : `${totalTextos} textos`} no site. Cada um ${t.comTextos}.`}
-          </p>
-          <div className="acoes">
-            <a className="botao botao--contorno botao--pequeno" href="/meu/textos">
-              {totalTextos === 0 ? 'Escrever o primeiro texto' : t.osTextos}
-            </a>
-          </div>
-        </section>
-
-        <section className="grupo" aria-labelledby="t-rede">
-          <h2 id="t-rede">Rede de colegas</h2>
-          <p className="campo__ajuda">{t.rede}</p>
-          <label className="interruptor">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={estado.rede === 'sim'}
-              disabled={ocupado}
-              onChange={(evento) => guardar({ rede: evento.target.checked ? 'sim' : 'nao' })}
-            />
-            <span className="interruptor__trilho" aria-hidden="true" />
-            <span>Fazer parte da rede</span>
-          </label>
-          {estado.rede === 'sim' && <ColegasIndicados inicial={indicados} comConvite={Boolean(convite)} clinica={estado.clinica} />}
-        </section>
-
-        <section className="grupo" aria-labelledby="t-diretorio">
-          <h2 id="t-diretorio">Diretório</h2>
-          <p className="campo__ajuda">{t.diretorio}</p>
-          <label className="interruptor">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={estado.diretorio !== 'nao'}
-              disabled={ocupado}
-              onChange={(evento) => guardar({ diretorio: evento.target.checked ? 'sim' : 'nao' })}
-            />
-            <span className="interruptor__trilho" aria-hidden="true" />
-            <span>Aparecer no diretório</span>
-          </label>
-        </section>
-
-        {google && google.inicial.estado !== 'cliente' && <GoogleMapsMeu {...google} />}
-
-        {dominio && <DominioMeu {...dominio} />}
-
-        {fraseNaPaginaPrincipal && <PaginaPrincipalMeu frase={fraseNaPaginaPrincipal} />}
-
-        {convite && <ConviteMeu {...convite} />}
-
-        {partilha && estado.vagas !== 'oculto' && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
-
-        <section className="grupo" aria-labelledby="t-imprimir">
-          <h2 id="t-imprimir">Imprimir</h2>
-          <p className="campo__ajuda">Já preenchidos com os teus dados. Abre, revê e imprime, ou guarda em PDF.</p>
-          <ul className="lista-imprimir">
-            {pecas.map(({ peca, titulo }) => (
-              <li key={peca}>
-                <a href={`/meu/imprimir/${peca}`} target="_blank" rel="noopener">
-                  {titulo}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <NotificacoesNoTelemovel chavePublica={chavePublica} app="meu" />
-
-        {seguranca && <SegurancaMeu {...seguranca} clinica={estado.clinica} />}
-
-        <div className="acoes">
-          <a className="botao botao--contorno" href={linkAjuda}>
-            Pedir ajuda
-          </a>
-          {instalar && (
-            <button type="button" className="botao botao--luz" onClick={instalarApp}>
-              Instalar no telemóvel
+        <div className="abas-meu" id="abas-meu" role="tablist" aria-label="As partes da app">
+          {ABAS.map((cada) => (
+            <button
+              key={cada.id}
+              type="button"
+              role="tab"
+              id={`aba-${cada.id}`}
+              aria-selected={aba === cada.id}
+              aria-controls={`painel-${cada.id}`}
+              tabIndex={aba === cada.id ? 0 : -1}
+              onClick={() => escolherAba(cada.id)}
+              onKeyDown={setas}
+            >
+              {cada.nome}
+              {/* As vagas por confirmar: um ponto na aba, para se ver de qualquer uma */}
+              {cada.id === 'vagas' && porConfirmar && <span className="abas-meu__ponto" role="img" aria-label="(por confirmar)" />}
             </button>
+          ))}
+        </div>
+
+        {/* O que se guardou (as vagas, a rede, o diretório), por baixo das abas: vê-se em qualquer uma */}
+        {mensagem && (
+          <p className={`aviso aviso--${mensagem.tipo} meu__mensagem`} role="status">
+            {mensagem.texto}
+          </p>
+        )}
+
+        <div {...painel('vagas')}>
+          <section className="grupo" aria-labelledby="t-vagas">
+            <h2 id="t-vagas">{t.tituloVagas}</h2>
+            {porConfirmar && (
+              <div className="nota-app vagas-confirmar">
+                <p>Há algum tempo que não mudas as vagas. Continuam certas? Os pacientes e o diretório confiam nelas.</p>
+                <button type="button" className="botao botao--contorno botao--pequeno" disabled={ocupado} onClick={() => guardar({ vagas: estado.vagas })}>
+                  Sim, continuam certas
+                </button>
+              </div>
+            )}
+            <div className="opcoes-vagas" role="group" aria-labelledby="t-vagas">
+              {t.vagas.map((opcao) => (
+                <button
+                  key={opcao.valor}
+                  type="button"
+                  className={`opcao-vagas opcao-vagas--${opcao.valor}`}
+                  aria-pressed={estado.vagas === opcao.valor}
+                  disabled={ocupado}
+                  onClick={() => estado.vagas !== opcao.valor && guardar({ vagas: opcao.valor })}
+                >
+                  <span className="opcao-vagas__ponto" aria-hidden="true" />
+                  <span className="opcao-vagas__texto">
+                    <strong>{opcao.nome}</strong>
+                    <span>{opcao.ajuda}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            {estado.vagasAtualizadoEm && <p className="campo__ajuda">Mudado a {dataPorExtenso(estado.vagasAtualizadoEm)}.</p>}
+          </section>
+
+          <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} linkSite={linkSite ?? ''} />
+
+          <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
+
+          <section className="grupo" aria-labelledby="t-rede">
+            <h2 id="t-rede">Rede de colegas</h2>
+            <p className="campo__ajuda">{t.rede}</p>
+            <label className="interruptor">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={estado.rede === 'sim'}
+                disabled={ocupado}
+                onChange={(evento) => guardar({ rede: evento.target.checked ? 'sim' : 'nao' })}
+              />
+              <span className="interruptor__trilho" aria-hidden="true" />
+              <span>Fazer parte da rede</span>
+            </label>
+            {estado.rede === 'sim' && <ColegasIndicados inicial={indicados} comConvite={Boolean(convite)} clinica={estado.clinica} />}
+          </section>
+
+        </div>
+
+        <div {...painel('site')}>
+          {estatisticas && <EstatisticasSite resumo={estatisticas} />}
+
+          <section className="grupo" aria-labelledby="t-textos">
+            <h2 id="t-textos">Textos</h2>
+            <p className="campo__ajuda">
+              {totalTextos === 0
+                ? t.semTextos
+                : `Tens ${totalTextos === 1 ? '1 texto' : `${totalTextos} textos`} no site. Cada um ${t.comTextos}.`}
+            </p>
+            <div className="acoes">
+              <a className="botao botao--contorno botao--pequeno" href="/meu/textos">
+                {totalTextos === 0 ? 'Escrever o primeiro texto' : t.osTextos}
+              </a>
+            </div>
+          </section>
+
+          {dominio && <DominioMeu {...dominio} />}
+        </div>
+
+        <div {...painel('divulgar')}>
+          <section className="grupo" aria-labelledby="t-diretorio">
+            <h2 id="t-diretorio">Diretório</h2>
+            <p className="campo__ajuda">{t.diretorio}</p>
+            <label className="interruptor">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={estado.diretorio !== 'nao'}
+                disabled={ocupado}
+                onChange={(evento) => guardar({ diretorio: evento.target.checked ? 'sim' : 'nao' })}
+              />
+              <span className="interruptor__trilho" aria-hidden="true" />
+              <span>Aparecer no diretório</span>
+            </label>
+          </section>
+
+          {google && google.inicial.estado !== 'cliente' && <GoogleMapsMeu {...google} />}
+
+
+          {fraseNaPaginaPrincipal && <PaginaPrincipalMeu frase={fraseNaPaginaPrincipal} />}
+
+          {convite && <ConviteMeu {...convite} />}
+
+          {partilha && estado.vagas !== 'oculto' && <ImagemParaPartilhar dados={partilha} vagas={estado.vagas} />}
+        </div>
+
+        <div {...painel('mais')}>
+          <section className="grupo" aria-labelledby="t-imprimir">
+            <h2 id="t-imprimir">Imprimir</h2>
+            <p className="campo__ajuda">Já preenchidos com os teus dados. Abre, revê e imprime, ou guarda em PDF.</p>
+            <ul className="lista-imprimir">
+              {pecas.map(({ peca, titulo }) => (
+                <li key={peca}>
+                  <a href={`/meu/imprimir/${peca}`} target="_blank" rel="noopener">
+                    {titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <NotificacoesNoTelemovel chavePublica={chavePublica} app="meu" />
+
+          {seguranca && <SegurancaMeu {...seguranca} clinica={estado.clinica} />}
+
+          <div className="acoes">
+            <a className="botao botao--contorno" href={linkAjuda}>
+              Pedir ajuda
+            </a>
+            {instalar && (
+              <button type="button" className="botao botao--luz" onClick={instalarApp}>
+                Instalar no telemóvel
+              </button>
+            )}
+          </div>
+          {!instalar && !instalada && (
+            <p className="campo__ajuda meu__dica">Para teres isto como app no iPhone: carrega em Partilhar e depois em Adicionar ao ecrã principal.</p>
           )}
         </div>
-        {!instalar && !instalada && (
-          <p className="campo__ajuda meu__dica">Para teres isto como app no iPhone: carrega em Partilhar e depois em Adicionar ao ecrã principal.</p>
-        )}
       </main>
     </div>
   );
