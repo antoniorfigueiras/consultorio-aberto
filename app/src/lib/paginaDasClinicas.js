@@ -22,7 +22,7 @@ export function paginaDasClinicas({ origem, de }) {
     chamadaTituloHtml: antesDeAbrir ? 'A clínica, <em>aberta</em> desde o primeiro dia.' : 'A vossa clínica, <em>aberta</em> esta semana.',
     chamadaTexto: antesDeAbrir
       ? 'Deixem o email e avisamos no dia em que abrirmos. Veem o site pronto antes de pagar.'
-      : 'Respondem a umas perguntas e, em até 3 dias úteis, recebem o site para aprovar. Só pagam se gostarem.',
+      : 'Respondem a umas perguntas e, em até 3 dias úteis, recebem o site para aprovar. Veem-no pronto antes de pagar.',
     listaHtml: antesDeAbrir
       ? `<section class="seccao" id="lista" aria-labelledby="t-lista">
     <div class="contentor lista">

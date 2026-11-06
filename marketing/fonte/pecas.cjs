@@ -1149,6 +1149,38 @@ const PUBLICACOES = [
     ],
   },
   {
+    pasta: '23-horas-livres-sozinhas',
+    slides: [
+      () => capa({ etiqueta: 'A agenda do teu site', titulo: 'As horas livres aparecem *sozinhas*.', sub: 'Dizes uma vez o teu horário. O\u00a0site\u00a0faz\u00a0o\u00a0resto.', tamanho: 124, foto: 'chavena-a-janela' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t,
+          titulo: 'O horário, *uma vez*.',
+          texto: 'Os dias, as horas e onde dás consulta. As horas livres das próximas semanas calculam-se sozinhas.',
+          visual: telemovel({ captura: 'app-agenda-horario', largura: 400, x: 96, y: 700, z: 2 }) + telemovel({ captura: 'site-horas', largura: 400, x: 584, y: 790 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, fundo: 'linho',
+          titulo: '«Ficou *marcado*?»',
+          texto: 'Quando alguém pede uma hora no site, a app pergunta. Um toque, e ela sai do site. A mensagem do paciente chega pelo WhatsApp, como sempre.',
+          visual: telemovelEmBaixo('app-agenda-pedida'),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Só se *quiseres*.',
+          visual: lista(['Pelo contacto: só o WhatsApp', 'Com horas livres no site', 'Na tua agenda online', 'Sem dados dos teus pacientes', 'Sem mensalidade'], { topo: 72 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Menos uma coisa para *gerir*.',
+          texto: 'Vem com o teu site. Abrimos em breve: entra na lista e sabe primeiro.',
+        }),
+    ],
+  },
+  {
     pasta: '22-opiniao-impopular',
     slides: [
       () => `<div class="peca peca--papel tweet-slide">${autocolante('Opinião impopular', { x: 88, y: 120, rodar: -4 })}${tweet('Um site com as vagas erradas é pior do que não ter site.')}<span class="deslizar deslizar--solto">${ICONE.seta}</span></div>`,
@@ -1419,6 +1451,14 @@ STORIES.push(
   {
     ficheiro: '46-termina-a-frase',
     html: story({ fundo: 'pinho', etiqueta: 'Termina a frase', titulo: 'Ter consultório é…', tamanho: 168, visual: `<p class="aspas" aria-hidden="true">“</p>` }),
+  },
+  {
+    ficheiro: '48-ficou-marcado',
+    html: story({
+      fundo: 'papel', etiqueta: 'Novidade', titulo: 'As horas livres aparecem *sozinhas*.', tamanho: 100,
+      texto: 'Quando alguém pede uma hora no teu site, a app pergunta: ficou marcado?',
+      visual: telemovelNaStory('app-agenda-pedida', { y: 860, altura: 700, largura: 480 }),
+    }),
   },
   {
     ficheiro: '47-a-tua-agenda',

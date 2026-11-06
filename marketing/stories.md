@@ -287,3 +287,8 @@ Duas stories seguidas.
 
 - **Imagem:** `47-a-tua-agenda.png`: "Como está a tua agenda esta semana?" Três agendas, com os ícones da marca: cheia, equilibrada e com vagas.
 - **Autocolante:** sondagem, com as três. A quem responder "Com vagas", a story 19 (passa à frente) ou a 21 (o resumo de segunda) no dia seguinte.
+
+## 48. Ficou marcado? (semana 3)
+
+- **Imagem:** `48-ficou-marcado.png`: "As horas livres aparecem sozinhas." Com a hora pedida na app, a perguntar "Ficou marcado?".
+- **Autocolante:** a ligação para o post 23, no dia a seguir a ele. Sem autocolante, a story fica cheia como está.

@@ -1171,6 +1171,66 @@ main.seccao {
   background: #DCF8C6;
 }
 
+/* As horas livres (a agenda): três horas, uma pedida, e a notificação «Ficou marcado?» */
+.ui-horas {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.ui-horas__dia {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ui-horas__lista {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.ui-horas__lista span {
+  flex: 1;
+  padding: 8px 0;
+  border: 1.5px solid var(--tinta);
+  border-radius: 12px;
+  background: var(--branco);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ui-horas__lista .ui-horas__pedida {
+  border-color: var(--luz);
+  background: #FDF0E2;
+}
+
+.ui-horas__aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--branco);
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 6px 18px -10px rgba(20, 53, 45, 0.35);
+}
+
+.ui-horas__aviso i {
+  flex: none;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--areia);
+  font-style: normal;
+  font-weight: 600;
+}
+
 /* Os papéis */
 /* A folha de trás fica mais acima, para o título se ler por cima da da frente */
 .ui-papeis {

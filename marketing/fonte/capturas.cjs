@@ -344,6 +344,28 @@ async function capturarProduto(pasta) {
     await navegador.abrir(`${a.BASE}/psicologos/braga`, TELEMOVEL);
     guardar('diretorio', await navegador.capturar());
 
+    // A agenda (app/src/lib/agenda.js): o horário da semana na app, uma hora pedida no site («Ficou marcado?») e as
+    // horas no site. Com as vagas abertas outra vez; o aviso de férias vem depois (fecharia os dias dele).
+    const horarioDaSemana = { 2: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 4: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 5: [{ de: '09:00', ate: '13:00', onde: 'online' }] };
+    await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', formaDeMarcar: 'horas', agenda: { semanas: 2, profissionais: { eu: { duracao: 50, intervalo: 10, horario: horarioDaSemana } } } }, cliente) });
+    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
+    const agenda = await posicaoDe(navegador, 'section[aria-labelledby="t-agenda"]');
+    guardar('app-agenda', await navegador.capturar({ y: Math.round(agenda.y - 28), largura: 390, altura: 844 }));
+    const diasDaAgenda = await posicaoDe(navegador, '.agenda-dias');
+    guardar('app-agenda-horario', await navegador.capturar({ y: Math.round(diasDaAgenda.y - 230), largura: 390, altura: 844 }));
+    const legenda = await posicaoDe(navegador, '.agenda-legenda');
+    guardar('app-agenda-horas', await navegador.capturar({ y: Math.round(legenda.y - 130), largura: 390, altura: 844 }));
+    // Um paciente toca na primeira hora livre do site: fica pedida, e a app pergunta «Ficou marcado?»
+    const [, primeiraHora] = (await a.texto(`/${slug}/`)).match(/data-quando="([^"]+)" data-quem="eu"/) ?? [];
+    await a.obter('/api/estatisticas', { method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: slug, tipo: 'horario', quando: primeiraHora, quem: 'eu' }) });
+    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
+    const pedida = await posicaoDe(navegador, '.agenda-pedida');
+    guardar('app-agenda-pedida', await navegador.capturar({ y: Math.round(pedida.y - 140), largura: 390, altura: 844 }));
+    await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
+    await navegador.avaliar(`(() => { window.scrollTo(0, document.getElementById('horarios').getBoundingClientRect().top + scrollY - 60); return true; })()`);
+    await esperar(300);
+    guardar('site-horas', await navegador.capturar());
+
     // As vagas outra vez abertas, e um aviso de férias no topo do site
     const aviso = 'Estou de férias até dia 3. Respondo às mensagens a partir de dia 4, por ordem de chegada.';
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', aviso: { texto: aviso, ate: a.diaLisboa(5) } }, cliente) });

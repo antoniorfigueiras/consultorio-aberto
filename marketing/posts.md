@@ -499,3 +499,23 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 > Opinião impopular: um site com as vagas erradas é pior do que não ter site. Concordas? 👇
 >
 > #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+
+## 23. Útil: "As horas livres aparecem sozinhas"
+
+**Imagens:** [posts/23-horas-livres-sozinhas/](posts/23-horas-livres-sozinhas/), 5 slides. Na semana 3. As capturas são da app e do site a sério (a agenda, `app/src/lib/agenda.js`).
+
+1. **Capa:** As horas livres aparecem *sozinhas*. Dizes uma vez o teu horário. O site faz o resto.
+2. O horário, *uma vez*. Os dias, as horas e onde dás consulta. As horas livres das próximas semanas calculam-se sozinhas. (O horário na app e as horas no site.)
+3. «Ficou *marcado*?» Quando alguém pede uma hora no site, a app pergunta. Um toque, e ela sai do site. A mensagem do paciente chega pelo WhatsApp, como sempre. (A hora pedida, na app.)
+4. Só se *quiseres*. Pelo contacto: só o WhatsApp. Com horas livres no site. Na tua agenda online. Sem dados dos teus pacientes. Sem mensalidade.
+5. Menos uma coisa para *gerir*. Vem com o teu site. Abrimos em breve: entra na lista e sabe primeiro.
+
+**Legenda:**
+
+> Marcar consultas não devia ser trabalho extra. No teu site, dizes uma vez o horário e as horas livres das próximas semanas aparecem sozinhas. O paciente escolhe uma, o WhatsApp abre com o pedido escrito, e a app pergunta-te se ficou marcado: um toque, e a hora sai do site.
+>
+> Se preferires, fica só o botão do WhatsApp. Em nenhum caso guardamos dados dos teus pacientes, e não há mensalidade.
+>
+> Abrimos em breve. Entra na lista: ligação na bio.
+>
+> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
