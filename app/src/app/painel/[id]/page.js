@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/entrar/BotaoSair';
 import Cabecalho from '@/componentes/comuns/Cabecalho';
+import AbasDoPedido from '@/componentes/painel/AbasDoPedido';
 import AprovacaoCliente from '@/componentes/painel/AprovacaoCliente';
 import AspetoDoSite from '@/componentes/editar/AspetoDoSite';
 import CancelarCliente from '@/componentes/painel/CancelarCliente';
@@ -80,105 +81,126 @@ export default async function PaginaCliente({ params }) {
           ← Clientes
         </Link>
         <h1 className="titulo-pagina">{cliente.dados.nome}</h1>
-        {cliente.estado === 'publicado' && (
-          <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
-        )}
-        {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/pagamentos/aprovacao.js) */}
-        {cliente.estado === 'por_rever' && (
-          <AprovacaoCliente
-            key={`aprovacao-${cliente.atualizadoEm}`}
-            cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null, piloto: cliente.dados.piloto ?? '' } }}
-            versao={versaoDoSite(cliente)}
-            entradaPaga={(() => {
-              const dia = pagamentos.find((pagamento) => pagamento.tipo === 'entrada')?.dia;
-              return dia ? dia.split('-').reverse().join('/') : '';
-            })()}
-            seccoes={SECCOES_DAS_ALTERACOES}
-            whatsapp={numeroWhatsapp}
-            email={emailConfigurado() && Boolean(cliente.dados.email)}
-          />
-        )}
-        {dominioPorNos && !exemplo && (
-          <DominioCliente
-            clienteId={cliente.id}
-            pedido={dominioPorNos}
-            estadoNoRegisto={estadoNoRegisto}
-            titular={titular}
-            precoDominio={configPrincipal().precoDominio}
-            publicado={cliente.estado === 'publicado'}
-          />
-        )}
-        {!exemplo && (
-          <AspetoDoSite
-            key={cliente.id}
-            // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
-            inicial={clienteComIdentidade(cliente).dados.identidade}
-            anteriores={cliente.dados.identidadesAnteriores ?? []}
-            nome={cliente.dados.nome}
-            semente={cliente.slug}
-            api={`/api/clientes/${cliente.id}/aspeto`}
-            formulario="editor-cliente"
-            // Numa clínica, o "retrato" da abertura são as caras da equipa
-            imagens={{
-              retrato: cliente.dados.tipo === 'clinica' ? (cliente.dados.equipa ?? []).some((membro) => membro.fotografia) : Boolean(cliente.dados.fotografia),
-              sala: (cliente.dados.galeria ?? []).length > 0,
-            }}
-            clinica={cliente.dados.tipo === 'clinica'}
-            publicado={cliente.estado === 'publicado'}
-            // Para avisar quando o aspeto se confunde com outro site da cidade (com os nomes, aqui no painel)
-            cidade={cliente.dados.cidade ?? ''}
-            ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id, { comNomes: true })}
-          />
-        )}
-        <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} textos={textosParaOEditor(cliente.dados)} />
-        <section className="grupo painel-imprimir" aria-labelledby="t-imprimir">
-          <h2 id="t-imprimir">Para imprimir</h2>
-          <p className="campo__ajuda">O que o cliente vê na app, com os dados guardados. Os documentos são modelos: revê-os com um jurista antes de os venderes.</p>
-          <ul className="lista-imprimir">
-            {listaDePecas().map(({ peca, titulo }) => (
-              <li key={peca}>
-                <a href={`/meu/imprimir/${peca}?cliente=${cliente.id}`} target="_blank" rel="noopener">
-                  {titulo}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-        {!exemplo && (
-          <>
-            <NotasCliente clienteId={cliente.id} inicial={notasDoCliente(cliente.id)} />
-            {temConsultorio(cliente) && (
-              <GoogleMapsCliente
-                clienteId={cliente.id}
-                inicial={googleDoCliente(cliente.id)}
-                estados={ESTADOS_GOOGLE}
-                dados={dadosParaOGoogle(cliente, await origemDoPedido())}
-                emailGoogle={emailParaOGoogle()}
-                primeiroNome={primeiroNome}
-                clinica={cliente.dados.tipo === 'clinica'}
-                numeroWhatsapp={numeroWhatsapp}
+        {/* Em abas (componentes/painel/AbasDoPedido.js): cada parte diz a sua, em data-painel */}
+        <AbasDoPedido>
+          {cliente.estado === 'publicado' && (
+            <div data-painel="pedido">
+              <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
+            </div>
+          )}
+          {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/pagamentos/aprovacao.js) */}
+          {cliente.estado === 'por_rever' && (
+            <div data-painel="pedido">
+              <AprovacaoCliente
+                key={`aprovacao-${cliente.atualizadoEm}`}
+                cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null, piloto: cliente.dados.piloto ?? '' } }}
+                versao={versaoDoSite(cliente)}
+                entradaPaga={(() => {
+                  const dia = pagamentos.find((pagamento) => pagamento.tipo === 'entrada')?.dia;
+                  return dia ? dia.split('-').reverse().join('/') : '';
+                })()}
+                seccoes={SECCOES_DAS_ALTERACOES}
+                whatsapp={numeroWhatsapp}
+                email={emailConfigurado() && Boolean(cliente.dados.email)}
               />
-            )}
-            <FundadorCliente
-              clienteId={cliente.id}
-              inicial={fundador}
-              precosBase={{ preco, anuidade }}
-              publicado={cliente.estado === 'publicado'}
-              maximoFrase={MAXIMO_FRASE}
-            />
-            <ConvitesCliente origem={origem ? nomeDaOrigem(origem) : 'sem origem registada'} resumo={convites} />
-            <PagamentosCliente
-              clienteId={cliente.id}
-              primeiroNome={primeiroNome}
-              clinica={cliente.dados.tipo === 'clinica'}
-              numeroWhatsapp={numeroWhatsapp}
-              inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
-              valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto, dominio: configPrincipal().precoDominio }}
-              descontoTexto={convites.descontoCentimos > 0 ? `A anuidade sugerida já tem o desconto dos convites (${euros(convites.descontoCentimos)}).` : ''}
-            />
-            <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />
-          </>
-        )}
+            </div>
+          )}
+          {dominioPorNos && !exemplo && (
+            <div data-painel="mais">
+              <DominioCliente
+                clienteId={cliente.id}
+                pedido={dominioPorNos}
+                estadoNoRegisto={estadoNoRegisto}
+                titular={titular}
+                precoDominio={configPrincipal().precoDominio}
+                publicado={cliente.estado === 'publicado'}
+              />
+            </div>
+          )}
+          {!exemplo && (
+            <div data-painel="aspeto">
+              <AspetoDoSite
+                key={cliente.id}
+                // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
+                inicial={clienteComIdentidade(cliente).dados.identidade}
+                anteriores={cliente.dados.identidadesAnteriores ?? []}
+                nome={cliente.dados.nome}
+                semente={cliente.slug}
+                api={`/api/clientes/${cliente.id}/aspeto`}
+                formulario="editor-cliente"
+                // Numa clínica, o "retrato" da abertura são as caras da equipa
+                imagens={{
+                  retrato: cliente.dados.tipo === 'clinica' ? (cliente.dados.equipa ?? []).some((membro) => membro.fotografia) : Boolean(cliente.dados.fotografia),
+                  sala: (cliente.dados.galeria ?? []).length > 0,
+                }}
+                clinica={cliente.dados.tipo === 'clinica'}
+                publicado={cliente.estado === 'publicado'}
+                // Para avisar quando o aspeto se confunde com outro site da cidade (com os nomes, aqui no painel)
+                cidade={cliente.dados.cidade ?? ''}
+                ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id, { comNomes: true })}
+              />
+            </div>
+          )}
+          <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} textos={textosParaOEditor(cliente.dados)} />
+          <section className="grupo painel-imprimir" aria-labelledby="t-imprimir" data-painel="mais">
+            <h2 id="t-imprimir">Para imprimir</h2>
+            <p className="campo__ajuda">O que o cliente vê na app, com os dados guardados. Os documentos são modelos: revê-os com um jurista antes de os venderes.</p>
+            <ul className="lista-imprimir">
+              {listaDePecas().map(({ peca, titulo }) => (
+                <li key={peca}>
+                  <a href={`/meu/imprimir/${peca}?cliente=${cliente.id}`} target="_blank" rel="noopener">
+                    {titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {!exemplo && (
+            <>
+              <div data-painel="pedido">
+                <NotasCliente clienteId={cliente.id} inicial={notasDoCliente(cliente.id)} />
+              </div>
+              {temConsultorio(cliente) && (
+                <div data-painel="mais">
+                  <GoogleMapsCliente
+                    clienteId={cliente.id}
+                    inicial={googleDoCliente(cliente.id)}
+                    estados={ESTADOS_GOOGLE}
+                    dados={dadosParaOGoogle(cliente, await origemDoPedido())}
+                    emailGoogle={emailParaOGoogle()}
+                    primeiroNome={primeiroNome}
+                    clinica={cliente.dados.tipo === 'clinica'}
+                    numeroWhatsapp={numeroWhatsapp}
+                  />
+                </div>
+              )}
+              <div data-painel="mais">
+                <FundadorCliente
+                  clienteId={cliente.id}
+                  inicial={fundador}
+                  precosBase={{ preco, anuidade }}
+                  publicado={cliente.estado === 'publicado'}
+                  maximoFrase={MAXIMO_FRASE}
+                />
+                <ConvitesCliente origem={origem ? nomeDaOrigem(origem) : 'sem origem registada'} resumo={convites} />
+              </div>
+              <div data-painel="pedido">
+                <PagamentosCliente
+                  clienteId={cliente.id}
+                  primeiroNome={primeiroNome}
+                  clinica={cliente.dados.tipo === 'clinica'}
+                  numeroWhatsapp={numeroWhatsapp}
+                  inicial={{ pagamentos, estado: estadoDoPagamento(cliente, pagamentos) }}
+                  valores={{ entrada: precos.entrada, anuidade: convites.anuidadeComDesconto, dominio: configPrincipal().precoDominio }}
+                  descontoTexto={convites.descontoCentimos > 0 ? `A anuidade sugerida já tem o desconto dos convites (${euros(convites.descontoCentimos)}).` : ''}
+                />
+              </div>
+              <div data-painel="mais">
+                <CancelarCliente clienteId={cliente.id} nome={cliente.dados.nome} slug={cliente.slug} />
+              </div>
+            </>
+          )}
+        </AbasDoPedido>
       </main>
     </>
   );

@@ -69,7 +69,14 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
       setErros(resultado.erros ?? {});
       setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
       const primeiro = Object.keys(resultado.erros ?? {})[0];
-      if (primeiro) formulario.querySelector(`[name="${primeiro}"]`)?.focus();
+      // O campo pode estar num grupo fechado ou noutra aba (componentes/painel/AbasDoPedido.js): abre-se e muda-se para lá
+      const campo = primeiro ? formulario.querySelector(`[name="${primeiro}"]`) : null;
+      if (campo) {
+        campo.closest('details')?.setAttribute('open', '');
+        const parte = campo.closest('[data-painel]')?.dataset.painel;
+        if (parte) window.location.hash = parte;
+        setTimeout(() => campo.focus(), 60);
+      }
       return null;
     }
     setErros({});
@@ -177,7 +184,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
 
   return (
     <form id="editor-cliente" onSubmit={aoGuardar} noValidate>
-      <p className="linha-estado">
+      <p className="linha-estado" data-painel="dados">
         <span className={`estado estado--${etapaDoPedido(cliente)}`}>{NOMES_DAS_ETAPAS[etapaDoPedido(cliente)] ?? cliente.estado}</span>
         <span>Guardado a {dataCurta(cliente.atualizadoEm)}</span>
         {cliente.publicadoEm && <span>Publicado a {dataCurta(cliente.publicadoEm)}</span>}
@@ -189,8 +196,11 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
         )}
       </p>
 
-      <section className="grupo" aria-labelledby="grupo-site">
-        <h2 id="grupo-site">Site</h2>
+      {/* Cada grupo abre e fecha (os campos dos fechados vão na mesma no «Guardar»); só «Sobre ti» vem aberto */}
+      <details className="grupo grupo--dobravel" aria-labelledby="grupo-site" data-painel="dados">
+        <summary>
+          <h2 id="grupo-site">Site</h2>
+        </summary>
         <div className="grupo__campos">
           <div className="campo">
             <label htmlFor="campo-profissao">Profissão</label>
@@ -224,11 +234,13 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
             )}
           </div>
         </div>
-      </section>
+      </details>
 
       {GRUPOS_EDITOR.map((grupo) => (
-        <section className="grupo" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`}>
-          <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
+        <details className="grupo grupo--dobravel" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`} data-painel="dados" open={grupo.titulo === 'Sobre ti'}>
+          <summary>
+            <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
+          </summary>
           <div className="grupo__campos">
             {grupo.campos.map((nome) => (
               <Fragment key={`${nome}-${cliente.atualizadoEm}`}>
@@ -243,12 +255,12 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
             )}
             {grupo.perguntas && <EditarPerguntas key={`perguntas-${cliente.atualizadoEm}`} inicial={cliente.dados.perguntas ?? []} erro={erros.perguntas} />}
           </div>
-        </section>
+        </details>
       ))}
 
       {/* O retrato: só num consultório (numa clínica, as fotografias são as de cada pessoa da equipa e as do espaço) */}
       {cliente.dados.tipo !== 'clinica' && (
-        <section className="grupo" aria-labelledby="grupo-fotografia">
+        <section className="grupo" aria-labelledby="grupo-fotografia" data-painel="aspeto">
           <h2 id="grupo-fotografia">Fotografia</h2>
           <div className="grupo__campos">
             {cliente.dados.fotografia ? (
@@ -276,28 +288,32 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
       )}
 
       {cliente.dados.tipo === 'clinica' && (
-        <EditarEquipa
-          key={`equipa-${cliente.atualizadoEm}`}
-          inicial={cliente.dados.equipa ?? []}
-          api={`/api/clientes/${cliente.id}/imagens`}
-          apiDoFoco={`/api/clientes/${cliente.id}/foco`}
-          erro={erros.equipa}
-          profissionaisIncluidos={precos?.profissionaisIncluidos}
-          anuidadeExtra={precos?.anuidadeExtra}
-          profissao={cliente.dados.profissao}
-        />
+        <div data-painel="dados">
+          <EditarEquipa
+            key={`equipa-${cliente.atualizadoEm}`}
+            inicial={cliente.dados.equipa ?? []}
+            api={`/api/clientes/${cliente.id}/imagens`}
+            apiDoFoco={`/api/clientes/${cliente.id}/foco`}
+            erro={erros.equipa}
+            profissionaisIncluidos={precos?.profissionaisIncluidos}
+            anuidadeExtra={precos?.anuidadeExtra}
+            profissao={cliente.dados.profissao}
+          />
+        </div>
       )}
 
-      <ImagensDoSite
-        key={cliente.id}
-        api={`/api/clientes/${cliente.id}/imagens`}
-        apiDoFoco={`/api/clientes/${cliente.id}/foco`}
-        inicial={{ logotipo: cliente.dados.logotipo, galeria: cliente.dados.galeria }}
-        clinica={cliente.dados.tipo === 'clinica'}
-        aoMudar={setCliente}
-      />
+      <div data-painel="aspeto">
+        <ImagensDoSite
+          key={cliente.id}
+          api={`/api/clientes/${cliente.id}/imagens`}
+          apiDoFoco={`/api/clientes/${cliente.id}/foco`}
+          inicial={{ logotipo: cliente.dados.logotipo, galeria: cliente.dados.galeria }}
+          clinica={cliente.dados.tipo === 'clinica'}
+          aoMudar={setCliente}
+        />
+      </div>
 
-      <section className="grupo" aria-labelledby="grupo-acesso">
+      <section className="grupo" aria-labelledby="grupo-acesso" data-painel="pedido">
         <h2 id="grupo-acesso">Acesso do cliente</h2>
         <p className="campo__ajuda">
           Na app O meu consultório, o cliente muda no telemóvel as vagas, a rede, os textos, os contactos e a fotografia. Não muda o nome, o título, a

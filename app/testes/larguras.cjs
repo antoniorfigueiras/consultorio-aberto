@@ -254,7 +254,7 @@ executar(async () => {
       '/exemplos/ines', '/exemplos/rita', '/exemplos/nutricao', '/exemplos/teresa', '/exemplos/nutricao/privacidade', '/exemplos/nutricao/textos/pequeno-almoco-ideias-para-a-semana.html',
       '/exemplo/textos/ansiedade-quando-pedir-ajuda.html', `/${maria.slug}/`, `/${maria.slug}/textos/${slugTexto}.html`, `/rede/${maria.slug}`, '/psicologos',
       '/psicologos/vila-nova-de-gaia', '/meu/', '/meu/#site', '/meu/#divulgar', '/meu/#mais', '/meu/site', ...['aspeto', 'fotografias', 'contactos', 'onde', 'consultas', 'textos', 'perguntas'].map((parte) => `/meu/site/${parte}`), '/meu/textos', '/meu/textos/novo', '/meu/imprimir/consentimento', '/meu/imprimir/registo-tratamentos', '/painel/',
-      '/painel/clientes', '/painel/metas', '/painel/definicoes', `/painel/${maria.id}`, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',
+      '/painel/clientes', '/painel/metas', '/painel/definicoes', `/painel/${maria.id}`, `/painel/${maria.id}#aspeto`, `/painel/${maria.id}#mais`, { pagina: `/painel/${maria.id}#dados`, nome: `/painel/${maria.id}#dados, com os grupos abertos`, depois: `document.querySelectorAll('details.grupo--dobravel').forEach((grupo) => { grupo.open = true; }), true` }, '/painel/origens', '/painel/lancamento', '/lancamento/obrigado', '/consentimento-informado', '/guias',
       '/guias/quanto-cobrar-por-consulta-de-psicologia',
     ];
 

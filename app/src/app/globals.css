@@ -5716,3 +5716,78 @@ h2 + .seguranca__titulo {
 .seguranca > .botao {
   margin-top: 14px;
 }
+
+/* A página de um pedido no painel em abas (componentes/painel/AbasDoPedido.js): cada parte tem data-painel com a sua
+   aba, e só as da aba escolhida se veem. O que não tem data-painel (o estado do pedido, o «Guardar» e o «Publicar») fica
+   em todas */
+.pedido-abas[data-aba='pedido'] [data-painel]:not([data-painel='pedido']),
+.pedido-abas[data-aba='dados'] [data-painel]:not([data-painel='dados']),
+.pedido-abas[data-aba='aspeto'] [data-painel]:not([data-painel='aspeto']),
+.pedido-abas[data-aba='mais'] [data-painel]:not([data-painel='mais']) {
+  display: none;
+}
+
+/* Os grupos que abrem e fecham (nos «Dados» do painel, componentes/painel/EditorCliente.js): o título é o botão, com a
+   seta à direita */
+.grupo--dobravel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.grupo--dobravel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.grupo--dobravel > summary h2 {
+  margin: 0;
+}
+
+.grupo--dobravel > summary::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-right: 2.5px solid var(--tinta);
+  border-bottom: 2.5px solid var(--tinta);
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.grupo--dobravel[open] > summary {
+  margin-bottom: 18px;
+}
+
+.grupo--dobravel[open] > summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}
+
+.grupo--dobravel > summary:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* A barra do «Guardar» no telemóvel: os botões mais pequenos, para caberem numa linha (no painel, com o
+   «Pré-visualizar» e o «Publicar») e não taparem meio ecrã */
+@media (max-width: 480px) {
+  .barra-acoes .acoes {
+    gap: 8px;
+  }
+
+  .barra-acoes .botao {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 379px) {
+  .barra-acoes .botao {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
