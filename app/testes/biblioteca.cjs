@@ -98,7 +98,7 @@ executar(async () => {
 
     // ---------- Na app ----------
     const sessao = await entrarComoCliente(admin, bia.id);
-    html = await texto('/meu/site', sessao);
+    html = await texto('/meu/site/textos', sessao);
     verificar('a app também tem o texto de cada área e "Outra versão"', html.includes('O texto de cada área') && html.includes('Outra versão'));
     r = await obter('/api/meu/site', { method: 'PUT', ...json({ textosDasAreas: JSON.stringify({ Ansiedade: 'Escrito na app.' }) }, sessao) });
     const corpo = await r.json();

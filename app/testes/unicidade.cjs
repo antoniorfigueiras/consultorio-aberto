@@ -82,7 +82,7 @@ executar(async () => {
     let html = await texto(`/painel/${bia.id}`, admin);
     verificar('o painel avisa que o aspeto é parecido com o de outro site da cidade, com o nome', r.status === 200 && html.includes('Parecido com Ana Primeira Braga, em Braga') && html.includes('Variar a cor'));
     const sessao = await entrarComoCliente(admin, bia.id);
-    html = await texto('/meu/site', sessao);
+    html = await texto('/meu/site/aspeto', sessao);
     verificar('a app também, sem o nome do outro', html.includes('Outro site em Braga já tem o desenho Atelier com uma cor muito parecida') && !html.includes('Ana Primeira Braga'));
     html = await texto(`/painel/${carla.id}`, admin);
     verificar('quem não se confunde com ninguém não vê o aviso', !html.includes('Parecido com'));

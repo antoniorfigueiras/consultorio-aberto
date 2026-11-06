@@ -46,7 +46,7 @@ executar(async () => {
 
     // ---------- Na app ----------
     const sessao = await entrarComoCliente(admin, ana.id);
-    html = await texto('/meu/site', sessao);
+    html = await texto('/meu/site/aspeto', sessao);
     verificar('a app mostra o aspeto, sem os campos do desenho antigo', html.includes('id="t-aspeto"') && html.includes('O aspeto do teu site') && !html.includes('Estilo do site'));
     r = await obter('/api/meu/aspeto', { method: 'POST', ...json({ identidade: identidade('atelier') }, sessao) });
     verificar('a pré-visualização na app', r.status === 200 && (await r.text()).includes('data-familia="atelier"'));

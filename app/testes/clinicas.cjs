@@ -51,8 +51,12 @@ executar(async () => {
     verificar('no painel da clínica: sem a secção do retrato, com a abertura "A equipa"', !html.includes('id="grupo-fotografia"') && html.includes('>A equipa</button>') && !html.includes('>O retrato</button>'));
     html = await texto(`/painel/${sozinha.id}`, admin);
     verificar('no do consultório: o retrato e a abertura "O retrato"', html.includes('id="grupo-fotografia"') && html.includes('>O retrato</button>') && !html.includes('>A equipa</button>'));
+    html = await texto('/meu/site/fotografias', sessaoClinica);
+    verificar('na app da clínica: sem a secção do retrato', !html.includes('id="meu-fotografia"'));
+    html = await texto('/meu/site/aspeto', sessaoClinica);
+    verificar('e na abertura, «A equipa»', html.includes('>A equipa</button>'));
     html = await texto('/meu/site', sessaoClinica);
-    verificar('na app da clínica: sem a secção do retrato', !html.includes('id="meu-fotografia"') && html.includes('>A equipa</button>'));
+    verificar('na clínica, «O meu site» tem a parte da equipa, com os nomes', html.includes('href="/meu/site/equipa"') && html.includes('O site da clínica'));
 
     // ---------- A abertura "A equipa": as caras dos profissionais com fotografia, em cada família ----------
     for (const membro of clinica.dados.equipa) {

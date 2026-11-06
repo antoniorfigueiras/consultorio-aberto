@@ -9,7 +9,9 @@ import { MAXIMO_SERVICOS, idDeServico } from '@/lib/pedido/servicos';
  * preço, onde e o que inclui. Vai para o servidor num campo escondido ("servicos", em JSON), quando se guarda o
  * formulário (lib/pedido/servicos.js, normalizarServicos). inicial: os serviços do site (servicosDe).
  */
-export default function EditarServicos({ inicial = [], erro, clinica = false }) {
+// semTitulo: na app, a página da parte já tem o título (app/meu/site/[parte]); palavras: «sessão» em vez de «consulta», na
+// fisioterapia e na terapia da fala (lib/pedido/partesDoSite.js)
+export default function EditarServicos({ inicial = [], erro, clinica = false, semTitulo = false, palavras = (texto) => texto }) {
   // Os que vêm sem id (a consulta por omissão, lib/pedido/servicos.js) ficam com um pela posição: igual no servidor e no browser,
   // senão o HTML não bate certo. Só os juntados aqui recebem um ao acaso.
   const [servicos, setServicos] = useState(() => inicial.map((servico, i) => ({ id: servico.id ?? `s${i}`, nome: '', duracao: '', preco: '', modo: '', nota: '', ...servico })));
@@ -29,14 +31,15 @@ export default function EditarServicos({ inicial = [], erro, clinica = false }) 
 
   return (
     <div className="servicos-editor">
-      <h3 className="grupo__subtitulo">Consultas e preços</h3>
+      {!semTitulo && <h3 className="grupo__subtitulo">{palavras('Consultas e preços')}</h3>}
       <p className="campo__ajuda">
-        A primeira é a consulta principal: a duração e o preço dela aparecem também no diretório. Podes juntar outros serviços, como a primeira consulta, uma
-        avaliação ou uma reunião com a família, até {MAXIMO_SERVICOS}.
+        {palavras(
+          `A primeira é a consulta principal: a duração e o preço dela aparecem também no diretório. Podes juntar outros serviços, como a primeira consulta, uma avaliação ou uma reunião com a família, até ${MAXIMO_SERVICOS}.`,
+        )}
       </p>
       <input type="hidden" name="servicos" value={JSON.stringify(servicos)} />
       {servicos.map((servico, i) => {
-        const nome = servico.nome || (i === 0 ? 'A consulta principal' : `Serviço ${i + 1}`);
+        const nome = servico.nome || (i === 0 ? palavras('A consulta principal') : `Serviço ${i + 1}`);
         return (
           <fieldset className="membro-editor" key={servico.id}>
             <legend>{i === 0 ? `${nome} (a principal)` : nome}</legend>

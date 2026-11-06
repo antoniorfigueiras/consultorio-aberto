@@ -1,9 +1,9 @@
-// O psicólogo muda o site na app (/meu/site): campos permitidos e protegidos, as consultas e os preços (lib/pedido/servicos.js),
+// O profissional muda o site na app (/meu/site, uma parte de cada vez: lib/pedido/partesDoSite.js): campos permitidos e protegidos, as consultas e os preços (lib/pedido/servicos.js),
 // o caminho até à consulta e as perguntas próprias (lib/pedido/perguntas.js), republicação, fotografia e o aviso que recebes
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, fotografia, json, obter, publicar,
+  abrirBaseDeDados, arrancarApp, entrarComoCliente, texto, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, fotografia, json, obter, publicar,
   servicoDeNotificacoes, subscreverAdmin, verificar,
 } = require('./ajudas.cjs');
 
@@ -33,9 +33,18 @@ executar(async () => {
     verificar('/meu/site sem sessão volta à entrada', r.status === 307 && r.headers.get('location')?.endsWith('/meu/'), `${r.status} ${r.headers.get('location')}`);
     r = await obter('/meu/site', { headers: { cookie: sessaoMarta } });
     const html = await r.text();
-    verificar('/meu/site mostra os campos do cliente, com as consultas e os preços', r.status === 200 && html.includes('name="servicos"') && html.includes('Consultas e preços') && html.includes('name="sobre"'));
-    verificar('/meu/site não mostra nome, título nem cédula', !/name="(nome|titulo|cedula)"/.test(html));
+    const PARTES = ['aspeto', 'fotografias', 'contactos', 'onde', 'consultas', 'textos', 'perguntas'];
+    verificar('/meu/site mostra as partes do site, cada uma com a sua página', r.status === 200 && PARTES.every((parte) => html.includes(`href="/meu/site/${parte}"`)) && html.includes('Consultas e preços') && !html.includes('href="/meu/site/equipa"'));
+    verificar('com o resumo do que o site mostra', html.includes('marta@example.com') && html.includes('Presenciais no Porto e online'));
     verificar('/meu/site liga ao manifesto da app', html.includes('href="/meu/manifest.webmanifest"'));
+    const partes = {};
+    for (const parte of PARTES) partes[parte] = await texto(`/meu/site/${parte}`, sessaoMarta);
+    verificar('cada parte só com os seus campos: os serviços nas consultas, o «sobre» nos textos', partes.consultas.includes('name="servicos"') && !partes.consultas.includes('name="sobre"') && partes.textos.includes('name="sobre"') && !partes.textos.includes('name="servicos"'));
+    verificar('as fotografias mudam logo, sem «Guardar»; as outras partes têm-no', !partes.fotografias.includes('>Guardar<') && partes.contactos.includes('>Guardar<'));
+    verificar('nenhuma parte mostra o nome, o título nem a cédula', PARTES.every((parte) => !/name="(nome|titulo|cedula)"/.test(partes[parte])));
+    verificar('a agenda online muda-se em «Como te marcam consulta», e não aqui', PARTES.every((parte) => !partes[parte].includes('name="marcacaoOnline"')));
+    verificar('uma parte que não existe volta ao índice', (await obter('/meu/site/inventada', { headers: { cookie: sessaoMarta } })).headers.get('location')?.endsWith('/meu/site'));
+    verificar('e a equipa só numa clínica', (await obter('/meu/site/equipa', { headers: { cookie: sessaoMarta } })).headers.get('location')?.endsWith('/meu/site'));
     r = await obter('/meu/', { headers: { cookie: sessaoMarta } });
     verificar('/meu/ tem o botão "Editar o meu site"', (await r.text()).includes('Editar o meu site'));
 
@@ -162,6 +171,12 @@ executar(async () => {
     verificar('cliente por rever vê a própria fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoRita } })).status === 200);
     verificar('sem sessão, a fotografia de quem está por rever não abre', (await obter(`/api/fotografias/${fotoRita}`)).status === 404);
     verificar('outro cliente não vê essa fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoMarta } })).status === 404);
+
+    // Guardar uma parte (só os contactos) não mexe nas outras
+    const antesDaParte = base.cliente('Marta Edita').dados;
+    r = await obter('/api/meu/site', comoMarta({ telefone: antesDaParte.telefone, whatsapp: antesDaParte.whatsapp ?? '', email: 'marta.nova@example.com', notaContacto: antesDaParte.notaContacto ?? '', pedidoGuiado: 'sim' }));
+    const depoisDaParte = base.cliente('Marta Edita').dados;
+    verificar('guardar só os contactos muda o email e deixa o resto como estava', r.status === 200 && depoisDaParte.email === 'marta.nova@example.com' && JSON.stringify(depoisDaParte.sobre) === JSON.stringify(antesDaParte.sobre) && JSON.stringify(depoisDaParte.servicos) === JSON.stringify(antesDaParte.servicos) && JSON.stringify(depoisDaParte.perguntas) === JSON.stringify(antesDaParte.perguntas));
 
     // A Rita muda o site: fica guardado mas não é publicado
     r = await obter('/api/meu/site', { method: 'PUT', ...json({ ...corpo, servicos: servicos('45 €') }, sessaoRita) });

@@ -1,24 +1,17 @@
 import { redirect } from 'next/navigation';
-import AspetoDoSite from '@/componentes/editar/AspetoDoSite';
-import EditarSite from '@/componentes/app/EditarSite';
-import { ocupadasParaOBrowser } from '@/lib/sites/aspetoDoSite';
-import { NOMES_CLIENTE } from '@/lib/pedido/campos';
-import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/sites/modelo';
-import { servicosDe } from '@/lib/pedido/servicos';
-import { textosParaOEditor } from '@/lib/textos/textosDoSite';
 import { clienteDaSessao } from '@/lib/acesso/sessao';
+import { urlDoSite } from '@/lib/publico/rede';
+import { dadosDoEditor, resumoDaParte } from './dadosDoEditor';
 
 export const metadata = { title: 'O meu site · O meu consultório' };
 
-// O cliente muda os textos, os contactos e a fotografia do site. O nome, o título e a cédula pedem-se por mensagem.
+// «O meu site»: as partes do site (lib/pedido/partesDoSite.js), cada uma com o resumo do que o site mostra e a sua
+// página (/meu/site/<parte>). O nome, o título e a cédula pedem-se por mensagem.
 export default async function MeuSite() {
   const cliente = await clienteDaSessao();
   if (!cliente) redirect('/meu/');
-
-  const { nome, fotografia = '', logotipo = '', galeria = [], tipo, equipa = [] } = cliente.dados;
-  const config = configPrincipal();
-  const dados = Object.fromEntries(NOMES_CLIENTE.map((campo) => [campo, cliente.dados[campo]]));
-  const linkAjuda = linkDeMensagem(config, tipo === 'clinica' ? `Olá! Escrevo em nome de ${nome}. Queria mudar no nosso site: ` : `Olá, sou ${nome}. Queria mudar no meu site: `);
+  const editor = dadosDoEditor(cliente);
+  const { clinica, partes, publicado, linkAjuda } = editor;
 
   return (
     <div className="meu">
@@ -29,34 +22,33 @@ export default async function MeuSite() {
         <a className="voltar" href="/meu/">
           ← Voltar
         </a>
-        <h1 className="titulo-pagina">O meu site</h1>
-        <p className="intro">Muda o que quiseres. Quando guardas, o teu site atualiza-se sozinho.</p>
+        <h1 className="titulo-pagina">{clinica ? 'O site da clínica' : 'O meu site'}</h1>
+        <p className="intro">Escolhe o que queres mudar. Cada parte guarda-se à parte, e o site atualiza-se sozinho.</p>
+        {publicado && (
+          <div className="acoes meu-site__ver">
+            <a className="botao botao--contorno" href={urlDoSite(cliente)} target="_blank" rel="noopener">
+              {clinica ? 'Ver o site' : 'Ver o meu site'}
+            </a>
+          </div>
+        )}
+        <nav className="partes-do-site" aria-label="As partes do site">
+          <ul>
+            {partes.map((parte) => (
+              <li key={parte.id}>
+                <a className="parte-do-site" href={`/meu/site/${parte.id}`}>
+                  <span className="parte-do-site__titulo">{parte.titulo}</span>
+                  <span className="parte-do-site__resumo">{resumoDaParte(parte.id, editor)}</span>
+                  <span className="parte-do-site__seta" aria-hidden="true">
+                    ›
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="campo__ajuda meu-site__nota">
           O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjuda}>Envia-nos mensagem</a>.
         </p>
-        <AspetoDoSite
-          // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
-          inicial={clienteComIdentidade(cliente).dados.identidade}
-          anteriores={cliente.dados.identidadesAnteriores ?? []}
-          nome={nome}
-          semente={cliente.slug}
-          api="/api/meu/aspeto"
-          formulario="editar-site"
-          // Numa clínica, o "retrato" da abertura são as caras da equipa
-          imagens={{ retrato: tipo === 'clinica' ? equipa.some((membro) => membro.fotografia) : Boolean(fotografia), sala: galeria.length > 0 }}
-          app
-          clinica={tipo === 'clinica'}
-          publicado={cliente.estado === 'publicado'}
-          // Para avisar quando o aspeto se confunde com outro site da cidade (sem os nomes dos outros)
-          cidade={cliente.dados.cidade ?? ''}
-          ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id)}
-        />
-        <EditarSite dados={dados} servicos={servicosDe(cliente.dados)} perguntas={cliente.dados.perguntas ?? []} textosDasAreas={cliente.dados.textosDasAreas ?? {}} textos={textosParaOEditor(cliente.dados)} inicio={clienteComIdentidade(cliente).dados.identidade?.variantes?.inicio ?? 'retrato'} fotografia={fotografia} imagens={{ logotipo, galeria }}
-          clinica={tipo === 'clinica'}
-          equipa={equipa}
-          precos={{ profissionaisIncluidos: config.profissionaisIncluidos, anuidadeExtra: config.anuidadeProfissionalExtra }}
-          publicado={cliente.estado === 'publicado'}
-        />
       </main>
     </div>
   );

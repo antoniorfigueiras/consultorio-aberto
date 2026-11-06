@@ -18,7 +18,7 @@ export const LIMITE_DO_IVA_IMEDIATO = 18750;
 
 // O dia do lançamento que o plano prevê (a semana de 19 a 25 de abril de 2027; o calendário passou para a frente a
 // 3/11/2026): conta para as metas sugeridas enquanto "dataDoLancamento" (modelos/principal/config.json) está em branco
-export const LANCAMENTO_PREVISTO = '2027-04-19';
+export const LANCAMENTO_PREVISTO = '2027-04-20';
 
 // Antes de abrir: as metas da lista em cada etapa do calendário do Instagram (marketing/plano.md)
 export const ETAPAS_DA_LISTA = [

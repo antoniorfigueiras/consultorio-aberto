@@ -8,14 +8,20 @@ import EditarEquipa from '../editar/EditarEquipa';
 import EditarPerguntas from '../editar/EditarPerguntas';
 import EditarServicos from '../editar/EditarServicos';
 import ImagensDoSite from '../editar/ImagensDoSite';
-import { GRUPOS_CLIENTE, NOMES_CLIENTE, paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
+import { paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
+import { comAPalavraDaProfissao } from '@/lib/pedido/partesDoSite';
 import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 
-// O cliente muda o site na app "O meu consultório" (/meu/site). servicos: os do site (lib/pedido/servicos.js, servicosDe);
+// O cliente muda o site na app "O meu consultório", uma parte de cada vez (/meu/site/<parte>, lib/pedido/partesDoSite.js):
+// só os campos da parte, e o «Guardar» manda só esses (a API deixa os outros como estão). sessao: «consulta» ou «sessão»,
+// para os rótulos dos campos; linkSite: o site publicado, para o ver depois de guardar. servicos: os do site (lib/pedido/servicos.js, servicosDe);
 // perguntas: as perguntas frequentes próprias (lib/pedido/perguntas.js). inicio: a abertura guardada (para o aviso do retrato).
 // textosDasAreas: o texto de cada área (dados.textosDasAreas); textos: as versões da biblioteca para este site
 // (lib/textos/textosDoSite.js, textosParaOEditor)
 export default function EditarSite({
+  parte,
+  sessao = 'consulta',
+  linkSite = '',
   dados: iniciais,
   servicos: servicosIniciais = [],
   perguntas: perguntasIniciais = [],
@@ -63,11 +69,11 @@ export default function EditarSite({
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        ...valoresDoFormulario(new FormData(formulario), NOMES_CLIENTE),
+        ...valoresDoFormulario(new FormData(formulario), parte.campos ?? []),
         // A equipa (só nas clínicas) vai num campo escondido, em JSON (componentes/editar/EditarEquipa.js)
-        ...(clinica ? { equipa: new FormData(formulario).get('equipa') ?? '' } : {}),
+        equipa: new FormData(formulario).get('equipa') ?? undefined,
         // Os serviços, num campo escondido, em JSON (componentes/editar/EditarServicos.js)
-        servicos: new FormData(formulario).get('servicos') ?? '',
+        servicos: new FormData(formulario).get('servicos') ?? undefined,
         // E as perguntas próprias (componentes/editar/EditarPerguntas.js)
         perguntas: new FormData(formulario).get('perguntas') ?? undefined,
         // E o texto de cada área (componentes/editar/EditarTextosDasAreas.js)
@@ -82,7 +88,7 @@ export default function EditarSite({
       if (resultado.perguntas) setPerguntas(resultado.perguntas);
       if (resultado.textosDasAreas) setTextosDasAreas(resultado.textosDasAreas);
       setVersao((atual) => atual + 1);
-      setMensagem({ tipo: 'ok', texto: textoGuardado });
+      setMensagem({ tipo: 'ok', texto: textoGuardado, ligacao: linkSite });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
     } else {
       setErros(resultado.erros ?? {});
@@ -112,12 +118,15 @@ export default function EditarSite({
     setOcupado(false);
   }
 
+  // Os rótulos e as ajudas dos campos com a palavra da profissão («sessões» na fisioterapia e na terapia da fala)
+  const palavras = (texto) => comAPalavraDaProfissao(texto, sessao);
+
   return (
     <form id="editar-site" onSubmit={guardar} noValidate>
       {/* O retrato: só num consultório (numa clínica, as fotografias são as de cada pessoa da equipa e as do espaço) */}
-      {!clinica && (
+      {parte.id === 'fotografias' && !clinica && (
         <section className="grupo" aria-labelledby="grupo-fotografia">
-          <h2 id="grupo-fotografia">Fotografia</h2>
+          <h2 id="grupo-fotografia">A tua fotografia</h2>
           <div className="grupo__campos">
             {fotografia ? (
               <>
@@ -128,24 +137,29 @@ export default function EditarSite({
               <p className="campo__ajuda">Sem fotografia. O teu site mostra as tuas iniciais.</p>
             )}
             <div className="campo">
-              <label htmlFor="meu-fotografia">{fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}</label>
               <p className="campo__ajuda" id="meu-fotografia-ajuda">
                 Vertical, com boa luz. Em JPG, PNG ou WEBP, até 10 MB. Muda logo, sem precisares de guardar.
               </p>
               <input
                 id="meu-fotografia"
+                className="ficheiro-escondido"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 aria-describedby="meu-fotografia-ajuda"
                 onChange={mudarFotografia}
                 disabled={ocupado}
               />
+              <label className="botao botao--contorno botao-ficheiro" htmlFor="meu-fotografia">
+                {fotografia ? 'Trocar a fotografia' : 'Juntar uma fotografia'}
+              </label>
             </div>
           </div>
         </section>
       )}
 
-      {clinica && (
+      {parte.id === 'fotografias' && <ImagensDoSite api="/api/meu/imagens" inicial={imagens} clinica={clinica} />}
+
+      {parte.id === 'equipa' && clinica && (
         <EditarEquipa
           key={`equipa-${versao}`}
           inicial={dados.equipa ?? equipa}
@@ -157,36 +171,46 @@ export default function EditarSite({
         />
       )}
 
-      <ImagensDoSite api="/api/meu/imagens" inicial={imagens} clinica={clinica} />
-
-      {GRUPOS_CLIENTE.map((grupo) => (
-        <section className="grupo" key={grupo.titulo} aria-labelledby={`grupo-${grupo.campos[0]}`}>
-          <h2 id={`grupo-${grupo.campos[0]}`}>{grupo.titulo}</h2>
+      {(parte.campos || parte.servicos || parte.perguntas) && (
+        <section className="grupo" aria-label={parte.titulo}>
           <div className="grupo__campos">
-            {grupo.campos.map((nome) => (
+            {parte.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} semTitulo palavras={palavras} />}
+            {(parte.campos ?? []).map((nome) => (
               <Fragment key={`${nome}-${versao}`}>
-                <Campo nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} />
+                <Campo nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} palavras={palavras} />
                 {nome === 'areas' && <EditarTextosDasAreas inicial={textosDasAreas} areas={dados.areas ?? []} biblioteca={textos.areas} tom={textos.tom} erro={erros.textosDasAreas} />}
               </Fragment>
             ))}
-            {grupo.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} />}
-            {grupo.perguntas && <EditarPerguntas key={`perguntas-${versao}`} inicial={perguntas} erro={erros.perguntas} />}
+            {parte.perguntas && <EditarPerguntas key={`perguntas-${versao}`} inicial={perguntas} erro={erros.perguntas} />}
           </div>
         </section>
-      ))}
+      )}
 
-      <div className="barra-acoes">
-        {mensagem && (
-          <p className={`aviso aviso--${mensagem.tipo}`} role="status">
-            {mensagem.texto}
-          </p>
-        )}
-        <div className="acoes">
-          <button className="botao botao--tinta" type="submit" disabled={ocupado}>
-            {ocupado ? 'A guardar…' : 'Guardar'}
-          </button>
+      {/* As fotografias mudam logo: sem «Guardar», fica só a mensagem */}
+      {(parte.guardar || mensagem) && (
+        <div className={parte.guardar ? 'barra-acoes' : ''}>
+          {mensagem && (
+            <p className={`aviso aviso--${mensagem.tipo}`} role="status">
+              {mensagem.texto}
+              {mensagem.ligacao && (
+                <>
+                  {' '}
+                  <a href={mensagem.ligacao} target="_blank" rel="noopener">
+                    Ver o site
+                  </a>
+                </>
+              )}
+            </p>
+          )}
+          {parte.guardar && (
+            <div className="acoes">
+              <button className="botao botao--tinta" type="submit" disabled={ocupado}>
+                {ocupado ? 'A guardar…' : 'Guardar'}
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </form>
   );
 }

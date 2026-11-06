@@ -13,8 +13,9 @@ const ATRIBUTOS_DO_TIPO = {
 // Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã. versoes:
 // textos feitos (por exemplo, as frases de abertura da biblioteca, lib/textos/textosDoSite.js), que "Outra versão" põe no
 // campo, um a um; o campo continua a escrever-se à mão.
-export default function Campo({ nome, valorInicial = '', erro, versoes = [] }) {
-  const campo = CAMPOS[nome];
+// palavras: muda o rótulo e a ajuda (na app, «sessões» na fisioterapia e na terapia da fala, lib/pedido/partesDoSite.js)
+export default function Campo({ nome, valorInicial = '', erro, versoes = [], palavras = null }) {
+  const campo = palavras ? { ...CAMPOS[nome], rotulo: palavras(CAMPOS[nome].rotulo), ajuda: CAMPOS[nome].ajuda && palavras(CAMPOS[nome].ajuda) } : CAMPOS[nome];
   const elemento = useRef(null);
   const [versao, setVersao] = useState(0);
   const outraVersao = () => {

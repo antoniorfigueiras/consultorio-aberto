@@ -67,9 +67,12 @@ export default function ImagensDoSite({ api, apiDoFoco = '', inicial, aoMudar, c
             <p className="campo__ajuda">Sem logótipo. O cabeçalho do site mostra o nome.</p>
           )}
           <div className="campo">
-            <label htmlFor={`${api}-logotipo`}>{logotipo ? 'Trocar o logótipo' : 'Juntar um logótipo'}</label>
             <p className="campo__ajuda">Opcional. De preferência em PNG com fundo transparente. Fica no lugar do nome, no cabeçalho.</p>
-            <input id={`${api}-logotipo`} type="file" accept={FORMATOS} onChange={juntar('logotipo')} disabled={ocupado} />
+            {/* O campo do ficheiro fica escondido (mas chega-se com o teclado); o botão é o rótulo */}
+            <input id={`${api}-logotipo`} className="ficheiro-escondido" type="file" accept={FORMATOS} onChange={juntar('logotipo')} disabled={ocupado} />
+            <label className="botao botao--contorno botao-ficheiro" htmlFor={`${api}-logotipo`}>
+              {logotipo ? 'Trocar o logótipo' : 'Juntar um logótipo'}
+            </label>
           </div>
           {logotipo && (
             <div>
@@ -113,9 +116,11 @@ export default function ImagensDoSite({ api, apiDoFoco = '', inicial, aoMudar, c
           )}
           {galeria.length < MAXIMO_GALERIA && (
             <div className="campo">
-              <label htmlFor={`${api}-galeria`}>Juntar uma fotografia {espaco}</label>
               <p className="campo__ajuda">Em JPG, PNG ou WEBP, até 10 MB. Muda logo, sem precisares de guardar.</p>
-              <input id={`${api}-galeria`} type="file" accept={FORMATOS} onChange={juntar('galeria')} disabled={ocupado} />
+              <input id={`${api}-galeria`} className="ficheiro-escondido" type="file" accept={FORMATOS} onChange={juntar('galeria')} disabled={ocupado} />
+              <label className="botao botao--contorno botao-ficheiro" htmlFor={`${api}-galeria`}>
+                Juntar uma fotografia {espaco}
+              </label>
             </div>
           )}
           {mensagem && (

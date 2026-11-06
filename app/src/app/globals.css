@@ -5573,3 +5573,83 @@ h2 + .seguranca__titulo {
 .acesso__boas-vindas {
   margin-bottom: 16px;
 }
+
+/* Juntar um ficheiro (a fotografia, o logótipo, as do consultório): o campo fica escondido, mas chega-se com o teclado,
+   e o rótulo é o botão */
+.ficheiro-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.botao-ficheiro {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.ficheiro-escondido:focus-visible + .botao-ficheiro {
+  outline: 3px solid var(--luz);
+  outline-offset: 2px;
+}
+
+.ficheiro-escondido:disabled + .botao-ficheiro {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* «O meu site» na app: as partes do site, cada uma com o resumo do que o site mostra (app/meu/site/page.js) */
+.meu-site__ver {
+  margin: 4px 0 20px;
+}
+
+.partes-do-site ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.parte-do-site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'titulo seta' 'resumo seta';
+  align-items: center;
+  gap: 2px 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--branco);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.parte-do-site:hover {
+  border-color: var(--tinta);
+}
+
+.parte-do-site__titulo {
+  grid-area: titulo;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* O resumo já vem curto do servidor (dadosDoEditor.js): parte em duas linhas, se for preciso, sem reticências */
+.parte-do-site__resumo {
+  grid-area: resumo;
+  min-width: 0;
+  font-size: 15px;
+  color: var(--grafite);
+  overflow-wrap: anywhere;
+}
+
+.parte-do-site__seta {
+  grid-area: seta;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--grafite);
+}
