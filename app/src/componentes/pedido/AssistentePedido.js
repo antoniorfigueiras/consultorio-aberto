@@ -20,7 +20,7 @@ import { daProfissao } from '@/lib/pedido/profissao';
 import { comAPalavraDaProfissao } from '@/lib/pedido/partesDoSite';
 import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
-import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
+import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, comCriancas, familiaServe, feitaPara, outraCor, outroPadrao, profissoesDe, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
 import { desviar, propostasLivres } from '@/lib/sites/identidade/unicidade';
 import AmostraProposta from '@/componentes/pedido/AmostraProposta';
 import CampoTelefone from '@/componentes/comuns/CampoTelefone';
@@ -462,20 +462,29 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   // A proposta escolhida na secção "Experimenta" da página principal (modelos/principal/experimenta.js), se se veio de lá:
   // fica à frente nas três primeiras, mesmo depois de responder ao gosto, no lugar da da mesma família (ou da última),
   // para as três continuarem de famílias diferentes. "Ver outras três" passa às do gosto.
-  const daPaginaPrincipal = ronda === 0 ? propostaDaPaginaPrincipal(respostas.propostaDaPaginaPrincipal) : null;
+  // As profissões do site (numa clínica, as da equipa): com uma só que tenha famílias próprias (a Sala, na psicologia),
+  // elas vêm primeiro nas propostas, com «Feita para a psicologia»; uma escolhida antes que já não sirva (mudou a
+  // profissão, ou a clínica passou a ter várias) fica de fora (identidade/propostas.js)
+  const profissoesDoSite = profissoesDe(respostas).join();
+  const serve = (identidade) => familiaServe(identidade.familia, profissoesDoSite.split(','));
+  const vinda = ronda === 0 ? propostaDaPaginaPrincipal(respostas.propostaDaPaginaPrincipal) : null;
+  const daPaginaPrincipal = vinda && serve(vinda) ? vinda : null;
+  // Com crianças no "Para quem", ou na terapia da fala, o Caderno ganha peso nas propostas (identidade/propostas.js)
+  const criancas = comCriancas({ paraQuem: respostas.paraQuem, profissao: respostas.profissao });
   const bases = useMemo(() => {
-    const geradas = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda });
+    const geradas = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, ronda, criancas, profissoes: profissoesDoSite.split(',') });
     if (!daPaginaPrincipal) return geradas;
     const mesmaFamilia = geradas.findIndex((proposta) => proposta.familia === daPaginaPrincipal.familia);
     const sai = mesmaFamilia >= 0 ? mesmaFamilia : geradas.length - 1;
     return [{ ...daPaginaPrincipal, variantes: { ...daPaginaPrincipal.variantes, inicio } }, ...geradas.filter((_, i) => i !== sai)];
-  }, [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, daPaginaPrincipal]);
+  }, [respostas.semente, respostas.gosto, corDasFotografias, inicio, ronda, daPaginaPrincipal, criancas, profissoesDoSite]);
   const propostas = useMemo(
     () => propostasLivres(bases.map((proposta, i) => comVariacoes(proposta, variacoes[i])), cidadeDasPropostas, ocupadas),
     [bases, variacoes, cidadeDasPropostas, ocupadas],
   );
   // A escolhida (sem escolha, a primeira), sempre com a abertura das fotografias de agora: é a que o site ao lado mostra
-  const escolhida = useMemo(() => ({ ...(respostas.identidade ?? propostas[0]), variantes: { inicio } }), [respostas.identidade, propostas, inicio]);
+  const guardada = respostas.identidade && serve(respostas.identidade) ? respostas.identidade : null;
+  const escolhida = useMemo(() => ({ ...(guardada ?? propostas[0]), variantes: { inicio } }), [guardada, propostas, inicio]);
   const mesmaProposta = (a, b) => a.familia === b.familia && a.semente === b.semente && a.matiz === b.matiz && a.estrategia === b.estrategia;
 
   // As respostas guardadas neste browser; a semente das propostas sorteia-se na primeira visita
@@ -1760,6 +1769,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                       <strong>{apresentacao.titulo}</strong>
                       <span>{apresentacao.palavras.join(' · ')}</span>
                     </p>
+                    {feitaPara(proposta.familia) && <p className="proposta__origem proposta__origem--profissao">{feitaPara(proposta.familia)}</p>}
                     {daPaginaPrincipal && i === 0 && <p className="proposta__origem">A que escolheste na página principal</p>}
                     <div className="proposta__acoes">
                       <button type="button" className={`botao botao--pequeno ${ativa ? 'botao--tinta' : 'botao--contorno'}`} aria-pressed={ativa} onClick={() => escolherProposta(proposta)}>

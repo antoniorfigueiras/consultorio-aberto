@@ -12,7 +12,7 @@ import { azulejos, filetes, forma, onda, sublinhado } from './identidade/padroes
 export const RAIZ_DAS_LETRAS = '/recursos/sites/letras/';
 
 // O peso dos títulos em cada família, como no site
-const PESO_DOS_TITULOS = { editorial: 400, atelier: 400, mosaico: 700, essencial: 700 };
+const PESO_DOS_TITULOS = { editorial: 400, atelier: 400, mosaico: 700, essencial: 700, caderno: 600, sala: 400 };
 
 /** As letras de uma família, tiradas do @font-face do CSS dela: [{ familia, ficheiro, peso, estilo, intervalo }] */
 function letrasDaFamilia(familia) {
@@ -70,6 +70,8 @@ export function desenhoDasPecas(cliente) {
     atelier: { letras: cores.acentoTexto, fundo: cores.acentoClaro },
     mosaico: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 },
     essencial: { letras: cores.sobreAcento, fundo: cores.acento },
+    caderno: { letras: cores.acentoTexto, fundo: cores.postIt },
+    sala: { letras: cores.texto, fundo: cores.latao, filete: cores.lataoEscuro },
   };
   const GRANDE = { ...DO_CABECALHO, atelier: { letras: cores.sobreAcentoClaro, fundo: cores.acentoClaro } };
 

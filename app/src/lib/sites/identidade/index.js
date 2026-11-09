@@ -7,14 +7,28 @@ import { MODELOS } from '../../base/caminhos';
 import { tom } from './cor.js';
 import { iniciaisDe, monogramaSvg } from './monograma.js';
 import { cssDaPaleta, paletaDe } from './paleta.js';
+import { familiaServe, profissoesDe } from './propostas.js';
 
-// As famílias que já existem, com os glifos do monograma de cada uma e as variantes que se podem escolher
+// As famílias que já existem, com os glifos do monograma de cada uma e as variantes que se podem escolher. As exclusivas
+// de uma profissão (identidade/propostas.js, EXCLUSIVAS) dizem também para que família para todos passa o site que deixe
+// de ser dessa profissão (emVez): a Sala vai para o Atelier, o mais parecido (a areia, o calor, a serifa).
 export const FAMILIAS = {
   editorial: { glifos: { normal: 'newsreader', italico: 'newsreader-italico' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   atelier: { glifos: { normal: 'fraunces-suave' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   mosaico: { glifos: { normal: 'bricolage' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   essencial: { glifos: { normal: 'figtree' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] } },
+  caderno: { glifos: { normal: 'fredoka' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] } },
+  sala: { glifos: { normal: 'spectral' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] }, emVez: 'atelier' },
 };
+
+/**
+ * A identidade com uma família que serve o site: uma exclusiva de outra profissão (a Sala num site que deixou de ser de
+ * psicologia, ou numa clínica com várias profissões) passa para a família para todos que a substitui (emVez), com as
+ * mesmas cores e a mesma abertura. Como com uma família que não existe (normalizarIdentidade dá null e o site fica com a
+ * da migração), o site muda sem se perder nada: a escolha guardada fica como estava e volta se a profissão voltar.
+ */
+export const comFamiliaQueServe = (identidade, dados) =>
+  identidade && FAMILIAS[identidade.familia]?.emVez && !familiaServe(identidade.familia, profissoesDe(dados)) ? { ...identidade, familia: FAMILIAS[identidade.familia].emVez } : identidade;
 export const ESTRATEGIAS = ['analoga', 'complementar', 'neutra'];
 export const INTENSIDADES = ['suave', 'viva'];
 
@@ -26,10 +40,13 @@ const numeroEntre = (valor, min, max, predefinido) => {
 /**
  * A identidade guardada, validada: só famílias, estratégias e variantes que existem; números dentro dos limites; a
  * semente com até 40 caracteres simples. Sem família válida, null (o site usa a da migração: lib/sites/modelo.js, clienteComIdentidade).
+ * dados: os do site, quando se sabem; com eles, uma família exclusiva de outra profissão passa à que a substitui
+ * (comFamiliaQueServe).
  */
-export function normalizarIdentidade(bruta) {
+export function normalizarIdentidade(bruta, dados = null) {
   if (!bruta || typeof bruta !== 'object' || !Object.hasOwn(FAMILIAS, bruta.familia)) return null;
-  const familia = FAMILIAS[bruta.familia];
+  const nome = dados ? comFamiliaQueServe(bruta, dados).familia : bruta.familia;
+  const familia = FAMILIAS[nome];
   const variantes = {};
   for (const [seccao, opcoes] of Object.entries(familia.variantes)) {
     variantes[seccao] = opcoes.includes(bruta.variantes?.[seccao]) ? bruta.variantes[seccao] : opcoes[0];
@@ -39,7 +56,7 @@ export function normalizarIdentidade(bruta) {
   if (bruta.variantes?.fotografias === 'duas-cores') variantes.fotografias = 'duas-cores';
   return {
     versao: 1,
-    familia: bruta.familia,
+    familia: nome,
     semente: String(bruta.semente ?? '').replace(/[^\w-]/g, '').slice(0, 40) || 'semente',
     matiz: tom(numeroEntre(bruta.matiz, 0, 360, 30)),
     croma: numeroEntre(bruta.croma, 0, 0.37, 0.1),
@@ -61,7 +78,7 @@ export const glifosDaFamilia = (familia) => Object.fromEntries(Object.entries(FA
  * monograma usa as variáveis de cor do site; o favicon leva as cores escritas (vai ser um ficheiro à parte).
  */
 export function identidadeDoSite(dados) {
-  const identidade = normalizarIdentidade(dados.identidade);
+  const identidade = normalizarIdentidade(dados.identidade, dados);
   if (!identidade) return null;
   const { cores } = paletaDe(identidade);
   const clinica = dados.tipo === 'clinica';
@@ -71,14 +88,18 @@ export function identidadeDoSite(dados) {
   const comVariaveis = {
     mosaico: { letras: 'var(--sobre-bloco-1)', letras2: 'var(--sobre-bloco-2)', fundo: 'var(--bloco-1)', fundo2: 'var(--bloco-2)' },
     essencial: { letras: 'var(--sobre-acento)', fundo: 'var(--acento)' },
+    caderno: { letras: 'var(--acento-texto)', fundo: 'var(--post-it)' },
+    sala: { letras: 'var(--texto)', fundo: 'var(--latao)', filete: 'var(--latao-escuro)' },
   }[estilo] ?? { letras: 'currentColor', fundo: 'var(--acento-claro)' };
   const monograma = monogramaSvg({ iniciais, estilo, glifos, cores: comVariaveis, semente: identidade.semente }).svg;
 
-  // O favicon: o monograma sobre o acento (no Mosaico, os próprios azulejos; na Essencial, o próprio quadrado), com as
-  // cores escritas
+  // O favicon: o monograma sobre o acento (no Mosaico, os próprios azulejos; na Essencial, o próprio quadrado; no
+  // Caderno, o próprio post-it; na Sala, a própria placa de latão), com as cores escritas
   let favicon;
   if (estilo === 'mosaico') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 }, semente: identidade.semente }).svg;
   else if (estilo === 'essencial') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreAcento, fundo: cores.acento } }).svg;
+  else if (estilo === 'caderno') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.acentoTexto, fundo: cores.postIt } }).svg;
+  else if (estilo === 'sala') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.texto, fundo: cores.latao, filete: cores.lataoEscuro } }).svg;
   else favicon = faviconSobreAcento(monogramaSvg({ iniciais, estilo: 'editorial', glifos, cores: { letras: cores.sobreAcento }, semente: identidade.semente }), cores.acento);
 
   return { ...identidade, cores, css: cssDaPaleta(cores), iniciais, monograma, favicon };

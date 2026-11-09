@@ -69,6 +69,11 @@ function decoracoes({ familia, monograma, padroes }) {
     atelier: { frente: padroes.forma, verso: padroes.onda, cartaz: padroes.forma + padroes.onda },
     mosaico: { frente: padroes.coluna, verso: '', cartaz: padroes.faixa },
     essencial: { frente: '', verso: '', cartaz: '' },
+    // O Caderno, por agora, limpo como a Essencial, com o monograma no post-it (as peças com o desenho de cada família
+    // seguem os primeiros ecrãs novos mais tarde: pesquisa/maquetes-familias/caderno.md, "No motor")
+    caderno: { frente: '', verso: '', cartaz: '' },
+    // A Sala também, com o monograma na placa de latão (pesquisa/maquetes-familias/sala.md, "No motor")
+    sala: { frente: '', verso: '', cartaz: '' },
   }[familia];
 }
 

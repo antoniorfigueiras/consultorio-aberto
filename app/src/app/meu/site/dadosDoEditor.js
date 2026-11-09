@@ -2,7 +2,8 @@ import { NOMES_CLIENTE, PREDEFINICOES } from '@/lib/pedido/campos';
 import { daProfissao } from '@/lib/pedido/profissao';
 import { partesDe } from '@/lib/pedido/partesDoSite';
 import { servicosDe } from '@/lib/pedido/servicos';
-import { APRESENTACAO } from '@/lib/sites/identidade/propostas';
+import { comFamiliaQueServe } from '@/lib/sites/identidade/index.js';
+import { APRESENTACAO, profissoesDe } from '@/lib/sites/identidade/propostas';
 import { clienteComIdentidade, comPredefinicoes, configPrincipal, linkDeMensagem, profissoes } from '@/lib/sites/modelo';
 import { textosParaOEditor } from '@/lib/textos/textosDoSite';
 
@@ -13,7 +14,9 @@ export function dadosDoEditor(cliente) {
   const clinica = tipo === 'clinica';
   const config = configPrincipal();
   const profissao = daProfissao(cliente.dados.profissao);
-  const identidade = clienteComIdentidade(cliente).dados.identidade;
+  // A que o site mostra: uma família exclusiva de outra profissão (a Sala, se deixou de ser psicologia) dá lugar à que a
+  // substitui (lib/sites/identidade/index.js, comFamiliaQueServe)
+  const identidade = comFamiliaQueServe(clienteComIdentidade(cliente).dados.identidade, cliente.dados);
   return {
     cliente,
     nome,
@@ -23,6 +26,8 @@ export function dadosDoEditor(cliente) {
     galeria,
     equipa,
     identidade,
+    // As profissões do site, para «O aspeto» mostrar as famílias de cada uma (a Sala, na psicologia)
+    profissoes: profissoesDe(cliente.dados),
     sessao: profissao.sessao,
     partes: partesDe({ clinica, sessao: profissao.sessao }),
     dados: Object.fromEntries(NOMES_CLIENTE.map((campo) => [campo, cliente.dados[campo]])),

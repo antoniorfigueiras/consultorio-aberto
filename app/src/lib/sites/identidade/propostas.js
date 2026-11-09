@@ -3,6 +3,7 @@
 // fotografias. "Outra cor" e "Outro padrão" mudam só uma proposta; "Ver outras três" passa à ronda seguinte. O mesmo
 // gosto e a mesma semente dão sempre as mesmas propostas. Corre no browser e no servidor (o servidor volta a validar a
 // escolhida: identidade/index.js, normalizarIdentidade).
+import { PROFISSAO_PREDEFINIDA, PROFISSOES } from '../../pedido/profissao.js';
 import { gerador } from './aleatorio.js';
 import { distancia, tom } from './cor.js';
 import { paletaDe } from './paleta.js';
@@ -21,13 +22,71 @@ export const CORES_DO_GOSTO = [
   { valor: 'surpresa', nome: 'Surpreende-me' },
 ];
 
-// As famílias, pela ordem em que respondem a cada sentir (a primeira é a que mais responde)
+// As famílias para todos, pela ordem em que respondem a cada sentir (a primeira é a que mais responde). O Caderno vem logo
+// a seguir ao Atelier no "Em casa", em segundo plano no "Com energia" e no fim do "Em boas mãos" (decidido a 9/11/2026)
 const ORDEM = {
-  casa: ['atelier', 'essencial', 'editorial', 'mosaico'],
-  maos: ['essencial', 'editorial', 'atelier', 'mosaico'],
-  energia: ['mosaico', 'atelier', 'essencial', 'editorial'],
+  casa: ['atelier', 'caderno', 'essencial', 'editorial', 'mosaico'],
+  maos: ['essencial', 'editorial', 'atelier', 'mosaico', 'caderno'],
+  energia: ['mosaico', 'caderno', 'atelier', 'essencial', 'editorial'],
 };
-export const FAMILIAS_DAS_PROPOSTAS = ORDEM.maos;
+export const FAMILIAS_PARA_TODOS = ORDEM.maos;
+
+// As famílias exclusivas de cada profissão que já estão no motor (pesquisa/08, «Famílias exclusivas de cada profissão»:
+// até três por profissão, só dela). Hoje só a Sala, na psicologia; as outras da lista (o Jardim e o Horizonte na
+// psicologia; a Mesa, a Horta e o Mercado na nutrição; o Movimento, o Passo e a Água na fisioterapia; o Som, as Letras e a
+// Conversa na terapia da fala) entram aqui quando passarem para o motor, pela ordem em que devem aparecer nas propostas.
+export const EXCLUSIVAS = { psicologia: ['sala'] };
+const PROFISSAO_DA_FAMILIA = Object.fromEntries(Object.entries(EXCLUSIVAS).flatMap(([profissao, familias]) => familias.map((familia) => [familia, profissao])));
+/** A profissão de uma família exclusiva ('' numa família para todos) */
+export const profissaoDaFamilia = (familia) => PROFISSAO_DA_FAMILIA[familia] ?? '';
+// Todas as que se podem escolher (as para todos e as exclusivas), para validar a escolhida
+export const FAMILIAS_DAS_PROPOSTAS = [...FAMILIAS_PARA_TODOS, ...Object.keys(PROFISSAO_DA_FAMILIA)];
+
+/**
+ * As profissões de um site, ou das respostas do /comecar: a de quem trabalha sozinho ou, numa clínica, as da equipa
+ * (cada pessoa com a sua; sem ela, a da clínica), como lib/sites/modelo.js (profissoesDoSite). Sem profissão, a
+ * predefinida, como lib/pedido/campos.js (PREDEFINICOES).
+ */
+export function profissoesDe(dados = {}) {
+  const principal = dados?.profissao || PROFISSAO_PREDEFINIDA;
+  const daEquipa = dados?.tipo === 'clinica' && Array.isArray(dados.equipa) ? dados.equipa.map((membro) => membro?.profissao || principal) : [];
+  return [...new Set(daEquipa.length ? daEquipa : [principal])];
+}
+
+/** As famílias exclusivas para um site com estas profissões: as da profissão, se forem todas a mesma; com várias, nenhuma */
+export function exclusivasPara(profissoes = []) {
+  const unicas = [...new Set(profissoes.filter(Boolean))];
+  return unicas.length === 1 ? (EXCLUSIVAS[unicas[0]] ?? []) : [];
+}
+
+/** Se uma família serve um site com estas profissões: as para todos servem sempre; uma exclusiva, só a sua profissão */
+export const familiaServe = (familia, profissoes) => !profissaoDaFamilia(familia) || exclusivasPara(profissoes).includes(familia);
+
+/** As famílias de «O aspeto do site» (painel e app): as da profissão primeiro, e depois as para todos */
+export const familiasPara = (profissoes) => [...exclusivasPara(profissoes), ...FAMILIAS_PARA_TODOS];
+
+/** A nota de uma família exclusiva nos cartões («Feita para a psicologia»); '' numa família para todos */
+export function feitaPara(familia) {
+  const profissao = PROFISSOES[profissaoDaFamilia(familia)];
+  return profissao ? `Feita para a ${profissao.nome.toLowerCase()}` : '';
+}
+
+/**
+ * Quem trabalha com crianças (no "Para quem") ou na terapia da fala: o Caderno, pensado para crianças e famílias, ganha
+ * peso nas propostas. respostas: as do /comecar ({ paraQuem, profissao }).
+ */
+export const comCriancas = ({ paraQuem = [], profissao = '' } = {}) =>
+  profissao === 'terapia-da-fala' || (Array.isArray(paraQuem) && paraQuem.some((grupo) => /crian|infan|beb[eé]|pedi[aá]tr/i.test(String(grupo))));
+
+/** A ordem das famílias de um sentir; com crianças, o Caderno sobe duas posições (no máximo, até ao primeiro lugar) */
+export function ordemDasFamilias(sentir, { criancas = false } = {}) {
+  const ordem = [...(ORDEM[sentir] ?? ORDEM.maos)];
+  const lugar = ordem.indexOf('caderno');
+  if (!criancas || lugar < 0) return ordem;
+  ordem.splice(lugar, 1);
+  ordem.splice(Math.max(0, lugar - 2), 0, 'caderno');
+  return ordem;
+}
 
 // Como cada família se apresenta nas propostas: o nome, três palavras e a letra dos títulos (as @font-face estão no
 // globals.css, com os ficheiros dos sites). Só nas que têm padrão (gerado a partir da semente) há "Outro padrão".
@@ -36,6 +95,8 @@ export const APRESENTACAO = {
   atelier: { titulo: 'Atelier', palavras: ['Acolhedora', 'Calorosa', 'Próxima'], letra: "'Proposta Fraunces', Georgia, serif", padrao: true },
   mosaico: { titulo: 'Mosaico', palavras: ['Viva', 'Geométrica', 'Alegre'], letra: "'Proposta Bricolage', system-ui, sans-serif", padrao: true },
   essencial: { titulo: 'Essencial', palavras: ['Clara', 'Simples', 'Profissional'], letra: "'Proposta Figtree', system-ui, sans-serif", padrao: false },
+  caderno: { titulo: 'Caderno', palavras: ['Cuidada', 'Familiar', 'Organizada'], letra: "'Proposta Fredoka', system-ui, sans-serif", padrao: true },
+  sala: { titulo: 'Sala', palavras: ['Serena', 'Acolhedora', 'Discreta'], letra: "'Proposta Spectral', Georgia, serif", padrao: false },
 };
 
 // Os tons de cada gosto de cor, em graus de OKLCH: a semente tira um tom do intervalo
@@ -59,11 +120,15 @@ export function corDoGosto({ cores = '', corDasFotografias = null } = {}, sement
 
 /**
  * As três propostas. gosto: { sentir, cores, intensidade, corDasFotografias }; inicio: 'retrato', 'sala' ou
- * 'tipografico' (o que as fotografias permitem); ronda: quantas vezes se pediu "Ver outras três".
+ * 'tipografico' (o que as fotografias permitem); ronda: quantas vezes se pediu "Ver outras três"; criancas: se trabalha
+ * com crianças ou é terapeuta da fala (comCriancas); profissoes: as do site (profissoesDe). Sem profissões (a página
+ * principal, que não as sabe), só as famílias para todos.
+ * As famílias da profissão vêm primeiro, quando o site é todo de uma profissão que as tem (hoje, a Sala na psicologia), e
+ * as outras propostas vêm das famílias para todos, pelo gosto; "Ver outras três" continua pela mesma lista.
  * Devolve três identidades { familia, semente, matiz, croma, estrategia, intensidade, variantes }.
  */
-export function propostasPara({ semente, gosto = {}, inicio = 'tipografico', ronda = 0 }) {
-  const ordem = ORDEM[gosto.sentir] ?? ORDEM.maos;
+export function propostasPara({ semente, gosto = {}, inicio = 'tipografico', ronda = 0, criancas = false, profissoes = [] }) {
+  const ordem = [...exclusivasPara(profissoes), ...ordemDasFamilias(gosto.sentir, { criancas })];
   const base = corDoGosto(gosto, semente, ronda);
   const intensidade = gosto.intensidade === 'viva' ? 'viva' : 'suave';
   // Com cores quentes, frias ou da natureza, as três ficam nesses tons, espalhadas pelo intervalo e sem acento do lado

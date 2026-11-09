@@ -6,20 +6,22 @@ Nas ligações, usa `consultorioaberto.pt/?de=instagram-stories` (ou outra pági
 
 ## Calendário: 3 ou 4 por semana
 
+As semanas são as da campanha de 9/11/2026 (`plano.md`): de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**. As stories das outras profissões (31, 32, 33, 34 e 36, e os quizzes 38, 39 e 40) ficam guardadas para quando elas tiverem marketing próprio.
+
 | Semana | Stories |
 |---|---|
-| 1 (1 a 7 de março) | 28 (escreve o teu nome, vídeo), 31 (que profissão?), 41 (qual é a tua cor?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
-| 2 (8 a 14 de março) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 32 (nutricionistas, no dia do post 15), 37a e 37b (quiz dos psicólogos), 44 (bingo), 35 (a quota da tua Ordem) |
-| 3 (15 a 21 de março) | 4 (vagas num toque), 5 (site de exemplo), 33 (fisioterapeutas, no dia do post 16), 39a e 39b (quiz dos fisioterapeutas), 45 (mostra o teu consultório), 12 (os papéis) |
-| 4 (22 a 28 de março, Páscoa) | 8 (rede de colegas), 34 (terapeutas da fala, no dia do post 17), 40a e 40b (quiz da terapia da fala), 46 (termina a frase), 14 (diretório), 15 (dica da cédula) |
-| 5 (29 de março a 4 de abril) | 1 (pergunta rápida), 38a e 38b (quiz dos nutricionistas), 36 (a licença), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
-| 6 (5 a 11 de abril) | 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
-| 7 (12 a 18 de abril) | 6 (contagem decrescente, outra vez nos últimos 3 dias), 22 (o que vais encontrar), 23 (dúvidas) |
-| 8, lançamento (19 a 25 de abril) | 24 (já abrimos), 25 (vê o teu site a nascer), 26 (quatro desenhos), 27 (tens uma clínica?) |
+| 1 (4 a 10 de janeiro) | 28 (escreve o teu nome, vídeo), 41 (qual é a tua cor?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
+| 2 (11 a 17 de janeiro) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 37a e 37b (quiz dos psicólogos), 44 (bingo), 35 (a quota da tua Ordem) |
+| 3 (18 a 24 de janeiro) | 4 (vagas num toque), 5 (site de exemplo), 45 (mostra o teu consultório), 12 (os papéis), 48 (no dia a seguir ao post 23) |
+| 4 (25 a 31 de janeiro) | 8 (rede de colegas), 46 (termina a frase), 14 (diretório), 15 (dica da cédula) |
+| 5 (1 a 7 de fevereiro) | 1 (pergunta rápida), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
+| 6 (8 a 14 de fevereiro, Carnaval) | 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9 (quiz do IRS Jovem), 11 (horários livres), 20 (cartões e cartaz) |
+| 7 (15 a 21 de fevereiro) | 22 (o que vais encontrar), 23 (dúvidas) |
+| 8 (22 a 28 de fevereiro) | 6 (contagem decrescente), só se os critérios marcarem a data. No dia do lançamento: 24 (já abrimos), 25 (vê o teu site a nascer), 26 (os desenhos: refazer, porque diz «quatro»), 27 (tens uma clínica?) |
 
 Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16, 17 e 21) ficam para quando houver um dia livre.
 
-**As quatro profissões:** todas as semanas há pelo menos uma story que fala de fisioterapeutas e de terapeutas da fala (31, 35, 33, 34, 15, 36, 12).
+**As outras profissões** (até 9/11/2026, todas as semanas havia uma story de fisioterapeutas e de terapeutas da fala): voltam ao calendário quando essas profissões tiverem marketing próprio.
 
 **O que traz interações:** as stories com autocolante (quiz, sondagem, deslizar com emoji, caixa de perguntas) pedem um só toque, e o Instagram mostra mais as contas com quem as pessoas interagem. Os quizzes vêm aos pares: a pergunta (com o autocolante de quiz, a resposta certa marcada) e, logo a seguir, a resposta, na cor da profissão. As stories de uma só profissão são nas cores dela. Os resultados da sondagem 31 dizem-te que profissões seguem a conta: se uma quase não aparecer, reforça os grupos e as parcerias dela (no [plano](plano.md)).
 

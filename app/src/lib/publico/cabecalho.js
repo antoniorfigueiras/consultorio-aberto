@@ -20,6 +20,13 @@ const LIGACOES_DO_INICIO = [
   ['#rede', 'Rede de colegas'],
   ['#preco', 'Preço'],
 ];
+// As da página principal antes de abrir (pre-lancamento.html), que não tem o «Como funciona» nem a rede
+const LIGACOES_DO_PRE = [
+  ['#experimenta', 'Experimenta'],
+  ['#inclui', 'O que inclui'],
+  ['#desenhos', 'Os desenhos'],
+  ['#preco', 'Preço'],
+];
 
 const seta = (caminho) =>
   `<svg class="topo__menu-seta-botao" viewBox="0 0 20 20" aria-hidden="true"><path d="${caminho}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -28,17 +35,19 @@ const SETA_PARA_TRAS = seta('M16 10H5M9 5l-5 5 5 5');
 
 /**
  * O HTML do cabeçalho.
- * pagina: inicio (a página principal), calculadora, consentimento, guias (a lista e cada guia) ou texto (os textos
+ * pagina: inicio (a página principal), pre (a página principal antes de abrir), calculadora, consentimento, guias (a lista e cada guia) ou texto (os textos
  * legais e as mensagens da lista). antesDeAbrir: no pré-lançamento, os botões levam à lista em vez do /comecar.
  * topo: { ligacao, texto } do botão do cabeçalho no computador; chamada: { ligacao, texto } do botão do menu.
  */
 export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
-  const inicio = pagina === 'inicio';
+  // A página principal antes de abrir é também uma página de início: o logótipo leva ao topo, e o menu não tem «Voltar»
+  const inicio = pagina === 'inicio' || pagina === 'pre';
+  const doInicio = pagina === 'pre' ? LIGACOES_DO_PRE : LIGACOES_DO_INICIO;
   const botaoDoTopo = topo ?? (antesDeAbrir ? { ligacao: '/#lista', texto: 'Avisa-me' } : { ligacao: '/comecar', texto: 'Experimentar grátis' });
   const botaoDoMenu = chamada ?? (antesDeAbrir ? { ligacao: '/#lista', texto: 'Avisa-me no lançamento' } : { ligacao: '/comecar', texto: 'Vê o teu site em 3 minutos' });
 
   const ligacoes = inicio
-    ? `\n    <nav class="topo__nav" aria-label="Principal">${LIGACOES_DO_INICIO.map(([ligacao, nome]) => `<a href="${ligacao}">${nome}</a>`).join('')}</nav>`
+    ? `\n    <nav class="topo__nav" aria-label="Principal">${doInicio.map(([ligacao, nome]) => `<a href="${ligacao}">${nome}</a>`).join('')}</nav>`
     : '';
   // A ferramenta desta página fica marcada pelo desenho do cartão (cabecalho.css), sem texto
   const ferramentas = FERRAMENTAS.map((ferramenta) => {
@@ -49,7 +58,7 @@ export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
 
   return `<header class="topo${inicio ? ' topo--inicio' : ''}">
   <div class="topo__linha">
-    <a class="topo__logo" href="${inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
+    <a class="topo__logo" href="${pagina === 'pre' ? '#lista' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
     <a class="topo__botao" href="${escapar(botaoDoTopo.ligacao)}">${escapar(botaoDoTopo.texto)}</a>
     <details class="topo__menu">
       <summary class="topo__menu-botao"><span class="topo__menu-icone" aria-hidden="true"><i></i><i></i><b></b></span><span class="topo__menu-abrir">Menu</span><span class="topo__menu-fechar">Fechar</span></summary>

@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, fotografia, guardarNoPainel, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
-const FAMILIAS = { editorial: 'capa__equipa', atelier: 'arcos', mosaico: 'redondos', essencial: 'perfil__caras' };
+const FAMILIAS = { editorial: 'capa__equipa', atelier: 'arcos', mosaico: 'redondos', essencial: 'perfil__caras', caderno: 'colagem__caras', sala: 'porta__caras' };
 
 executar(async () => {
   let app = await arrancarApp();

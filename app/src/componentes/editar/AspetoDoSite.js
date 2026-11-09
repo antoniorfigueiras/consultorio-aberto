@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import AmostraProposta from '../pedido/AmostraProposta';
-import { APRESENTACAO, FAMILIAS_DAS_PROPOSTAS, outraCor, outroPadrao, propostasPara } from '@/lib/sites/identidade/propostas';
+import { APRESENTACAO, familiasPara, feitaPara, outraCor, outroPadrao, propostasPara } from '@/lib/sites/identidade/propostas';
 import { conflitos, desviar } from '@/lib/sites/identidade/unicidade';
 import { emCidade } from '@/lib/textos/cidades';
 
@@ -55,13 +55,15 @@ function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
  * EVENTO_ASPETO_GUARDADO, { identidade, anteriores }.
  * cidade e ocupadas: as identidades dos outros sites (lib/sites/aspetoDoSite.js, ocupadasParaOBrowser), para avisar quando
  * o aspeto escolhido se confunde com um deles e oferecer "Variar a cor" (sites/identidade/unicidade.js).
+ * profissoes: as do site (identidade/propostas.js, profissoesDe): as famílias exclusivas de uma profissão (a Sala, na
+ * psicologia) só aparecem a quem é dela, em primeiro, com «Feita para a psicologia».
  */
 export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
 // A abertura escolhida (guardada ou não), para o aviso da fotografia (AvisoDaAbertura); e o pedido de outra abertura
 const EVENTO_ABERTURA_ESCOLHIDA = 'abertura-escolhida';
 const EVENTO_USAR_ABERTURA = 'usar-abertura';
 
-export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false, cidade = '', ocupadas = [] }) {
+export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false, cidade = '', ocupadas = [], profissoes = [] }) {
   const [guardada, setGuardada] = useState(inicial);
   // Sem aspeto guardado, a abertura que as fotografias permitem: o retrato primeiro; numa clínica, a sala e depois a equipa
   const inicioPorOmissao = clinica ? (imagens.sala ? 'sala' : imagens.retrato ? 'retrato' : 'tipografico') : imagens.retrato ? 'retrato' : imagens.sala ? 'sala' : 'tipografico';
@@ -190,7 +192,7 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
         <div className="aspeto__escolhas">
           <h3 className="grupo__subtitulo">A família</h3>
           <ul className="aspeto__familias">
-            {FAMILIAS_DAS_PROPOSTAS.map((familia) => (
+            {familiasPara(profissoes).map((familia) => (
               <li key={familia}>
                 <button type="button" className="aspeto__familia" aria-pressed={escolha.familia === familia} onClick={() => mudar({ familia })}>
                   <AmostraProposta proposta={{ ...escolha, familia }} nome={nome} />
@@ -198,6 +200,7 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
                     <strong>{APRESENTACAO[familia].titulo}</strong>
                     <span>{APRESENTACAO[familia].palavras.join(' · ')}</span>
                   </span>
+                  {feitaPara(familia) && <span className="proposta__origem proposta__origem--profissao">{feitaPara(familia)}</span>}
                 </button>
               </li>
             ))}

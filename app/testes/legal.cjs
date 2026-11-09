@@ -29,7 +29,7 @@ executar(async () => {
     );
     verificar('dizem que o serviço é para profissionais', html.includes('O serviço é para profissionais, para a sua atividade profissional.'));
     verificar('os preços são finais, com o IVA', html.includes('Os preços são finais.') && html.includes('artigo 53.º do Código do IVA'));
-    verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20 € de desconto na anuidade seguinte') && html.includes('por exemplo como fundador'));
+    verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20&nbsp;€ de desconto na anuidade seguinte') && html.includes('por exemplo como fundador'));
     verificar('a limitação de responsabilidade respeita a lei', html.includes('Estes limites não se aplicam quando houver dolo ou culpa grave'));
     verificar('e o foro segue a lei geral', html.includes('tribunais portugueses competentes'));
     verificar('dizem como se faz o contrato (Decreto-Lei 7/2004, artigo 28.º)', html.includes('Como se faz o contrato') && html.includes('O contrato é em português'));

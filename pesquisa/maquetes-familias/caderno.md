@@ -224,3 +224,100 @@ Ao lado das outras propostas, é o único cartão com linhas e uma letra à mão
 7. **As tiras numa clínica.** Que número vai nas tiras: o da clínica ou o WhatsApp? E sem telefone, ficam com o email (mais comprido: na vertical só cabe até uns 22 caracteres)?
 8. **A psicologia infantil.** Precisa da caixa de crise. Neste desenho ficaria em papel liso, sem rotação, sem post-it e sem letra à mão, logo antes dos contactos, para não perder a seriedade.
 9. **A Fredoka.** É redonda e amigável, e foi a escolha para o Caderno não se parecer com nenhuma das outras. Se o dono a achar demasiado infantil para a psicologia, a Nunito 800 é a alternativa mais sóbria, com a mesma ideia.
+
+## No motor (9/11/2026)
+
+O Caderno entrou no motor dos sites como a quinta família, com um exemplo novo: a Marta Exemplo, psicóloga de crianças e adolescentes em Aveiro, com consultório e online (`/exemplos/marta`). Aparece nos sites, nas propostas do `/comecar` e do «Experimenta» da página principal, em «O aspeto do site» (painel e app) e em «Os desenhos» da página principal (agora cinco).
+
+### O que entrou
+
+| Onde | O quê |
+|---|---|
+| `app/src/lib/sites/familias/caderno.js` | A família: o cabeçalho (o monograma e os separadores) e as secções, com os ids, os títulos `t-<id>` e os atributos de sempre |
+| `app/modelos/sites/familias/caderno.css` | O CSS: só variáveis de cor, o caderno aberto no computador e o movimento |
+| `familias/index.js`, `identidade/index.js` | O registo, os glifos (`fredoka`) e as aberturas (retrato, sala, tipográfica) |
+| `identidade/paleta.js` | O perfil `caderno` e as cores fixas dos papéis (`PAPEIS_DO_CADERNO`) |
+| `identidade/monograma.js` | O estilo `caderno`: as iniciais a caneta num post-it rodado (também no favicon) |
+| `identidade/padroes.js` | `recortes`: os recortes de papel gerados, por trás do monograma quando não há fotografia |
+| `identidade/propostas.js` | A ordem, as três palavras (*Cuidada, Familiar, Organizada*) e o peso com crianças (`comCriancas`, `ordemDasFamilias`); o `AssistentePedido.js` passa o «Para quem» e a profissão |
+| `modelos/sites/letras/` | A Fredoka 600 e a Caveat 700, cada uma no recorte latino e no latino estendido, com a licença OFL (`LICENCA-fredoka.txt`, `LICENCA-caveat.txt`); a Figtree já existia |
+| `modelos/sites/glifos/fredoka.json` | Os glifos do monograma (`node scripts/glifos.cjs`, da Fredoka SemiBold) |
+| `modelos/sites/letras-imagem/fredoka.ttf` | A Fredoka para a imagem de partilha (o `sharp` não lê WOFF2) |
+| `modelos/exemplos/marta.json`, `modelos/exemplo-marta/` | O exemplo, com três fotografias do espaço (sem pessoas) e os créditos |
+| `pecas.js`, `partilha.js`, `documentos/imprimir.js`, `globals.css` | O que as peças fora do site precisam para não partirem (ver «O que fica por fazer») |
+
+Os componentes da maquete, no motor:
+- **os separadores de índice** são o menu do cabeçalho: no telemóvel, por cima da página, com o monograma ao lado; no computador, na borda direita do caderno, a acompanhar o scroll, com o monograma em cima e a etiqueta de marcar em baixo;
+- **o cabeçalho da folha**, com «Nome» e o nome e o título escritos à mão nas linhas;
+- **a colagem**: a fotografia com fita-cola (o retrato, a sala ou, numa clínica, até três caras com o primeiro nome por baixo), a seta com a anotação, o post-it das vagas com as próximas três horas (atalhos para as da secção, como nas outras famílias) e «Ver os horários livres», e o post-it cor-de-rosa do aviso, que aparece e some com as datas;
+- **a etiqueta de marcar**, com a ponta, o furo e o fio: o botão principal (o primeiro contacto da abertura), o primeiro dos contactos, a barra do telemóvel e o botão do cabeçalho no computador;
+- **o horário da escola**, uma coluna por dia, com as horas pintadas a marcador; numa clínica, o primeiro nome de quem dá cada hora, e o «Com quem?» de sempre;
+- **os vistos à mão** no «Para quem» (as caixas) e nas áreas (na margem);
+- **as fichas de cartolina com clip** nos serviços, e os dados práticos nas linhas da folha;
+- **o percurso tracejado** no caminho até à consulta, com as fotografias do espaço coladas por baixo;
+- **as perguntas em notas dobradas**, os textos em folhas arrancadas e a formação numa ficha pautada;
+- **o quadro de cortiça**: o anúncio com as tiras para arrancar, o cartão pautado com o horário e o sítio, o post-it das vagas e o do aviso;
+- **o rodapé legal** de sempre (o de `pagina.js`), em papel liso.
+
+### O que ficou diferente da maquete, e porquê
+
+1. **As letras.** A Figtree no texto, em vez da Atkinson Hyperlegible (decidido). A Fredoka só no peso 600 (a maquete usava o 500 e o 600) e a Caveat só no 700: o limite das letras é de 90 KB, e só a Caveat latina pesa 51 KB. Com a Fredoka (16,5 KB) e a Figtree (20,2 KB), ficam 85,6 KB.
+2. **As cores.** A caneta (as ligações, a letra à mão, os vistos, as setas e os desenhos) é o acento de cada site (`--acento-texto`), e a tinta do texto é escura, no tom da pessoa. O papel, a mesa, os post-its, o marcador, os separadores, as cartolinas e o quadro ficam com as cores da maquete, fixas, mas saem da paleta como variáveis do `:root` (`PAPEIS_DO_CADERNO`). Assim o CSS da família não tem nenhuma cor escrita, e o contraste é garantido em todos os tons: o texto com 7:1 em cada papel com texto, e a caneta, o anel do foco e os pontos das vagas nos dois post-its (o teste `identidade`, nas 6.480 paletas).
+3. **No telemóvel, três separadores** (Horas, Consultas ou Sessões, e Contactos) e o monograma, em vez de quatro separadores: o monograma é a marca do site e tem de estar no cabeçalho. «Para quem», «O consultório», «Sobre mim» e «Perguntas» só aparecem no computador. Abaixo de 360 px, os separadores encolhem e o post-it das vagas passa para baixo da fotografia, a toda a largura (ao lado dela, as horas não cabiam).
+4. **As horas do post-it** dizem o dia do mês («Terça, 10»), porque as próximas horas podem ser da semana seguinte; «online» e, numa clínica, o primeiro nome vão por baixo. A ligação é a de sempre, «Ver os horários livres», em vez de «ver todas».
+5. **A anotação da colagem** vem dos dados: «a sala, em Aveiro» (a cidade, com «no Porto» e «na Maia» certos, de `textos/cidades.js`), «Marta, em Aveiro» com o retrato, «a equipa, no Porto» numa clínica, e «Maria, online» quando só dá consultas online.
+6. **Sem fotografia**, a colagem leva o monograma num post-it, colado sobre recortes de papel gerados a partir da semente (o padrão da família, que também dá o «Outro padrão» nas propostas).
+7. **O percurso** faz-se com o que existe: a morada (com o código postal inteiro) e o primeiro parágrafo de «Como chegar», os outros parágrafos (a porta e a sala de espera) e, com consultas online, «ou» a videochamada. Os títulos da maquete («A entrada», «A sala de espera») eram inventados, e o motor não tem esses campos. Sem morada nem «Como chegar», não há percurso.
+8. **A fotografia de «Como trabalho»** («jogos e atividades») não entrou: as fotografias do espaço ficam todas no caminho até à consulta (o filtro «Em duas cores» só se aplica aí), e ainda não há legendas nas fotografias.
+9. **O marcador** pinta, na apresentação, as áreas que ela nomeia (até quatro, só palavras inteiras). Na maquete, as palavras eram escolhidas à mão.
+10. **A caixa de crise** fica no papel do anúncio, logo a seguir aos botões, e o anúncio deixa de rodar.
+11. **O aviso do topo da página** (o de `pagina.js`) sai na página inicial, porque está no post-it; nas páginas interiores continua.
+12. **A barra de marcar do telemóvel** esconde-se com o `site.js`, como nas outras famílias, e não com a `view-timeline` da maquete. Sem o script, fica sempre.
+13. **O movimento ficou mais simples**, para o CSS caber nos 12 KB comprimidos (fica em 11,9 KB, com o `base.css`): uma só animação para os papéis pousarem (com variáveis), o marcador a pintar as palavras ao mesmo tempo, as cartolinas a pousar juntas e o tracejado do percurso já desenhado. Continuam: a fotografia a cair, os post-its a assentar e a seta a desenhar-se à chegada; as horas a pintar-se, os vistos a desenhar-se e os papéis a pousar ao descer; a etiqueta a endireitar-se e as tiras a inclinar-se ao passar o rato. Pela mesma razão, os comentários do CSS são curtos: o que cada parte faz está em `caderno.js`.
+14. **O «+» e o «−» das notas** são texto, e não dois traços desenhados.
+
+### Os casos que verifiquei
+
+A 390, 360 e 1280 px, com «reduzir movimento» (tudo no sítio), na app de testes:
+- a Marta;
+- um consultório com o retrato, as horas, o aviso à vista, consultório e online, e o inglês;
+- o mesmo consultório com a sala;
+- sem fotografias, só online, com poucas vagas e um nome muito comprido;
+- a clínica com as caras de três pessoas e as horas de duas (o «Com quem?»);
+- sem vagas, sem fotografia, com logótipo e sem horas;
+- o aviso de privacidade e a página de um texto.
+
+Em todos, nada passa da largura nem sai da folha, a frase é o único `h1` e o primeiro contacto da abertura é o botão principal. Vi também o Caderno no «Experimenta» da página principal (aparece em «Outras três», com o monograma no post-it e o site no telemóvel).
+
+As capturas estão em `capturas/caderno-motor/`: `<caso>-<largura>-ecra.png` (o primeiro ecrã, sem a faixa «Este é um site de exemplo»), a Marta e a clínica também em página inteira (`-inteira.png`), a Marta a 280, 320 e 1024 px, o aviso de privacidade e a página de um texto (`marta-privacidade-*`, `marta-texto-*`) e o «Experimenta» com o Caderno escolhido (`experimenta-*`).
+
+### Os testes
+
+Com a app de testes compilada de novo e o código final:
+
+| Teste | Resultado |
+|---|---|
+| `npm test -- familias identidade pesos personalizar clinicas novidades agenda vagas textos` | todos passaram: `familias` 103, `identidade` 34, `pesos` 15, `personalizar` 67, `clinicas` 21, `novidades` 87, `agenda` 42, `vagas` 12, `textos` 54 |
+| `npm test -- biblioteca unicidade aspeto` | todos passaram: 26, 17 e 23 |
+| `npm run test:larguras` | 80 de 80 (as 77 de antes e as três páginas da Marta) |
+| `npm run test:contraste` | 10 de 10 (as 48 pré-visualizações do `/comecar`, as 5 famílias com os tons difíceis, os 5 exemplos e o pedido em 3 toques, já num Caderno) |
+| `npm run test:velocidade` | 15 de 15: no Caderno, o LCP entre 1,6 e 1,8 s (até 2,5) e o CLS a 0 |
+
+**Os pesos do Caderno** (o teste `pesos`): HTML 12,0 a 12,1 KB (até 15), CSS 11,9 KB (até 12), JS 3,6 KB (até 5), letras 85,6 KB (até 90).
+
+**O que mudou nos testes:**
+- `familias`: a Marta na lista dos exemplos, e verificações novas do Caderno (a parte legal da psicologia, a caixa de crise no anúncio, os separadores e o nome do cabeçalho, a colagem, a etiqueta e o marcador, o horário, os vistos, as cartolinas, o percurso, as notas e as folhas arrancadas, as tiras, «consulta» na psicologia, a publicação com as três letras e as licenças, a colagem sem fotografias, a pré-visualização sem o script e com «sessão» na terapia da fala); nenhuma família escreve cores no CSS; as letras do Caderno servem-se; os cinco desenhos na página principal;
+- `identidade`: a ordem nas propostas, o peso com crianças, as cores fixas dos papéis e o monograma;
+- `clinicas`, `contraste`, `sitesCompletos` (`pesos` e `velocidade`), `larguras` e `biblioteca`: o Caderno e a Marta nas listas;
+- `personalizar`: «tirar o logótipo põe o nome de volta no cabeçalho» procurava `class="topo__nome"` exato e falhava desde a mudança do nome do cabeçalho (`topo__nome--na-capa`, de hoje). Passou a procurar o início da classe.
+
+**O que falhou pelo caminho e corrigi:** no `test:larguras`, a etiqueta de marcar da coluna dos separadores passava 1 px a 1024 px (faltava uma margem à direita); a 280 e a 320 px, as horas do post-it e «Adolescentes» na ficha do «Para quem» não cabiam (o post-it passou para baixo da fotografia, e as caixas para uma coluna); a 1024 px, a colagem tinha a fotografia com largura fixa e o post-it ficava sem espaço (passou a proporcional); a 360 px, o marcador alargava a linha 2 px. E o CSS passava dos 12 KB (chegou a 14,9 KB): ver o ponto 13, acima.
+
+### O que fica por fazer
+
+1. **As peças fora do site** (a imagem de partilha dos links, a imagem das vagas da app, os cartões e o cartaz) usam, por agora, a composição da Essencial, com o monograma no post-it e a Fredoka. Ficam para quando estas peças passarem a seguir os primeiros ecrãs novos de todas as famílias (`primeiros-ecras.md`, «O que ficou por resolver»).
+2. **O cartão da proposta** no `/comecar` e no «Experimenta» ainda é o de todas as famílias (o nome, o botão e três cores, que no Caderno são o acento, o post-it e a tinta). O cartão próprio descrito acima («No cartão de proposta do «Experimenta»») entra com as miniaturas dos cartões das propostas (`08`, «Os cartões das propostas mostram o site»).
+3. **Os campos novos** que a maquete pedia: o bairro (a anotação usa a cidade) e uma legenda curta por fotografia.
+4. **O peso:** o CSS está a 11,9 KB de 12 (11,89 KB: sobram uns 100 bytes comprimidos), e as letras a 85,6 KB de 90. Uma mudança no Caderno que junte CSS tem de tirar outro tanto.
+5. **A Marta e a Teresa** partilham a fotografia das letras de brincar (na Teresa é a da abertura; na Marta, uma das do consultório).
+6. **O modo escuro:** como as outras famílias, não tem.

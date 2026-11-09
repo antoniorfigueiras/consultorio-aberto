@@ -6,13 +6,15 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
-- **No primeiro dia** (27 ou 28 de fevereiro), antes de divulgares o perfil: as publicações 1, 2 e 6.
-- **Semanas 1 a 3** (1 a 21 de março): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto), na quinta; na 2, a 15 (nutricionistas) e a 18 (sabias que?); na 3, a 16 (fisioterapeutas) e a 20 (POV).
-- **Semanas 4 a 6** (22 de março a 11 de abril): a 7, a 17 (terapeutas da fala) e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
-- **Semana 7** (12 a 18 de abril): o anúncio da data e a 8.
-- **Semana do lançamento** (19 a 25 de abril): a 13, das clínicas.
+As datas são as da campanha de 9/11/2026: de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
 
-Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro profissões, e cada uma tem a sua (15 a 17).
+- **No arranque discreto** (14 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **Semanas 1 a 3** (4 a 24 de janeiro): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto, agora pago), na quinta, 7; na 2, a 18 (sabias que?) e a 13 (clínicas); na 3, a 20 (POV) e a 23 (as horas livres sozinhas).
+- **Semanas 4 a 6** (25 de janeiro a 14 de fevereiro): a 7 e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
+- **Semana 7** (15 a 21 de fevereiro): a 8 e uma publicação com o que o piloto mudou.
+- **Semana 8** (22 a 28 de fevereiro): o anúncio da data, se os critérios se cumprirem.
+
+As publicações das outras profissões (15 a 17) ficam guardadas para quando elas tiverem marketing próprio; as gerais falam com os psicólogos.
 
 **As cores:** as publicações de uma só profissão (15 a 17, e os slides de cada profissão na 18) são nas cores dela: a capa na cor da profissão, os slides de dentro no tom claro dela, e o sublinhado, os ícones e o botão na cor dela. As outras são nas cores da marca. O traço do símbolo nunca desaparece: alperce em fundo de cor, a cor da profissão em fundo claro.
 
@@ -308,7 +310,7 @@ Psicólogos e nutricionistas têm mais publicações; as gerais falam das quatro
 
 ## 14. Piloto: "Queres o teu site antes de todos?"
 
-**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (4 de março), com a story 29 no mesmo dia. Escolhe-se no domingo, 7 de março (ver "O piloto", no [plano](plano.md)).
+**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (7 de janeiro), com a story 29 no mesmo dia. Escolhe-se no domingo, 7 de março (ver "O piloto", no [plano](plano.md)).
 
 1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 profissionais de saúde para o piloto.
 2. Antes de abrirmos, *5 sites*. Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.

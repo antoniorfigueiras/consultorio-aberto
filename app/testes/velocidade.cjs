@@ -1,4 +1,4 @@
-// npm run test:velocidade: abre os sites completos (testes/sitesCompletos.cjs) nas quatro famílias num browser sem
+// npm run test:velocidade: abre os sites completos (testes/sitesCompletos.cjs) nas seis famílias num browser sem
 // janela, como um telemóvel de 390 px (com o dobro dos pixéis) com 4G lento (150 ms de latência, 1,6 Mbit/s, como o
 // Lighthouse) e o processador 4 vezes mais lento, e mede o LCP (quando aparece o conteúdo principal: até 2,5 s) e o CLS
 // (quanto a página salta enquanto carrega: até 0,05), os limites de pesquisa/08. Sem cache, como numa primeira visita.

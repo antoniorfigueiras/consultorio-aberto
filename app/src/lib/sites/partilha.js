@@ -28,9 +28,13 @@ const LETRAS = {
   'Bricolage Grotesque': { ficheiro: 'bricolage.ttf', familia: 'Bricolage Grotesque' },
   Figtree: { ficheiro: 'figtree.ttf', familia: 'Figtree' },
   'Instrument Sans': { ficheiro: 'instrument-sans.ttf', familia: 'Instrument Sans' },
+  // A do Caderno é a instância de 600 (a única que o site usa)
+  Fredoka: { ficheiro: 'fredoka.ttf', familia: 'Fredoka' },
+  // A da Sala é a Spectral Regular (a imagem leva o nome a 400, como a placa da entrada)
+  Spectral: { ficheiro: 'spectral.ttf', familia: 'Spectral' },
 };
 // O peso do nome em cada família, como os títulos do site
-const PESO_DO_NOME = { editorial: 400, atelier: 400, mosaico: 700, essencial: 800 };
+const PESO_DO_NOME = { editorial: 400, atelier: 400, mosaico: 700, essencial: 800, caderno: 600, sala: 400 };
 
 // ---------- O que a imagem mostra ----------
 

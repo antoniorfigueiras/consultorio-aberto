@@ -20,7 +20,7 @@ export default async function ParteDoSite({ params }) {
   const editor = dadosDoEditor(cliente);
   const parte = editor.partes.find((cada) => cada.id === id);
   if (!parte) redirect('/meu/site');
-  const { nome, clinica, fotografia, galeria, logotipo, equipa, identidade, publicado } = editor;
+  const { nome, clinica, fotografia, galeria, logotipo, equipa, identidade, publicado, profissoes } = editor;
 
   return (
     <div className="meu">
@@ -50,6 +50,8 @@ export default async function ParteDoSite({ params }) {
             // Para avisar quando o aspeto se confunde com outro site da cidade (sem os nomes dos outros)
             cidade={cliente.dados.cidade ?? ''}
             ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id)}
+            // A Sala só para a psicologia
+            profissoes={profissoes}
           />
         )}
         <EditarSite

@@ -23,7 +23,7 @@ const LIGACOES_DA_PREVIA = {
 
 /** O HTML da página inicial com outra identidade, sem guardar nada; null se a identidade não for válida */
 export function previaComIdentidade(cliente, bruta) {
-  const identidade = normalizarIdentidade(bruta);
+  const identidade = normalizarIdentidade(bruta, cliente.dados);
   if (!identidade) return null;
   const html = paginasCliente({ ...cliente, dados: { ...cliente.dados, identidade } }, LIGACOES_DA_PREVIA).index;
   // Dentro do quadro, as ligações abrem noutro separador
@@ -37,7 +37,8 @@ const mesma = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * { erro }, sem guardar: o "Guardar" do painel e o da app também a usam, com o aspeto escolhido e ainda não guardado.
  */
 export function comIdentidadeNova(dadosAtuais, bruta) {
-  const identidade = normalizarIdentidade(bruta);
+  // Com os dados do site: a Sala só se guarda num site de psicologia (noutro, fica a família que a substitui)
+  const identidade = normalizarIdentidade(bruta, dadosAtuais);
   if (!identidade) return { erro: 'Esse aspeto não existe.' };
   const anteriores = [dadosAtuais.identidade, ...(dadosAtuais.identidadesAnteriores ?? [])]
     .filter((outra) => outra && !mesma(outra, identidade))

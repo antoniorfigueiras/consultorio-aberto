@@ -504,6 +504,14 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
   };
 }
 
+// No bilhete da página do pré-lançamento (pre-lancamento.html): quantos psicólogos confirmados já estão na lista, só a
+// partir de MINIMO_NA_CONTAGEM (um número pequeno afastava em vez de convencer). A campanha é para psicólogos (pesquisa/17).
+export const MINIMO_NA_CONTAGEM = 20;
+export function contagemDaListaHtml() {
+  const psicologos = confirmadosDaLista().filter((inscrito) => inscrito.profissao === 'psicologia').length;
+  return psicologos >= MINIMO_NA_CONTAGEM ? `<p class="bilhete__contagem"><b>${psicologos}</b> psicólogos já estão na fila</p>` : '';
+}
+
 /**
  * O formulário da lista de lançamento (na página principal e na das clínicas): o email, a profissão, se é para uma
  * clínica e o consentimento. de: a origem da visita; colega: o código de quem convidou; clinica: a caixa já marcada.
@@ -518,7 +526,7 @@ export function formularioDaLista({ de = '', colega = '', clinica = false } = {}
         <label for="lista-email">${clinica ? 'O email da clínica' : 'O teu email'}</label>
         <input id="lista-email" name="email" type="email" autocomplete="email" maxlength="200" required>
         <label for="lista-profissao">${clinica ? 'A profissão principal da clínica' : 'A tua profissão'}</label>
-        <select id="lista-profissao" name="profissao" required>${opcoes}</select>
+        <select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>${opcoes}</select>
         <label class="lista__consentimento lista__clinica"><input type="checkbox" name="clinica" value="sim"${clinica ? ' checked' : ''}> <span>É para uma clínica, com uma equipa</span></label>
         <label class="lista__consentimento"><input type="checkbox" name="consentimento" value="sim" required> <span>Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (<a href="/privacidade">aviso de privacidade</a>).</span></label>
         <button class="botao botao--primario" type="submit">Avisa-me no lançamento</button>

@@ -1,12 +1,12 @@
 // Os sites completos dos testes do peso e da velocidade (testes/pesos.cjs e testes/velocidade.cjs): um consultório com
 // retrato, três fotografias do espaço verdadeiras (as do site de exemplo, em modelos/exemplo) e o conteúdo todo, e uma
-// clínica com três pessoas na equipa (as fotografias do marketing) e duas do espaço. Cada caso publica-se nas quatro
-// famílias (publicarEm).
+// clínica com três pessoas na equipa (as fotografias do marketing) e duas do espaço. Cada caso publica-se nas seis
+// famílias (publicarEm). Os dois são de psicologia, por isso também na Sala.
 const fs = require('node:fs');
 const path = require('node:path');
 const { APP, abrirBaseDeDados, entrarNoPainel, fazerPedido, guardarNoPainel, obter, publicar } = require('./ajudas.cjs');
 
-const FAMILIAS = ['editorial', 'atelier', 'mosaico', 'essencial'];
+const FAMILIAS = ['editorial', 'atelier', 'mosaico', 'essencial', 'caderno', 'sala'];
 const ficheiro = (relativo) => fs.readFileSync(path.join(APP, '..', relativo));
 const comoBlob = (relativo) => new Blob([ficheiro(relativo)], { type: 'image/jpeg' });
 

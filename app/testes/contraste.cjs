@@ -24,7 +24,7 @@ const RESPOSTAS_DA_PREVIA = {
 };
 
 const LARGURAS = [390, 1280];
-const FAMILIAS = ['editorial', 'atelier', 'mosaico', 'essencial'];
+const FAMILIAS = ['editorial', 'atelier', 'mosaico', 'essencial', 'caderno', 'sala'];
 // Os gostos do /comecar a medir: as cores de cada um, suaves e vivas (o "sentir" muda a ordem das famílias)
 const GOSTOS = ['quentes', 'frias', 'natureza', 'surpresa'].flatMap((cores, i) =>
   ['suave', 'viva'].map((intensidade, j) => ({ sentir: ['casa', 'maos', 'energia'][(i + j) % 3], cores, intensidade })),
@@ -200,7 +200,8 @@ executar(async () => {
     const naPrevia = [];
     let casosDaPrevia = 0;
     for (const [i, gosto] of GOSTOS.entries()) {
-      for (const proposta of propostasPara({ semente: `contraste-${i}`, gosto, inicio: 'sala' })) {
+      // A Joana é psicóloga: a primeira proposta é a Sala
+      for (const proposta of propostasPara({ semente: `contraste-${i}`, gosto, inicio: 'sala', profissoes: ['psicologia'] })) {
         const resposta = await obter('/api/pre-visualizar-pedido', {
           method: 'POST',
           ...json({ respostas: { ...RESPOSTAS_DA_PREVIA, gosto, identidade: proposta }, fotografiasDoExemplo: true }),
@@ -221,9 +222,9 @@ executar(async () => {
     }
     verificar(`a pré-visualização lê-se nas propostas de cada gosto (${casosDaPrevia} casos)`, naPrevia.length === 0, naPrevia.slice(0, 8).join('\n'));
 
-    // ---------- Os sites publicados, com tudo ligado, nas 4 famílias e com os tons difíceis (amarelo, ciano, quase
+    // ---------- Os sites publicados, com tudo ligado, nas 6 famílias e com os tons difíceis (amarelo, ciano, quase
     // cinzento, vermelho vivo): a Joana (com o aviso, os horários e um texto), o Rui (sem vagas) e a clínica (com a equipa),
-    // e os quatro exemplos de /exemplos ----------
+    // e os seis exemplos de /exemplos ----------
     const comIdentidade = (nome, identidade) =>
       base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify(identidade), base.cliente(nome).id);
     const TONS_DIFICEIS = [[95, 0.14, 'analoga', 'viva'], [195, 0.1, 'complementar', 'suave'], [30, 0.01, 'neutra', 'suave'], [25, 0.16, 'analoga', 'viva']];
@@ -243,14 +244,14 @@ executar(async () => {
         }
       }
     }
-    for (const exemplo of ['ines', 'rita', 'nutricao', 'teresa']) {
+    for (const exemplo of ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala']) {
       for (const largura of LARGURAS) {
         await navegador.abrir(`${BASE}/exemplos/${exemplo}`, { largura, altura: 900, movel: largura < 800 });
         publicados.push(...(await medir(`o exemplo ${exemplo}, ${largura} px`)));
       }
     }
     verificar(
-      'os sites publicados leem-se nas 4 famílias, com tons difíceis (o aviso, os horários, os textos, a equipa e sem vagas), e nos 4 exemplos',
+      'os sites publicados leem-se nas 6 famílias, com tons difíceis (o aviso, os horários, os textos, a equipa e sem vagas), e nos 6 exemplos',
       publicados.length === 0,
       publicados.slice(0, 8).join('\n'),
     );
@@ -283,7 +284,7 @@ executar(async () => {
       }
     }
     await obter('/api/meu/imagens', { method: 'DELETE', ...json({ tipo: 'logotipo' }, sessao) });
-    verificar('um logótipo branco fica numa placa nas 4 famílias, e um escuro não', placas.length === 0, placas.join('; '));
+    verificar('um logótipo branco fica numa placa nas 6 famílias, e um escuro não', placas.length === 0, placas.join('; '));
 
     // ---------- O pedido de marcação em 3 toques, num browser ----------
     await publicar(admin, joana.id);

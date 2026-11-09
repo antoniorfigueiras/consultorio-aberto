@@ -1,4 +1,4 @@
-// Os limites de peso dos sites publicados (pesquisa/08, "Limites de peso e velocidade"), nas quatro famílias, num
+// Os limites de peso dos sites publicados (pesquisa/08, "Limites de peso e velocidade"), nas seis famílias, num
 // consultório e numa clínica completos, com fotografias verdadeiras (testes/sitesCompletos.cjs): o HTML, o CSS e o
 // JavaScript comprimidos (como o Caddy os serve), as letras e a imagem do topo que um telemóvel de 390 px escolhe (com o
 // dobro dos pixéis, o mais comum). A velocidade a sério (LCP e CLS, num browser com 4G lento) é o npm run test:velocidade.

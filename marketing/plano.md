@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-**180 profissionais confirmados na lista de lançamento, das quatro profissões, em 8 semanas.** É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta: 15.000 € faturados em 2027, até 31 de dezembro (`pesquisa/07-crescimento-e-numeros.md`).
+**110 psicólogos confirmados na lista de lançamento, em 8 semanas** (mudado a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`: a campanha é só para psicólogos até os psicólogos funcionarem). É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta: 15.000 € faturados em 2027, até 31 de dezembro (`pesquisa/07-crescimento-e-numeros.md`).
 
-Para lá chegar, são uns 23 a 25 inscritos confirmados por semana de publicações: 90 na semana 4 (o ponto de situação 1) e 180 antes de lançar. Por profissão (`pesquisa/07`, "A lista por profissão"): **110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala**; na semana 4, 55, 20, 10 e 5. O painel mostra os confirmados de cada uma. O que conta é o total: se uma ficar muito abaixo, reforçam-se os grupos e as parcerias dela.
+Para lá chegar, são uns 14 psicólogos confirmados por semana de publicações: 55 na semana 4 (o ponto de situação 1), 80 na semana 6 e 110 no fim. As outras profissões continuam a poder inscrever-se, e o painel mostra os confirmados de cada uma, para medir a procura sem campanha. Antes, a meta era de 180 das quatro profissões (110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala).
 
 ## A quem falamos
 
@@ -15,7 +15,7 @@ Profissionais de saúde em Portugal com consultório privado, ou a abri-lo, a tr
 - **Fisioterapeutas:** 14 485 cédulas, muitos em clínicas e ginásios. Quem tem espaço próprio precisa da licença de funcionamento.
 - **Terapeutas da fala:** sem Ordem (a cédula é da ACSS) e muito trabalho com crianças e famílias. Um site sóbrio, que informa sem vender.
 
-**O peso de cada uma:** psicólogos e nutricionistas têm a maior parte das publicações. Fisioterapeutas e terapeutas da fala aparecem todas as semanas, pelo menos numa publicação ou numa story (ver o calendário), e têm os seus grupos e parcerias desde a semana 1. As publicações gerais falam das quatro.
+**O peso de cada uma** (mudado a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`): a campanha de janeiro e fevereiro é **só para psicólogos**, porque é onde temos os dados e as referências funcionam dentro da mesma profissão. O produto continua aberto às quatro. As publicações, os grupos e as parcerias das outras três ficam guardados para quando os psicólogos estiverem a funcionar. Antes, psicólogos e nutricionistas tinham a maior parte das publicações, e as outras duas profissões apareciam todas as semanas.
 
 Quem são, nas quatro:
 
@@ -80,19 +80,27 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 
 Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábado, ao fim do dia) e **stories em 4 ou 5 dias por semana**, com pelo menos um autocolante (quiz, sondagem ou emoji) em cada dia. Nem tudo é sobre a app: em cada semana há uma peça de factos ou do dia a dia do consultório (as publicações 18 a 22, os quizzes, as sondagens, o bingo e o "Adiciona o teu"). Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
-**As datas** (mudadas a 3/11/2026): a fase 1 do README (a página no ar com a lista) fica pronta até 26 de fevereiro de 2027. A publicidade começa a 27 de fevereiro, corre 8 semanas seguidas e acaba com o lançamento na terça, 20 de abril de 2027. Na Páscoa, os consultórios não param como no Natal: na semana 4, a da Sexta-feira Santa (26 de março), publica-se na mesma e só se deixam os grupos para a semana seguinte.
+**As datas** (mudadas a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`):
+- **A página:** fica no ar com a lista até 13 de dezembro de 2026 (o domínio só se regista em dezembro).
+- **O arranque discreto:** de 14 a 19 de dezembro; de 20 de dezembro a 3 de janeiro, a pausa do Natal.
+- **A campanha:** as 8 semanas vão de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
+- **O lançamento:** já não está marcado. Decide-se no fim de fevereiro, com os critérios do `17` («Quando lançar», abaixo): em março, para psicólogos, ou a 20 de abril.
+- **No Carnaval** (terça, 9 de fevereiro), publica-se na mesma.
+
+**As publicações das outras profissões ficam guardadas** para quando elas tiverem marketing próprio: os posts 15 (nutricionistas), 16 (fisioterapeutas) e 17 (terapeutas da fala), as stories 31 (que profissão?), 32, 33, 34 e 36 (a licença), os quizzes 38, 39 e 40, e os grupos e parcerias delas. As publicações gerais falam com os psicólogos.
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
-| 0, antes de divulgar | 27 e 28 de fevereiro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. |
-| 1 | 1 a 7 de março | Post 3 (vídeo: o site a nascer) e, na quinta, o post 14 (o piloto) | Stories 28 (vídeo: escreve o teu nome), 31 (que profissão?), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria: psicólogos e nutricionistas com seguidores, e uma associação de estudantes de cada profissão (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo (ver "O piloto") |
-| 2 | 8 a 14 de março | Posts 4 (agenda cheia), 15 (nutricionistas), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 32 (com o post 15), 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em grupos de Facebook: 2 de psicólogos, 1 de nutricionistas, 1 de fisioterapeutas e 1 de terapeutas da fala. Na segunda, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas: 5 a 10 por semana até ao lançamento (`clinicas/LEIA-ME.md`) |
-| 3 | 15 a 21 de março | Posts 5 (Google Maps), 16 (fisioterapeutas), 20 (POV) e 23 (as horas livres sozinhas) | Stories 4, 5, 33 (com o post 16), 39a e 39b (quiz), 45 (mostra o teu consultório), 12 e 48 (no dia a seguir ao post 23) | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria, das quatro profissões |
-| 4 | 22 a 28 de março (Páscoa) | Posts 7 (plataformas), 17 (terapeutas da fala) e 19 (só quem tem consultório) | Stories 8, 34 (com o post 17), 40a e 40b (quiz), 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana, de onde e de que profissão. As opiniões do piloto, até ao fim do mês |
-| 5 | 29 de março a 4 de abril | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 38a e 38b (quiz), 36 (a licença), 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Os grupos de Facebook das profissões que ainda não trouxeram inscritos |
-| 6 | 5 a 11 de abril | Posts 11 e 12 (consulta online; mito ou verdade) e 22 (opinião impopular) | Stories 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | 12 a 18 de abril | O anúncio da data (o post 1, com a data) e o post 8 (a primeira página) | Stories 6 (contagem decrescente), 22 e 23 | A fase 2 do README: abrir atividade nas Finanças e a revisão final dos textos legais |
-| 8 | 19 a 25 de abril de 2027 | No dia (terça, 20 de abril): uma publicação "Já abrimos". Na mesma semana, o post 13 (clínicas) outra vez | Stories 24, 25, 26 e 27 | Mudar `preLancamento` para `false` e enviar o email à lista, no painel. Escrever às clínicas da lista, uma a uma, com o link do pedido da clínica |
+| 0, arranque discreto | 14 a 19 de dezembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. Os psicólogos das conversas de novembro recebem o link. A página em 2 grupos de psicólogos do Facebook |
+| Natal | 20 de dezembro a 3 de janeiro | | | Pausa: a lista fica aberta, sem campanha. Até 8 de janeiro: abrir atividade, a conta do projeto e a revisão dos textos legais (`17`) |
+| 1 | 4 a 10 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 7, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 10 (ver "O piloto") |
+| 2 | 11 a 17 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 11, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |
+| 3 | 18 a 24 de janeiro | Posts 5 (Google Maps), 20 (POV) e 23 (as horas livres sozinhas) | Stories 4, 5, 45 (mostra o teu consultório), 12 e 48 (no dia a seguir ao post 23) | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria. Os sites do piloto, um a um |
+| 4 | 25 a 31 de janeiro | Posts 7 (plataformas) e 19 (só quem tem consultório) | Stories 8, 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana e de onde. Os pagamentos e as opiniões do piloto, até ao fim do mês |
+| 5 | 1 a 7 de fevereiro | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Mais grupos de psicólogos, se os primeiros não trouxeram inscritos |
+| 6 | 8 a 14 de fevereiro (Carnaval) | Posts 11 e 12 (consulta online; mito ou verdade) e 22 (opinião impopular) | Stories 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | 15 a 21 de fevereiro | Post 8 (a primeira página) e uma publicação com o que o piloto mudou | Stories 22 e 23 | Preparar o lançamento: a fase 2 do README que faltar |
+| 8 | 22 a 28 de fevereiro | O anúncio da data, se os critérios se cumprirem (o post 1, com a data) | Stories 6 (contagem decrescente) | **A decisão:** lançar em março para psicólogos, manter 20 de abril ou mudar a oferta (`17`, «Os critérios»). No dia do lançamento: uma publicação «Já abrimos», as stories 24 a 27, `preLancamento` a `false` e o email à lista, no painel |
 
 ## Mais ideias, para depois
 
@@ -131,19 +139,27 @@ Mensagem modelo (troca o que está entre parênteses retos):
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
 
-## O piloto (decidido a 3/11/2026)
+## O piloto (decidido a 3/11/2026, pago desde 9/11/2026)
 
-Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião deles: 2 psicólogos e um nutricionista, um fisioterapeuta e um terapeuta da fala. Assim, pessoas reais testam a app antes de haver vendas. Como ninguém paga, não é preciso ter a atividade aberta.
+**Mudado a 9/11/2026** (`pesquisa/17-avaliacao-e-plano.md`): o piloto passa a ser **pago, a preço de fundador** (99 € de entrada, com o 1.º ano, e 79 € por ano), e paga-se só depois de a pessoa aprovar o site. Se não aprovar, não paga e não fica com o site. São **5 psicólogos**, porque a campanha é só para psicólogos. Como há pagamento, a atividade abre até 8 de janeiro de 2027, antes do primeiro pedido do piloto. O que importa é saber se pagam, quanto, e o que pedem.
+
+**O que muda no código antes de janeiro:**
+- os textos do piloto deixam de dizer «grátis»: o convite, os emails, o parágrafo dos termos e a página;
+- os convites do piloto marcam logo a pessoa como fundador;
+- o pagamento segue o caminho normal (a aprovação, e depois a transferência ou o MB Way);
+- as perguntas novas (abaixo) entram no email da opinião.
+
+O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novos.
 
 - **Quando:**
-  - **a chamada:** na quinta da semana 1 (4 de março), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, a story 30 ("Ainda vais a tempo");
-  - **a escolha:** no domingo, 7 de março; os convites saem na segunda, 8;
-  - **as opiniões:** chegam até ao fim de março, para haver tempo de corrigir antes do fim da fase 2 do redesenho (2 de abril).
-- **Quem pode entrar:** psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala com cédula (da Ordem ou, na terapia da fala, da ACSS), por três portas:
+  - **a chamada:** na quinta da semana 1 (7 de janeiro), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, 9, a story 30 ("Ainda vais a tempo");
+  - **a escolha:** no domingo, 10 de janeiro; os convites saem na segunda, 11;
+  - **os sites, os pagamentos e as opiniões:** até ao fim de janeiro, para os dados chegarem ao ponto de situação 1 (semana 4).
+- **Quem pode entrar:** psicólogos com cédula da Ordem (desde 9/11/2026, só psicólogos), por três portas:
   - comentam PILOTO no post 14;
   - respondem às stories 29 e 30 ou enviam mensagem;
   - marcam a caixa "Queres entrar no piloto?" na página de confirmação da lista.
-- **Como escolher os 5:** primeiro, a profissão (2 psicólogos e 1 de cada outra; se uma não tiver ninguém, mais um psicólogo ou nutricionista). Depois, pela variedade, entre quem não conheces pessoalmente:
+- **Como escolher os 5:** pela variedade, entre quem não conheces pessoalmente:
   - um com consultório e fotografias;
   - um só online;
   - um a começar;
@@ -173,14 +189,14 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
   1. O que foi mais difícil ou confuso no `/comecar`?
   2. O site parece teu? O que mudavas?
   3. Mostravas este site a um paciente? Porquê?
-  4. Pagavas 149 € por ele, e 99 € por ano? O que faltava para dizeres que sim?
+  4. Pagavas o preço normal, 199 € e 119 € por ano? O que faltava para dizeres que sim?
   5. Na app, o que usaste e o que ficou por perceber?
+  6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal? (`pesquisa/17`, «O plano mensal»)
 
   Guarda as respostas nas notas do cliente, no painel. Não peças testemunhos nem estrelas.
 - **Depois:**
-  - o site é grátis até 30 dias depois do lançamento (20 de maio);
-  - **para ficar com ele, a pessoa passa a fundador:** no painel, registas o acordo de fundador (99 € de entrada, com o 1.º ano, e 79 € por ano) e a entrada, já com a atividade aberta;
-  - **se não quiser,** cancelas o serviço no painel: o site sai e a pessoa recebe os textos, as fotografias e os dados ("Descarregar o conteúdo");
+  - a pessoa já é fundadora desde o convite (99 € de entrada, com o 1.º ano, e 79 € por ano), e paga a entrada quando aprovar o site;
+  - **se não aprovar,** não paga: cancelas o pedido no painel e a pessoa recebe os textos e as fotografias que enviou ("Descarregar o conteúdo");
   - no dia a seguir ao fim, o painel avisa-te de quem ainda não decidiu.
 - **A frase de fundador** na página principal só aparece com autorização escrita, como para os outros fundadores.
 
@@ -192,12 +208,15 @@ Antes de abrir, 5 profissionais fazem o site sem pagar, em troca da opinião del
 
 ## Quando lançar
 
-- **A meta:** 180 profissionais confirmados, das quatro profissões. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
-- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 180 confirmados, são ~22 clientes (6 deles fundadores), o arranque da meta de 15.000 € em 2027. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
-- **Os pontos de situação:** na semana 4, ~90 confirmados; na semana 6, ~135. Se a semana 4 ficar abaixo de 60, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
-- **O prazo:** se ao fim de 6 a 8 semanas tiveres menos de uns 50 confirmados, não esperes mais. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
-- **Se passares muito** (por exemplo, 300): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas os 3 dias úteisoras.
-- **Quando chegares à meta:** marca a data uma a duas semanas antes, com a contagem decrescente nas stories.
+**Mudado a 9/11/2026** (`pesquisa/17-avaliacao-e-plano.md`, «Os critérios»): o lançamento já não tem data marcada. Decide-se na semana 8 (22 a 28 de fevereiro), com os dados da lista e do piloto.
+
+- **A meta:** 110 psicólogos confirmados. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
+- **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 110 psicólogos confirmados, são ~13 clientes, mais os 5 fundadores do piloto. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
+- **Os pontos de situação:** na semana 4 (fim de janeiro), ~55 confirmados; na semana 6, ~80. Se a semana 4 ficar abaixo de 35, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
+- **O piloto:** pelo menos 3 em 5 dizem que pagariam o preço normal. Se forem menos, muda o preço ou o que o site inclui antes de lançar.
+- **O prazo:** se ao fim das 8 semanas tiveres menos de uns 50 confirmados, não lances ainda. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
+- **Se os critérios se cumprirem:** lança em março, só para psicólogos, com a data anunciada uma a duas semanas antes (o post 1 com a data e a contagem decrescente nas stories). A abertura às outras profissões no marketing decide-se depois, com os dados.
+- **Se passares muito** (por exemplo, 200): lança na mesma, em vagas. Com `EMAIL_MAXIMO_POR_DIA` a 20 ou 30, o email sai aos poucos, primeiro para quem se inscreveu primeiro, e não falhas os 3 dias úteis.
 
 ## Cuidados
 

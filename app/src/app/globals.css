@@ -5025,6 +5025,20 @@ h2 + .seguranca__titulo {
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Proposta Fredoka';
+  src: url('/recursos/sites/letras/fredoka-v1.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Spectral';
+  src: url('/recursos/sites/letras/spectral-400-v1.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 .guia-fotografias {
   display: grid;
   gap: 12px;
@@ -5179,6 +5193,17 @@ h2 + .seguranca__titulo {
   height: 7px;
   border-radius: 50%;
   background: var(--luz);
+}
+
+/* Uma família feita só para a profissão de quem pede («Feita para a psicologia»: lib/sites/identidade/propostas.js), com
+   o ponto da cor da tinta */
+.proposta__origem--profissao {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.proposta__origem--profissao::before {
+  background: var(--tinta);
 }
 
 .proposta__acoes {

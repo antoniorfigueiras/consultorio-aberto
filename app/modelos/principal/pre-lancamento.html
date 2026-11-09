@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultório Aberto · Sites para profissionais de saúde, prontos em 3 dias úteis</title>
+<meta name="description" content="O teu consultório, aberto na internet. Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, feitos para as regras de cada profissão e com as vagas sempre certas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Consultório Aberto · O teu consultório, aberto na internet">
+<meta property="og:description" content="Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis. Experimenta grátis: vês o teu site a nascer enquanto respondes.">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{url}}/partilha.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="pt_PT">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/recursos/partilhado/letras/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/recursos/partilhado/letras/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/recursos/partilhado/base.css">
+<link rel="stylesheet" href="/recursos/principal/estilos.css">
+<link rel="stylesheet" href="/recursos/principal/pre-lancamento.css">
+<link rel="stylesheet" href="/recursos/partilhado/cabecalho.css">
+<script src="/recursos/partilhado/cabecalho.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+{{{cabecalhoHtml}}}
+
+<main id="conteudo">
+  <!-- Só para quem chega pelo link de convite de um cliente (lib/convites.js) -->
+  {{{conviteHtml}}}
+
+  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
+       com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura ========== -->
+  <section class="pre" id="lista" data-seccao="A lista" aria-labelledby="t-inicio">
+    <div class="contentor pre__grelha">
+      <div class="pre__texto">
+        <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
+        <h1 id="t-inicio">Sites para <em class="sublinhado">psicólogos<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em>, prontos em 3&nbsp;dias úteis.</h1>
+        <p class="pre__sub">Feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas. Vês o site pronto antes de pagar.</p>
+        <p class="pre__outras">Também para nutricionistas, fisioterapeutas e terapeutas da fala.</p>
+      </div>
+      <div class="bilhete">
+        <div class="bilhete__topo">
+          <p class="bilhete__titulo">O teu lugar na fila</p>
+          <p class="bilhete__texto">Deixa o teu email e avisamos-te no dia em que abrirmos. O email sai pela ordem da fila.</p>
+          {{{contagemDaListaHtml}}}
+        </div>
+        <div class="bilhete__corte" aria-hidden="true"></div>
+        {{{formularioDaListaHtml}}}
+        <p class="bilhete__nota">Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente. Só te enviamos os emails do lançamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ========== -->
+  <section class="seccao experimenta" id="experimenta" data-seccao="Experimenta" aria-labelledby="t-experimenta" data-experimenta>
+    <form class="contentor experimenta__grelha" novalidate>
+      <div class="experimenta__cabeca">
+        <p class="sobretitulo">Experimenta aqui</p>
+        <h2 id="t-experimenta">Escreve o teu nome e vê o teu <em>site</em>.</h2>
+        <p class="experimenta__texto">O teu nome vira monograma em três propostas feitas para ti. Escolhe uma e vê o site a sério, como os teus pacientes o vão ver no telemóvel.</p>
+      </div>
+      <div class="experimenta__nome">
+        <label for="e-nome">O teu nome</label>
+        <input id="e-nome" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Por exemplo, Joana Silva">
+      </div>
+      <div class="experimenta__opcoes">
+        <fieldset>
+          <legend>As tuas propostas</legend>
+          <div class="experimenta__propostas" data-propostas>
+            {{{experimentaPropostasHtml}}}
+          </div>
+        </fieldset>
+        <button type="button" class="experimenta__surpresa" data-outras><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Outras três</button>
+      </div>
+      <div class="experimenta__telemovel">
+        <div class="experimenta__barra">
+          <span class="experimenta__endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-endereco>consultorioaberto.pt/ines-exemplo</span></span>
+        </div>
+        <div class="experimenta__ecra">
+          <iframe title="O teu site, no telemóvel" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="experimenta__acao">
+        <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="experimenta__nota">Mais uns 2 minutos de perguntas e vês o resto. É grátis e sem compromisso.</p>
+      </div>
+    </form>
+  </section>
+  <!-- Sem JavaScript, o site não se mostra: a secção sai -->
+  <noscript><style>.experimenta { display: none; }</style></noscript>
+
+  <!-- ========== O que tens no primeiro dia: quatro coisas só (a página completa volta no lançamento) ========== -->
+  <section class="seccao seccao--linho pre__seccao" id="inclui" data-seccao="No primeiro dia" aria-labelledby="t-inclui">
+    <div class="contentor">
+      <p class="sobretitulo">No lançamento</p>
+      <h2 id="t-inclui">O que tens <em>no primeiro dia</em>.</h2>
+      <ul class="pre__inclui">
+        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg><h3>Pronto em 3 dias úteis</h3><p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e envias-te o site para aprovares.</p></li>
+        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg><h3>As regras da Ordem, já cumpridas</h3><p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p></li>
+        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10 6.8h4"/><circle cx="12" cy="13" r="2.6"/></svg><h3>As vagas sempre certas</h3><p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p></li>
+        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/></svg><h3>Os papéis do consultório</h3><p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Os desenhos: os seis exemplos, um de cada família (as imagens saem de scripts/exemplos.cjs; as
+       palavras de cada família são as das propostas do /comecar, em lib/sites/identidade/propostas.js). A Sala é só da
+       psicologia (EXCLUSIVAS, no mesmo ficheiro) ========== -->
+  <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
+    <div class="contentor">
+      <p class="sobretitulo">Os desenhos</p>
+      <h2 class="desenhos__titulo" id="t-desenhos">Seis desenhos, <em>a tua cor</em>.</h2>
+      <p class="desenhos__intro">Cada site parte de um de seis desenhos, um deles feito só para a psicologia, e ganha as cores, o monograma e o padrão de quem o tem. No questionário, escolhes entre três propostas feitas para ti, e na tua app mudas quando quiseres.</p>
+      <ul class="desenhos" data-carrossel>
+        <li>
+          <a class="desenho" href="/exemplos/ines">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/ines.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Editorial</span>
+            <span class="desenho__palavras">Revista · Serena · Elegante</span>
+            <span class="desenho__quem">A Inês, psicóloga em Braga</span>
+          </a>
+        </li>
+        <li>
+          <a class="desenho" href="/exemplos/rita">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/rita.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Atelier</span>
+            <span class="desenho__palavras">Acolhedora · Calorosa · Próxima</span>
+            <span class="desenho__quem">A Rita, fisioterapeuta em Lisboa</span>
+          </a>
+        </li>
+        <li>
+          <a class="desenho" href="/exemplos/nutricao">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/nutricao.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Mosaico</span>
+            <span class="desenho__palavras">Viva · Geométrica · Alegre</span>
+            <span class="desenho__quem">Uma clínica de nutrição no Porto</span>
+          </a>
+        </li>
+        <li>
+          <a class="desenho" href="/exemplos/teresa">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/teresa.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Essencial</span>
+            <span class="desenho__palavras">Clara · Simples · Profissional</span>
+            <span class="desenho__quem">A Teresa, terapeuta da fala em Coimbra</span>
+          </a>
+        </li>
+        <li>
+          <a class="desenho" href="/exemplos/marta">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/marta.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Caderno</span>
+            <span class="desenho__palavras">Cuidada · Familiar · Organizada</span>
+            <span class="desenho__quem">A Marta, psicóloga de crianças em Aveiro</span>
+          </a>
+        </li>
+        <li>
+          <a class="desenho" href="/exemplos/ines-sala">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/ines-sala.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>Sala</span>
+            <span class="desenho__palavras">Serena · Acolhedora · Discreta</span>
+            <span class="desenho__quem">A Inês, psicóloga em Braga</span>
+            <span class="desenho__feito">Feito para a psicologia</span>
+          </a>
+        </li>
+      </ul>
+      <!-- As setas e os pontos (um por desenho): o carrossel.js cria os pontos e mostra isto só quando a fila não cabe -->
+      <div class="carrossel__controlo" data-carrossel-controlo hidden>
+        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Desenho anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carrossel__pontos"></div>
+        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Desenho seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="desenhos__nota">Abre um para ver o site de exemplo inteiro.</p>
+    </div>
+  </section>
+
+  <!-- ========== O preço: um cartão só, o de lançamento, e o piloto ========== -->
+  <section class="seccao pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
+    <div class="contentor pre__preco">
+      <div class="pre__preco-texto">
+        <p class="sobretitulo">Preço</p>
+        <h2 id="t-preco">Um preço simples. <em>Vês o site antes de pagar.</em></h2>
+        <p>A entrada inclui o primeiro ano, e pagas quando aprovares o site. A seguir, uma vez por ano, para o manter no ar.</p>
+      </div>
+      <div class="pre__preco-extra">
+        <p class="pre__fundador"><strong>Queres ser dos primeiros?</strong> Em janeiro escolhemos 5 psicólogos para fazerem o site antes de todos, a preço de fundador: {{precoFundador}}&nbsp;€ de entrada e {{anuidadeFundador}}&nbsp;€ por ano. Inscreve-te e marca a caixa do piloto na confirmação.</p>
+        <p class="pre__clinicas">Tens uma clínica? <a href="/clinicas">Vê o site para clínicas</a>.</p>
+      </div>
+      <div class="preco__cartao">
+        <p class="preco__etiqueta">Preço de lançamento, para quem está na lista</p>
+        <p class="preco__valor"><strong>{{precoLancamento}}&nbsp;€</strong><span>de entrada</span></p>
+        <p class="preco__anual">E depois {{anuidadeLancamento}}&nbsp;€ por ano, enquanto renovares, se pedires o site nos {{diasPrecoLancamento}} dias a seguir à abertura. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
+        <a class="botao botao--primario botao--largo" href="#lista">Entrar na lista<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== As perguntas de quem ainda está a decidir se entra na lista ========== -->
+  <section class="seccao seccao--linho pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
+    <div class="contentor perguntas-grelha">
+      <div class="perguntas-grelha__lado">
+        <p class="sobretitulo">Perguntas</p>
+        <h2 id="t-perguntas">Perguntas <em>frequentes</em></h2>
+      </div>
+      <div class="perguntas">
+        <details>
+          <summary>Quando abrem?</summary>
+          <p>No início de 2027. Quem está na lista sabe primeiro: o email do lançamento sai pela ordem da fila, e quem convida colegas passa à frente.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Para quem está na lista, {{precoLancamento}}&nbsp;€ de entrada, com o primeiro ano, e depois {{anuidadeLancamento}}&nbsp;€ por ano enquanto renovares. Só pagas depois de veres o site pronto e o aprovares.</p>
+        </details>
+        <details>
+          <summary>Preciso de saber de informática?</summary>
+          <p>Não. Respondes a umas perguntas no telemóvel e revemos tudo à mão antes de te enviarmos o site. Depois, mudas as vagas, os textos e as fotografias na tua app, também no telemóvel.</p>
+        </details>
+        <details>
+          <summary>O site cumpre as regras da Ordem dos Psicólogos?</summary>
+          <p>Sim. Tem a tua cédula e o registo na ERS à vista, o aviso de privacidade, o Livro de Reclamações e a caixa com o 112 e o SNS 24. E não tem testemunhos nem promessas de resultados, como o Código Deontológico pede.</p>
+        </details>
+        <details>
+          <summary>Já tenho perfil na Doctoralia. Preciso de um site?</summary>
+          <p>Na Doctoralia, o teu perfil aparece ao lado do de outros colegas, com o aspeto e as regras da plataforma. O site é só sobre ti, com o teu endereço: é para lá que mandas quem te encontra no Instagram, no Google ou por recomendação. Podes ter os dois.</p>
+        </details>
+        <details>
+          <summary>O que fazem com o meu email?</summary>
+          <p>Só te enviamos os emails do lançamento: o aviso de que abrimos e, se ainda não tiveres pedido o site, dois lembretes antes de acabar o preço de lançamento. Cada email tem uma ligação para saíres da lista (<a href="/privacidade">aviso de privacidade</a>).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Chamada final ========== -->
+  <section class="chamada" aria-labelledby="t-chamada">
+    <svg class="chamada__simbolo" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>
+    <div class="contentor chamada__conteudo">
+      <h2 id="t-chamada">{{{chamadaTituloHtml}}}</h2>
+      <p>{{chamadaTexto}}</p>
+      <a class="botao botao--alperce" href="{{chamadaLigacao}}">{{chamadaBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contentor rodape__grelha">
+    <div class="rodape__marca">
+      <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" width="223" height="32">
+      <p>O teu consultório, aberto na internet.</p>
+    </div>
+    <nav class="rodape__coluna" aria-label="Produto">
+      <p>Produto</p>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#preco">Preço</a>
+      <a href="/quanto-cobrar">Quanto cobrar</a>
+      <a href="/consentimento-informado">Consentimento informado grátis</a>
+      <a href="/guias">Guias</a>
+      <a href="/exemplo">Site de exemplo</a>
+      <a href="/clinicas">Para clínicas</a>
+    </nav>
+    {{{rodapePacientesHtml}}}
+    <nav class="rodape__coluna" aria-label="Contacto e informação legal">
+      <p>Contacto</p>
+      {{{whatsappRodapeHtml}}}
+      <a href="mailto:{{email}}">{{email}}</a>
+      <a href="/termos">Termos do serviço</a>
+      <a href="/privacidade">Aviso de privacidade</a>
+      <a href="/acordo-dados">Acordo de tratamento de dados</a>
+      <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a>
+    </nav>
+  </div>
+  <!-- Quem presta o serviço (nome, NIF e morada) está nos termos: a lei pede acesso fácil e direto, não em todas as páginas -->
+  <div class="contentor"><p class="rodape__direitos">© {{ano}} Consultório Aberto · <a href="/termos">Informação legal</a></p></div>
+</footer>
+
+<div class="barra-movel barra-movel--escondida">
+  <a class="botao botao--primario" href="{{principalLigacao}}">{{principalBotao}}</a>
+</div>
+{{{scriptExperimenta}}}
+{{{scriptDesenhos}}}
+{{{scriptOrigem}}}
+<script>
+// A barra fixa do telemóvel só aparece quando o bilhete da lista sai do ecrã: por cima dele, tapava o formulário.
+// Sem JavaScript fica escondida (o formulário está no primeiro ecrã, e a chamada no fim).
+(() => {
+  const barra = document.querySelector('.barra-movel');
+  const bilhete = document.querySelector('.bilhete');
+  if (!barra || !bilhete || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting)).observe(bilhete);
+})();
+</script>
+</body>
+</html>

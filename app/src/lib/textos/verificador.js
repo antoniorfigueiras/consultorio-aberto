@@ -48,6 +48,12 @@ const AVISOS = [
     motivo: 'A publicidade em saúde é informativa: sem elogios à competência.',
   },
   { padrao: /fisio/, profissoes: ['fisioterapia'], motivo: 'O código pede "fisioterapeuta" e "fisioterapia" sempre por extenso.' },
+  // As palavras das dietas e das promessas sobre o corpo (9/11/2026). Perder X kg já bloqueia (acima); estas avisam,
+  // porque a Ordem dos Nutricionistas pede só dados objetivos (Regulamento 587/2016, guia GO 05/2020)
+  {
+    padrao: /perder peso|emagrec(er|imento|a|as|e|em)|detox|desintoxica(cao|r)|superalimentos?|queimar gordura|queima de gordura/,
+    motivo: 'Evita prometer mudanças no corpo: descreve o acompanhamento ("Gestão do peso", "Alimentação saudável"), não o resultado.',
+  },
 ];
 
 // Sem acentos e em minúsculas, com o mesmo comprimento (para a posição de cada palavra servir no texto original)

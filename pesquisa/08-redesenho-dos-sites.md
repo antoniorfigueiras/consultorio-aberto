@@ -7,8 +7,9 @@ se confunde com nenhum outro. O desenho junta três camadas:
 - **o conteúdo dela.**
 
 Datas que mandam:
-- o Instagram começa a **27 de fevereiro de 2027** e mostra os sites de exemplo (o calendário passou para a frente a 3 de novembro);
-- o lançamento é na **terça, 20 de abril de 2027**.
+- **mudado a 9/11/2026** (`17-avaliacao-e-plano.md`): a página fica no ar até 13 de dezembro de 2026 e o Instagram vai de 4 de janeiro a 28 de fevereiro de 2027, só para psicólogos;
+- o lançamento decide-se no fim de fevereiro: em março, para psicólogos, ou a 20 de abril de 2027;
+- até lá, o redesenho está congelado: só a Sala e as propostas da profissão entram no motor.
 
 ## Já está feito (2 de novembro)
 
@@ -201,7 +202,24 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
   
   O exemplo é a Teresa, terapeuta da fala em Coimbra (`/exemplos/teresa`). Assim há quatro famílias e um exemplo de cada profissão.
 - **As outras, bem diferentes umas das outras** e das que já existem, uma de cada vez e quando os dados mostrarem o que falta (por exemplo, uma pensada para crianças). Uma primeira ronda de maquetes (Carta, Noite e Luz) foi rejeitada a 9/11/2026 por ter o mesmo esqueleto das outras; a segunda (Cartaz, Linha e Caderno, em `maquetes-familias/`) muda a composição. Dessa, **o Caderno fica**. O Cartaz e a Linha ficam arquivados, por estarem fora do contexto da saúde, e algumas peças deles servem de composições alternativas das secções.
-- **As próximas famílias** (a regra de 9/11/2026): a metáfora sai do mundo de cada profissão ou do próprio consultório, e fica sóbria, sem corpos nem «antes e depois». As ideias, à espera de o dono escolher quais se fazem em maquete:
+- **Famílias exclusivas de cada profissão** (decidido a 9/11/2026):
+  - **A regra:** três famílias por profissão, cada uma só dessa profissão. As famílias para todos (a Editorial, a Atelier, o Mosaico, a Essencial e o Caderno, pensado para quem trabalha com crianças) servem qualquer profissão e as clínicas com várias profissões.
+  - **A lista:**
+
+    | Profissão | As três, só dela |
+    |---|---|
+    | Psicologia | Sala, Jardim (pranchas de herbário, o crescer), Horizonte (a linha do mar e o céu que muda de cor: calma, respirar) |
+    | Nutrição | Mesa, Horta (canteiros, sementes, a terra), Mercado (bancas, caixas de fruta, letreiros de ardósia) |
+    | Fisioterapia | Movimento, Passo (pegadas e o caminhar: voltar a andar), Água (ondas e bolhas: hidroterapia e respiração) |
+    | Terapia da fala | Som (a onda da voz), Letras (o alfabeto e os tipos móveis), Conversa (balões e diálogo) |
+
+  - **As fases:**
+    - **até ao lançamento (20/4/2027):** a primeira de cada profissão (Sala, Movimento, Mesa e Som) e o Caderno, no motor;
+    - **depois do lançamento:** a segunda e a terceira de cada profissão, a começar pela psicologia (o maior mercado) e depois conforme os pedidos. Com as 12 exclusivas e as 5 para todos, ficam 17 famílias, acima das «12 no máximo» de 3/11; por isso só se fazem as que os clientes justificarem.
+  - **Nas propostas do `/comecar` e do «Experimenta»:** as famílias da profissão aparecem primeiro, cada uma com «Feita para a psicologia» (ou a profissão de quem pede), e «Ver outras» mostra as famílias para todos. Numa clínica com várias profissões, as propostas vêm das famílias para todos.
+  - **No marketing:** «Desenhos feitos para a tua profissão, não modelos genéricos», com uma publicação por profissão a mostrar a família dela.
+  - **As maquetes aprovadas:** a Sala, o Movimento e a Mesa (em `maquetes-familias/`).
+- **As próximas famílias** (a regra de 9/11/2026): a metáfora sai do mundo de cada profissão ou do próprio consultório, e fica sóbria, sem corpos nem «antes e depois». As primeiras ideias, que deram a lista acima:
   - **Sala** (psicologia): entrar numa sala calma; a luz da janela gerada a cair pela página e a porta aberta, como a marca;
   - **Jardim** (psicologia, nutrição): pranchas de herbário geradas a partir do nome; as áreas como pranchas;
   - **Movimento** (fisioterapia): linhas de movimento e arcos de amplitude gerados; o tratamento como a sequência de um exercício;

@@ -88,7 +88,8 @@ export async function POST(pedido) {
   // A proposta escolhida (ou a primeira, sem escolha), validada aqui sem confiar no browser; sem uma válida, o site usa a
   // da migração (lib/sites/modelo.js, clienteComIdentidade)
   // E livre: se outro site da mesma cidade ficou com uma igual entretanto, o tom desvia-se (sites/identidade/unicidade.js)
-  const identidade = normalizarIdentidade(dados.identidade);
+  // Com os dados do pedido: uma família exclusiva de outra profissão (a Sala, fora da psicologia) passa à que a substitui
+  const identidade = normalizarIdentidade(dados.identidade, dados);
   if (identidade) dados.identidade = desviar(identidade, dados.cidade ?? '', identidadesOcupadas());
   else delete dados.identidade;
   // Os textos da biblioteca, no tom do gosto: a frase de abertura menos usada na cidade e o texto de cada área

@@ -1,4 +1,4 @@
-// As imagens dos quatro exemplos na página principal (a secção "Os desenhos", em modelos/principal/index.html): o
+// As imagens dos seis exemplos na página principal (a secção "Os desenhos", em modelos/principal/index.html): o
 // primeiro ecrã de cada /exemplos/<nome> num telemóvel, mais o retrato da Inês para o topo da página (ines-retrato), em
 // WebP, em modelos/principal/exemplos/ (servidas em /recursos/principal/exemplos/). Corre de novo quando uma família ou
 // um exemplo mudar:
@@ -11,7 +11,7 @@ const sharp = require('sharp');
 const a = require('../testes/ajudas.cjs');
 const { abrirNavegador, esperar } = require(path.join(a.APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
-const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa'];
+const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala'];
 const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 // O ecrã de um telemóvel comum, com o dobro dos pixéis (para ecrãs nítidos)
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };

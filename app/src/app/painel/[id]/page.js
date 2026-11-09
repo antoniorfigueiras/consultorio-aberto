@@ -18,6 +18,8 @@ import NotasCliente from '@/componentes/painel/NotasCliente';
 import PagamentosCliente from '@/componentes/painel/PagamentosCliente';
 import { SECCOES_DAS_ALTERACOES, versaoDoSite } from '@/lib/pagamentos/aprovacao';
 import { ocupadasParaOBrowser } from '@/lib/sites/aspetoDoSite';
+import { comFamiliaQueServe } from '@/lib/sites/identidade/index.js';
+import { profissoesDe } from '@/lib/sites/identidade/propostas';
 import { emailConfigurado } from '@/lib/base/email';
 import { textosParaOEditor } from '@/lib/textos/textosDoSite';
 import { notasDoCliente, obterCliente, origensDosClientes, pagamentosDoCliente } from '@/lib/base/bd';
@@ -122,8 +124,9 @@ export default async function PaginaCliente({ params }) {
             <div data-painel="aspeto">
               <AspetoDoSite
                 key={cliente.id}
-                // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js)
-                inicial={clienteComIdentidade(cliente).dados.identidade}
+                // O aspeto que o site tem: o guardado ou, num site de antes da migração, o que ela lhe dá (lib/sites/modelo.js);
+                // a Sala, num site que deixou de ser de psicologia, é a família que a substitui (identidade/index.js)
+                inicial={comFamiliaQueServe(clienteComIdentidade(cliente).dados.identidade, cliente.dados)}
                 anteriores={cliente.dados.identidadesAnteriores ?? []}
                 nome={cliente.dados.nome}
                 semente={cliente.slug}
@@ -139,6 +142,8 @@ export default async function PaginaCliente({ params }) {
                 // Para avisar quando o aspeto se confunde com outro site da cidade (com os nomes, aqui no painel)
                 cidade={cliente.dados.cidade ?? ''}
                 ocupadas={ocupadasParaOBrowser(cliente.dados.cidade ?? '', cliente.id, { comNomes: true })}
+                // A Sala só para a psicologia
+                profissoes={profissoesDe(cliente.dados)}
               />
             </div>
           )}

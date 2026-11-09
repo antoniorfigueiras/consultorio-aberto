@@ -20,7 +20,7 @@ O site é a entrada num consultório, e é a família mais próxima da marca: o 
 
 **O que muda em relação às outras não é a cor, é a composição.** As quatro famílias de hoje abriam todas com o mesmo esqueleto: as iniciais e o nome, a etiqueta, o título, o parágrafo, as vagas, a ligação e dois botões. A Sala abre assim:
 1. a parede, com a placa de latão (o nome e, por baixo, o título em letra pequena, como gravados) e, por baixo, a linha das vagas;
-2. ao lado, a porta aberta, desenhada em traço fino: o aro, a folha aberta para dentro com os almofadados e o puxador, e o rodapé da parede;
+2. ao lado, a porta aberta, desenhada em traço fino: o aro, a folha aberta para quem chega (a ponta livre mais alta, a tapar o vão de cima a baixo, sem triângulos de fundo) com os almofadados e o puxador, e o rodapé da parede;
 3. no vão, o retrato da Inês, alto e estreito, recortado no rosto, e no chão a luz que sai da sala;
 4. só depois a frase de abertura, o botão de marcar e o aviso de férias.
 
@@ -117,7 +117,7 @@ Em segundo plano responde a «Em casa» (depois da Atelier e do Caderno), porque
 Nenhuma das outras famílias (nem das maquetes) tem estes doze:
 
 1. **A porta aberta com o retrato no vão.**
-   - O aro, a folha aberta para dentro (com dois almofadados e o puxador) e o rodapé da parede são de traço fino, em SVG.
+   - O aro, a folha aberta para quem chega (com dois almofadados e o puxador; desde 9/11/2026, a abrir para fora, porque para dentro deixava triângulos de fundo por cima e por baixo da folha) e o rodapé da parede são de traço fino, em SVG.
    - O vão é a moldura do retrato. Sem retrato mostra a sala, e sem fotografias só a luz.
    - A luz sai da sala e cai no chão, em gradiente.
 2. **A placa de latão na parede.** O nome e o título como gravados, com quatro parafusos e o filete. Numa clínica, a placa da clínica e uma placa pequena por profissional, como à entrada de um prédio.
@@ -290,3 +290,178 @@ Os outros seguem os do motor («Acompanho …», «Toque num horário…», «Ma
 5. **O aviso de férias.** Ficou num cartão de papel logo a seguir ao botão. A alternativa mais «Sala» é um bilhete na parede, por baixo das vagas, mas no telemóvel a coluna é estreita demais para 95 caracteres.
 6. **A frase de abertura com «em&nbsp;Braga».** Juntei «em» à palavra seguinte para não ficar sozinho no fim da linha. O motor podia fazê-lo com as palavras de uma ou duas letras na frase de abertura, como já faz o `semPartir` com os hífenes.
 7. **As peças que podem ir para as outras famílias** (o passo 3 da ordem do `08`, as composições alternativas de cada secção): a estante nas áreas, as cartas nas perguntas, os cartões de visita nos serviços, a placa do horário nas horas livres e a campainha nos contactos.
+
+## No motor (9/11/2026)
+
+A Sala entrou no motor dos sites como a sexta família e a **primeira exclusiva de uma profissão: só a psicologia** (`17-avaliacao-e-plano.md`: até ao lançamento, das exclusivas só a Sala entra). O exemplo é a Inês outra vez, em `/exemplos/ines-sala` (`modelos/exemplos/ines-sala.json`, com as fotografias de `modelos/exemplo/`); o `/exemplos/ines` continua na Editorial, porque a página principal e o marketing o usam.
+
+Aparece:
+- nos sites de psicologia (de quem trabalha sozinho, ou de uma clínica só de psicólogos);
+- em primeiro nas propostas do `/comecar`, com «Feita para a psicologia» no cartão;
+- em «O aspeto do site», no painel e na app, só a quem é de psicologia (em primeiro, com a mesma nota);
+- em «Os desenhos» da página principal, que passaram a seis, com «Feito para a psicologia».
+
+### O que entrou
+
+| Onde | O quê |
+|---|---|
+| `app/src/lib/sites/familias/sala.js` | A família: o cabeçalho e as secções, com os ids, os títulos `t-<id>` e os atributos de sempre |
+| `app/modelos/sites/familias/sala.css` | O CSS: só variáveis de cor, o computador e o movimento |
+| `familias/index.js`, `identidade/index.js` | O registo, os glifos (`spectral`), as aberturas (retrato, sala, tipográfica) e a família que a substitui noutra profissão (`emVez: 'atelier'`, `comFamiliaQueServe`); `normalizarIdentidade(bruta, dados)` passa a saber os dados do site |
+| `identidade/paleta.js` | O perfil `sala` (a areia, o papel, o chão e a tinta fixos) e as peças fixas (`PECAS_DA_SALA`). As cores fixas do Caderno e da Sala passaram a uma tabela só (`FIXAS`), com o contraste garantido em cada peça com texto |
+| `identidade/monograma.js` | O estilo `sala`: as iniciais na Spectral gravadas numa pequena placa de latão, com o filete (também o favicon) |
+| `identidade/propostas.js` | As famílias exclusivas (`EXCLUSIVAS`), as profissões de um site (`profissoesDe`), `exclusivasPara`, `familiaServe`, `familiasPara`, `feitaPara` e `propostasPara({ profissoes })`; as três palavras (*Serena, Acolhedora, Discreta*) |
+| `sites/contexto.js` | A proporção de cada fotografia, ao lado do foco (para o recorte do retrato no vão) |
+| `sites/index.js`, `aspetoDoSite.js`, `api/pedidos/route.js` | A identidade normalizada com os dados do site (a Sala só se desenha, se publica e se guarda na psicologia) |
+| `componentes/pedido/AssistentePedido.js`, `globals.css` | As propostas com as profissões, a nota «Feita para a psicologia» e uma escolha que deixou de servir (mudou a profissão) fica de fora; a letra das propostas (`Proposta Spectral`) |
+| `componentes/editar/AspetoDoSite.js`, `app/painel/[id]/page.js`, `app/meu/site/[parte]/page.js`, `app/meu/site/dadosDoEditor.js` | «O aspeto do site» com as famílias da profissão; o aspeto inicial é o que o site mostra |
+| `modelos/sites/letras/` | A Spectral a 300, a 400 e em itálico (400), cada uma no recorte latino e no latino estendido do Google Fonts, com a licença OFL (`LICENCA-spectral.txt`); a Figtree já existia |
+| `modelos/sites/glifos/spectral.json`, `modelos/sites/letras-imagem/spectral.ttf` | Os glifos do monograma (`node scripts/glifos.cjs`, da Spectral Regular do repositório google/fonts) e a letra para a imagem de partilha |
+| `modelos/principal/index.html`, `estilos.css`, `exemplos/ines-sala.webp`, `scripts/exemplos.cjs` | «Os desenhos» com seis, a Sala com «Feito para a psicologia», e os textos que diziam cinco |
+| `pecas.js`, `partilha.js`, `documentos/imprimir.js` | O que as peças fora do site precisam para não partirem (a composição da Essencial, com o monograma na placa) |
+
+### Os componentes, no motor
+
+Os da maquete, menos o bengaleiro e o expositor (decidido):
+- **a entrada**: na parede, a placa de latão com o nome e o título gravados, a linha das vagas e «Ver os horários livres»; ao lado, a porta aberta para quem chega (o mesmo desenho da maquete, num quadro de 300 × 472), com o rodapé e a linha do chão de ponta a ponta e a luz da sala a cair no chão;
+- **no vão**: o retrato recortado no rosto; numa clínica com «A equipa», as caras (até três) umas por cima das outras; com «A sala», a primeira fotografia do espaço; sem fotografias, só a luz;
+- **o sol da janela** em todas as secções, com a cruz do caixilho, a mudar de sítio, de inclinação e de cor;
+- **a textura de linho** em toda a parede;
+- **a placa do horário** à porta, com o «Com quem?» de sempre numa clínica;
+- **a estante**: uma lombada por área (até oito; a primeira no acento do site), com o nome inteiro e as áreas por baixo, cada uma com a marca da cor da sua lombada;
+- **numa clínica, a equipa** em retratos emoldurados, com a cédula de cada um;
+- **os cartões de visita** no balcão, com o nome em cima, o serviço, a nota, a duração e o preço;
+- **o caminho de porta em porta** e as fotografias do espaço emolduradas;
+- **as duas cadeiras**, **a janela** da primeira consulta e **o ecrã** do online;
+- **a parede do «Sobre mim»**: o retrato pendurado de um prego por um arame, numa moldura de madeira, e a formação em diplomas;
+- **as placas de direção**, **as perguntas em envelopes** e **a campainha** nos contactos (um botão de latão por contacto: o telefone, o WhatsApp e o email), com **a caixa de crise comum** junto dos botões;
+- **o rodapé de madeira**, com os dados legais de sempre no chão.
+
+### O que ficou diferente da maquete, e porquê
+
+1. **As letras:** sem a Spectral 500. A placa e as lombadas ficaram a 400, como a maquete já admitia. O limite é de 90 KB, e cada peso da Spectral pesa cerca de 22 KB: com a 300, a 400, o itálico e a Figtree, ficam 85,0 KB.
+2. **O cabeçalho:** o motor precisa do monograma (ou do logótipo) no topo, por isso há uma placa pequena com as iniciais. No computador, ao lado, ficam a morada e o menu de sempre (`menuHtml`), em vez do menu escrito à mão da maquete.
+3. **As vagas** são uma linha de texto, com o ponto cheio das cores das vagas do motor. Por baixo, «Ver os horários livres», a ligação que todas as famílias têm (no telemóvel, parte-se em duas linhas). Sem vagas, a linha diz «Lista de espera», com o ponto cinzento; com «Não mostrar», não há linha.
+4. **Numa clínica** (a pergunta 1 de «O que falta decidir»):
+   - a placa da clínica fica na parede e, por baixo, uma placa pequena por profissional, até quatro. Com mais de quatro, ficam as três primeiras e «e mais N na equipa», que leva à equipa;
+   - as placas começam mais acima (a 12% da porta, em vez de 23%). Se mesmo assim não couberem (a 360 px, com o nome da clínica em duas ou três linhas), a cena cresce e a porta fica assente no chão. O que está escrito na parede nunca chega ao rodapé.
+5. **O retrato no vão** usa o foco e a proporção de cada fotografia (o `contexto.js` passou a dar a proporção) e a ampliação de 1,32 da maquete. O recorte tem um limite (`clamp`): com um foco muito perto de uma beira, nunca fica um bocado do vão vazio, o que na maquete podia acontecer.
+6. **A frase de abertura:** as palavras de uma ou duas letras ficam com a seguinte («em Braga», «e online»), como na maquete (a pergunta 6, resolvida para a Sala). No computador, a ordem é a da maquete: a frase, a apresentação, os botões e o aviso. No telemóvel: a frase, os botões, o aviso e a apresentação.
+7. **O sol:** em vez das catorze classes com as posições escritas à mão, cada secção leva `--sol` (de 0, à chegada, a 14, ao fim da tarde). O CSS tira daí a inclinação (de 32° para um lado a 38° para o outro) e a cor (de `--luz-manha` a `--luz-tarde`), e o lado alterna de secção para secção. O efeito é o mesmo, com muito menos CSS.
+8. **O caminho** faz-se com o que o motor sabe:
+   - a rua é a morada, com o primeiro parágrafo de «Como chegar»;
+   - cada parágrafo seguinte é uma porta, sem nome, porque o motor não sabe o que cada um diz;
+   - no fim, a cadeira («A sala de consulta», com «As consultas duram 50 minutos.» e «Como é a primeira») e, com consultas online, «Ou de casa».
+
+   A farmácia, o elevador e o 1.º andar da maquete eram escritos à mão (a pergunta 2 continua aberta). Sem morada nem «Como chegar», a secção só tem as fotografias.
+9. **As fotografias do espaço:** todas as que sobram, cada uma numa moldura fina; na abertura «A sala», a do vão sai do caminho. No computador, a primeira fica larga e as outras, duas a duas. Ficam sem legenda, porque o motor ainda não as tem.
+10. **A janela da primeira consulta** é desenhada, com a luz, o caixilho e duas colinas nas cores das lombadas. A chávena da maquete era uma fotografia do marketing, e as do cliente já estão no caminho.
+11. **Os cartões de visita** têm só o nome em cima, sem «· Psicóloga» (um título comprido partia-se em duas linhas).
+12. **A caixa de crise** é a comum, com o texto do motor (`urgenciasHtml`), em papel liso. Ficou sem as ligações para ligar que a maquete tinha no 112 e no 808 24 24 24, porque o texto é igual em todas as famílias.
+13. **O aviso** aparece na entrada e junto dos contactos, como nas outras famílias. O aviso do topo da página (o de `pagina.js`) sai da página inicial, porque já está na entrada.
+14. **A campainha:** por cima do nome fica a cidade (ou «Consultas online»), e não «1.º andar», que não é um campo.
+15. **O movimento ficou mais simples, para o CSS caber nos 12 KB comprimidos** (fica em 11,4 KB, com o `base.css`):
+    - continuam a porta a abrir e a luz no chão à chegada, o sol a deslizar em cada secção, os livros a entrar, os cartões a pousar, os desenhos de traço a desenhar-se, as cartas, as placas de direção, os diplomas e os textos a subir, e o retrato a assentar;
+    - há uma só animação para entrar, com variáveis, e os livros entram em dois grupos (os pares e os ímpares), em vez de um a um;
+    - a barra de marcar do telemóvel esconde-se com o `site.js`, como nas outras famílias, e não com a `view-timeline` da maquete.
+
+    Pela mesma razão, os comentários do CSS são curtos: o que cada parte faz está em `sala.js` e aqui.
+
+### A família exclusiva
+
+- **Quem a pode ter:** um site em que todas as profissões são psicologia: a de quem trabalha sozinho ou, numa clínica, as da equipa (`profissoesDe` e `familiaServe`, em `identidade/propostas.js`).
+- **Se a profissão mudar** (ou se uma clínica de psicólogos juntar outra profissão), faz-se o equivalente ao que o motor já fazia com uma família que não existe:
+  - `normalizarIdentidade` recebe os dados do site e dá a família para todos que substitui a Sala (`emVez`: o Atelier, o mais parecido, com a areia, o calor e a serifa), com as mesmas cores e a mesma abertura;
+  - o site desenha-se e publica-se assim, com as letras do Atelier;
+  - a escolha guardada fica como estava, e o site volta à Sala se voltar à psicologia;
+  - em «O aspeto do site», o aspeto de partida é o que o site mostra, e guardar a Sala noutra profissão guarda o Atelier.
+
+  O teste `familias` verifica as três coisas.
+- **Preparado para mais:** `EXCLUSIVAS` aceita até três famílias por profissão (a lista do `08`); cada uma entra lá quando passar para o motor.
+
+### As propostas
+
+- **No `/comecar`:** com uma só profissão que tenha famílias próprias (hoje, a psicologia), elas vêm primeiro, com «Feita para a psicologia», e as outras propostas vêm das cinco famílias para todos, pelo gosto. «Ver outras três» continua pela mesma lista: na psicologia, a primeira ronda é a Sala e duas para todos, a segunda são três para todos e a terceira volta à Sala. Numa clínica com várias profissões, e nas outras três profissões, só as famílias para todos.
+- **Uma escolha que deixou de servir** (escolheu a Sala e depois mudou a profissão) fica de fora: o `/comecar` volta à primeira proposta, e o servidor também a troca, se chegar.
+- **O «Experimenta» da página principal fica sem a Sala.** A página não sabe a profissão de quem visita. Mostrar a Sala a um nutricionista era mostrar-lhe uma proposta que ele não pode ter, e o «Continuar» levava-a para o `/comecar`. Deixá-la de fora é o mais simples: não muda nada no «Experimenta», e a Sala aparece à mesma em «Os desenhos», com «Feito para a psicologia», e em primeiro no `/comecar` de quem escolhe psicologia.
+
+### Os casos que verifiquei
+
+A 390, 360 e 1280 px, na app de testes (o script `capturas.cjs` do scratchpad, com medidas tiradas no browser):
+- a Inês do exemplo;
+- um consultório com o retrato, as horas livres, o aviso à vista, consultório e online, e o inglês;
+- o mesmo consultório com a sala no vão, e só com a luz;
+- só online, com poucas vagas, um nome muito comprido em três linhas na placa e oito áreas (os nomes compridos das lombadas partem-se em duas colunas, dentro do livro);
+- a clínica com as caras de três pessoas e as horas de duas (o «Com quem?»), e a mesma com a sala;
+- uma clínica de seis («e mais 3 na equipa»);
+- sem vagas, sem fotografia, com logótipo e sem horas;
+- o aviso de privacidade e a página de um texto.
+
+**As medidas da entrada,** iguais às da maquete:
+- a porta mede 222 × 349 a 390 px, 192 × 302 a 360 e 380 × 598 a 1280;
+- a placa mede 124 × 55 no telemóvel e 196 × 77 no computador, a 23% da altura da porta;
+- da placa ao aro vão 27, 25 e 55 px;
+- o rosto fica a 50% da largura e a 34% da altura do vão.
+
+**Em todos os casos:**
+- nada passa da largura;
+- a frase é o único `h1`, e o primeiro contacto da abertura é o botão principal;
+- o que está escrito na parede acaba antes do rodapé;
+- o nome de cada lombada está inteiro dentro do livro.
+
+**Com o movimento ligado:** a porta abre sem triângulos de fundo em nenhum instante (as capturas a 0,6 s, 1,2 s e 2,8 s estão em `porta-a-abrir.png`), e a página percorrida de meio em meio ecrã nunca passa da largura, a 360, 390 e 1280 px.
+
+As capturas estão em `capturas/sala-motor/`:
+- `<caso>-<largura>-ecra.png`: o primeiro ecrã, sem a faixa «Este é um site de exemplo»;
+- a Inês e a clínica também em página inteira (`-inteira.png`);
+- `lado-a-lado-390.png`: a maquete e o motor;
+- `porta-a-abrir.png`;
+- `desenhos-1280.png` e `desenhos-390.png`: «Os desenhos» na página principal;
+- `aspeto-app-psicologia-390.png` e `aspeto-app-nutricao-390.png`: «O aspeto do site» na app, com e sem a Sala;
+- `estante-oito-areas.png`: a estante com oito áreas e nomes compridos, a 360, 390 e 1280 px.
+
+### Os testes
+
+Com a app de testes compilada de novo e o código final:
+
+| Teste | Resultado |
+|---|---|
+| `npm test -- familias identidade pesos personalizar clinicas novidades agenda vagas textos aspeto unicidade biblioteca` | todos passaram: `familias` 129, `identidade` 44, `pesos` 18, `personalizar` 67, `clinicas` 22, `novidades` 87, `agenda` 42, `vagas` 12, `textos` 56, `aspeto` 23, `unicidade` 17, `biblioteca` 27 |
+| `npm run test:larguras` | 82 de 82 (as 80 de antes e as duas páginas da Inês na Sala) |
+| `npm run test:contraste` | 10 de 10 (as 48 pré-visualizações do `/comecar`, já de psicologia e com a Sala em primeiro, as 6 famílias com os tons difíceis, os 6 exemplos e o pedido em 3 toques) |
+| `npm run test:velocidade` | 18 de 18: na Sala, o LCP entre 1,82 e 2,23 s (até 2,5) e o CLS a 0. Nas seis famílias, de 1,34 a 2,35 s. Numa primeira volta, a correr ao mesmo tempo que as capturas, a Editorial chegou aos 2,55 s; sozinho, passa |
+
+**Os pesos da Sala** (o teste `pesos`, nos três casos completos):
+- o HTML tem de 11,7 a 11,8 KB (até 15);
+- o CSS tem 11,4 KB (até 12; sobram cerca de 600 bytes comprimidos);
+- o JS tem 3,6 KB (até 5);
+- as letras pesam 85,0 KB (até 90);
+- a imagem do topo vai de 24,7 a 63,9 KB (até 150).
+
+**O que mudou nos testes:**
+- `familias`:
+  - a Inês na Sala na lista dos exemplos;
+  - verificações novas da Sala: a parte legal e a caixa de crise junto dos botões; a entrada (a placa, as vagas, a porta e o retrato recortado pelo foco); a frase com «em Braga»; o monograma na placa; a placa do horário, a estante, os cartões, o caminho e as fotografias; as cadeiras, a janela, o ecrã, o retrato pendurado, os diplomas, as placas de direção, as cartas e a campainha; o sol de secção para secção; e «consulta», sempre;
+  - a publicação com as letras e as licenças, e sem fotografias, só a luz no vão;
+  - a Sala num site que deixa de ser de psicologia: publica-se no Atelier, a escolha fica guardada, e volta à Sala;
+  - a pré-visualização do `/comecar` na psicologia e na nutrição;
+  - os seis desenhos na página principal, com «Feito para a psicologia»;
+- `identidade`: a Sala só da psicologia, as profissões de um site, as propostas (a Sala em primeiro na psicologia, nunca nas outras, numa clínica com várias nem sem profissão, e «Ver outras três»), «Feita para a psicologia», as peças fixas e o monograma. As 7.776 paletas (as seis famílias) cumprem o contraste;
+- `clinicas`, `contraste`, `sitesCompletos` (`pesos` e `velocidade`), `larguras` e `biblioteca`: a Sala e a Inês na Sala nas listas. No `contraste`, as propostas da pré-visualização passaram a ser de psicologia, com a Sala em primeiro.
+
+**O que falhou pelo caminho e corrigi:**
+- numa clínica, as caras no vão ficavam com faixas vazias entre elas: dentro de um `<picture>` (que é `display: contents`), o `<source>` contava como uma linha da grelha;
+- a 360 px, numa clínica, as placas desciam até ao rodapé. Agora começam mais acima e, se não couberem, a cena cresce, com a porta assente no chão;
+- no `test:larguras`, os nomes das lombadas saíam 2 px da caixa: a Spectral é mais alta do que a entrelinha de 1,1 (passou a 1,45). Para continuarem a caber, as lombadas têm menos margem e, abaixo de 390 px, ficam até seis;
+- a 280 e a 320 px, os cartões de visita saíam da largura: com o `aspect-ratio`, a altura do texto alargava a coluna da grelha (passou a `minmax(0, 1fr)`). A frase de abertura encolhe até 28 px nesses ecrãs.
+
+### O que fica por fazer
+
+1. **As peças fora do site** (a imagem de partilha dos links, a imagem das vagas da app, os cartões e o cartaz) usam, por agora, a composição da Essencial, com o monograma na placa de latão e a Spectral, como o Caderno. Ficam para quando estas peças passarem a seguir os primeiros ecrãs de todas as famílias.
+2. **O cartão da proposta** no `/comecar` e em «O aspeto» é o de todas as famílias (o nome, o botão e três cores, que na Sala são o acento, o latão e a madeira escura), com «Feita para a psicologia». O cartão próprio descrito acima («No cartão de proposta do «Experimenta»») entra com as miniaturas.
+3. **As perguntas 2, 3, 4 e 5** de «O que falta decidir» continuam abertas: os campos por paragem do caminho, a ampliação do retrato (fixa em 1,32), a fotografia do vão sem retrato (a primeira da galeria) e o aviso (ficou num cartão de papel).
+4. **O «Experimenta» sem a Sala:** se o dono a quiser lá, pode entrar como quarta proposta marcada «Feita para a psicologia». O «Continuar» já a deixa de fora se a profissão escolhida no `/comecar` não for psicologia.
+5. **«Ver os horários livres»** parte-se em duas linhas na coluna estreita da parede, no telemóvel.
+6. **O peso:** sobram cerca de 600 bytes comprimidos no CSS e 5 KB nas letras. Uma mudança que junte CSS à Sala tem de tirar outro tanto.
+7. **A segunda e a terceira famílias da psicologia** (o Jardim e o Horizonte) e as das outras profissões entram em `EXCLUSIVAS` quando passarem para o motor. O código já as põe em primeiro e as marca com a profissão.
+8. **O modo escuro:** como as outras famílias, não tem.

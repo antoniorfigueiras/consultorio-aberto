@@ -1,0 +1,89 @@
+{
+  "imagens": "exemplo-marta",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Marta Exemplo",
+    "titulo": "Psicóloga clínica",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "caderno",
+      "semente": "marta-exemplo",
+      "matiz": 205,
+      "croma": 0.1,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": { "inicio": "sala" }
+    },
+    "galeria": ["marta-exemplo-1.jpg", "marta-exemplo-2.jpg", "marta-exemplo-3.jpg"],
+    "frase": "Psicologia para crianças e adolescentes, em Aveiro e online.",
+    "apresentacao": "Acompanho crianças, adolescentes e as suas famílias na ansiedade, no comportamento, nas dificuldades de aprendizagem e na autoestima. No consultório, em Aveiro, e online por videochamada.",
+    "consultasOnde": "No consultório, em Aveiro, e online por videochamada.",
+    "online": "sim",
+    "cidade": "Aveiro",
+    "vagas": "sim",
+    "horario": ["Segunda a sexta, das 10h às 19h", "Sábado de manhã, só no consultório"],
+    "duracao": "50 minutos",
+    "preco": "50 €",
+    "servicos": [
+      { "nome": "Primeira consulta", "duracao": "60 minutos", "preco": "55 €", "nota": "Só com os pais, para conhecer o pedido e a história da criança" },
+      { "nome": "Consulta de psicologia", "duracao": "50 minutos", "preco": "50 €", "modo": "No consultório e online" },
+      { "nome": "Reunião com a escola", "duracao": "45 minutos", "preco": "40 €", "nota": "Com o acordo dos pais" }
+    ],
+    "formacao": ["Mestrado em Psicologia Clínica e da Saúde", "Formação em intervenção com crianças e famílias", "Membro efetivo da Ordem dos Psicólogos Portugueses"],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": ["Crianças", "Adolescentes", "Famílias"],
+    "areas": ["Ansiedade", "Comportamento", "Dificuldades de aprendizagem", "Autoestima", "Sono", "Parentalidade"],
+    "tom": "proximo",
+    "textosDasAreas": {
+      "Ansiedade": "Medos, preocupações e dores de barriga antes da escola: perceber o que está por trás e encontrar formas de lhes responder.",
+      "Comportamento": "Birras, conflitos e regras difíceis de cumprir, em casa ou na escola, com a família a fazer parte do plano.",
+      "Dificuldades de aprendizagem": "Para crianças e jovens a quem a escola custa mais, e para as famílias que os querem ajudar.",
+      "Autoestima": "Para crianças e adolescentes que desistem depressa ou dizem muitas vezes que não são capazes.",
+      "Sono": "Dificuldade em adormecer, acordar a meio da noite ou medo do escuro: rotinas para a hora de deitar.",
+      "Parentalidade": "Para mães e pais com dúvidas, cansaço ou a sensação de que nada está a correr como esperavam."
+    },
+    "comoTrabalho": [
+      "Com as crianças mais pequenas, o trabalho faz-se através do jogo, do desenho e da conversa. Com os adolescentes, sobretudo da conversa, ao ritmo de cada um.",
+      "Os pais fazem parte do acompanhamento: combinamos os objetivos em conjunto e, quando faz sentido, falo também com a escola."
+    ],
+    "comoChegar": [
+      "O consultório fica no rés-do-chão, com entrada direta da rua e sem degraus. Há estacionamento na rua e uma paragem de autocarro a dois minutos.",
+      "Na sala de espera há livros e jogos para os irmãos."
+    ],
+    "comoOnline": [
+      "As consultas online servem sobretudo os adolescentes e as conversas com os pais.",
+      "Antes da primeira, envio por email o link e o que é preciso ter à mão."
+    ],
+    "naoAcompanho": [
+      "Adultos: indico colegas que trabalham com esta idade",
+      "Avaliações para tribunal ou para processos de regulação das responsabilidades parentais"
+    ],
+    "perguntas": [
+      { "pergunta": "Os pais estão presentes nas consultas?", "resposta": "Na primeira consulta, sim, e sem a criança. Depois, depende da idade: com os mais pequenos, os pais participam numa parte de cada consulta; com os adolescentes, combinamos em conjunto." },
+      { "pergunta": "Como explico à criança que vai ao psicólogo?", "resposta": "Com palavras simples e verdadeiras: que vai conhecer alguém que ajuda as crianças com o que as preocupa, a brincar e a conversar. Na primeira consulta, dou algumas sugestões." }
+    ],
+    "primeiraConsulta": "A primeira consulta é só com os pais. Conversamos sobre o que os preocupa, a história da criança e o dia a dia em casa e na escola. No fim, combinamos os próximos passos.",
+    "sobre": [
+      "Sou psicóloga clínica e trabalho com crianças, adolescentes e as suas famílias.",
+      "Acompanho cada criança ao seu ritmo, em articulação com os pais, a escola e outros profissionais de saúde."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 20, 3810-000 Aveiro",
+    "mapa": "",
+    "telefone": "+351 900 000 004",
+    "whatsapp": "+351 900 000 004",
+    "email": "marta@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "birras-quando-pedir-ajuda",
+        "titulo": "Birras: quando vale a pena pedir ajuda",
+        "corpo": "As birras fazem parte do crescimento, sobretudo entre os 2 e os 5 anos. São a forma de a criança mostrar o que ainda não consegue dizer por palavras: o cansaço, a frustração, a vontade de fazer sozinha.\n\n## Quando vale a pena falar com um psicólogo\n\n- As birras são muito frequentes ou muito longas, e não diminuem com a idade.\n- A criança magoa-se a si própria ou aos outros.\n- O dia a dia da família, da escola ou do infantário começa a girar à volta delas.\n- Os pais sentem que já tentaram tudo e estão esgotados.\n\n## O que pode ajudar em casa\n\nRotinas previsíveis, avisar antes das mudanças e dar nome ao que a criança sente ajudam muitas vezes. Durante a birra, mais do que explicar, importa ficar por perto e manter a calma.\n\nSe tiver dúvidas, uma conversa com um psicólogo ajuda a perceber o que se passa e o que fazer a seguir.",
+        "criadoEm": "2026-10-28T10:00:00.000Z"
+      }
+    ]
+  }
+}

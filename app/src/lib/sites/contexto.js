@@ -93,16 +93,20 @@ export function contextoDoSite(cliente, ligacoes) {
   // ---------- Imagens: a JPG e, no site publicado, também WebP nas larguras que a fotografia tem ----------
   // foco: o ponto mais importante da fotografia (a cara, num retrato), em percentagem (lib/imagens/fotografias.js); os cortes de
   // cada família centram-se nele (comuns.js, imagemHtml)
+  // e a proporção (a largura a dividir pela altura), para os recortes que a precisam de saber (o retrato no vão da porta,
+  // na Sala)
   const srcDe = (nome) => ligacoes.raizFotografia + nome;
-  const imagem = (nome, alt) =>
-    nome
-      ? {
-          src: srcDe(nome),
-          alt,
-          srcset: ligacoes.comWebp ? versoesWebp(nome).map(({ largura, real }) => `${srcDe(nomeWebp(nome, largura))} ${real}w`).join(', ') : '',
-          foco: infoDaFotografia(nome, cliente.pastaImagens)?.foco ?? null,
-        }
-      : null;
+  const imagem = (nome, alt) => {
+    if (!nome) return null;
+    const info = infoDaFotografia(nome, cliente.pastaImagens);
+    return {
+      src: srcDe(nome),
+      alt,
+      srcset: ligacoes.comWebp ? versoesWebp(nome).map(({ largura, real }) => `${srcDe(nomeWebp(nome, largura))} ${real}w`).join(', ') : '',
+      foco: info?.foco ?? null,
+      proporcao: info?.largura && info?.altura ? info.largura / info.altura : null,
+    };
+  };
   // Numa clínica não há retrato: a abertura com pessoas é a das caras da equipa (familias/comuns.js, carasDaEquipa); uma
   // fotografia de grupo vai com as do espaço
   const retrato = clinica ? null : imagem(dados.fotografia, `Fotografia de ${dados.nome}`);

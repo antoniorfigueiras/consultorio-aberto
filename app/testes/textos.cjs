@@ -35,6 +35,11 @@ executar(async () => {
   verificar(`bloqueia as ${proibidas.length} frases proibidas`, falharam.length === 0, falharam.join(' | '));
   verificar('com maiúsculas e sem acentos também', bloqueia('A ÚNICA CLÍNICA') && bloqueia('a unica clinica') && bloqueia('EFICÁCIA comprovada'));
   verificar('perder 10 kg bloqueia na nutrição', bloqueia('Ajudamos a perder 10 kg.', { profissao: 'nutricao' }) && bloqueia('Emagrecer até 5 quilos', { profissao: 'nutricao' }));
+  verificar(
+    'as palavras das dietas avisam, e a gestão do peso passa',
+    ['Ajudo a perder peso.', 'Um plano para emagrecer.', 'Programa detox.', 'Os superalimentos da época.'].every((texto) => avisa(texto, { profissao: 'nutricao' }) && !bloqueia(texto, { profissao: 'nutricao' })) &&
+      !avisa('Gestão do peso e alimentação saudável.', { profissao: 'nutricao' }),
+  );
   verificar('a psicoterapia bloqueia na psicologia, sem o título', bloqueia('Consultas de psicoterapia.') && !bloqueia('Consultas de psicoterapia.', { especialidade: true }));
   verificar('"especialista" passa com o título declarado', !bloqueia('Especialista em Nutrição Clínica.', { profissao: 'nutricao', especialidade: true }));
 

@@ -166,7 +166,8 @@ executar(async () => {
     await juntar('logotipo', await fotografia({ largura: 600, altura: 200, cor: '#14352D' }));
     verificar('e um com fundo próprio vê-se em qualquer fundo: sem placa', base.cliente('Rita Fotografias').dados.logotipoTom === '' && lerPublicado(app, rita.slug).includes('class="topo__logotipo"') && tomDoLogotipoNoSite(lerPublicado(app, rita.slug)) === '');
     await obter('/api/meu/imagens', { method: 'DELETE', ...json({ tipo: 'logotipo' }, sessao) });
-    verificar('tirar o logótipo põe o nome de volta no cabeçalho', !base.cliente('Rita Fotografias').dados.logotipo && lerPublicado(app, rita.slug).includes('class="topo__nome"'));
+    // Na página inicial, o nome do cabeçalho fica só para os leitores de ecrã (topo__nome--na-capa, desde 9/11/2026)
+    verificar('tirar o logótipo põe o nome de volta no cabeçalho', !base.cliente('Rita Fotografias').dados.logotipo && lerPublicado(app, rita.slug).includes('<span class="topo__nome'));
 
     // ---------- Na app, o pedido de marcação desliga-se (o aspeto tem o teste aspeto) ----------
     const campos = Object.fromEntries(['telefone', 'whatsapp', 'email', 'consultasOnde', 'online', 'cidade', 'morada', 'duracao', 'preco', 'frase', 'apresentacao', 'areas', 'sobre'].map((nome) => [nome, rita.dados[nome]]));

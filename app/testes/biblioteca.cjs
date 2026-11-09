@@ -53,7 +53,7 @@ executar(async () => {
     let html = await r.text();
     const serenas = aberturas(psicologia, { tom: 'sereno', ondeTexto: 'na tua cidade e online' });
     verificar('a pré-visualização já mostra a frase da biblioteca, "na tua cidade" antes de haver cidade', serenas.some((frase) => html.includes(escapar(frase))), serenas.join(' | '));
-    verificar('e os textos das áreas', html.includes(escapar(psicologia.areas[Object.keys(psicologia.areas)[0]].sereno)) || /indice__texto|seixo__texto|azulejo__descricao|cartoes-areas__texto/.test(html));
+    verificar('e os textos das áreas', html.includes(escapar(psicologia.areas[Object.keys(psicologia.areas)[0]].sereno)) || /indice__texto|seixo__texto|azulejo__descricao|cartoes-areas__texto|corrigidas__texto|areas__texto/.test(html));
 
     // ---------- O site publicado ----------
     const admin = await entrarNoPainel();
@@ -63,8 +63,8 @@ executar(async () => {
     verificar('o site publicado tem a frase de abertura', html.includes(escapar(ana.dados.frase)));
     verificar('e o texto de cada área, por baixo do nome', areas.includes(escapar(psicologia.areas.Ansiedade.proximo)) && areas.includes('Escrita criativa'));
 
-    // As quatro famílias, nos exemplos (cada um com os textos das áreas no seu tom)
-    for (const [exemplo, classe] of [['ines', 'indice__texto'], ['rita', 'seixo__texto'], ['nutricao', 'azulejo__descricao'], ['teresa', 'cartoes-areas__texto']]) {
+    // As seis famílias, nos exemplos (cada um com os textos das áreas no seu tom)
+    for (const [exemplo, classe] of [['ines', 'indice__texto'], ['rita', 'seixo__texto'], ['nutricao', 'azulejo__descricao'], ['teresa', 'cartoes-areas__texto'], ['marta', 'corrigidas__texto'], ['ines-sala', 'areas__texto']]) {
       const { dados } = lerJson('exemplos', `${exemplo}.json`);
       const pagina = seccaoDasAreas(await texto(`/exemplos/${exemplo}`));
       const textos = Object.values(dados.textosDasAreas ?? {});

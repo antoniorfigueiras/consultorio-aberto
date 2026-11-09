@@ -31,7 +31,7 @@ executar(async () => {
             for (const par of paleta.pares) if (par.contraste < par.minimo) falhas.push(`${familia} ${matiz}° ${estrategia}: ${par.frente} em ${par.fundo} ${par.contraste.toFixed(2)}`);
           }
   verificar(`as ${total} paletas cumprem o contraste em todos os pares com texto e ícones`, falhas.length === 0, falhas.slice(0, 5).join('; '));
-  verificar('há as 3 famílias da fase 1', ['editorial', 'atelier', 'mosaico'].every((familia) => FAMILIAS_COM_PALETA.includes(familia)));
+  verificar('há as 3 famílias da fase 1, a Essencial, o Caderno e a Sala', ['editorial', 'atelier', 'mosaico', 'essencial', 'caderno', 'sala'].every((familia) => FAMILIAS_COM_PALETA.includes(familia)));
 
   const uma = paletaDe({ familia: 'atelier', matiz: 200, croma: 0.12, estrategia: 'complementar', intensidade: 'viva' });
   const outra = paletaDe({ familia: 'atelier', matiz: 200, croma: 0.12, estrategia: 'complementar', intensidade: 'viva' });
@@ -99,6 +99,109 @@ executar(async () => {
   verificar('a cor das fotografias passa para as propostas', corDoGosto({ cores: 'fotografias', corDasFotografias: { matiz: 210, croma: 0.08 } }).matiz === 210);
   const [primeira] = propostasPara(caso);
   verificar('"Outra cor" muda a cor e mais nada', outraCor(primeira).matiz !== primeira.matiz && outraCor(primeira).familia === primeira.familia && outraCor(primeira).semente === primeira.semente);
+
+  // ---------- O Caderno (9/11/2026): a ordem nas propostas, o peso com crianças, as cores fixas e o monograma ----------
+  const { ordemDasFamilias, comCriancas, FAMILIAS_DAS_PROPOSTAS, APRESENTACAO } = await modulo('propostas');
+  verificar(
+    'o Caderno vem logo a seguir ao Atelier no "Em casa", em segundo no "Com energia" e no fim do "Em boas mãos"',
+    ordemDasFamilias('casa').slice(0, 2).join() === 'atelier,caderno' && ordemDasFamilias('energia')[1] === 'caderno' && ordemDasFamilias('maos').at(-1) === 'caderno',
+    ['casa', 'energia', 'maos'].map((sentir) => ordemDasFamilias(sentir).join()).join(' | '),
+  );
+  verificar(
+    'com crianças no "Para quem", ou na terapia da fala, o Caderno sobe duas posições (e entra nas três primeiras do "Em boas mãos")',
+    comCriancas({ paraQuem: ['Adultos', 'Crianças'] }) &&
+      comCriancas({ profissao: 'terapia-da-fala' }) &&
+      !comCriancas({ paraQuem: ['Adultos', 'Casais'], profissao: 'psicologia' }) &&
+      ordemDasFamilias('casa', { criancas: true })[0] === 'caderno' &&
+      propostasPara({ semente: 'criancas', gosto: { sentir: 'maos' }, criancas: true }).some((proposta) => proposta.familia === 'caderno') &&
+      !propostasPara({ semente: 'criancas', gosto: { sentir: 'maos' } }).some((proposta) => proposta.familia === 'caderno'),
+  );
+  verificar(
+    'o Caderno está nas propostas e no aspeto, com as três palavras',
+    FAMILIAS_DAS_PROPOSTAS.includes('caderno') && APRESENTACAO.caderno.palavras.join() === 'Cuidada,Familiar,Organizada' && FAMILIAS_COM_PALETA.includes('caderno'),
+  );
+  const { PAPEIS_DO_CADERNO } = await modulo('paleta');
+  const doCaderno = paletaDe({ familia: 'caderno', matiz: 140, croma: 0.1, estrategia: 'complementar', intensidade: 'viva' }).cores;
+  verificar(
+    'os papéis do Caderno têm cores fixas, iguais em todos os tons, e saem como variáveis (só no Caderno)',
+    doCaderno.postIt === PAPEIS_DO_CADERNO.postIt &&
+      paletaDe({ familia: 'caderno', matiz: 20 }).cores.separador3 === PAPEIS_DO_CADERNO.separador3 &&
+      cssDaPaleta(doCaderno).includes(`--post-it-rosa:${PAPEIS_DO_CADERNO.postItRosa}`) &&
+      cssDaPaleta(doCaderno).includes('--separador-1:') &&
+      !('postIt' in paletaDe({ familia: 'essencial', matiz: 140 }).cores),
+  );
+  const { monogramaSvg } = await modulo('monograma');
+  const fredoka = JSON.parse(require('node:fs').readFileSync(path.join(APP, 'modelos', 'sites', 'glifos', 'fredoka.json'), 'utf8'));
+  const noPostIt = monogramaSvg({ iniciais: 'ME', estilo: 'caderno', glifos: { normal: fredoka } }).svg;
+  verificar(
+    'o monograma do Caderno: as iniciais na Fredoka, a caneta, num post-it rodado',
+    fredoka.fonte === 'Fredoka SemiBold' && noPostIt.includes('<g transform="rotate(-4 50 50)"><rect x="9" y="9" width="82" height="82" rx="2" fill="var(--post-it)"/><g fill="var(--acento-texto)"><path') && (noPostIt.match(/<path /g) ?? []).length === 2,
+  );
+  // ---------- A Sala (9/11/2026): só da psicologia, primeiro nas propostas, as peças fixas e o monograma ----------
+  const { EXCLUSIVAS, exclusivasPara, familiaServe, familiasPara, feitaPara, profissoesDe, profissaoDaFamilia } = await modulo('propostas');
+  verificar(
+    'a Sala é a família exclusiva da psicologia (e não está nas famílias para todos)',
+    EXCLUSIVAS.psicologia.join() === 'sala' && profissaoDaFamilia('sala') === 'psicologia' && profissaoDaFamilia('caderno') === '' && !ordemDasFamilias('maos').includes('sala') && FAMILIAS_DAS_PROPOSTAS.includes('sala'),
+  );
+  verificar(
+    'as profissões de um site: a de quem trabalha sozinho, ou as da equipa de uma clínica (sem profissão, a da clínica; sem nenhuma, a psicologia)',
+    profissoesDe({ profissao: 'nutricao' }).join() === 'nutricao' &&
+      profissoesDe({}).join() === 'psicologia' &&
+      profissoesDe({ tipo: 'clinica', profissao: 'psicologia', equipa: [{ profissao: 'nutricao' }, {}] }).join() === 'nutricao,psicologia' &&
+      profissoesDe({ tipo: 'clinica', profissao: 'psicologia', equipa: [{}, { profissao: 'psicologia' }] }).join() === 'psicologia',
+  );
+  verificar(
+    'a Sala serve só um site todo de psicologia (numa clínica com várias profissões, não); as famílias para todos servem sempre',
+    familiaServe('sala', ['psicologia']) && !familiaServe('sala', ['nutricao']) && !familiaServe('sala', ['psicologia', 'nutricao']) && familiaServe('atelier', ['nutricao', 'psicologia']) && exclusivasPara(['fisioterapia']).length === 0,
+  );
+  const naPsicologia = [];
+  const foraDela = [];
+  for (const caso of casos) {
+    const tres = propostasPara({ ...caso, profissoes: ['psicologia'] });
+    if (caso.ronda === 0 && (tres[0].familia !== 'sala' || tres.slice(1).some((proposta) => proposta.familia === 'sala'))) naPsicologia.push(`${caso.gosto.sentir}: ${tres.map((p) => p.familia).join()}`);
+    if (new Set(tres.map((proposta) => proposta.familia)).size !== 3) naPsicologia.push(`repetidas: ${tres.map((p) => p.familia).join()}`);
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (distancia(acento(tres[i]), acento(tres[j])) < (TONS[caso.gosto.cores] ? 0.05 : 0.1)) naPsicologia.push(`parecidas: ${tres[i].familia}-${tres[j].familia}`);
+    for (const profissoes of [['nutricao'], ['fisioterapia'], ['terapia-da-fala'], ['psicologia', 'nutricao'], []]) {
+      if (propostasPara({ ...caso, profissoes }).some((proposta) => proposta.familia === 'sala')) foraDela.push(`${profissoes.join('+') || 'sem profissão'}, ${caso.gosto.sentir}`);
+    }
+  }
+  verificar(
+    `na psicologia, a Sala é sempre a primeira proposta e as outras duas vêm das famílias para todos, pelo gosto, com acentos bem diferentes (${casos.length} gostos)`,
+    naPsicologia.length === 0,
+    naPsicologia.slice(0, 5).join('; '),
+  );
+  verificar('nas outras profissões, numa clínica com várias e na página principal (sem profissão), nunca a Sala', foraDela.length === 0, foraDela.slice(0, 5).join('; '));
+  const rondasNaPsicologia = [0, 1, 2].map((ronda) => propostasPara({ semente: 'sala', gosto: { sentir: 'casa' }, ronda, profissoes: ['psicologia'] }).map((proposta) => proposta.familia).join());
+  verificar(
+    '"Ver outras três" na psicologia continua pelas famílias para todos, e a Sala volta depois de as mostrar todas',
+    rondasNaPsicologia.join(' | ') === 'sala,atelier,caderno | essencial,editorial,mosaico | sala,atelier,caderno',
+    rondasNaPsicologia.join(' | '),
+  );
+  verificar(
+    'o cartão diz «Feita para a psicologia», e «O aspeto do site» mostra a Sala em primeiro só na psicologia',
+    feitaPara('sala') === 'Feita para a psicologia' && feitaPara('atelier') === '' && familiasPara(['psicologia'])[0] === 'sala' && familiasPara(['psicologia']).length === 6 && !familiasPara(['nutricao']).includes('sala'),
+  );
+  verificar('a Sala nas propostas, com as três palavras e sem "Outro padrão"', APRESENTACAO.sala.palavras.join() === 'Serena,Acolhedora,Discreta' && APRESENTACAO.sala.padrao === false);
+  const { PECAS_DA_SALA } = await modulo('paleta');
+  const daSala = paletaDe({ familia: 'sala', matiz: 250, croma: 0.2, estrategia: 'complementar', intensidade: 'viva' }).cores;
+  verificar(
+    'a areia, o latão e a madeira da Sala são fixos em todos os tons, e saem como variáveis (só na Sala); o acento muda',
+    daSala.fundo === '#EEE6DA' &&
+      paletaDe({ familia: 'sala', matiz: 20 }).cores.fundo === '#EEE6DA' &&
+      daSala.latao === PECAS_DA_SALA.latao &&
+      daSala.bloco2 === PECAS_DA_SALA.latao &&
+      cssDaPaleta(daSala).includes(`--latao-escuro:${PECAS_DA_SALA.lataoEscuro}`) &&
+      cssDaPaleta(daSala).includes('--lombada-3:') &&
+      !('latao' in paletaDe({ familia: 'caderno', matiz: 140 }).cores) &&
+      daSala.acento !== paletaDe({ familia: 'sala', matiz: 30 }).cores.acento,
+  );
+  const spectral = JSON.parse(require('node:fs').readFileSync(path.join(APP, 'modelos', 'sites', 'glifos', 'spectral.json'), 'utf8'));
+  const naPlaca = monogramaSvg({ iniciais: 'IE', estilo: 'sala', glifos: { normal: spectral } }).svg;
+  verificar(
+    'o monograma da Sala: as iniciais na Spectral, gravadas numa placa de latão com o filete',
+    spectral.fonte === 'Spectral Regular' && naPlaca.includes('fill="var(--latao)"/><rect x="8" y="8"') && naPlaca.includes('stroke="var(--latao-escuro)"') && naPlaca.includes('<g fill="var(--texto)"><path') && (naPlaca.match(/<path /g) ?? []).length === 2,
+  );
+
   // ---------- A passagem do desenho antigo (identidade/migracao.js) ----------
   const { identidadeDoAspetoAntigo } = await modulo('migracao');
   const doEscuro = identidadeDoAspetoAntigo({ estilo: 'escuro', cor: 'pinho', nome: 'Joana Silva', fotografia: 'joana.jpg' });

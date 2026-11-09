@@ -44,8 +44,9 @@ const larguraDe = (glifos, caracter, escala) => {
 /**
  * O monograma em SVG. estilo: 'editorial' (a segunda letra em itálico, a sobrepor ligeiramente a primeira),
  * 'atelier' (as letras sobre uma forma orgânica gerada pela semente), 'mosaico' (cada letra num azulejo) ou
- * 'essencial' (as letras num quadrado de cantos redondos).
- * glifos: { normal, italico? } com os objetos de modelos/sites/glifos/. cores: { letras, fundo, fundo2 } em
+ * 'essencial' (as letras num quadrado de cantos redondos), 'caderno' (as letras num post-it rodado) ou 'sala' (as
+ * letras gravadas numa placa de latão, com o filete).
+ * glifos: { normal, italico? } com os objetos de modelos/sites/glifos/. cores: { letras, fundo, fundo2, filete } em
  * hexadecimal (para o favicon) ou em var(--…) (no site). semente: para a forma do Atelier.
  * Devolve { svg, largura, altura } com o SVG sem tamanho fixo (viewBox), escondido dos leitores de ecrã.
  */
@@ -97,6 +98,51 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
       svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}>${fundo}<g fill="${cores.letras ?? 'var(--sobre-acento)'}">${partes.join('')}</g></svg>`,
       largura: lado,
       altura: lado,
+    };
+  }
+
+  if (estilo === 'caderno') {
+    // As letras escritas a caneta num post-it um pouco rodado, como um bilhete colado no caderno; duas letras largas
+    // encolhem para caberem
+    const lado = 100;
+    const espaco = 3;
+    let escalaLetra = 42 / normal.alturaMaiusculas;
+    const larguraTotal = (escala) => caracteres.reduce((soma, caracter) => soma + larguraDe(normal, caracter, escala), 0) + espaco * (caracteres.length - 1);
+    if (larguraTotal(escalaLetra) > 62) escalaLetra *= 62 / larguraTotal(escalaLetra);
+    let x = (lado - larguraTotal(escalaLetra)) / 2;
+    const partes = caracteres.map((caracter) => {
+      const [x1, y1] = (normal.letras[caracter] ?? normal.letras.A).caixa;
+      const parte = letra(normal, caracter, x - x1 * escalaLetra, (lado - normal.alturaMaiusculas * escalaLetra) / 2 + 2 - y1 * escalaLetra, escalaLetra).svg;
+      x += larguraDe(normal, caracter, escalaLetra) + espaco;
+      return parte;
+    });
+    const papel = `<rect x="9" y="9" width="82" height="82" rx="2" fill="${cores.fundo ?? 'var(--post-it)'}"/>`;
+    return {
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}><g transform="rotate(-4 50 50)">${papel}<g fill="${cores.letras ?? 'var(--acento-texto)'}">${partes.join('')}</g></g></svg>`,
+      largura: lado,
+      altura: lado,
+    };
+  }
+
+  if (estilo === 'sala') {
+    // As letras gravadas numa pequena placa de latão, com o filete por dentro (como a placa da entrada do site); a placa
+    // alarga com as letras, até ao dobro da altura
+    const espaco = 5;
+    const escalaLetra = 40 / normal.alturaMaiusculas;
+    const larguraDasLetras = caracteres.reduce((soma, caracter) => soma + larguraDe(normal, caracter, escalaLetra), 0) + espaco * (caracteres.length - 1);
+    const largura = Math.max(altura, Math.min(altura * 2, numero(larguraDasLetras + 52)));
+    let x = (largura - larguraDasLetras) / 2;
+    const partes = caracteres.map((caracter) => {
+      const [x1, y1] = (normal.letras[caracter] ?? normal.letras.A).caixa;
+      const parte = letra(normal, caracter, x - x1 * escalaLetra, (altura - normal.alturaMaiusculas * escalaLetra) / 2 - y1 * escalaLetra, escalaLetra).svg;
+      x += larguraDe(normal, caracter, escalaLetra) + espaco;
+      return parte;
+    });
+    const placa = `<rect width="${largura}" height="${altura}" rx="4" fill="${cores.fundo ?? 'var(--latao)'}"/><rect x="8" y="8" width="${largura - 16}" height="${altura - 16}" rx="2" fill="none" stroke="${cores.filete ?? 'var(--latao-escuro)'}" stroke-width="2.5"/>`;
+    return {
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}"${acessivel}>${placa}<g fill="${cores.letras ?? 'var(--texto)'}">${partes.join('')}</g></svg>`,
+      largura,
+      altura,
     };
   }
 

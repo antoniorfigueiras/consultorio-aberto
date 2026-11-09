@@ -1,0 +1,297 @@
+/* A página principal antes de abrir (pre-lancamento.html; pesquisa/17): carrega depois de estilos.css e só tem o que é
+   dela. A abertura em verde-pinho, com o bilhete do lugar na fila (a lista) no primeiro ecrã, para se distinguir da
+   página do produto, que volta no dia do lançamento; e secções mais curtas. */
+
+/* ---------- A abertura ---------- */
+/* isolation: o traço alperce do sublinhado (z-index -1) fica por cima do fundo da secção, e não por baixo */
+.pre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 28px 0 56px;
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.pre__grelha {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .pre {
+    padding: 72px 0 96px;
+  }
+
+  .pre__grelha {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 64px;
+  }
+}
+
+.pre .selo {
+  margin-bottom: 20px;
+  color: rgba(250, 247, 242, 0.82);
+}
+
+.pre h1 {
+  margin-bottom: 20px;
+  font-size: clamp(42px, 7vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--areia);
+}
+
+.pre__sub {
+  max-width: 30em;
+  margin-bottom: 12px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: rgba(250, 247, 242, 0.86);
+}
+
+.pre__outras {
+  font-size: 15px;
+  color: rgba(250, 247, 242, 0.72);
+}
+
+/* ---------- O bilhete: o lugar na fila, com o formulário da lista ---------- */
+.bilhete {
+  padding: 24px 22px 20px;
+  border-radius: 24px;
+  background: var(--branco);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  color: var(--tinta);
+}
+
+@media (min-width: 980px) {
+  .bilhete {
+    padding: 32px 32px 26px;
+  }
+}
+
+.bilhete__titulo {
+  margin-bottom: 6px;
+  font-family: var(--letra-titulos);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.bilhete__texto {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+.bilhete__contagem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--salva);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bilhete__contagem b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* O corte picotado de um bilhete: duas meias-luas da cor da abertura nas pontas e uma linha tracejada entre elas */
+.bilhete__corte {
+  position: relative;
+  height: 24px;
+  margin: 14px -22px 10px;
+  background:
+    radial-gradient(circle at 0 50%, var(--tinta) 11px, transparent 11.5px) left / 24px 24px no-repeat,
+    radial-gradient(circle at 100% 50%, var(--tinta) 11px, transparent 11.5px) right / 24px 24px no-repeat;
+}
+
+@media (min-width: 980px) {
+  .bilhete__corte {
+    margin-inline: -32px;
+  }
+}
+
+.bilhete__corte::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  left: 20px;
+  border-top: 2px dashed var(--borda);
+}
+
+.bilhete .lista__formulario {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bilhete .lista__formulario .botao {
+  width: 100%;
+}
+
+.bilhete__nota {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+/* ---------- As secções curtas ---------- */
+.pre__seccao {
+  padding: 64px 0;
+}
+
+@media (min-width: 980px) {
+  .pre__seccao {
+    padding: 104px 0;
+  }
+}
+
+.pre__seccao h2 {
+  margin-bottom: 32px;
+}
+
+/* O que tens no primeiro dia: quatro cartões, um por linha no telemóvel, dois a partir de 700 px e quatro a partir de
+   1040 px */
+.pre__inclui {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .pre__inclui {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1040px) {
+  .pre__inclui {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pre__inclui li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--branco);
+}
+
+@media (min-width: 1040px) {
+  .pre__inclui li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 24px;
+  }
+}
+
+.pre__icone {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--salva);
+  color: var(--tinta);
+}
+
+@media (min-width: 1040px) {
+  .pre__icone {
+    grid-row: auto;
+  }
+}
+
+.pre__inclui h3 {
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pre__inclui p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+/* O preço: no telemóvel, o texto, o cartão e depois o piloto e as clínicas; a partir de 900 px, o texto e o piloto à
+   esquerda e o cartão à direita */
+.pre__preco {
+  display: grid;
+  grid-template-areas: 'texto' 'cartao' 'extra';
+  gap: 24px;
+  align-items: start;
+}
+
+.pre__preco-texto {
+  grid-area: texto;
+}
+
+.pre__preco .preco__cartao {
+  grid-area: cartao;
+}
+
+.pre__preco-extra {
+  grid-area: extra;
+}
+
+@media (min-width: 900px) {
+  .pre__preco {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas: 'texto cartao' 'extra cartao';
+    gap: 0 56px;
+  }
+}
+
+.pre__preco-texto > p,
+.pre__preco-extra > p {
+  max-width: 34em;
+  margin-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--grafite);
+}
+
+.pre__preco .pre__fundador {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--salva);
+  color: var(--tinta);
+  font-size: 15px;
+}
+
+.pre__clinicas a {
+  color: var(--tinta);
+}
+
+/* A barra fixa do telemóvel: escondida enquanto o bilhete da lista está no ecrã (o script no fim da página) */
+.barra-movel {
+  transition: transform 0.25s ease, visibility 0s;
+}
+
+.barra-movel--escondida {
+  visibility: hidden;
+  transform: translateY(110%);
+  transition: transform 0.25s ease, visibility 0s 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-movel,
+  .barra-movel--escondida {
+    transition: none;
+  }
+}

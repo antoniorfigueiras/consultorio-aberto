@@ -52,6 +52,113 @@ const FAMILIAS = {
     acento: { suave: 0.11, viva: 0.15, neutra: 0.14 },
     blocoEscuro: { tom: 'base', croma: 0.05, luz: 0.27 },
   },
+  // O Caderno: o papel creme e as notas brancas, a tinta escura no tom da pessoa e a caneta (o acento, as ligações e a
+  // letra à mão) também. Os objetos colados no caderno têm cores fixas, porque são a cara da família (PAPEIS_DO_CADERNO).
+  caderno: {
+    fundo: { tom: 95, croma: [0.006, 0.01, 0.013], luz: 0.993 },
+    superficie: { tom: 95, croma: 0, luz: 1 },
+    superficieForte: { tom: 80, croma: [0.012, 0.016, 0.02], luz: 0.925 },
+    texto: { tom: 'base', croma: 0.045, luz: 0.26 },
+    textoSuave: { tom: 'base', croma: 0.035, luz: 0.43 },
+    acento: { suave: 0.12, viva: 0.16, neutra: 0.15 },
+    blocoEscuro: { tom: 'base', croma: 0.05, luz: 0.28 },
+    fixas: 'caderno',
+  },
+  // A Sala (só na psicologia): a areia da parede, o papel das placas, o chão do rodapé e a tinta castanha ficam fixos,
+  // como na maquete; o acento (o botão, as ligações, a primeira lombada) é o de cada site. O latão, a madeira, as
+  // lombadas e as luzes da janela também são fixos (PECAS_DA_SALA).
+  sala: {
+    fundo: { tom: 78, croma: 0.018, luz: 0.928 },
+    superficie: { tom: 85, croma: 0.006, luz: 0.986 },
+    superficieForte: { tom: 78, croma: 0.028, luz: 0.887 },
+    texto: { tom: 62, croma: 0.013, luz: 0.27 },
+    textoSuave: { tom: 62, croma: 0.02, luz: 0.44 },
+    acento: { suave: 0.11, viva: 0.15, neutra: 0.13 },
+    blocoEscuro: { tom: 58, croma: 0.035, luz: 0.32 },
+    fixas: 'sala',
+  },
+};
+
+/**
+ * As cores fixas do Caderno (pesquisa/maquetes-familias/caderno.md): os papéis que levam texto (os post-its, o marcador,
+ * os separadores e as cartolinas) e os que só enfeitam (o quadriculado, a margem, a cortiça, o pionés, a espiral, a
+ * fita-cola). Vão para o :root como as outras, para o CSS da família só usar variáveis, e o contraste do texto e da
+ * caneta em cada papel com texto é garantido aqui, em todos os tons (o teste identidade verifica os pares).
+ */
+export const PAPEIS_DO_CADERNO = {
+  // Com texto por cima
+  postIt: '#FFE680',
+  postItRosa: '#FFD3DE',
+  marcador: '#EEFB76',
+  separador1: '#FFE07A',
+  separador2: '#FFC8D5',
+  separador3: '#BDE5D6',
+  separador4: '#CBD7F6',
+  separador5: '#F8D2AF',
+  cartolina1: '#D4E8F3',
+  cartolina2: '#FCDCCB',
+  cartolina3: '#DDEFCB',
+  // Só a enfeitar, sem texto por cima
+  quadricula: '#E6EDF6',
+  margem: '#E1675C',
+  pauta: '#DCE5F1',
+  dobra: '#E6DFCF',
+  corte: '#8E9AAD',
+  clip: '#6B7689',
+  fita: '#E4D3A8',
+  cortica: '#C99D6D',
+  corticaPonto: '#AF8357',
+  corticaClara: '#DBB78D',
+  moldura: '#8B6744',
+  molduraEscura: '#6E5034',
+  alfinete: '#CF4A42',
+  alfineteBrilho: '#F4A39B',
+  argola: '#A3ACBB',
+  furo: '#3B4257',
+};
+// Os papéis do Caderno com texto: o texto escuro lê-se em todos; a caneta (o acento como texto, a letra à mão), o foco e
+// o ponto das vagas, nos dois post-its
+const PAPEIS_COM_TEXTO = ['postIt', 'postItRosa', 'marcador', 'separador1', 'separador2', 'separador3', 'separador4', 'separador5', 'cartolina1', 'cartolina2', 'cartolina3'];
+const PAPEIS_COM_CANETA = ['postIt', 'postItRosa'];
+
+/**
+ * As peças fixas da Sala (pesquisa/maquetes-familias/sala.md, «A paleta e os contrastes»): o latão da placa, as lombadas
+ * da estante, o traço dos desenhos, a madeira, a folha da porta, o balcão e as luzes da janela. Vão para o :root como as
+ * do Caderno, e o contraste de cada peça com texto é garantido aqui (o teste identidade verifica os pares). A primeira
+ * lombada é o acento de cada site, no CSS.
+ */
+export const PECAS_DA_SALA = {
+  // Com a tinta por cima: a placa de latão (o nome e o título gravados), as lombadas claras e a folha das cartas abertas
+  latao: '#D4BF99',
+  lataoClaro: '#E8DCC2',
+  lombada2: '#D8C8AC',
+  lombada4: '#E7D3C1',
+  lombada6: '#CBD1B3',
+  luzForte: '#FFF8EB',
+  // Com o papel por cima (as lombadas escuras)
+  lombada3: '#56653A',
+  lombada5: '#6C5949',
+  // O traço dos desenhos e dos ícones (3:1 na parede, no papel e no chão)
+  traco: '#6F5E4F',
+  // Só a enfeitar, sem texto por cima: os contornos, os parafusos, a madeira, a folha da porta, o balcão, o fundo do vão
+  // e o sol da janela, da manhã ao fim da tarde (sempre mais claro do que a parede)
+  linhaForte: '#A3927C',
+  lataoEscuro: '#8C7450',
+  madeira: '#A9876A',
+  madeiraEscura: '#765A42',
+  porta: '#E7DDCF',
+  tampo: '#E2D4BF',
+  paredeFunda: '#E3D9CA',
+  luzManha: '#F9F6EF',
+  luzTarde: '#FBEFDD',
+};
+
+// As cores fixas de cada família que as tem: as que levam o texto escuro por cima, as que levam a caneta (o acento como
+// texto), as que levam o papel (a superfície) e as que levam um traço ou um ícone. O bloco 2 é o que se vê nas amostras
+// das propostas (o post-it no Caderno, o latão na Sala).
+const FIXAS = {
+  caderno: { cores: PAPEIS_DO_CADERNO, comTexto: PAPEIS_COM_TEXTO, comCaneta: PAPEIS_COM_CANETA, comPapel: [], bloco2: 'postIt' },
+  sala: { cores: PECAS_DA_SALA, comTexto: ['latao', 'lataoClaro', 'lombada2', 'lombada4', 'lombada6', 'luzForte'], comCaneta: [], comPapel: ['lombada3', 'lombada5'], bloco2: 'latao' },
 };
 
 export const FAMILIAS_COM_PALETA = Object.keys(FAMILIAS);
@@ -87,13 +194,18 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
   fixa('superficie', perfil.superficie);
   fixa('superficieForte', perfil.superficieForte);
   const fundos = [cores.fundo, cores.superficie];
+  // As cores fixas do Caderno e da Sala (sem elas, listas vazias e tudo como antes)
+  const fixas = FIXAS[perfil.fixas] ?? { cores: {}, comTexto: [], comCaneta: [], comPapel: [] };
+  const papeis = fixas.cores;
+  const comTexto = fixas.comTexto.map((nome) => papeis[nome]);
+  const comCaneta = fixas.comCaneta.map((nome) => papeis[nome]);
 
-  // O texto: o corpo com 7:1 no fundo e nas superfícies, e pelo menos 4,6:1 na superfície forte
+  // O texto: o corpo com 7:1 no fundo e nas superfícies (e nas cores fixas com texto), e pelo menos 4,6:1 na superfície forte
   const texto = perfil.texto;
   cores.texto = luzComContraste({
     C: texto.croma,
     h: tomDe(texto.tom, base),
-    contra: fundos,
+    contra: [...fundos, ...comTexto],
     minimo: MINIMOS.corpo,
     preferida: texto.luz,
     max: 0.4,
@@ -122,11 +234,12 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
     cores.sobreAcento = '#FFFFFF';
   }
 
-  // O acento como texto (ligações, números, pequenos títulos), com 4,6:1 em todos os fundos
+  // O acento como texto (ligações, números, pequenos títulos), com 4,6:1 em todos os fundos (no Caderno, é também a caneta
+  // da letra à mão e dos desenhos, e escreve nos post-its)
   cores.acentoTexto = luzComContraste({
     C: Math.min(cromaAcento, 0.14),
     h: tomAcento,
-    contra: todosOsFundos,
+    contra: [...todosOsFundos, ...comCaneta],
     minimo: MINIMOS.texto,
     preferida: 0.46,
     max: 0.6,
@@ -137,7 +250,7 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
 
   // Ícones, foco e linhas
   cores.icone = cores.acentoTexto;
-  cores.foco = luzComContraste({ C: Math.min(cromaAcento, 0.15), h: tomAcento, contra: fundos, minimo: MINIMOS.icone, preferida: 0.55, max: 0.7 }).hex;
+  cores.foco = luzComContraste({ C: Math.min(cromaAcento, 0.15), h: tomAcento, contra: [...fundos, ...comCaneta], minimo: MINIMOS.icone, preferida: 0.55, max: 0.7 }).hex;
   cores.linha = oklchParaHex([0.86, 0.02, tomDe(texto.tom, base)]);
 
   // Os blocos de cor (o Mosaico vive deles; nas outras famílias são o acento, a superfície forte e um escuro)
@@ -148,7 +261,8 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
     const tomSegundo = tom(base + segundo[estrategia]);
     cores.bloco2 = luzComContraste({ C: segundo.croma, h: tomSegundo, contra: [cores.texto], minimo: MINIMOS.corpo, preferida: segundo.luz, min: 0.78 }).hex;
   } else {
-    cores.bloco2 = cores.superficieForte;
+    // No Caderno, o post-it amarelo; na Sala, o latão (é o que se vê nas amostras das propostas)
+    cores.bloco2 = fixas.bloco2 ? papeis[fixas.bloco2] : cores.superficieForte;
   }
   cores.sobreBloco2 = cores.texto;
   const escuro = perfil.blocoEscuro;
@@ -160,11 +274,14 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
   cores.padrao2 = perfil.segundoBloco ? cores.bloco2 : oklchParaHex([0.84, 0.05, tomAcento]);
   cores.padrao3 = perfil.segundoBloco ? cores.bloco3 : oklchParaHex([0.8, 0.06, tomDe(escuro.tom, base)]);
 
-  // As vagas: um ponto ao lado do texto (que diz o estado), com 3,1:1 no fundo
-  const ponto = (h, C, preferida) => luzComContraste({ C, h, contra: fundos, minimo: MINIMOS.icone, preferida, max: 0.7 }).hex;
+  // As vagas: um ponto ao lado do texto (que diz o estado), com 3,1:1 no fundo (e no post-it das vagas, no Caderno)
+  const ponto = (h, C, preferida) => luzComContraste({ C, h, contra: [...fundos, ...comCaneta], minimo: MINIMOS.icone, preferida, max: 0.7 }).hex;
   cores.vagasSim = ponto(150, 0.13, 0.55);
   cores.vagasPoucas = ponto(65, 0.14, 0.62);
   cores.vagasNao = ponto(tomDe(texto.tom, base), 0.015, 0.55);
+
+  // As cores fixas (os papéis do Caderno, as peças da Sala), para o CSS as usar pelas variáveis
+  Object.assign(cores, papeis);
 
   const pares = [
     ...fundos.map((fundo, i) => ['texto', i ? 'superficie' : 'fundo', MINIMOS.corpo, fundo]),
@@ -178,6 +295,16 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
     ['sobreBloco3', 'bloco3', MINIMOS.texto, cores.bloco3],
     ...fundos.map((fundo, i) => ['foco', i ? 'superficie' : 'fundo', MINIMOS.icone, fundo]),
     ...['vagasSim', 'vagasPoucas', 'vagasNao'].map((ponto) => [ponto, 'fundo', MINIMOS.icone, cores.fundo]),
+    // No Caderno e na Sala: o texto em cada cor fixa com texto, e a caneta, o foco e as vagas nos post-its; na Sala, o
+    // papel nas lombadas escuras e o traço dos desenhos na parede, no papel e no chão
+    ...fixas.comTexto.map((papel) => ['texto', papel, MINIMOS.corpo, papeis[papel]]),
+    ...fixas.comCaneta.flatMap((papel) => [
+      ['acentoTexto', papel, MINIMOS.texto, papeis[papel]],
+      ['foco', papel, MINIMOS.icone, papeis[papel]],
+      ...['vagasSim', 'vagasPoucas', 'vagasNao'].map((ponto) => [ponto, papel, MINIMOS.icone, papeis[papel]]),
+    ]),
+    ...fixas.comPapel.map((papel) => ['superficie', papel, MINIMOS.texto, papeis[papel]]),
+    ...(papeis.traco ? todosOsFundos.map((fundo, i) => ['traco', ['fundo', 'superficie', 'superficieForte'][i], MINIMOS.icone, fundo]) : []),
   ].map(([frente, fundo, minimo, hexFundo]) => ({ frente, fundo, minimo, contraste: contraste(cores[frente], hexFundo) }));
 
   return { cores, pares, ok: pares.every((par) => par.contraste >= par.minimo) };

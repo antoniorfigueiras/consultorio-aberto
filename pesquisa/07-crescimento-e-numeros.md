@@ -8,10 +8,11 @@ Decidida a 30/10/2026 como 12.000 € no ano a seguir ao lançamento; **a 6/11/2
 
 | Quando | Meta | Onde se vê |
 |---|---|---|
-| Semana 4 do Instagram (22 a 28 de março de 2027, a da Páscoa) | 90 confirmados na lista | `/painel/lancamento` |
-| Semana 6 (5 a 11 de abril) | 135 confirmados | `/painel/lancamento` |
-| Antes de lançar (até 18 de abril) | 180 confirmados | `/painel/lancamento` |
-| Semana do lançamento (19 a 25 de abril) | 22 vendas (das quais 6 fundadores) | Painel, nos pagamentos |
+| Fim de janeiro de 2027 | 5 fundadores pagos no piloto | Painel, nos pagamentos |
+| Semana 4 do Instagram (25 a 31 de janeiro de 2027) | 55 psicólogos confirmados na lista | `/painel/lancamento` |
+| Semana 6 (8 a 14 de fevereiro) | 80 psicólogos confirmados | `/painel/lancamento` |
+| Fim da campanha (28 de fevereiro) | 110 psicólogos confirmados; a decisão de lançar (`17`) | `/painel/lancamento` |
+| Semana do lançamento (março, ou 20 de abril) | ~13 vendas da lista, mais os 5 fundadores do piloto | Painel, nos pagamentos |
 | Meados de junho de 2027 | ~5.100 € faturados | Painel, nos pagamentos |
 | Meados de agosto de 2027 | ~8.100 € (julho e agosto são fracos: setembro compensa) | Painel, nos pagamentos |
 | Meados de outubro de 2027 | ~11.200 € (e 4 clínicas) | Painel, nos pagamentos |
@@ -165,7 +166,7 @@ Cada fase só começa quando a anterior der o sinal. Assim não se paga nem se c
 - A lista de lançamento no Instagram (`marketing/plano.md`) e a fase 1 da produção (`app/README.md`).
 - Melhorar o que existe, sem dados de pacientes. Por exemplo, o pedido de marcação em 3 toques: o paciente escolhe primeira consulta ou não, para quem, presencial ou online e a altura do dia, e o WhatsApp abre com a mensagem completa.
 - A agenda sem dados (decidida a 6/11/2026, `14-agenda-e-marcacoes.md`): o horário da semana, as horas livres no site sozinhas, o Google Calendar só com as horas ocupadas e um toque «Ficou marcado?».
-- **Sinal para lançar:** 180 confirmados (a meta), ou a data marcada (terça, 20 de abril).
+- **Sinal para lançar** (mudado a 9/11/2026, `17-avaliacao-e-plano.md`): os critérios da semana 8 da campanha (110 psicólogos confirmados como meta, 50 no mínimo, e 3 em 5 do piloto a pagar o preço normal).
 
 ### Fase 1 · Lançar e validar (fim de abril a julho de 2027)
 

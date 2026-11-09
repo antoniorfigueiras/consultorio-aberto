@@ -260,7 +260,7 @@ export function preLancamento() {
 
 // As páginas dos modelos e o que mostram no cabeçalho (lib/publico/cabecalho.js): a página principal tem as suas ligações, e os
 // guias ficam marcados no menu
-const CABECALHOS = { index: 'inicio', guias: 'guias', guia: 'guias' };
+const CABECALHOS = { index: 'inicio', 'pre-lancamento': 'pre', guias: 'guias', guia: 'guias' };
 
 // extra: valores que só uma página usa (por exemplo, os fundadores na página inicial)
 export function paginaPrincipal(pagina, extra = {}) {

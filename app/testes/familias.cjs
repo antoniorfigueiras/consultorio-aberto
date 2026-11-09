@@ -55,13 +55,16 @@ executar(async () => {
     verificar('os serviços como lista de preços', html.includes('class="precario"') && html.includes('Primeira consulta') && html.includes('60 minutos · 55 €'));
     verificar('a formação ao lado do "sobre"', html.includes('class="artigo__lado"') && html.includes('Mestrado em Psicologia Clínica'));
 
-    // ---------- A Rita, fisioterapeuta, em Atelier, e a clínica de nutrição em Mosaico ----------
+    // ---------- A Rita, fisioterapeuta, em Atelier, a clínica de nutrição em Mosaico, a Teresa em Essencial, a Marta,
+    // psicóloga de crianças, em Caderno, e a Inês na Sala (só da psicologia) ----------
     const paginas = { editorial: html };
     const comuns = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'como-trabalho', 'primeira-consulta', 'sobre', 'textos', 'perguntas', 'contactos'];
     for (const [nome, familia, letra, seccoes] of [
       ['rita', 'atelier', 'fraunces-suave-v1.woff2', comuns],
       ['nutricao', 'mosaico', 'bricolage-v1.woff2', [...comuns, 'equipa', 'online']],
       ['teresa', 'essencial', 'figtree-v1.woff2', [...comuns, 'online']],
+      ['marta', 'caderno', 'fredoka-v1.woff2', [...comuns, 'caminho', 'online', 'quando-nao']],
+      ['ines-sala', 'sala', 'spectral-300-v1.woff2', [...comuns, 'caminho', 'online', 'quando-nao']],
     ]) {
       html = await texto(`/exemplos/${nome}`);
       paginas[familia] = html;
@@ -70,7 +73,8 @@ executar(async () => {
       verificar(`${nome}: todas as secções, cada uma com o título ligado`, faltam.length === 0, faltam.join(', '));
       verificar(`${nome}: as letras da família são pré-carregadas`, html.includes(`href="/recursos/sites/letras/${letra}" as="font"`));
       verificar(`${nome}: o pedido de marcação, o monograma e nada carregado de fora`, html.includes('<dialog class="pedido" id="pedido"') && html.includes('class="topo__monograma"><svg') && !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')));
-      verificar(`${nome}: sem a caixa de crise (só nos sites de psicologia)`, !html.includes('class="urgencias"') && !html.includes('ligue 112'));
+      // A Marta e a Inês são psicólogas: têm a caixa de crise, junto dos contactos (verificada mais abaixo); os outros não
+      if (!['caderno', 'sala'].includes(familia)) verificar(`${nome}: sem a caixa de crise (só nos sites de psicologia)`, !html.includes('class="urgencias"') && !html.includes('ligue 112'));
       verificar(`${nome}: o aviso de privacidade no mesmo desenho`, (await texto(`/exemplos/${nome}/privacidade`)).includes(`data-familia="${familia}"`));
     }
     html = paginas.atelier;
@@ -134,6 +138,122 @@ executar(async () => {
     );
     verificar('teresa: "sessão" e a tabela de preços', html.includes('>Marque a sua primeira sessão</h2>') && html.includes('class="tabela-precos"'));
 
+    // ---------- O Caderno (9/11/2026), com a Marta, psicóloga de crianças em Aveiro ----------
+    html = paginas.caderno;
+    const doCaderno = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+    verificar(
+      'marta: a parte legal da psicologia (a cédula da Ordem, a ERS, o NIF, a morada e o Código Deontológico)',
+      html.includes('<dt>Cédula profissional</dt><dd>N.º 00000, emitida pela Ordem dos Psicólogos Portugueses (Portugal)</dd>') &&
+        html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>') &&
+        html.includes('<dt>Morada</dt><dd>Rua do Exemplo, 20, 3810-000 Aveiro</dd>') &&
+        html.includes('Código Deontológico</a>'),
+    );
+    verificar(
+      'marta: a caixa de crise comum, dentro dos contactos (no papel do anúncio, junto dos botões), e não no rodapé',
+      /<div class="anuncio__papel">.*?<div class="acoes">.*?<\/div>\s*<p class="urgencias">As mensagens não são lidas a toda a hora\. Em situação de crise ou de urgência, ligue 112 ou o SNS 24 \(808 24 24 24\)\.<\/p>/s.test(doCaderno('contactos')) &&
+        !html.slice(html.indexOf('<footer')).includes('ligue 112'),
+    );
+    verificar(
+      'marta: os separadores de índice são o menu, e o nome do cabeçalho fica para os leitores de ecrã (a folha já o mostra)',
+      /<nav class="separadores" aria-label="Principal"><a class="separador separador--1" href="#horarios">Horas<\/a>/.test(html) &&
+        html.includes('<span class="topo__nome topo__nome--na-capa">Marta Exemplo</span>') &&
+        html.includes('<p class="folha-nome"><span class="folha-nome__rotulo">Nome</span> <span class="folha-nome__nome mao">Marta Exemplo</span> <span class="folha-nome__titulo mao">· psicóloga clínica</span></p>'),
+    );
+    verificar(
+      'marta: a colagem (a sala colada com fita-cola, a seta com «a sala, em Aveiro» e o post-it das vagas com as próximas horas)',
+      /<section class="rosto rosto--sala" id="inicio"/.test(html) &&
+        /<figure class="colada"><span class="fita fita--esq" aria-hidden="true"><\/span><span class="fita fita--dir" aria-hidden="true"><\/span><img[^>]+alt=""/.test(html) &&
+        html.includes('<span class="anotacao__texto">a sala, em Aveiro</span>') &&
+        /<div class="post-it post-it--vagas"><p class="post-it__vagas mao"><span class="ponto ponto--sim" aria-hidden="true"><\/span>Aceito novos pacientes<\/p><div class="post-it__proximas" data-com-horarios>/.test(html) &&
+        (doCaderno('inicio').match(/data-atalho="/g) ?? []).length === 3 &&
+        doCaderno('inicio').includes('<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>'),
+    );
+    verificar(
+      'marta: a etiqueta de marcar, o marcador nas áreas da apresentação e os rótulos',
+      /<a class="botao botao--acento etiqueta" href="https:\/\/wa\.me\/351900000004[^"]*" data-contacto="whatsapp"><span class="etiqueta__furo" aria-hidden="true"><\/span>Marcar consulta<\/a>/.test(html) &&
+        (doCaderno('inicio').match(/<span class="marcado">/g) ?? []).length === 4 &&
+        html.includes('<ul class="rotulos" aria-label="Em resumo">'),
+    );
+    verificar(
+      'marta: o horário da escola (um dia por coluna), os vistos, as cartolinas, o percurso, as notas e as folhas arrancadas',
+      (doCaderno('horarios').match(/class="horario__dia separador--\d"/g) ?? []).length === 4 &&
+        (doCaderno('para-quem').match(/class="caixa"/g) ?? []).length === 3 &&
+        (doCaderno('ajuda').match(/class="visto"/g) ?? []).length === 6 &&
+        (doCaderno('consultas').match(/<li class="cartolina">/g) ?? []).length === 3 &&
+        (doCaderno('caminho').match(/<li class="paragem/g) ?? []).length === 3 &&
+        doCaderno('caminho').includes('<span class="junto">3810-000</span>') &&
+        (doCaderno('caminho').match(/<figure class="colada">/g) ?? []).length === 2 &&
+        (doCaderno('perguntas').match(/<details class="nota">/g) ?? []).length >= 8 &&
+        doCaderno('textos').includes('<li class="arrancada">'),
+    );
+    verificar(
+      'marta: o quadro de cortiça, com as tiras do telefone (só a primeira se lê e se alcança), duas arrancadas, e os post-its',
+      (doCaderno('contactos').match(/<a class="tira" href="tel:\+351900000004" data-contacto="telefone"/g) ?? []).length === 6 &&
+        doCaderno('contactos').includes('aria-label="Ligar para o +351 900 000 004"><span><i>Marta</i> · 900 000 004</span></a>') &&
+        (doCaderno('contactos').match(/aria-hidden="true" tabindex="-1"/g) ?? []).length === 5 &&
+        (doCaderno('contactos').match(/class="tira tira--arrancada"/g) ?? []).length === 2 &&
+        doCaderno('contactos').includes('class="cartao-pautado"') &&
+        doCaderno('contactos').includes('class="post-it post-it--quadro"'),
+    );
+    verificar(
+      'marta: na psicologia, "consulta", e a sala do topo não se repete no caminho',
+      html.includes('>A primeira consulta</h2>') && html.includes('>Marcar consulta</a>') && !doCaderno('caminho').includes('marta-exemplo-1.jpg'),
+    );
+
+    // ---------- A Sala (9/11/2026), com a Inês, só da psicologia ----------
+    html = paginas.sala;
+    const daSala = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+    verificar(
+      'ines-sala: a parte legal da psicologia e a caixa de crise comum, junto dos botões dos contactos (e não no rodapé)',
+      html.includes('<dt>Cédula profissional</dt><dd>N.º 00000, emitida pela Ordem dos Psicólogos Portugueses (Portugal)</dd>') &&
+        html.includes('Código Deontológico</a>') &&
+        /<div class="acoes">.*?<\/div>\s*<p class="urgencias">As mensagens não são lidas a toda a hora\. Em situação de crise ou de urgência, ligue 112 ou o SNS 24 \(808 24 24 24\)\.<\/p>/s.test(daSala('contactos')) &&
+        !html.slice(html.indexOf('<footer')).includes('ligue 112'),
+    );
+    verificar(
+      'ines-sala: a entrada (a placa de latão com o nome e o título, as vagas numa linha e a porta aberta com o retrato no vão, recortado pelo foco)',
+      /<section class="entrada entrada--retrato" id="inicio"/.test(html) &&
+        html.includes('<p class="placa"><span class="placa__nome">Inês Exemplo</span><span class="placa__titulo">Psicóloga clínica</span></p>') &&
+        html.includes('<p class="vagas vagas--sim"><span class="vagas__ponto" aria-hidden="true"></span>Aceito novos pacientes</p>') &&
+        daSala('inicio').includes('<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>') &&
+        /<div class="porta__vao" style="--fx:0\.47;--fy:0\.41;--proporcao:0\.8"><img class="porta__retrato"[^>]+alt="Fotografia de Inês Exemplo"[^>]+fetchpriority="high"/.test(html) &&
+        html.includes('<svg class="porta__desenho" viewBox="0 0 300 472"') &&
+        html.includes('<span class="topo__nome topo__nome--na-capa">Inês Exemplo</span>'),
+    );
+    verificar('ines-sala: a frase de abertura com «em Braga» e «e online» juntos', html.includes('<h1 id="t-inicio">Psicologia clínica para adultos, em Braga e online.</h1>'));
+    verificar(
+      'ines-sala: o monograma numa placa de latão, a frase com o botão de marcar e «Ligar» com o número',
+      html.includes('fill="var(--latao)"/><rect x="8" y="8"') &&
+        /<div class="acoes"><a class="botao botao--acento" href="https:\/\/wa\.me\/351900000000[^"]*" data-contacto="whatsapp">Marcar consulta<\/a><a class="ligar" href="tel:\+351900000000" data-contacto="telefone">.*?Ligar · 900 000 000<\/a><\/div>/.test(html),
+    );
+    verificar(
+      'ines-sala: a placa do horário, a estante (uma lombada por área), os cartões de visita, o caminho de porta em porta e as fotografias emolduradas',
+      (daSala('horarios').match(/<li class="dia">/g) ?? []).length === 4 &&
+        (daSala('ajuda').match(/<span class="livro">/g) ?? []).length === 6 &&
+        (daSala('ajuda').match(/<p class="areas__texto">/g) ?? []).length === 6 &&
+        (daSala('consultas').match(/<li class="cartao-visita">/g) ?? []).length === 2 &&
+        (daSala('caminho').match(/<li class="paragem/g) ?? []).length === 4 &&
+        daSala('caminho').includes('<span class="paragem__n">1 · A rua</span><h3>Rua do Exemplo, 10, <span class="junto">4700-000</span> Braga</h3>') &&
+        daSala('caminho').includes('<li class="paragem paragem--online">') &&
+        (daSala('caminho').match(/<li class="moldura-fina">/g) ?? []).length === 3,
+    );
+    verificar(
+      'ines-sala: as duas cadeiras, a janela, o ecrã, o retrato pendurado com os diplomas, as placas de direção, as cartas e a campainha',
+      daSala('como-trabalho').includes('<svg class="cadeiras"') &&
+        daSala('primeira-consulta').includes('<div class="janela" aria-hidden="true">') &&
+        daSala('online').includes('<div class="portatil__ecra">') &&
+        daSala('sobre').includes('<figure class="pendurado">') &&
+        (daSala('sobre').match(/<li><span>/g) ?? []).length === 3 &&
+        (daSala('quando-nao').match(/<li><span>/g) ?? []).length === 3 &&
+        (daSala('perguntas').match(/<details class="carta">/g) ?? []).length >= 8 &&
+        (daSala('contactos').match(/<span class="campainha__botao" aria-hidden="true"><\/span>/g) ?? []).length === 3,
+    );
+    verificar(
+      'ines-sala: o sol da janela muda de secção para secção (--sol, da entrada aos contactos)',
+      html.includes('id="inicio" aria-labelledby="t-inicio" style="--sol:0"') && /id="contactos" aria-labelledby="t-contactos" data-tom="parede" style="--sol:1[0-4]"/.test(html),
+    );
+    verificar('ines-sala: na psicologia, sempre "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('<h3>A sala de consulta</h3>') && !/[Ss]ess(ão|ões)/.test(html.slice(html.indexOf('<main'), html.indexOf('<footer'))));
+
     // O primeiro ecrã de cada família (refeito a 9/11/2026): a frase de abertura é o único h1, o primeiro botão de contacto
     // da abertura é o principal (a barra do telemóvel esconde-se enquanto ele está à vista, site.js), e as próximas horas
     // da abertura são atalhos (data-atalho), sem data-quando nem data-contacto: as horas e os toques contam-se só na secção
@@ -175,13 +295,32 @@ executar(async () => {
     verificar('as letras servem-se', r.status === 200 && r.headers.get('content-type') === 'font/woff2');
     verificar('os glifos do monograma não se servem', (await obter('/recursos/sites/glifos/newsreader.json')).status === 404);
     verificar('nem nada fora das pastas do desenho', (await obter('/recursos/sites/../principal/config.json')).status === 404);
+    r = await obter('/recursos/sites/letras/caveat-v1.woff2');
+    verificar('as letras do Caderno (Fredoka e Caveat) servem-se', r.status === 200 && (await obter('/recursos/sites/letras/fredoka-v1.woff2')).status === 200);
+    const daSpectral = await Promise.all(['spectral-300-v1.woff2', 'spectral-400-v1.woff2', 'spectral-italico-v1.woff2'].map((letra) => obter(`/recursos/sites/letras/${letra}`)));
+    verificar('as letras da Sala (a Spectral a 300, a 400 e em itálico) servem-se', daSpectral.every((resposta) => resposta.status === 200));
+    // As cores do CSS de cada família vêm só das variáveis da paleta (as do Caderno, fixas, também: identidade/paleta.js)
+    const pastaDasFamilias = path.join(__dirname, '..', 'modelos', 'sites', 'familias');
+    const escritas = fs
+      .readdirSync(pastaDasFamilias)
+      .filter((ficheiro) => ficheiro.endsWith('.css'))
+      .filter((ficheiro) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch)\(/i.test(fs.readFileSync(path.join(pastaDasFamilias, ficheiro), 'utf8').replace(/\/\*[^]*?\*\//g, '')));
+    verificar('nenhuma família escreve cores no CSS: só usa as variáveis da paleta', escritas.length === 0, escritas.join(', '));
 
-    // ---------- Na página principal, "Os desenhos": os quatro exemplos, com as imagens de scripts/exemplos.cjs ----------
+    // ---------- Na página principal, "Os desenhos": os seis exemplos, com as imagens de scripts/exemplos.cjs ----------
     html = await texto('/');
-    const exemplosNaPrincipal = ['ines', 'rita', 'nutricao', 'teresa'];
+    const exemplosNaPrincipal = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala'];
     verificar(
-      'a página principal mostra os quatro desenhos, cada um a levar ao seu exemplo',
+      'a página principal mostra os seis desenhos, cada um a levar ao seu exemplo',
       html.includes('id="desenhos"') && exemplosNaPrincipal.every((nome) => html.includes(`href="/exemplos/${nome}"`) && html.includes(`src="/recursos/principal/exemplos/${nome}.webp"`)),
+    );
+    verificar(
+      'e a Sala com «Feito para a psicologia», e os textos dizem seis desenhos',
+      html.includes('<span class="desenho__nome" data-carrossel-nome>Sala</span>') &&
+        html.includes('<span class="desenho__feito">Feito para a psicologia</span>') &&
+        html.includes('Seis desenhos, <em>a tua cor</em>.') &&
+        html.includes('Um de seis desenhos, com as tuas cores') &&
+        !/cinco desenhos/i.test(html),
     );
     const imagens = await Promise.all(exemplosNaPrincipal.map((nome) => obter(`/recursos/principal/exemplos/${nome}.webp`)));
     verificar('e as imagens servem-se', imagens.every((resposta) => resposta.status === 200 && resposta.headers.get('content-type') === 'image/webp'));
@@ -244,13 +383,90 @@ executar(async () => {
         !fs.existsSync(path.join(pasta, 'letras', 'newsreader-v1.woff2')),
     );
 
+    // E em Caderno: as três letras (Fredoka, Caveat e Figtree) com as licenças, e as do Mosaico saem
+    base.bd
+      .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+      .run(JSON.stringify({ familia: 'caderno', semente: 'marta', matiz: 200, croma: 0.1, estrategia: 'analoga', variantes: { inicio: 'tipografico' } }), marta.id);
+    r = await publicar(admin, marta.id);
+    const emCaderno = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+    verificar(
+      'em Caderno, publica-se com o CSS e as três letras do Caderno, com as licenças, e sem as do Mosaico',
+      r.status === 200 &&
+        emCaderno.includes('href="familias/caderno.css"') &&
+        ['fredoka-v1.woff2', 'caveat-v1.woff2', 'figtree-v1.woff2', 'LICENCA-fredoka.txt', 'LICENCA-caveat.txt', 'LICENCA-figtree.txt'].every((ficheiro) => fs.existsSync(path.join(pasta, 'letras', ficheiro))) &&
+        !fs.existsSync(path.join(pasta, 'letras', 'bricolage-v1.woff2')),
+    );
+    // Sem fotografias, a colagem leva o monograma num post-it, colado sobre os recortes de papel gerados
+    verificar(
+      'em Caderno, sem fotografias: o monograma colado sobre os recortes gerados, e o favicon no post-it',
+      /<section class="rosto rosto--tipografico" id="inicio"/.test(emCaderno) && /<span class="colada__recortes" aria-hidden="true"><svg class="padrao padrao--recortes"[^]*?<span class="colada__monograma"><svg/.test(emCaderno),
+    );
+    // E na Sala (a Marta Teste é psicóloga): as três letras da Spectral e a Figtree, com as licenças, e as do Caderno saem
+    base.bd
+      .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+      .run(JSON.stringify({ familia: 'sala', semente: 'marta', matiz: 200, croma: 0.1, estrategia: 'analoga', variantes: { inicio: 'tipografico' } }), marta.id);
+    r = await publicar(admin, marta.id);
+    const naSala = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+    verificar(
+      'na Sala, publica-se com o CSS e as letras da Sala, com as licenças, e sem as do Caderno',
+      r.status === 200 &&
+        naSala.includes('data-familia="sala"') &&
+        naSala.includes('href="familias/sala.css"') &&
+        naSala.includes('href="letras/spectral-300-v1.woff2" as="font"') &&
+        ['spectral-300-v1.woff2', 'spectral-400-v1.woff2', 'spectral-italico-v1.woff2', 'figtree-v1.woff2', 'LICENCA-spectral.txt', 'LICENCA-figtree.txt'].every((ficheiro) => fs.existsSync(path.join(pasta, 'letras', ficheiro))) &&
+        !fs.existsSync(path.join(pasta, 'letras', 'fredoka-v1.woff2')),
+    );
+    // Sem fotografias, o vão da porta só tem a luz; e o favicon é a placa de latão, com as cores escritas
+    verificar(
+      'na Sala, sem fotografias: a porta aberta só com a luz, e o favicon na placa de latão',
+      /<section class="entrada entrada--tipografico" id="inicio"/.test(naSala) && naSala.includes('<div class="porta__vao"></div>') && naSala.includes(encodeURIComponent('fill="#D4BF99"')),
+    );
+    // A Sala é só da psicologia: um site que muda de profissão passa para a família que a substitui (o Atelier), sem perder
+    // a escolha guardada, e volta à Sala se voltar à psicologia
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.profissao', 'nutricao') WHERE id = ?").run(marta.id);
+    r = await publicar(admin, marta.id);
+    const fora = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+    verificar(
+      'a Sala num site que deixou de ser de psicologia publica-se no Atelier, com as letras dele, e a escolha guardada fica',
+      r.status === 200 &&
+        fora.includes('data-familia="atelier"') &&
+        fs.existsSync(path.join(pasta, 'letras', 'fraunces-suave-v1.woff2')) &&
+        !fs.existsSync(path.join(pasta, 'letras', 'spectral-300-v1.woff2')) &&
+        base.cliente('Marta Teste').dados.identidade.familia === 'sala',
+    );
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.profissao', 'psicologia') WHERE id = ?").run(marta.id);
+    r = await publicar(admin, marta.id);
+    verificar('e volta à Sala quando volta à psicologia', r.status === 200 && fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('data-familia="sala"'));
+    // No /comecar: a Sala desenha-se na psicologia; noutra profissão (uma proposta guardada de antes), no Atelier
+    const previaEm = async (profissao) =>
+      (
+        await obter('/api/pre-visualizar-pedido', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ respostas: { nome: 'Rui Sala', profissao, identidade: { familia: 'sala', semente: 'rui', matiz: 30, croma: 0.1, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'tipografico' } } } }),
+        })
+      ).text();
+    verificar(
+      'a pré-visualização do /comecar na Sala: na psicologia, a Sala; na nutrição, o Atelier',
+      (await previaEm('psicologia')).includes('data-familia="sala"') && (await previaEm('nutricao')).includes('data-familia="atelier"'),
+    );
+
+    // A pré-visualização do /comecar em Caderno desenha-se sem o script
+    r = await obter('/api/pre-visualizar-pedido', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ respostas: { nome: 'Rui Caderno', profissao: 'terapia-da-fala', identidade: { familia: 'caderno', semente: 'rui', matiz: 30, croma: 0.1, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'tipografico' } } } }),
+    });
+    const previa = await r.text();
+    verificar('a pré-visualização do /comecar em Caderno, sem o script e com "sessão" na terapia da fala', r.status === 200 && previa.includes('data-familia="caderno"') && !previa.includes('<script>\n') && previa.includes('>Marcar sessão</a>'));
+
     // Uma identidade com valores estranhos não parte nada: fica com o que é válido
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'editorial', matiz: 'azul', croma: 9, estrategia: '<b>' }), marta.id);
     r = await publicar(admin, marta.id);
     verificar('uma identidade com valores inválidos publica-se na mesma, com os valores certos', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('<b>'));
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'inventada' }), marta.id);
     r = await publicar(admin, marta.id);
-    verificar('uma família que não existe publica-se na família que a migração lhe dá', r.status === 200 && /data-familia="(editorial|atelier|mosaico|essencial)"/.test(fs.readFileSync(path.join(pasta, 'index.html'), 'utf8')));
+    verificar('uma família que não existe publica-se na família que a migração lhe dá', r.status === 200 && /data-familia="(editorial|atelier|mosaico|essencial|caderno|sala)"/.test(fs.readFileSync(path.join(pasta, 'index.html'), 'utf8')));
   } finally {
     base?.bd.close();
     await app.parar();

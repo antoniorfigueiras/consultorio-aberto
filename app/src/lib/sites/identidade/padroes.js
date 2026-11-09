@@ -70,6 +70,26 @@ export function azulejos(semente, { colunas = 6, linhas = 4 } = {}) {
   return svg(`0 0 ${colunas * 10} ${linhas * 10}`, pecas.join(''), 'padrao--azulejos');
 }
 
+/**
+ * Recortes de papel colados (Caderno): cinco a sete tiras e retângulos rodados, nas três cores dos padrões, uns por cima
+ * dos outros, como o fundo de uma colagem. Ficam por trás do cartão do monograma, quando não há fotografia.
+ */
+export function recortes(semente, { largura = 100, altura = 125 } = {}) {
+  const aleatorio = gerador(`${semente}|recortes`);
+  const quantos = 5 + Math.floor(aleatorio() * 3);
+  const pecas = [];
+  for (let i = 0; i < quantos; i++) {
+    const tira = i % 3 === 2;
+    const w = largura * (tira ? 0.9 + aleatorio() * 0.4 : 0.42 + aleatorio() * 0.36);
+    const h = altura * (tira ? 0.08 + aleatorio() * 0.06 : 0.22 + aleatorio() * 0.24);
+    const cx = largura * (0.15 + aleatorio() * 0.7);
+    const cy = altura * (0.08 + (i / (quantos - 1)) * 0.84);
+    const angulo = (aleatorio() - 0.5) * (tira ? 50 : 24);
+    pecas.push(`<rect class="${['p2', 'p3', 'p1'][i % 3]}" x="${n(cx - w / 2)}" y="${n(cy - h / 2)}" width="${n(w)}" height="${n(h)}" transform="rotate(${n(angulo)} ${n(cx)} ${n(cy)})"/>`);
+  }
+  return svg(`0 0 ${largura} ${altura}`, pecas.join(''), 'padrao--recortes');
+}
+
 /** Filetes finos (Editorial): linhas horizontais com espaçamentos tirados da semente, como numa página de revista */
 export function filetes(semente, { largura = 100, altura = 100, classe = 'p3' } = {}) {
   const aleatorio = gerador(`${semente}|filetes`);

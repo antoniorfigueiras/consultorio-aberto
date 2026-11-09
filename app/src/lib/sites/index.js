@@ -13,13 +13,13 @@ import { avisoDePrivacidade } from './privacidade.js';
 
 /** Se a identidade guardada deste cliente serve (senão, lib/sites/modelo.js dá-lhe a da migração) */
 export const usaNovoDesenho = (dados) => {
-  const identidade = normalizarIdentidade(dados?.identidade);
+  const identidade = normalizarIdentidade(dados?.identidade, dados);
   return Boolean(identidade && familiaDe(identidade.familia));
 };
 
-/** As letras e licenças que o site publicado leva (só as da família) */
+/** As letras e licenças que o site publicado leva (só as da família; a de uma exclusiva de outra profissão é a que a substitui) */
 export function ficheirosDoDesenho(dados) {
-  const familia = familiaDe(normalizarIdentidade(dados.identidade).familia);
+  const familia = familiaDe(normalizarIdentidade(dados.identidade, dados).familia);
   return { familia: familia.nome, letras: familia.letras, licencas: familia.licencas };
 }
 
