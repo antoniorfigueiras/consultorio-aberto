@@ -316,17 +316,31 @@ async function capturarProduto(pasta) {
       posicoes[`experimenta-${n}-nome`] = await posicaoDe(navegador, '.topo__nome');
     }
 
-    // A app: o topo (com as visitas) e as vagas, antes e depois do toque em "Sem vagas"
+    // A app: o topo (as abas e as vagas), as visitas (na aba «O site») e as vagas, antes e depois do toque em "Sem vagas".
+    // O cartão «Põe a app pronta» (de quem acabou de ter o site no ar) fica fechado, como a quem já pôs a app pronta.
+    await navegador.avaliar(`localStorage.setItem('consultorio-aberto:app-pronta-fechada', 'sim'), true`);
     await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
     guardar('app', await navegador.capturar());
+    await navegador.abrir(`${a.BASE}/meu/#site`, TELEMOVEL);
+    await esperar(300);
+    // A partir das abas (com «O site» escolhido), para o cartão das visitas, que é o que a peça mostra, ficar logo por baixo
+    const abas = await posicaoDe(navegador, '#abas-meu');
+    guardar('app-visitas', await navegador.capturar({ y: Math.round(abas.y - 12), largura: 390, altura: 844 }));
+    await navegador.abrir(`${a.BASE}/meu/#vagas`, TELEMOVEL);
+    await esperar(300);
     const vagas = await posicaoDe(navegador, 'section[aria-labelledby="t-vagas"]');
-    const zonaVagas = { y: Math.round(vagas.y - 28), largura: 390, altura: 844 };
+    // 14 px acima das vagas: por baixo da linha das abas (que fica 18 px acima)
+    const zonaVagas = { y: Math.round(vagas.y - 14), largura: 390, altura: 844 };
     guardar('app-vagas', await navegador.capturar(zonaVagas));
     const botao = await posicaoDe(navegador, '.opcao-vagas--nao');
     posicoes.toqueSemVagas = { x: botao.x + botao.largura * 0.42, y: botao.y - zonaVagas.y + botao.altura * 0.4 };
     await navegador.avaliar(`document.querySelector('.opcao-vagas--nao').click(), true`);
     for (let i = 0; i < 50 && !(await navegador.avaliar(`/Guardado/.test(document.body.innerText)`)); i++) await esperar(100);
     await esperar(400);
+    // O «Guardado» aparece por baixo das abas e empurra as vagas: sai antes da captura, para as vagas ficarem no mesmo sítio
+    // da captura anterior (o vídeo passa de uma para a outra)
+    await navegador.avaliar(`document.querySelector('.meu__mensagem')?.remove(), true`);
+    await esperar(150);
     guardar('app-sem-vagas', await navegador.capturar(zonaVagas));
 
     // O site já sem vagas (a app publica-o sozinha) e a página dos colegas com vagas

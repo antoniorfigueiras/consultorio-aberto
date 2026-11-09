@@ -17,6 +17,7 @@ import {
 } from '@/lib/pedido/assistente';
 import { tomDoLogotipo } from '@/lib/sites/aspeto';
 import { daProfissao } from '@/lib/pedido/profissao';
+import { comAPalavraDaProfissao } from '@/lib/pedido/partesDoSite';
 import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, outraCor, outroPadrao, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
@@ -35,6 +36,7 @@ const TIPOS = [
 ];
 
 // Secção do site que a pré-visualização mostra em cada passo (os outros mostram o início)
+const PASSOS_COM_PREVIA_PEQUENA = ['cedula', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas'];
 const SECCAO_DO_PASSO = { equipa: 'equipa', onde: 'consultas', paraQuem: 'para-quem', areas: 'ajuda', consulta: 'consultas', contactos: 'contactos' };
 
 // As intensidades do gosto, e quantas vezes se pediu outra cor e outro padrão em cada uma das três propostas
@@ -429,6 +431,10 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   // Os títulos, os públicos, as áreas, as durações e a cédula da profissão escolhida (lib/pedido/profissao.js)
   const listas = listasDe(respostas);
   const passo = PASSOS[indice];
+  // No telemóvel, nos passos de preencher (a cédula, a morada, as áreas, os contactos...), a pré-visualização encolhe para
+  // uma faixa com o endereço e o «Ver em grande», e a pergunta sobe; fica grande onde o site muda à vista (o nome, o
+  // título, o gosto, as fotografias, as propostas e a revisão)
+  const previaPequena = PASSOS_COM_PREVIA_PEQUENA.includes(passo);
   const total = PASSOS.length;
   const opcional = PASSOS_OPCIONAIS.includes(passo);
   // Numa clínica, o "nome" é o da clínica: os títulos ficam sem ele ("Gostas do que vês?", e não "…, Clínica?")
@@ -1023,14 +1029,18 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           })}
         </div>
         <p className="progresso__texto">
-          <strong>{clinica && parteAtual?.nomeClinica ? parteAtual.nomeClinica : parteAtual?.nome}</strong>
+          {/* «As sessões» na fisioterapia e na terapia da fala (lib/pedido/partesDoSite.js) */}
+          <strong>{clinica && parteAtual?.nomeClinica ? parteAtual.nomeClinica : comAPalavraDaProfissao(parteAtual?.nome, listas.sessao)}</strong>
           <span>
             Passo {indice + 1} de {total} · {tempoEmFalta(PASSOS.slice(indice, -1))}
           </span>
         </p>
       </div>
 
-      <aside className={`assistente__previa${previaAberta ? ' assistente__previa--aberta' : ''}`} aria-label="Pré-visualização do teu site">
+      <aside
+        className={`assistente__previa${previaAberta ? ' assistente__previa--aberta' : ''}${previaPequena ? ' assistente__previa--pequena' : ''}`}
+        aria-label="Pré-visualização do teu site"
+      >
         <div className="previa__barra">
           <p className="previa__titulo">O teu site, a nascer</p>
           <button type="button" className="botao botao--tinta botao--pequeno previa__fechar" onClick={() => setPreviaAberta(false)}>

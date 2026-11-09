@@ -5851,3 +5851,25 @@ h2 + .seguranca__titulo {
 .campo__mostrar {
   margin-top: 4px;
 }
+
+/* No telemóvel, nos passos de preencher, a janela pequena do /comecar encolhe para uma faixa: o topo do telemóvel, com o
+   endereço do site, e o «Ver em grande» (componentes/pedido/AssistentePedido.js, PASSOS_COM_PREVIA_PEQUENA) */
+@media (max-width: 999.98px) {
+  .assistente__previa:not(.assistente__previa--aberta) {
+    transition: height 0.25s ease;
+  }
+
+  .assistente__previa--pequena:not(.assistente__previa--aberta) {
+    height: 92px;
+  }
+
+  .assistente__previa--pequena:not(.assistente__previa--aberta) .moldura {
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 999.98px) and (prefers-reduced-motion: reduce) {
+  .assistente__previa:not(.assistente__previa--aberta) {
+    transition: none;
+  }
+}

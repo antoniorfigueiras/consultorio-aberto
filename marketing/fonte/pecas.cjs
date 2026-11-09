@@ -1309,7 +1309,8 @@ const STORIES = [
     html: story({
       fundo: 'papel', etiqueta: 'O que inclui', titulo: 'À segunda-feira, o *resumo*.', tamanho: 116,
       texto: 'Quantas pessoas viram o teu site e quantas te contactaram, na semana.',
-      visual: telemovelNaStory('app', { y: 920, altura: 600, largura: 480 }),
+      // As visitas estão na aba «O site» da app (capturas.cjs, app-visitas)
+      visual: telemovelNaStory('app-visitas', { y: 920, altura: 600, largura: 480 }),
     }),
   },
   {
