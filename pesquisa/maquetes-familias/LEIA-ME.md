@@ -1,15 +1,38 @@
-# Maquetes das próximas famílias: Cartaz, Linha e Caderno
+# Maquetes das próximas famílias
 
-São três maquetes de famílias novas para os sites dos clientes (`pesquisa/08-redesenho-dos-sites.md`, «Esqueletos diferentes e o desenho à medida»). Cada uma é um site inteiro de um dos exemplos e abre-se com dois cliques no browser. As letras novas vêm do Google Fonts, por isso é preciso internet para as ver como devem ser.
+**O estado (9/11/2026):**
+- **o Caderno** foi aprovado;
+- **o Cartaz e a Linha** estão arquivados em `arquivadas/`, por estarem fora do contexto da saúde, mas algumas peças deles aproveitam-se nas composições das secções;
+- **a Sala** (`sala.html`, psicologia, a Inês) e **o Movimento** (`movimento.html`, fisioterapia, a Rita) estão feitos. A Sala foi corrigida a pedido do dono: o retrato aparece pelo vão da porta aberta, a placa com o nome fica pequena na parede e as vagas numa linha simples. A Mesa vem a seguir (as ideias estão no `08`, em «As próximas famílias»);
+- **as quatro famílias de hoje** têm, desde 9/11/2026, cada uma o seu primeiro ecrã, já no motor: a capa de revista na Editorial, o arco na Atelier, a grelha de azulejos no Mosaico e o cartão de perfil na Essencial (`primeiros-ecras.md`, com as capturas em `capturas/primeiros-ecras/`). A comparação das sete está em `capturas/todas-390-ecra.png`.
+
+**As decisões da Sala e do Movimento** (as notas de cada uma estão em `sala.md` e `movimento.md`):
+- **Sala:**
+  - **a letra:** Spectral, para não se aproximar da Editorial, que usa a Newsreader;
+  - **as cores:** a areia, o latão e a madeira ficam fixos, e o acento sai da paleta de cada site;
+  - **sem vagas,** a porta continua entreaberta (fechada leria-se «não entre») e a placa diz «Lista de espera»;
+  - **numa clínica,** a placa da clínica na porta e uma placa pequena por profissional;
+  - **para ficar mais sóbria,** saem o bengaleiro e o expositor dos textos;
+  - **a corrigir ao passar para o motor:** as lombadas da estante cortam os nomes no telemóvel («Depre»), e por baixo do folheto dos textos sobra uma caixa vazia.
+- **Movimento:**
+  - **o `h1`** continua a ser a frase de abertura, como em todas as famílias, e o nome dentro do goniómetro não é título;
+  - **a letra:** Manrope, por ter números tabulares, o zero sem traço e o peso 300 para as medidas;
+  - **as quatro fases** (avaliar, o plano, as sessões, a autonomia) passam a ser textos de sempre da fisioterapia, que se mudam na app, e a linha de progressão de cada serviço sai do tipo de serviço;
+  - **«0 degraus até à porta»** vem de um campo novo e opcional, «Acesso» (sem degraus, elevador, degraus), útil em todas as famílias;
+  - **o laranja** sai da paleta (um segundo acento), e as cores das vagas são as comuns;
+  - **com muitas horas no mesmo dia,** a régua mostra no máximo três, com os rótulos alternados;
+  - **no `/comecar`:** em primeiro no «Em boas mãos» na fisioterapia, e em segundo no «Com energia».
+
+A segunda ronda foi de três maquetes de famílias novas para os sites dos clientes (`pesquisa/08-redesenho-dos-sites.md`, «Esqueletos diferentes e o desenho à medida»). Cada uma é um site inteiro de um dos exemplos e abre-se com dois cliques no browser. As letras novas vêm do Google Fonts, por isso é preciso internet para as ver como devem ser.
 
 **Porque existem:** a 9/11/2026, a primeira ronda (Carta, Noite e Luz) foi rejeitada por ser «muito simples e parecida com as que já existem». O problema era o esqueleto. As quatro famílias de hoje e essas três maquetes abriam todas da mesma maneira: as iniciais e o nome, uma etiqueta, o título grande, um parágrafo, o ponto das vagas, a ligação para as horas e dois botões. Só mudavam as cores e as letras. Estas três mudam a composição: cada uma tem o seu primeiro ecrã e os seus componentes, que nenhuma outra família tem.
 
 | Ficheiro | Família | Exemplo | Notas |
 |---|---|---|---|
-| `cartaz.html` | Cartaz | Rita, fisioterapia, Lisboa | `cartaz.md` |
-| `linha.html` | Linha | Clínica de Nutrição Exemplo, Porto (equipa de três) | `linha.md` |
-| `caderno.html` | Caderno | Teresa, terapia da fala, Coimbra e online | `caderno.md` |
-| `capturas/` | | Cada uma a 390 px e a 1280 px (o primeiro ecrã e a página inteira) e ao lado das quatro de hoje (`*-lado-a-lado-390*.png`). Também `todas-390-ecra.png`, com as sete juntas | |
+| `caderno.html` | Caderno (aprovada) | Teresa, terapia da fala, Coimbra e online | `caderno.md` |
+| `arquivadas/cartaz.html` | Cartaz (arquivada) | Rita, fisioterapia, Lisboa | `arquivadas/cartaz.md` |
+| `arquivadas/linha.html` | Linha (arquivada) | Clínica de Nutrição Exemplo, Porto (equipa de três) | `arquivadas/linha.md` |
+| `capturas/` e `arquivadas/capturas/` | | Cada uma a 390 px e a 1280 px (o primeiro ecrã e a página inteira) e ao lado das quatro de hoje (`*-lado-a-lado-390*.png`). Também `capturas/todas-390-ecra.png`, com as sete juntas | |
 
 ## As três
 
