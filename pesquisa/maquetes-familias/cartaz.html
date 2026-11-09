@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita Exemplo · Fisioterapeuta · Cartaz (maquete)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Instrument Sans'; src: url('../../app/modelos/sites/letras/instrument-sans-v1.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- A paleta: papel, tinta e uma cor forte ---------- */
+:root {
+  --fundo: #F3F1EC;
+  --superficie: #FBFAF7;
+  --texto: #121212;
+  --texto-suave: #4B4944;
+  --acento: #F0441C;
+  --sobre-acento: #121212;
+  --linha: #121212;
+  --tinta: #121212;
+  --sobre-tinta: #F3F1EC;
+  --suave-tinta: #B4B0A7;
+  --letra-cartaz: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --letra-texto: 'Instrument Sans', system-ui, sans-serif;
+  --margem: 16px;
+  --vao: 8px;
+  --largura: 1216px;
+  --filete: 6px;
+  --filete-medio: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; padding-bottom: calc(58px + env(safe-area-inset-bottom)); background: var(--fundo); color: var(--texto); font-family: var(--letra-texto); font-size: 17px; line-height: 1.55; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+p, li, dd { text-wrap: pretty; }
+/* As palavras com hífen (mexer-se, rés-do-chão) nunca se partem no hífen */
+.junto { white-space: nowrap; }
+.seta { width: 1em; height: 1em; flex: none; }
+
+/* A grelha de 12 colunas */
+.grelha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+.grelha > * { grid-column: 1 / -1; }
+
+/* As duas vozes: o grotesco condensado do cartaz e os rótulos semicondensados */
+.cartaz { font-family: var(--letra-cartaz); font-stretch: 62%; font-weight: 900; line-height: 0.82; letter-spacing: -0.01em; text-transform: uppercase; }
+.rotulo { font-family: var(--letra-cartaz); font-stretch: 75%; font-weight: 700; font-size: 13px; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* As fotografias a preto e branco: a única cor do cartaz é o acento */
+.foto img { filter: grayscale(1) contrast(1.08); }
+
+/* ---------- O aviso (férias): uma faixa preta, com o rótulo no acento ---------- */
+.aviso { background: var(--tinta); color: var(--sobre-tinta); }
+.aviso p { display: flex; gap: 10px; align-items: baseline; padding-block: 10px; font-size: 14px; line-height: 1.4; }
+.aviso__rotulo { flex: none; padding: 3px 6px 2px; background: var(--acento); color: var(--sobre-acento); }
+
+/* ---------- A faixa de metadados ---------- */
+.topo { border-bottom: var(--filete) solid var(--linha); }
+.topo__linha { padding-block: 11px 9px; align-items: baseline; }
+.topo__meta { display: flex; flex-wrap: wrap; column-gap: 0.55em; font-size: 12px; }
+.topo__meta span + span::before { content: '—'; margin-right: 0.55em; }
+.topo__nav { display: none; }
+
+/* ---------- O nome: cada palavra do tamanho exato da largura (--l: a largura da palavra em em) ---------- */
+.nome-caixa { container-type: inline-size; overflow: clip; padding-block: 14px 12px; }
+.nome { font-size: 16px; }
+/* O espaçamento repete-se aqui: em em, herdado do h1, ficava calculado com a letra pequena do h1 */
+.nome__palavra { display: block; font-size: calc(100cqi / var(--l) * 0.99); letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; }
+.nome__palavra + .nome__palavra { margin-top: 0.04em; }
+
+/* ---------- O campo de cor: as vagas ditas em grande ---------- */
+.abertura__partes { display: grid; }
+.campo { container-type: inline-size; padding: 14px var(--margem) 0; background: var(--acento); color: var(--sobre-acento); }
+.campo__topo { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--sobre-acento); }
+.campo__vagas { margin-top: 14px; font-size: calc(100cqi / var(--l) * 0.99); white-space: nowrap; }
+.campo__proxima { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: end; margin-top: 18px; padding-top: 10px; border-top: var(--filete-medio) solid var(--sobre-acento); color: inherit; text-decoration: none; }
+.campo__proxima .rotulo { grid-column: 1 / -1; }
+.campo__hora { margin-top: 8px; font-size: 104px; font-weight: 800; line-height: 0.8; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.campo__dia { padding-bottom: 2px; font-size: 15px; line-height: 1.35; }
+.campo__dia b { display: block; font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 30px; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.campo__ligacoes { display: grid; grid-template-columns: 1fr auto; margin-top: 16px; border-top: 1px solid var(--sobre-acento); }
+.campo__ligacoes a { display: flex; align-items: center; gap: 8px; padding-block: 12px; font-weight: 600; font-size: 16px; text-decoration: none; }
+.campo__ligacoes a + a { padding-left: 16px; border-left: 1px solid var(--sobre-acento); }
+.campo__ligacoes a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* A barra de marcar: preta, a toda a largura, com uma seta */
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px var(--margem); background: var(--tinta); color: var(--sobre-tinta); font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: 0.005em; text-transform: uppercase; text-decoration: none; }
+.barra .seta { width: 34px; height: 34px; }
+.barra:hover { background: var(--acento); color: var(--sobre-acento); box-shadow: inset 0 0 0 var(--filete-medio) var(--tinta); }
+.barra:focus-visible { outline-color: var(--tinta); }
+.campo .barra { margin-inline: calc(-1 * var(--margem)); }
+
+/* A fotografia: arestas vivas, a sangrar para a direita, com a legenda numerada ao lado */
+.abertura__foto { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--vao); padding: 18px 0 0 var(--margem); }
+.abertura__foto img { grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% 50%; }
+.abertura__foto figcaption { grid-column: 1; grid-row: 1; font-size: 12px; line-height: 1.35; }
+.legenda__numero { display: block; margin-bottom: 6px; color: var(--acento); font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 44px; font-weight: 900; line-height: 0.8; }
+
+/* A frase de abertura, em segundo plano */
+.abertura__texto { padding-top: 28px; row-gap: 14px; }
+.abertura__frase { grid-column: 1 / 12; font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.abertura__apresentacao { grid-column: 3 / -1; color: var(--texto-suave); }
+
+/* A ficha: os dados em células, com filetes */
+.ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; border-top: var(--filete-medio) solid var(--linha); }
+.ficha div { padding: 10px 12px 14px 0; border-bottom: 1px solid var(--linha); }
+.ficha div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--linha); }
+.ficha dt { margin-bottom: 4px; }
+.ficha dd { font-size: 15px; line-height: 1.4; }
+
+/* O índice: o programa do cartaz, numerado */
+.indice { padding-top: 40px; }
+.indice ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--vao); margin-top: 10px; border-top: var(--filete) solid var(--linha); }
+.indice a { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; gap: 6px; padding-block: 9px; border-bottom: 1px solid var(--linha); font-size: 15px; line-height: 1.25; text-decoration: none; }
+.indice a:hover { background: var(--tinta); color: var(--sobre-tinta); }
+.indice b { font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 22px; font-weight: 900; line-height: 1; }
+
+/* ---------- As secções: o filete grosso, o número enorme e o título ---------- */
+.seccao { padding-top: 64px; }
+/* O filete é um fundo (e não uma borda) para se poder desenhar com o scroll */
+.cabeca { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); align-items: end; margin-bottom: 30px; padding-top: calc(12px + var(--filete)); background: linear-gradient(var(--linha), var(--linha)) 0 0 / 100% var(--filete) no-repeat; }
+.cabeca__numero { grid-column: 1 / 6; color: var(--acento); font-size: 108px; line-height: 0.76; }
+.cabeca h2 { grid-column: 6 / -1; padding-bottom: 2px; font-size: 32px; font-weight: 800; line-height: 0.95; text-wrap: balance; }
+.cabeca__intro { grid-column: 1 / -1; margin-top: 18px; max-width: 34em; color: var(--texto-suave); }
+
+/* 01 · As horas livres, como um quadro de partidas */
+.horas li { border-top: var(--filete-medio) solid var(--linha); }
+.horas li:last-child { border-bottom: var(--filete-medio) solid var(--linha); }
+.horas a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); align-items: end; padding-block: 12px 14px; text-decoration: none; }
+.horas a:hover { background: var(--tinta); color: var(--sobre-tinta); }
+.horas__dia { grid-column: 1 / 7; font-size: 15px; line-height: 1.35; }
+.horas__dia b { display: block; font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 30px; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.horas__pedir { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.horas__hora { grid-column: 7 / -1; justify-self: end; font-size: 88px; font-weight: 800; line-height: 0.78; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.horas__nota { margin-top: 16px; max-width: 34em; }
+
+/* 02 · Para quem: as palavras em fila, separadas por barras no acento */
+.publico { display: flex; flex-wrap: wrap; column-gap: 0.22em; row-gap: 0.08em; font-size: 50px; }
+.publico li:not(:last-child)::after { content: '/'; margin-left: 0.22em; color: var(--acento); font-weight: 300; }
+
+/* 03 · As áreas: uma lista tipográfica enorme, com pesos alternados */
+.areas li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); padding-block: 12px 22px; border-top: 1px solid var(--linha); }
+.areas li:last-child { border-bottom: 1px solid var(--linha); }
+.areas__indice { grid-column: 1 / 3; padding-top: 4px; }
+.areas h3 { grid-column: 3 / -1; font-size: 40px; line-height: 0.9; text-wrap: balance; }
+.areas li:nth-child(even) h3 { font-weight: 300; }
+.areas p { grid-column: 3 / -1; margin-top: 10px; max-width: 34em; color: var(--texto-suave); font-size: 16px; }
+
+/* A faixa a correr com as áreas (parada com «reduzir movimento» ou com «Parar») */
+.faixa { position: relative; display: flex; margin-top: 64px; border-block: var(--filete) solid var(--linha); background: var(--acento); color: var(--sobre-acento); }
+.faixa__janela { flex: 1; min-width: 0; overflow: hidden; }
+/* Parada (sem movimento): as cinco áreas inteiras, em várias linhas, sem a cópia que serve para dar a volta */
+.faixa__fita { padding: 16px var(--margem) 14px; font-size: 32px; line-height: 1; }
+.faixa__fita span::after { content: ''; display: inline-block; width: 0.26em; height: 0.26em; margin-inline: 0.4em; vertical-align: 0.24em; background: var(--sobre-acento); }
+.faixa__fita span:nth-child(n + 6) { display: none; }
+.faixa__fita span:nth-child(5)::after { display: none; }
+.faixa__parar { display: none; }
+.faixa__caixa { display: none; }
+
+/* 04 · As sessões: uma tabela de preços de cartaz */
+.consultas__onde { margin-bottom: 18px; }
+.precos li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); align-items: end; padding-block: 10px 22px; border-top: var(--filete-medio) solid var(--linha); }
+.precos li:last-child { border-bottom: var(--filete-medio) solid var(--linha); }
+.preco__indice { grid-column: 1 / -1; grid-row: 1; margin-bottom: 10px; }
+.preco__nome { grid-column: 1 / 8; grid-row: 2; align-self: start; font-size: 28px; font-weight: 800; line-height: 0.95; text-wrap: balance; }
+.preco__duracao { grid-column: 1 / 8; grid-row: 3; margin-top: 8px; font-size: 15px; }
+.preco__valor { grid-column: 8 / -1; grid-row: 2 / 4; justify-self: end; font-size: 118px; font-weight: 800; line-height: 0.78; letter-spacing: -0.02em; white-space: nowrap; }
+.preco__moeda { font-size: 0.42em; font-weight: 700; vertical-align: 1.12em; }
+.preco__valor--texto { font-size: 34px; line-height: 0.9; }
+.preco__nota { grid-column: 1 / -1; grid-row: 4; margin-top: 14px; max-width: 34em; color: var(--texto-suave); font-size: 16px; }
+
+/* 05 · O caminho até à sessão: os passos 01, 02, 03 em blocos, em escada */
+.escada { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); row-gap: 14px; }
+.degrau { padding: 10px 0 18px; border-top: var(--filete) solid var(--linha); }
+.degrau:nth-child(1) { grid-column: 1 / 11; }
+.degrau:nth-child(2) { grid-column: 2 / 12; }
+.degrau:nth-child(3) { grid-column: 3 / -1; padding: 10px 14px 18px; background: var(--acento); color: var(--sobre-acento); }
+/* Os números dos passos a tinta, para não competirem com o número da secção (no acento) */
+.degrau__numero { display: block; font-size: 92px; line-height: 0.76; }
+.degrau p { margin-top: 14px; }
+.degrau__morada { font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 30px; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.degrau__morada + p { margin-top: 6px; }
+
+.caminho__foto { display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: var(--vao); margin-top: 28px; padding-right: var(--margem); }
+.caminho__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 50%; }
+.caminho__foto figcaption { align-self: end; font-size: 12px; line-height: 1.35; }
+
+/* 06 · Como trabalho: dois tamanhos, em assimetria */
+.metodo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); row-gap: 22px; }
+.metodo div:first-child { grid-column: 1 / -1; font-size: 22px; font-weight: 500; line-height: 1.35; }
+.metodo div:last-child { grid-column: 4 / -1; padding-left: 14px; border-left: var(--filete-medio) solid var(--linha); }
+.metodo .rotulo { display: block; margin-bottom: 8px; }
+
+/* 07 · A primeira sessão: um bloco de tinta a toda a largura */
+.seccao--tinta { --linha: var(--sobre-tinta); margin-top: 64px; padding-block: 28px 64px; background: var(--tinta); color: var(--sobre-tinta); }
+.seccao--tinta .cabeca__numero { color: var(--acento); }
+.primeira { font-size: 23px; line-height: 1.4; }
+
+/* 08 · Sobre mim: o texto e a formação numa ficha */
+.sobre { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); row-gap: 28px; }
+.sobre__texto { grid-column: 1 / -1; font-size: 19px; }
+.sobre__texto p + p { margin-top: 14px; }
+.formacao { grid-column: 1 / -1; border-top: var(--filete-medio) solid var(--linha); }
+.formacao .rotulo { padding-block: 10px 6px; }
+.formacao li { display: grid; grid-template-columns: 34px 1fr; padding-block: 9px; border-top: 1px solid var(--linha); }
+.formacao li span { font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 20px; font-weight: 900; line-height: 1.2; }
+
+/* 09 · Quando não sou a pessoa certa: caixas com a aresta no acento */
+.limites { display: grid; gap: 12px; }
+.limites li { padding: 14px 16px 14px 30px; border: var(--filete-medio) solid var(--linha); background: var(--superficie); box-shadow: inset 14px 0 0 var(--acento); font-size: 18px; }
+
+/* 10 · Textos: um cartaz pequeno por texto */
+.textos a { display: grid; gap: 12px; padding: 12px 0 20px; border-top: var(--filete-medio) solid var(--linha); border-bottom: var(--filete-medio) solid var(--linha); text-decoration: none; }
+.textos__titulo { font-size: 38px; font-weight: 800; line-height: 0.92; text-wrap: balance; }
+.textos__resumo { color: var(--texto-suave); }
+.textos__ler { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.textos a:hover .textos__titulo { color: var(--acento); }
+
+/* 11 · As perguntas: em duas colunas, com filetes */
+.perguntas { display: grid; column-gap: 32px; }
+.perguntas li { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; align-content: start; padding-block: 12px 22px; border-top: var(--filete-medio) solid var(--linha); }
+.perguntas h3 { grid-column: 2; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.perguntas p { grid-column: 2; margin-top: 8px; color: var(--texto-suave); }
+.perguntas b { grid-column: 1; grid-row: 1 / 3; color: var(--acento); font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 30px; font-weight: 900; line-height: 0.95; }
+
+/* 12 · Os contactos: o campo de cor, com o telefone a toda a largura */
+.contactos { --linha: var(--sobre-acento); margin-top: 72px; padding-top: 28px; background: var(--acento); color: var(--sobre-acento); }
+.contactos .cabeca__numero { color: var(--sobre-acento); }
+.contactos__nota { margin-top: -12px; margin-bottom: 18px; font-size: 18px; }
+.telefone { display: block; container-type: inline-size; padding-block: 12px 18px; border-top: 1px solid var(--sobre-acento); text-decoration: none; }
+.telefone__indicativo { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.telefone__numero { display: block; font-family: var(--letra-cartaz); font-stretch: 62%; font-weight: 800; font-size: calc(100cqi / var(--l) * 0.99); line-height: 0.8; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.telefone:hover .telefone__numero { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.08em; }
+.contactos .barra { margin-inline: calc(-1 * var(--margem)); }
+.contactos__dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 4px 32px; }
+.contactos__dados div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--sobre-acento); }
+.contactos__dados div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--sobre-acento); }
+.contactos__dados div:last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+.contactos__dados dd { margin-top: 4px; font-size: 16px; line-height: 1.4; }
+.contactos__aviso { display: flex; gap: 10px; align-items: baseline; margin-bottom: 18px; padding: 12px var(--margem); margin-inline: calc(-1 * var(--margem)); background: var(--tinta); color: var(--sobre-tinta); font-size: 15px; line-height: 1.4; }
+.contactos__aviso .rotulo { flex: none; padding: 3px 6px 2px; background: var(--acento); color: var(--sobre-acento); }
+
+/* ---------- O rodapé legal: uma ficha com filetes ---------- */
+.rodape { padding-block: 40px 32px; font-size: 14px; line-height: 1.5; }
+.rodape__titular { padding-top: 12px; border-top: var(--filete) solid var(--linha); font-size: 34px; font-weight: 800; line-height: 0.92; }
+/* No telemóvel, o nome e a profissão em duas linhas, sem o ponto solto no fim da primeira */
+.rodape__titular span { display: block; }
+.rodape__titular .rodape__separador { display: none; }
+.rodape dl { margin-top: 22px; border-top: var(--filete-medio) solid var(--linha); }
+.rodape dl div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); padding-block: 10px; border-bottom: 1px solid var(--linha); }
+.rodape dt { grid-column: 1 / -1; }
+.rodape dd { grid-column: 1 / -1; margin-top: 2px; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-weight: 600; }
+.rodape__feito { margin-top: 14px; color: var(--texto-suave); }
+
+/* ---------- No telemóvel, a barra de marcar sempre à mão ---------- */
+.barra-movel { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: env(safe-area-inset-bottom); background: var(--tinta); border-top: var(--filete-medio) solid var(--tinta); }
+.barra-movel a { display: flex; align-items: center; min-height: 54px; padding: 8px var(--margem); font-family: var(--letra-cartaz); font-stretch: 62%; font-size: 24px; font-weight: 800; line-height: 1; text-transform: uppercase; text-decoration: none; }
+.barra-movel a:focus-visible { outline-offset: -7px; }
+.barra-movel__marcar { justify-content: space-between; gap: 12px; color: var(--sobre-tinta); }
+.barra-movel__marcar .seta { width: 28px; height: 28px; }
+.barra-movel__ligar { background: var(--acento); color: var(--sobre-acento); }
+
+/* ---------- No computador ---------- */
+@media (min-width: 860px) {
+  :root { --margem: 32px; --vao: 24px; }
+  body { padding-bottom: 0; font-size: 18px; }
+  .barra-movel { display: none; }
+
+  .aviso p { padding-block: 9px; font-size: 15px; }
+  .topo__linha { padding-block: 12px 10px; }
+  .topo__meta { grid-column: 1 / 7; font-size: 13px; }
+  .topo__nav { grid-column: 7 / -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+  .topo__nav a { text-decoration: none; }
+  .topo__nav a:hover { text-decoration: underline; }
+  .topo__nav b { margin-right: 6px; font-family: var(--letra-cartaz); font-stretch: 62%; font-weight: 900; }
+
+  /* O nome numa linha só, como o cabeçalho de um cartaz */
+  .nome-caixa { padding-block: 16px 14px; }
+  .nome { font-size: calc(100cqi / var(--l-linha) * 0.99); white-space: nowrap; }
+  .nome__palavra { display: inline-block; font-size: 1em; }
+
+  /* A fotografia alta numa metade (a sangrar para a esquerda), o campo de cor na outra */
+  .abertura__partes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: var(--filete) solid var(--linha); }
+  .abertura__foto { order: -1; display: flex; flex-direction: column; padding: 0; }
+  .abertura__foto img { flex: 1; min-height: 0; height: 100%; aspect-ratio: auto; object-position: 30% 60%; }
+  .abertura__foto figcaption { display: flex; align-items: baseline; gap: 12px; padding: 10px var(--margem) 12px; background: var(--tinta); color: var(--suave-tinta); font-size: 14px; }
+  .abertura__foto .legenda__numero { display: inline; margin: 0; font-size: 26px; }
+  .campo { padding: 18px var(--margem) 0 40px; }
+  .campo__vagas { margin-top: 18px; }
+  .campo__proxima { margin-top: 20px; column-gap: 24px; }
+  .campo__hora { font-size: 150px; }
+  .campo__dia { font-size: 17px; padding-bottom: 6px; }
+  .campo__dia b { font-size: 40px; }
+  .campo .barra { margin-inline: -40px calc(-1 * var(--margem)); padding-inline: 40px var(--margem); }
+  .barra { font-size: 34px; min-height: 76px; }
+
+  .abertura__texto { padding-top: 56px; row-gap: 0; align-items: start; }
+  .abertura__frase { grid-column: 1 / 7; font-size: 34px; line-height: 1.18; }
+  .abertura__apresentacao { grid-column: 8 / -1; padding-top: 6px; font-size: 19px; }
+  .ficha { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 44px; }
+  .ficha div, .ficha div:nth-child(even) { padding: 12px 16px 16px; border-left: 1px solid var(--linha); }
+  .ficha div:first-child { padding-left: 0; border-left: 0; }
+  .indice { padding-top: 56px; }
+  .indice ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .indice a { grid-template-columns: 44px 1fr; font-size: 16px; }
+  .indice b { font-size: 28px; }
+
+  .seccao { padding-top: 112px; }
+  .cabeca { margin-bottom: 48px; padding-top: calc(16px + var(--filete)); }
+  .cabeca__numero { grid-column: 1 / 4; font-size: 220px; }
+  .cabeca h2 { grid-column: 4 / -1; font-size: 84px; padding-bottom: 6px; }
+  .cabeca__intro { grid-column: 4 / 10; margin-top: 18px; font-size: 19px; }
+
+  .horas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: var(--filete-medio) solid var(--linha); }
+  .horas li, .horas li:last-child { border: 0; }
+  .horas li:nth-child(n + 2) { border-left: var(--filete-medio) solid var(--linha); }
+  .horas a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 18px 24px 22px; }
+  .horas li:first-child a { padding-left: 0; }
+  .horas li:first-child a:hover { padding-left: 24px; }
+  .horas__dia { font-size: 17px; }
+  .horas__dia b { font-size: 40px; }
+  .horas__hora { order: 2; justify-self: start; margin-top: 26px; font-size: 168px; }
+  .horas__pedir { order: 3; margin-top: 20px; }
+  .horas__nota { margin-top: 22px; }
+
+  .publico { font-size: 104px; }
+
+  /* As secções compridas: o número e o título ficam fixos à esquerda enquanto o conteúdo passa ao lado */
+  .seccao--lado .grelha { align-items: start; }
+  .seccao--lado .cabeca { position: sticky; top: 28px; grid-column: 1 / 4; grid-template-columns: minmax(0, 1fr); align-items: start; margin-bottom: 0; }
+  .seccao--lado .cabeca__numero, .seccao--lado .cabeca h2 { grid-column: 1; }
+  .seccao--lado .cabeca h2 { margin-top: 22px; font-size: 54px; }
+  .seccao--lado .areas, .seccao--lado .perguntas { grid-column: 4 / -1; border-top: var(--filete) solid var(--linha); }
+  .seccao--lado .areas li:first-child, .seccao--lado .perguntas li:nth-child(-n + 2) { border-top: 0; }
+  .seccao--lado .areas h3 { grid-column: 2 / -1; font-size: 76px; }
+  .seccao--lado .areas p { grid-column: 2 / 10; margin-top: 14px; }
+
+  .areas li { padding-block: 16px 28px; }
+  .areas__indice { grid-column: 1 / 2; }
+  .areas p { font-size: 17px; }
+
+  .faixa { margin-top: 112px; }
+  .faixa__fita { padding-block: 20px 18px; font-size: 56px; }
+  .faixa__fita span { white-space: nowrap; }
+
+  /* A segunda linha fica com a altura que o preço enorme pede; a duração fica logo por baixo do nome */
+  .precos li { grid-template-rows: auto 1fr; padding-block: 14px 26px; }
+  .preco__indice { grid-column: 1 / 2; grid-row: 1 / 3; align-self: start; margin: 6px 0 0; }
+  .preco__nome { grid-column: 2 / 7; grid-row: 1; font-size: 52px; }
+  .preco__duracao { grid-column: 2 / 7; grid-row: 2; align-self: start; margin-top: 12px; font-size: 17px; }
+  .preco__nota { grid-column: 7 / 10; grid-row: 1 / 3; align-self: end; margin: 0; font-size: 17px; }
+  .preco__valor { grid-column: 10 / -1; grid-row: 1 / 3; font-size: 196px; }
+  .preco__valor--texto { font-size: 60px; }
+
+  .escada { row-gap: 0; }
+  .degrau:nth-child(1) { grid-column: 1 / 5; }
+  .degrau:nth-child(2) { grid-column: 5 / 9; margin-top: 88px; }
+  .degrau:nth-child(3) { grid-column: 9 / -1; margin-top: 176px; padding: 12px 22px 24px; }
+  .degrau__numero { font-size: 150px; }
+  .degrau__morada { font-size: 40px; }
+  .caminho__foto { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: -96px; padding-right: 0; }
+  .caminho__foto img { grid-column: 1 / 8; margin-left: calc(-1 * max(var(--margem), (100vw - var(--largura)) / 2)); width: calc(100% + max(var(--margem), (100vw - var(--largura)) / 2)); max-width: none; aspect-ratio: 16 / 10; }
+  .caminho__foto figcaption { grid-column: 8 / 10; font-size: 14px; }
+
+  .metodo { row-gap: 0; align-items: start; }
+  .metodo div:first-child { grid-column: 1 / 8; font-size: 32px; line-height: 1.25; }
+  .metodo div:last-child { grid-column: 9 / -1; margin-top: 8px; padding-left: 22px; }
+
+  .seccao--tinta { margin-top: 112px; padding-block: 40px 96px; }
+  .primeira { grid-column: 4 / 12; font-size: 38px; line-height: 1.3; }
+
+  .sobre__texto { grid-column: 1 / 8; font-size: 22px; }
+  .formacao { grid-column: 9 / -1; align-self: start; }
+
+  .limites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .limites li { padding: 20px 24px 20px 40px; font-size: 19px; }
+
+  .textos a { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); align-items: end; padding-block: 16px 28px; }
+  .textos .rotulo { grid-column: 1 / -1; }
+  .textos__titulo { grid-column: 1 / 8; font-size: 76px; }
+  .textos__resumo { grid-column: 9 / -1; }
+  .textos__ler { grid-column: 9 / -1; }
+
+  .perguntas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perguntas li { grid-template-columns: 56px 1fr; padding-block: 16px 28px; }
+  .perguntas b { font-size: 38px; }
+
+  .contactos { margin-top: 128px; padding-top: 40px; }
+  .contactos__nota { grid-column: 4 / -1; margin-top: -24px; margin-bottom: 32px; font-size: 20px; }
+  .contactos .barra { margin-inline: 0; padding-inline: 24px; }
+  .contactos__dados { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 0 48px; }
+  .contactos__dados div, .contactos__dados div:nth-child(even), .contactos__dados div:last-child { grid-column: auto; padding: 14px 20px 16px; border-left: 1px solid var(--sobre-acento); }
+  .contactos__dados div:first-child { padding-left: 0; border-left: 0; }
+  .contactos__aviso { margin-inline: 0; margin-bottom: 28px; padding-inline: 24px; }
+
+  .rodape { padding-block: 56px 48px; }
+  .rodape__titular { font-size: 48px; }
+  .rodape__titular span, .rodape__titular .rodape__separador { display: inline; }
+  .rodape dt { grid-column: 1 / 4; }
+  .rodape dd { grid-column: 4 / 10; margin-top: 0; }
+}
+
+/* ---------- O movimento: só sem «reduzir movimento» ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* A correr: numa linha só, com as áreas duas vezes para dar a volta sem salto */
+  .faixa__fita { display: flex; width: max-content; padding: 14px 0 12px; font-size: 46px; line-height: 0.82; animation: correr 38s linear infinite; }
+  .faixa__fita span { display: flex; align-items: center; white-space: nowrap; }
+  .faixa__fita span::after { margin-inline: 0.45em; }
+  .faixa__fita span:nth-child(n + 6) { display: flex; }
+  .faixa__fita span:nth-child(5)::after { display: block; }
+  @media (min-width: 860px) { .faixa__fita { padding-block: 18px 16px; font-size: 76px; } }
+  .faixa__caixa { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .faixa:has(.faixa__caixa:checked) .faixa__fita { animation-play-state: paused; }
+  .faixa__parar { display: flex; align-items: center; gap: 8px; flex: none; padding-inline: 14px; border-left: var(--filete-medio) solid var(--linha); background: var(--tinta); color: var(--sobre-tinta); cursor: pointer; }
+  .faixa__parar::before { content: ''; width: 14px; height: 14px; border: 2px solid var(--sobre-tinta); }
+  .faixa:has(.faixa__caixa:checked) .faixa__parar::before { background: var(--acento); border-color: var(--acento); }
+  .faixa:has(.faixa__caixa:focus-visible) .faixa__parar { outline: 3px solid var(--acento); outline-offset: -6px; }
+  .barra .seta, .campo__ligacoes .seta, .horas__pedir .seta, .textos__ler .seta, .barra-movel__marcar .seta { transition: transform 0.18s ease-out; }
+  .barra:hover .seta, .campo__ligacoes a:hover .seta, .horas a:hover .seta, .textos a:hover .seta, .barra-movel__marcar:hover .seta { transform: translateX(5px); }
+  .horas a, .indice a, .barra { transition: background-color 0.15s ease-out, color 0.15s ease-out; }
+  @keyframes correr { to { transform: translateX(-50%); } }
+
+  /* ---------- O movimento ligado ao scroll (sem suporte, tudo fica parado e completo) ----------
+     Cada animação vai do estado de entrada até ao estado normal da página: a posição no ecrã decide o estado,
+     por isso nada fica escondido (ao saltar pelo índice, o que está no ecrã já está completo). Nada passa da
+     largura: escalas abaixo de 1, cortes com clip-path, e o nome deslizante dentro de uma caixa com overflow: clip. */
+  @supports (animation-timeline: view()) {
+    /* A barra fixa do telemóvel só entra quando a barra de marcar do topo sai do ecrã (não ficam as duas juntas) */
+    body { timeline-scope: --barra-do-topo; }
+    .campo .barra { view-timeline-name: --barra-do-topo; }
+    .barra-movel { animation: barra-entra linear both; animation-timeline: --barra-do-topo; animation-range: exit 0% exit 100%; }
+
+    /* O nome: ao sair do ecrã, as palavras afastam-se uma da outra */
+    .nome__palavra { animation: nome-sai linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .nome__palavra + .nome__palavra { animation-name: nome-sai-direita; }
+
+    /* Os filetes grossos desenham-se da esquerda para a direita */
+    .cabeca { animation: filete linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+
+    /* Os números enormes entram com escala: secções, horas, preços, passos e perguntas */
+    .cabeca__numero, .horas__hora, .preco__valor, .degrau__numero, .perguntas b { animation: numero linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .cabeca__numero, .degrau__numero, .perguntas b { transform-origin: 0 100%; }
+    .horas__hora, .preco__valor { transform-origin: 100% 100%; }
+
+    /* As áreas e o telefone cortam-se da esquerda para a direita, como uma tira de papel */
+    .areas h3, .telefone__numero { animation: corte-esquerda linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+
+    /* Os blocos de cor revelam-se como um corte */
+    .faixa { animation: corte-esquerda linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .seccao--tinta { animation: corte-direita linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+    .contactos { animation: corte-esquerda linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .degrau:nth-child(3) { animation: corte-baixo linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+
+    /* Os dois primeiros degraus sobem para o lugar; a rua desliza dentro da moldura */
+    .degrau:nth-child(-n + 2) { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .caminho__foto img { animation: deslizar linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+    @keyframes barra-entra { from { visibility: hidden; transform: translateY(100%); } to { visibility: visible; transform: translateY(0); } }
+    @keyframes nome-sai { to { transform: translateX(-18%); } }
+    @keyframes nome-sai-direita { to { transform: translateX(18%); } }
+    @keyframes filete { from { background-size: 0% var(--filete); } to { background-size: 100% var(--filete); } }
+    @keyframes numero { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+    @keyframes corte-esquerda { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes corte-direita { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes corte-baixo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes subir { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes deslizar { from { object-position: 50% 0%; } to { object-position: 50% 100%; } }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 860px) {
+  @supports (animation-timeline: view()) {
+    .horas__hora { transform-origin: 0 100%; }
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" role="note"><p class="grelha"><span class="aviso__rotulo rotulo">Férias</span><span>De férias de 23 de dezembro a 3 de janeiro. Respondo às mensagens a partir de dia 4.</span></p></div>
+
+<header class="topo">
+  <div class="grelha topo__linha">
+    <p class="topo__meta rotulo"><span>Fisioterapeuta</span><span>Arroios, Lisboa</span><span>Cédula n.º 0000</span></p>
+    <nav class="topo__nav" aria-label="Principal"><a href="#horarios"><b>01</b>Horas livres</a><a href="#consultas"><b>04</b>Sessões</a><a href="#caminho"><b>05</b>O consultório</a><a href="#contactos"><b>12</b>Contactos</a></nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" aria-labelledby="t-inicio">
+    <div class="grelha">
+      <div class="nome-caixa">
+        <h1 id="t-inicio" class="nome cartaz" style="--l-linha: 5.277"><span class="nome__palavra" style="--l: 1.677">Rita</span> <span class="nome__palavra" style="--l: 3.5">Exemplo</span></h1>
+      </div>
+    </div>
+
+    <div class="abertura__partes">
+      <div class="campo">
+        <p class="campo__topo rotulo"><span>As vagas</span><span>Segunda a sexta, 8h–20h</span></p>
+        <p class="campo__vagas cartaz" style="--l: 5.773">Poucas vagas.</p>
+        <a class="campo__proxima" href="#horarios">
+          <span class="rotulo">Próxima hora livre</span>
+          <span class="campo__hora cartaz">15:00</span>
+          <span class="campo__dia"><b>Terça</b>10 nov.<br>No consultório</span>
+        </a>
+        <p class="campo__ligacoes"><a href="#horarios">Ver as horas livres <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></a><a href="tel:+351900000001">Ligar</a></p>
+        <a class="barra" href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o.">Marcar sessão <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <figure class="abertura__foto foto">
+        <img src="../../marketing/fonte/fotografias/sala-de-fisioterapia.jpg" alt="A sala de fisioterapia, clara, com uma marquesa" width="2000" height="1333">
+        <figcaption><span class="legenda__numero" aria-hidden="true">01</span>O consultório, em Arroios</figcaption>
+      </figure>
+    </div>
+
+    <div class="grelha abertura__texto">
+      <p class="abertura__frase">Fisioterapia para voltar a <span class="junto">mexer-se</span> com confiança, em Lisboa.</p>
+      <p class="abertura__apresentacao">Acompanho adultos e desportistas com dor nas costas, lesões e na recuperação depois de uma cirurgia. Sessões no consultório, em Arroios.</p>
+      <dl class="ficha">
+        <div><dt class="rotulo">Sessões</dt><dd>45 minutos</dd></div>
+        <div><dt class="rotulo">Onde</dt><dd>No consultório, em Lisboa (Arroios)</dd></div>
+        <div><dt class="rotulo">Horário</dt><dd>Segunda a sexta, das 8h às 20h</dd></div>
+        <div><dt class="rotulo">Cédula</dt><dd>N.º 0000, Ordem dos Fisioterapeutas</dd></div>
+      </dl>
+    </div>
+
+    <nav class="grelha indice" aria-label="Índice">
+      <p class="rotulo">Índice</p>
+      <ol>
+        <li><a href="#horarios"><b>01</b>Horas livres</a></li>
+        <li><a href="#para-quem"><b>02</b>Para quem</a></li>
+        <li><a href="#ajuda"><b>03</b>Como posso ajudar</a></li>
+        <li><a href="#consultas"><b>04</b>Sessões</a></li>
+        <li><a href="#caminho"><b>05</b>O consultório</a></li>
+        <li><a href="#como-trabalho"><b>06</b>Como trabalho</a></li>
+        <li><a href="#primeira-consulta"><b>07</b>A primeira sessão</a></li>
+        <li><a href="#sobre"><b>08</b>Sobre mim</a></li>
+        <li><a href="#quando-nao"><b>09</b>Quando não sou a pessoa certa</a></li>
+        <li><a href="#textos"><b>10</b>Textos</a></li>
+        <li><a href="#perguntas"><b>11</b>Perguntas frequentes</a></li>
+        <li><a href="#contactos"><b>12</b>Contactos</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="seccao" id="horarios" aria-labelledby="t-horarios">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">01</span><h2 id="t-horarios" class="cartaz">Horas livres</h2><p class="cabeca__intro">Toque num horário para o pedir por mensagem. Confirmo assim que puder.</p></header>
+      <ol class="horas">
+        <li data-quando="2026-11-10T15:00"><a href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20a%20sess%C3%A3o%20de%20ter%C3%A7a-feira%2C%2010%20de%20novembro%2C%20%C3%A0s%2015%3A00."><span class="horas__dia"><b>Terça</b>10 nov. · No consultório<br><span class="horas__pedir">Pedir esta hora <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></span></span><span class="horas__hora cartaz">15:00</span></a></li>
+        <li data-quando="2026-11-11T08:00"><a href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20a%20sess%C3%A3o%20de%20quarta-feira%2C%2011%20de%20novembro%2C%20%C3%A0s%2008%3A00."><span class="horas__dia"><b>Quarta</b>11 nov. · No consultório<br><span class="horas__pedir">Pedir esta hora <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></span></span><span class="horas__hora cartaz">08:00</span></a></li>
+        <li data-quando="2026-11-12T19:00"><a href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20a%20sess%C3%A3o%20de%20quinta-feira%2C%2012%20de%20novembro%2C%20%C3%A0s%2019%3A00."><span class="horas__dia"><b>Quinta</b>12 nov. · No consultório<br><span class="horas__pedir">Pedir esta hora <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></span></span><span class="horas__hora cartaz">19:00</span></a></li>
+      </ol>
+      <p class="horas__nota">Segunda a sexta, das 8h às 20h. Nenhuma hora dá jeito? <a href="#contactos"><span class="junto">Diga-me</span> quando pode</a>.</p>
+    </div>
+  </section>
+
+  <section class="seccao" id="para-quem" aria-labelledby="t-para-quem">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">02</span><h2 id="t-para-quem" class="cartaz">Para quem</h2></header>
+      <ul class="publico cartaz"><li>Adultos</li><li>Desportistas</li><li>Idosos</li></ul>
+    </div>
+  </section>
+
+  <section class="seccao seccao--lado" id="ajuda" aria-labelledby="t-ajuda">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">03</span><h2 id="t-ajuda" class="cartaz">Como posso ajudar</h2></header>
+      <ol class="areas">
+        <li><span class="areas__indice rotulo" aria-hidden="true">3.1</span><h3 class="cartaz">Dor nas costas e no pescoço</h3><p>Para quando a dor nas costas ou no pescoço começa a mandar no dia: no trabalho, no carro, a dormir.</p></li>
+        <li><span class="areas__indice rotulo" aria-hidden="true">3.2</span><h3 class="cartaz">Lesões desportivas</h3><p>Para voltar a treinar depois de uma lesão, com um plano para cada fase.</p></li>
+        <li><span class="areas__indice rotulo" aria-hidden="true">3.3</span><h3 class="cartaz">Recuperação depois de cirurgia</h3><p>Depois de uma cirurgia, para recuperar a força e a confiança nos movimentos de todos os dias.</p></li>
+        <li><span class="areas__indice rotulo" aria-hidden="true">3.4</span><h3 class="cartaz">Ombro, joelho e anca</h3><p>Para o ombro que não deixa levantar o braço, o joelho que custa nas escadas ou a anca que acorda de noite.</p></li>
+        <li><span class="areas__indice rotulo" aria-hidden="true">3.5</span><h3 class="cartaz">Postura e ergonomia</h3><p>Para quem passa o dia sentado, ao computador ou ao volante, e sente o corpo a reclamar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="faixa__janela" aria-hidden="true">
+      <p class="faixa__fita cartaz"><span>Dor nas costas e no pescoço</span><span>Lesões desportivas</span><span>Recuperação depois de cirurgia</span><span>Ombro, joelho e anca</span><span>Postura e ergonomia</span><span>Dor nas costas e no pescoço</span><span>Lesões desportivas</span><span>Recuperação depois de cirurgia</span><span>Ombro, joelho e anca</span><span>Postura e ergonomia</span></p>
+    </div>
+    <input class="faixa__caixa" type="checkbox" id="parar-faixa">
+    <label class="faixa__parar rotulo" for="parar-faixa">Parar</label>
+  </div>
+
+  <section class="seccao" id="consultas" aria-labelledby="t-consultas">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">04</span><h2 id="t-consultas" class="cartaz">Sessões</h2></header>
+      <p class="consultas__onde">No consultório, em Lisboa (Arroios).</p>
+      <ul class="precos">
+        <li><span class="preco__indice rotulo" aria-hidden="true">4.1</span><h3 class="preco__nome cartaz">Primeira sessão</h3><p class="preco__duracao">60 minutos</p><p class="preco__valor cartaz">45<span class="preco__moeda">&nbsp;€</span></p><p class="preco__nota">Avaliação e plano: o que sente, desde quando, e alguns testes ao movimento</p></li>
+        <li><span class="preco__indice rotulo" aria-hidden="true">4.2</span><h3 class="preco__nome cartaz">Sessão de fisioterapia</h3><p class="preco__duracao">45 minutos</p><p class="preco__valor cartaz">40<span class="preco__moeda">&nbsp;€</span></p></li>
+        <li><span class="preco__indice rotulo" aria-hidden="true">4.3</span><h3 class="preco__nome cartaz">Plano de exercícios para casa</h3><p class="preco__valor preco__valor--texto cartaz">Incluído</p><p class="preco__nota">Revisto ao longo das sessões</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccao" id="caminho" aria-labelledby="t-caminho">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">05</span><h2 id="t-caminho" class="cartaz">O consultório</h2></header>
+      <ol class="escada">
+        <li class="degrau"><span class="degrau__numero cartaz" aria-hidden="true">01</span><p class="degrau__morada">Rua do Exemplo, 20</p><p>1150-000 Lisboa</p></li>
+        <li class="degrau"><span class="degrau__numero cartaz" aria-hidden="true">02</span><p>O consultório fica no <span class="junto">rés-do-chão</span>, sem degraus, e tem casa de banho adaptada.</p></li>
+        <li class="degrau"><span class="degrau__numero cartaz" aria-hidden="true">03</span><p>O metro de Arroios fica a três minutos a pé. Há estacionamento pago na rua.</p></li>
+      </ol>
+    </div>
+    <div class="grelha">
+      <figure class="caminho__foto foto">
+        <img src="../../marketing/fonte/fotografias/rua-de-lisboa.jpg" alt="Uma rua de Lisboa, com prédios de azulejo e calçada" width="1333" height="2000" loading="lazy">
+        <figcaption><span class="legenda__numero" aria-hidden="true">02</span>Uma rua de Lisboa</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccao" id="como-trabalho" aria-labelledby="t-como-trabalho">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">06</span><h2 id="t-como-trabalho" class="cartaz">Como trabalho</h2></header>
+      <div class="metodo">
+        <div><span class="rotulo" aria-hidden="true">6.1</span><p>Cada plano começa por uma avaliação: o que sente, o que já fez e o que quer voltar a fazer. A partir daí, combinamos os objetivos e a frequência das sessões.</p></div>
+        <div><span class="rotulo" aria-hidden="true">6.2</span><p>As sessões juntam técnicas manuais e exercício. Antes de cada técnica, explico o que vou fazer, e pode pedir para parar a qualquer momento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao seccao--tinta" id="primeira-consulta" aria-labelledby="t-primeira-consulta">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">07</span><h2 id="t-primeira-consulta" class="cartaz">A primeira sessão</h2></header>
+      <p class="primeira">Na primeira sessão conversamos sobre o que o traz cá, faço uma avaliação e explico o que encontrei. No fim, combinamos juntos o plano. Traga roupa confortável e os exames que tiver.</p>
+    </div>
+  </section>
+
+  <section class="seccao" id="sobre" aria-labelledby="t-sobre">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">08</span><h2 id="t-sobre" class="cartaz">Sobre mim</h2></header>
+      <div class="sobre">
+        <div class="sobre__texto"><p>Sou fisioterapeuta e trabalho com adultos e desportistas, sobretudo com dor nas costas, lesões e recuperação depois de cirurgias.</p><p>Gosto de explicar o que se passa e de dar exercícios simples para fazer em casa, para que cada sessão conte também entre as sessões.</p></div>
+        <div class="formacao"><h3 class="rotulo">Formação</h3><ol><li><span aria-hidden="true">1</span>Licenciatura em Fisioterapia</li><li><span aria-hidden="true">2</span>Formação em terapia manual</li><li><span aria-hidden="true">3</span>Membro efetivo da Ordem dos Fisioterapeutas</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao" id="quando-nao" aria-labelledby="t-quando-nao">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">09</span><h2 id="t-quando-nao" class="cartaz">Quando não sou a pessoa certa</h2></header>
+      <ul class="limites"><li>Dor forte e súbita depois de uma queda ou de um acidente: procure primeiro as urgências</li><li>Bebés e crianças pequenas: indico colegas que trabalham com estas idades</li></ul>
+    </div>
+  </section>
+
+  <section class="seccao" id="textos" aria-labelledby="t-textos">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">10</span><h2 id="t-textos" class="cartaz">Textos</h2></header>
+      <ul class="textos"><li><a href="#textos"><span class="rotulo">20 de outubro de 2026</span><h3 class="textos__titulo cartaz">Dor nas costas no trabalho: três hábitos simples</h3><span class="textos__resumo">Passar muitas horas sentado é uma das razões mais comuns para a dor nas costas e no pescoço.</span><span class="textos__ler">Ler o texto <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></span></a></li></ul>
+    </div>
+  </section>
+
+  <section class="seccao seccao--lado" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">11</span><h2 id="t-perguntas" class="cartaz">Perguntas frequentes</h2></header>
+      <ol class="perguntas">
+        <li><b aria-hidden="true">01</b><h3>Há sessões ao fim do dia?</h3><p>Sim. Durante a semana há horários até às 20h, para quem sai tarde do trabalho.</p></li>
+        <li><b aria-hidden="true">02</b><h3>Preciso de prescrição médica?</h3><p>Pode marcar diretamente uma avaliação. Se tiver uma prescrição, exames ou relatórios, <span class="junto">traga-os</span>. Alguns seguros só reembolsam com prescrição médica: confirme com o seu.</p></li>
+        <li><b aria-hidden="true">03</b><h3>Quantas sessões vou precisar?</h3><p>Depende do problema e de como evolui. Revemos o plano ao longo das sessões, e pode parar quando quiser.</p></li>
+        <li><b aria-hidden="true">04</b><h3>O que devo levar?</h3><p>Roupa confortável, que deixe mexer à vontade a zona a tratar, e os exames ou relatórios que tiver.</p></li>
+        <li><b aria-hidden="true">05</b><h3>Também há exercícios para fazer em casa?</h3><p>Muitas vezes, sim. Os exercícios <span class="junto">combinam-se</span> nas sessões, à medida do que pode fazer, e <span class="junto">ajustam-se</span> conforme for evoluindo.</p></li>
+        <li><b aria-hidden="true">06</b><h3>Há fatura? Posso pedir reembolso ao seguro?</h3><p>Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir fisioterapia, pode <span class="junto">usá-la</span> para pedir o reembolso.</p></li>
+        <li><b aria-hidden="true">07</b><h3>E se precisar de desmarcar?</h3><p>Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contactos" id="contactos" aria-labelledby="t-contactos">
+    <div class="grelha">
+      <header class="cabeca"><span class="cabeca__numero cartaz" aria-hidden="true">12</span><h2 id="t-contactos" class="cartaz">Marque a sua primeira sessão</h2></header>
+      <p class="contactos__nota">Respondo às mensagens no próprio dia útil.</p>
+      <p class="contactos__aviso"><span class="rotulo">Férias</span><span>De férias de 23 de dezembro a 3 de janeiro. Respondo às mensagens a partir de dia 4.</span></p>
+      <a class="telefone" href="tel:+351900000001"><span class="telefone__indicativo rotulo"><span>Ligar · +351</span><span>Telefone</span></span><span class="telefone__numero" style="--l: 4.04">900 000 001</span></a>
+      <a class="barra" href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o.">Enviar mensagem <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></a>
+      <dl class="contactos__dados">
+        <div><dt class="rotulo">Morada</dt><dd>Rua do Exemplo, 20, 1150-000 Lisboa</dd></div>
+        <div><dt class="rotulo">Email</dt><dd><a href="mailto:rita@example.com">rita@example.com</a></dd></div>
+        <div><dt class="rotulo">Horário</dt><dd>Segunda a sexta, das 8h às 20h</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="grelha">
+    <p class="rodape__titular cartaz"><span>Rita Exemplo</span><span class="rodape__separador"> · </span><span>Fisioterapeuta</span></p>
+    <dl>
+      <div><dt class="rotulo">Cédula profissional</dt><dd>N.º 0000, emitida pela Ordem dos Fisioterapeutas (Portugal)</dd></div>
+      <div><dt class="rotulo">Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd></div>
+      <div><dt class="rotulo">Licença de funcionamento</dt><dd>N.º L-000/2024</dd></div>
+      <div><dt class="rotulo">NIF</dt><dd>000000000</dd></div>
+      <div><dt class="rotulo">Morada</dt><dd>Rua do Exemplo, 20, 1150-000 Lisboa</dd></div>
+      <div><dt class="rotulo">Regras da profissão</dt><dd>Estatuto da Ordem (Lei n.º 122/2019, na versão atual) e <a href="https://ordemdosfisioterapeutas.pt/wp-content/uploads/2023/05/codigo-dre.pdf" rel="noopener">Código Deontológico</a></dd></div>
+    </dl>
+    <nav class="rodape__links" aria-label="Informação legal"><a href="#inicio">Aviso de privacidade</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a></nav>
+    <p class="rodape__feito">© 2026 Rita Exemplo · Site feito por Consultório Aberto</p>
+  </div>
+</footer>
+
+<nav class="barra-movel" aria-label="Marcar"><a class="barra-movel__marcar" href="https://wa.me/351900000001?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o.">Marcar sessão <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h16M13 5l7 7-7 7"/></svg></a><a class="barra-movel__ligar" href="tel:+351900000001">Ligar</a></nav>
+</body>
+</html>

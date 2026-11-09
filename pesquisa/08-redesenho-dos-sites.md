@@ -176,7 +176,7 @@ As 3 famílias e os exemplos não se cortam.
   - "Registar pagamento e publicar".
 - As famílias novas saem desta fase: ficam para mais tarde (ver "Até 10 famílias", abaixo).
 - A biblioteca v1 (cerca de 210 blocos, revistos por psicólogos) e o passo "A tua forma de trabalhar".
-- O desenho à medida pago:
+- O desenho à medida pago (o preço e as regras de 9/11/2026, em "Esqueletos diferentes e o desenho à medida", abaixo):
   - o formulário na app e a fila no painel;
   - "Copiar o pedido" e a personalização validada (só parâmetros do sistema);
   - uma volta de acertos;
@@ -200,8 +200,15 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
   - sem padrões gerados.
   
   O exemplo é a Teresa, terapeuta da fala em Coimbra (`/exemplos/teresa`). Assim há quatro famílias e um exemplo de cada profissão.
-- **As outras, bem diferentes umas das outras** e das que já existem, uma de cada vez e quando os dados mostrarem o que falta (por exemplo, uma pensada para crianças). As ideias da Carta, da Noite e da Luz servem de ponto de partida.
+- **As outras, bem diferentes umas das outras** e das que já existem, uma de cada vez e quando os dados mostrarem o que falta (por exemplo, uma pensada para crianças). Uma primeira ronda de maquetes (Carta, Noite e Luz) foi rejeitada a 9/11/2026 por ter o mesmo esqueleto das outras; a segunda (Cartaz, Linha e Caderno, em `maquetes-familias/`) muda a composição. Dessa, **o Caderno fica**. O Cartaz e a Linha ficam arquivados, por estarem fora do contexto da saúde, e algumas peças deles servem de composições alternativas das secções.
+- **As próximas famílias** (a regra de 9/11/2026): a metáfora sai do mundo de cada profissão ou do próprio consultório, e fica sóbria, sem corpos nem «antes e depois». As ideias, à espera de o dono escolher quais se fazem em maquete:
+  - **Sala** (psicologia): entrar numa sala calma; a luz da janela gerada a cair pela página e a porta aberta, como a marca;
+  - **Jardim** (psicologia, nutrição): pranchas de herbário geradas a partir do nome; as áreas como pranchas;
+  - **Movimento** (fisioterapia): linhas de movimento e arcos de amplitude gerados; o tratamento como a sequência de um exercício;
+  - **Mesa** (nutrição): o prato dividido no topo, os serviços como fichas de receita e um calendário dos produtos da época;
+  - **Som** (terapia da fala): a onda sonora gerada a partir das sílabas do nome, balões de fala e as letras como formas.
 - **Quando:** mais tarde, sem data.
+- **Os cartões das propostas mostram o site** (pedido a 9/11/2026): no «Experimenta» da página principal e no `/comecar`, em vez das iniciais e das três bolinhas de cor, uma miniatura do primeiro ecrã de cada família, para a diferença se ver antes de abrir a proposta. Hoje as bolinhas são o acento, um claro e um escuro, e só o acento muda de proposta para proposta (`identidade/paleta.js`, `bloco2` e `bloco3`): os três cartões parecem o mesmo. Faz-se quando as famílias novas estiverem escolhidas, para as miniaturas já as mostrarem.
 - **Como se junta uma família** (o motor já está pronto para isso):
   - um ficheiro em `app/src/lib/sites/familias/` e um CSS em `app/modelos/sites/familias/`;
   - o registo em `familias/index.js`;
@@ -210,12 +217,48 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
   - juntá-la às listas dos testes `familias` (os ids das secções, a parte legal, "não são peles"), `test:larguras` e `test:contraste`.
 - **No `/comecar`:** continuam a aparecer 3 propostas, escolhidas entre todas as famílias pelas respostas do gosto, sempre variadas.
 
+## Esqueletos diferentes e o desenho à medida (decidido a 9 de novembro de 2026)
+
+**O problema:** as quatro famílias têm todas o mesmo primeiro ecrã (as iniciais e o nome, a etiqueta, o título, o parágrafo, as vagas e os dois botões) e a mesma ordem de secções. Só mudam as cores e as letras, e por isso parecem peles do mesmo modelo.
+
+**A ordem do trabalho:**
+
+1. **Famílias com esqueletos diferentes:**
+   - as famílias novas, com composição e componentes próprios (maquetes Cartaz, Linha e Caderno em `maquetes-familias/`);
+   - o primeiro ecrã de cada uma das quatro atuais, refeito para ser só dela;
+   - as miniaturas nos cartões das propostas.
+2. **Alternativas em cada secção, escolhidas pelo gerador:**
+   - 2 ou 3 composições por secção principal: preços, áreas, equipa, perguntas, contactos, como hoje a abertura;
+   - o gerador escolhe-as para cada site, como já escolhe a cor e a abertura (`identidade.variantes`);
+   - assim, todos os sites ficam com esqueletos diferentes sem o cliente fazer nada.
+3. **A ferramenta do cliente, discreta:**
+   - em «O aspeto», «Personalizar as secções»: Subir, Descer e «Mostrar no site» (o mesmo gesto das perguntas frequentes), e «Outro desenho» com as alternativas em miniatura;
+   - a pré-visualização muda logo, e há «Voltar ao original»;
+   - **as regras:** a abertura fica sempre em primeiro, e os contactos e o rodapé legal no fim; a identificação legal e a caixa de crise não se escondem;
+   - **medir quantos a usam:** se ninguém usar, não se investe mais nela.
+
+   **Porquê discreta:** a maioria dos clientes paga para ter o site feito e não vai mexer. A ferramenta serve a minoria que se importa muito com o aspeto (e que, sem ela, pediria as mudanças por mensagem). Também se vende bem: «é teu, mudas quando quiseres».
+
+**O desenho à medida, com o preço e as regras novas** (substitui a proposta de 49 € e 79 €). A ordem, o mostrar/esconder e as composições que já existem passam a ser grátis na app. Por isso, só se paga o que o sistema não tem, que dá sempre mais trabalho:
+
+| | |
+|---|---|
+| **Preço** | 99 € (clínicas 149 €), pago antes de começar |
+| **O que inclui** | Até 3 pedidos de coisas que a app não faz: uma composição nova de uma secção, as cores exatas da marca (por exemplo, as do logótipo), as letras da marca, um padrão feito à mão |
+| **Prazo** | 7 dias úteis depois do pagamento, numa pré-visualização. O site no ar não muda até o cliente aprovar |
+| **Acertos** | Uma volta de pequenos ajustes, só sobre o que foi pedido, nos 14 dias seguintes |
+| **Fecha** | Quando o cliente aprova, depois da volta de acertos, ou ao fim de 14 dias sem resposta (o desenho fica guardado na app, pronto a publicar, e não se publica sozinho). Pode sempre voltar ao desenho anterior, sem custo |
+| **Grátis na app (não conta)** | A ordem, mostrar e esconder, as composições que já existem, as cores geradas, as fotografias e os textos |
+| **Não faz** | Funcionalidades novas, ligações a outros serviços, páginas fora do sistema, logótipos, fotografias, nem nada contra as regras da Ordem e da ERS (recusa-se com a explicação, e não conta como pedido) |
+
+Uma composição nova pedida por um cliente pode passar a ser uma alternativa para todos (o desenho e o código são nossos, decidido a 3/11/2026): cada pedido pago faz crescer o sistema. Os termos passam a descrever o serviço assim quando ele for feito, na fase 2.
+
 ## Decisões que são tuas
 
 - **Primeira semana:**
   - as fotografias dos exemplos (opcional): a Rita mostra o site sem fotografias, e a clínica de nutrição usa uma sala do Pexels e as iniciais da equipa; se quiseres, escolhe mais fotografias do espaço da clínica (sem ecrãs nem documentos à vista), para a secção "A clínica" aparecer;
   - confirmar os nomes exatos das especialidades da Ordem.
-- **Até ao fim de fevereiro:** o preço e as regras do desenho à medida (proposta: 49 €, clínicas 79 €, até 5 alterações, 5 dias úteis, uma volta de acertos).
+- ~~**Até ao fim de fevereiro:** o preço e as regras do desenho à medida~~: **decidido a 9/11/2026** (ver "Esqueletos diferentes e o desenho à medida", acima).
 - **Até março:**
   - se o fim de semana conta nas 48 horas;
   - as formas de pagamento (IBAN, MB Way).

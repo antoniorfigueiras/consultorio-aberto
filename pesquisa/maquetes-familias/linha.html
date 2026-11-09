@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica de Nutrição Exemplo · Linha (maquete)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Família Linha: o mapa de metro e os painéis de partidas. Cada profissional é uma linha com a sua cor e a sua
+   insígnia; a página é um percurso (a espinha à esquerda) e cada secção é uma estação com uma placa. */
+:root {
+  --fundo: #F6F5F0;
+  --superficie: #FFFFFF;
+  --texto: #14171C;
+  --texto-suave: #4A515B;
+  --acento: #0E6B52;
+  --sobre-acento: #FFFFFF;
+  --linha: #D8D8D0;
+  --linha-1: #1D59B5;
+  --linha-2: #BF3F0C;
+  --linha-3: #7A3696;
+  --sobre-linha: #FFFFFF;
+  --placa: #14171C;
+  --sobre-placa: #FFFFFF;
+  --painel: #13181E;
+  --painel-2: #252C35;
+  --sobre-painel: #F2F1EC;
+  --painel-suave: #A9B2BD;
+  --painel-hora: #FFC94D;
+  --vagas: #5AD68F;
+  --aviso: #FFD23F;
+  --sobre-aviso: #14171C;
+  --foco: #14171C;
+  --foco-escuro: #FFC94D;
+  --letra: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --letra-sinal: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --largura: 1200px;
+  --espessura: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--letra); font-size: 18px; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--acento); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+p { text-wrap: pretty; }
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.contentor { width: min(100% - 32px, var(--largura)); margin-inline: auto; }
+.suave { color: var(--texto-suave); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.escuro { --foco: var(--foco-escuro); }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* As insígnias: um círculo com a letra de cada linha (a cor vem de --cor) */
+.l1 { --cor: var(--linha-1); }
+.l2 { --cor: var(--linha-2); }
+.l3 { --cor: var(--linha-3); }
+.insignia { --tam: 28px; display: inline-grid; place-items: center; flex: none; width: var(--tam); height: var(--tam); border-radius: 50%; background: var(--cor); color: var(--sobre-linha); font: 700 calc(var(--tam) * 0.56) / 1 var(--letra-sinal); box-shadow: 0 0 0 2px var(--anel, var(--superficie)); }
+.insignias { display: inline-flex; gap: 6px; vertical-align: middle; }
+.escuro .insignia { --anel: var(--sobre-painel); }
+
+/* Os botões */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 24px; border: 2px solid var(--acento); border-radius: 8px; background: var(--acento); color: var(--sobre-acento); font: 700 19px/1.15 var(--letra-sinal); text-decoration: none; text-align: center; }
+.botao--leve { border-color: var(--texto); background: var(--superficie); color: var(--texto); }
+
+/* A faixa de aviso (férias), como um aviso de serviço */
+.aviso { background: var(--aviso); color: var(--sobre-aviso); }
+.aviso__dentro { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0 10px; font-size: 15.5px; line-height: 1.4; }
+.aviso svg { flex: none; width: 22px; height: 22px; }
+.aviso .triangulo { fill: var(--sobre-aviso); }
+.aviso .exclamacao { fill: var(--aviso); }
+.aviso strong { font-weight: 700; }
+
+/* A barra de navegação do computador: uma placa com setas para baixo */
+.topo { display: none; }
+
+/* ===== A abertura: o diagrama da rede, a placa do terminal, o painel de partidas ===== */
+.inicio { padding: 20px 0 10px; }
+.inicio__grelha { display: grid; gap: 20px; }
+.inicio__mapa { display: grid; gap: 16px; }
+.rede { display: block; width: 100%; height: auto; overflow: visible; }
+.rede--h { display: none; }
+.rede .traco { fill: none; stroke: var(--cor); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.rede .comboio { display: none; fill: none; stroke: var(--superficie); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.01 200; }
+.rede .capsula, .rede .terminal-online { fill: var(--superficie); stroke: var(--texto); stroke-width: 4; }
+.rede text { font-family: var(--letra-sinal); fill: var(--texto); }
+.rede .nome { font-size: 18px; font-weight: 700; }
+.rede .estacao-nome { font-size: 17px; font-weight: 700; }
+.rede .estacao-sub { font-size: 15px; font-weight: 500; fill: var(--texto-suave); }
+.rede .ins circle { fill: var(--cor); stroke: var(--superficie); stroke-width: 3; }
+.rede .ins text { fill: var(--sobre-linha); font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+.terminal { position: relative; padding: 22px 16px 16px; border: 3px solid var(--texto); border-radius: 10px; background: var(--superficie); overflow: hidden; }
+.terminal::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, var(--linha-1) 0 33.34%, var(--linha-2) 33.34% 66.67%, var(--linha-3) 66.67%); }
+.terminal h1 { font: 700 clamp(32px, 8.9vw, 56px) / 1.02 var(--letra-sinal); letter-spacing: -0.01em; text-wrap: balance; }
+.terminal__frase { margin-top: 8px; color: var(--texto-suave); font-size: 17px; line-height: 1.4; }
+
+.partidas { padding: 14px 12px 12px; border-radius: 12px; background: var(--painel); color: var(--sobre-painel); }
+.partidas__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 0 4px 12px; border-bottom: 2px solid var(--painel-2); }
+.partidas__titulo { font: 700 21px/1.2 var(--letra-sinal); }
+.estado { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.estado::before { content: ''; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--vagas); }
+.partidas__grelha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 12px; }
+.partidas__colunas, .partidas ol, .partidas li, .partida { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.partidas__colunas { padding: 10px 6px 4px; color: var(--painel-suave); font: 600 13px/1.2 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+.partida { padding: 9px 6px; border-bottom: 1px solid var(--painel-2); border-radius: 4px; color: var(--sobre-painel); font: 600 18px/1.2 var(--letra-sinal); text-decoration: none; }
+.partida:hover { background: var(--painel-2); }
+.partida__onde, .partidas__colunas span:last-child { text-align: right; }
+.palhetas { display: inline-flex; align-items: center; gap: 2px; color: var(--painel-hora); font: 700 23px/1 var(--letra-sinal); }
+.palhetas span { position: relative; isolation: isolate; display: inline-block; min-width: 0.66em; padding: 4px 2px 3px; border-radius: 3px; background: var(--painel-2); text-align: center; }
+.palhetas span::after { content: ''; position: absolute; inset: 50% 0 auto; z-index: -1; height: 1px; background: var(--painel); }
+.palhetas i { width: 0.3em; font-style: normal; text-align: center; }
+.partidas__pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 4px 2px; color: var(--painel-suave); font-size: 16px; }
+.partidas__pe a { color: var(--sobre-painel); font-weight: 600; }
+.inicio__marcar { width: 100%; margin-top: 14px; }
+
+/* ===== O percurso: a espinha à esquerda e as secções como estações ===== */
+.percurso { --eixo: 12px; --recuo: 46px; --ao-eixo: calc(var(--eixo) - var(--recuo)); position: relative; padding: 8px 0 72px var(--recuo); }
+.percurso::before { content: ''; position: absolute; top: 0; bottom: 30px; left: calc(var(--eixo) - var(--espessura) / 2); width: var(--espessura); border-radius: 4px; background: var(--acento); transform-origin: 50% 0; }
+/* O terminal da espinha: uma barra no fim */
+.percurso__inicio { position: absolute; top: 0; left: calc(var(--eixo) - 16px); width: 32px; height: var(--espessura); border-radius: 4px; background: var(--acento); }
+.percurso::after { content: ''; position: absolute; bottom: 26px; left: calc(var(--eixo) - 16px); width: 32px; height: var(--espessura); border-radius: 4px; background: var(--acento); }
+
+.estacao { position: relative; padding-top: 60px; }
+.estacao__cabeca { position: relative; z-index: 3; margin-left: calc(var(--ao-eixo) + 6px); padding: 8px 0 8px calc(-1 * var(--ao-eixo) - 6px); background: var(--fundo); }
+/* O marcador da estação, em cima da espinha, e o traço até à placa */
+.estacao__cabeca::before { content: ''; position: absolute; top: calc(50% - 13px); left: -19px; width: 26px; height: 26px; border: 5px solid var(--texto); border-radius: 50%; background: var(--superficie); }
+.estacao__cabeca::after { content: ''; position: absolute; top: calc(50% - 2px); left: 7px; width: calc(-1 * var(--ao-eixo) - 13px); height: 4px; background: var(--texto); }
+.placa { display: inline-block; max-width: 100%; padding: 9px 15px 10px; border-radius: 6px; background: var(--placa); color: var(--sobre-placa); font: 700 25px/1.15 var(--letra-sinal); letter-spacing: 0.005em; text-wrap: balance; }
+.placa .insignia { --tam: 26px; margin-left: 6px; vertical-align: 2px; }
+.estacao__corpo { --ao-eixo-corpo: var(--ao-eixo); padding-top: 18px; }
+.intro { max-width: 36em; margin-bottom: 20px; color: var(--texto-suave); }
+.texto-corrido { max-width: 38em; }
+.texto-corrido p + p { margin-top: 14px; }
+
+/* As quatro paragens do caminho: o marcador leva o número */
+.rota { position: relative; margin: 72px 0 -30px; padding: 12px 16px; border: 3px solid var(--texto); border-radius: 10px; background: var(--superficie); font: 700 20px/1.25 var(--letra-sinal); }
+.rota span { display: block; color: var(--texto-suave); font: 500 16px/1.3 var(--letra); }
+.rota::before { content: ''; position: absolute; top: calc(50% - 2px); left: calc(var(--ao-eixo) - 3px); width: calc(-1 * var(--ao-eixo)); height: 4px; background: var(--texto); }
+.paragem .estacao__cabeca::before { display: none; }
+.paragem__n { position: absolute; top: calc(50% - 18px); left: -24px; width: 36px; height: 36px; display: grid; place-items: center; border: 4px solid var(--texto); border-radius: 50%; background: var(--texto); color: var(--sobre-placa); font: 700 19px/1 var(--letra-sinal); }
+
+/* Para quem: sinalética de orientação */
+.sinal { overflow: hidden; border-radius: 10px; background: var(--painel); color: var(--sobre-painel); }
+.sinal a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; border-top: 2px solid var(--painel-2); color: var(--sobre-painel); font: 600 23px/1.15 var(--letra-sinal); text-decoration: none; }
+.sinal li:first-child a { border-top: 0; }
+.sinal a:hover { background: var(--painel-2); }
+.sinal .ico { width: 26px; height: 26px; stroke-width: 3; }
+
+/* A equipa: cada pessoa é uma linha (a fotografia é a estação de origem) */
+.equipa { display: grid; gap: 44px; }
+.pessoa__cabeca { display: flex; align-items: center; gap: 14px; }
+.pessoa__foto { flex: none; width: 82px; height: 82px; border: 6px solid var(--cor); border-radius: 50%; background: var(--superficie); object-fit: cover; }
+.pessoa h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 700 25px/1.1 var(--letra-sinal); }
+.pessoa h3 .insignia { --tam: 26px; }
+.pessoa__titulo { margin-top: 3px; color: var(--texto-suave); font-size: 16px; }
+.pessoa__corpo { position: relative; margin-left: 37px; padding: 16px 0 0 27px; }
+.pessoa__corpo::before { content: ''; position: absolute; top: 0; bottom: 18px; left: 0; width: var(--espessura); background: var(--cor); transform-origin: 50% 0; }
+/* O terminal da linha da pessoa: uma barra */
+.pessoa__corpo::after { content: ''; position: absolute; bottom: 14px; left: calc(var(--espessura) / 2 - 15px); width: 30px; height: var(--espessura); border-radius: 4px; background: var(--cor); }
+.pessoa__sobre { color: var(--texto-suave); font-size: 17px; }
+.pessoa__areas { margin-top: 14px; }
+.pessoa__areas li { position: relative; padding: 5px 0; font-weight: 600; line-height: 1.3; }
+.pessoa__areas li::before { content: ''; position: absolute; top: calc(5px + 0.65em - 9px); left: -36px; width: 18px; height: 18px; border: 4px solid var(--cor); border-radius: 50%; background: var(--superficie); }
+.pessoa__fim { display: inline-block; margin-top: 12px; padding: 8px 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.inteiro { white-space: nowrap; }
+.pessoa__fim .ico { width: 19px; height: 19px; margin-left: 4px; vertical-align: -4px; }
+
+/* As áreas: estações (tiques) da própria espinha, com as correspondências */
+.areas { display: grid; gap: 26px; }
+.areas li { position: relative; }
+.areas li::before { content: ''; position: absolute; top: 9px; left: calc(var(--ao-eixo-corpo) - 2px); width: 24px; height: 7px; border-radius: 0 3px 3px 0; background: var(--acento); transform-origin: 0 50%; }
+.areas h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 700 22px/1.2 var(--letra-sinal); }
+.areas .insignia { --tam: 24px; }
+.areas p { margin-top: 4px; color: var(--texto-suave); }
+
+/* Consultas e preços: um tarifário */
+.tarifas { width: 100%; border: 3px solid var(--texto); border-radius: 10px; border-spacing: 0; background: var(--superficie); overflow: hidden; }
+.tarifas th, .tarifas td { padding: 14px 12px; text-align: left; vertical-align: top; }
+.tarifas thead th { padding: 10px 12px; background: var(--placa); color: var(--sobre-placa); font: 600 14px/1.2 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+.tarifas tbody tr + tr > * { border-top: 2px solid var(--linha); }
+.tarifas tbody th { font-weight: 400; }
+.tarifas__nome { display: block; font: 700 21px/1.2 var(--letra-sinal); }
+.tarifas__nota { display: block; margin-top: 4px; color: var(--texto-suave); font-size: 16px; line-height: 1.4; }
+.tarifas__zona { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 16px; font-weight: 600; }
+.tarifas__zona .insignia { --tam: 22px; }
+.tarifas .num { text-align: right; white-space: nowrap; }
+.tarifas td.num { font: 600 19px/1.2 var(--letra-sinal); }
+.tarifas td.preco { font: 700 30px/1 var(--letra-sinal); }
+.tarifas .dur { display: none; }
+
+/* Marcar: «Com quem?» é escolher a linha, e o horário por dia */
+.com-quem { margin-bottom: 20px; }
+.com-quem__titulo { font: 700 21px/1.2 var(--letra-sinal); }
+.com-quem__titulo span { color: var(--texto-suave); font: 500 16px var(--letra); }
+.com-quem__opcoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.com-quem button { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 46px; padding: 5px 8px 5px 5px; border: 2px solid var(--texto-suave); border-radius: 999px; background: var(--superficie); color: var(--texto); font: 600 16.5px/1 var(--letra-sinal); cursor: pointer; }
+.com-quem button:first-child { grid-column: 1 / -1; justify-self: start; padding-right: 16px; }
+.com-quem button .insignia { --tam: 28px; }
+.com-quem .relogio { width: 28px; height: 28px; padding: 2px; stroke-width: 2.2; }
+.com-quem button[aria-pressed="true"] { border-color: var(--texto); background: var(--texto); color: var(--superficie); }
+.com-quem button[aria-pressed="true"] .insignia { --anel: var(--texto); }
+
+.horario { border-top: 3px solid var(--texto); }
+.horario > li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 2px solid var(--linha); }
+.horario__dia { padding-top: 9px; font: 600 17px/1.15 var(--letra-sinal); }
+.horario__dia strong { display: block; font-size: 20px; }
+.horario__horas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pastilha { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 12px 6px 6px; border: 2px solid var(--cor); border-radius: 8px; background: var(--superficie); color: var(--texto); text-decoration: none; }
+.pastilha:hover { background: var(--fundo); }
+.pastilha__hora { font: 700 22px/1 var(--letra-sinal); }
+.pastilha__onde { color: var(--texto-suave); font: 600 15px/1 var(--letra-sinal); }
+.marcar__como { display: grid; gap: 8px; margin-top: 20px; }
+.marcar__como p { max-width: 36em; }
+
+/* Chegar: a ficha de acesso da estação */
+.chegada { display: grid; gap: 20px; }
+.chegada__morada { font: 700 23px/1.2 var(--letra-sinal); }
+.chegada__morada span { display: block; margin-top: 2px; color: var(--texto-suave); font: 500 17px/1.35 var(--letra); }
+.a-pe { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: center; column-gap: 4px; padding: 16px 14px 14px; border: 2px solid var(--linha); border-radius: 10px; background: var(--superficie); }
+.a-pe__caminho { position: relative; height: 0; border-top: 6px dotted var(--texto); }
+.a-pe__minutos { grid-column: 2; grid-row: 1; align-self: start; margin-top: -10px; justify-self: center; padding: 0 6px; background: var(--superficie); font: 700 16px/1 var(--letra-sinal); white-space: nowrap; }
+.a-pe__caminho { grid-column: 2; grid-row: 2; }
+.a-pe .pictograma { grid-row: 2; }
+.a-pe__fim { grid-column: 3; grid-row: 2; justify-self: end; width: 42px; height: 26px; border: 5px solid var(--texto); border-radius: 13px; background: var(--superficie); }
+.a-pe__legenda { grid-column: 1 / 3; grid-row: 3; margin-top: 8px; font: 600 15px/1.2 var(--letra-sinal); }
+.a-pe__legenda--fim { grid-column: 2 / 4; text-align: right; }
+.pictograma { width: 40px; height: 40px; flex: none; }
+.pictograma .fundo { fill: var(--texto); }
+.pictograma .traco { fill: none; stroke: var(--superficie); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pictograma .cheio { fill: var(--superficie); }
+.acessos { display: grid; }
+.acessos li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 2px solid var(--linha); }
+.acessos li:last-child { border-bottom: 2px solid var(--linha); }
+.acessos strong { display: block; font: 700 19px/1.2 var(--letra-sinal); }
+.exemplo { display: inline-block; margin-left: 4px; padding: 0 7px; border: 2px solid var(--texto-suave); border-radius: 4px; color: var(--texto-suave); font: 600 13px/1.5 var(--letra-sinal); letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px; }
+.fotografia img { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; }
+.fotografia figcaption { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--texto-suave); font: 600 16px/1.3 var(--letra-sinal); }
+.fotografia figcaption::before { content: ''; flex: none; width: 14px; height: 14px; border: 4px solid var(--texto); border-radius: 50%; background: var(--superficie); }
+
+/* A primeira consulta e o acompanhamento: bilhetes */
+.bilhete { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); max-width: 560px; margin-top: 22px; border: 3px solid var(--texto); border-radius: 10px; background: var(--superficie); }
+.bilhete::before, .bilhete::after { content: ''; position: absolute; left: 61px; width: 22px; height: 22px; border: 3px solid var(--texto); border-radius: 50%; background: var(--fundo); }
+.bilhete::before { top: -14px; clip-path: inset(50% 0 0 0); }
+.bilhete::after { bottom: -14px; clip-path: inset(0 0 50% 0); }
+.bilhete__canhoto { display: grid; place-items: center; border-right: 3px dashed var(--texto); color: var(--texto); font: 700 26px/1 var(--letra-sinal); }
+.bilhete__canhoto .ico { width: 30px; height: 30px; }
+.bilhete__corpo { padding: 14px 16px 16px; }
+.bilhete__nome { font: 700 21px/1.2 var(--letra-sinal); }
+.bilhete dl { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; }
+.bilhete dt { color: var(--texto-suave); font: 600 13px/1.3 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+.bilhete dd { font: 700 22px/1.2 var(--letra-sinal); }
+.bilhete__nota { margin-top: 10px; color: var(--texto-suave); font-size: 16px; line-height: 1.4; }
+
+/* Online: um ramal da linha P que sai da espinha */
+.ramal .estacao__cabeca::before { border-color: var(--linha-2); }
+.ramal .estacao__corpo { position: relative; margin-top: 30px; padding: 0 0 4px 26px; }
+.ramal .estacao__corpo::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: var(--espessura); background: var(--linha-2); }
+.ramal .estacao__corpo::after { content: ''; position: absolute; top: -4px; left: calc(var(--ao-eixo) + 4px); width: calc(-1.4142 * var(--ao-eixo)); height: var(--espessura); border-radius: 4px; background: var(--linha-2); transform: rotate(45deg); transform-origin: 0 50%; }
+.ramal__com { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 700 19px/1.2 var(--letra-sinal); }
+
+/* Sobre */
+.sobre { display: grid; gap: 22px; }
+
+/* Quando não: uma ligação a outra rede */
+.outra-rede { position: relative; max-width: 40em; padding: 16px 18px 18px; border: 3px dashed var(--texto-suave); border-radius: 10px; }
+.outra-rede__etiqueta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 700 15px/1.2 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Textos */
+.textos a { display: grid; gap: 8px; max-width: 40em; padding: 18px 18px 20px; border: 2px solid var(--linha); border-top: 6px solid var(--acento); border-radius: 10px; background: var(--superficie); color: var(--texto); text-decoration: none; }
+.textos a:hover { border-color: var(--texto); border-top-color: var(--acento); }
+.textos__meta { color: var(--texto-suave); font: 600 15px/1.2 var(--letra-sinal); letter-spacing: 0.06em; text-transform: uppercase; }
+.textos__titulo { font: 700 23px/1.2 var(--letra-sinal); }
+.textos__ler { display: inline-flex; align-items: center; gap: 6px; color: var(--acento); font-weight: 600; }
+
+/* Perguntas */
+.perguntas { max-width: 44em; border-top: 3px solid var(--texto); }
+.perguntas details { border-bottom: 2px solid var(--linha); }
+.perguntas summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 20px; align-items: start; gap: 12px; padding: 16px 0; cursor: pointer; list-style: none; font: 700 20px/1.25 var(--letra-sinal); }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::before { content: '?'; display: grid; place-items: center; width: 30px; height: 30px; margin-top: -2px; border: 3px solid var(--texto); border-radius: 50%; font-size: 17px; }
+.perguntas summary::after { content: '+'; color: var(--acento); font-size: 26px; line-height: 0.9; text-align: right; }
+.perguntas details[open] summary::after { content: '−'; }
+.perguntas details p { padding: 0 0 18px 42px; color: var(--texto-suave); }
+
+/* Contactos: o painel de informação da estação */
+.info { overflow: hidden; max-width: 46em; border: 3px solid var(--texto); border-radius: 12px; background: var(--superficie); }
+.info__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; background: var(--painel); color: var(--sobre-painel); }
+.info__estacao { display: flex; align-items: center; gap: 10px; font: 700 22px/1.15 var(--letra-sinal); }
+.info__estacao::before { content: ''; flex: none; width: 32px; height: 20px; border: 4px solid var(--sobre-painel); border-radius: 10px; }
+.info__linhas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.info__online { padding: 3px 9px; border: 2px solid var(--sobre-painel); border-radius: 999px; font: 600 14px/1.2 var(--letra-sinal); }
+.info dl { padding: 4px 16px; }
+.info dl > div { display: grid; gap: 2px; padding: 11px 0; border-top: 2px solid var(--linha); }
+.info dl > div:first-child { border-top: 0; }
+.info dt { padding-top: 2px; color: var(--texto-suave); font: 600 14px/1.3 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+.info dd a { color: var(--texto); }
+.info__botoes { display: grid; gap: 10px; padding: 6px 16px 18px; }
+
+/* O rodapé: a legenda do mapa */
+.rodape { padding: 44px 0 120px; border-top: 6px solid var(--texto); background: var(--superficie); color: var(--texto-suave); font-size: 15px; line-height: 1.5; }
+.rodape__titular { color: var(--texto); font: 700 19px/1.3 var(--letra-sinal); }
+.rodape__grelha { display: grid; gap: 26px; margin-top: 20px; }
+.legenda__titulo, .rodape dt { color: var(--texto); font: 700 14px/1.3 var(--letra-sinal); letter-spacing: 0.08em; text-transform: uppercase; }
+.legenda ul { display: grid; gap: 10px; margin-top: 10px; }
+.legenda li { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 10px; }
+.legenda .insignia { --tam: 26px; }
+.legenda__nota { margin-top: 10px; }
+.rodape dl { display: grid; gap: 14px; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; }
+.rodape__links a { color: var(--texto); }
+.rodape__feito { margin-top: 12px; }
+
+/* A barra fixa no telemóvel: um mini-painel com a próxima hora livre */
+.barra { position: fixed; inset: auto 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--painel); color: var(--sobre-painel); }
+.barra__proxima { display: grid; gap: 1px; min-width: 0; font: 600 14px/1.2 var(--letra-sinal); color: var(--painel-suave); }
+.barra__proxima strong { display: flex; align-items: center; gap: 7px; color: var(--painel-hora); font-size: 18px; white-space: nowrap; }
+.barra__proxima .insignia { --tam: 22px; }
+.barra .botao { flex: none; min-height: 50px; padding: 10px 18px; font-size: 18px; }
+
+/* No telemóvel, a placa da estação fica presa em cima enquanto o conteúdo passa por baixo */
+@media (max-width: 899px) and (min-height: 600px) {
+  .estacao__cabeca { position: sticky; top: 0; }
+}
+
+@media (min-width: 560px) {
+  .info__botoes { grid-template-columns: 1fr 1fr; }
+  .info dl > div { grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+  .com-quem__opcoes { display: flex; flex-wrap: wrap; }
+  .com-quem button { padding-right: 14px; }
+  .tarifas .dur { display: table-cell; }
+  .tarifas .so-estreito { display: none; }
+}
+
+/* ===== O computador ===== */
+@media (min-width: 900px) {
+  body { font-size: 19px; }
+  .rodape { padding-bottom: 40px; }
+  .barra { display: none; }
+  .aviso__dentro { justify-content: center; }
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0; }
+  .topo__estacao { display: flex; align-items: center; gap: 10px; color: var(--texto); font: 700 18px/1 var(--letra-sinal); text-decoration: none; }
+  .topo__estacao::before { content: ''; width: 30px; height: 18px; border: 4px solid var(--texto); border-radius: 9px; }
+  .topo nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 8px; background: var(--placa); }
+  .topo nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 5px; color: var(--sobre-placa); font: 600 17px/1 var(--letra-sinal); text-decoration: none; }
+  .topo nav a:hover { background: var(--painel-2); }
+  .topo nav .ico { width: 16px; height: 16px; }
+  .topo nav { --foco: var(--foco-escuro); }
+
+  .inicio { padding: 28px 0 24px; }
+  .inicio__grelha { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 48px; }
+  .rede--v { display: none; }
+  .rede--h { display: block; }
+  .terminal { padding: 30px 28px 26px; }
+  .terminal__frase { font-size: 21px; }
+  .partidas { padding: 18px 18px 14px; }
+  .partidas__titulo { font-size: 24px; }
+
+  .percurso { --eixo: 28px; --recuo: 84px; --coluna: 290px; --fosso: 48px; padding-bottom: 96px; }
+  .estacao { display: grid; grid-template-columns: var(--coluna) minmax(0, 1fr); align-items: start; gap: 0 var(--fosso); padding-top: 104px; }
+  .estacao__cabeca { position: sticky; top: 20px; }
+  .percurso > .estacao:first-of-type { padding-top: 64px; }
+  .estacao__corpo { --ao-eixo-corpo: calc(var(--ao-eixo) - var(--coluna) - var(--fosso)); padding-top: 8px; }
+  .placa { font-size: 28px; }
+  .rota { max-width: calc(var(--coluna) + 380px); margin-top: 104px; margin-bottom: -60px; }
+  .paragem .estacao { padding-top: 96px; }
+
+  .sinal ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .sinal li:nth-child(2) a { border-top: 0; }
+  .sinal li:nth-child(odd) a { border-right: 2px solid var(--painel-2); }
+
+  .equipa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .pessoa__cabeca { flex-direction: column; align-items: flex-start; }
+  .pessoa__corpo { margin-left: 37px; padding-left: 22px; }
+
+  .areas { grid-template-columns: 1fr; gap: 22px; }
+  .areas li::after { content: ''; position: absolute; top: 12px; left: calc(var(--ao-eixo-corpo) + 22px); width: calc(-1 * var(--ao-eixo-corpo) - 36px); height: 2px; background: var(--linha); }
+  .areas li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; gap: 4px 28px; }
+  .areas p { margin-top: 2px; }
+
+  .chegada { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: start; gap: 22px 32px; }
+  .chegada > :not(.fotografia) { grid-column: 1; }
+  .chegada .fotografia { grid-column: 2; grid-row: 1 / span 3; }
+  .chegada .fotografia img { aspect-ratio: 3 / 4; }
+
+  .ramal .estacao__corpo { margin-top: 0; }
+  .ramal .estacao__corpo::after { display: none; }
+  .ramal .estacao__corpo::before { top: -38px; }
+
+  .sobre { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: start; gap: 36px; }
+  .sobre .fotografia img { aspect-ratio: 1 / 1; }
+
+  .rodape__grelha { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+  .rodape dl { grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+}
+
+/* ===== O movimento: só em CSS e só sem «reduzir movimento». Sem ele, tudo fica parado e completo. ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Um ponto (o comboio) percorre cada linha do diagrama até à clínica, e o da P segue até ao Online */
+  .rede .comboio { display: inline; animation: comboio 7s linear infinite both; }
+  .rede .comboio.l2 { animation-delay: -2.4s; animation-duration: 8s; }
+  .rede .comboio.l3 { animation-delay: -4.6s; }
+  @keyframes comboio {
+    0% { stroke-dashoffset: 0; opacity: 0; }
+    6% { opacity: 1; }
+    74% { stroke-dashoffset: -100; opacity: 1; }
+    80%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+  /* As horas do painel viram ao abrir, dígito a dígito */
+  .partida .palhetas span { animation: virar 0.7s cubic-bezier(0.25, 0.9, 0.3, 1.15) both; transform-origin: 50% 50%; }
+  .partida .palhetas span:nth-of-type(2) { animation-delay: 0.07s; }
+  .partida .palhetas span:nth-of-type(3) { animation-delay: 0.14s; }
+  .partida .palhetas span:nth-of-type(4) { animation-delay: 0.21s; }
+  .partidas li:nth-child(2) .palhetas span { animation-duration: 0.85s; }
+  .partidas li:nth-child(3) .palhetas span { animation-duration: 1s; }
+  .partidas li:nth-child(4) .palhetas span { animation-duration: 1.15s; }
+  @keyframes virar {
+    0% { transform: perspective(200px) rotateX(-90deg); }
+    100% { transform: none; }
+  }
+  /* As vagas: o ponto pulsa devagar */
+  .estado::before { animation: pulsar 2.6s ease-in-out infinite; }
+  @keyframes pulsar { 50% { opacity: 0.55; } }
+  .botao, .partida, .sinal a, .pastilha, .textos a, .com-quem button { transition: background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease; }
+  .botao:hover { filter: brightness(1.12); }
+}
+
+/* Ligado ao scroll (onde o navegador sabe): a espinha desenha-se ao descer, as estações acendem quando entram,
+   as linhas da equipa e os tiques das áreas crescem, e as horas do horário viram ao aparecer */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .percurso { view-timeline: --percurso block; }
+    .percurso::before { animation: desenhar linear both; animation-timeline: --percurso; animation-range: entry 10% exit 25%; }
+    @keyframes desenhar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+    .estacao { view-timeline: --estacao block; }
+    .estacao__cabeca::before, .paragem__n { animation: acender-marcador linear both; animation-timeline: --estacao; animation-range: entry 25% entry 50%; }
+    .placa { animation: acender-placa linear both; animation-timeline: --estacao; animation-range: entry 25% entry 50%; }
+    @keyframes acender-marcador { from { transform: scale(0.6); border-color: var(--texto-suave); } to { transform: none; } }
+    @keyframes acender-placa { from { background-color: var(--texto-suave); } to { background-color: var(--placa); } }
+
+    .pessoa { view-timeline: --pessoa block; }
+    .pessoa__corpo::before { animation: desenhar linear both; animation-timeline: --pessoa; animation-range: entry 20% cover 55%; }
+    .pessoa__areas li::before { animation: acender-marcador linear both; animation-timeline: --pessoa; animation-range: entry 40% cover 55%; }
+
+    .areas li { view-timeline: --area block; }
+    .areas li::before { animation: crescer linear both; animation-timeline: --area; animation-range: cover 22% cover 32%; }
+    @keyframes crescer { from { transform: scaleX(0); } to { transform: none; } }
+
+    .pastilha { animation: virar linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+</style>
+</head>
+<body>
+  <div class="aviso" role="note">
+    <div class="contentor aviso__dentro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="triangulo" d="M12 1.5 23.2 21.5H.8Z"/><rect class="exclamacao" x="10.8" y="8" width="2.4" height="7.4" rx="1.2"/><circle class="exclamacao" cx="12" cy="18.2" r="1.4"/></svg>
+      <p><strong>De férias</strong> de 23 de dezembro a 3 de janeiro. Respondemos às mensagens a partir de dia 4.</p>
+    </div>
+  </div>
+
+  <header class="contentor topo">
+    <a class="topo__estacao" href="#inicio">Clínica · Bonfim</a>
+    <nav aria-label="Principal">
+      <a href="#equipa">Equipa<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+      <a href="#consultas">Preços<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+      <a href="#horarios">Marcar<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+      <a href="#caminho">Chegar<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+      <a href="#perguntas">Perguntas<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+      <a href="#contactos">Contactos<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+    </nav>
+  </header>
+
+<main>
+  <section class="inicio" id="inicio" aria-labelledby="t-inicio">
+    <div class="contentor inicio__grelha">
+      <div class="inicio__mapa">
+        <!-- O diagrama no telemóvel: as linhas descem e juntam-se na clínica; a P segue para o Online -->
+        <svg class="rede rede--v" viewBox="0 0 358 202" role="img" aria-labelledby="rede-v">
+          <title id="rede-v">A rede da clínica: três linhas, uma por nutricionista (J, Joana Exemplo; P, Pedro Exemplo; S, Sofia Exemplo). As três chegam à estação Clínica, no Bonfim, e a linha P segue para a estação Online.</title>
+          <path class="traco l1" d="M24 38V68L44 88H114L134 108V137"/>
+          <path class="traco l3" d="M276 38V68L256 88H186L166 108V137"/>
+          <path class="traco l2" d="M150 38V168L130 188H92"/>
+          <path class="comboio l1" pathLength="100" d="M24 38V68L44 88H114L134 108V137"/>
+          <path class="comboio l3" pathLength="100" d="M276 38V68L256 88H186L166 108V137"/>
+          <path class="comboio l2" pathLength="100" d="M150 38V168L130 188H92"/>
+          <rect class="capsula" x="121" y="124" width="58" height="26" rx="13"/>
+          <circle class="terminal-online" cx="88" cy="188" r="10"/>
+          <text class="estacao-nome" x="191" y="142">Clínica</text>
+          <text class="estacao-sub" x="191" y="160">Bonfim, Porto</text>
+          <text class="estacao-nome" x="70" y="194" text-anchor="end">Online</text>
+          <g class="ins l1"><circle cx="24" cy="22" r="17"/><text x="24" y="23">J</text></g>
+          <text class="nome" x="48" y="29">Joana</text>
+          <g class="ins l2"><circle cx="150" cy="22" r="17"/><text x="150" y="23">P</text></g>
+          <text class="nome" x="174" y="29">Pedro</text>
+          <g class="ins l3"><circle cx="276" cy="22" r="17"/><text x="276" y="23">S</text></g>
+          <text class="nome" x="300" y="29">Sofia</text>
+        </svg>
+        <!-- O diagrama no computador: na horizontal -->
+        <svg class="rede rede--h" viewBox="0 0 680 286" role="img" aria-labelledby="rede-h">
+          <title id="rede-h">A rede da clínica: três linhas, uma por nutricionista (J, Joana Exemplo; P, Pedro Exemplo; S, Sofia Exemplo). As três chegam à estação Clínica, no Bonfim, e a linha P segue para a estação Online.</title>
+          <path class="traco l1" d="M30 40H176L270 134H330"/>
+          <path class="traco l3" d="M30 260H176L270 166H330"/>
+          <path class="traco l2" d="M30 150H468L528 210H588"/>
+          <path class="comboio l1" pathLength="100" d="M30 40H176L270 134H330"/>
+          <path class="comboio l3" pathLength="100" d="M30 260H176L270 166H330"/>
+          <path class="comboio l2" pathLength="100" d="M30 150H468L528 210H588"/>
+          <rect class="capsula" x="316" y="121" width="28" height="58" rx="14"/>
+          <circle class="terminal-online" cx="592" cy="210" r="11"/>
+          <text class="estacao-nome" x="330" y="96" text-anchor="middle">Clínica</text>
+          <text class="estacao-sub" x="330" y="113" text-anchor="middle">Bonfim, Porto</text>
+          <text class="estacao-nome" x="612" y="216">Online</text>
+          <g class="ins l1"><circle cx="30" cy="40" r="19"/><text x="30" y="41">J</text></g>
+          <text class="nome" x="56" y="22">Joana Exemplo</text>
+          <g class="ins l2"><circle cx="30" cy="150" r="19"/><text x="30" y="151">P</text></g>
+          <text class="nome" x="56" y="132">Pedro Exemplo</text>
+          <g class="ins l3"><circle cx="30" cy="260" r="19"/><text x="30" y="261">S</text></g>
+          <text class="nome" x="56" y="242">Sofia Exemplo</text>
+        </svg>
+
+        <div class="terminal">
+          <h1 id="t-inicio">Clínica de Nutrição Exemplo</h1>
+          <p class="terminal__frase">Nutrição para comer bem sem complicar, no Porto e online.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="partidas escuro">
+          <div class="partidas__cabeca">
+            <p class="partidas__titulo">Próximas horas livres</p>
+            <p class="estado">Aceitamos novos pacientes</p>
+          </div>
+          <div class="partidas__grelha">
+            <p class="partidas__colunas" aria-hidden="true"><span>Hora</span><span>Dia</span><span>Com</span><span>Onde</span></p>
+            <ol>
+              <li><a class="partida l1" href="#contactos"><span class="palhetas" aria-hidden="true"><span>1</span><span>0</span><i>:</i><span>0</span><span>0</span></span><span aria-hidden="true">Ter. 10 nov.</span><span class="insignia" aria-hidden="true">J</span><span class="partida__onde" aria-hidden="true">Clínica</span><span class="sr">Terça, 10 de novembro, às 10:00, com Joana Exemplo, na clínica</span></a></li>
+              <li><a class="partida l2" href="#contactos"><span class="palhetas" aria-hidden="true"><span>1</span><span>8</span><i>:</i><span>0</span><span>0</span></span><span aria-hidden="true">Ter. 10 nov.</span><span class="insignia" aria-hidden="true">P</span><span class="partida__onde" aria-hidden="true">Online</span><span class="sr">Terça, 10 de novembro, às 18:00, com Pedro Exemplo, online</span></a></li>
+              <li><a class="partida l3" href="#contactos"><span class="palhetas" aria-hidden="true"><span>0</span><span>9</span><i>:</i><span>3</span><span>0</span></span><span aria-hidden="true">Qua. 11 nov.</span><span class="insignia" aria-hidden="true">S</span><span class="partida__onde" aria-hidden="true">Clínica</span><span class="sr">Quarta, 11 de novembro, às 9:30, com Sofia Exemplo, na clínica</span></a></li>
+              <li><a class="partida l1" href="#contactos"><span class="palhetas" aria-hidden="true"><span>1</span><span>5</span><i>:</i><span>0</span><span>0</span></span><span aria-hidden="true">Qui. 12 nov.</span><span class="insignia" aria-hidden="true">J</span><span class="partida__onde" aria-hidden="true">Clínica</span><span class="sr">Quinta, 12 de novembro, às 15:00, com Joana Exemplo, na clínica</span></a></li>
+            </ol>
+          </div>
+          <div class="partidas__pe">
+            <p>Segunda a sexta, 9h–20h · Sábado&nbsp;de&nbsp;manhã</p>
+            <a href="#horarios">Todas as horas</a>
+          </div>
+        </div>
+        <a class="botao inicio__marcar" href="#contactos">Marcar consulta<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="contentor percurso">
+    <span class="percurso__inicio" aria-hidden="true"></span>
+
+    <section class="estacao" id="para-quem" aria-labelledby="t-para-quem">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-para-quem">Para quem</h2></div>
+      <div class="estacao__corpo">
+        <p class="intro">Siga a linha de quem acompanha cada caso.</p>
+        <nav class="sinal escuro" aria-label="Para quem, e com quem">
+          <ul>
+            <li><a href="#linha-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg><span>Crianças</span><span class="insignias" aria-hidden="true"><span class="insignia l3">S</span></span><span class="sr">: com Sofia Exemplo</span></a></li>
+            <li><a href="#linha-j"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg><span>Adultos</span><span class="insignias" aria-hidden="true"><span class="insignia l1">J</span><span class="insignia l2">P</span></span><span class="sr">: com Joana Exemplo ou Pedro Exemplo</span></a></li>
+            <li><a href="#linha-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg><span>Grávidas</span><span class="insignias" aria-hidden="true"><span class="insignia l3">S</span></span><span class="sr">: com Sofia Exemplo</span></a></li>
+            <li><a href="#linha-p"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg><span>Desportistas</span><span class="insignias" aria-hidden="true"><span class="insignia l2">P</span></span><span class="sr">: com Pedro Exemplo</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="estacao" id="equipa" aria-labelledby="t-equipa">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-equipa">A equipa</h2></div>
+      <div class="estacao__corpo">
+        <p class="intro">Três nutricionistas, três linhas. Cada uma tem a sua cor e a sua letra, que encontra nas horas livres.</p>
+        <ul class="equipa">
+          <li class="pessoa l1" id="linha-j">
+            <div class="pessoa__cabeca">
+              <img class="pessoa__foto" src="../../marketing/fonte/fotografias/equipa-ana.jpg" alt="" width="164" height="164" loading="lazy">
+              <div>
+                <h3><span class="insignia" aria-hidden="true">J</span>Joana Exemplo</h3>
+                <p class="pessoa__titulo">Nutricionista · cédula n.º 0000N</p>
+              </div>
+            </div>
+            <div class="pessoa__corpo">
+              <p class="pessoa__sobre">Acompanha adultos que querem mudar a forma como comem, com planos realistas para a rotina de cada um.</p>
+              <ul class="pessoa__areas" aria-label="As áreas da Joana"><li>Alimentação saudável</li><li>Gestão do peso</li><li>Diabetes</li></ul>
+              <a class="pessoa__fim" href="#horarios">Horas livres da <span class="inteiro">Joana<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </li>
+          <li class="pessoa l2" id="linha-p">
+            <div class="pessoa__cabeca">
+              <img class="pessoa__foto" src="../../marketing/fonte/fotografias/equipa-bruno.jpg" alt="" width="164" height="164" loading="lazy">
+              <div>
+                <h3><span class="insignia" aria-hidden="true">P</span>Pedro Exemplo</h3>
+                <p class="pessoa__titulo">Nutricionista · cédula n.º 0001N</p>
+              </div>
+            </div>
+            <div class="pessoa__corpo">
+              <p class="pessoa__sobre">Trabalha com quem treina, do ginásio à competição, e com quem quer fazer uma alimentação vegetariana equilibrada.</p>
+              <ul class="pessoa__areas" aria-label="As áreas do Pedro"><li>Nutrição desportiva</li><li>Alimentação vegetariana</li></ul>
+              <a class="pessoa__fim" href="#horarios">Horas livres do <span class="inteiro">Pedro<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </li>
+          <li class="pessoa l3" id="linha-s">
+            <div class="pessoa__cabeca">
+              <img class="pessoa__foto" src="../../marketing/fonte/fotografias/equipa-carla.jpg" alt="" width="164" height="164" loading="lazy">
+              <div>
+                <h3><span class="insignia" aria-hidden="true">S</span>Sofia Exemplo</h3>
+                <p class="pessoa__titulo">Nutricionista · cédula n.º 0002N</p>
+              </div>
+            </div>
+            <div class="pessoa__corpo">
+              <p class="pessoa__sobre">Acompanha grávidas, mães a amamentar e famílias com crianças, das primeiras papas às refeições da escola.</p>
+              <ul class="pessoa__areas" aria-label="As áreas da Sofia"><li>Alimentação infantil</li><li>Gravidez e amamentação</li></ul>
+              <a class="pessoa__fim" href="#horarios">Horas livres da <span class="inteiro">Sofia<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="estacao" id="ajuda" aria-labelledby="t-ajuda">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-ajuda">Como podemos ajudar</h2></div>
+      <div class="estacao__corpo">
+        <ul class="areas">
+          <li><h3>Alimentação saudável <span class="insignias" aria-hidden="true"><span class="insignia l1">J</span></span><span class="sr">(com Joana Exemplo)</span></h3><p>Para comer bem sem dietas complicadas nem alimentos proibidos.</p></li>
+          <li><h3>Gestão do peso <span class="insignias" aria-hidden="true"><span class="insignia l1">J</span></span><span class="sr">(com Joana Exemplo)</span></h3><p>Para quem já tentou várias dietas e quer uma forma de comer que caiba na vida real.</p></li>
+          <li><h3>Nutrição desportiva <span class="insignias" aria-hidden="true"><span class="insignia l2">P</span></span><span class="sr">(com Pedro Exemplo)</span></h3><p>Para quem treina, do ginásio à competição, e quer comer de acordo com o esforço.</p></li>
+          <li><h3>Alimentação infantil <span class="insignias" aria-hidden="true"><span class="insignia l3">S</span></span><span class="sr">(com Sofia Exemplo)</span></h3><p>Das primeiras papas às refeições da escola, para as famílias com dúvidas e as crianças que comem pouco.</p></li>
+          <li><h3>Gravidez e amamentação <span class="insignias" aria-hidden="true"><span class="insignia l3">S</span></span><span class="sr">(com Sofia Exemplo)</span></h3><p>Para comer bem durante a gravidez e a amamentação, sem medos nem mitos.</p></li>
+          <li><h3>Diabetes <span class="insignias" aria-hidden="true"><span class="insignia l1">J</span></span><span class="sr">(com Joana Exemplo)</span></h3><p>Para comer bem com diabetes, sem passar o dia a contar o que pode e não pode comer.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="estacao" id="consultas" aria-labelledby="t-consultas">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-consultas">Consultas e preços</h2></div>
+      <div class="estacao__corpo">
+        <p class="intro">Na clínica, no Porto (Bonfim), e online por videochamada.</p>
+        <table class="tarifas">
+          <caption class="sr">Tarifário: consulta, duração e preço</caption>
+          <thead><tr><th scope="col">Consulta</th><th scope="col" class="num dur">Duração</th><th scope="col" class="num">Preço</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="tarifas__nome">Primeira consulta</span><span class="tarifas__nota">A história clínica, a avaliação da composição corporal e um plano feito consigo</span><span class="tarifas__zona"><span class="so-estreito">60 min ·</span> Na clínica <span class="insignias" aria-hidden="true"><span class="insignia l1">J</span><span class="insignia l2">P</span><span class="insignia l3">S</span></span><span class="sr">com Joana, Pedro ou Sofia</span></span></th>
+              <td class="num dur">60 min</td><td class="num preco">50 €</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tarifas__nome">Consulta de seguimento</span><span class="tarifas__zona"><span class="so-estreito">45 min ·</span> Na clínica e online <span class="insignias" aria-hidden="true"><span class="insignia l1">J</span><span class="insignia l2">P</span><span class="insignia l3">S</span></span><span class="sr">com Joana, Pedro ou Sofia</span></span></th>
+              <td class="num dur">45 min</td><td class="num preco">40 €</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tarifas__nome">Consulta de nutrição desportiva</span><span class="tarifas__nota">Para quem treina ou compete</span><span class="tarifas__zona"><span class="so-estreito">45 min ·</span> Na clínica <span class="insignias" aria-hidden="true"><span class="insignia l2">P</span></span><span class="sr">com Pedro</span></span></th>
+              <td class="num dur">45 min</td><td class="num preco">45 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="rota">O caminho até à consulta<span>Quatro paragens, da marcação ao acompanhamento.</span></p>
+
+    <div class="paragem">
+      <section class="estacao" id="horarios" aria-labelledby="t-horarios">
+        <div class="estacao__cabeca"><h2 class="placa" id="t-horarios"><span class="paragem__n">1</span>Marcar</h2></div>
+        <div class="estacao__corpo">
+          <div class="com-quem" role="group" aria-labelledby="t-com-quem">
+            <p class="com-quem__titulo" id="t-com-quem">Com quem? <span>Escolha a linha.</span></p>
+            <div class="com-quem__opcoes">
+              <button type="button" aria-pressed="true"><svg class="ico relogio" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>O mais cedo possível</button>
+              <button type="button" aria-pressed="false" class="l1"><span class="insignia" aria-hidden="true">J</span>Joana</button>
+              <button type="button" aria-pressed="false" class="l2"><span class="insignia" aria-hidden="true">P</span>Pedro</button>
+              <button type="button" aria-pressed="false" class="l3"><span class="insignia" aria-hidden="true">S</span>Sofia</button>
+            </div>
+          </div>
+          <ol class="horario">
+            <li><p class="horario__dia">Terça <strong>10 nov.</strong></p><ul class="horario__horas">
+              <li><a class="pastilha l1" href="#contactos"><span class="insignia" aria-hidden="true">J</span><span class="pastilha__hora" aria-hidden="true">10:00</span><span class="sr">10:00, com Joana Exemplo, na clínica</span></a></li>
+              <li><a class="pastilha l2" href="#contactos"><span class="insignia" aria-hidden="true">P</span><span class="pastilha__hora" aria-hidden="true">18:00</span><span class="pastilha__onde" aria-hidden="true">Online</span><span class="sr">18:00, com Pedro Exemplo, online</span></a></li>
+            </ul></li>
+            <li><p class="horario__dia">Quarta <strong>11 nov.</strong></p><ul class="horario__horas">
+              <li><a class="pastilha l3" href="#contactos"><span class="insignia" aria-hidden="true">S</span><span class="pastilha__hora" aria-hidden="true">09:30</span><span class="sr">9:30, com Sofia Exemplo, na clínica</span></a></li>
+              <li><a class="pastilha l2" href="#contactos"><span class="insignia" aria-hidden="true">P</span><span class="pastilha__hora" aria-hidden="true">17:00</span><span class="sr">17:00, com Pedro Exemplo, na clínica</span></a></li>
+            </ul></li>
+            <li><p class="horario__dia">Quinta <strong>12 nov.</strong></p><ul class="horario__horas">
+              <li><a class="pastilha l1" href="#contactos"><span class="insignia" aria-hidden="true">J</span><span class="pastilha__hora" aria-hidden="true">15:00</span><span class="sr">15:00, com Joana Exemplo, na clínica</span></a></li>
+              <li><a class="pastilha l2" href="#contactos"><span class="insignia" aria-hidden="true">P</span><span class="pastilha__hora" aria-hidden="true">19:00</span><span class="pastilha__onde" aria-hidden="true">Online</span><span class="sr">19:00, com Pedro Exemplo, online</span></a></li>
+            </ul></li>
+            <li><p class="horario__dia">Sexta <strong>13 nov.</strong></p><ul class="horario__horas">
+              <li><a class="pastilha l3" href="#contactos"><span class="insignia" aria-hidden="true">S</span><span class="pastilha__hora" aria-hidden="true">11:30</span><span class="sr">11:30, com Sofia Exemplo, na clínica</span></a></li>
+            </ul></li>
+            <li><p class="horario__dia">Sábado <strong>14 nov.</strong></p><ul class="horario__horas">
+              <li><a class="pastilha l1" href="#contactos"><span class="insignia" aria-hidden="true">J</span><span class="pastilha__hora" aria-hidden="true">10:00</span><span class="sr">10:00, com Joana Exemplo, na clínica</span></a></li>
+            </ul></li>
+          </ol>
+          <div class="marcar__como">
+            <p>Toque numa hora para a pedir por mensagem. Confirmamos assim que pudermos. Também pode marcar <a href="#contactos">pelo WhatsApp</a> ou <a href="tel:+351900000002">por telefone</a>.</p>
+            <p class="suave">Segunda a sexta, das 9h às 20h. Sábado de manhã. Para desmarcar, avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="estacao" id="caminho" aria-labelledby="t-caminho">
+        <div class="estacao__cabeca"><h2 class="placa" id="t-caminho"><span class="paragem__n">2</span>Chegar</h2></div>
+        <div class="estacao__corpo">
+          <div class="chegada">
+            <p class="chegada__morada">Rua do Exemplo, 30<span>4000-000 Porto (Bonfim) · 2.º andar, com elevador</span></p>
+            <div class="a-pe" role="img" aria-label="Do metro do Campo 24 de Agosto à clínica: cinco minutos a pé">
+              <svg class="pictograma" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="8"/><path class="traco" d="M10 29V12l10 11 10-11v17"/></svg>
+              <span class="a-pe__minutos" aria-hidden="true">5 min a pé</span>
+              <span class="a-pe__caminho" aria-hidden="true"></span>
+              <span class="a-pe__fim" aria-hidden="true"></span>
+              <span class="a-pe__legenda" aria-hidden="true">Campo 24 de Agosto</span>
+              <span class="a-pe__legenda a-pe__legenda--fim" aria-hidden="true">Clínica</span>
+            </div>
+            <ul class="acessos">
+              <li><svg class="pictograma" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="8"/><path class="traco" d="M10 29V12l10 11 10-11v17"/></svg><div><strong>Metro</strong>A estação do Campo 24 de Agosto fica a cinco minutos a pé.</div></li>
+              <li><svg class="pictograma" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="8"/><path class="traco" d="M12 27V12a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v15M12 20h16M12 15h16M15 31v-4M25 31v-4"/></svg><div><strong>Autocarros</strong>Paragem Rua do Bonfim, linhas 400 e 401, a dois minutos a pé. <span class="exemplo">Exemplo</span></div></li>
+              <li><svg class="pictograma" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="8"/><path class="traco" d="M15 30V10h6.5a5.5 5.5 0 0 1 0 11H15"/></svg><div><strong>Estacionamento</strong>Há um parque de estacionamento na rua ao lado.</div></li>
+              <li><svg class="pictograma" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="8"/><path class="cheio" d="M20 7l-7 8h14zM20 33l-7-8h14z"/></svg><div><strong>Na clínica</strong>A clínica fica no 2.º andar, com elevador. Na receção, diga o seu nome e a hora da consulta.</div></li>
+            </ul>
+            <figure class="fotografia"><img src="../../app/modelos/exemplo-nutricao/nutricao-exemplo-1.jpg" alt="A sala da clínica, branca, com um cadeirão e uma mesa verde" width="844" height="1500" loading="lazy"><figcaption>A sala, no 2.º andar</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="estacao" id="primeira-consulta" aria-labelledby="t-primeira-consulta">
+        <div class="estacao__cabeca"><h2 class="placa" id="t-primeira-consulta"><span class="paragem__n">3</span>A primeira consulta</h2></div>
+        <div class="estacao__corpo">
+          <p class="texto-corrido">Na primeira consulta conversamos sobre a sua alimentação e a sua saúde, fazemos a avaliação da composição corporal e combinamos os objetivos. Se tiver análises recentes, traga-as.</p>
+          <div class="bilhete">
+            <p class="bilhete__canhoto" aria-hidden="true">1.ª</p>
+            <div class="bilhete__corpo">
+              <p class="bilhete__nome">Primeira consulta</p>
+              <dl><div><dt>Duração</dt><dd>60 min</dd></div><div><dt>Preço</dt><dd>50 €</dd></div><div><dt>Onde</dt><dd>Na clínica</dd></div></dl>
+              <p class="bilhete__nota">A história clínica, a avaliação da composição corporal e um plano feito consigo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="estacao" id="como-trabalho" aria-labelledby="t-como-trabalho">
+        <div class="estacao__cabeca"><h2 class="placa" id="t-como-trabalho"><span class="paragem__n">4</span>O acompanhamento</h2></div>
+        <div class="estacao__corpo">
+          <div class="texto-corrido"><p>Cada acompanhamento começa por ouvir: o que come num dia normal, os horários, os gostos e o que quer mudar. Os planos são feitos a partir daí, sem listas de alimentos proibidos.</p><p>Nas consultas de seguimento revemos o que correu bem e o que foi difícil, e ajustamos o plano à vida real.</p></div>
+          <div class="bilhete">
+            <p class="bilhete__canhoto" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3.5V9h-5.5"/></svg></p>
+            <div class="bilhete__corpo">
+              <p class="bilhete__nome">Consulta de seguimento</p>
+              <dl><div><dt>Duração</dt><dd>45 min</dd></div><div><dt>Preço</dt><dd>40 €</dd></div><div><dt>Onde</dt><dd>Clínica e online</dd></div></dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="estacao ramal" id="online" aria-labelledby="t-online">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-online">Consultas online</h2></div>
+      <div class="estacao__corpo">
+        <p class="ramal__com"><span class="insignia l2" aria-hidden="true">P</span>Com Pedro Exemplo, por videochamada</p>
+        <div class="texto-corrido"><p>As consultas online são por videochamada. Antes da primeira, enviamos por email um pequeno questionário sobre a sua alimentação, para aproveitar melhor o tempo da consulta.</p><p>Tenha à mão as análises mais recentes e, se tiver, uma balança.</p></div>
+      </div>
+    </section>
+
+    <section class="estacao" id="sobre" aria-labelledby="t-sobre">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-sobre">Sobre nós</h2></div>
+      <div class="estacao__corpo sobre">
+        <div class="texto-corrido"><p>Somos uma clínica de nutrição no Porto, com três nutricionistas, cada um com as suas áreas.</p><p>Gostamos de planos simples, que caibam na rotina de cada pessoa e da família, e de explicar o porquê de cada mudança.</p></div>
+        <figure class="fotografia"><img src="../../marketing/fonte/fotografias/fruta-e-legumes.jpg" alt="Fruta, legumes, pão e flores numa mesa de madeira" width="2000" height="1333" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="estacao" id="quando-nao" aria-labelledby="t-quando-nao">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-quando-nao">Quando não somos a resposta certa</h2></div>
+      <div class="estacao__corpo">
+        <div class="outra-rede">
+          <p class="outra-rede__etiqueta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Encaminhamos</p>
+          <p>Perturbações do comportamento alimentar numa fase aguda: encaminhamos para uma equipa com psiquiatria e psicologia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="estacao" id="textos" aria-labelledby="t-textos">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-textos">Textos</h2></div>
+      <div class="estacao__corpo">
+        <ul class="textos"><li><a href="#textos"><span class="textos__meta">21 out. 2026 · 2 min de leitura</span><span class="textos__titulo">Pequeno-almoço: cinco ideias simples para a semana</span><span class="suave">O pequeno-almoço não tem de ser elaborado. O que ajuda é ter uma base que se repete e algumas variações, para não decidir tudo de manhã.</span><span class="textos__ler">Ler o texto<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li></ul>
+      </div>
+    </section>
+
+    <section class="estacao" id="perguntas" aria-labelledby="t-perguntas">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-perguntas">Perguntas frequentes</h2></div>
+      <div class="estacao__corpo">
+        <div class="perguntas">
+          <details><summary>Posso trazer o meu filho à mesma consulta?</summary><p>Sim. Nas consultas de alimentação infantil, os pais estão sempre presentes. Se quiser também uma consulta para si, marcamos a seguir.</p></details>
+          <details><summary>Preciso de ter uma doença para marcar?</summary><p>Não. Pode marcar para melhorar a alimentação no dia a dia, numa fase da vida em que ela muda (a gravidez, o desporto, a idade) ou por indicação do médico. Na primeira consulta, definimos juntos os objetivos.</p></details>
+          <details><summary>Preciso de encaminhamento do médico?</summary><p>Não. Pode marcar diretamente. Se tiver análises recentes ou relatórios médicos, traga-os: ajudam a perceber o ponto de partida.</p></details>
+          <details><summary>As consultas online funcionam?</summary><p>Sim, sobretudo para o acompanhamento. A primeira avaliação é, de preferência, presencial; se não for possível, combinamos a melhor forma de a fazer. Pode sempre escolher uma consulta presencial.</p></details>
+          <details><summary>Quantas consultas vou precisar?</summary><p>Depende dos objetivos de cada pessoa. Combinamos o ritmo das consultas na primeira, e pode parar quando quiser.</p></details>
+          <details><summary>Há fatura? Posso pedir reembolso ao seguro?</summary><p>Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de nutrição, pode usá-la para pedir o reembolso.</p></details>
+          <details><summary>E se precisar de desmarcar?</summary><p>Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="estacao" id="contactos" aria-labelledby="t-contactos">
+      <div class="estacao__cabeca"><h2 class="placa" id="t-contactos">Contactos</h2></div>
+      <div class="estacao__corpo">
+        <div class="info">
+          <div class="info__cabeca escuro">
+            <p class="info__estacao">Clínica · Bonfim</p>
+            <p class="info__linhas"><span class="insignia l1" aria-hidden="true">J</span><span class="insignia l2" aria-hidden="true">P</span><span class="insignia l3" aria-hidden="true">S</span><span class="sr">Joana, Pedro e Sofia</span><span class="info__online">e online</span></p>
+          </div>
+          <dl>
+            <div><dt>Morada</dt><dd>Rua do Exemplo, 30, 4000-000 Porto (2.º andar)</dd></div>
+            <div><dt>Telefone</dt><dd><a href="tel:+351900000002">+351 900 000 002</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="#contactos">+351 900 000 002</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:nutricao@example.com">nutricao@example.com</a></dd></div>
+            <div><dt>Horário</dt><dd>Segunda a sexta, das 9h às 20h. Sábado de manhã.</dd></div>
+            <div><dt>Metro</dt><dd>Campo 24 de Agosto, a cinco minutos a pé</dd></div>
+            <div><dt>Respostas</dt><dd>Respondemos às mensagens no próprio dia útil.</dd></div>
+          </dl>
+          <div class="info__botoes"><a class="botao" href="#contactos">Marcar pelo WhatsApp</a><a class="botao botao--leve" href="tel:+351900000002">Ligar</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="contentor">
+    <p class="rodape__titular">Nutrição Exemplo, Lda. (Clínica de Nutrição Exemplo) · Clínica de nutrição</p>
+    <div class="rodape__grelha">
+      <div class="legenda">
+        <p class="legenda__titulo">Profissionais</p>
+        <ul>
+          <li><span class="insignia l1" aria-hidden="true">J</span><span>Joana Exemplo, nutricionista, cédula n.º 0000N</span></li>
+          <li><span class="insignia l2" aria-hidden="true">P</span><span>Pedro Exemplo, nutricionista, cédula n.º 0001N</span></li>
+          <li><span class="insignia l3" aria-hidden="true">S</span><span>Sofia Exemplo, nutricionista, cédula n.º 0002N</span></li>
+        </ul>
+        <p class="legenda__nota">Cédulas emitidas pela Ordem dos Nutricionistas (Portugal).</p>
+      </div>
+      <dl>
+        <div><dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd></div>
+        <div><dt>NIF</dt><dd>000000000</dd></div>
+        <div><dt>Morada</dt><dd>Rua do Exemplo, 30, 4000-000 Porto</dd></div>
+        <div><dt>Regras da profissão</dt><dd>Estatuto da Ordem (Lei n.º 51/2010, na versão atual) e <a href="https://www.ordemdosnutricionistas.pt/ver.php?cod=0A0O" rel="noopener">Código Deontológico</a></dd></div>
+      </dl>
+    </div>
+    <nav class="rodape__links" aria-label="Informação legal"><a href="#inicio">Aviso de privacidade</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a></nav>
+    <p class="rodape__feito">© 2026 Nutrição Exemplo, Lda. · Site feito por Consultório Aberto</p>
+  </div>
+</footer>
+
+<div class="barra escuro">
+  <p class="barra__proxima">Próxima hora livre<strong>Ter. 10 nov. · 10:00 <span class="insignia l1" aria-hidden="true">J</span></strong></p>
+  <a class="botao" href="#contactos">Marcar consulta</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teresa Exemplo · Terapeuta da fala em Coimbra e online</title>
+<meta name="description" content="Terapia da fala para crianças e adultos, em Coimbra e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Caderno: o site é um caderno quadriculado em cima da mesa, com separadores de índice, fotografias coladas com
+  fita-cola, post-its, anotações à mão e, no fim, um quadro de cortiça com um anúncio de tiras para arrancar.
+  As cores são todas variáveis (contrastes calculados em caderno.md). Sem scripts.
+*/
+:root {
+  /* O papel, a mesa e a tinta */
+  --fundo: #FFFDF6;            /* o papel do caderno */
+  --superficie: #FFFFFF;       /* as notas, o anúncio, as fichas pautadas */
+  --mesa: #EBE6DC;             /* a mesa por baixo do caderno */
+  --texto: #1D2742;            /* tinta azul-escura */
+  --texto-suave: #4A5470;
+  --acento: #2152A3;           /* caneta azul: a etiqueta de marcar e as ligações */
+  --sobre-acento: #FFFFFF;
+  --linha: #C6D0DF;            /* contornos e filetes */
+  --quadricula: #E6EDF6;       /* as linhas do quadriculado (1,15:1 com o papel: quase não se vê) */
+  --margem: #E1675C;           /* a margem vermelha */
+  --anotacao: #1F4C98;         /* a letra à mão */
+  --marcador: #EEFB76;         /* marcador fluorescente */
+  --post-it: #FFE680;
+  --post-it-rosa: #FFD3DE;
+  --fita: rgb(228 211 168 / 0.86);  /* fita-cola de papel */
+  --vagas: #1F7444;            /* o ponto das vagas */
+  --sombra: rgb(29 39 66 / 0.18);
+  --sombra-leve: rgb(29 39 66 / 0.09);
+  /* Os separadores e as cartolinas */
+  --separador-1: #FFE07A;
+  --separador-2: #FFC8D5;
+  --separador-3: #BDE5D6;
+  --separador-4: #CBD7F6;
+  --separador-5: #F8D2AF;
+  --cartolina-1: #D4E8F3;
+  --cartolina-2: #FCDCCB;
+  --cartolina-3: #DDEFCB;
+  --pauta: #DCE5F1;            /* as linhas das fichas pautadas */
+  --clip: #6B7689;
+  --dobra: #E6DFCF;            /* o canto dobrado das notas */
+  --corte: #8E9AAD;            /* o tracejado das tiras */
+  /* O quadro de cortiça */
+  --cortica: #C99D6D;
+  --cortica-ponto: #AF8357;
+  --cortica-clara: #DBB78D;
+  --moldura: #8B6744;
+  --moldura-escura: #6E5034;
+  --alfinete: #CF4A42;
+  --alfinete-brilho: #F4A39B;
+  --argola: #A3ACBB;           /* a espiral do caderno aberto */
+  --furo: #3B4257;
+  --foco: #2152A3;
+
+  --letra-titulos: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --letra-texto: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --letra-mao: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --quadrado: 24px;
+  --x-margem: 26px;            /* onde fica a linha vermelha */
+  --recuo: 42px;               /* onde começa o texto */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding-bottom: 84px; background: var(--mesa); color: var(--texto); font: 400 17px/1.6 var(--letra-texto); }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--acento); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; color: var(--texto); font-family: var(--letra-titulos); font-weight: 600; line-height: 1.15; }
+p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[id] { scroll-margin-top: 20px; }
+.inteiro { white-space: nowrap; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mao { font-family: var(--letra-mao); font-weight: 700; color: var(--anotacao); }
+.desenho { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* O marcador fluorescente por trás das palavras-chave */
+.marcado {
+  padding: 0 0.18em;
+  margin: 0 -0.05em;
+  border-radius: 0.35em 0.15em 0.4em 0.2em;
+  background: linear-gradient(transparent 0 12%, var(--marcador) 12% 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- O papel: quadriculado suave com a margem vermelha ---------- */
+.papel {
+  position: relative;
+  background-color: var(--fundo);
+  background-image:
+    linear-gradient(var(--quadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadricula) 1px, transparent 1px);
+  background-size: var(--quadrado) var(--quadrado);
+}
+.papel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x-margem);
+  width: 2px;
+  background: var(--margem);
+  pointer-events: none;
+}
+
+.caderno { overflow-x: clip; }
+
+/* ---------- Os separadores de índice: uma fila no telemóvel, na borda da página no computador ---------- */
+.separadores { display: flex; gap: 5px; padding: 12px 12px 0; }
+.separador {
+  position: relative;
+  z-index: 0;
+  padding: 10px 12px 12px;
+  margin-bottom: -4px;
+  border-radius: 10px 10px 0 0;
+  background: var(--cor);
+  box-shadow: inset 0 -6px 6px -6px var(--sombra);
+  color: var(--texto);
+  font: 500 15px/1 var(--letra-titulos);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.separador:hover { text-decoration: underline; }
+.s1 { --cor: var(--separador-1); }
+.s2 { --cor: var(--separador-2); }
+.s3 { --cor: var(--separador-3); }
+.s4 { --cor: var(--separador-4); }
+.s5 { --cor: var(--separador-5); }
+.so-computador { display: none; }
+
+.folhas { position: relative; z-index: 1; }
+
+/* ---------- A abertura: uma página de caderno (no computador, o caderno aberto) ---------- */
+.abertura {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 30px var(--recuo);
+}
+.abertura__pagina { display: contents; }
+.cabecalho { order: 1; }
+.colagem { order: 2; }
+.abertura h1 { order: 3; }
+.acoes--abertura { order: 4; }
+.abertura__texto { order: 5; }
+.selos { order: 6; }
+.argolas { display: none; }
+
+/* O cabeçalho da página, como num caderno: «Nome» e o nome escrito à mão nas linhas */
+.cabecalho__campo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  padding-bottom: 2px;
+  background: repeating-linear-gradient(to bottom, transparent 0 41px, var(--linha) 41px 43px);
+  line-height: 43px;
+}
+.cabecalho__rotulo { color: var(--texto-suave); font: 700 12px/1 var(--letra-texto); letter-spacing: 0.08em; text-transform: uppercase; }
+.cabecalho__nome { font-size: 33px; line-height: 43px; }
+.cabecalho__titulo { font-size: 27px; line-height: 43px; }
+
+/* A colagem: a fotografia colada com fita-cola, a seta com a anotação e os post-its */
+.colagem {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  grid-template-areas: "foto nota" "foto vagas" "ferias vagas";
+  column-gap: 4px;
+  margin: 22px 0 18px;
+}
+.colagem > .colada { grid-area: foto; align-self: start; }
+.colagem > .anotacao { grid-area: nota; }
+.colagem > .post-it--vagas { grid-area: vagas; align-self: start; margin: 0 6px 0 -22px; z-index: 2; }
+.colagem > .post-it--rosa { grid-area: ferias; align-self: start; margin: 18px 30px 0 2px; z-index: 1; }
+
+.colada {
+  position: relative;
+  padding: 8px 8px 9px;
+  background: var(--superficie);
+  box-shadow: 0 1px 2px var(--sombra-leve), 0 10px 18px -10px var(--sombra);
+  transform: rotate(var(--rodar, -2.5deg));
+}
+.colada { min-width: 0; }
+.colada img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.fita {
+  position: absolute;
+  z-index: 1;
+  width: 74px;
+  height: 22px;
+  background: var(--fita);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 9%, 94% 0, 100% 10%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 91%, 6% 100%, 0 90%);
+}
+.fita--esq { top: 2px; left: -20px; transform: rotate(-36deg); }
+.fita--dir { top: 2px; right: -20px; transform: rotate(38deg); }
+
+.anotacao { position: relative; padding: 2px 0 0 10px; }
+.anotacao__texto { display: block; font-size: 25px; line-height: 1; text-wrap: balance; transform: rotate(-4deg); transform-origin: left; }
+.seta { width: 96px; height: 70px; margin: 2px 0 0 -16px; color: var(--anotacao); }
+.seta .desenho { stroke-width: 2.6; }
+
+/* Os post-its */
+.post-it {
+  position: relative;
+  padding: 14px 14px 16px;
+  background: var(--post-it);
+  box-shadow: 0 1px 1px var(--sombra-leve), 0 14px 16px -12px var(--sombra);
+  transform: rotate(var(--rodar, 2.5deg));
+}
+.post-it--rosa { --rodar: -2deg; background: var(--post-it-rosa); padding: 12px 13px 14px; }
+.post-it__vagas { display: flex; gap: 8px; font-size: 25px; line-height: 1.02; }
+.ponto { flex: none; width: 12px; height: 12px; margin-top: 7px; border-radius: 50%; background: var(--vagas); box-shadow: 0 0 0 3px var(--post-it), 0 0 0 4.5px var(--vagas); }
+.post-it__rotulo { margin-top: 12px; color: var(--texto); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.post-it__horas { margin-top: 4px; }
+.post-it__horas a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--texto-suave);
+  color: var(--texto);
+  font-size: 15px;
+  text-decoration: none;
+}
+.post-it__horas a:hover span { text-decoration: underline; }
+.post-it__horas b { font-weight: 700; }
+.post-it__horas small { margin-left: auto; font-size: 13px; font-weight: 700; }
+.post-it__mais { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 22px; text-decoration: none; }
+.post-it__mais svg { width: 30px; height: 16px; }
+.post-it__mais:hover { text-decoration: underline; }
+.post-it__titulo { font-size: 22px; line-height: 1; margin-bottom: 4px; }
+.post-it--rosa p:last-child { font-size: 14.5px; line-height: 1.45; }
+
+/* O título, a etiqueta de marcar e o texto */
+.abertura h1 { font-size: 30px; line-height: 1.13; letter-spacing: -0.005em; text-wrap: balance; }
+.abertura__texto { margin-top: 18px; font-size: 18px; line-height: 1.6; }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.acoes--abertura { margin-top: 22px; padding-left: 4px; }
+
+/* A etiqueta de marcar: uma etiqueta de cartão com o furo e o fio */
+.etiqueta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 24px 0 46px;
+  color: var(--sobre-acento);
+  font: 600 19px/1.1 var(--letra-titulos);
+  text-decoration: none;
+  transform: rotate(-1.5deg);
+}
+.etiqueta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--acento);
+  clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%);
+}
+.etiqueta__furo {
+  position: absolute;
+  top: 50%;
+  left: 17px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--fundo);
+  box-shadow: 0 0 0 2px var(--sobre-acento);
+}
+.etiqueta__fio { position: absolute; top: -20px; left: -30px; width: 52px; height: 52px; color: var(--texto-suave); pointer-events: none; }
+.etiqueta__fio .desenho { stroke-width: 1.6; }
+.etiqueta:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+.ligar { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.ligar svg { width: 20px; height: 20px; }
+
+.selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.selos li {
+  padding: 4px 10px;
+  border: 1.5px dashed var(--texto-suave);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 14px;
+}
+
+/* ---------- A folha: as secções ---------- */
+.folha { padding: 8px 16px 40px var(--recuo); }
+.seccao { position: relative; padding-top: 44px; }
+.seccao h2 { font-size: 27px; text-wrap: balance; }
+.intro { margin-top: 8px; color: var(--texto-suave); }
+.seccao p + p { margin-top: 12px; }
+.seccao h2 + p { margin-top: 10px; }
+.na-margem { display: none; }
+
+/* Horários livres: um horário de escola, com as horas livres a marcador */
+.horario { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 18px; border: 1.5px solid var(--texto-suave); border-radius: 6px; background: var(--superficie); overflow: hidden; }
+.horario__dia { display: flex; flex-direction: column; min-width: 0; border-left: 1.5px solid var(--linha); }
+.horario__dia:first-child { border-left: 0; }
+.horario__cabeca { display: flex; flex-direction: column; align-items: center; padding: 7px 2px 6px; border-bottom: 1.5px solid var(--texto-suave); background: var(--cor); font: 500 14px/1.1 var(--letra-titulos); }
+.horario__cabeca b { font-size: 22px; font-weight: 600; }
+.horario__vagas { display: flex; flex-direction: column; gap: 6px; padding: 8px 4px 10px; flex: 1; }
+.horario__vagas a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px 5px;
+  border-radius: 6px 3px 7px 4px;
+  background: var(--marcador);
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.horario__vagas a:hover { text-decoration: underline; }
+.horario__vagas small { font-size: 12.5px; font-weight: 700; }
+.legenda { margin-top: 10px; color: var(--texto-suave); font-size: 15px; }
+
+/* Para quem: uma ficha de inscrição com as caixas assinaladas à mão */
+.caixas { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 14px 26px; margin-top: 18px; }
+.caixas li { display: flex; align-items: center; gap: 10px; font: 500 19px/1.2 var(--letra-titulos); }
+.caixa { position: relative; flex: none; width: 30px; height: 30px; }
+.caixa svg { position: absolute; inset: 0; width: 30px; height: 30px; overflow: visible; }
+.caixa__quadrado { fill: var(--superficie); stroke: var(--texto-suave); stroke-width: 1.8; stroke-linejoin: round; }
+.visto { color: var(--anotacao); }
+.visto path { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.caixa .visto { inset: -3px -6px auto auto; width: 34px; height: 34px; }
+
+/* Como posso ajudar: cada área com o visto na margem, como um caderno corrigido */
+.areas { margin-top: 16px; }
+.areas li { position: relative; padding: 14px 0; border-top: 1.5px dashed var(--linha); }
+.areas li:last-child { border-bottom: 1.5px dashed var(--linha); }
+.areas .visto { position: absolute; top: 12px; left: calc(-1 * var(--recuo) + 2px); width: 26px; height: 26px; }
+.areas h3 { font-size: 20px; font-weight: 500; }
+.areas p { margin-top: 3px; color: var(--texto-suave); }
+
+/* Sessões: fichas de cartolina presas com um clip */
+.fichas { display: grid; gap: 30px; margin-top: 30px; }
+.ficha {
+  position: relative;
+  padding: 36px 20px 20px;
+  border-radius: 3px;
+  background: var(--cartolina-1);
+  box-shadow: 0 1px 1px var(--sombra-leve), 0 10px 14px -10px var(--sombra);
+  transform: rotate(var(--rodar, -0.8deg));
+}
+.ficha:nth-child(2) { --rodar: 0.7deg; background: var(--cartolina-2); }
+.ficha:nth-child(3) { --rodar: -0.4deg; background: var(--cartolina-3); }
+.ficha__clip { position: absolute; top: -24px; left: 22px; width: 22px; height: 54px; color: var(--clip); }
+.ficha__clip .desenho { stroke-width: 2.6; }
+.ficha h3 { padding-bottom: 8px; border-bottom: 2px solid var(--margem); font-size: 21px; }
+.ficha__dados { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.ficha__duracao { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); }
+.ficha__duracao svg { width: 19px; height: 19px; }
+.ficha__preco { font: 600 32px/1 var(--letra-titulos); }
+.ficha__nota { margin-top: 10px; color: var(--texto); font-size: 15.5px; line-height: 1.45; }
+.quando { margin-top: 26px; }
+.quando b { font-weight: 700; }
+
+/* O caminho até à sessão: um percurso tracejado com desenhos */
+.percurso { margin-top: 22px; }
+.passo { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 14px; }
+.passo__marca { display: flex; flex-direction: column; align-items: center; color: var(--anotacao); }
+.passo__marca > .desenho { flex: none; width: 54px; height: 54px; }
+.traco { flex: 1; width: 26px; min-height: 30px; color: var(--anotacao); }
+.traco path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 7; }
+.traco--deitado { display: none; }
+.passo__texto { padding: 12px 0 26px; }
+.passo h3 { font-size: 20px; font-weight: 500; }
+.passo p { margin-top: 3px; color: var(--texto-suave); }
+.passo--ou .passo__texto { padding-bottom: 0; }
+.ou { display: block; margin: -6px 0 2px; font-size: 27px; line-height: 1; }
+
+/* Como trabalho: o texto e uma fotografia colada com anotação */
+.com-foto__foto { position: relative; width: min(74%, 300px); margin: 34px 18px 0 auto; }
+.com-foto__foto .colada { --rodar: 2deg; }
+.com-foto__foto .colada img { aspect-ratio: 3 / 2; }
+.com-foto__foto .anotacao { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: flex-end; gap: 2px; margin: 4px 0 0 -4px; padding: 0; }
+.com-foto__foto .anotacao__texto { padding-bottom: 2px; font-size: 24px; transform: rotate(-3deg); }
+.com-foto__foto .seta { flex: none; width: 52px; height: 40px; margin: 0; }
+
+/* Sessões online: o desenho do ecrã ao lado */
+.com-desenho { display: grid; grid-template-columns: minmax(0, 1fr); }
+.com-desenho__desenho { width: 74px; height: 74px; margin-bottom: 4px; color: var(--anotacao); }
+
+/* Sobre mim: a formação numa ficha pautada, presa com fita-cola */
+.pautada {
+  position: relative;
+  margin-top: 26px;
+  padding: 18px 18px 14px 22px;
+  background-color: var(--superficie);
+  background-image: linear-gradient(transparent 0 calc(100% - 1px), var(--pauta) calc(100% - 1px));
+  background-size: 100% 32px;
+  background-position: 0 23px;
+  box-shadow: 0 1px 1px var(--sombra-leve), 0 10px 14px -10px var(--sombra);
+  transform: rotate(-0.6deg);
+}
+.pautada::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--margem); }
+.pautada .fita { top: -12px; left: 50%; margin-left: -37px; transform: rotate(-3deg); }
+.pautada { background-position: 0 18px; }
+.pautada h3 { font-size: 18px; line-height: 32px; }
+.pautada li { line-height: 32px; }
+
+/* Quando não sou a pessoa certa */
+.desvio { display: flex; gap: 12px; margin-top: 14px; }
+.desvio svg { flex: none; width: 40px; height: 26px; margin-top: 1px; color: var(--anotacao); }
+
+/* Textos: uma folha arrancada do caderno */
+.arrancada { margin-top: 22px; filter: drop-shadow(0 8px 10px var(--sombra-leve)); }
+.arrancada a {
+  position: relative;
+  display: block;
+  padding: 28px 20px 22px 44px;
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+  clip-path: polygon(0 10px, 3% 2px, 6% 9px, 9% 1px, 13% 8px, 17% 2px, 21% 10px, 25% 3px, 29% 9px, 33% 1px, 37% 8px, 41% 2px, 45% 9px, 49% 3px, 53% 10px, 57% 2px, 61% 8px, 65% 1px, 69% 9px, 73% 3px, 77% 10px, 81% 2px, 85% 8px, 89% 1px, 93% 9px, 97% 3px, 100% 8px, 100% 100%, 0 100%);
+}
+.arrancada a::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  bottom: 22px;
+  left: 14px;
+  width: 12px;
+  background: radial-gradient(circle, var(--mesa) 0 5px, var(--linha) 5px 6px, transparent 6.5px) 0 0 / 12px 64px repeat-y;
+}
+.arrancada__data { color: var(--texto-suave); font-size: 14.5px; }
+.arrancada h3 { margin-top: 4px; font-size: 22px; }
+.arrancada p:not(.arrancada__data) { margin-top: 8px; }
+.arrancada__ler { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--acento); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.arrancada__ler svg { width: 30px; height: 16px; }
+.arrancada a:hover h3 { text-decoration: underline; }
+
+/* Perguntas frequentes: notas dobradas */
+.notas { display: grid; gap: 14px; margin-top: 20px; }
+.nota {
+  position: relative;
+  background: var(--superficie);
+  box-shadow: 0 1px 1px var(--sombra-leve), 0 8px 12px -10px var(--sombra);
+  transform: rotate(var(--rodar, 0deg));
+}
+.nota:nth-child(odd) { --rodar: -0.35deg; }
+.nota:nth-child(even) { --rodar: 0.3deg; }
+.nota::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, var(--fundo) 0 50%, var(--dobra) 50%);
+  box-shadow: -2px 2px 3px var(--sombra-leve);
+}
+.nota[open]::after { width: 0; height: 0; box-shadow: none; }
+.nota summary {
+  display: flex;
+  gap: 12px;
+  padding: 15px 38px 15px 16px;
+  cursor: pointer;
+  font: 500 18px/1.3 var(--letra-titulos);
+  list-style: none;
+}
+.nota summary::-webkit-details-marker { display: none; }
+.nota summary::before {
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  background:
+    linear-gradient(var(--anotacao), var(--anotacao)) center / 100% 3px no-repeat,
+    linear-gradient(var(--anotacao), var(--anotacao)) center / 3px 100% no-repeat;
+  border-radius: 2px;
+}
+.nota[open] summary::before { background: linear-gradient(var(--anotacao), var(--anotacao)) center / 100% 3px no-repeat; }
+.nota p { padding: 0 18px 16px 43px; }
+
+/* ---------- Os contactos: o quadro de cortiça com o anúncio de tiras ---------- */
+.quadro {
+  padding: 34px 16px 40px;
+  background-color: var(--cortica);
+  background-image:
+    radial-gradient(circle, var(--cortica-ponto) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle, var(--cortica-clara) 0 1px, transparent 1.5px),
+    radial-gradient(circle, var(--cortica-ponto) 0 0.8px, transparent 1.2px);
+  background-size: 9px 11px, 13px 7px, 5px 6px;
+  background-position: 0 0, 4px 3px, 2px 5px;
+  box-shadow: inset 0 0 0 10px var(--moldura), inset 0 0 0 12px var(--moldura-escura);
+}
+.quadro__conteudo { display: grid; gap: 34px; justify-items: center; padding: 6px 4px; }
+.alfinete {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, var(--alfinete-brilho) 0 18%, var(--alfinete) 46%);
+  box-shadow: 0 3px 3px var(--sombra);
+}
+/* O papel branco acaba onde começam as tiras: onde falta uma tira, vê-se a cortiça */
+.anuncio {
+  --tiras: 172px;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 20px 0;
+  background: linear-gradient(var(--superficie), var(--superficie)) top / 100% calc(100% - var(--tiras)) no-repeat;
+  filter: drop-shadow(0 1px 1px var(--sombra-leve)) drop-shadow(0 10px 10px var(--sombra-leve));
+  transform: rotate(-0.8deg);
+}
+.anuncio h2 { font-size: 27px; text-wrap: balance; }
+.anuncio__texto { margin-top: 6px; color: var(--texto-suave); }
+.anuncio .acoes { margin-top: 20px; padding-left: 4px; }
+.anuncio__dados { display: grid; gap: 10px; margin-top: 22px; }
+.anuncio__dados div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+.anuncio__dados dt { color: var(--texto-suave); font-size: 14.5px; line-height: 1.6; }
+.anuncio__dados dd { overflow-wrap: break-word; min-width: 0; }
+.anuncio__nota { margin-top: 16px; color: var(--texto-suave); font-size: 15.5px; }
+.tiras { display: flex; margin: 22px -20px 0; border-top: 1.5px dashed var(--corte); }
+.tira {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  height: 172px;
+  padding: 10px 0;
+  border-left: 1.5px dashed var(--corte);
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+  transform-origin: top center;
+}
+.tira:first-child { border-left: 0; }
+.tira:nth-child(3n + 1) { transform: rotate(1.2deg); }
+.tira:nth-child(4n + 2) { transform: rotate(-1deg); }
+.tira span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.tira span i { font-family: var(--letra-mao); font-size: 21px; font-style: normal; font-weight: 700; color: var(--anotacao); }
+.tira:hover span { text-decoration: underline; }
+.tira:focus-visible { outline-offset: -4px; border-radius: 0; }
+.tira--arrancada { height: 12px; padding: 0; background: var(--superficie); clip-path: polygon(0 0, 100% 0, 100% 60%, 84% 100%, 66% 55%, 50% 95%, 33% 50%, 16% 90%, 0 55%); }
+.cartao {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  padding: 26px 20px 18px;
+  background-color: var(--superficie);
+  background-image: linear-gradient(transparent 0 calc(100% - 1px), var(--pauta) calc(100% - 1px));
+  background-size: 100% 28px;
+  background-position: 0 14px;
+  box-shadow: 0 2px 2px var(--sombra-leve), 0 14px 18px -12px var(--sombra);
+  transform: rotate(1.6deg);
+}
+.cartao::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--margem); }
+.cartao h3 { font-size: 19px; line-height: 28px; }
+.cartao p { line-height: 28px; }
+.cartao p + h3 { margin-top: 14px; }
+.quadro__lado { display: grid; gap: 34px; justify-items: center; width: 100%; }
+.post-it--quadro { --rodar: -2.5deg; width: 220px; }
+.post-it--quadro .post-it__mais { font-size: 23px; }
+
+/* ---------- O rodapé legal: letra normal, em papel liso ---------- */
+.rodape { padding: 34px 20px 40px; background: var(--superficie); border-top: 1px solid var(--linha); color: var(--texto); font-size: 15px; line-height: 1.55; }
+.rodape__titular { font: 600 20px/1.3 var(--letra-titulos); }
+.rodape dl { display: grid; gap: 14px 32px; margin-top: 18px; }
+.rodape dt { font-weight: 700; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; }
+.rodape__feito { margin-top: 16px; color: var(--texto-suave); }
+
+/* ---------- A barra de marcar no telemóvel ---------- */
+.barra-movel {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--fundo);
+  border-top: 1px solid var(--linha);
+  box-shadow: 0 -8px 16px -12px var(--sombra);
+}
+.barra-movel .etiqueta { display: flex; justify-content: center; width: 100%; transform: none; }
+
+/* ---------- Do telemóvel largo ao tablet ---------- */
+@media (min-width: 600px) {
+  .caderno { max-width: 660px; margin: 0 auto; padding: 0 16px; }
+  .abertura, .folha { box-shadow: 0 10px 30px -18px var(--sombra); }
+  .rodape { border: 0; }
+}
+
+/* ---------- O computador: o caderno aberto, com os separadores na borda ---------- */
+@media (min-width: 960px) {
+  body { padding-bottom: 0; font-size: 18px; }
+  .barra-movel { display: none; }
+  .caderno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    max-width: 1236px;
+    padding: 34px 0 0 30px;
+    overflow-x: visible;
+  }
+  .folhas { grid-column: 1; grid-row: 1; }
+
+  .separadores {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 34px;
+    align-self: start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 70px 0 0;
+  }
+  .separador {
+    margin: 0 0 0 -6px;
+    padding: 14px 14px 14px 20px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: inset 6px 0 6px -6px var(--sombra), 4px 4px 8px -6px var(--sombra);
+    font-size: 16px;
+  }
+  .so-computador { display: block; }
+
+  /* O caderno aberto: duas páginas e a espiral */
+  .abertura {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 26px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .abertura::before { content: none; }
+  .abertura__pagina {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 680px;
+    background-color: var(--fundo);
+    background-image:
+      linear-gradient(var(--quadricula) 1px, transparent 1px),
+      linear-gradient(90deg, var(--quadricula) 1px, transparent 1px);
+    background-size: var(--quadrado) var(--quadrado);
+    box-shadow: 0 14px 30px -18px var(--sombra);
+  }
+  .abertura__pagina::before { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--margem); }
+  .abertura__pagina--esquerda { padding: 40px 44px 40px 96px; border-radius: 6px 0 0 6px; }
+  .abertura__pagina--esquerda::before { left: 66px; }
+  .abertura__pagina--direita { padding: 40px 40px 40px 66px; border-radius: 0 6px 6px 0; }
+  .abertura__pagina--direita::before { left: 40px; }
+  .abertura__pagina--esquerda::after, .abertura__pagina--direita::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34px;
+    pointer-events: none;
+  }
+  .abertura__pagina--esquerda::after { right: 0; background: linear-gradient(90deg, transparent, var(--sombra-leve)); }
+  .abertura__pagina--direita::after { left: 0; background: linear-gradient(270deg, transparent, var(--sombra-leve)); }
+  .argolas {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 22px;
+    bottom: 22px;
+    left: 50%;
+    width: 60px;
+    margin-left: -30px;
+    background-image:
+      radial-gradient(circle at 9px 50%, var(--furo) 0 4px, transparent 4.6px),
+      radial-gradient(circle at calc(100% - 9px) 50%, var(--furo) 0 4px, transparent 4.6px),
+      linear-gradient(transparent 0 11px, var(--argola) 11px 16px, transparent 16px);
+    background-size: 100% 28px, 100% 28px, 46px 28px;
+    background-position: 0 0, 0 0, center 0;
+    background-repeat: repeat-y;
+  }
+
+  .cabecalho__nome { font-size: 38px; }
+  .cabecalho__titulo { font-size: 30px; }
+  .abertura h1 { margin-top: 44px; font-size: 44px; line-height: 1.1; }
+  .abertura__texto { margin-top: 20px; font-size: 19px; max-width: 30em; }
+  .acoes--abertura { margin-top: 30px; }
+  .selos { margin-top: auto; padding-top: 26px; }
+
+  .colagem {
+    margin: 6px 0 0;
+    grid-template-columns: minmax(0, 252px) minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .colagem > .post-it--vagas { margin: 0 0 0 -46px; }
+  .colagem > .post-it--rosa { grid-area: auto; grid-column: 1 / -1; grid-row: 4; justify-self: start; max-width: 330px; margin: 34px 0 0 18px; }
+  .colagem > .anotacao { padding: 10px 0 0 24px; }
+  .colagem .anotacao__texto { font-size: 30px; }
+  .colagem .seta { width: 120px; height: 88px; margin-left: -6px; }
+  .post-it { padding: 18px 18px 20px; }
+  .post-it__vagas { font-size: 29px; }
+  .post-it__horas a { font-size: 16px; padding: 6px 0; }
+  .post-it--rosa p:last-child { font-size: 15.5px; }
+  .fita { width: 92px; height: 26px; }
+  .fita--esq { left: -26px; top: 6px; }
+  .fita--dir { right: -26px; top: 6px; }
+
+  /* A folha das secções, com uma margem larga para as anotações */
+  .folha {
+    --x-margem: 96px;
+    --recuo: 128px;
+    margin-top: 34px;
+    padding: 14px 64px 70px var(--recuo);
+    border-radius: 6px;
+    box-shadow: 0 14px 30px -18px var(--sombra);
+  }
+  .seccao { padding-top: 64px; }
+  .seccao h2 { font-size: 34px; }
+  .seccao p { max-width: 40em; }
+  .na-margem {
+    display: block;
+    position: absolute;
+    top: 64px;
+    left: calc(-1 * var(--recuo) + 8px);
+    width: 84px;
+    font-size: 22px;
+    line-height: 1.05;
+    text-align: center;
+    transform: rotate(-7deg);
+  }
+
+  .horario { max-width: 860px; }
+  .horario__cabeca { padding: 10px 4px 8px; font-size: 15px; }
+  .horario__cabeca b { font-size: 26px; }
+  .horario__vagas { padding: 10px 10px 12px; gap: 8px; }
+  .horario__vagas a { flex-direction: row; justify-content: center; gap: 8px; padding: 8px 6px; font-size: 17px; }
+
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 56px; align-items: start; }
+  .caixas { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .areas li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; }
+  .areas .visto { left: -60px; }
+  .areas p { margin-top: 0; }
+
+  .fichas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 900px; }
+  .ficha { display: flex; flex-direction: column; }
+
+  .percurso { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 940px; }
+  .passo { grid-template-columns: minmax(0, 1fr); }
+  .passo__marca { flex-direction: row; align-items: center; }
+  .traco--em-pe { display: none; }
+  .traco--deitado { display: block; flex: 1; width: auto; height: 26px; min-height: 0; margin: 0 6px; }
+  .passo__texto { padding: 12px 22px 0 0; }
+  .ou { position: absolute; margin: -40px 0 0 -48px; }
+  .passo--ou { position: relative; }
+
+  .com-foto { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 70px; align-items: start; }
+  .com-foto__foto { width: 100%; margin: 70px 0 0; }
+
+  .par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; align-items: start; }
+  .com-desenho { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; }
+  .com-desenho__desenho { margin-top: 64px; }
+  .pautada { max-width: 440px; }
+
+  .notas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; align-items: start; max-width: 960px; }
+
+  .quadro { margin-top: 40px; padding: 50px 56px 60px; border-radius: 8px; box-shadow: inset 0 0 0 14px var(--moldura), inset 0 0 0 16px var(--moldura-escura), 0 14px 30px -18px var(--sombra); }
+  .quadro__conteudo { grid-template-columns: minmax(0, 470px) minmax(0, 330px); justify-content: center; align-items: start; gap: 60px; }
+  .anuncio { max-width: none; padding: 36px 30px 0; }
+  .anuncio h2 { font-size: 32px; }
+  .tiras { margin: 26px -30px 0; }
+  .quadro__lado { margin-top: 70px; gap: 46px; }
+  .post-it--quadro { justify-self: start; margin-left: 40px; }
+
+  .rodape { grid-column: 1; margin: 40px 0 0; padding: 40px 48px 48px; border-radius: 8px 8px 0 0; }
+  .rodape dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/*
+  ---------- O movimento: só sem «reduzir movimento» ----------
+  Sem o suporte ou com «reduzir movimento», nada disto se aplica: tudo aparece parado e completo.
+  1. À chegada (o primeiro ecrã), com o tempo: a fotografia cai no sítio, os post-its assentam, a seta desenha-se e o
+     marcador pinta as palavras do texto.
+  2. Ao descer, ligado ao scroll (animation-timeline: view()): o marcador pinta-se por trás das palavras e das horas
+     livres, os vistos e a seta desenham-se, as fichas e as notas assentam, a fotografia colada cai, o percurso tracejado
+     desenha-se e o anúncio fica preso no quadro. Cada animação acaba quando o elemento chega a meio do ecrã (ou quando
+     acaba de entrar, nos que estão perto do fim da página), por isso nada fica a meio.
+  Só rotações pequenas e deslocações na vertical: nada passa da largura.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cair {
+    from { opacity: 0; transform: translateY(-26px) rotate(calc(var(--rodar, -2.5deg) - 7deg)); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: rotate(var(--rodar, -2.5deg)); }
+  }
+  @keyframes assentar {
+    from { opacity: 0; transform: translateY(-16px) rotate(calc(var(--rodar, 2.5deg) + 3deg)); }
+    to { opacity: 1; transform: rotate(var(--rodar, 2.5deg)); }
+  }
+  @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes pintar { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+
+  /* 1. À chegada */
+  .abertura .colada { animation: cair 0.9s cubic-bezier(0.2, 0.75, 0.3, 1.05) 0.1s both; }
+  .abertura .post-it { animation: assentar 0.75s cubic-bezier(0.2, 0.8, 0.3, 1.12) 0.55s both; }
+  .abertura .post-it--rosa { animation-delay: 0.8s; }
+  .abertura .seta .desenho { stroke-dasharray: 1; animation: desenhar 0.7s ease-out 1.1s both; }
+  .abertura .seta .desenho + .desenho { animation-delay: 1.7s; animation-duration: 0.3s; }
+  .abertura .marcado { background-repeat: no-repeat; animation: pintar 0.5s ease-out 1.3s both; }
+  .abertura .marcado:nth-of-type(2) { animation-delay: 1.5s; }
+  .abertura .marcado:nth-of-type(3) { animation-delay: 1.7s; }
+  .abertura .marcado:nth-of-type(4) { animation-delay: 1.9s; }
+
+  .etiqueta { transition: transform 0.2s ease; }
+  .etiqueta:hover { transform: rotate(0deg) translateY(-1px); }
+  .barra-movel .etiqueta:hover { transform: none; }
+  .tira { transition: transform 0.2s ease; }
+  .tira:hover { transform: rotate(6deg); }
+  .nota[open] p { animation: desdobrar 0.3s ease-out; }
+  @keyframes desdobrar { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* 2. Ao descer */
+  @supports (animation-timeline: view()) {
+    @keyframes assentar-ficha {
+      from { opacity: 0; transform: translateY(34px) rotate(calc(var(--rodar, 0deg) - 2.5deg)); }
+      to { opacity: 1; transform: rotate(var(--rodar, 0deg)); }
+    }
+    @keyframes subir { from { opacity: 0; transform: translateY(18px) rotate(var(--rodar, 0deg)); } to { opacity: 1; transform: rotate(var(--rodar, 0deg)); } }
+    @keyframes revelar-em-pe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes revelar-deitado { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes aparecer { from { opacity: 0; transform: scale(0.8) rotate(-6deg); } to { opacity: 1; transform: none; } }
+    @keyframes prender {
+      from { opacity: 0; transform: translateY(-20px) rotate(calc(var(--rodar, 0deg) - 0.7deg)); }
+      to { opacity: 1; transform: rotate(var(--rodar, 0deg)); }
+    }
+
+    /* O marcador e as horas livres pintam-se */
+    .folha .marcado,
+    .horario__vagas a {
+      background-repeat: no-repeat;
+      animation: pintar linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+    .horario__vagas a { background-image: linear-gradient(var(--marcador), var(--marcador)); background-color: var(--superficie); }
+
+    /* Os vistos e a seta desenham-se */
+    .visto path,
+    .com-foto__foto .seta .desenho {
+      stroke-dasharray: 1;
+      animation: desenhar linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+    .visto path { animation-timeline: --visto; }
+    .visto { view-timeline-name: --visto; }
+
+    /* As fichas, as notas e a ficha pautada assentam */
+    .ficha { animation: assentar-ficha linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .ficha:nth-child(2) { animation-range: entry 15% cover 40%; }
+    .ficha:nth-child(3) { animation-range: entry 30% cover 45%; }
+    .nota, .arrancada { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .pautada { --rodar: -0.6deg; animation: assentar-ficha linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+
+    /* A fotografia colada cai no sítio */
+    .com-foto__foto .colada { animation: cair linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+
+    /* O percurso desenha-se ao descer: o desenho de cada paragem e, depois, o tracejado até à seguinte */
+    .passo__marca > .desenho { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 60% cover 35%; }
+    .traco--em-pe { animation: revelar-em-pe linear both; animation-timeline: view(); animation-range: entry 70% cover 50%; }
+    .traco--deitado { animation: revelar-deitado linear both; animation-timeline: --passo; animation-range: entry 70% cover 45%; }
+    .passo { view-timeline-name: --passo; }
+    .com-desenho__desenho { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 40% cover 35%; }
+
+    /* O anúncio, o cartão e o post-it ficam presos no quadro */
+    .anuncio { --rodar: -0.8deg; animation: prender linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .cartao { --rodar: 1.6deg; animation: prender linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .post-it--quadro { animation: prender linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+
+    /* No computador, o tracejado entre as paragens desenha-se uma a uma */
+    .passo:nth-child(2) .traco--deitado { animation-range: entry 90% cover 52%; }
+    .passo:nth-child(3) .traco--deitado { animation-range: cover 45% cover 58%; }
+
+    /* A barra de marcar sai de baixo enquanto a etiqueta do início está no ecrã (é o mesmo botão), e volta quando
+       ela sai. Antes de a etiqueta aparecer (em ecrãs baixos) e depois de passar, a barra está lá. */
+    body { timeline-scope: --etiqueta; }
+    .acoes--abertura .etiqueta { view-timeline-name: --etiqueta; }
+    .barra-movel { animation: barra linear both; animation-timeline: --etiqueta; }
+    @keyframes barra {
+      entry 0% { transform: none; }
+      entry 100% { transform: translateY(115%); }
+      exit 0% { transform: translateY(115%); }
+      exit 100% { transform: none; }
+    }
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Os desenhos à mão, usados várias vezes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="d-porta" viewBox="0 0 56 56"><path d="M15.5 49V9.8c0-1.5 1-2.6 2.4-2.7 7-.4 14-.3 20.8 0 1.3.1 2.2 1.2 2.2 2.6V49"/><path d="M20.5 13.5c5-.3 10-.2 15 .1l.2 11.6c-5 .3-10.1.3-15.2 0z"/><path d="M20.6 30.2c5-.2 10-.2 15 0l.1 12.5c-5 .2-10 .2-15.1 0z"/><circle cx="35.4" cy="28" r="1.3"/><path d="M8 49.4c13.4-.6 26.8-.6 40 0"/></symbol>
+  <symbol id="d-cadeira" viewBox="0 0 56 56"><path d="M14.5 29.5V19.2c0-4.8 3.8-8 8.6-8.1 3.4-.1 6.8-.1 10.2 0 4.8.1 8.3 3.4 8.3 8.2v10.2"/><path d="M8.8 31.2c0-3 2.2-5.1 5-5.1 2.9 0 5 2.1 5 5v4.4c6.2-.3 12.4-.3 18.5 0v-4.4c0-2.9 2.2-5 5-5s5 2.1 5 5.1v11.3c-12.8.4-25.6.4-38.4 0z"/><path d="M13.3 42.8v5.4M42.8 42.8v5.4"/></symbol>
+  <symbol id="d-ecra" viewBox="0 0 56 56"><path d="M11.6 13.6c0-1.3 1-2.2 2.3-2.3 9.4-.3 18.9-.3 28.3 0 1.2 0 2.2 1 2.2 2.2v22.6c-10.9.3-21.8.3-32.8 0z"/><path d="M5.8 40.2c14.8-.4 29.6-.4 44.4 0l-3.1 5.2c-12.7.4-25.4.4-38.1 0z"/><circle cx="28" cy="21.2" r="4.2"/><path d="M20.4 32.4c1.1-4 4.2-6.1 7.6-6.1s6.5 2.1 7.6 6.1"/></symbol>
+  <symbol id="d-pino" viewBox="0 0 56 56"><path d="M28 48.6c-8.6-10.4-13.6-18-13.6-24.9a13.6 13.6 0 0 1 27.2 0c0 6.9-5 14.5-13.6 24.9z"/><circle cx="28" cy="23.6" r="5"/><path d="M15.6 50.2c8.3-.5 16.5-.5 24.8 0"/></symbol>
+  <symbol id="d-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12.4" r="8.6"/><path d="M12 7.4v5.2l3.3 2.1"/></symbol>
+  <symbol id="d-telefone" viewBox="0 0 24 24"><path d="M6.7 3.6l2.5-.3 1.6 4-2 1.7c1 2.2 2.6 3.8 4.8 4.8l1.6-2 4 1.6-.3 2.5c-.2 1.3-1.3 2.2-2.6 2.1C9.7 17.6 4.6 12.5 4.5 6.2c0-1.3.9-2.4 2.2-2.6z"/></symbol>
+  <symbol id="d-mensagem" viewBox="0 0 24 24"><path d="M4.4 5.4c5-.4 10.1-.4 15.2 0 .4 3.6.4 7.2 0 10.7-3.4.2-6.8.2-10.2.1l-4.6 3.6.3-3.7c-.6-3.6-.8-7.1-.7-10.7z"/></symbol>
+  <symbol id="d-seta-curta" viewBox="0 0 40 20"><path d="M3 11.2c10-1.9 20.4-2.2 31-.9"/><path d="M27.6 4.4l7 6-6.6 5.8"/></symbol>
+  <symbol id="d-clip" viewBox="0 0 26 62"><path d="M9 22v24a4 4 0 0 0 8 0V10.5a6 6 0 0 0-12 0V50a8 8 0 0 0 16 0V18"/></symbol>
+</svg>
+
+<div class="caderno">
+
+  <nav class="separadores" aria-label="Secções do site">
+    <a class="separador s1" href="#horarios">Horas</a>
+    <a class="separador s2 so-computador" href="#para-quem">Para quem</a>
+    <a class="separador s3" href="#consultas">Sessões</a>
+    <a class="separador s5 so-computador" href="#caminho">O caminho</a>
+    <a class="separador s4 so-computador" href="#sobre">Sobre mim</a>
+    <a class="separador s2" href="#perguntas">Perguntas</a>
+    <a class="separador s4" href="#contactos">Contactos</a>
+  </nav>
+
+  <main class="folhas">
+
+    <section class="abertura papel" id="inicio" aria-labelledby="t-inicio">
+      <div class="abertura__pagina abertura__pagina--esquerda">
+        <header class="cabecalho">
+          <p class="cabecalho__campo"><span class="cabecalho__rotulo">Nome</span> <span class="cabecalho__nome mao">Teresa Exemplo</span> <span class="cabecalho__titulo mao">· terapeuta da fala</span></p>
+        </header>
+
+        <h1 id="t-inicio">Terapia da fala para crianças e adultos, em Coimbra e online.</h1>
+
+        <div class="acoes acoes--abertura">
+          <a class="etiqueta" href="https://wa.me/351900000003?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o."><svg class="etiqueta__fio" viewBox="0 0 52 52" aria-hidden="true"><path class="desenho" d="M52 40c-8-2-14-6-18-12-5-7-9-14-18-17-5-2-10-2-14 0"/></svg><span class="etiqueta__furo" aria-hidden="true"></span>Marcar sessão</a>
+          <a class="ligar" href="tel:+351900000003"><svg class="desenho" aria-hidden="true"><use href="#d-telefone"/></svg>Ligar · 900 000 003</a>
+        </div>
+
+        <p class="abertura__texto">Sessões de avaliação e intervenção na <span class="marcado">linguagem</span>, na <span class="marcado">fala</span>, na <span class="marcado">gaguez</span> e na <span class="marcado">leitura e escrita</span>. No consultório, em Celas, e online por videochamada.</p>
+
+        <ul class="selos" aria-label="Em resumo">
+          <li>Cédula profissional n.º C-000000000</li>
+          <li>Sessões online</li>
+          <li>Sessões de 45 minutos</li>
+        </ul>
+      </div>
+
+      <div class="abertura__pagina abertura__pagina--direita">
+        <div class="colagem">
+          <figure class="colada">
+            <span class="fita fita--esq" aria-hidden="true"></span>
+            <span class="fita fita--dir" aria-hidden="true"></span>
+            <img src="../../marketing/fonte/fotografias/cadeirao-e-plantas.jpg" alt="O consultório de Teresa Exemplo: um cadeirão e plantas junto à janela" width="1500" height="2000">
+          </figure>
+
+          <p class="anotacao mao" aria-hidden="true">
+            <span class="anotacao__texto">a sala, em Celas</span>
+            <svg class="seta" viewBox="0 0 120 88"><path class="desenho" pathLength="1" d="M104 4c-1 24-15 44-38 55-14 7-31 10-50 10"/><path class="desenho" pathLength="1" d="M29 57L15 69l15 9"/></svg>
+          </p>
+
+          <div class="post-it post-it--vagas">
+            <p class="post-it__vagas mao"><span class="ponto" aria-hidden="true"></span>Aceito novos pacientes</p>
+            <p class="post-it__rotulo">Próximas horas livres</p>
+            <ul class="post-it__horas">
+              <li><a href="#contactos"><span>Terça,&nbsp;<b>10:00</b></span><span class="so-leitor">, no consultório</span></a></li>
+              <li><a href="#contactos"><span>Terça,&nbsp;<b>17:30</b></span><small>online</small></a></li>
+              <li><a href="#contactos"><span>Quarta,&nbsp;<b>15:00</b></span><span class="so-leitor">, no consultório</span></a></li>
+            </ul>
+            <a class="post-it__mais mao" href="#horarios">ver todas<svg class="desenho" aria-hidden="true"><use href="#d-seta-curta"/></svg></a>
+          </div>
+
+          <aside class="post-it post-it--rosa" aria-label="Aviso">
+            <p class="post-it__titulo mao" aria-hidden="true">aviso</p>
+            <p>De férias de 23 de dezembro a 3 de janeiro. Respondo às mensagens a partir de dia 4.</p>
+          </aside>
+        </div>
+      </div>
+
+      <span class="argolas" aria-hidden="true"></span>
+    </section>
+
+    <div class="folha papel">
+
+      <section class="seccao" id="horarios" aria-labelledby="t-horarios">
+        <p class="na-margem mao" aria-hidden="true">esta semana</p>
+        <h2 id="t-horarios">Horários livres</h2>
+        <p class="intro">Toque num horário para o pedir por mensagem. Confirmo assim que puder.</p>
+        <ul class="horario">
+          <li class="horario__dia">
+            <p class="horario__cabeca s1"><span aria-hidden="true">ter.</span><b aria-hidden="true">10</b><span class="so-leitor">Terça, 10 de novembro</span></p>
+            <ul class="horario__vagas">
+              <li><a href="#contactos">10:00<span class="so-leitor">, no consultório</span></a></li>
+              <li><a href="#contactos">17:30<small>online</small></a></li>
+            </ul>
+          </li>
+          <li class="horario__dia">
+            <p class="horario__cabeca s2"><span aria-hidden="true">qua.</span><b aria-hidden="true">11</b><span class="so-leitor">Quarta, 11 de novembro</span></p>
+            <ul class="horario__vagas">
+              <li><a href="#contactos">15:00<span class="so-leitor">, no consultório</span></a></li>
+            </ul>
+          </li>
+          <li class="horario__dia">
+            <p class="horario__cabeca s3"><span aria-hidden="true">qui.</span><b aria-hidden="true">12</b><span class="so-leitor">Quinta, 12 de novembro</span></p>
+            <ul class="horario__vagas">
+              <li><a href="#contactos">9:30<span class="so-leitor">, no consultório</span></a></li>
+              <li><a href="#contactos">18:00<small>online</small></a></li>
+            </ul>
+          </li>
+          <li class="horario__dia">
+            <p class="horario__cabeca s4"><span aria-hidden="true">sex.</span><b aria-hidden="true">13</b><span class="so-leitor">Sexta, 13 de novembro</span></p>
+            <ul class="horario__vagas">
+              <li><a href="#contactos">11:00<span class="so-leitor">, no consultório</span></a></li>
+            </ul>
+          </li>
+          <li class="horario__dia">
+            <p class="horario__cabeca s5"><span aria-hidden="true">seg.</span><b aria-hidden="true">16</b><span class="so-leitor">Segunda, 16 de novembro</span></p>
+            <ul class="horario__vagas">
+              <li><a href="#contactos">14:00<span class="so-leitor">, no consultório</span></a></li>
+            </ul>
+          </li>
+        </ul>
+        <p class="legenda">As horas com «online» são por videochamada; as outras, no consultório.</p>
+      </section>
+
+      <div class="duas">
+        <section class="seccao" id="para-quem" aria-labelledby="t-para-quem">
+          <h2 id="t-para-quem">Para quem</h2>
+          <ul class="caixas">
+            <li><span class="caixa"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="caixa__quadrado" d="M5 6.2c6.7-.9 14-1 21.6-.4.6 6.8.4 13.6.2 20.6-7.2.6-14.4.5-21.5.1-.6-6.9-.7-13.6-.3-20.3z"/></svg><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg></span>Crianças</li>
+            <li><span class="caixa"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="caixa__quadrado" d="M5.2 5.8c6.9-.6 14-.7 21.3-.2.7 7 .5 13.9.3 20.8-7.1.4-14.3.5-21.6 0-.4-6.9-.4-13.8 0-20.6z"/></svg><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg></span>Adolescentes</li>
+            <li><span class="caixa"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="caixa__quadrado" d="M5 6.2c6.7-.9 14-1 21.6-.4.6 6.8.4 13.6.2 20.6-7.2.6-14.4.5-21.5.1-.6-6.9-.7-13.6-.3-20.3z"/></svg><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg></span>Adultos</li>
+            <li><span class="caixa"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="caixa__quadrado" d="M5.2 5.8c6.9-.6 14-.7 21.3-.2.7 7 .5 13.9.3 20.8-7.1.4-14.3.5-21.6 0-.4-6.9-.4-13.8 0-20.6z"/></svg><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg></span>Famílias</li>
+          </ul>
+        </section>
+
+        <section class="seccao" id="ajuda" aria-labelledby="t-ajuda">
+          <h2 id="t-ajuda">Como posso ajudar</h2>
+          <ul class="areas">
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Atraso de linguagem</h3><p>Avaliação e intervenção no atraso do desenvolvimento da linguagem.</p></li>
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Dificuldades na fala</h3><p>Avaliação e intervenção nas perturbações dos sons da fala.</p></li>
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Gaguez</h3><p>Avaliação e intervenção nas perturbações da fluência.</p></li>
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Leitura e escrita</h3><p>Avaliação e intervenção nas perturbações da leitura e da escrita.</p></li>
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Voz</h3><p>Avaliação e intervenção nas perturbações da voz.</p></li>
+            <li><svg class="visto" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg><h3>Perturbações da linguagem</h3><p>Avaliação e intervenção nas perturbações da linguagem.</p></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="seccao" id="consultas" aria-labelledby="t-consultas">
+        <p class="na-margem mao" aria-hidden="true">preços</p>
+        <h2 id="t-consultas">Sessões</h2>
+        <ul class="fichas">
+          <li class="ficha">
+            <svg class="ficha__clip desenho" aria-hidden="true"><use href="#d-clip"/></svg>
+            <h3>Avaliação</h3>
+            <p class="ficha__dados"><span class="ficha__duracao"><svg class="desenho" aria-hidden="true"><use href="#d-relogio"/></svg>60 minutos</span><span class="ficha__preco">45 €</span></p>
+            <p class="ficha__nota">Inclui o relatório escrito, entregue na sessão seguinte</p>
+          </li>
+          <li class="ficha">
+            <svg class="ficha__clip desenho" aria-hidden="true"><use href="#d-clip"/></svg>
+            <h3>Sessão de terapia da fala</h3>
+            <p class="ficha__dados"><span class="ficha__duracao"><svg class="desenho" aria-hidden="true"><use href="#d-relogio"/></svg>45 minutos</span><span class="ficha__preco">35 €</span></p>
+            <p class="ficha__nota">No consultório e online</p>
+          </li>
+          <li class="ficha">
+            <svg class="ficha__clip desenho" aria-hidden="true"><use href="#d-clip"/></svg>
+            <h3>Reunião com a família ou a escola</h3>
+            <p class="ficha__dados"><span class="ficha__duracao"><svg class="desenho" aria-hidden="true"><use href="#d-relogio"/></svg>30 minutos</span><span class="ficha__preco">25 €</span></p>
+          </li>
+        </ul>
+        <p class="quando"><b>Segunda a sexta, das 9h às 19h.</b> No consultório, em Coimbra (Celas), e online por videochamada.</p>
+      </section>
+
+      <section class="seccao" id="caminho" aria-labelledby="t-caminho">
+        <p class="na-margem mao" aria-hidden="true">Celas</p>
+        <h2 id="t-caminho">O caminho até à sessão</h2>
+        <ol class="percurso">
+          <li class="passo">
+            <span class="passo__marca" aria-hidden="true"><svg class="desenho"><use href="#d-pino"/></svg><svg class="traco traco--em-pe" viewBox="0 0 26 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M13 2c8 16-8 30 0 48s-8 32 0 48"/></svg><svg class="traco traco--deitado" viewBox="0 0 100 26" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M2 13c16-10 30 10 48 0s32 10 48 0"/></svg></span>
+            <div class="passo__texto"><h3>Rua do Exemplo, 40</h3><p>Há lugares de estacionamento na rua e uma paragem de autocarro em frente.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo__marca" aria-hidden="true"><svg class="desenho"><use href="#d-porta"/></svg><svg class="traco traco--em-pe" viewBox="0 0 26 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M13 2c-8 16 8 30 0 48s8 32 0 48"/></svg><svg class="traco traco--deitado" viewBox="0 0 100 26" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M2 13c16 10 30-10 48 0s32-10 48 0"/></svg></span>
+            <div class="passo__texto"><h3>A entrada</h3><p>O consultório fica no rés-do-chão, com entrada pelo pátio.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo__marca" aria-hidden="true"><svg class="desenho"><use href="#d-cadeira"/></svg><svg class="traco traco--em-pe" viewBox="0 0 26 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M13 2c8 16-8 30 0 48s-8 32 0 48"/></svg><svg class="traco traco--deitado" viewBox="0 0 100 26" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M2 13c16-10 30 10 48 0s32 10 48 0"/></svg></span>
+            <div class="passo__texto"><h3>A sala de espera</h3><p>Na sala de espera há livros e jogos para os irmãos.</p></div>
+          </li>
+          <li class="passo passo--ou">
+            <span class="passo__marca" aria-hidden="true"><svg class="desenho"><use href="#d-ecra"/></svg></span>
+            <div class="passo__texto"><span class="ou mao" aria-hidden="true">ou</span><h3>De casa, por videochamada</h3><p>Também há sessões online. <a href="#online">Como são as sessões online</a></p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="seccao com-foto" id="como-trabalho" aria-labelledby="t-como-trabalho">
+        <div>
+          <h2 id="t-como-trabalho">Como trabalho</h2>
+          <p>O acompanhamento começa por <span class="marcado">uma avaliação</span>, com testes adequados à idade e uma conversa com a família. A partir daí, combinamos os objetivos e a frequência das sessões.</p>
+          <p>Nas sessões com crianças, o trabalho é feito através de jogos e atividades. No fim de cada sessão, a família recebe <span class="marcado">orientações para casa</span>.</p>
+        </div>
+        <div class="com-foto__foto">
+          <figure class="colada">
+            <span class="fita fita--esq" aria-hidden="true"></span>
+            <span class="fita fita--dir" aria-hidden="true"></span>
+            <img src="../../app/modelos/exemplo-terapia-da-fala/terapia-da-fala-exemplo-1.jpg" alt="Letras coloridas de brincar em cima de uma mesa" width="1500" height="1000" loading="lazy">
+          </figure>
+          <p class="anotacao mao" aria-hidden="true"><span class="anotacao__texto">jogos e atividades</span><svg class="seta" viewBox="0 0 64 44"><path class="desenho" pathLength="1" d="M58 40C46 38 30 30 20 8"/><path class="desenho" pathLength="1" d="M12 17l7-11 10 8"/></svg></p>
+        </div>
+      </section>
+
+      <div class="par">
+        <section class="seccao" id="primeira-consulta" aria-labelledby="t-primeira-consulta">
+          <h2 id="t-primeira-consulta">A primeira sessão</h2>
+          <p>Na primeira sessão conversamos sobre o que motivou o pedido e começa a avaliação. Se tiver <span class="marcado">relatórios da escola ou de outros profissionais</span>, traga-os.</p>
+        </section>
+
+        <section class="seccao com-desenho" id="online" aria-labelledby="t-online">
+          <svg class="com-desenho__desenho desenho" aria-hidden="true"><use href="#d-ecra"/></svg>
+          <div>
+            <h2 id="t-online">Sessões online</h2>
+            <p>As sessões online são por videochamada e servem sobretudo adolescentes e adultos. Com as crianças mais pequenas, a família participa e ajuda nas atividades.</p>
+            <p>Antes da primeira sessão, envio por email o que é preciso ter à mão.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="par">
+        <section class="seccao" id="sobre" aria-labelledby="t-sobre">
+          <h2 id="t-sobre">Sobre mim</h2>
+          <p>Sou terapeuta da fala e trabalho com crianças, adolescentes e adultos, sobretudo na linguagem, na fala, na gaguez e na leitura e escrita.</p>
+          <p>Trabalho em articulação com as famílias, as escolas e outros profissionais de saúde.</p>
+          <div class="pautada">
+            <span class="fita" aria-hidden="true"></span>
+            <h3>Formação</h3>
+            <ul>
+              <li>Licenciatura em Terapia da Fala</li>
+              <li>Formação em perturbações da fluência</li>
+              <li>Cédula profissional emitida pela ACSS</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="seccao" id="quando-nao" aria-labelledby="t-quando-nao">
+          <h2 id="t-quando-nao">Quando não sou a pessoa certa</h2>
+          <ul>
+            <li class="desvio"><svg class="desenho" aria-hidden="true"><use href="#d-seta-curta"/></svg><span>Bebés com dificuldades na alimentação: indico colegas que trabalham com esta idade</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="seccao" id="textos" aria-labelledby="t-textos">
+        <h2 id="t-textos">Textos</h2>
+        <article class="arrancada">
+          <a href="#textos">
+            <p class="arrancada__data">22 de outubro de 2026</p>
+            <h3>Quando procurar um terapeuta da fala</h3>
+            <p>Cada criança tem o seu ritmo, e é normal haver diferenças entre crianças da mesma idade. Há, ainda assim, alguns sinais a que vale a pena dar atenção.</p>
+            <span class="arrancada__ler">Ler o texto<svg class="desenho" aria-hidden="true"><use href="#d-seta-curta"/></svg></span>
+          </a>
+        </article>
+      </section>
+
+      <section class="seccao" id="perguntas" aria-labelledby="t-perguntas">
+        <p class="na-margem mao" aria-hidden="true">dúvidas?</p>
+        <h2 id="t-perguntas">Perguntas frequentes</h2>
+        <div class="notas">
+          <details class="nota"><summary>A família pode ajudar em casa?</summary><p>Sim. No fim de cada sessão, explico o que se trabalhou e deixo atividades simples para fazer em casa durante a semana.</p></details>
+          <details class="nota"><summary>Com quem trabalha um terapeuta da fala?</summary><p>Com bebés, crianças, adultos e idosos com dificuldades na comunicação, na linguagem, na fala, na voz ou ao engolir.</p></details>
+          <details class="nota"><summary>Preciso de encaminhamento?</summary><p>Não é obrigatório: pode marcar diretamente. Se tiver relatórios do médico, de outros terapeutas ou da escola, traga-os.</p></details>
+          <details class="nota"><summary>A família pode assistir?</summary><p>Sim. Nas sessões com crianças, a família faz parte do trabalho, e combinamos como pode ajudar em casa.</p></details>
+          <details class="nota"><summary>Quantas sessões vou precisar?</summary><p>Depende de cada caso. Revemos o plano ao longo do acompanhamento, e pode parar quando quiser.</p></details>
+          <details class="nota"><summary>Há fatura? Posso pedir reembolso ao seguro?</summary><p>Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir terapia da fala, pode usá-la para pedir o reembolso.</p></details>
+          <details class="nota"><summary>E se precisar de desmarcar?</summary><p>Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.</p></details>
+        </div>
+      </section>
+    </div>
+
+    <section class="quadro" id="contactos" aria-labelledby="t-contactos">
+      <div class="quadro__conteudo">
+        <div class="anuncio">
+          <span class="alfinete" aria-hidden="true"></span>
+          <h2 id="t-contactos">Marque a primeira sessão</h2>
+          <p class="anuncio__texto">Por mensagem, por telefone ou por email.</p>
+          <div class="acoes">
+            <a class="etiqueta" href="https://wa.me/351900000003?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o."><svg class="etiqueta__fio" viewBox="0 0 52 52" aria-hidden="true"><path class="desenho" d="M52 40c-8-2-14-6-18-12-5-7-9-14-18-17-5-2-10-2-14 0"/></svg><span class="etiqueta__furo" aria-hidden="true"></span>Marcar sessão</a>
+            <a class="ligar" href="https://wa.me/351900000003"><svg class="desenho" aria-hidden="true"><use href="#d-mensagem"/></svg>Enviar mensagem</a>
+          </div>
+          <dl class="anuncio__dados">
+            <div><dt>Telefone</dt><dd><a href="tel:+351900000003">+351 900 000 003</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:teresa@example.com">teresa@example.com</a></dd></div>
+            <div><dt>Morada</dt><dd>Rua do Exemplo, 40, <span class="inteiro">3000-000</span> Coimbra</dd></div>
+          </dl>
+          <p class="anuncio__nota">Respondo às mensagens no próprio dia útil.</p>
+          <div class="tiras">
+            <a class="tira" href="tel:+351900000003" aria-label="Ligar para o +351 900 000 003"><span><i>Teresa</i> · 900 000 003</span></a>
+            <a class="tira" href="tel:+351900000003" aria-hidden="true" tabindex="-1"><span><i>Teresa</i> · 900 000 003</span></a>
+            <span class="tira tira--arrancada" aria-hidden="true"></span>
+            <a class="tira" href="tel:+351900000003" aria-hidden="true" tabindex="-1"><span><i>Teresa</i> · 900 000 003</span></a>
+            <a class="tira" href="tel:+351900000003" aria-hidden="true" tabindex="-1"><span><i>Teresa</i> · 900 000 003</span></a>
+            <a class="tira" href="tel:+351900000003" aria-hidden="true" tabindex="-1"><span><i>Teresa</i> · 900 000 003</span></a>
+            <span class="tira tira--arrancada" aria-hidden="true"></span>
+            <a class="tira" href="tel:+351900000003" aria-hidden="true" tabindex="-1"><span><i>Teresa</i> · 900 000 003</span></a>
+          </div>
+        </div>
+
+        <div class="quadro__lado">
+          <div class="cartao">
+            <span class="alfinete" aria-hidden="true"></span>
+            <h3>Horário</h3>
+            <p>Segunda a sexta, das 9h às 19h</p>
+            <h3>Onde</h3>
+            <p>No consultório, em Coimbra (Celas), e online por videochamada.</p>
+          </div>
+          <div class="post-it post-it--quadro">
+            <p class="post-it__vagas mao"><span class="ponto" aria-hidden="true"></span>Aceito novos pacientes</p>
+            <a class="post-it__mais mao" href="#horarios">ver as horas livres<svg class="desenho" aria-hidden="true"><use href="#d-seta-curta"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__titular">Teresa Exemplo · Terapeuta da fala</p>
+    <dl>
+      <div><dt>Cédula profissional</dt><dd>N.º C-000000000, emitida pela ACSS (Portugal)</dd></div>
+      <div><dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd></div>
+      <div><dt>Licença de funcionamento</dt><dd>N.º L-000/2025</dd></div>
+      <div><dt>NIF</dt><dd>000000000</dd></div>
+      <div><dt>Morada</dt><dd>Rua do Exemplo, 40, <span class="inteiro">3000-000</span> Coimbra</dd></div>
+      <div><dt>Regras da profissão</dt><dd><a href="https://www.dges.gov.pt/pt/content/decreto-lei-no-32099-de-11-de-agosto-tecnologias-da-saude" rel="noopener">Decreto-Lei n.º 320/99, de 11 de agosto (as profissões de diagnóstico e terapêutica)</a></dd></div>
+    </dl>
+    <nav class="rodape__links" aria-label="Informação legal"><a href="#inicio">Aviso de privacidade</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações Eletrónico</a></nav>
+    <p class="rodape__feito">© 2026 Teresa Exemplo · Site feito por Consultório Aberto</p>
+  </footer>
+</div>
+
+<div class="barra-movel"><a class="etiqueta" href="https://wa.me/351900000003?text=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20sess%C3%A3o."><span class="etiqueta__furo" aria-hidden="true"></span>Marcar sessão</a></div>
+</body>
+</html>
