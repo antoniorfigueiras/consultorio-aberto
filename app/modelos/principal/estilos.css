@@ -1003,6 +1003,25 @@ main.seccao {
   gap: 20px;
 }
 
+/* No telemóvel, os cartões deslizam para o lado, com o seguinte a espreitar (com o carrossel.js, as setas e os pontos
+   por baixo): eram 4.500 px seguidos */
+@media (max-width: 699.98px) {
+  .grelha[data-carrossel] {
+    grid-auto-columns: 86%;
+    grid-auto-flow: column;
+    gap: 14px;
+    margin: 0 -24px;
+    padding: 8px 24px 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+  }
+
+  .grelha[data-carrossel] > * {
+    scroll-snap-align: start;
+  }
+}
+
 @media (min-width: 700px) {
   .grelha {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1567,28 +1586,28 @@ main.seccao {
   font-size: 15px;
 }
 
-/* Com o desenhos.js, quando a fila desliza: sem a barra do browser, com a mão para arrastar e, por baixo, as setas e os
+/* Com o carrossel.js, quando a fila desliza: sem a barra do browser, com a mão para arrastar e, por baixo, as setas e os
    pontos (o do desenho à vista, comprido) */
-.desenhos--a-deslizar {
+.carrossel--a-deslizar {
   cursor: grab;
   scrollbar-width: none;
 }
 
-.desenhos--a-deslizar::-webkit-scrollbar {
+.carrossel--a-deslizar::-webkit-scrollbar {
   display: none;
 }
 
-.desenhos--a-arrastar {
+.carrossel--a-arrastar {
   cursor: grabbing;
   scroll-snap-type: none;
   user-select: none;
 }
 
-.desenhos--a-arrastar .desenho {
+.carrossel--a-arrastar a {
   pointer-events: none;
 }
 
-.desenhos__controlo {
+.carrossel__controlo {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1596,11 +1615,11 @@ main.seccao {
   margin-top: 4px;
 }
 
-.desenhos__controlo[hidden] {
+.carrossel__controlo[hidden] {
   display: none;
 }
 
-.desenhos__seta {
+.carrossel__seta {
   display: grid;
   place-items: center;
   width: 44px;
@@ -1613,21 +1632,21 @@ main.seccao {
   cursor: pointer;
 }
 
-.desenhos__seta svg {
+.carrossel__seta svg {
   width: 20px;
   height: 20px;
 }
 
-.desenhos__seta:disabled {
+.carrossel__seta:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
-.desenhos__pontos {
+.carrossel__pontos {
   display: flex;
 }
 
-.desenhos__ponto {
+.carrossel__ponto {
   display: grid;
   place-items: center;
   width: 30px;
@@ -1638,7 +1657,7 @@ main.seccao {
   cursor: pointer;
 }
 
-.desenhos__ponto::before {
+.carrossel__ponto::before {
   content: '';
   width: 8px;
   height: 8px;
@@ -1647,13 +1666,22 @@ main.seccao {
   transition: width 0.2s ease, background-color 0.2s ease;
 }
 
-.desenhos__ponto[aria-current='true']::before {
+.carrossel__ponto[aria-current='true']::before {
   width: 22px;
   background: var(--tinta);
 }
 
+/* Com muitos itens (os 9 cartões de «O que inclui»), os pontos encostam-se, para as setas caberem a 360 px */
+.carrossel__controlo:has(.carrossel__ponto:nth-child(7)) {
+  gap: 8px;
+}
+
+.carrossel__pontos:has(.carrossel__ponto:nth-child(7)) .carrossel__ponto {
+  width: 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .desenhos__ponto::before {
+  .carrossel__ponto::before {
     transition: none;
   }
 }
@@ -2011,6 +2039,24 @@ main.seccao {
     margin-top: 8px;
     padding-top: 12px;
     padding-bottom: 14px;
+  }
+
+  /* Com o comparar.js: só as três primeiras linhas, até se carregar no botão */
+  .comparar--curta tbody tr:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* O botão das outras linhas (comparar.js): só no telemóvel */
+.comparar__mais {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .comparar__mais {
+    display: flex;
+    width: 100%;
+    margin-top: 4px;
   }
 }
 
@@ -2748,6 +2794,25 @@ main.seccao {
   display: none;
 }
 
+/* No telemóvel, a ligação não cabe ao lado do Copiar: o Copiar fica por baixo, a toda a largura, e os botões de partilhar
+   numa linha, do mesmo tamanho (dois, onde não há a partilha do telemóvel) */
+@media (max-width: 560px) {
+  .fila__partilha .botao {
+    flex: 1 1 100%;
+  }
+
+  .fila__botoes {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin-top: 10px;
+  }
+
+  .fila__botoes .botao {
+    padding: 0 10px;
+  }
+}
+
 .fila__nota {
   font-size: 15px;
   color: var(--grafite);
@@ -2763,7 +2828,9 @@ main.seccao {
   background: var(--branco);
 }
 
-.pergunta h2 {
+/* (.seccao .legal h2 dá 40 px por cima a cada subtítulo da página; no cartão, o título encosta ao topo) */
+.pergunta h2,
+.seccao .legal .pergunta h2 {
   margin-top: 0;
 }
 
@@ -3285,11 +3352,13 @@ main.seccao {
 }
 
 /* "Outras três": a ronda seguinte de propostas, para o mesmo nome */
+/* «Outras três»: à largura dos cartões das propostas, com o texto ao meio (sozinho no canto, parecia esquecido) */
 .experimenta__surpresa {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  justify-self: start;
+  justify-self: stretch;
   min-height: 44px;
   padding: 0 18px;
   border: 1.5px solid var(--borda);

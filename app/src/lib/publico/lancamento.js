@@ -424,8 +424,8 @@ function precosDaPaginaPrincipal(antesDeAbrir) {
     return {
       precoEtiqueta: 'Preço de lançamento, para quem está na lista',
       precoValor: config.precoLancamento,
-      precoAnualTexto: `E depois ${config.anuidadeLancamento} € por ano, enquanto renovares, se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. Depois, o preço normal é ${config.preco} € e ${config.anuidade} € por ano.`,
-      precoComparar: `${config.precoLancamento} €, com o primeiro ano (preço de lançamento)`,
+      precoAnualTexto: `E depois ${config.anuidadeLancamento}\u00a0€ por ano, enquanto renovares, se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. Depois, o preço normal é ${config.preco}\u00a0€ e ${config.anuidade}\u00a0€ por ano.`,
+      precoComparar: `${config.precoLancamento}\u00a0€, com o primeiro ano (preço de lançamento)`,
       clinicaLigacao: '#lista',
       clinicaBotao: 'Avisa-me no lançamento',
     };
@@ -433,8 +433,8 @@ function precosDaPaginaPrincipal(antesDeAbrir) {
   return {
     precoEtiqueta: 'Um profissional',
     precoValor: config.preco,
-    precoAnualTexto: `E depois ${config.anuidade} € por ano, o que dá ${porMes(config.anuidade)} € por mês.`,
-    precoComparar: `${config.preco} €, com o primeiro ano`,
+    precoAnualTexto: `E depois ${config.anuidade}\u00a0€ por ano, o que dá ${porMes(config.anuidade)}\u00a0€ por mês.`,
+    precoComparar: `${config.preco}\u00a0€, com o primeiro ano`,
     clinicaLigacao: '/comecar?para=clinica',
     clinicaBotao: 'Pedir o site da clínica',
   };

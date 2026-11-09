@@ -12,7 +12,7 @@ executar(async () => {
     let html = await texto('/clinicas?de=instagram-stories');
     verificar(
       'a página das clínicas: o título, a clínica de exemplo, o preço da clínica e as perguntas',
-      html.includes('Um site para a clínica') && html.includes('href="/exemplos/nutricao"') && html.includes('499 €') && html.includes('Temos profissionais de várias profissões'),
+      html.includes('Um site para a clínica') && html.includes('href="/exemplos/nutricao"') && html.includes('499&nbsp;€') && html.includes('Temos profissionais de várias profissões'),
     );
     verificar('as secções entram no menu do cabeçalho', ['O que muda numa clínica', 'Como funciona', 'Preço', 'Perguntas'].every((seccao) => html.includes(`data-seccao="${seccao}"`)));
     verificar(

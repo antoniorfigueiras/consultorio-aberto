@@ -21,14 +21,21 @@ executar(async () => {
     verificar('com a psicologia e "outra", para medir a procura', ['Psicologia', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
     verificar(
       'antes de abrir, o preço é o de lançamento, com o normal ao lado',
-      html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149 €</strong>') && html.includes('o preço normal é 199 € e 119 € por ano'),
+      html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149&nbsp;€</strong>') && html.includes('o preço normal é 199\u00a0€ e 119\u00a0€ por ano'),
     );
-    verificar('e as clínicas também se inscrevem na lista', html.includes('id="clinicas"') && html.includes('<strong>499 €</strong>'));
+    verificar('e as clínicas também se inscrevem na lista', html.includes('id="clinicas"') && html.includes('<strong>499&nbsp;€</strong>'));
     verificar('com as quatro profissões, desde 3/11/2026', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => html.includes(`>${nome}</option>`)));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
     verificar('e o assistente fica para experimentar', html.includes('href="/comecar">Experimenta: vê o teu site a nascer</a>') && !html.includes('Experimentar grátis'));
     verificar('e as ligações para o diretório saem', !html.includes('href="/psicologos"') && !html.includes('Encontrar um psicólogo'));
+    // A imagem de quando se partilha o link (WhatsApp, Instagram), de marketing/fonte/pecas.cjs, e não o ícone quadrado
+    const partilha = await obter('/partilha.png');
+    verificar(
+      'um link partilhado mostra a imagem larga da página (1200 × 630)',
+      html.includes('/partilha.png">') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
+    );
+    verificar('com a comparação encurtada no telemóvel e «O que inclui» a deslizar', html.includes('comparar--curta') && html.includes('<div class="grelha" data-carrossel>'));
 
     // ---------- Antes de abrir: dá para experimentar o /comecar, mas não para fazer pedidos ----------
     let r = await obter('/comecar?de=instagram');
@@ -192,7 +199,7 @@ executar(async () => {
       html.includes('href="/comecar">Experimentar grátis</a>') && !html.includes('Encontrar um psicólogo'),
     );
     verificar('o /comecar abre', (await obter('/comecar')).status === 200);
-    verificar('o preço passa ao normal, e as clínicas pedem pelo /comecar', html.includes('<strong>199 €</strong>') && html.includes('<strong>499 €</strong>') && html.includes('href="/comecar?para=clinica"'));
+    verificar('o preço passa ao normal, e as clínicas pedem pelo /comecar', html.includes('<strong>199&nbsp;€</strong>') && html.includes('<strong>499&nbsp;€</strong>') && html.includes('href="/comecar?para=clinica"'));
 
     // Quem confirmou a inscrição fica com o preço de lançamento, mesmo com o email escrito de outra maneira
     await fazerPedido({ nome: 'Bruno Da Lista', email: 'Bruno+site@Exemplo.test' });

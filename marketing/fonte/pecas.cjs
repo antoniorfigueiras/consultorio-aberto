@@ -1480,6 +1480,20 @@ const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
   </div>
 </div>`;
 
+// A imagem que aparece quando se partilha um link da página principal (WhatsApp, Instagram, Facebook, LinkedIn), em
+// app/public: 1200 × 630. Sem «Abrimos em breve», para servir antes e depois do lançamento; o essencial fica no meio,
+// porque alguns sítios cortam os lados e mostram-na quadrada.
+const imagemDePartilha = (frase) => `<div class="peca peca--pinho partilha">
+  ${anelGrande({ x: 900, y: -120, largura: 420 })}
+  <div class="partilha__meio">
+    ${logotipo({ escuro: true, largura: 380 })}
+    <p class="titulo partilha__frase">${realcar(frase, { traco: false })}</p>
+    <p class="partilha__nota">Psicologia · Nutrição · Fisioterapia · Terapia da fala</p>
+  </div>
+</div>`;
+const PARTILHA = imagemDePartilha('Sites para profissionais de saúde, prontos em *3 dias úteis*.');
+const PARTILHA_CLINICAS = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.');
+
 // A capa do vídeo (publicação 3)
 const CAPA_DO_VIDEO = `<div class="peca peca--pinho story capa-video">
   ${anelGrande({ x: 560, y: -170, largura: 620 })}
@@ -1803,6 +1817,10 @@ ul { list-style: none; }
 /* Em duas linhas, dentro da faixa do meio: no telemóvel, o Facebook corta os lados da capa */
 .facebook__frase { font-size: 88px; max-width: 1080px; line-height: 1.1; }
 .facebook__nota { font-size: 30px; font-weight: 600; color: rgba(250, 247, 242, 0.75); }
+.partilha { padding: 0 80px; align-items: center; justify-content: center; text-align: center; }
+.partilha__meio { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.partilha__frase { font-size: 68px; max-width: 900px; line-height: 1.1; }
+.partilha__nota { font-size: 24px; font-weight: 600; color: rgba(250, 247, 242, 0.75); }
 .citacao { position: relative; z-index: 2; margin-top: 56px; padding: 44px 50px; border-radius: 32px; font-size: 42px; line-height: 1.42; }
 .citacao--antes { background: #ECEAE6; color: #4A4E59; }
 .citacao--depois { background: #DCE6D5; color: #14352D; font-weight: 500; }
@@ -1915,6 +1933,9 @@ function todasAsPecas() {
   }
   pecas.push({ id: 'capa-do-video', ...STORY, destino: 'posts/3-um-site-em-3-minutos/capa.png', html: CAPA_DO_VIDEO });
   pecas.push({ id: 'capa-facebook', largura: 1640, altura: 856, destino: 'imagens/capa-facebook.png', html: CAPA_FACEBOOK });
+  // As imagens de partilha da página principal vão direitas para a app (app/public)
+  pecas.push({ id: 'partilha-principal', largura: 1200, altura: 630, destino: '../app/public/partilha.png', html: PARTILHA });
+  pecas.push({ id: 'partilha-clinicas', largura: 1200, altura: 630, destino: '../app/public/partilha-clinicas.png', html: PARTILHA_CLINICAS });
   for (const { ficheiro, html } of STORIES) pecas.push({ id: ficheiro, ...STORY, destino: `stories/${ficheiro}.png`, html });
   for (const [id, camada] of Object.entries(camadasDosVideos())) pecas.push({ id, transparente: false, destino: null, ...camada });
   return pecas;

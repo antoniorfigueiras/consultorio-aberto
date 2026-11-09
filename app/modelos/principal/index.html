@@ -9,7 +9,12 @@
 <meta property="og:title" content="Consultório Aberto · O teu consultório, aberto na internet">
 <meta property="og:description" content="Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis. Experimenta grátis: vês o teu site a nascer enquanto respondes.">
 <meta property="og:url" content="{{url}}">
-<meta property="og:image" content="{{url}}/icone-app-1024.png">
+<meta property="og:image" content="{{url}}/partilha.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="pt_PT">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -205,11 +210,11 @@
       <p class="sobretitulo">Os desenhos</p>
       <h2 class="desenhos__titulo" id="t-desenhos">Quatro desenhos, <em>a tua cor</em>.</h2>
       <p class="desenhos__intro">Cada site parte de um de quatro desenhos e ganha as cores, o monograma e o padrão de quem o tem. No questionário, escolhes entre três propostas feitas para ti, e na tua app mudas quando quiseres.</p>
-      <ul class="desenhos" data-desenhos>
+      <ul class="desenhos" data-carrossel>
         <li>
           <a class="desenho" href="/exemplos/ines">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/ines.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__nome">Editorial</span>
+            <span class="desenho__nome" data-carrossel-nome>Editorial</span>
             <span class="desenho__palavras">Revista · Serena · Elegante</span>
             <span class="desenho__quem">A Inês, psicóloga em Braga</span>
           </a>
@@ -217,7 +222,7 @@
         <li>
           <a class="desenho" href="/exemplos/rita">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/rita.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__nome">Atelier</span>
+            <span class="desenho__nome" data-carrossel-nome>Atelier</span>
             <span class="desenho__palavras">Acolhedora · Calorosa · Próxima</span>
             <span class="desenho__quem">A Rita, fisioterapeuta em Lisboa</span>
           </a>
@@ -225,7 +230,7 @@
         <li>
           <a class="desenho" href="/exemplos/nutricao">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/nutricao.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__nome">Mosaico</span>
+            <span class="desenho__nome" data-carrossel-nome>Mosaico</span>
             <span class="desenho__palavras">Viva · Geométrica · Alegre</span>
             <span class="desenho__quem">Uma clínica de nutrição no Porto</span>
           </a>
@@ -233,17 +238,17 @@
         <li>
           <a class="desenho" href="/exemplos/teresa">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/teresa.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__nome">Essencial</span>
+            <span class="desenho__nome" data-carrossel-nome>Essencial</span>
             <span class="desenho__palavras">Clara · Simples · Profissional</span>
             <span class="desenho__quem">A Teresa, terapeuta da fala em Coimbra</span>
           </a>
         </li>
       </ul>
-      <!-- As setas e os pontos (um por desenho): o desenhos.js cria os pontos e mostra isto só quando a fila não cabe -->
-      <div class="desenhos__controlo" data-desenhos-controlo hidden>
-        <button type="button" class="desenhos__seta" data-desenhos-anterior aria-label="Desenho anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="desenhos__pontos"></div>
-        <button type="button" class="desenhos__seta" data-desenhos-seguinte aria-label="Desenho seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <!-- As setas e os pontos (um por desenho): o carrossel.js cria os pontos e mostra isto só quando a fila não cabe -->
+      <div class="carrossel__controlo" data-carrossel-controlo hidden>
+        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Desenho anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carrossel__pontos"></div>
+        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Desenho seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <p class="desenhos__nota">Abre um para ver o site de exemplo inteiro.</p>
     </div>
@@ -255,7 +260,7 @@
       <p class="sobretitulo">O que inclui</p>
       <h2 id="t-inclui">Tudo o que um consultório precisa para <em>ser encontrado</em>.</h2>
 
-      <div class="grelha">
+      <div class="grelha" data-carrossel>
         <article class="cartao cartao--largo cartao--vagas">
           <div class="cartao__texto">
             <h3>As tuas vagas, sempre certas</h3>
@@ -318,7 +323,7 @@
             <p>Os serviços e os preços, o horário, os textos, as perguntas e as fotografias, na tua app. E crias, num toque, uma imagem com as tuas vagas, no desenho do teu site, para o Instagram.</p>
           </div>
           <div class="ui-editar" aria-hidden="true">
-            <p class="ui-editar__campo"><span>Primeira consulta · 60 minutos</span><b>60 €</b></p>
+            <p class="ui-editar__campo"><span>Primeira consulta · 60 minutos</span><b>60&nbsp;€</b></p>
             <p class="ui-editar__campo"><span>Horário</span><b>Segunda a sexta, das 9h às 20h</b></p>
             <p class="ui-editar__botao">Guardar</p>
           </div>
@@ -345,6 +350,12 @@
             <i></i><i></i>
           </div>
         </article>
+      </div>
+      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js); no computador cabem todos e isto fica escondido -->
+      <div class="carrossel__controlo" data-carrossel-controlo hidden>
+        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carrossel__pontos"></div>
+        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
 
       <p class="mais-ainda">E ainda: como se chega ao consultório e as tuas perguntas frequentes, um aviso no site para as férias, que aparece e desaparece sozinho, o botão para o paciente guardar o teu contacto, consultas noutras línguas, a ligação para a tua agenda online (se já usas uma), perfil no Google Maps (se tiveres consultório), domínio em teu nome e uma <a href="/quanto-cobrar">calculadora do preço da consulta</a>.</p>
@@ -429,7 +440,7 @@
             <!-- data-coluna: no telemóvel, cada linha passa a cartão e mostra o nome da coluna antes da resposta -->
             <tr><th scope="row">Pronto em</th><td data-coluna="Fazer sozinho">Semanas, nas horas vagas</td><td data-coluna="Agência">Uma a três semanas</td><td data-coluna="Consultório Aberto" class="comparar__nos">Até 3 dias úteis</td></tr>
             <tr><th scope="row">Quanto custa no primeiro ano</th><td data-coluna="Fazer sozinho">A mensalidade do construtor de sites e o teu tempo</td><td data-coluna="Agência">Centenas de euros, e a manutenção à parte</td><td data-coluna="Consultório Aberto" class="comparar__nos">{{precoComparar}}</td></tr>
-            <tr><th scope="row">Pagas antes de ver o site</th><td data-coluna="Fazer sozinho">Sim, a mensalidade</td><td data-coluna="Agência">Em regra, uma parte</td><td data-coluna="Consultório Aberto" class="comparar__nos">Não: só depois de aprovares</td></tr>
+            <tr><th scope="row">Pagas antes de ver o site</th><td data-coluna="Fazer sozinho">Sim, a mensalidade</td><td data-coluna="Agência">Em regra, uma parte</td><td data-coluna="Consultório Aberto" class="comparar__nos">Não: vês o site pronto antes de pagar</td></tr>
             <tr><th scope="row">Mudas o que quiseres, quando quiseres</th><td data-coluna="Fazer sozinho">Sim, se souberes</td><td data-coluna="Agência">Pedes, esperas e, muitas vezes, pagas</td><td data-coluna="Consultório Aberto" class="comparar__nos">Sim, no telemóvel, incluído</td></tr>
             <tr><th scope="row">Cédula, registo na ERS, NIF e Livro de Reclamações</th><td data-coluna="Fazer sozinho">Fazes tu</td><td data-coluna="Agência">Depende</td><td data-coluna="Consultório Aberto" class="comparar__nos">Já vem feito</td></tr>
             <tr><th scope="row">Cookies e o aviso de cookies</th><td data-coluna="Fazer sozinho">Quase sempre</td><td data-coluna="Agência">Quase sempre</td><td data-coluna="Consultório Aberto" class="comparar__nos">Nenhum</td></tr>
@@ -450,13 +461,13 @@
       <div class="preco__texto">
         <p class="sobretitulo">Preço</p>
         <h2 id="t-preco">Um preço simples. <em>Vês o site antes de pagar.</em></h2>
-        <p>Vês o site a nascer enquanto respondes. Em até 3 dias úteis, enviamos-te a versão final, e a entrada só se paga depois de a aprovares. Depois, pagas uma vez por ano para o manter no ar.</p>
+        <p>Vês o site a nascer enquanto respondes. Em até 3 dias úteis, enviamos-te a versão final, e pagas a entrada quando a aprovares. A seguir, pagas uma vez por ano para o manter no ar.</p>
         <p>Se quiseres um domínio como oteunome.pt, tratamos dele por ti, e fica em teu nome desde o primeiro dia. Se um dia saíres, levas o que é teu: o domínio, os textos e as fotografias.</p>
       </div>
       <div class="preco__cartoes">
         <div class="preco__cartao">
           <p class="preco__etiqueta">{{precoEtiqueta}}</p>
-          <p class="preco__valor"><strong>{{precoValor}} €</strong><span>de entrada</span></p>
+          <p class="preco__valor"><strong>{{precoValor}}&nbsp;€</strong><span>de entrada</span></p>
           <p class="preco__anual">{{precoAnualTexto}}</p>
           <ul class="certos">
             <li>Site pronto em até 3 dias úteis, com alojamento</li>
@@ -467,12 +478,12 @@
             <li>Perfil no Google Maps, se tiveres consultório</li>
           </ul>
           <a class="botao botao--primario botao--largo" href="{{principalLigacao}}">{{principalBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <p class="preco__nota">Um domínio teu (oteunome.pt) é opcional: {{precoDominio}} € por ano, e tratamos de tudo. Vê os <a href="/termos">termos do serviço</a>.</p>
+          <p class="preco__nota">Um domínio teu (oteunome.pt) é opcional: {{precoDominio}}&nbsp;€ por ano, e tratamos de tudo. Vê os <a href="/termos">termos do serviço</a>.</p>
         </div>
         <div class="preco__cartao" id="clinicas">
           <p class="preco__etiqueta preco__etiqueta--clinica">Clínicas e equipas</p>
-          <p class="preco__valor"><strong>{{precoClinica}} €</strong><span>de entrada</span></p>
-          <p class="preco__anual">E depois {{anuidadeClinica}} € por ano, com até {{profissionaisIncluidos}} profissionais. Cada um a mais soma {{anuidadeProfissionalExtra}} € por ano.</p>
+          <p class="preco__valor"><strong>{{precoClinica}}&nbsp;€</strong><span>de entrada</span></p>
+          <p class="preco__anual">E depois {{anuidadeClinica}}&nbsp;€ por ano, com até {{profissionaisIncluidos}} profissionais. Cada um a mais soma {{anuidadeProfissionalExtra}}&nbsp;€ por ano.</p>
           <ul class="certos">
             <li>O site da clínica, com as caras da equipa no topo e a cédula de cada um</li>
             <li>O logótipo, as fotografias do espaço e as cores da clínica</li>

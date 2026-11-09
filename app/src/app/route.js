@@ -24,8 +24,8 @@ export function GET(pedido) {
       fundadoresHtml: fundadoresHtml(),
       conviteHtml: conviteHtml(convidou) || colegaHtml(daLista),
       scriptOrigem: `<script>\n${scriptOrigem({ pagina: 'inicio', de, convite, colega })}</script>`,
-      // As setas, os pontos e o arrastar da secção "Os desenhos"
-      scriptDesenhos: `<script>\n${ler('principal/desenhos.js')}</script>`,
+      // As filas que deslizam ("Os desenhos" e, no telemóvel, "O que inclui") e a comparação encolhida no telemóvel
+      scriptDesenhos: `<script>\n${ler('principal/carrossel.js')}\n${ler('principal/comparar.js')}</script>`,
     }),
   );
 }

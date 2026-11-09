@@ -29,8 +29,10 @@ export function generateMetadata() {
       siteName: 'Consultório Aberto',
       locale: 'pt_PT',
       type: 'website',
-      images: [{ url: `${enderecoDaApp()}/icone-app-1024.png`, width: 1024, height: 1024 }],
+      // A imagem de partilha da página principal (marketing/fonte/pecas.cjs, partilha-principal)
+      images: [{ url: `${enderecoDaApp()}/partilha.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis' }],
     },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
