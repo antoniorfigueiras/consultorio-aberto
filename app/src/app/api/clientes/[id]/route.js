@@ -1,12 +1,12 @@
 import { comIdentidadeNova } from '@/lib/sites/aspetoDoSite';
-import { GRUPOS_EDITOR, normalizar } from '@/lib/pedido/campos';
+import { GRUPOS_EDITOR, normalizar, textosOcultosDepois } from '@/lib/pedido/campos';
 import { apagarCliente, atualizarCliente, listarClientes, obterCliente, slugDisponivel } from '@/lib/base/bd';
 import { ENDERECOS_RESERVADOS } from '@/lib/sites/enderecos';
 import { normalizarEquipa } from '@/lib/pedido/equipa';
 import { apagarFotografias } from '@/lib/imagens/fotografias';
 import { profissoes } from '@/lib/sites/modelo';
 import { retirarSite } from '@/lib/sites/publicar';
-import { normalizarPerguntas } from '@/lib/pedido/perguntas';
+import { normalizarChavesDasPerguntas, normalizarPerguntas } from '@/lib/pedido/perguntas';
 import { espelhoDaPrincipal, normalizarServicos } from '@/lib/pedido/servicos';
 import { normalizarTextosDasAreas } from '@/lib/textos/textosDoSite';
 import { eAdmin, naoAutorizado } from '@/lib/acesso/sessao';
@@ -64,6 +64,17 @@ export async function PUT(pedido, { params }) {
     else perguntas = lidas.perguntas;
   }
 
+  // A ordem das perguntas e as da profissão tiradas (lib/pedido/perguntas.js), e os textos de sempre tirados do site
+  // (lib/pedido/campos.js, TEXTOS_OCULTAVEIS): só o que vem no pedido muda
+  const extras = {};
+  for (const nome of ['ordemDasPerguntas', 'perguntasOcultas']) {
+    if (corpo[nome] === undefined) continue;
+    const lidas = normalizarChavesDasPerguntas(corpo[nome]);
+    if (!lidas) erros.perguntas = 'Não foi possível ler a ordem das perguntas.';
+    else extras[nome] = lidas;
+  }
+  if (corpo.textosOcultos !== undefined) extras.textosOcultos = textosOcultosDepois(cliente.dados.textosOcultos, corpo.textosOcultos);
+
   // O texto de cada área (componentes/editar/EditarTextosDasAreas.js, lib/textos/textosDoSite.js): só os das áreas guardadas agora
   let textosDasAreas = null;
   if (corpo.textosDasAreas !== undefined) {
@@ -104,6 +115,7 @@ export async function PUT(pedido, { params }) {
       ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}),
       ...(perguntas ? { perguntas } : {}),
       ...(textosDasAreas ? { textosDasAreas } : {}),
+      ...extras,
       vagasAtualizadoEm: vagasMudaram ? new Date().toISOString() : (cliente.dados.vagasAtualizadoEm ?? ''),
     },
   });

@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import BotaoSair from '@/componentes/entrar/BotaoSair';
 import Cabecalho from '@/componentes/comuns/Cabecalho';
 import AbasDoPedido from '@/componentes/painel/AbasDoPedido';
+import { textosDeSempre } from '@/app/meu/site/dadosDoEditor';
 import AprovacaoCliente from '@/componentes/painel/AprovacaoCliente';
 import AspetoDoSite from '@/componentes/editar/AspetoDoSite';
 import CancelarCliente from '@/componentes/painel/CancelarCliente';
@@ -141,7 +142,7 @@ export default async function PaginaCliente({ params }) {
               />
             </div>
           )}
-          <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} textos={textosParaOEditor(cliente.dados)} />
+          <EditorCliente cliente={cliente} profissoes={opcoes} precos={precosDasClinicas} textos={textosParaOEditor(cliente.dados)} deSempre={textosDeSempre(cliente.dados)} />
           <section className="grupo painel-imprimir" aria-labelledby="t-imprimir" data-painel="mais">
             <h2 id="t-imprimir">Para imprimir</h2>
             <p className="campo__ajuda">O que o cliente vê na app, com os dados guardados. Os documentos são modelos: revê-os com um jurista antes de os venderes.</p>

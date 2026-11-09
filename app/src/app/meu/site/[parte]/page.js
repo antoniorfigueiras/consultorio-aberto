@@ -68,6 +68,8 @@ export default async function ParteDoSite({ params }) {
           precos={editor.precos}
           publicado={publicado}
           linkSite={publicado ? urlDoSite(cliente) : ''}
+          deSempre={editor.deSempre}
+          extras={editor.extras}
         />
       </main>
     </div>

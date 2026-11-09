@@ -36,8 +36,8 @@ executar(async () => {
         /5 anos/.test(dados.conservacao ?? '') && Boolean(dados.categoriaGoogle),
     );
     verificar(
-      `${profissao.nome}: as 6 perguntas frequentes, sem promessas`,
-      dados.perguntas?.length === 6 && dados.perguntas.every(({ pergunta, resposta }) => pergunta?.endsWith('?') && resposta?.length > 20 && !PROIBIDAS.test(resposta)),
+      `${profissao.nome}: as perguntas frequentes (5 ou 6, sem repetir a primeira consulta, que tem a secção dela) e o texto da primeira consulta, sem promessas`,
+      [5, 6].includes(dados.perguntas?.length) && !dados.perguntas.some(({ pergunta }) => /primeira (consulta|sessão)/i.test(pergunta)) && dados.primeiraConsulta?.length > 40 && !PROIBIDAS.test(dados.primeiraConsulta) && dados.perguntas.every(({ pergunta, resposta }) => pergunta?.endsWith('?') && resposta?.length > 20 && !PROIBIDAS.test(resposta)),
       dados.perguntas?.map(({ resposta }) => resposta.match(PROIBIDAS)?.[0]).filter(Boolean).join(', '),
     );
     const { certas, erradas } = CEDULAS[chave];

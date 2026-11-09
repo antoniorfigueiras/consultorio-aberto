@@ -3,14 +3,14 @@
 import { Fragment, useState } from 'react';
 import AcertarFoco from '../editar/AcertarFoco';
 import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from '../editar/AspetoDoSite';
-import Campo from '../editar/Campo';
+import Campo, { textosOcultosDoFormulario } from '../editar/Campo';
 import EditarEquipa from '../editar/EditarEquipa';
 import EditarPerguntas from '../editar/EditarPerguntas';
 import EditarServicos from '../editar/EditarServicos';
 import EditarTextosDasAreas from '../editar/EditarTextosDasAreas';
 import ImagensDoSite from '../editar/ImagensDoSite';
 import { mensagemDoLink } from '@/lib/acesso/boasVindas';
-import { GRUPOS_EDITOR, paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
+import { GRUPOS_EDITOR, TEXTOS_OCULTAVEIS, paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
 import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 import { servicosDe } from '@/lib/pedido/servicos';
 import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/pagamentos/etapas';
@@ -22,7 +22,8 @@ const dataCurta = (iso) =>
 
 // precos: { profissionaisIncluidos, anuidadeExtra } das clínicas (config.json), para a ajuda da equipa
 // textos: as versões da biblioteca para este site (lib/textos/textosDoSite.js): { frase: [...], areas: { área: { tom: texto } }, tom }
-export default function EditorCliente({ cliente: inicial, profissoes, precos, textos = { frase: [], areas: {}, tom: 'sereno' } }) {
+// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, notaContacto, desmarcacao, perguntas } (as da profissão)
+export default function EditorCliente({ cliente: inicial, profissoes, precos, textos = { frase: [], areas: {}, tom: 'sereno' }, deSempre = {} }) {
   const [cliente, setCliente] = useState(inicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState(null);
@@ -53,6 +54,13 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
     // E as perguntas próprias (componentes/editar/EditarPerguntas.js)
     const perguntas = new FormData(formulario).get('perguntas');
     if (perguntas !== null) corpo.perguntas = perguntas;
+    // A ordem de todas e as da profissão tiradas; e os textos de sempre tirados do site («Mostrar no site»)
+    for (const nome of ['ordemDasPerguntas', 'perguntasOcultas']) {
+      const valor = new FormData(formulario).get(nome);
+      if (valor !== null) corpo[nome] = valor;
+    }
+    const textosOcultos = textosOcultosDoFormulario(new FormData(formulario));
+    if (textosOcultos) corpo.textosOcultos = textosOcultos;
     // E o texto de cada área (componentes/editar/EditarTextosDasAreas.js)
     const textosDasAreas = new FormData(formulario).get('textosDasAreas');
     if (textosDasAreas !== null) corpo.textosDasAreas = textosDasAreas;
@@ -244,7 +252,15 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
           <div className="grupo__campos">
             {grupo.campos.map((nome) => (
               <Fragment key={`${nome}-${cliente.atualizadoEm}`}>
-                <Campo nome={nome} valorInicial={paraTexto(nome, cliente.dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} />
+                <Campo
+                  nome={nome}
+                  valorInicial={paraTexto(nome, cliente.dados[nome])}
+                  erro={erros[nome]}
+                  versoes={nome === 'frase' ? textos.frase : undefined}
+                  marcador={deSempre[nome] ?? ''}
+                  ocultavel={TEXTOS_OCULTAVEIS.includes(nome)}
+                  oculto={(cliente.dados.textosOcultos ?? []).includes(nome)}
+                />
                 {nome === 'areas' && (
                   <EditarTextosDasAreas inicial={cliente.dados.textosDasAreas ?? {}} areas={cliente.dados.areas ?? []} biblioteca={textos.areas} tom={textos.tom} erro={erros.textosDasAreas} />
                 )}
@@ -253,7 +269,17 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
             {grupo.servicos && (
               <EditarServicos key={`servicos-${cliente.atualizadoEm}`} inicial={servicosDe(cliente.dados)} erro={erros.servicos} clinica={cliente.dados.tipo === 'clinica'} />
             )}
-            {grupo.perguntas && <EditarPerguntas key={`perguntas-${cliente.atualizadoEm}`} inicial={cliente.dados.perguntas ?? []} erro={erros.perguntas} />}
+            {grupo.perguntas && (
+              <EditarPerguntas
+                key={`perguntas-${cliente.atualizadoEm}`}
+                inicial={cliente.dados.perguntas ?? []}
+                erro={erros.perguntas}
+                daProfissao={deSempre.perguntas ?? []}
+                desmarcacao={cliente.dados.desmarcacao || deSempre.desmarcacao}
+                ocultas={cliente.dados.perguntasOcultas ?? []}
+                ordem={cliente.dados.ordemDasPerguntas ?? []}
+              />
+            )}
           </div>
         </details>
       ))}

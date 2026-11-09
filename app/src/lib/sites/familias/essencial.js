@@ -159,12 +159,14 @@ function renderizar(ctx) {
   if (ctx.comoTrabalho.length) {
     partes.push(seccao('como-trabalho', html`<div class="contentor estreito">${titulo('como-trabalho', voz.comoTrabalho)}<div class="texto-corrido">${ctx.comoTrabalho.map((p) => html`<p>${p}</p>`)}</div></div>`));
   }
-  partes.push(
-    seccao(
-      'primeira-consulta',
-      html`<div class="contentor estreito">${titulo('primeira-consulta', voz.primeira)}<p class="caixa-nota">${ctx.primeiraConsulta}</p></div>`,
-    ),
-  );
+  // A primeira consulta: com o texto de sempre da profissão, a não ser que a pessoa a tenha tirado do site
+  if (ctx.primeiraConsulta)
+    partes.push(
+      seccao(
+        'primeira-consulta',
+        html`<div class="contentor estreito">${titulo('primeira-consulta', voz.primeira)}<p class="caixa-nota">${ctx.primeiraConsulta}</p></div>`,
+      ),
+    );
   if (ctx.passosOnline.length) {
     partes.push(
       seccao(
@@ -215,7 +217,7 @@ function renderizar(ctx) {
     html`<section class="contactos" id="contactos" aria-labelledby="t-contactos"><div class="contentor"><div class="cartao-contactos">
       <div>
         <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
-        <p class="cartao-contactos__nota">${ctx.botoes.notaContactos}</p>
+        ${ctx.botoes.notaContactos ? html`<p class="cartao-contactos__nota">${ctx.botoes.notaContactos}</p>` : ''}
         ${ctx.aviso ? html`<p class="cartao-contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
         <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--acento' : 'botao--linha', opcao))}</div>
         ${ctx.urgencias ? urgenciasHtml() : ''}

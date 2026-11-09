@@ -2,13 +2,13 @@
 
 import { Fragment, useState } from 'react';
 import { AvisoDaAbertura, EVENTO_ASPETO_GUARDADO } from '../editar/AspetoDoSite';
-import Campo from '../editar/Campo';
+import Campo, { textosOcultosDoFormulario } from '../editar/Campo';
 import EditarTextosDasAreas from '../editar/EditarTextosDasAreas';
 import EditarEquipa from '../editar/EditarEquipa';
 import EditarPerguntas from '../editar/EditarPerguntas';
 import EditarServicos from '../editar/EditarServicos';
 import ImagensDoSite from '../editar/ImagensDoSite';
-import { paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
+import { TEXTOS_OCULTAVEIS, paraTexto, valoresDoFormulario } from '@/lib/pedido/campos';
 import { comAPalavraDaProfissao } from '@/lib/pedido/partesDoSite';
 import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 
@@ -18,8 +18,12 @@ import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 // perguntas: as perguntas frequentes próprias (lib/pedido/perguntas.js). inicio: a abertura guardada (para o aviso do retrato).
 // textosDasAreas: o texto de cada área (dados.textosDasAreas); textos: as versões da biblioteca para este site
 // (lib/textos/textosDoSite.js, textosParaOEditor)
+// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, notaContacto, desmarcacao, perguntas } (as da profissão)
 export default function EditarSite({
   parte,
+  deSempre = {},
+  // A ordem das perguntas, as da profissão tiradas e os textos de sempre tirados (fora de dados, que só tem os campos)
+  extras: extrasIniciais = {},
   sessao = 'consulta',
   linkSite = '',
   dados: iniciais,
@@ -37,6 +41,7 @@ export default function EditarSite({
 }) {
   const [textosDasAreas, setTextosDasAreas] = useState(textosIniciais);
   const [dados, setDados] = useState(iniciais);
+  const [extras, setExtras] = useState(extrasIniciais);
   const [servicos, setServicos] = useState(servicosIniciais);
   const [perguntas, setPerguntas] = useState(perguntasIniciais);
   const [fotografia, setFotografia] = useState(fotografiaInicial);
@@ -74,8 +79,12 @@ export default function EditarSite({
         equipa: new FormData(formulario).get('equipa') ?? undefined,
         // Os serviços, num campo escondido, em JSON (componentes/editar/EditarServicos.js)
         servicos: new FormData(formulario).get('servicos') ?? undefined,
-        // E as perguntas próprias (componentes/editar/EditarPerguntas.js)
+        // E as perguntas próprias, a ordem de todas e as da profissão tiradas (componentes/editar/EditarPerguntas.js)
         perguntas: new FormData(formulario).get('perguntas') ?? undefined,
+        ordemDasPerguntas: new FormData(formulario).get('ordemDasPerguntas') ?? undefined,
+        perguntasOcultas: new FormData(formulario).get('perguntasOcultas') ?? undefined,
+        // Os textos de sempre tirados do site («Mostrar no site», componentes/editar/Campo.js)
+        textosOcultos: textosOcultosDoFormulario(new FormData(formulario)),
         // E o texto de cada área (componentes/editar/EditarTextosDasAreas.js)
         textosDasAreas: new FormData(formulario).get('textosDasAreas') ?? undefined,
         ...(identidade ? { identidade: JSON.parse(identidade) } : {}),
@@ -87,6 +96,7 @@ export default function EditarSite({
       if (resultado.servicos) setServicos(resultado.servicos);
       if (resultado.perguntas) setPerguntas(resultado.perguntas);
       if (resultado.textosDasAreas) setTextosDasAreas(resultado.textosDasAreas);
+      if (resultado.extras) setExtras(resultado.extras);
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado, ligacao: linkSite });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
@@ -177,11 +187,31 @@ export default function EditarSite({
             {parte.servicos && <EditarServicos key={`servicos-${versao}`} inicial={servicos} erro={erros.servicos} clinica={clinica} semTitulo palavras={palavras} />}
             {(parte.campos ?? []).map((nome) => (
               <Fragment key={`${nome}-${versao}`}>
-                <Campo nome={nome} valorInicial={paraTexto(nome, dados[nome])} erro={erros[nome]} versoes={nome === 'frase' ? textos.frase : undefined} palavras={palavras} />
+                <Campo
+                  nome={nome}
+                  valorInicial={paraTexto(nome, dados[nome])}
+                  erro={erros[nome]}
+                  versoes={nome === 'frase' ? textos.frase : undefined}
+                  palavras={palavras}
+                  marcador={deSempre[nome] ?? ''}
+                  ocultavel={TEXTOS_OCULTAVEIS.includes(nome)}
+                  oculto={(extras.textosOcultos ?? []).includes(nome)}
+                />
                 {nome === 'areas' && <EditarTextosDasAreas inicial={textosDasAreas} areas={dados.areas ?? []} biblioteca={textos.areas} tom={textos.tom} erro={erros.textosDasAreas} />}
               </Fragment>
             ))}
-            {parte.perguntas && <EditarPerguntas key={`perguntas-${versao}`} inicial={perguntas} erro={erros.perguntas} />}
+            {parte.perguntas && (
+              <EditarPerguntas
+                key={`perguntas-${versao}`}
+                inicial={perguntas}
+                erro={erros.perguntas}
+                daProfissao={deSempre.perguntas ?? []}
+                desmarcacao={dados.desmarcacao || deSempre.desmarcacao}
+                ocultas={extras.perguntasOcultas ?? []}
+                ordem={extras.ordemDasPerguntas ?? []}
+                semTitulo
+              />
+            )}
           </div>
         </section>
       )}

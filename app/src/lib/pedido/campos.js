@@ -47,7 +47,7 @@ export const CAMPOS = {
     ajuda: 'O site e o diretório mostram as outras línguas além do português, com uma frase em cada uma.',
   },
   horario: { rotulo: 'Horário', lista: true, ajuda: 'Uma linha por período. Por exemplo, Segunda a sexta, das 9h às 20h.' },
-  desmarcacao: { rotulo: 'Regra para desmarcar', max: 160, ajuda: 'Aparece nas perguntas frequentes. Por exemplo, Avise com pelo menos 24 horas de antecedência.' },
+  desmarcacao: { rotulo: 'Regra para desmarcar', max: 160, ajuda: 'Aparece nas perguntas frequentes, onde a podes tirar ou mudar de lugar. Por exemplo, Avise com pelo menos 24 horas de antecedência.' },
   morada: { rotulo: 'Morada do consultório', max: 200, ajuda: 'Deixa em branco se só dás consultas online.' },
   moradaProfissional: {
     rotulo: 'Morada profissional',
@@ -100,7 +100,7 @@ export const CAMPOS = {
     verificar: true,
     ajuda: 'A tua abordagem, em palavras simples. Separa os parágrafos com uma linha em branco. Escreve «especialista» ou «psicoterapia» só se tiveres o título de especialidade atribuído pela tua Ordem.',
   },
-  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Se deixares em branco, usamos um texto simples.' },
+  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Em branco, o site mostra o texto de sempre (o que está em cinzento).' },
   sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, verificar: true, ajuda: 'Quem és e como são as consultas. Separa os parágrafos com uma linha em branco.' },
   // A secção "Quando não sou a pessoa certa" (lib/sites/familias/*.js), uma linha cada
   naoAcompanho: {
@@ -151,7 +151,7 @@ export const CAMPOS = {
   },
   cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona e para o diretório.' },
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
-  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160, verificar: true },
+  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160, verificar: true, ajuda: 'Em branco, o site mostra o texto de sempre (o que está em cinzento).' },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
   precoLancamento: {
     rotulo: 'Preço de lançamento',
@@ -203,6 +203,22 @@ export const GRUPOS_CLIENTE = [
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);
+
+// Os textos que o site mostra mesmo em branco (com o texto de sempre) e que se podem tirar do site, no editor
+// (dados.textosOcultos): a secção da primeira consulta e a nota junto aos contactos
+export const TEXTOS_OCULTAVEIS = ['primeiraConsulta', 'notaContacto'];
+
+/** Junta aos textos tirados o que o editor envia ({ primeiraConsulta: true, notaContacto: false }); devolve a lista nova */
+export function textosOcultosDepois(atuais = [], mudanca = {}) {
+  const lista = new Set((Array.isArray(atuais) ? atuais : []).filter((nome) => TEXTOS_OCULTAVEIS.includes(nome)));
+  if (mudanca && typeof mudanca === 'object' && !Array.isArray(mudanca)) {
+    for (const nome of TEXTOS_OCULTAVEIS) {
+      if (mudanca[nome] === true) lista.add(nome);
+      if (mudanca[nome] === false) lista.delete(nome);
+    }
+  }
+  return TEXTOS_OCULTAVEIS.filter((nome) => lista.has(nome));
+}
 
 export const PREDEFINICOES = {
   profissao: 'psicologia',

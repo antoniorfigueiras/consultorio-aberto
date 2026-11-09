@@ -36,6 +36,7 @@
         "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de psicologia, pode usá-la para pedir o reembolso."
       }
     ],
+    "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.",
     "documentos": {
       "acompanhamento": "acompanhamento psicológico",
       "cuidados": "cuidados de saúde psicológica",
@@ -73,10 +74,6 @@
         "resposta": "Não. Pode marcar diretamente. Se tiver análises recentes ou relatórios médicos, traga-os: ajudam a perceber o ponto de partida."
       },
       {
-        "pergunta": "Como é a primeira consulta?",
-        "resposta": "Falamos sobre a sua saúde, os seus hábitos e o que quer mudar, e fazemos a avaliação. A partir daí, preparamos um plano alimentar adaptado a si, que vamos ajustando nas consultas seguintes."
-      },
-      {
         "pergunta": "As consultas online funcionam?",
         "resposta": "Sim, sobretudo para o acompanhamento. A primeira avaliação é, de preferência, presencial; se não for possível, combinamos a melhor forma de a fazer. Pode sempre escolher uma consulta presencial."
       },
@@ -89,6 +86,7 @@
         "resposta": "Todas as consultas têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir consultas de nutrição, pode usá-la para pedir o reembolso."
       }
     ],
+    "primeiraConsulta": "Falamos sobre a sua saúde, os seus hábitos e o que quer mudar, e fazemos a avaliação. A partir daí, preparamos um plano alimentar adaptado a si, que vamos ajustando nas consultas seguintes.",
     "documentos": {
       "acompanhamento": "acompanhamento nutricional",
       "cuidados": "cuidados de nutrição",
@@ -122,10 +120,6 @@
         "resposta": "Pode marcar diretamente uma avaliação. Se tiver uma prescrição, exames ou relatórios, traga-os. Alguns seguros só reembolsam com prescrição médica: confirme com o seu."
       },
       {
-        "pergunta": "Como é a primeira sessão?",
-        "resposta": "Começa com uma avaliação: o que sente, desde quando e o que já fez, e alguns testes ao movimento. No fim, explico o que encontrei e combinamos o plano."
-      },
-      {
         "pergunta": "Quantas sessões vou precisar?",
         "resposta": "Depende do problema e de como evolui. Revemos o plano ao longo das sessões, e pode parar quando quiser."
       },
@@ -142,6 +136,7 @@
         "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir fisioterapia, pode usá-la para pedir o reembolso."
       }
     ],
+    "primeiraConsulta": "Começa com uma avaliação: o que sente, desde quando e o que já fez, e alguns testes ao movimento. No fim, explico o que encontrei e combinamos o plano.",
     "documentos": {
       "acompanhamento": "acompanhamento de fisioterapia",
       "cuidados": "cuidados de fisioterapia",
@@ -179,10 +174,6 @@
         "resposta": "Não é obrigatório: pode marcar diretamente. Se tiver relatórios do médico, de outros terapeutas ou da escola, traga-os."
       },
       {
-        "pergunta": "Como é a primeira sessão?",
-        "resposta": "Começa com uma avaliação: conversamos sobre as dificuldades e observamos a comunicação. No fim, explico o que vi e combinamos os passos seguintes."
-      },
-      {
         "pergunta": "A família pode assistir?",
         "resposta": "Sim. Nas sessões com crianças, a família faz parte do trabalho, e combinamos como pode ajudar em casa."
       },
@@ -195,6 +186,7 @@
         "resposta": "Todas as sessões têm fatura com o seu número de contribuinte. Se o seu seguro de saúde cobrir terapia da fala, pode usá-la para pedir o reembolso."
       }
     ],
+    "primeiraConsulta": "Começa com uma avaliação: conversamos sobre as dificuldades e observamos a comunicação. No fim, explico o que vi e combinamos os passos seguintes.",
     "documentos": {
       "acompanhamento": "acompanhamento de terapia da fala",
       "cuidados": "cuidados de terapia da fala",

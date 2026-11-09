@@ -13,8 +13,11 @@ const ATRIBUTOS_DO_TIPO = {
 // Um campo de texto do questionário ou do editor, com rótulo, ajuda e erro ligados para os leitores de ecrã. versoes:
 // textos feitos (por exemplo, as frases de abertura da biblioteca, lib/textos/textosDoSite.js), que "Outra versão" põe no
 // campo, um a um; o campo continua a escrever-se à mão.
-// palavras: muda o rótulo e a ajuda (na app, «sessões» na fisioterapia e na terapia da fala, lib/pedido/partesDoSite.js)
-export default function Campo({ nome, valorInicial = '', erro, versoes = [], palavras = null }) {
+// palavras: muda o rótulo e a ajuda (na app, «sessões» na fisioterapia e na terapia da fala, lib/pedido/partesDoSite.js).
+// marcador: o texto em cinzento quando está em branco (o texto de sempre, que o site mostra). ocultavel: o campo é um
+// texto que o site mostra mesmo em branco (lib/pedido/campos.js, TEXTOS_OCULTAVEIS), e leva «Mostrar no site»; oculto:
+// se está tirado do site. Quem guarda lê-os com textosOcultosDoFormulario.
+export default function Campo({ nome, valorInicial = '', erro, versoes = [], palavras = null, marcador = '', ocultavel = false, oculto = false }) {
   const campo = palavras ? { ...CAMPOS[nome], rotulo: palavras(CAMPOS[nome].rotulo), ajuda: CAMPOS[nome].ajuda && palavras(CAMPOS[nome].ajuda) } : CAMPOS[nome];
   const elemento = useRef(null);
   const [versao, setVersao] = useState(0);
@@ -41,6 +44,7 @@ export default function Campo({ nome, valorInicial = '', erro, versoes = [], pal
     defaultValue: valorInicial,
     'aria-invalid': erro ? true : undefined,
     'aria-describedby': descricao,
+    ...(marcador ? { placeholder: marcador } : {}),
   };
   const multilinha = campo.multilinha || campo.lista || campo.paragrafos;
   const opcional = !campo.obrigatorio && <span className="campo__opcional"> (opcional)</span>;
@@ -113,7 +117,25 @@ export default function Campo({ nome, valorInicial = '', erro, versoes = [], pal
           {descricaoEscolhida}
         </p>
       )}
+      {ocultavel && (
+        <>
+          <input type="hidden" name="textosOcultaveis" value={nome} />
+          <label className="interruptor campo__mostrar">
+            <input type="checkbox" role="switch" name="mostrarNoSite" value={nome} defaultChecked={!oculto} />
+            <span className="interruptor__trilho" aria-hidden="true" />
+            <span>Mostrar no site</span>
+          </label>
+        </>
+      )}
       {mensagemErro}
     </div>
   );
+}
+
+/** Os textos de sempre que o formulário diz para tirar do site: { primeiraConsulta: true, notaContacto: false } (ou nada) */
+export function textosOcultosDoFormulario(formulario) {
+  const ocultaveis = formulario.getAll('textosOcultaveis');
+  if (!ocultaveis.length) return undefined;
+  const mostrar = formulario.getAll('mostrarNoSite');
+  return Object.fromEntries(ocultaveis.map((nome) => [nome, !mostrar.includes(nome)]));
 }

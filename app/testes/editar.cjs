@@ -166,6 +166,38 @@ executar(async () => {
     r = await obter('/api/meu/site', comoMarta(corpo));
     verificar('guardar sem as perguntas no pedido não as apaga', r.status === 200 && base.cliente('Marta Edita').dados.perguntas?.length === 2);
 
+    // ---------- As perguntas da profissão: tirar e mudar de ordem; os textos de sempre: tirar do site ----------
+    const chave = (texto) => `profissao:${texto.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
+    const [primeiraPropria] = base.cliente('Marta Edita').dados.perguntas;
+    const SEI = 'Como sei se preciso de um psicólogo?';
+    const QUANTAS = 'Quantas consultas vou precisar?';
+    let partePerguntas = await (await obter('/meu/site/perguntas', { headers: { cookie: sessaoMarta } })).text();
+    verificar('o editor mostra as perguntas de sempre da profissão, para tirar ou mudar de lugar', partePerguntas.includes('De sempre, da profissão') && partePerguntas.includes(SEI) && partePerguntas.includes('name="ordemDasPerguntas"'));
+    r = await obter('/api/meu/site', comoMarta({ ordemDasPerguntas: JSON.stringify([chave(QUANTAS), primeiraPropria.id]), perguntasOcultas: JSON.stringify([chave(SEI), chave('E se precisar de desmarcar?')]) }));
+    let faqNova = seccao('perguntas');
+    verificar(
+      'tirar uma pergunta da profissão e a de desmarcar, e pôr outra em primeiro',
+      r.status === 200 && !faqNova.includes(SEI) && !faqNova.includes('E se precisar de desmarcar?') && faqNova.indexOf(QUANTAS) > -1 && faqNova.indexOf(QUANTAS) < faqNova.indexOf(primeiraPropria.pergunta),
+      faqNova.slice(0, 300),
+    );
+    verificar('a ordem e as tiradas ficam guardadas', JSON.stringify(base.cliente('Marta Edita').dados.perguntasOcultas) === JSON.stringify([chave(SEI), chave('E se precisar de desmarcar?')]));
+    partePerguntas = await (await obter('/meu/site/perguntas', { headers: { cookie: sessaoMarta } })).text();
+    verificar('no editor, as tiradas ficam em «Tiradas do site», para voltar a pôr', partePerguntas.includes('Tiradas do site') && partePerguntas.includes('Voltar a pôr'));
+    r = await obter('/api/meu/site', comoMarta({ ordemDasPerguntas: '[]', perguntasOcultas: '[]' }));
+    faqNova = seccao('perguntas');
+    verificar('voltar a pôr tudo como era', r.status === 200 && faqNova.includes(SEI) && faqNova.indexOf(primeiraPropria.pergunta) < faqNova.indexOf(QUANTAS));
+    verificar('uma ordem que não se lê é recusada', (await obter('/api/meu/site', comoMarta({ ordemDasPerguntas: 'isto não é uma lista' }))).status === 400);
+    // A primeira consulta e a nota dos contactos: o texto de sempre em cinzento, e «Mostrar no site»
+    const parteConsultas = await (await obter('/meu/site/consultas', { headers: { cookie: sessaoMarta } })).text();
+    verificar('o texto de sempre da primeira consulta aparece em cinzento, com «Mostrar no site»', parteConsultas.includes('placeholder="Na primeira consulta conversamos') && parteConsultas.includes('Mostrar no site'));
+    verificar('o site mostra a primeira consulta, com o texto de sempre', site().includes('id="primeira-consulta"'));
+    r = await obter('/api/meu/site', comoMarta({ textosOcultos: { primeiraConsulta: true, notaContacto: true } }));
+    verificar('tirar a primeira consulta e a nota dos contactos do site', r.status === 200 && !site().includes('id="primeira-consulta"') && !site().includes('Respondo às mensagens no próprio dia útil'));
+    r = await obter('/api/meu/site', comoMarta({ textosOcultos: { notaContacto: false } }));
+    verificar('e pô-las de volta, uma de cada vez', r.status === 200 && !site().includes('id="primeira-consulta"') && site().includes('Respondo às mensagens no próprio dia útil') && JSON.stringify(base.cliente('Marta Edita').dados.textosOcultos) === '["primeiraConsulta"]');
+    await obter('/api/meu/site', comoMarta({ textosOcultos: { primeiraConsulta: false } }));
+    verificar('a primeira consulta volta', site().includes('id="primeira-consulta"'));
+
     // A Rita (por rever) vê a própria fotografia na app; sem sessão, ou com a sessão de outra pessoa, não
     const fotoRita = base.cliente('Rita Por Rever').dados.fotografia;
     verificar('cliente por rever vê a própria fotografia', (await obter(`/api/fotografias/${fotoRita}`, { headers: { cookie: sessaoRita } })).status === 200);
@@ -185,7 +217,7 @@ executar(async () => {
     // No painel, os mesmos editores das consultas e das perguntas, com o que a Marta guardou
     const painel = await (await obter(`/painel/${marta.id}`, { headers: { cookie: admin } })).text();
     verificar('o painel tem as consultas e os preços, com os serviços da Marta', painel.includes('Consultas e preços') && painel.includes('Primeira consulta'));
-    verificar('o painel tem as perguntas próprias e como chegar', painel.includes('As tuas perguntas frequentes') && painel.includes('Atendes ao sábado?') && painel.includes('estacionamento na rua de trás'));
+    verificar('o painel tem as perguntas próprias e como chegar', painel.includes('As perguntas frequentes') && painel.includes('Atendes ao sábado?') && painel.includes('estacionamento na rua de trás'));
 
     // As vagas continuam a funcionar
     r = await obter('/api/meu', { method: 'PATCH', ...json({ vagas: 'nao' }, sessaoMarta) });

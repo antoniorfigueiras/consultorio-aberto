@@ -1,9 +1,9 @@
-import { NOMES_CLIENTE } from '@/lib/pedido/campos';
+import { NOMES_CLIENTE, PREDEFINICOES } from '@/lib/pedido/campos';
 import { daProfissao } from '@/lib/pedido/profissao';
 import { partesDe } from '@/lib/pedido/partesDoSite';
 import { servicosDe } from '@/lib/pedido/servicos';
 import { APRESENTACAO } from '@/lib/sites/identidade/propostas';
-import { clienteComIdentidade, configPrincipal, linkDeMensagem } from '@/lib/sites/modelo';
+import { clienteComIdentidade, comPredefinicoes, configPrincipal, linkDeMensagem, profissoes } from '@/lib/sites/modelo';
 import { textosParaOEditor } from '@/lib/textos/textosDoSite';
 
 // O que as páginas de «O meu site» (o índice e cada parte, lib/pedido/partesDoSite.js) precisam do cliente da sessão.
@@ -32,6 +32,23 @@ export function dadosDoEditor(cliente) {
     textos: textosParaOEditor(cliente.dados),
     linkAjuda: linkDeMensagem(config, clinica ? `Olá! Escrevo em nome de ${nome}. Queria mudar no nosso site: ` : `Olá, sou ${nome}. Queria mudar no meu site: `),
     familia: APRESENTACAO[identidade?.familia]?.titulo ?? '',
+    deSempre: textosDeSempre(cliente.dados),
+    extras: { ordemDasPerguntas: cliente.dados.ordemDasPerguntas ?? [], perguntasOcultas: cliente.dados.perguntasOcultas ?? [], textosOcultos: cliente.dados.textosOcultos ?? [] },
+  };
+}
+
+/**
+ * O que o site mostra quando os campos estão em branco (para o editor os mostrar em cinzento): a primeira consulta da
+ * profissão, a nota dos contactos (no plural, numa clínica), a regra de desmarcar e as perguntas da profissão. Também
+ * no painel (app/painel/[id]).
+ */
+export function textosDeSempre(dados) {
+  const comTudo = comPredefinicoes({ profissao: dados.profissao });
+  return {
+    primeiraConsulta: comTudo.primeiraConsulta,
+    notaContacto: dados.tipo === 'clinica' ? 'Respondemos às mensagens no próprio dia útil.' : PREDEFINICOES.notaContacto,
+    desmarcacao: PREDEFINICOES.desmarcacao,
+    perguntas: (profissoes()[dados.profissao ?? PREDEFINICOES.profissao]?.perguntas ?? []).map(({ pergunta, resposta }) => ({ pergunta, resposta })),
   };
 }
 

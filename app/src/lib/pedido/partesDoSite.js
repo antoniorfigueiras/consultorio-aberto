@@ -26,7 +26,7 @@ export const PARTES_DO_SITE = [
     guardar: true,
     campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'sobre', 'formacao', 'naoAcompanho'],
   },
-  { id: 'perguntas', titulo: 'Perguntas frequentes', descricao: 'As tuas, que aparecem antes das da profissão.', guardar: true, perguntas: true },
+  { id: 'perguntas', titulo: 'Perguntas frequentes', descricao: 'As tuas e as de sempre da profissão: escreve, tira e muda a ordem.', guardar: true, perguntas: true },
 ];
 
 /**

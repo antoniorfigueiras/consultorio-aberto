@@ -1,10 +1,10 @@
 import { after } from 'next/server';
 import { comIdentidadeNova } from '@/lib/sites/aspetoDoSite';
 import { atualizarCliente } from '@/lib/base/bd';
-import { CAMPOS, NOMES_CLIENTE, normalizar } from '@/lib/pedido/campos';
+import { CAMPOS, NOMES_CLIENTE, normalizar, textosOcultosDepois } from '@/lib/pedido/campos';
 import { normalizarEquipa } from '@/lib/pedido/equipa';
 import { avisarAlteracao } from '@/lib/base/notificacoes';
-import { normalizarPerguntas, semIds } from '@/lib/pedido/perguntas';
+import { normalizarChavesDasPerguntas, normalizarPerguntas, semIds } from '@/lib/pedido/perguntas';
 import { republicarSePublicado } from '@/lib/sites/publicar';
 import { espelhoDaPrincipal, normalizarServicos, servicosDe } from '@/lib/pedido/servicos';
 import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
@@ -50,6 +50,16 @@ export async function PUT(pedido) {
     if (lidas.erro) erros.perguntas = lidas.erro;
     else perguntas = lidas.perguntas;
   }
+  // A ordem das perguntas e as da profissão tiradas (lib/pedido/perguntas.js), e os textos de sempre tirados do site
+  // (lib/pedido/campos.js, TEXTOS_OCULTAVEIS): só o que vem no pedido muda
+  const extras = {};
+  for (const nome of ['ordemDasPerguntas', 'perguntasOcultas']) {
+    if (corpo[nome] === undefined) continue;
+    const lidas = normalizarChavesDasPerguntas(corpo[nome]);
+    if (!lidas) erros.perguntas = 'Não foi possível ler a ordem das perguntas.';
+    else extras[nome] = lidas;
+  }
+  if (corpo.textosOcultos !== undefined) extras.textosOcultos = textosOcultosDepois(cliente.dados.textosOcultos, corpo.textosOcultos);
   // O texto de cada área (componentes/editar/EditarTextosDasAreas.js, lib/textos/textosDoSite.js): só os das áreas guardadas agora
   let textosDasAreas = null;
   if (corpo.textosDasAreas !== undefined) {
@@ -75,12 +85,24 @@ export async function PUT(pedido) {
   if (servicos && valorComparavel(semId(servicos)) !== valorComparavel(semId(servicosDe(cliente.dados)))) mudados.push('servicos');
   if (perguntas && valorComparavel(semIds(perguntas)) !== valorComparavel(semIds(cliente.dados.perguntas))) mudados.push('perguntas');
   if (textosDasAreas && valorComparavel(textosDasAreas) !== valorComparavel(cliente.dados.textosDasAreas ?? {})) mudados.push('textosDasAreas');
-  const comServicos = { ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}), ...(perguntas ? { perguntas } : {}), ...(textosDasAreas ? { textosDasAreas } : {}) };
+  for (const [nome, valor] of Object.entries(extras)) if (valorComparavel(valor) !== valorComparavel(cliente.dados[nome])) mudados.push(nome);
+  const comServicos = { ...(servicos ? { servicos, ...espelhoDaPrincipal(servicos) } : {}), ...(perguntas ? { perguntas } : {}), ...(textosDasAreas ? { textosDasAreas } : {}), ...extras };
   const respostaDoAspeto = aspeto ? { aspeto: { identidade: aspeto.identidade, anteriores: aspeto.identidadesAnteriores } } : {};
-  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), perguntas: cliente.dados.perguntas ?? [], textosDasAreas: cliente.dados.textosDasAreas ?? {}, ...respostaDoAspeto });
+  // O que o editor guarda à parte dos campos (a ordem das perguntas, as tiradas e os textos tirados), como ficou
+  const extrasDe = (dadosDoSite) => ({ ordemDasPerguntas: dadosDoSite.ordemDasPerguntas ?? [], perguntasOcultas: dadosDoSite.perguntasOcultas ?? [], textosOcultos: dadosDoSite.textosOcultos ?? [] });
+  if (!mudados.length) return Response.json({ ok: true, dados, servicos: servicosDe(cliente.dados), perguntas: cliente.dados.perguntas ?? [], textosDasAreas: cliente.dados.textosDasAreas ?? {}, extras: extrasDe(cliente.dados), ...respostaDoAspeto });
 
   let atualizado = atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, ...dados, ...aspeto, ...comServicos } });
-  const NOMES_A_PARTE = { equipa: 'a equipa', identidade: 'o aspeto do site', servicos: 'as consultas e os preços', perguntas: 'as perguntas frequentes', textosDasAreas: 'os textos das áreas' };
+  const NOMES_A_PARTE = {
+    equipa: 'a equipa',
+    identidade: 'o aspeto do site',
+    servicos: 'as consultas e os preços',
+    perguntas: 'as perguntas frequentes',
+    ordemDasPerguntas: 'a ordem das perguntas',
+    perguntasOcultas: 'as perguntas da profissão',
+    textosOcultos: 'os textos de sempre que aparecem no site',
+    textosDasAreas: 'os textos das áreas',
+  };
   const nomeDoMudado = (nome) => NOMES_A_PARTE[nome] ?? CAMPOS[nome].rotulo;
   after(() => avisarAlteracao(atualizado, `Mudou: ${mudados.map(nomeDoMudado).join(', ')}.`));
 
@@ -89,5 +111,5 @@ export async function PUT(pedido) {
   } catch {
     return Response.json({ ok: false, erro: 'Ficou guardado, mas o site não foi atualizado. Avisa-nos.' }, { status: 500 });
   }
-  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), perguntas: atualizado.dados.perguntas ?? [], textosDasAreas: atualizado.dados.textosDasAreas ?? {}, ...respostaDoAspeto });
+  return Response.json({ ok: true, dados, servicos: servicosDe(atualizado.dados), perguntas: atualizado.dados.perguntas ?? [], textosDasAreas: atualizado.dados.textosDasAreas ?? {}, extras: extrasDe(atualizado.dados), ...respostaDoAspeto });
 }

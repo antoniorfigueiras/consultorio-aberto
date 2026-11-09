@@ -25,6 +25,7 @@ import {
   simboloDecorativo,
   tipoDoJsonLd,
 } from './modelo';
+import { perguntasDoSite } from '../pedido/perguntas';
 import { daProfissao } from '../pedido/profissao';
 import { servicosDe } from '../pedido/servicos';
 import { resumo, textosOrdenados } from '../textos/textos';
@@ -195,12 +196,10 @@ export function contextoDoSite(cliente, ligacoes) {
     criadoEm: texto.criadoEm,
     atualizadoEm: texto.atualizadoEm,
   }));
-  // As próprias (lib/pedido/perguntas.js) primeiro; uma da profissão que a pessoa escreveu à sua maneira sai, para não repetir
-  const proprias = Array.isArray(dados.perguntas) ? dados.perguntas.filter((item) => item?.pergunta && item?.resposta) : [];
-  const chave = (texto) => texto.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase().trim();
-  const escritas = new Set(proprias.map((item) => chave(item.pergunta)));
-  const deSempre = [...(profissao.perguntas ?? []), { pergunta: 'E se precisar de desmarcar?', resposta: dados.desmarcacao }];
-  const perguntas = [...proprias.map(({ pergunta, resposta }) => ({ pergunta, resposta })), ...deSempre.filter((item) => !escritas.has(chave(item.pergunta)))];
+  // As próprias e as da profissão, menos as tiradas, pela ordem escolhida no editor (lib/pedido/perguntas.js)
+  const perguntas = perguntasDoSite(dados, profissao.perguntas ?? [], dados.desmarcacao).map(({ pergunta, resposta }) => ({ pergunta, resposta }));
+  // Os textos de sempre que a pessoa tirou do site (lib/pedido/campos.js, TEXTOS_OCULTAVEIS)
+  const tirados = Array.isArray(dados.textosOcultos) ? dados.textosOcultos : [];
 
   // ---------- A parte legal (nenhuma família a muda): a identificação que a lei pede num site de saúde ----------
   // Decreto-Lei n.º 7/2004, artigo 10.º, e Regulamento da ERS n.º 1058/2016 (ver pesquisa/06-revisao-juridica.md)
@@ -285,7 +284,13 @@ export function contextoDoSite(cliente, ligacoes) {
       secundario,
       contactos,
       tituloContactos: semVagas ? 'Lista de espera' : `Marque a sua primeira ${sessao}`,
-      notaContactos: semVagas ? voz.semVagas : clinica && !cliente.dados.notaContacto ? 'Respondemos às mensagens no próprio dia útil.' : dados.notaContacto,
+      notaContactos: semVagas
+        ? voz.semVagas
+        : tirados.includes('notaContacto')
+          ? ''
+          : clinica && !cliente.dados.notaContacto
+            ? 'Respondemos às mensagens no próprio dia útil.'
+            : dados.notaContacto,
     },
     aviso,
     horarios,
@@ -301,7 +306,7 @@ export function contextoDoSite(cliente, ligacoes) {
     consultasOnde: dados.consultasOnde,
     horario: dados.horario ?? [],
     comoTrabalho: dados.comoTrabalho ?? [],
-    primeiraConsulta: dados.primeiraConsulta,
+    primeiraConsulta: tirados.includes('primeiraConsulta') ? '' : dados.primeiraConsulta,
     sobre: dados.sobre ?? [],
     formacao: Array.isArray(dados.formacao) ? dados.formacao : [],
     // O caminho até à consulta, escrito pela pessoa: como chegar ao consultório (com ou sem fotografias) e, nas consultas

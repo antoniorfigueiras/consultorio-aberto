@@ -173,12 +173,14 @@ function renderizar(ctx) {
       ),
     );
   }
-  partes.push(
-    seccao(
-      'primeira-consulta',
-      html`<div class="contentor"><div class="bloco-cor">${titulo('primeira-consulta', voz.primeira)}<p>${ctx.primeiraConsulta}</p></div></div>`,
-    ),
-  );
+  // A primeira consulta: com o texto de sempre da profissão, a não ser que a pessoa a tenha tirado do site
+  if (ctx.primeiraConsulta)
+    partes.push(
+      seccao(
+        'primeira-consulta',
+        html`<div class="contentor"><div class="bloco-cor">${titulo('primeira-consulta', voz.primeira)}<p>${ctx.primeiraConsulta}</p></div></div>`,
+      ),
+    );
   if (ctx.passosOnline.length) {
     partes.push(
       seccao(
@@ -229,7 +231,7 @@ function renderizar(ctx) {
     html`<section class="contactos" id="contactos" aria-labelledby="t-contactos">${faixa(semente)}<div class="contentor contactos__grelha">
       <div>
         <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
-        <p class="contactos__nota">${ctx.botoes.notaContactos}</p>
+        ${ctx.botoes.notaContactos ? html`<p class="contactos__nota">${ctx.botoes.notaContactos}</p>` : ''}
         ${ctx.aviso ? html`<p class="contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
         <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--claro' : 'botao--linha-clara', opcao))}</div>
         ${ctx.urgencias ? urgenciasHtml() : ''}

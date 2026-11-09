@@ -5791,3 +5791,63 @@ h2 + .seguranca__titulo {
     font-size: 14px;
   }
 }
+
+/* As perguntas frequentes no editor (componentes/editar/EditarPerguntas.js): as de sempre da profissão, só para ler,
+   mudar de lugar ou tirar; e as tiradas, com «Voltar a pôr» */
+.pergunta-de-sempre {
+  gap: 6px;
+  background: var(--areia);
+}
+
+.pergunta-de-sempre > .campo__ajuda {
+  margin: 0;
+}
+
+.pergunta-de-sempre > .acoes {
+  margin-top: 6px;
+}
+
+.pergunta-de-sempre__etiqueta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.pergunta-de-sempre__pergunta {
+  margin: 0;
+  font-weight: 700;
+}
+
+.perguntas-tiradas {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+.perguntas-tiradas__titulo {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.perguntas-tiradas ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perguntas-tiradas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--grafite);
+}
+
+/* «Mostrar no site», por baixo dos textos de sempre (a primeira consulta, a nota dos contactos) */
+.campo__mostrar {
+  margin-top: 4px;
+}
