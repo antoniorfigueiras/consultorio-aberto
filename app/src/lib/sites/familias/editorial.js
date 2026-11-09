@@ -1,10 +1,10 @@
 // Família Editorial: como uma revista de domingo. Papel tingido, títulos grandes em serifa (Newsreader), secções
-// numeradas em versaletes com filetes finos, a abertura como uma capa (o retrato alto e legendado), as áreas como um
+// numeradas em versaletes com filetes finos, a abertura como a capa de uma revista (o nome como o título dela, a
+// fotografia alta com as vagas num selo, a frase como a chamada principal e as áreas como chamadas), as áreas como um
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
 import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
-import { emCidade } from '../../textos/cidades.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -15,12 +15,57 @@ function fraseComItalico(frase) {
   return html`${semPartir(frase.slice(0, corte + 1))} <em>${semPartir(frase.slice(corte + 2))}</em>`;
 }
 
+// ---------- O nome da capa, a encher a linha ----------
+// A largura de cada letra da Newsreader, em em, como o browser a desenha no nome da capa (medida a 40 e a 120 px, com o
+// espaçamento da capa, -0,02 em; fica a maior das duas, porque o corte ótico muda a largura). Uma letra que não está
+// aqui conta como larga.
+const LARGURAS = {
+  a: 0.49, b: 0.56, c: 0.45, d: 0.57, e: 0.47, f: 0.34, g: 0.5, h: 0.57, i: 0.26, j: 0.23, k: 0.55, l: 0.25, m: 0.86, n: 0.58, o: 0.55, p: 0.57, q: 0.56, r: 0.38,
+  s: 0.4, t: 0.34, u: 0.56, v: 0.55, w: 0.77, x: 0.54, y: 0.54, z: 0.45, A: 0.71, B: 0.63, C: 0.69, D: 0.74, E: 0.65, F: 0.59, G: 0.75, H: 0.8, I: 0.33, J: 0.36,
+  K: 0.74, L: 0.6, M: 1, N: 0.76, O: 0.78, P: 0.61, Q: 0.78, R: 0.68, S: 0.54, T: 0.7, U: 0.77, V: 0.69, W: 1, X: 0.71, Y: 0.68, Z: 0.63, ' ': 0.21, '.': 0.21,
+  ',': 0.22, "'": 0.16, '’': 0.21, '-': 0.31, '&': 0.74, '(': 0.23, ')': 0.23, 'º': 0.45, 'ª': 0.43,
+};
+// As letras com acento têm a largura da letra sem ele (o î é um pouco mais largo)
+const larguraDaLetra = (letra) => (letra === 'î' ? 0.31 : (LARGURAS[letra] ?? LARGURAS[letra.normalize('NFD')[0]] ?? (/\d/.test(letra) ? 0.58 : 0.8)));
+const larguraEm = (texto) => [...texto].reduce((soma, letra) => soma + larguraDaLetra(letra), 0);
+
+// As palavras do nome em n linhas, com a mais comprida o mais curta possível: as quebras (o índice da palavra que começa
+// cada linha nova), a medida da linha mais comprida (em em) e quantas letras tem
+function emLinhas(palavras, n) {
+  let melhor = null;
+  const tentar = (de, faltam, quebras) => {
+    if (!faltam) {
+      const linhas = [...quebras, palavras.length].map((ate, i) => palavras.slice(i ? quebras[i - 1] : 0, ate).join(' '));
+      const medida = Math.max(...linhas.map(larguraEm));
+      if (!melhor || medida < melhor.medida) melhor = { quebras, medida, letras: Math.max(...linhas.map((linha) => [...linha].length)) };
+      return;
+    }
+    for (let q = de; q <= palavras.length - faltam; q++) tentar(q + 1, faltam - 1, [...quebras, q]);
+  };
+  tentar(1, Math.min(n, palavras.length) - 1, []);
+  return melhor;
+}
+
+/**
+ * Como o nome enche a linha da capa: no telemóvel (cerca de 330 px), numa linha se a letra fica com 40 px ou mais, senão
+ * em duas (com 32 px ou mais) ou em três; num ecrã largo (cerca de 1000 px), numa linha se fica com 64 px ou mais, senão
+ * em duas. O CSS divide a largura pela medida (com 3% de folga), e com o tamanho no máximo afasta as letras.
+ */
+function nomeDaCapa(nome) {
+  const palavras = nome.split(/\s+/);
+  const naLinha = (largura, minimo, linhas) => linhas.map((n) => emLinhas(palavras, n)).find((partido) => largura / partido.medida >= minimo);
+  const movel = naLinha(330, 40, [1]) ?? naLinha(330, 32, [2]) ?? emLinhas(palavras, 3);
+  const larga = naLinha(1000, 64, [1]) ?? emLinhas(palavras, 2);
+  const folga = (medida) => Math.round(medida * 1.03 * 100) / 100;
+  return { medidas: { movel: folga(movel.medida), larga: folga(larga.medida), letras: larga.letras }, quebras: { movel: movel.quebras, larga: larga.quebras } };
+}
+
 function cabecalho(ctx, opcoes = {}) {
   // Nas páginas interiores (privacidade, textos), o menu leva à página inicial
   const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
   const marca = ctx.imagens.logotipo
     ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
-    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome${opcoes.interior ? '' : ' topo__nome--na-capa'}">${ctx.nome}</span>`;
   return html`<header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
@@ -39,46 +84,60 @@ function renderizar(ctx) {
   const { voz } = ctx;
   const inicio = inicioPossivel(ctx);
 
-  // ---------- A capa ----------
-  const rubrica = html`<p class="capa__rubrica"><span>${ctx.titulo}</span>${ctx.cidade ? html`<span>${ctx.cidade}</span>` : ctx.online ? html`<span>Online</span>` : ''}</p>`;
-  const estado = html`<div class="capa__estado">
-        ${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}
-        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
-      </div>`;
+  // ---------- A capa de revista ----------
+  // O nome é o título da revista, a encher a linha; por baixo, a linha da edição (a profissão e onde). A fotografia é a
+  // da capa, alta, com as vagas num selo redondo no canto; a frase é a chamada principal e, ao lado, as chamadas
+  // secundárias (as primeiras áreas), cada uma a levar à sua secção, como um sumário. Os botões vêm a seguir.
+  const { medidas, quebras } = nomeDaCapa(ctx.nome);
+  const nome = html`<p class="capa__nome" style="--m-movel:${medidas.movel};--m-larga:${medidas.larga};--n-larga:${medidas.letras}">${ctx.nome
+    .split(/\s+/)
+    .map((palavra, i) => html`${i ? html`${quebras.movel.includes(i) ? html`<br class="capa__quebra-movel">` : ''}${quebras.larga.includes(i) ? html`<br class="capa__quebra-larga">` : ''} ` : ''}${palavra}`)}</p>`;
+  const onde = ctx.cidade ? `${ctx.cidade}${ctx.online ? ' e online' : ''}` : ctx.online ? 'Online' : '';
+  const edicao = html`<p class="capa__edicao"><span>${ctx.titulo}</span>${onde ? html`<span>${onde}</span>` : ''}</p>`;
+  // As vagas num selo redondo, com fundo sólido, no canto da fotografia
+  const selo = ctx.vagas.texto ? html`<p class="capa__selo capa__selo--${ctx.vagas.estado}">${ctx.vagas.texto}</p>` : '';
+  // O sumário: as primeiras áreas, cada uma a levar à secção delas, com o número e o nome dela uma vez só, por cima
+  // (o mesmo número das secções numeradas)
+  const numeroDaAjuda = String(1 + (ctx.horarios.length ? 1 : 0) + (ctx.paraQuem.length ? 1 : 0)).padStart(2, '0');
+  const sumario = ctx.areas.length
+    ? html`<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">${numeroDaAjuda} · </span>${voz.ajuda}</p><ul aria-label="Em destaque">${ctx.areas
+        .slice(0, 3)
+        .map((area) => html`<li><a href="#ajuda"><span class="capa__chamada">${area}</span></a></li>`)}</ul></div>`
+    : '';
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
-  const texto = html`<div class="capa__texto">
-      ${rubrica}
-      <h1 id="t-inicio" class="capa__titulo">${fraseComItalico(ctx.frase)}</h1>
+  let fotografia;
+  if (inicio === 'retrato' && ctx.clinica) {
+    // Numa clínica, a equipa: até três retratos, cada um com o nome, como a equipa de uma revista
+    const caras = carasDaEquipa(ctx, 3);
+    const tamanhos = `(min-width: 761px) ${Math.round(480 / Math.min(caras.length, 2))}px, ${Math.round(56 / Math.min(caras.length, 2))}vw`;
+    fotografia = html`<div class="capa__equipa capa__equipa--${caras.length}" style="--caras:${caras.length}">${caras.map(
+      (membro, i) => html`<figure class="capa__cara">${imagemHtml(membro.imagem, { tamanhos, prioridade: i === 0, largura: 600, altura: 800 })}<figcaption>${membro.nome}</figcaption></figure>`,
+    )}</div>`;
+  } else if (inicio === 'retrato') {
+    fotografia = html`<figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 761px) 480px, 56vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`;
+  } else if (inicio === 'sala') {
+    fotografia = html`<figure class="capa__sala">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 761px) 480px, 56vw', prioridade: true, largura: 1200, altura: 800 })}</figure>`;
+  } else {
+    // Sem fotografia, a capa é tipográfica: o monograma grande, em contorno
+    fotografia = html`<div class="capa__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
+  }
+  const ficha = html`<ul class="ficha">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul>`;
+  const partes = [
+    html`<section class="capa capa--${inicio}" id="inicio" aria-labelledby="t-inicio">
+  <div class="contentor capa__cabeca">${nome}${edicao}</div>
+  <div class="contentor capa__grelha">
+    <h1 id="t-inicio" class="capa__titulo">${fraseComItalico(ctx.frase)}</h1>
+    <div class="capa__fotografia">${fotografia}${selo}</div>
+    ${sumario}
+    <div class="capa__texto">
       <p class="capa__entrada">${ctx.apresentacao}</p>
       ${linguas}
-      ${estado}
+      ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
       <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
-    </div>`;
-  const ficha = html`<ul class="ficha">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul>`;
-  const monogramaGrande = html`<div class="capa__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
-  let capa;
-  if (inicio === 'retrato' && ctx.clinica) {
-    // Numa clínica, a equipa: até três retratos lado a lado, cada um com o nome, como a equipa de uma revista
-    const caras = carasDaEquipa(ctx, 3);
-    const tamanhos = `(min-width: 900px) ${Math.round(440 / caras.length)}px, ${Math.round(100 / caras.length)}vw`;
-    capa = html`<div class="contentor capa__grelha">${texto}
-    <div class="capa__equipa capa__equipa--${caras.length}" style="--caras:${caras.length}">${caras.map(
-      (membro, i) => html`<figure class="capa__cara">${imagemHtml(membro.imagem, { tamanhos, prioridade: i === 0, largura: 600, altura: 800 })}<figcaption>${membro.nome}</figcaption></figure>`,
-    )}</div>
-  </div>`;
-  } else if (inicio === 'retrato') {
-    capa = html`<div class="contentor capa__grelha">${texto}
-    <figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 440px, 100vw', prioridade: true, largura: 800, altura: 1000 })}<figcaption>${ctx.nome}, ${ctx.titulo.toLowerCase()}${ctx.cidade ? `, ${emCidade(ctx.cidade)}` : ''}.</figcaption></figure>
-  </div>`;
-  } else if (inicio === 'sala') {
-    const sala = ctx.imagens.galeria[0];
-    capa = html`<figure class="capa__sala">${imagemHtml({ ...sala, alt: '' }, { tamanhos: '100vw', prioridade: true, largura: 1200, altura: 800 })}</figure>
-  <div class="contentor capa__grelha capa__grelha--sala">${texto}</div>`;
-  } else {
-    capa = html`<div class="contentor capa__grelha capa__grelha--tipografica">${texto}${monogramaGrande}</div>`;
-  }
-  const partes = [
-    html`<section class="capa capa--${inicio}" id="inicio" aria-labelledby="t-inicio">${capa}<div class="contentor">${ficha}</div></section>`,
+    </div>
+  </div>
+  <div class="contentor">${ficha}</div>
+</section>`,
   ];
 
   // ---------- Agenda: os horários livres ----------

@@ -143,36 +143,42 @@ body {
   }
 }
 
-/* ---------- A abertura: o texto, e o arco sobre a forma orgânica ---------- */
+/* ---------- A abertura: o arco primeiro (no computador, à direita), com o seixo das vagas na base ---------- */
 .abertura {
   position: relative;
-  padding-top: clamp(28px, 5vw, 64px);
+  padding-top: clamp(24px, 5vw, 64px);
   overflow: hidden;
 }
 
 .abertura__grelha {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
 }
 
+/* O nome e, por baixo, a profissão e onde */
 .abertura__quem {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--acento-claro);
-  color: var(--sobre-acento-claro);
+  margin-bottom: 12px;
+  color: var(--texto-suave);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.abertura__nome {
+  display: block;
+  color: var(--texto);
+  font-family: var(--letra-titulos);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .abertura__titulo {
   font-family: var(--letra-titulos);
-  font-size: clamp(40px, 6vw, 74px);
+  font-size: clamp(36px, 5.6vw, 70px);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -197,36 +203,52 @@ body {
   stroke-linecap: round;
 }
 
-.abertura__entrada {
-  max-width: 46ch;
-  margin-top: 22px;
-  color: var(--texto-suave);
-  font-size: 20px;
-  line-height: 1.55;
-}
-
-.abertura__estado {
-  display: flex;
-  flex-wrap: wrap;
+/* O botão principal em forma de seixo (a forma vem da semente, atelier.js) */
+.abertura .botoes {
   align-items: center;
-  gap: 10px 18px;
   margin-top: 26px;
 }
 
+.abertura__marcar {
+  display: contents;
+}
+
+.abertura__marcar .botao {
+  min-height: 58px;
+  padding: 0 32px;
+  border-radius: var(--forma, 999px);
+  box-shadow: var(--sombra);
+  font-size: 17px;
+}
+
+.abertura__entrada {
+  max-width: 46ch;
+  margin-top: 24px;
+  color: var(--texto-suave);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.abertura .linguas {
+  margin-top: 8px;
+}
+
 .ver-horarios {
+  display: inline-block;
+  margin-top: 14px;
   color: var(--acento-texto);
   font-weight: 600;
 }
 
-.abertura .botoes {
-  margin-top: 28px;
-}
-
-/* O arco (a forma de uma porta) por cima de uma forma orgânica gerada */
+/* O arco (a forma de uma porta) por cima de uma forma orgânica gerada; o seixo sai por baixo dele */
 .abertura__arco {
   position: relative;
   justify-self: center;
-  width: min(100%, 440px);
+  width: min(80%, 340px);
+}
+
+.abertura__arco:has(.seixo-vagas) {
+  margin-bottom: 46px;
 }
 
 .abertura__forma {
@@ -262,7 +284,7 @@ body {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   align-items: end;
 }
 
@@ -272,6 +294,10 @@ body {
 
 .arcos--3 .arco:nth-child(2) {
   aspect-ratio: 1 / 2;
+}
+
+.abertura__arco:has(.arcos) {
+  width: min(100%, 400px);
 }
 
 .arco__monograma {
@@ -286,6 +312,56 @@ body {
 .arco__monograma svg {
   width: 100%;
   height: auto;
+}
+
+/* O seixo das vagas: fundo sólido, por cima da base do arco, com a próxima hora livre (só a primeira que não passou) */
+.seixo-vagas {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -40px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 40px));
+  padding: 14px 24px 16px;
+  background: var(--fundo);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  text-align: center;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.seixo-vagas .vagas {
+  justify-content: center;
+}
+
+.seixo-vagas__horas {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.seixo-vagas__horas p {
+  color: var(--texto-suave);
+}
+
+.seixo-vagas__horas li + li {
+  display: none;
+}
+
+.seixo-vagas__horas a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.seixo-vagas__horas svg {
+  width: 18px;
+  height: 18px;
+}
+
+.seixo-vagas__horas:not(:has(li)) {
+  display: none;
 }
 
 /* Os selos: pequenas etiquetas redondas, debaixo da abertura */
@@ -331,14 +407,25 @@ body {
   margin-bottom: -1px;
 }
 
-@media (max-width: 860px) {
+/* No computador: o texto à esquerda e o arco à direita */
+@media (min-width: 861px) {
   .abertura__grelha {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .abertura__texto {
+    grid-area: 1 / 1;
   }
 
   .abertura__arco {
-    width: min(78%, 360px);
-    margin-top: 10px;
+    grid-area: 1 / 2;
+    width: min(100%, 420px);
+  }
+
+  .abertura__arco:has(.arcos) {
+    width: min(100%, 460px);
   }
 }
 
@@ -998,6 +1085,18 @@ body {
 
   .abertura__forma {
     animation: atelier-crescer 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* O seixo assenta na base do arco, depois de ele subir */
+  .seixo-vagas {
+    animation: atelier-assentar 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) 0.6s both;
+  }
+
+  @keyframes atelier-assentar {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(14px) rotate(-6deg);
+    }
   }
 
   @keyframes atelier-subir {

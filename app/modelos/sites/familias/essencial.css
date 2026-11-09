@@ -132,49 +132,204 @@ h3 {
   }
 }
 
-/* ---------- O destaque: o texto e a fotografia lado a lado ---------- */
-.destaque {
-  padding-top: clamp(32px, 6vw, 80px);
+/* ---------- A abertura: o cartão de perfil profissional (essencial.js), num fundo da superfície ---------- */
+/* No telemóvel: a frase, o cartão (a fotografia redonda, o nome, a lista com vistos, as vagas e os botões) e a
+   apresentação. No computador: a frase e a apresentação ao lado do cartão e, com horas livres, as próximas horas ao
+   lado dele. */
+.perfil {
+  padding-block: clamp(24px, 5vw, 72px) clamp(36px, 6vw, 80px);
+  border-bottom: 1px solid var(--linha);
+  background: var(--superficie);
 }
 
-.destaque__grelha {
+.perfil__grelha {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'frase' 'cartao' 'sobre';
+  gap: 20px;
 }
 
-.destaque__rotulo {
-  margin-bottom: 14px;
-  color: var(--acento-texto);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.destaque__titulo {
-  font-size: clamp(34px, 4.8vw, 58px);
-  line-height: 1.08;
+.perfil__frase {
+  grid-area: frase;
+  font-size: clamp(30px, 4.2vw, 50px);
+  line-height: 1.1;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.destaque__resumo {
-  max-width: 50ch;
-  margin-top: 20px;
+.perfil__cartao {
+  grid-area: cartao;
+}
+
+.perfil__sobre {
+  grid-area: sobre;
+}
+
+.perfil__horas {
+  grid-area: horas;
+}
+
+.perfil__resumo {
+  max-width: 52ch;
   color: var(--texto-suave);
-  font-size: 19px;
+  font-size: clamp(17px, 1.5vw, 19px);
 }
 
-.destaque .linguas {
-  margin-top: 10px;
+.perfil .linguas {
+  margin-top: 8px;
 }
 
-.destaque__estado {
+.perfil__cartao,
+.perfil__horas {
+  border: 1px solid var(--linha);
+  border-radius: calc(var(--raio) * 1.4);
+  background: var(--fundo);
+  box-shadow: var(--sombra-leve);
+}
+
+.perfil__cartao {
+  overflow: hidden;
+  padding: 22px;
+}
+
+/* A fotografia do espaço como a capa do cartão, e o monograma por cima da beira dela, num aro do fundo */
+.perfil__capa {
+  margin: -22px -22px 0;
+  aspect-ratio: 5 / 2;
+  background: var(--superficie-forte);
+}
+
+.perfil__capa img,
+.perfil__foto img,
+.perfil__cara img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.perfil__quem {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 20px;
-  margin-top: 24px;
+  gap: 12px 16px;
+}
+
+.perfil__monograma {
+  position: relative;
+  flex: none;
+  width: 76px;
+}
+
+.perfil__monograma svg {
+  width: 100%;
+  height: auto;
+}
+
+/* O nome começa sempre abaixo da capa (nunca por cima da fotografia); só o monograma sobe para a beira dela */
+.perfil__cartao--com-capa .perfil__quem {
+  align-items: flex-start;
+}
+
+.perfil__cartao--com-capa .perfil__monograma {
+  width: 84px;
+  margin-top: -38px;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--fundo);
+}
+
+.perfil__cartao--com-capa .perfil__nomes {
+  padding-top: 10px;
+}
+
+.perfil__foto {
+  flex: none;
+  overflow: hidden;
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--superficie-forte);
+}
+
+/* Numa clínica, as caras da equipa numa fila, com um aro do fundo, e o nome por baixo */
+.perfil__caras {
+  display: flex;
+  flex-basis: 100%;
+}
+
+.perfil__cara {
+  overflow: hidden;
+  width: 68px;
+  aspect-ratio: 1;
+  border: 3px solid var(--fundo);
+  border-radius: 50%;
+  background: var(--superficie-forte);
+}
+
+.perfil__cara + .perfil__cara {
+  margin-left: -14px;
+}
+
+.perfil__nomes {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.perfil__nome {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.perfil__titulo {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* A lista com vistos: a cédula, onde, a primeira consulta e as línguas */
+.perfil__lista {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+.perfil__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.perfil__lista svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--acento-texto);
+}
+
+.perfil__pormenor {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.perfil__estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
 }
 
 .ver-horarios {
@@ -182,111 +337,151 @@ h3 {
   font-weight: 600;
 }
 
-.destaque .botoes {
-  margin-top: 28px;
+.perfil__cartao .botoes {
+  margin-top: 18px;
 }
 
-.destaque__imagem {
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: calc(var(--raio) * 1.5);
-  background: var(--superficie);
+.perfil__cartao .botao {
+  flex: 1 1 auto;
 }
 
-.destaque__imagem img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* As próximas horas livres: só no computador (no telemóvel, a secção dos horários vem logo a seguir) */
+.perfil__horas {
+  display: none;
+  padding: 20px;
 }
 
-/* Numa clínica, a equipa: até quatro cartões de cantos redondos em grelha (com três, o primeiro ocupa a altura toda) */
-.destaque__equipa {
+.perfil__horas-titulo {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.perfil__horas ol {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-self: center;
-}
-
-.destaque__cara {
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: calc(var(--raio) * 1.5);
-  background: var(--superficie);
-}
-
-.destaque__cara img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.destaque__equipa--3 .destaque__cara:first-child {
-  grid-row: span 2;
-  aspect-ratio: auto;
-}
-
-.destaque__monograma {
-  display: grid;
-  place-items: center;
-  height: 100%;
-}
-
-.destaque__monograma svg {
-  width: 46%;
-  height: auto;
-}
-
-/* A faixa de confiança: os selos com um visto, numa linha de fundo claro */
-.confianca {
-  margin-top: clamp(40px, 6vw, 80px);
-  border-block: 1px solid var(--linha);
-  background: var(--superficie);
-}
-
-.confianca__lista {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 36px;
-  padding-block: 18px;
-  list-style: none;
-}
-
-.confianca__lista li {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
+}
+
+.perfil__hora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.perfil__hora:hover {
+  border-color: var(--acento);
+}
+
+.perfil__hora-dia,
+.perfil__hora-onde {
+  grid-column: 1;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Numa clínica, quem e onde, cada um na sua linha */
+.perfil__hora-onde {
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
-.confianca__lista svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  color: var(--acento-texto);
+.perfil__hora-onde span {
+  display: block;
 }
 
-@media (max-width: 860px) {
-  .destaque__grelha {
-    grid-template-columns: minmax(0, 1fr);
+.perfil__hora strong {
+  grid-area: 1 / 2 / span 2;
+  font-size: 22px;
+}
+
+.perfil__todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.perfil__todas svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Sem as próximas horas a passar (o site.js tira-as), o quadro sai */
+.perfil__horas:not(:has(li)) {
+  display: none !important;
+}
+
+/* Num ecrã médio: a frase e a apresentação em cima, e o cartão com as horas ao lado */
+@media (min-width: 761px) {
+  .perfil__grelha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+    grid-template-areas: 'frase frase' 'sobre sobre' 'cartao horas';
+    gap: 20px 24px;
   }
 
-  .destaque__imagem {
-    width: min(100%, 420px);
-    aspect-ratio: 4 / 3;
+  .perfil:not(:has(.perfil__horas:not([hidden]) li)) .perfil__grelha {
+    grid-template-columns: minmax(0, 560px);
+    grid-template-areas: 'frase' 'sobre' 'cartao';
   }
 
-  .destaque__equipa {
-    width: min(100%, 420px);
+  .perfil__horas {
+    display: block;
+    align-self: start;
   }
 
-  .destaque--retrato .destaque__imagem {
-    aspect-ratio: 4 / 5;
+  .perfil:has(.perfil__horas:not([hidden]) li) .ver-horarios {
+    display: none;
+  }
+}
+
+/* No computador: a frase e, por baixo dela, a apresentação, ao lado do cartão (as duas ao meio da altura dele) */
+@media (min-width: 1100px) {
+  /* Em regras separadas: um browser sem :has() deixava cair a regra toda */
+  .perfil__grelha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-areas: 'frase cartao' 'sobre cartao';
+    gap: 18px 56px;
   }
 
-  .confianca__lista {
-    justify-content: flex-start;
-    flex-direction: column;
+  .perfil:not(:has(.perfil__horas:not([hidden]) li)) .perfil__grelha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-areas: 'frase cartao' 'sobre cartao';
+    gap: 18px 56px;
+  }
+
+  .perfil:has(.perfil__horas:not([hidden]) li) .perfil__grelha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 392px) minmax(0, 248px);
+    grid-template-areas: 'frase cartao horas' 'sobre cartao horas';
+    gap: 18px 28px;
+  }
+
+  .perfil__frase {
+    align-self: end;
+    padding-right: 12px;
+  }
+
+  .perfil__sobre {
+    align-self: start;
+    padding-right: 12px;
+  }
+
+  .perfil__horas {
+    align-self: center;
+  }
+
+  .perfil__foto {
+    width: 120px;
+  }
+
+  .perfil__capa {
+    aspect-ratio: 2 / 1;
   }
 }
 
@@ -862,9 +1057,14 @@ h3 {
 
 /* ---------- Movimento: só com "reduzir movimento" desligado, e só em CSS ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .destaque__imagem,
-  .destaque__equipa {
-    animation: essencial-aparecer 0.7s ease-out both;
+  /* O cartão sobe um pouco ao chegar, e as próximas horas logo a seguir */
+  .perfil__cartao,
+  .perfil__horas {
+    animation: essencial-aparecer 0.6s ease-out both;
+  }
+
+  .perfil__horas {
+    animation-delay: 0.12s;
   }
 
   @keyframes essencial-aparecer {

@@ -1,5 +1,6 @@
 // Peças que as famílias partilham: as imagens (com WebP no site publicado), a escolha da abertura que os dados
-// permitem, o menu, as perguntas frequentes e as listas em texto corrido.
+// permitem, a primeira consulta e as próximas horas do primeiro ecrã, o menu, as perguntas frequentes e as listas em
+// texto corrido.
 import { atributos, html } from '../html.js';
 
 /** As palavras com hífen («mexer-se», «rés-do-chão») ficam inteiras numa linha: nos títulos grandes partiam-se no hífen */
@@ -26,6 +27,23 @@ export const textoCorrido = (paragrafos) => (paragrafos.length ? html`<div class
 
 /** Numa clínica, os profissionais com fotografia, para a abertura "A equipa" (até maximo) */
 export const carasDaEquipa = (ctx, maximo = 4) => (ctx.clinica ? ctx.equipa.filter((membro) => membro.imagem).slice(0, maximo) : []);
+
+/**
+ * A primeira consulta (ou sessão), para o primeiro ecrã: o serviço com «primeira» no nome ou, sem ele, o principal (o
+ * primeiro da lista, com a duração e o preço de sempre)
+ */
+export const servicoDaPrimeira = (ctx) => ctx.servicos.find((servico) => /primeir/i.test(servico.nome ?? '')) ?? ctx.servicos[0] ?? null;
+
+/**
+ * As próximas horas livres no primeiro ecrã (Essencial, Atelier e Mosaico): atalhos para as horas da secção dos horários.
+ * Levam data-atalho (e não data-quando nem data-contacto, que contam as horas e os toques só uma vez, na secção): o
+ * site.js tira as que passam e, ao tocar numa, pede a mesma hora da secção. Sem o script, levam à secção.
+ */
+export const proximasHoras = (ctx, quantas) => ctx.horarios.filter((horario) => !horario.escondida).slice(0, quantas);
+export const atalhoDaHora = (horario) => atributos({ href: '#horarios', 'data-atalho': horario.quando, 'data-atalho-quem': horario.quem });
+/** O dia curto, para os sítios pequenos: «Terça, 10 nov.» */
+const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+export const diaCurto = (horario) => `${horario.dia.split(/[-,]/)[0]}, ${Number(horario.quando.slice(8, 10))} ${MESES[Number(horario.quando.slice(5, 7)) - 1]}`;
 
 /**
  * A abertura que se pode desenhar com o que há: a escolhida (identidade.variantes.inicio), ou a mais parecida.

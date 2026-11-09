@@ -54,7 +54,8 @@
 }
 
 /* Versaletes: as etiquetas, as rubricas e os números das secções */
-.capa__rubrica,
+.capa__edicao,
+.capa__destino,
 .ficha li,
 .topo__nav a,
 .agenda__onde,
@@ -154,45 +155,65 @@
   }
 }
 
-/* ---------- A capa ---------- */
+/* ---------- A capa de revista (editorial.js) ---------- */
 .capa {
-  padding-top: clamp(36px, 6vw, 72px);
+  padding-top: clamp(20px, 4vw, 44px);
   overflow: hidden;
 }
 
-.capa__grelha {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: end;
+/* O nome como o título da revista: a letra divide a largura pela medida do nome (editorial.js, nomeDaCapa), para o
+   encher; as quebras de linha do telemóvel e as do ecrã largo são diferentes */
+.capa__cabeca {
+  container-type: inline-size;
 }
 
-.capa__rubrica {
+.capa__nome {
+  --tamanho: min(calc(100cqi / var(--m-movel)), 30cqi);
+  font-family: var(--letra-titulos);
+  font-size: calc((100vw - 40px) / var(--m-movel));
+  font-size: var(--tamanho);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.capa__nome br {
+  display: none;
+}
+
+/* A linha da edição: a profissão e onde, entre dois filetes */
+.capa__edicao {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  margin-bottom: 22px;
-  color: var(--acento-texto);
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-top: 10px;
+  padding-block: 9px;
+  border-top: 2px solid var(--texto);
+  border-bottom: 1px solid var(--texto);
 }
 
-.capa__rubrica::before {
-  content: '';
-  width: 40px;
-  height: 1.5px;
-  background: currentColor;
+/* No telemóvel: a fotografia e, ao lado, as chamadas; por baixo, a chamada principal e o resto */
+.capa__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: 'foto sumario' 'titulo titulo' 'texto texto';
+  gap: 22px 20px;
+  margin-top: 22px;
 }
 
-.capa__rubrica span + span::before {
-  content: '·';
-  margin-right: 14px;
+.capa:not(:has(.capa__sumario)) .capa__grelha,
+.capa:has(.capa__equipa) .capa__grelha {
+  grid-template-areas: 'foto foto' 'titulo titulo' 'sumario sumario' 'texto texto';
 }
 
 .capa__titulo {
+  grid-area: titulo;
   font-family: var(--letra-titulos);
-  font-size: clamp(44px, 6.6vw, 94px);
+  font-size: clamp(36px, 5.4vw, 78px);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.02;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -201,95 +222,28 @@
   color: var(--acento-texto);
 }
 
-.capa__entrada {
-  max-width: 36ch;
-  margin-top: 26px;
-  color: var(--texto-suave);
-  font-size: clamp(18px, 1.6vw, 21px);
-  line-height: 1.5;
-}
-
-.capa .linguas {
-  margin-top: 12px;
-}
-
-.capa__estado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 22px;
-  margin-top: 26px;
-}
-
-.ver-horarios {
-  font-weight: 600;
-}
-
-.capa .botoes {
-  margin-top: 26px;
-}
-
-.capa__retrato {
+.capa__fotografia {
   position: relative;
-  padding-bottom: 6px;
+  grid-area: foto;
 }
 
-.capa__retrato img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.capa__retrato figcaption {
-  position: relative;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--linha);
-  color: var(--texto-suave);
-  font-family: var(--letra-titulos);
-  font-size: 16px;
-  font-style: italic;
-}
-
-/* Numa clínica, a equipa na capa: até três retratos lado a lado, cada um com o nome, como a equipa de uma revista (o do
-   meio um pouco mais acima) */
-.capa__equipa {
-  display: grid;
-  grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-}
-
+.capa__retrato img,
+.capa__sala img,
 .capa__cara img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
-.capa__equipa--1 .capa__cara img {
-  aspect-ratio: 4 / 5;
-}
-
-.capa__equipa--3 .capa__cara:nth-child(2) {
-  margin-bottom: 28px;
-}
-
-.capa__cara figcaption {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--linha);
-  color: var(--texto-suave);
-  font-family: var(--letra-titulos);
-  font-size: 15px;
-  font-style: italic;
-  line-height: 1.25;
-}
-
-/* O monograma gigante, em contorno, por trás do retrato (ou ao lado do título, sem fotografia) */
+/* Sem fotografia, a capa é tipográfica: o monograma grande, em contorno, num quadro */
 .capa__monograma {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  padding: 12%;
+  border: 1px solid var(--linha);
+  background: var(--superficie);
   color: var(--acento);
-  pointer-events: none;
 }
 
 .capa__monograma svg {
@@ -307,34 +261,127 @@
   vector-effect: non-scaling-stroke;
 }
 
-.capa__grelha--tipografica {
-  align-items: center;
+/* Numa clínica, a equipa: até três retratos lado a lado, cada um com o nome (o do meio um pouco mais acima) */
+.capa__equipa {
+  display: grid;
+  grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
 }
 
-.capa__grelha--tipografica .capa__monograma {
-  opacity: 0.8;
+.capa__equipa--3 .capa__cara:nth-child(2) {
+  margin-bottom: 22px;
 }
 
-.capa__sala img {
-  width: 100%;
-  max-height: 62vh;
-  object-fit: cover;
+.capa__cara figcaption {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-family: var(--letra-titulos);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.25;
 }
 
-.capa__grelha--sala {
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(28px, 4vw, 48px);
+/* As vagas num selo redondo, com fundo sólido, no canto da capa */
+.capa__selo {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 94px;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 0 4px var(--fundo);
+  color: var(--sobre-acento);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
 }
 
-.capa__grelha--sala .capa__titulo {
-  max-width: 16ch;
+.capa__selo--nao {
+  background: var(--superficie-forte);
+  color: var(--texto);
+}
+
+/* As chamadas secundárias: as primeiras áreas, cada uma a levar à secção delas, com a rubrica por cima */
+.capa__sumario {
+  display: grid;
+  grid-area: sumario;
+  align-content: center;
+}
+
+.capa__sumario > .capa__destino {
+  margin: 0;
+}
+
+.capa__sumario li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.capa__sumario a {
+  display: grid;
+  gap: 4px;
+  padding-block: 12px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.capa__chamada {
+  font-family: var(--letra-titulos);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.capa__destino {
+  color: var(--acento-texto);
+}
+
+.capa__sumario a:hover .capa__chamada {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.capa__texto {
+  grid-area: texto;
+}
+
+.capa__entrada {
+  max-width: 40ch;
+  color: var(--texto-suave);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+
+.capa .linguas {
+  margin-top: 10px;
+}
+
+.ver-horarios {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.capa .botoes {
+  margin-top: 22px;
 }
 
 /* A ficha técnica no fundo da capa */
 .ficha {
   display: flex;
   flex-wrap: wrap;
-  margin-top: clamp(36px, 5vw, 64px);
+  margin-top: clamp(32px, 5vw, 56px);
   border-top: 1.5px solid var(--texto);
   border-bottom: 1px solid var(--linha);
 }
@@ -367,18 +414,102 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Numa clínica, o selo fica numa faixa à direita das caras, para não tapar nenhuma */
+.capa__fotografia:has(.capa__equipa):has(.capa__selo) {
+  padding-right: 78px;
+}
+
+.capa:has(.capa__equipa) .capa__selo {
+  top: 6px;
+  right: -6px;
+}
+
+@media (max-width: 760px) {
+  .capa__nome .capa__quebra-movel {
+    display: inline;
+  }
+}
+
+/* Num ecrã largo: a fotografia à esquerda, alta; à direita, a chamada principal, as chamadas numa fila e os botões */
+@media (min-width: 761px) {
+  .capa__nome {
+    --tamanho: min(calc(100cqi / var(--m-larga)), 176px);
+    font-size: var(--tamanho);
+    letter-spacing: max(-0.02em, calc((100cqi - var(--tamanho) * var(--m-larga)) / var(--n-larga) - 0.02em));
+  }
+
+  .capa__nome .capa__quebra-larga {
+    display: inline;
+  }
+
+  /* Numa clínica, o selo fica por baixo das caras, no espaço livre da coluna */
+  .capa__fotografia:has(.capa__equipa):has(.capa__selo) {
+    padding-right: 0;
+  }
+
+  .capa:has(.capa__equipa) .capa__selo {
+    top: calc(100% + 28px);
+    right: auto;
+    left: 8px;
+  }
+
+  /* Em regras separadas: um browser sem :has() deixava cair a regra toda */
   .capa__grelha {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'foto titulo' 'foto sumario' 'foto texto';
+    gap: 28px clamp(32px, 5vw, 72px);
+    margin-top: 32px;
   }
 
-  .capa__retrato,
-  .capa__equipa {
-    max-width: 460px;
+  .capa:not(:has(.capa__sumario)) .capa__grelha,
+  .capa:has(.capa__equipa) .capa__grelha {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'foto titulo' 'foto sumario' 'foto texto';
+    gap: 28px clamp(32px, 5vw, 72px);
+    margin-top: 32px;
   }
 
-  .capa__grelha--tipografica .capa__monograma {
-    max-width: 320px;
+  .capa__retrato img,
+  .capa__sala img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .capa__cara img {
+    aspect-ratio: 2 / 3;
+  }
+
+  .capa__monograma {
+    aspect-ratio: 4 / 5;
+  }
+
+  .capa__selo {
+    top: -18px;
+    right: -18px;
+    width: 116px;
+    font-size: 12px;
+  }
+
+  .capa__sumario {
+    align-content: start;
+    gap: 2px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--texto);
+  }
+
+  .capa__sumario ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .capa__sumario li + li {
+    border-top: 0;
+  }
+
+  .capa__sumario a {
+    padding-block: 14px 0;
   }
 }
 
@@ -1009,17 +1140,35 @@
   line-height: 0.8;
 }
 
-/* ---------- O movimento "revelar": ao abrir, o título sobe e o retrato descobre-se de cima para baixo (só se a pessoa
-   não pedir menos movimento; sem JavaScript) ---------- */
+/* ---------- O movimento "revelar": ao abrir, o nome e o título sobem, a fotografia descobre-se de cima para baixo e o
+   selo cai no canto (só se a pessoa não pedir menos movimento; sem JavaScript) ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  .capa__nome,
   .capa__titulo {
     animation: editorial-subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
+  .capa__titulo {
+    animation-delay: 0.15s;
+  }
+
   .capa__retrato img,
   .capa__cara img,
-  .capa__sala {
+  .capa__sala img,
+  .capa__monograma {
     animation: editorial-descobrir 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
+  }
+
+  /* O selo cai no canto, como um autocolante, depois da fotografia */
+  .capa__selo {
+    animation: editorial-selo 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.8s both;
+  }
+}
+
+@keyframes editorial-selo {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(1.3);
   }
 }
 

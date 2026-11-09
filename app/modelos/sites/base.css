@@ -8,6 +8,17 @@
   box-sizing: border-box;
 }
 
+/* Na página inicial, o nome já está no primeiro ecrã de cada família: no cabeçalho fica só o monograma, e o nome
+   continua lá para os leitores de ecrã (familias/*.js, cabecalho) */
+.topo__nome--na-capa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* As palavras com hífen da frase de abertura (familias/comuns.js, semPartir): inteiras numa linha */
 .junto {
   white-space: nowrap;

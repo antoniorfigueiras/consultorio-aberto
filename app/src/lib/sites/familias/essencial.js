@@ -1,10 +1,14 @@
-// Família Essencial: o site de saúde que as pessoas esperam encontrar. Fundo branco, uma só letra (Figtree), o texto
-// ao lado da fotografia de cantos redondos, uma faixa de confiança com vistos, cartões simples com uma linha fina, a
-// lista de preços como uma tabela e os contactos num cartão. Sem padrões gerados: a identidade está nas cores e no
-// monograma (as iniciais num quadrado da cor do acento).
+// Família Essencial: o site de saúde que as pessoas esperam encontrar. Fundo branco, uma só letra (Figtree), a abertura
+// como o cartão de perfil de um diretório de saúde (a fotografia redonda, o nome, uma lista com vistos, as vagas e os
+// botões, e as próximas horas ao lado), cartões simples com uma linha fina, a lista de preços como uma tabela e os
+// contactos num cartão. Sem padrões gerados: a identidade está nas cores e no monograma (as iniciais num quadrado da cor
+// do acento).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
+import {
+  atalhoDaHora, atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, proximasHoras, semPartir, servicoDaPrimeira,
+  textoCorrido,
+} from './comuns.js';
 
 const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -13,7 +17,7 @@ function cabecalho(ctx, opcoes = {}) {
   const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
   const marca = ctx.imagens.logotipo
     ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
-    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome${opcoes.interior ? '' : ' topo__nome--na-capa'}">${ctx.nome}</span>`;
   return html`<header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
@@ -30,40 +34,67 @@ function renderizar(ctx) {
   const { voz } = ctx;
   const inicio = inicioPossivel(ctx);
 
-  // ---------- O destaque: o texto e a fotografia lado a lado, e a faixa de confiança por baixo ----------
-  let imagem;
-  if (inicio === 'retrato') imagem = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
-  else if (inicio === 'sala') imagem = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 });
-  else imagem = html`<div class="destaque__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
-  let figura = html`<figure class="destaque__imagem">${imagem}</figure>`;
+  // ---------- A abertura: o cartão de perfil profissional, como num diretório de saúde ----------
+  // A frase por cima (ao lado, no computador) e o cartão: a fotografia redonda (ou o monograma), o nome, o título, uma
+  // lista curta com vistos (a cédula, onde, a primeira consulta, as línguas), as vagas e os botões. A apresentação vem a
+  // seguir ao cartão (no computador, por baixo da frase) e, no computador, as próximas horas livres ao lado do cartão.
+  // Nada de selos de «verificado» nem de avaliações: a publicidade em saúde não os deixa.
+  const monograma = html`<span class="perfil__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</span>`;
+  let capa = '';
+  let quem;
   if (inicio === 'retrato' && ctx.clinica) {
-    // Numa clínica, a equipa: até quatro cartões de cantos redondos, em grelha (com três, o primeiro ocupa a altura toda)
+    // Numa clínica, as caras da equipa em fila, umas por cima das outras (até quatro)
     const caras = carasDaEquipa(ctx, 4);
-    figura =
-      caras.length === 1
-        ? html`<figure class="destaque__imagem">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 480px, 90vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`
-        : html`<div class="destaque__equipa destaque__equipa--${caras.length}">${caras.map(
-            (membro, i) => html`<figure class="destaque__cara">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 240px, 45vw', prioridade: i === 0, largura: 480, altura: 600 })}</figure>`,
-          )}</div>`;
+    quem = html`<div class="perfil__caras perfil__caras--${caras.length}">${caras.map(
+      (membro, i) => html`<figure class="perfil__cara">${imagemHtml(membro.imagem, { tamanhos: '96px', prioridade: i === 0, largura: 240, altura: 240 })}</figure>`,
+    )}</div>`;
+  } else if (inicio === 'retrato') {
+    quem = html`<figure class="perfil__foto">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 1100px) 128px, 104px', prioridade: true, largura: 320, altura: 320 })}</figure>`;
+  } else {
+    // Com a fotografia do espaço, a capa do cartão (como a de um perfil), e o monograma por cima da beira dela
+    if (inicio === 'sala') capa = html`<figure class="perfil__capa">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 1100px) 440px, 90vw', prioridade: true, largura: 900, altura: 450 })}</figure>`;
+    quem = monograma;
   }
+  // A lista com vistos: cada linha com o principal e, por baixo, o pormenor
+  const servico = servicoDaPrimeira(ctx);
+  const ordens = [...new Set(ctx.equipa.map((membro) => membro.ordem).filter(Boolean))];
+  const credencial = ctx.clinica ? [ctx.selos[0], ordens.join(' · ')] : [html`Cédula profissional <span class="junto">n.º ${ctx.dados.cedula}</span>`, ctx.profissao.ordem];
+  const itens = [
+    credencial,
+    [ctx.consultasOnde.replace(/\.$/, '')],
+    servico && [servico.nome, [servico.duracao, servico.preco].filter(Boolean).join(' · ')],
+    ctx.linguas.outras.length ? [ctx.selos.find((selo) => selo.startsWith(`${voz.sessoes} em `))] : null,
+  ].filter((item) => item?.[0]);
+  const horas = proximasHoras(ctx, 4);
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   const partes = [
-    html`<section class="destaque destaque--${inicio}" id="inicio" aria-labelledby="t-inicio">
-  <div class="contentor destaque__grelha">
-    <div class="destaque__texto">
-      <p class="destaque__rotulo">${ctx.titulo}${ctx.cidade ? html` · ${ctx.cidade}` : ctx.online ? ' · Online' : ''}</p>
-      <h1 id="t-inicio" class="destaque__titulo">${semPartir(ctx.frase)}</h1>
-      <p class="destaque__resumo">${ctx.apresentacao}</p>
-      ${linguas}
-      <div class="destaque__estado">
-        ${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}
-        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
-      </div>
+    html`<section class="perfil perfil--${inicio}" id="inicio" aria-labelledby="t-inicio">
+  <div class="contentor perfil__grelha">
+    <h1 id="t-inicio" class="perfil__frase">${semPartir(ctx.frase)}</h1>
+    <div class="perfil__cartao${capa ? ' perfil__cartao--com-capa' : ''}">
+      ${capa}
+      <div class="perfil__quem">${quem}<div class="perfil__nomes"><p class="perfil__nome">${ctx.nome}</p><p class="perfil__titulo">${ctx.titulo}</p></div></div>
+      <ul class="perfil__lista">${itens.map(([principal, pormenor]) => html`<li>${VISTO}<span>${principal}${pormenor ? html`<span class="perfil__pormenor">${pormenor}</span>` : ''}</span></li>`)}</ul>
+      ${
+        ctx.vagas.texto || ctx.horarios.length
+          ? html`<div class="perfil__estado">${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}${
+              ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''
+            }</div>`
+          : ''
+      }
       <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
     </div>
-    ${figura}
+    <div class="perfil__sobre"><p class="perfil__resumo">${ctx.apresentacao}</p>${linguas}</div>
+    ${
+      horas.length
+        ? html`<aside class="perfil__horas" aria-labelledby="t-proximas" data-com-horarios>
+      <p class="perfil__horas-titulo" id="t-proximas">Próximas horas livres</p>
+      <ol>${horas.map((horario) => html`<li><a class="perfil__hora"${atalhoDaHora(horario)}><span class="perfil__hora-dia">${diaCurto(horario)}</span><strong>${horario.hora}</strong><span class="perfil__hora-onde">${horario.onde.split(' · ').map((parte) => html`<span>${parte}</span>`)}</span></a></li>`)}</ol>
+      <a class="perfil__todas" href="#horarios">Todas as horas ${SETA}</a>
+    </aside>`
+        : ''
+    }
   </div>
-  <div class="confianca"><ul class="contentor confianca__lista">${ctx.selos.map((selo) => html`<li>${VISTO}<span>${selo}</span></li>`)}</ul></div>
 </section>`,
   ];
 

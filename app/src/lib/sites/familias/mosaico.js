@@ -1,11 +1,15 @@
 // Família Mosaico: azulejo contemporâneo. Duas ou três cores fortes em blocos (os blocos da paleta), uma grelha
 // quadrada e azulejos de Truchet gerados a partir da semente; títulos em Bricolage Grotesque e texto em Instrument
-// Sans. A abertura é um bloco de cor com um azulejo redondo (o retrato, a sala ou o monograma); as áreas, os preços e
-// os horários são azulejos; os contactos fecham com uma faixa de azulejos.
+// Sans. A abertura é uma grelha de azulejos de cor (o nome, a frase, a fotografia, as vagas, a próxima hora, a primeira
+// consulta, onde e o azulejo de marcar); as áreas, os preços e os horários são azulejos; os contactos fecham com uma
+// faixa de azulejos.
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
+import {
+  atalhoDaHora, atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, proximasHoras, semPartir,
+  servicoDaPrimeira, textoCorrido,
+} from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -16,7 +20,7 @@ function cabecalho(ctx, opcoes = {}) {
   const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
   const marca = ctx.imagens.logotipo
     ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
-    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome${opcoes.interior ? '' : ' topo__nome--na-capa'}">${ctx.nome}</span>`;
   return html`<header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
@@ -34,43 +38,70 @@ function renderizar(ctx) {
   const semente = ctx.identidade.semente;
   const inicio = inicioPossivel(ctx);
 
-  // ---------- A abertura: um bloco de cor com o texto, e o azulejo redondo ----------
-  let azulejo;
-  if (inicio === 'retrato') azulejo = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
-  else if (inicio === 'sala') azulejo = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 });
-  else azulejo = html`<div class="redondo__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
-  let redondo = html`<figure class="redondo">${azulejo}</figure>`;
+  // ---------- A abertura: uma grelha de azulejos ----------
+  // Cada coisa no seu azulejo, nas cores da paleta: o nome, a frase (larga), a fotografia (quadrada; numa clínica, as caras
+  // da equipa), as vagas, a próxima hora livre em grande, a primeira consulta, onde, e o azulejo escuro de marcar. Duas
+  // colunas no telemóvel e quatro no computador (mosaico.css). Nunca texto por cima dos azulejos gerados.
+  let foto;
   if (inicio === 'retrato' && ctx.clinica) {
-    // Numa clínica, a equipa: até quatro azulejos redondos sobre os azulejos gerados (com uma pessoa só, o de sempre)
+    // Numa clínica, as caras da equipa: até quatro azulejos redondos sobre os azulejos gerados
     const caras = carasDaEquipa(ctx, 4);
-    redondo =
-      caras.length === 1
-        ? html`<figure class="redondo">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 420px, 80vw', prioridade: true, largura: 800, altura: 800 })}</figure>`
-        : html`<div class="redondos redondos--${caras.length}">${caras.map(
-            (membro, i) => html`<figure class="redondo">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 200px, 40vw', prioridade: i === 0, largura: 400, altura: 400 })}</figure>`,
-          )}</div>`;
+    foto = html`<div class="ladrilho ladrilho--foto ladrilho--padrao"><div class="ladrilho__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|abertura`, { colunas: 4, linhas: 4 }))}</div><div class="redondos redondos--${caras.length}">${caras.map(
+      (membro, i) => html`<figure class="redondo">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 861px) 220px, 22vw', prioridade: i === 0, largura: 400, altura: 400 })}</figure>`,
+    )}</div></div>`;
+  } else if (inicio === 'retrato' || inicio === 'sala') {
+    const imagem = inicio === 'retrato' ? ctx.imagens.retrato : { ...ctx.imagens.galeria[0], alt: '' };
+    foto = html`<figure class="ladrilho ladrilho--foto">${imagemHtml(imagem, { tamanhos: '(min-width: 861px) 600px, 46vw', prioridade: true, largura: 800, altura: 800 })}</figure>`;
+  } else {
+    // Sem fotografia, o monograma num azulejo redondo, sobre os azulejos gerados
+    foto = html`<div class="ladrilho ladrilho--foto ladrilho--padrao"><div class="ladrilho__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|abertura`, { colunas: 4, linhas: 4 }))}</div><figure class="redondo"><div class="redondo__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div></figure></div>`;
   }
+  // As vagas; sem elas no site, a cédula (ou a equipa), para o azulejo ao lado da fotografia nunca ficar vazio
+  const vagas = ctx.vagas.texto
+    ? html`<div class="ladrilho ladrilho--vagas ladrilho--vagas-${ctx.vagas.estado}"><span class="ladrilho__rotulo">Vagas</span><p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p></div>`
+    : html`<div class="ladrilho ladrilho--vagas"><span class="ladrilho__rotulo">${ctx.clinica ? 'A equipa' : 'Cédula profissional'}</span><p class="ladrilho__medio">${ctx.clinica ? ctx.selos[0] : `n.º ${ctx.dados.cedula}`}</p></div>`;
+  // A próxima hora livre em grande (as três primeiras vão no HTML e vê-se a primeira que não passou; o site.js tira as
+  // que passam e, sem nenhuma, o azulejo sai)
+  const horas = proximasHoras(ctx, 3);
+  const hora = horas.length
+    ? html`<div class="ladrilho ladrilho--hora" data-com-horarios><span class="ladrilho__rotulo">Próxima hora livre</span><ol>${horas.map(
+        (horario) => html`<li><a${atalhoDaHora(horario)}><strong class="ladrilho__grande">${horario.hora}</strong><span>${diaCurto(horario)} · ${horario.onde}</span></a></li>`,
+      )}</ol><a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a></div>`
+    : '';
+  const servico = servicoDaPrimeira(ctx);
+  const primeira = servico
+    ? html`<div class="ladrilho ladrilho--primeira"><span class="ladrilho__rotulo">${servico.nome}</span>${servico.preco ? html`<p class="ladrilho__grande">${servico.preco}</p>` : ''}${
+        servico.duracao ? html`<p>${servico.duracao}</p>` : ''
+      }</div>`
+    : '';
+  // Onde: a cidade em grande e, por baixo, se é no consultório (ou na clínica), online ou as duas
+  const local = ctx.clinica ? 'Na clínica' : 'No consultório';
+  const onde = html`<div class="ladrilho ladrilho--onde"><span class="ladrilho__rotulo">Onde</span><p class="ladrilho__medio">${ctx.cidade || (ctx.online ? 'Online' : local)}</p>${
+    ctx.cidade ? html`<p>${ctx.online ? `${local} e online` : local}</p>` : ctx.online ? html`<p>Por videochamada</p>` : ''
+  }</div>`;
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   const partes = [
     html`<section class="abertura abertura--${inicio}" id="inicio" aria-labelledby="t-inicio">
-  <div class="contentor abertura__grelha">
-    <div class="abertura__bloco">
-      <p class="abertura__quem">${ctx.titulo}${ctx.cidade ? html`<span>${ctx.cidade}</span>` : ctx.online ? html`<span>Online</span>` : ''}</p>
+  <div class="contentor ladrilhos">
+    <div class="ladrilho ladrilho--nome"><span class="ladrilho__rotulo">${ctx.titulo}</span><p class="ladrilho__nome">${ctx.nome}</p></div>
+    <div class="ladrilho ladrilho--frase">
       <h1 id="t-inicio" class="abertura__titulo">${semPartir(ctx.frase)}</h1>
       <p class="abertura__entrada">${ctx.apresentacao}</p>
       ${linguas}
-      <div class="abertura__estado">
-        ${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}
-        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
+    </div>
+    <div class="ladrilho ladrilho--marcar">
+      <div class="ladrilho__marcar">
+        ${ctx.vagas.estado === 'nao' ? html`<p>${ctx.voz.semVagas}</p>` : html`<p class="ladrilho__medio">${ctx.botoes.tituloContactos}</p>`}
+        <div class="botoes">${botao('botao--claro', ctx.botoes.principal)}${botao('botao--linha-clara', ctx.botoes.secundario)}</div>
       </div>
-      <div class="botoes">${botao('botao--escuro', ctx.botoes.principal)}${botao('botao--linha-escura', ctx.botoes.secundario)}</div>
+      <div class="ladrilho__faixa" aria-hidden="true">${cru(azulejos(`${semente}|marcar`, { colunas: 2, linhas: 2 }))}</div>
     </div>
-    <div class="abertura__lado">
-      <div class="abertura__azulejos" aria-hidden="true">${cru(azulejos(`${semente}|abertura`, { colunas: 4, linhas: 4 }))}</div>
-      ${redondo}
-    </div>
+    ${foto}
+    ${vagas}
+    ${hora}
+    ${primeira}
+    ${onde}
   </div>
-  <div class="contentor"><ul class="selos">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul></div>
 </section>`,
   ];
 

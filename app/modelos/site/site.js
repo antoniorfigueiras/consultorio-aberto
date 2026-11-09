@@ -17,6 +17,18 @@
   if (!document.querySelector('[data-quando]')) {
     for (const parte of document.querySelectorAll('[data-com-horarios]')) parte.hidden = true;
   }
+  // As próximas horas do primeiro ecrã (familias/comuns.js, atalhoDaHora) saem quando passam, como as da secção; um toque
+  // numa pede a mesma hora da secção (as perguntas em 3 toques, ou o WhatsApp), e as estatísticas contam-na lá
+  for (const atalho of document.querySelectorAll('[data-atalho]')) {
+    if (atalho.dataset.atalho <= momento) (atalho.closest('li') ?? atalho).remove();
+  }
+  document.addEventListener('click', (evento) => {
+    const atalho = evento.target.closest('a[data-atalho]');
+    const hora = atalho && [...document.querySelectorAll('[data-quando]')].find((li) => li.dataset.quando === atalho.dataset.atalho && li.dataset.quem === atalho.dataset.atalhoQuem);
+    if (!hora) return;
+    evento.preventDefault();
+    hora.querySelector('a').click();
+  });
 
   // Numa clínica, «Com quem?» (familias/comuns.js, escolhaDeQuem): «O mais cedo possível» mostra as primeiras 8 horas de
   // todos, e cada pessoa as suas (até 8). Quem já não tem horas (passaram) sai da escolha; com uma pessoa só, não há escolha.

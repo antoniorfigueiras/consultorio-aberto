@@ -1,12 +1,16 @@
 // Família Atelier: uma sala acolhedora, em papel recortado. Areia e barro, com o acento tirado da fotografia; títulos
-// em Fraunces (suave) e texto em Figtree. A abertura é um arco (a forma de uma porta) sobre uma forma orgânica gerada,
-// com um sublinhado como que feito à mão; as áreas são seixos, os serviços etiquetas com sombra, o consultório um
-// percurso de arcos, e as secções separam-se com ondas. Tudo gerado a partir da semente de cada site.
+// em Fraunces (suave) e texto em Figtree. A abertura começa por um arco (a forma de uma porta) sobre uma forma orgânica
+// gerada, com um seixo das vagas e da próxima hora na base, e a frase com um sublinhado como que feito à mão; as áreas
+// são seixos, os serviços etiquetas com sombra, o consultório um percurso de arcos, e as secções separam-se com ondas.
+// Tudo gerado a partir da semente de cada site.
 import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
+import {
+  atalhoDaHora, atributosDaHora, carasDaEquipa, colunasComTexto, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, proximasHoras, semPartir,
+  textoCorrido,
+} from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -40,7 +44,7 @@ function cabecalho(ctx, opcoes = {}) {
   const prefixo = opcoes.interior ? (ctx.ligacoes.linkInicio ?? '') : '';
   const marca = ctx.imagens.logotipo
     ? html`<img class="topo__logotipo" src="${ctx.imagens.logotipo.src}" alt="${ctx.nome}" height="44"${atributos({ 'data-tom': ctx.imagens.logotipo.tom })}>`
-    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome">${ctx.nome}</span>`;
+    : html`<span class="topo__monograma">${cru(ctx.identidade.monograma)}</span><span class="topo__nome${opcoes.interior ? '' : ' topo__nome--na-capa'}">${ctx.nome}</span>`;
   return html`<header class="topo">
   <div class="contentor topo__linha">
     <a class="topo__marca" href="${prefixo}#inicio">${marca}</a>
@@ -58,42 +62,57 @@ function renderizar(ctx) {
   const semente = ctx.identidade.semente;
   const inicio = inicioPossivel(ctx);
 
-  // ---------- A abertura: o texto e um arco sobre uma forma orgânica ----------
-  const estado = html`<div class="abertura__estado">
-        ${ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}
-        ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
-      </div>`;
+  // ---------- A abertura: o arco ----------
+  // No telemóvel, o arco vem primeiro: o retrato (ou a sala, ou o monograma sobre a forma orgânica gerada), com um seixo
+  // de fundo sólido por cima da base dele, com as vagas e a próxima hora livre. Depois, o nome, a frase com o sublinhado
+  // à mão e o botão principal em forma de seixo. No computador, o arco fica à direita e o texto à esquerda.
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   let dentroDoArco;
-  if (inicio === 'retrato') dentroDoArco = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 });
-  else if (inicio === 'sala') dentroDoArco = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 });
+  if (inicio === 'retrato') dentroDoArco = imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 861px) 440px, 80vw', prioridade: true, largura: 800, altura: 1000 });
+  else if (inicio === 'sala') dentroDoArco = imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 861px) 440px, 80vw', prioridade: true, largura: 800, altura: 1000 });
   else dentroDoArco = html`<div class="arco__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
   let arco = html`<figure class="arco">${dentroDoArco}</figure>`;
   if (inicio === 'retrato' && ctx.clinica) {
     // Numa clínica, a equipa: até três arcos lado a lado, o do meio mais alto (com uma pessoa só, o arco de sempre)
     const caras = carasDaEquipa(ctx, 3);
-    const tamanhos = `(min-width: 900px) ${Math.round(460 / caras.length)}px, ${Math.round(80 / caras.length)}vw`;
+    const tamanhos = `(min-width: 861px) ${Math.round(440 / caras.length)}px, ${Math.round(88 / caras.length)}vw`;
     arco =
       caras.length === 1
-        ? html`<figure class="arco">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 900px) 460px, 80vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`
+        ? html`<figure class="arco">${imagemHtml(caras[0].imagem, { tamanhos: '(min-width: 861px) 440px, 80vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`
         : html`<div class="arcos arcos--${caras.length}" style="--caras:${caras.length}">${caras.map(
             (membro, i) => html`<figure class="arco">${imagemHtml(membro.imagem, { tamanhos, prioridade: i === 0, largura: 600, altura: 1000 })}</figure>`,
           )}</div>`;
   }
+  // O seixo da base do arco: as vagas e a próxima hora livre (as três primeiras vão no HTML e vê-se a primeira que ainda
+  // não passou; o site.js tira as que passam)
+  const horas = proximasHoras(ctx, 3);
+  const seixo =
+    ctx.vagas.texto || horas.length
+      ? html`<div class="seixo-vagas" style="${formaDeSeixoComTexto(semente, 'vagas')}">${
+          ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''
+        }${
+          horas.length
+            ? html`<div class="seixo-vagas__horas" data-com-horarios><p>Próxima hora livre</p><ol>${horas.map(
+                (horario) => html`<li><a${atalhoDaHora(horario)}><strong>${diaCurto(horario)}, ${horario.hora}</strong> ${SETA}</a></li>`,
+              )}</ol></div>`
+            : ''
+        }</div>`
+      : '';
   const partes = [
     html`<section class="abertura abertura--${inicio}" id="inicio" aria-labelledby="t-inicio">
   <div class="contentor abertura__grelha">
-    <div class="abertura__texto">
-      <p class="abertura__quem">${ctx.titulo}${ctx.cidade ? html` · ${ctx.cidade}` : ctx.online ? ' · Online' : ''}</p>
-      <h1 id="t-inicio" class="abertura__titulo">${fraseSublinhada(ctx.frase, semente)}</h1>
-      <p class="abertura__entrada">${ctx.apresentacao}</p>
-      ${linguas}
-      ${estado}
-      <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
-    </div>
     <div class="abertura__arco">
       <div class="abertura__forma" aria-hidden="true">${cru(forma(`${semente}|abertura`, { classe: 'p2' }))}</div>
       ${arco}
+      ${seixo}
+    </div>
+    <div class="abertura__texto">
+      <p class="abertura__quem"><span class="abertura__nome">${ctx.nome}</span> ${ctx.titulo}${ctx.cidade ? html` · ${ctx.cidade}` : ctx.online ? ' · Online' : ''}</p>
+      <h1 id="t-inicio" class="abertura__titulo">${fraseSublinhada(ctx.frase, semente)}</h1>
+      <div class="botoes"><span class="abertura__marcar" style="${formaDeSeixoComTexto(semente, 'botao').replace('border-radius:', '--forma:')}">${botao('botao--acento', ctx.botoes.principal)}</span>${botao('botao--linha', ctx.botoes.secundario)}</div>
+      <p class="abertura__entrada">${ctx.apresentacao}</p>
+      ${linguas}
+      ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
     </div>
   </div>
   <div class="contentor"><ul class="selos">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul></div>
