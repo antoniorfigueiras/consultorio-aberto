@@ -62,9 +62,9 @@ export function normalizarHorarios(entrada, agora = agoraEmLisboa()) {
 }
 
 // A mensagem de WhatsApp com que o paciente pede o horário
-// com: numa clínica, o nome de quem dá a consulta
-export const mensagemHorario = ({ dia, hora, onde, com = '' }) =>
-  `Olá, vi no seu site o horário livre de ${diaPorExtenso(dia)}, às ${hora}${com ? `, com ${com}` : ''} (${onde === 'online' ? 'consulta online' : 'no consultório'}). Gostava de o marcar.`;
+// com: numa clínica, o nome de quem dá a consulta; sessao: «consulta» ou «sessão», como a profissão diz
+export const mensagemHorario = ({ dia, hora, onde, com = '', sessao = 'consulta' }) =>
+  `Olá, vi no seu site o horário livre de ${diaPorExtenso(dia)}, às ${hora}${com ? `, com ${com}` : ''} (${onde === 'online' ? `${sessao} online` : 'no consultório'}). Gostava de o marcar.`;
 
 // ---------- Aviso no site ----------
 

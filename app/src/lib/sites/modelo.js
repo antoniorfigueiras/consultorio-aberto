@@ -200,10 +200,13 @@ const perguntaDoPedido = (nome, legenda, opcoes) =>
 
 export function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp, linkGenerico }) {
   const presencial = !online || Boolean(dados.morada?.trim() || dados.cidade?.trim());
+  // «Consulta» ou «sessão», como a profissão diz (na fisioterapia e na terapia da fala, sessões)
+  const { sessao, sessoes } = daProfissao(dados.profissao);
+  const varias = sessoes.toLowerCase();
   const perguntas = [
-    perguntaDoPedido('primeira', 'É a primeira consulta?', [
-      ['Sim, é a primeira', 'uma primeira consulta'],
-      ['Já tive consultas', `uma nova consulta (já tive consultas ${clinica ? 'convosco' : 'consigo'})`],
+    perguntaDoPedido('primeira', `É a primeira ${sessao}?`, [
+      ['Sim, é a primeira', `uma primeira ${sessao}`],
+      [`Já tive ${varias}`, `uma nova ${sessao} (já tive ${varias} ${clinica ? 'convosco' : 'consigo'})`],
     ]),
     clinica && equipa.length > 1 ? perguntaDoPedido('com', 'Com quem?', [...equipa.map((membro) => [membro.nome, `com ${membro.nome}`]), ['Tanto faz', '']]) : '',
     perguntaDoPedido('para', 'Para quem é?', [...new Map((dados.paraQuem ?? []).filter((grupo) => PARA_QUEM_DO_PEDIDO[grupo]).map((grupo) => [PARA_QUEM_DO_PEDIDO[grupo][0], PARA_QUEM_DO_PEDIDO[grupo]])).values()]),
@@ -211,9 +214,9 @@ export function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp,
     perguntaDoPedido('horas', 'Que horas lhe dão mais jeito?', HORAS_DO_PEDIDO),
   ].join('');
   return `<dialog class="pedido" id="pedido" aria-labelledby="t-pedido">
-  <form class="pedido__caixa" data-whatsapp="${numeroInternacional(whatsapp)}" data-ola="Olá! Gostava de marcar">
+  <form class="pedido__caixa" data-whatsapp="${numeroInternacional(whatsapp)}" data-ola="Olá! Gostava de marcar" data-uma="uma ${sessao}">
     <div class="pedido__topo">
-      <h2 id="t-pedido">Marcar consulta</h2>
+      <h2 id="t-pedido">Marcar ${sessao}</h2>
       <button class="pedido__fechar" type="button" data-fechar aria-label="Fechar">${FECHAR}</button>
     </div>
     <p class="pedido__intro">Escolha com uns toques e o WhatsApp abre com a mensagem pronta a enviar.</p>${perguntas}

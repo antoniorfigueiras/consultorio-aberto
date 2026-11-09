@@ -5,7 +5,7 @@
 import { atributos, cru, html } from '../html.js';
 import { azulejos } from '../identidade/padroes.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -56,7 +56,7 @@ function renderizar(ctx) {
   <div class="contentor abertura__grelha">
     <div class="abertura__bloco">
       <p class="abertura__quem">${ctx.titulo}${ctx.cidade ? html`<span>${ctx.cidade}</span>` : ctx.online ? html`<span>Online</span>` : ''}</p>
-      <h1 id="t-inicio" class="abertura__titulo">${ctx.frase}</h1>
+      <h1 id="t-inicio" class="abertura__titulo">${semPartir(ctx.frase)}</h1>
       <p class="abertura__entrada">${ctx.apresentacao}</p>
       ${linguas}
       <div class="abertura__estado">

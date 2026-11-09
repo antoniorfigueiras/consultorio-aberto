@@ -3,7 +3,7 @@
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 import { emCidade } from '../../textos/cidades.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -11,8 +11,8 @@ const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // A frase de abertura com o fim em itálico, a partir da última vírgula: "Psicologia clínica para adultos, *em Braga e online.*"
 function fraseComItalico(frase) {
   const corte = frase.lastIndexOf(', ');
-  if (corte < 12 || corte > frase.length - 6) return html`${frase}`;
-  return html`${frase.slice(0, corte + 1)} <em>${frase.slice(corte + 2)}</em>`;
+  if (corte < 12 || corte > frase.length - 6) return html`${semPartir(frase)}`;
+  return html`${semPartir(frase.slice(0, corte + 1))} <em>${semPartir(frase.slice(corte + 2))}</em>`;
 }
 
 function cabecalho(ctx, opcoes = {}) {

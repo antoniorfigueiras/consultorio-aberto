@@ -4,7 +4,7 @@
 // monograma (as iniciais num quadrado da cor do acento).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, colunasComTexto, colunasPara, escolhaDeQuem, imagemHtml, inicioPossivel, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 
 const VISTO = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
@@ -52,7 +52,7 @@ function renderizar(ctx) {
   <div class="contentor destaque__grelha">
     <div class="destaque__texto">
       <p class="destaque__rotulo">${ctx.titulo}${ctx.cidade ? html` · ${ctx.cidade}` : ctx.online ? ' · Online' : ''}</p>
-      <h1 id="t-inicio" class="destaque__titulo">${ctx.frase}</h1>
+      <h1 id="t-inicio" class="destaque__titulo">${semPartir(ctx.frase)}</h1>
       <p class="destaque__resumo">${ctx.apresentacao}</p>
       ${linguas}
       <div class="destaque__estado">

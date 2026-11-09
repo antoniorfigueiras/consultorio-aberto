@@ -2,6 +2,9 @@
 // permitem, o menu, as perguntas frequentes e as listas em texto corrido.
 import { atributos, html } from '../html.js';
 
+/** As palavras com hífen («mexer-se», «rés-do-chão») ficam inteiras numa linha: nos títulos grandes partiam-se no hífen */
+export const semPartir = (texto) => texto.split(/(\s+)/).map((parte) => (/\p{L}-\p{L}/u.test(parte) ? html`<span class="junto">${parte}</span>` : html`${parte}`));
+
 /**
  * Uma imagem: <picture> com WebP (quando há srcset) ou só <img>. imagem: { src, srcset, alt } (de contexto.js).
  * largura e altura evitam saltos ao carregar; prioridade: a imagem principal do primeiro ecrã.

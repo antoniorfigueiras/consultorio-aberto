@@ -72,6 +72,11 @@ executar(async () => {
       'rita: na fisioterapia, "sessão" nos títulos, no menu e nos contactos (e não "consulta")',
       html.includes('>A primeira sessão</h2>') && html.includes('>Marque a sua primeira sessão</h2>') && html.includes('href="#consultas">Sessões</a>') && !html.includes('>A primeira consulta<'),
     );
+    // Também nos botões, no pedido em três toques e nas mensagens do WhatsApp (desde 9/11/2026)
+    verificar(
+      'rita: «Marcar sessão», e o pedido e o WhatsApp a dizer sessão',
+      html.includes('>Marcar sessão</a>') && !html.includes('Marcar consulta') && html.includes('>É a primeira sessão?</legend>') && html.includes(encodeURIComponent('gostaria de marcar uma sessão.')) && !html.includes(encodeURIComponent('uma consulta')),
+    );
     verificar('rita: sem consultas online, os horários livres são todos no consultório', !html.includes('id="online"') && !/data-quando="[^"]+"><a[^>]*>(?:(?!<\/a>).)*Online/.test(html));
     html = paginas.mosaico;
     verificar('nutricao: a equipa, cada um com a cédula da Ordem dos Nutricionistas', (html.match(/class="cartao-pessoa"/g) ?? []).length === 3 && html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'));

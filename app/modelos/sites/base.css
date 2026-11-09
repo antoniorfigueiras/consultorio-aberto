@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+/* As palavras com hífen da frase de abertura (familias/comuns.js, semPartir): inteiras numa linha */
+.junto {
+  white-space: nowrap;
+}
+
 /* A barra de scroll fina, nas cores da paleta do site (a do sistema destoava) */
 html {
   -webkit-text-size-adjust: 100%;
@@ -422,6 +427,25 @@ a[href^='mailto:'] {
 
 .barra-movel .botao {
   width: 100%;
+}
+
+/* Enquanto o botão principal da abertura está à vista (site.js), a barra sai por baixo e não se chega a ela com o
+   teclado; volta quando o botão sai do ecrã */
+.barra-movel {
+  transition: transform 0.25s ease, visibility 0s;
+}
+
+.barra-movel--escondida {
+  visibility: hidden;
+  transform: translateY(110%);
+  transition: transform 0.25s ease, visibility 0s 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-movel,
+  .barra-movel--escondida {
+    transition: none;
+  }
 }
 
 @media (min-width: 761px) {

@@ -51,10 +51,6 @@ body {
   font-size: 18px;
 }
 
-.junto {
-  white-space: nowrap;
-}
-
 /* As caixas têm o fundo do papel; numa secção desse mesmo fundo, passam ao da superfície, para se verem */
 .seccao[data-tom='claro'] :is(.cartoes-hora a, .seixos li:not(:nth-child(3n + 2)), .etiqueta, .caixa-ficha, .texto-macio, .passos-macios li, .sobre__formacao, .cartoes-texto a, .perguntas details) {
   background: var(--superficie);

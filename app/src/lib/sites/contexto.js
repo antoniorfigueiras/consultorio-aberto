@@ -128,13 +128,13 @@ export function contextoDoSite(cliente, ligacoes) {
   const naRede = dados.rede === 'sim';
   // O botão «Marcar online» só com a forma «Na minha agenda online» (lib/agenda/agenda.js)
   const marcacao = semVagas || formaDeMarcar(dados) !== 'link' ? '' : dados.marcacaoOnline || '';
-  const whatsappLink = linkWhatsapp(whatsapp, 'Olá, gostaria de marcar uma consulta.');
+  const whatsappLink = linkWhatsapp(whatsapp, `Olá, gostaria de marcar uma ${sessao}.`);
   const telLink = `tel:+${numeroInternacional(dados.telefone)}`;
   const principal = semVagas
     ? { texto: 'Lista de espera', link: linkWhatsapp(whatsapp, 'Olá, gostava de ficar na sua lista de espera.'), contacto: 'lista' }
     : marcacao
       ? { texto: 'Marcar online', link: marcacao, contacto: 'marcacao' }
-      : { texto: 'Marcar consulta', link: whatsappLink, contacto: 'whatsapp' };
+      : { texto: `Marcar ${sessao}`, link: whatsappLink, contacto: 'whatsapp' };
   const mensagem = { texto: 'Enviar mensagem', link: whatsappLink, contacto: 'whatsapp' };
   const ligar = { texto: 'Ligar', link: telLink, contacto: 'telefone' };
   const colegas = { texto: 'Colegas com vagas', link: `${ligacoes.urlRede ?? '/rede/'}${encodeURIComponent(cliente.slug ?? '')}`, contacto: 'rede' };
@@ -163,7 +163,7 @@ export function contextoDoSite(cliente, ligacoes) {
       // Para o pedido em 3 toques, quando se toca na hora (site.js): «Terça-feira, 4 de março, às 15:00, com Ana, no consultório»
       resumo: `${dia}, às ${horario.hora}${com ? `, com ${com}` : ''}, ${ONDE[horario.onde].toLowerCase()}`,
       escondida: i >= MAXIMO_NO_SITE,
-      link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com })),
+      link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com, sessao })),
     };
   });
   // As pessoas com horas, pela ordem da equipa: o «Com quem?» só aparece com duas ou mais

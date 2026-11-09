@@ -116,13 +116,21 @@
         abrirWhatsappDaHora(`${daHora}${respostas ? ` Seria ${respostas}.` : ''}`);
         return;
       }
-      const consulta = frase('primeira') || 'uma consulta';
+      const consulta = frase('primeira') || formulario.dataset.uma || 'uma consulta';
       const detalhes = ['com', 'para', 'onde'].map(frase).filter(Boolean);
       const mensagem = `${formulario.dataset.ola} ${consulta}${detalhes.length ? `, ${detalhes.join(', ')}` : ''}.${frase('horas') ? ` ${frase('horas')}` : ''}`;
       enviar({ tipo: 'whatsapp' });
       pedido.close();
       location.href = `https://wa.me/${formulario.dataset.whatsapp}?text=${encodeURIComponent(mensagem)}`;
     });
+  }
+
+  // No telemóvel, a barra de marcar (pagina.js, barraMovel) só entra quando o botão principal da abertura sai do ecrã:
+  // os dois juntos repetiam-se. Sem este script, a barra fica sempre, como antes.
+  const barra = document.querySelector('.barra-movel');
+  const doTopo = document.querySelector('#inicio [data-contacto]');
+  if (barra && doTopo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting)).observe(doTopo);
   }
 
   if (!config.estatisticas) return;

@@ -6,18 +6,16 @@ import { atributos, cru, html } from '../html.js';
 import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, colunasComTexto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, colunasComTexto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
 // As palavras com hífen (mexer-se, diz-me) não se partem ao fim da linha
-const semPartir = (texto) => texto.split(/(\s+)/).map((parte) => (/\p{L}-\p{L}/u.test(parte) ? html`<span class="junto">${parte}</span>` : html`${parte}`));
-
 // A frase de abertura com o fim sublinhado à mão, a partir da última vírgula
 function fraseSublinhada(frase, semente) {
   const corte = frase.lastIndexOf(', ');
   if (corte < 12 || corte > frase.length - 6) return html`${semPartir(frase)}`;
-  return html`${semPartir(frase.slice(0, corte + 1))} <span class="sublinhado">${frase.slice(corte + 2)}${cru(sublinhado(`${semente}|capa`))}</span>`;
+  return html`${semPartir(frase.slice(0, corte + 1))} <span class="sublinhado">${semPartir(frase.slice(corte + 2))}${cru(sublinhado(`${semente}|capa`))}</span>`;
 }
 
 // Cada seixo com a sua forma (os raios dos cantos), tirada da semente e do nome: dois sites nunca têm os mesmos seixos
