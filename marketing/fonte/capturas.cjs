@@ -109,7 +109,7 @@ async function prepararDados(app) {
   ];
   // E uma clínica, com equipa, em Mosaico, com o petróleo e as caras da equipa na abertura ("A equipa")
   pedidos.push({
-    tipo: 'clinica', nome: 'Clínica Mente Serena', titulo: 'Clínica de psicologia', cedula: '', ers: 'E000003', entidade: 'Mente Serena, Lda.', email: 'ola@example.com',
+    tipo: 'clinica', nome: 'Clínica Exemplo', titulo: 'Clínica de psicologia', cedula: '', ers: 'E000003', entidade: 'Clínica Exemplo, Lda.', email: 'ola@example.com',
     paraQuem: ['Adultos', 'Adolescentes', 'Casais'], areas: ['Ansiedade', 'Luto', 'Relações'], vagas: 'sim',
     identidade: { familia: 'mosaico', semente: 'mente-serena', matiz: 195, croma: 0.078, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'retrato' } },
     equipa: [
@@ -134,14 +134,14 @@ async function prepararDados(app) {
     // Como no site de exemplo: a mesma identidade (a Editorial, com o retrato), com as fotografias do consultório (as de
     // modelos/exemplo)
     await guardarNoPainel(admin, base, 'Inês Exemplo', { ...textos, identidade: EXEMPLO.identidade });
-    for (const nome of ['Inês Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) await juntarFotografiasDoExemplo(admin, clientePorNome(base, nome).id);
+    for (const nome of ['Inês Exemplo', 'Marta Exemplo', 'Clínica Exemplo']) await juntarFotografiasDoExemplo(admin, clientePorNome(base, nome).id);
     // Os retratos, de modelos do Pexels: o da Inês (o do site de exemplo) e os da equipa da clínica
     await enviarImagem(admin, `/api/clientes/${clientePorNome(base, 'Inês Exemplo').id}/fotografia`, { fotografia: path.join(a.APP, 'modelos/exemplo', EXEMPLO.fotografia) });
-    const clinica = clientePorNome(base, 'Clínica Mente Serena');
+    const clinica = clientePorNome(base, 'Clínica Exemplo');
     for (const [i, retrato] of ['equipa-ana', 'equipa-bruno', 'equipa-carla'].entries()) {
       await enviarImagem(admin, `/api/clientes/${clinica.id}/imagens`, { ficheiro: path.join(__dirname, 'fotografias', `${retrato}.jpg`) }, { tipo: 'equipa', membro: clinica.dados.equipa[i].id });
     }
-    for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo', 'Clínica Mente Serena']) {
+    for (const nome of ['Inês Exemplo', 'Rui Exemplo', 'Marta Exemplo', 'Clínica Exemplo']) {
       const publicado = await a.publicar(admin, clientePorNome(base, nome).id);
       if (publicado.status !== 200) throw new Error(`Não consegui publicar ${nome}.`);
     }
@@ -161,7 +161,7 @@ async function prepararDados(app) {
     const horariosLivres = proximosDiasUteis(4).map((dia, i) => ({ dia, hora: horas[i][0], onde: horas[i][1] }));
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ horariosLivres }, cliente) });
     await a.publicar(admin, ines.id);
-    return { slug: ines.slug, cliente, admin, clinica: clientePorNome(base, 'Clínica Mente Serena').slug, marta: clientePorNome(base, 'Marta Exemplo').slug };
+    return { slug: ines.slug, cliente, admin, clinica: clientePorNome(base, 'Clínica Exemplo').slug, marta: clientePorNome(base, 'Marta Exemplo').slug };
   } finally {
     base.fechar();
   }

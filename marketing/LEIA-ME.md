@@ -1,6 +1,6 @@
 # Marketing do Consultório Aberto
 
-O plano para o pré-lançamento no Instagram (juntar psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala na lista de lançamento, sem reuniões) e as publicações já feitas, prontas a publicar.
+O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lançamento, sem reuniões: até ao lançamento, só psicólogos, desde 10/11/2026) e as publicações já feitas, prontas a publicar.
 
 | Pasta ou ficheiro | O que tem |
 |---|---|

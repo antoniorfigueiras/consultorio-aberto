@@ -11,7 +11,7 @@ Estimativas, não promessas. Ao fim de 2 semanas, o painel e as estatísticas do
 | De onde | Seguidores em 3 semanas |
 |---|---|
 | Seguir e comentar, 15 minutos por dia | 30 a 50 |
-| Uma ou duas publicações em colaboração com psicólogos ou nutricionistas | 20 a 100 |
+| Uma ou duas publicações em colaboração com psicólogos | 20 a 100 |
 | Os grupos do Facebook, como página (sobretudo trazem inscritos, não seguidores) | 10 a 20 |
 | Os anúncios (opcionais, 20 €) | 20 a 50 |
 | **Total** | **60 a 200** |
@@ -25,13 +25,13 @@ Mudado a 9/11/2026 e antecipado a 10/11/2026 (`pesquisa/17-avaliacao-e-plano.md`
 - [ ] O perfil completo, como em `plano.md` ("O perfil"), e a conta profissional.
 - [ ] Uma página de Facebook "Consultório Aberto", com a mesma fotografia e a mesma descrição. O Facebook pede um perfil pessoal para criar a página, mas quem a gere não aparece a ninguém, e o que a página publica não chega aos teus amigos.
 - [ ] A página no ar com a lista (a fase 1 do `app/README.md`).
-- [ ] Uma lista de 30 contas para seguir nos primeiros dias: psicólogos e nutricionistas portugueses com 2 000 a 20 000 seguidores, alguns fisioterapeutas e terapeutas da fala com conteúdo, núcleos de estudantes das quatro profissões, espaços que alugam consultórios à hora e as Ordens (e a APTF, na terapia da fala).
+- [ ] Uma lista de 30 contas para seguir nos primeiros dias: psicólogos portugueses com 2 000 a 20 000 seguidores, associações de estudantes de psicologia e a Ordem dos Psicólogos. Até ao lançamento, só psicólogos (desde 10/11/2026).
 - [ ] No arranque discreto (1 a 19 de dezembro), os posts 1, 2 e 6 publicados de seguida: quem chega encontra um perfil com conteúdo.
 
 ## Todos os dias, 15 minutos
 
 - **Segue 15 a 20 contas do público**, das da tua lista e das que elas seguem. Não passes das 20 por dia nas primeiras semanas: o Instagram trava as contas novas que seguem muita gente de repente.
-- **Deixa 3 a 5 comentários úteis** em publicações de psicólogos e nutricionistas (e, uma vez por semana, de fisioterapeutas e terapeutas da fala). Nada de ligações nem de "vê o nosso perfil": quem comenta bem é visitado sem pedir. Por exemplo:
+- **Deixa 3 a 5 comentários úteis** em publicações de psicólogos. Nada de ligações nem de "vê o nosso perfil": quem comenta bem é visitado sem pedir. Por exemplo:
   > Muito claro, sobretudo a parte de [o que gostaste]. Guardei para mostrar a uma colega.
 
   > Boa questão a das faltas em cima da hora. Como costumas fazer com quem falta sem avisar?
@@ -43,7 +43,7 @@ Mudado a 9/11/2026 e antecipado a 10/11/2026 (`pesquisa/17-avaliacao-e-plano.md`
 
 As 10 mensagens de parceria do `plano.md` levam uma oferta. Junta-lhe a colaboração do Instagram: a mesma publicação aparece no perfil de quem aceita e no nosso, e os seguidores dela veem-nos sem sair do perfil dela. Uma psicóloga com 5 000 seguidores pode valer, de uma vez, mais do que um mês de seguir contas.
 
-> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de uma publicação em colaboração connosco (aparece no teu perfil e no nosso) ou de uma story quando abrirmos. Podes ver como fica um site em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de uma publicação em colaboração connosco (aparece no teu perfil e no nosso) ou de uma story quando abrirmos. Podes ver como fica um site em consultorioaberto.pt/exemplo. Obrigado!
 
 Manda-as a partir do Instagram @consultorioaberto. Ao publicar: **Identificar pessoas → Convidar colaborador**. Cada parceria leva a sua ligação (`?de=parceria-nome`).
 
@@ -63,9 +63,9 @@ Como a página "Consultório Aberto", não com o teu perfil: em cada grupo, esco
 
 ## Os núcleos de estudantes
 
-Quem está a acabar o curso ou no estágio profissional vai abrir consultório em breve, e segue com facilidade: psicologia, ciências da nutrição, fisioterapia e terapia da fala. Por mensagem, ao núcleo ou à associação (na ligação, a calculadora abre com a profissão: `&profissao=nutricao`, `fisioterapia` ou `terapia-da-fala`; na psicologia não é preciso):
+Quem está a acabar o curso ou no estágio profissional vai abrir consultório em breve, e segue com facilidade: psicologia (até ao lançamento; depois, também ciências da nutrição, fisioterapia e terapia da fala). Por mensagem, ao núcleo ou à associação (na ligação, a calculadora abre com a profissão: `&profissao=nutricao`, `fisioterapia` ou `terapia-da-fala`; na psicologia não é preciso):
 
-> Olá! Aqui é o Consultório Aberto: estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis. Temos duas ferramentas grátis que podem ser úteis a quem está a acabar o curso ou no estágio profissional: uma calculadora do preço da consulta (com a Segurança Social, o IRS Jovem e as isenções de quem começa) e um modelo de consentimento informado. Se fizer sentido, podiam partilhá-las com os vossos membros? consultorioaberto.pt/quanto-cobrar?de=nucleo-[nome] Obrigado!
+> Olá! Aqui é o Consultório Aberto: estamos a lançar sites para psicólogos, prontos em até 3 dias úteis. Temos duas ferramentas grátis que podem ser úteis a quem está a acabar o curso ou no estágio profissional: uma calculadora do preço da consulta (com a Segurança Social, o IRS Jovem e as isenções de quem começa) e um modelo de consentimento informado. Se fizer sentido, podiam partilhá-las com os vossos membros? consultorioaberto.pt/quanto-cobrar?de=nucleo-[nome] Obrigado!
 
 ## Opcional: 20 € em anúncios
 

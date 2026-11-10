@@ -196,7 +196,7 @@ Duas stories seguidas.
 
 ## 29. Acesso antecipado (semana 1, no dia do post 14)
 
-- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 profissionais de saúde para o piloto. O que ganham (o site grátis, pronto em até 3 dias úteis, até 30 dias depois do lançamento, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
+- **Imagem:** `29-acesso-antecipado.png`: "Queres o teu site antes de todos?" Procuramos 5 psicólogos para o piloto. O que ganham (o site antes de todos, a preço de fundador, pago só se o aprovarem, em troca da opinião) e, em baixo, o campo de resposta já com PILOTO, a apontar para o "Enviar mensagem" do Instagram.
 - **Sem autocolante:** as respostas à story chegam às mensagens. Logo a seguir, partilha também o post 14 nas stories.
 
 ## 30. Piloto: últimos dias (semana 1, no sábado)

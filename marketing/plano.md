@@ -35,8 +35,8 @@ O que os preocupa:
 ## A mensagem
 
 - **A frase principal:** O teu consultório, aberto na internet.
-- **Numa linha:** Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras de cada profissão.
-- **Para cada profissão,** o que muda (as publicações 15 a 17): a cédula e quem a emite, o que o código deixa dizer, a licença (na fisioterapia e na terapia da fala) e os papéis do consultório.
+- **Numa linha:** Sites para psicólogos, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras da Ordem. (Depois do lançamento, com as quatro profissões: «Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras de cada profissão».)
+- **Para cada profissão,** o que muda (as publicações 15 a 17): a cédula e quem a emite, o que o código deixa dizer, a licença (na fisioterapia e na terapia da fala) e os papéis do consultório. Só depois do lançamento.
 - **O que mostrar, sempre com provas:**
   1. É rápido e sem trabalho: respondes a umas perguntas, e o site fica pronto em até 3 dias úteis.
   2. Muda-se no telemóvel: as vagas num toque.
@@ -52,16 +52,18 @@ O que os preocupa:
 ## O perfil
 
 - **Nome de utilizador:** @consultorioaberto (ou o mais parecido que estiver livre).
-- **Nome** (aparece nas pesquisas do Instagram, por isso leva as palavras que as pessoas procuram; até 64 caracteres): Consultório Aberto · Sites para psicólogos e nutricionistas. São as duas profissões com mais peso; a bio diz as quatro.
+- **Nome** (aparece nas pesquisas do Instagram, por isso leva as palavras que as pessoas procuram; até 64 caracteres): Consultório Aberto · Sites para psicólogos. Até ao lançamento, só psicólogos (desde 10/11/2026); depois, junta-se «e nutricionistas».
 - **Fotografia:** `imagens/perfil-instagram.png`.
 - **Bio** (até 150 caracteres):
 
-  > Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis e com as regras da profissão. Abrimos em breve 👇
+  > Sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem. Abrimos em breve: entra na lista.
+
+  Sem emojis, como nas peças (ícones da marca, nunca emojis). Depois do lançamento, a bio passa a falar das quatro profissões.
 
 - **Ligações na bio** (o Instagram deixa pôr até 5):
   1. "Entra na lista": `https://consultorioaberto.pt/?de=instagram`
   2. "Calculadora: quanto cobrar": `https://consultorioaberto.pt/quanto-cobrar?de=instagram`
-- **Destaques:** "Lista" (com a story 6), "O que inclui" (as stories do produto), "Profissões" (as stories 32 a 34 e 36) e "Perguntas" (as respostas à caixa de perguntas).
+- **Destaques:** "Lista" (com a story 6), "O que inclui" (as stories do produto) e "Perguntas" (as respostas à caixa de perguntas). O destaque "Profissões" (as stories 32 a 34 e 36) fica para depois do lançamento.
 - **Conta profissional** (de Criador ou de Empresa), para teres as estatísticas de cada publicação.
 
 ## Ligações para medir
@@ -73,7 +75,7 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 | Bio | `consultorioaberto.pt/?de=instagram` |
 | Autocolante de ligação nas stories | `consultorioaberto.pt/?de=instagram-stories` |
 | Cada parceria | `consultorioaberto.pt/?de=parceria-joana` (com o nome da pessoa) |
-| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo). Nos grupos das outras profissões, a calculadora abre já com a profissão: `consultorioaberto.pt/quanto-cobrar?profissao=nutricao&de=grupo-nutricionistas-porto` (ou `fisioterapia`, `terapia-da-fala`) |
+| Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo). Depois do lançamento, nos grupos das outras profissões, a calculadora abre já com a profissão: `consultorioaberto.pt/quanto-cobrar?profissao=nutricao&de=grupo-nutricionistas-porto` (ou `fisioterapia`, `terapia-da-fala`); antes, a calculadora é só para psicólogos |
 | Os convites dos inscritos | Não precisas de fazer nada: cada um tem a sua ligação, e o painel conta-os em "Convites de colegas da lista" |
 
 ## Calendário de 8 semanas
@@ -128,14 +130,14 @@ Tudo por mensagem direta, a partir do Instagram @consultorioaberto (nunca da tua
 | Profissão | Quem procurar |
 |---|---|
 | Psicologia | Psicólogos portugueses com 2 000 a 20 000 seguidores; núcleos e associações de estudantes de psicologia |
-| Nutrição | Nutricionistas com conteúdo no Instagram (há muitos, e chegam a colegas); núcleos de estudantes de ciências da nutrição |
-| Fisioterapia | Fisioterapeutas com conteúdo sobre exercício e reabilitação; associações de estudantes das escolas superiores de saúde |
-| Terapia da fala | Terapeutas da fala com conteúdo para pais; associações de estudantes; a APTF, a associação da profissão (para divulgar, sem pedir nada em troca) |
+| Nutrição (depois do lançamento) | Nutricionistas com conteúdo no Instagram (há muitos, e chegam a colegas); núcleos de estudantes de ciências da nutrição |
+| Fisioterapia (depois do lançamento) | Fisioterapeutas com conteúdo sobre exercício e reabilitação; associações de estudantes das escolas superiores de saúde |
+| Terapia da fala (depois do lançamento) | Terapeutas da fala com conteúdo para pais; associações de estudantes; a APTF, a associação da profissão (para divulgar, sem pedir nada em troca) |
 | Todas | Espaços que alugam consultórios à hora (têm profissionais independentes de todas as áreas) e clínicas pequenas com várias profissões |
 
 Mensagem modelo (troca o que está entre parênteses retos):
 
-> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para [psicólogos / nutricionistas / fisioterapeutas / terapeutas da fala], prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
+> Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
 

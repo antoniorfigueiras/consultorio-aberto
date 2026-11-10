@@ -632,8 +632,9 @@ const PUBLICACOES = [
         final({
           numero: n, total: t,
           titulo: '',
-          antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, a partir do segundo.</span></p></div>`,
-          texto: 'Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Vês o site pronto antes de pagar.',
+          // Desde 10/11/2026, os 99 € de lançamento valem só no 2.º e no 3.º ano (pesquisa/17, «Os preços»)
+          antes: `<div class="preco"><p><strong>149 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>99 €</strong><span>por ano, no 2.º e no 3.º ano.</span></p></div>`,
+          texto: 'Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. O preço normal é 199 € e 119 € por ano. Vês o site pronto antes de pagar.',
         }),
     ],
   },
@@ -832,7 +833,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, selo: { texto: 'Mito', tom: 'mito' }, centrar: true, tamanho: 112,
           titulo: '«É *caro*.»',
-          texto: 'Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.',
+          texto: 'Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano no 2.º e no 3.º ano. O domínio paga-se à parte.',
         }),
       (n, t) =>
         conteudo({
@@ -855,7 +856,7 @@ const PUBLICACOES = [
       (n, t) =>
         final({
           numero: n, total: t,
-          titulo: 'Sites para profissionais de saúde, *sem complicações*.',
+          titulo: 'Sites para *psicólogos*, sem complicações.',
           texto: 'Vês o site pronto antes de pagar. Abrimos\u00a0em\u00a0breve.',
         }),
     ],
@@ -870,27 +871,27 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'A *equipa*, com a cédula de cada um.',
-          texto: 'Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões.',
+          texto: 'Cada psicólogo com a fotografia, o título, as áreas e a cédula da Ordem, como a lei pede.',
           visual: telemovelEmBaixo('clinica-equipa', { y: 680 }),
         }),
       (n, t) =>
         conteudo({
           numero: n, total: t, fundo: 'linho', centrar: true,
-          titulo: 'Várias profissões, *as regras de cada uma*.',
-          visual: lista(['Cada um com a sua Ordem, ou a ACSS', 'O registo na ERS e a licença à vista', 'A ajuda em crise só onde faz sentido', 'Sem testemunhos nem promessas', 'O site não guarda dados de pacientes'], { topo: 72 }),
+          titulo: 'As regras da *Ordem*, para a equipa inteira.',
+          visual: lista(['A cédula de cada um à vista', 'O registo na ERS e a licença à vista', 'O 112 e o SNS 24 sempre à vista', 'Sem testemunhos nem promessas', 'O site não guarda dados de pacientes'], { topo: 72 }),
         }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
           titulo: 'O *aspeto* da clínica.',
           texto: 'As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num dos nossos desenhos. E a app, para mudarem tudo.',
-          visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
+          visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'clinicaexemplo.pt' }),
         }),
       (n, t) =>
         final({
           numero: n, total: t,
           titulo: '',
-          antes: `<div class="preco"><p><strong>499 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>249 €</strong><span>por ano, com até 5 profissionais.</span></p></div>`,
+          antes: `<div class="preco"><p><strong>499 €</strong><span>de entrada, com o primeiro ano.</span></p><p><strong>249 €</strong><span>por ano, com até 5 psicólogos.</span></p></div>`,
           pedido: 'Tudo em consultorioaberto.pt/clinicas',
         }),
     ],
@@ -900,24 +901,24 @@ const PUBLICACOES = [
   {
     pasta: '14-acesso-antecipado',
     slides: [
-      () => capa({ etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', sub: 'Procuramos 5 profissionais de saúde para o piloto.', tamanho: 124, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
+      () => capa({ etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', sub: 'Procuramos 5 psicólogos para o piloto.', tamanho: 124, foto: 'cadeirao-e-plantas', foco: 'center 45%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t, etiqueta: 'O piloto', centrar: true, tamanho: 112,
           titulo: 'Antes de abrirmos, *5 sites*.',
-          texto: 'Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.',
+          texto: 'Fazemos o site a 5 psicólogos, antes de todos, a preço de fundador. Só pagam depois de o verem pronto e o aprovarem. Em troca, pedimos-vos a vossa opinião sincera.',
         }),
       (n, t) =>
         conteudo({
           numero: n, total: t, etiqueta: 'O que ganhas', centrar: true, fundo: 'linho',
           titulo: 'O teu site, *já*.',
-          visual: lista(['Pronto em até 3 dias úteis, feito para ti', 'Grátis até 30 dias depois do lançamento', 'Sem compromisso: no fim, decides se ficas'], { topo: 64 }),
+          visual: lista(['Pronto em até 3 dias úteis, feito para ti', 'Preço de fundador, só para os 5', 'Só pagas se o aprovares'], { topo: 64 }),
         }),
       (n, t) =>
         conteudo({
           numero: n, total: t, etiqueta: 'O que pedimos', centrar: true,
           titulo: 'A tua *opinião*.',
-          visual: lista(['Respostas curtas a 5 perguntas', 'Ou 15 minutos ao telefone, se preferires', 'O que mudavas, sem rodeios'], { topo: 64 }),
+          visual: lista(['Respostas curtas a 6 perguntas', 'Ou 15 minutos ao telefone, se preferires', 'O que mudavas, sem rodeios'], { topo: 64 }),
         }),
       (n, t) =>
         final({
@@ -925,7 +926,7 @@ const PUBLICACOES = [
           titulo: 'Queres entrar? Comenta *PILOTO*.',
           texto: 'Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos.',
           pedido: 'Comenta PILOTO',
-          nota: 'Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.',
+          nota: 'Para psicólogos com cédula da Ordem.',
         }),
     ],
   },
@@ -1043,15 +1044,15 @@ const PUBLICACOES = [
     slides: [
       () =>
         capa({
-          etiqueta: 'Sabias que?', titulo: '6 factos sobre as *profissões de saúde* em Portugal.', sub: 'Guarda para ler com calma.', tamanho: 116,
-          antes: `<div class="capa__simbolos">${Object.values(PROFISSOES).map(({ cor }) => simbolo({ anel: '#FAF7F2', traco: cor, altura: 86 })).join('')}</div>`,
+          etiqueta: 'Sabias que?', titulo: '6 factos sobre ter *consultório de psicologia*.', sub: 'Guarda para ler com calma.', tamanho: 116,
+          antes: `<div class="capa__simbolos">${simbolo({ anel: '#FAF7F2', traco: PROFISSOES.psicologia.cor, altura: 86 })}</div>`,
         }),
       (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '1530', titulo: 'psicólogos começaram o *estágio* em 2025.', texto: 'O número mais alto dos últimos cinco anos.', fonte: 'Renascença, junho de 2026' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'fisioterapia', fundo: 'pinho', valor: '+42%', titulo: 'de *fisioterapeutas* em dois anos e meio.', texto: 'Eram 10 208 em fevereiro de 2023 e 14 485 em setembro de 2025.', fonte: 'Ordem dos Fisioterapeutas' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'nutricao', valor: '86', titulo: 'queixas, num ano, por uso do título de *nutricionista* sem cédula.', texto: 'Sobretudo nas redes sociais. Usar o título sem estar inscrito na Ordem é crime.', fonte: 'Ordem dos Nutricionistas, via DNoticias, maio de 2026' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'terapia-da-fala', fundo: 'pinho', valor: '1999', titulo: 'o ano da lei que regula a *terapia da fala*.', texto: 'Ainda não há Ordem: a cédula é emitida pelo Estado, através da ACSS.', fonte: 'Decreto-Lei n.º 320/99' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'fisioterapia', valor: '3', titulo: 'especialidades na *fisioterapia*, criadas em 2025.', texto: 'Ainda ninguém tem o título: por agora, nenhum fisioterapeuta pode dizer que é «especialista».', fonte: 'Regulamento n.º 491/2025' }),
-      (n, t) => facto({ numero: n, total: t, fundo: 'pinho', valor: '0%', titulo: 'de IVA nas consultas das *quatro* profissões.', texto: 'Psicologia, nutrição, fisioterapia e terapia da fala estão isentas.', fonte: 'Código do IVA, artigo 9.º' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '5', titulo: 'anos, no mínimo, a guardar os *registos* de cada cliente.', texto: 'Contados a partir do fim da intervenção. Os registos são do cliente.', fonte: 'Código Deontológico, ponto 5.5' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '16', titulo: 'anos: a partir daqui, o jovem também dá o *consentimento*.', texto: 'Nas intervenções clínicas, conforme a maturidade, além dos pais.', fonte: 'Código Deontológico, ponto 1.8' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '10', titulo: 'dias úteis para responder a uma *reclamação*.', texto: 'A do Livro de Reclamações, que depois segue para a ERS com a resposta.', fonte: 'Decreto-Lei n.º 156/2005 e ERS' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '650 €', titulo: 'de coima, no mínimo, sem o *Livro de Reclamações* no site.', texto: 'O acesso ao livro eletrónico tem de estar à vista, de forma destacada.', fonte: 'Decreto-Lei n.º 156/2005' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '0%', titulo: 'de IVA nas consultas de *psicologia*.', texto: 'Estão isentas, como as das outras profissões de saúde.', fonte: 'Código do IVA, artigo 9.º' }),
       (n, t) =>
         final({
           numero: n, total: t,
@@ -1074,9 +1075,6 @@ const PUBLICACOES = [
           numero: n, total: t, fundo: 'linho', icone: 'telemovel', titulo: 'As mensagens às *23h47*.',
           visual: conversa([['Olá! Desculpe a hora 🙈 Tem vaga amanhã?', '23:47']]),
         }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'nutricao', quem: 'nutricionista', fundo: 'linho', icone: 'prato', titulo: 'No jantar de família, toda a gente justifica o que tem *no prato*.' }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'fisioterapia', quem: 'fisioterapeuta', fundo: 'linho', icone: 'coluna', titulo: '«Já agora, podes ver-me só uma *coisinha* nas costas?»', texto: 'Num casamento. Ao jantar. Na fila do supermercado.' }),
-      (n, t) => situacao({ numero: n, total: t, profissao: 'terapia-da-fala', quem: 'terapeuta da fala', fundo: 'linho', icone: 'orelha', titulo: 'Corriges a pronúncia de toda a gente. *Só na tua cabeça*.' }),
       (n, t) => situacao({ numero: n, total: t, profissao: 'psicologia', quem: 'psicólogo', fundo: 'linho', icone: 'cadeirao', titulo: '«Estás a *analisar-me*, não estás?»', texto: 'Sempre que dizes a tua profissão numa festa.' }),
       (n, t) =>
         situacao({
@@ -1126,7 +1124,7 @@ const PUBLICACOES = [
         final({
           numero: n, total: t,
           titulo: 'Marca quem vive *isto*.',
-          texto: 'Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos.',
+          texto: 'A começar ou com anos de consultório: o caos é o mesmo.',
         }),
     ],
   },
@@ -1348,9 +1346,9 @@ const STORIES = [
     ficheiro: '29-acesso-antecipado',
     html: story({
       fundo: 'pinho', etiqueta: 'Acesso antecipado', titulo: 'Queres o teu site *antes de todos*?', tamanho: 124, cheia: true,
-      texto: 'Procuramos 5 profissionais de saúde para o piloto.',
+      texto: 'Procuramos 5 psicólogos para o piloto.',
       visual:
-        lista(['O site grátis, pronto em até 3 dias úteis', 'Até 30 dias depois do lançamento', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
+        lista(['O teu site antes de todos', 'A preço de fundador, pago só se o aprovares', 'Em troca, a tua opinião sincera'], { topo: 56 }) +
         resposta('PILOTO', 'Responde a esta story com esta palavra'),
     }),
   },
@@ -1475,7 +1473,7 @@ const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
   ${anelGrande({ x: 1240, y: -150, largura: 560 })}
   <div class="facebook__meio">
     ${logotipo({ escuro: true, largura: 500 })}
-    <p class="titulo facebook__frase">${realcar('Sites para profissionais de saúde, prontos em *3 dias úteis*.', { traco: false })}</p>
+    <p class="titulo facebook__frase">${realcar('Sites para *psicólogos*, prontos em 3 dias úteis.', { traco: false })}</p>
     <p class="facebook__nota">Abrimos em breve · consultorioaberto.pt</p>
   </div>
 </div>`;

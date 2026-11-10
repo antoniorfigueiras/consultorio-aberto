@@ -38,7 +38,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Ainda não abrimos. Se queres saber primeiro, entra na lista (ligação na bio): avisamos-te no dia, com um email e mais nada.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
 
 ---
 
@@ -61,7 +61,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Guarda esta publicação para quando fores rever os teus preços.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #recibosverdes #irsjovem
+> #psicologia #psicologos #recibosverdes #irsjovem
 
 ---
 
@@ -140,7 +140,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
 5. Ser *encontrado*. O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade, para quem te procura. (O site no telemóvel.)
-6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Vês o site pronto antes de pagar. Entra na lista: ligação na bio.
+6. 149 € de entrada, com o primeiro ano. 99 € por ano, no 2.º e no 3.º ano. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. O preço normal é 199 € e 119 € por ano. Vês o site pronto antes de pagar. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -150,7 +150,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
 
 ---
 
@@ -267,11 +267,11 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 **Imagens:** [posts/12-mito-ou-verdade/](posts/12-mito-ou-verdade/), 6 slides.
 
 1. **Capa:** «Um site é caro e *dá trabalho*.»
-2. **Mito:** «É *caro*.» Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano depois. O domínio paga-se à parte.
+2. **Mito:** «É *caro*.» Para quem entra na lista e pede o site no primeiro mês: 149 € de entrada, com o primeiro ano, e 99 € por ano no 2.º e no 3.º ano. O domínio paga-se à parte.
 3. **Mito:** «Dá *muito trabalho*.» Respondes a umas perguntas, em 3 minutos. Nós escrevemos, montamos e publicamos, em até 3 dias úteis.
 4. **Verdade:** «Tem de estar *em dia*.» Vagas erradas enganam quem te procura. Por isso, mudam-se num toque, no telemóvel, e o site atualiza-se sozinho.
 5. **Verdade:** «Tem *regras*.» A cédula e o registo na ERS à vista, o aviso de privacidade e o Livro de Reclamações. Vem tudo de origem.
-6. Sites para profissionais de saúde, *sem complicações*. Vês o site pronto antes de pagar. Abrimos em breve. Entra na lista: ligação na bio.
+6. Sites para *psicólogos*, sem complicações. Vês o site pronto antes de pagar. Abrimos em breve. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -281,54 +281,55 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
 
 ---
 
 ## 13. Novidade: "Também para clínicas"
 
-**Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 5 slides. Desde a semana 2 do Instagram (as clínicas são a alavanca da meta de 2027, `pesquisa/07`), e outra vez na semana do lançamento. Leva à página das clínicas, `consultorioaberto.pt/clinicas`.
+**Imagens:** [posts/13-tambem-para-clinicas/](posts/13-tambem-para-clinicas/), 5 slides. Desde a semana 2 do Instagram (as clínicas são a alavanca da meta de 2027, `pesquisa/07`), e outra vez na semana do lançamento. Leva à página das clínicas, `consultorioaberto.pt/clinicas`, que até ao lançamento é só de clínicas de psicologia (desde 10/11/2026).
 
 1. **Capa:** Também para *clínicas*.
-2. A *equipa*, com a cédula de cada um. Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões. (A equipa, no telemóvel.)
-3. Várias profissões, *as regras de cada uma*: cada um com a sua Ordem, ou a ACSS; o registo na ERS e a licença à vista; a ajuda em crise só onde faz sentido; sem testemunhos nem promessas; o site não guarda dados de pacientes.
+2. A *equipa*, com a cédula de cada um. Cada psicólogo com a fotografia, o título, as áreas e a cédula da Ordem, como a lei pede. (A equipa, no telemóvel.)
+3. As regras da *Ordem*, para a equipa inteira: a cédula de cada um à vista; o registo na ERS e a licença à vista; o 112 e o SNS 24 sempre à vista; sem testemunhos nem promessas; o site não guarda dados de pacientes.
 4. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num dos nossos desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
-5. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Tudo em consultorioaberto.pt/clinicas. (O preço de cada profissional a mais está na página.)
+5. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 psicólogos. Tudo em consultorioaberto.pt/clinicas. (O preço de cada psicólogo a mais está na página.)
 
 **Legenda:**
 
-> O Consultório Aberto também faz o site de clínicas, de uma profissão ou de várias (psicologia, nutrição, fisioterapia e terapia da fala): a equipa com a cédula de cada um e a Ordem de cada profissão, as caras da equipa no topo, o logótipo, as fotografias do espaço e o aspeto da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
+> O Consultório Aberto também faz o site de clínicas de psicologia: a equipa com a cédula de cada psicólogo, as caras da equipa no topo, o logótipo, as fotografias do espaço e o aspeto da clínica. E a app, para mudarem as vagas, a equipa e os textos sem pedir a ninguém.
 >
-> 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 profissionais.
+> 499 € de entrada, com o primeiro ano, e 249 € por ano, com até 5 psicólogos.
 >
 > Tudo sobre o site da clínica em consultorioaberto.pt/clinicas (ligação na bio).
 >
 > Conheces uma clínica que precise? Partilha com ela.
 >
-> #clinica #psicologia #nutricao #fisioterapia #terapiadafala
+> #clinica #psicologia #psicologos
 
+---
 
 ## 14. Piloto: "Queres o teu site antes de todos?"
 
-**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (7 de janeiro), com a story 29 no mesmo dia. Escolhe-se no domingo, 7 de março (ver "O piloto", no [plano](plano.md)).
+**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (7 de janeiro), com a story 29 no mesmo dia. Escolhe-se no domingo, 10 de janeiro, e os convites saem na segunda, 11 (ver "O piloto", no [plano](plano.md)). Desde 9/11/2026, o piloto é pago, a preço de fundador, e só para psicólogos. Em público, diz-se «a preço de fundador», sem os números: esses vão nas mensagens e no convite.
 
-1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 profissionais de saúde para o piloto.
-2. Antes de abrirmos, *5 sites*. Fazemos o site a 2 psicólogos e a um nutricionista, um fisioterapeuta e um terapeuta da fala, sem pagarem nada. Em troca, pedimos-vos a vossa opinião sincera.
-3. O teu site, *já*. Pronto em até 3 dias úteis, feito para ti. Grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas.
-4. A tua *opinião*. Respostas curtas a 5 perguntas. Ou 15 minutos ao telefone, se preferires. O que mudavas, sem rodeios.
-5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.
+1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 psicólogos para o piloto.
+2. Antes de abrirmos, *5 sites*. Fazemos o site a 5 psicólogos, antes de todos, a preço de fundador. Só pagam depois de o verem pronto e o aprovarem. Em troca, pedimos-vos a vossa opinião sincera.
+3. O teu site, *já*. Pronto em até 3 dias úteis, feito para ti. Preço de fundador, só para os 5. Só pagas se o aprovares.
+4. A tua *opinião*. Respostas curtas a 6 perguntas. Ou 15 minutos ao telefone, se preferires. O que mudavas, sem rodeios.
+5. Queres entrar? Comenta *PILOTO*. Ou envia-nos mensagem. Escolhemos 5, o mais variados possível, e respondemos a todos. Para psicólogos com cédula da Ordem.
 
 **Legenda:**
 
-> Antes de abrirmos, vamos fazer o site a 5 profissionais de saúde (2 psicólogos e um nutricionista, um fisioterapeuta e um terapeuta da fala), sem pagarem nada. É o nosso piloto: em troca, pedimos-vos a vossa opinião sincera, em 5 perguntas ou em 15 minutos ao telefone.
+> Antes de abrirmos, vamos fazer o site a 5 psicólogos, a preço de fundador. É o nosso piloto: só pagas depois de veres o site pronto e o aprovares, e em troca pedimos-te a tua opinião sincera, em 6 perguntas ou em 15 minutos ao telefone.
 >
-> O site fica pronto em até 3 dias úteis e é grátis até 30 dias depois do lançamento. Sem compromisso: no fim, decides se ficas com ele.
+> O site fica pronto em até 3 dias úteis. Se não o aprovares, não pagas.
 >
-> Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 7 de março. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
+> Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 10 de janeiro. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
 >
-> Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com cédula.
+> Para psicólogos com cédula da Ordem.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
 
 ---
 
@@ -398,51 +399,48 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 ---
 
-## 18. Sabias que? "6 factos sobre as profissões de saúde em Portugal"
+## 18. Sabias que? "6 factos sobre ter consultório de psicologia"
 
-**Imagens:** [posts/18-sabias-que/](posts/18-sabias-que/), 8 slides. Na semana 2. Cada facto nas cores da sua profissão, com o número em grande e a fonte em baixo (`pesquisa/10-outras-profissoes.md`).
+**Imagens:** [posts/18-sabias-que/](posts/18-sabias-que/), 8 slides. Na semana 2. Cada facto com o número em grande e a fonte em baixo (`pesquisa/02-plano-consultorio-aberto.md` e `pesquisa/06-revisao-juridica.md`). Desde 10/11/2026, só de psicologia; os factos das outras profissões (`pesquisa/10-outras-profissoes.md`) ficam para quando elas tiverem marketing.
 
-1. **Capa:** Sabias que? 6 factos sobre as *profissões de saúde* em Portugal. Guarda para ler com calma. (Os quatro símbolos, cada um com o traço na cor da profissão.)
-2. **Psicologia:** 1530 psicólogos começaram o *estágio* em 2025. O número mais alto dos últimos cinco anos. Fonte: Renascença, junho de 2026.
-3. **Fisioterapia:** +42% de *fisioterapeutas* em dois anos e meio. Eram 10 208 em fevereiro de 2023 e 14 485 em setembro de 2025. Fonte: Ordem dos Fisioterapeutas.
-4. **Nutrição:** 86 queixas, num ano, por uso do título de *nutricionista* sem cédula. Sobretudo nas redes sociais. Usar o título sem estar inscrito na Ordem é crime. Fonte: Ordem dos Nutricionistas, via DNoticias, maio de 2026.
-5. **Terapia da fala:** 1999, o ano da lei que regula a *terapia da fala*. Ainda não há Ordem: a cédula é emitida pelo Estado, através da ACSS. Fonte: Decreto-Lei n.º 320/99.
-6. **Fisioterapia:** 3 especialidades na *fisioterapia*, criadas em 2025. Ainda ninguém tem o título: por agora, nenhum fisioterapeuta pode dizer que é «especialista». Fonte: Regulamento n.º 491/2025.
-7. 0% de IVA nas consultas das *quatro* profissões. Psicologia, nutrição, fisioterapia e terapia da fala estão isentas. Fonte: Código do IVA, artigo 9.º.
+1. **Capa:** Sabias que? 6 factos sobre ter *consultório de psicologia*. Guarda para ler com calma. (O símbolo, com o traço na cor da psicologia.)
+2. 1530 psicólogos começaram o *estágio* em 2025. O número mais alto dos últimos cinco anos. Fonte: Renascença, junho de 2026.
+3. 5 anos, no mínimo, a guardar os *registos* de cada cliente. Contados a partir do fim da intervenção. Os registos são do cliente. Fonte: Código Deontológico, ponto 5.5.
+4. 16 anos: a partir daqui, o jovem também dá o *consentimento*. Nas intervenções clínicas, conforme a maturidade, além dos pais. Fonte: Código Deontológico, ponto 1.8.
+5. 10 dias úteis para responder a uma *reclamação*. A do Livro de Reclamações, que depois segue para a ERS com a resposta. Fonte: Decreto-Lei n.º 156/2005 e ERS.
+6. 650 € de coima, no mínimo, sem o *Livro de Reclamações* no site. O acesso ao livro eletrónico tem de estar à vista, de forma destacada. Fonte: Decreto-Lei n.º 156/2005.
+7. 0% de IVA nas consultas de *psicologia*. Estão isentas, como as das outras profissões de saúde. Fonte: Código do IVA, artigo 9.º.
 8. Qual destes *não sabias*? Diz-nos nos comentários. E envia a um colega que vai gostar de saber. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> 6 factos sobre as profissões de saúde em Portugal, com as fontes. Qual destes não sabias?
+> 6 factos sobre ter consultório de psicologia em Portugal, com as fontes. Qual destes não sabias?
 >
-> Guarda para ler com calma, e envia a um colega psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala.
+> Guarda para ler com calma, e envia a um colega psicólogo.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #saude #sabiasque
+> #psicologia #psicologos #consultorio #sabiasque
 
 ---
 
 ## 19. "Coisas que só quem tem consultório percebe"
 
-**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 10 slides. Na semana 4. Situações que acontecem sempre, para rir, comentar e marcar colegas; nunca sobre um paciente concreto. Cada uma tem um ícone da marca num arco (ver `identidade.md`); as de uma só profissão vão nas cores dela.
+**Imagens:** [posts/19-so-quem-tem-consultorio/](posts/19-so-quem-tem-consultorio/), 7 slides. Na semana 4. Situações que acontecem sempre, para rir, comentar e marcar colegas; nunca sobre um paciente concreto. Cada uma tem um ícone da marca num arco (ver `identidade.md`). Desde 10/11/2026, sem as situações das outras profissões (voltam quando elas tiverem marketing).
 
 1. **Capa:** Coisas que só quem tem *consultório* percebe. Qual é a mais real? (Fotografia: café e caderno; o autocolante "Marca um colega".)
 2. (A porta.) «Só mais *uma coisa*…» Já com a mão na porta, no último minuto da consulta.
 3. (O telemóvel com a lua.) As mensagens às *23h47*. («Olá! Desculpe a hora 🙈 Tem vaga amanhã?»)
-4. (O prato com a folha.) **Só quem é nutricionista percebe:** No jantar de família, toda a gente justifica o que tem *no prato*.
-5. (A coluna.) **Só quem é fisioterapeuta percebe:** «Já agora, podes ver-me só uma *coisinha* nas costas?» Num casamento. Ao jantar. Na fila do supermercado.
-6. (A orelha com as ondas.) **Só quem é terapeuta da fala percebe:** Corriges a pronúncia de toda a gente. *Só na tua cabeça*.
-7. (O cadeirão com a lupa.) **Só quem é psicólogo percebe:** «Estás a *analisar-me*, não estás?» Sempre que dizes a tua profissão numa festa.
-8. (A fatura com o visto.) Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
-9. (O calendário com o ponto de exclamação.) Abril. O IRS a *recibos verdes*. E a pergunta de sempre: «afinal, quanto fica para mim?»
-10. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
+4. (O cadeirão com a lupa.) **Só quem é psicólogo percebe:** «Estás a *analisar-me*, não estás?» Sempre que dizes a tua profissão numa festa.
+5. (A fatura com o visto.) Explicar outra vez que *sim*, passas fatura. («Boa tarde! Passa fatura?» «Sim, sempre, com o seu contribuinte 🙂»)
+6. (O calendário com o ponto de exclamação.) Abril. O IRS a *recibos verdes*. E a pergunta de sempre: «afinal, quanto fica para mim?»
+7. Qual é a tua? *Conta-nos*. E marca um colega que também passa por isto. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> Coisas que só quem tem consultório percebe 😅 Qual é a mais real? A 4, a 5, a 6 ou a 7 são da tua profissão?
+> Coisas que só quem tem consultório percebe 😅 Qual é a mais real?
 >
 > Conta-nos nos comentários e marca um colega que também passa por isto.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio #recibosverdes
+> #psicologia #psicologos #consultorio #recibosverdes
 
 ---
 
@@ -454,7 +452,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 2. Agora também tratas *de*… As contas e os recibos. As mensagens às 23h. O site. O Instagram. O IRS em abril. (Em etiquetas tortas, cada uma com o seu ícone: a calculadora, o balão, a janela, a máquina fotográfica e o calendário.)
 3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
 4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Vês o site antes de pagar.
-5. Marca quem vive *isto*. Psicólogo, nutricionista, fisioterapeuta ou terapeuta da fala: o consultório é o mesmo caos. Entra na lista: ligação na bio.
+5. Marca quem vive *isto*. A começar ou com anos de consultório: o caos é o mesmo. Entra na lista: ligação na bio.
 
 **Legenda:**
 
@@ -462,7 +460,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Marca quem vive isto. E se o site é uma das coisas que te tira o sono, entra na lista (ligação na bio).
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio #pov
+> #psicologia #psicologos #consultorio #pov
 
 ---
 
@@ -484,7 +482,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Valores de 2026, para quem trabalha sozinho. Cada caso é um caso: confirma com um contabilista. A nossa calculadora grátis faz as contas por ti (ligação na bio).
 >
-> #recibosverdes #irsjovem #psicologia #nutricao #fisioterapia #terapiadafala
+> #recibosverdes #irsjovem #psicologia #psicologos
 
 ---
 
@@ -500,7 +498,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 > Opinião impopular: um site com as vagas erradas é pior do que não ter site. Concordas? 👇
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
 
 ## 23. Útil: "As horas livres aparecem sozinhas"
 
@@ -520,4 +518,4 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > Abrimos em breve. Entra na lista: ligação na bio.
 >
-> #psicologia #nutricao #fisioterapia #terapiadafala #consultorio
+> #psicologia #psicologos #consultorio
