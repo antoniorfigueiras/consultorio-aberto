@@ -15,13 +15,17 @@
       "croma": 0.1,
       "estrategia": "analoga",
       "intensidade": "suave",
-      "variantes": { "inicio": "sala" }
+      "variantes": { "inicio": "retrato" }
     },
-    "galeria": ["terapia-da-fala-exemplo-1.jpg"],
+    "galeria": ["terapia-da-fala-exemplo-1.jpg", "terapia-da-fala-exemplo-2.jpg", "terapia-da-fala-exemplo-3.jpg"],
+    "fotografia": "terapia-da-fala-exemplo-retrato.jpg",
+    "logotipo": "terapia-da-fala-logotipo.png",
+    "logotipoTom": "escuro",
     "frase": "Terapia da fala para crianças e adultos, em Coimbra e online.",
     "apresentacao": "Sessões de avaliação e intervenção na linguagem, na fala, na gaguez e na leitura e escrita. No consultório, em Celas, e online por videochamada.",
     "consultasOnde": "No consultório, em Coimbra (Celas), e online por videochamada.",
     "online": "sim",
+    "linguas": ["Português", "Francês"],
     "cidade": "Coimbra",
     "vagas": "sim",
     "horario": ["Segunda a sexta, das 9h às 19h"],
@@ -50,8 +54,8 @@
       "Nas sessões com crianças, o trabalho é feito através de jogos e atividades. No fim de cada sessão, a família recebe orientações para casa."
     ],
     "comoChegar": [
-      "O consultório fica no rés-do-chão, com entrada pelo pátio. Na sala de espera há livros e jogos para os irmãos.",
-      "Há lugares de estacionamento na rua e uma paragem de autocarro em frente."
+      "O consultório fica no rés-do-chão, com entrada direta da rua: é a porta branca, com o número 45.",
+      "Há lugares de estacionamento na rua e uma paragem de autocarro em frente. Se vier com um carrinho de bebé, há espaço para o deixar à entrada."
     ],
     "comoOnline": [
       "As sessões online são por videochamada e servem sobretudo adolescentes e adultos. Com as crianças mais pequenas, a família participa e ajuda nas atividades.",
@@ -59,7 +63,9 @@
     ],
     "naoAcompanho": ["Bebés com dificuldades na alimentação: indico colegas que trabalham com esta idade"],
     "perguntas": [
-      { "pergunta": "A família pode ajudar em casa?", "resposta": "Sim. No fim de cada sessão, explico o que se trabalhou e deixo atividades simples para fazer em casa durante a semana." }
+      { "pergunta": "A família pode ajudar em casa?", "resposta": "Sim. No fim de cada sessão, explico o que se trabalhou e deixo atividades simples para fazer em casa durante a semana." },
+      { "pergunta": "A partir de que idade posso marcar?", "resposta": "Acompanho crianças a partir dos 2 anos, adolescentes e adultos. Se tiver dúvidas sobre a fala de uma criança mais pequena, envie uma mensagem: digo-lhe se faz sentido marcar uma avaliação." },
+      { "pergunta": "O relatório da avaliação serve para a escola?", "resposta": "Sim. O relatório escrito pode ser entregue à escola ou ao médico. Com a autorização da família, posso também falar com a educadora ou com o professor." }
     ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que motivou o pedido e começa a avaliação. Se tiver relatórios da escola ou de outros profissionais, traga-os.",
     "sobre": [
@@ -67,7 +73,7 @@
       "Trabalho em articulação com as famílias, as escolas e outros profissionais de saúde."
     ],
     "notaContacto": "Respondo às mensagens no próprio dia útil.",
-    "morada": "Rua do Exemplo, 40, 3000-000 Coimbra",
+    "morada": "Rua do Exemplo, 45, 3000-000 Coimbra",
     "mapa": "",
     "telefone": "+351 900 000 003",
     "whatsapp": "+351 900 000 003",

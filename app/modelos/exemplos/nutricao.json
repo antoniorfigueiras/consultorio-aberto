@@ -16,13 +16,16 @@
       "croma": 0.08,
       "estrategia": "analoga",
       "intensidade": "viva",
-      "variantes": { "inicio": "sala" }
+      "variantes": { "inicio": "retrato" }
     },
-    "galeria": ["nutricao-exemplo-1.jpg"],
+    "galeria": ["nutricao-exemplo-1.jpg", "nutricao-exemplo-2.jpg"],
+    "logotipo": "nutricao-logotipo.png",
+    "logotipoTom": "escuro",
     "frase": "Nutrição para comer bem sem complicar, no Porto e online.",
     "apresentacao": "Uma equipa de três nutricionistas para crianças, adultos e desportistas. Consultas na clínica, no Bonfim, e online por videochamada.",
     "consultasOnde": "Na clínica, no Porto (Bonfim), e online por videochamada.",
     "online": "sim",
+    "linguas": ["Português", "Inglês", "Espanhol"],
     "cidade": "Porto",
     "vagas": "sim",
     "horario": ["Segunda a sexta, das 9h às 20h", "Sábado de manhã"],
@@ -42,7 +45,7 @@
         "cedula": "0000N",
         "areas": ["Alimentação saudável", "Gestão do peso", "Diabetes"],
         "sobre": "Acompanha adultos que querem mudar a forma como comem, com planos realistas para a rotina de cada um.",
-        "fotografia": ""
+        "fotografia": "nutricao-equipa-joana.jpg"
       },
       {
         "id": "mpedro",
@@ -52,7 +55,7 @@
         "cedula": "0001N",
         "areas": ["Nutrição desportiva", "Alimentação vegetariana"],
         "sobre": "Trabalha com quem treina, do ginásio à competição, e com quem quer fazer uma alimentação vegetariana equilibrada.",
-        "fotografia": ""
+        "fotografia": "nutricao-equipa-pedro.jpg"
       },
       {
         "id": "msofia",
@@ -62,9 +65,10 @@
         "cedula": "0002N",
         "areas": ["Alimentação infantil", "Gravidez e amamentação"],
         "sobre": "Acompanha grávidas, mães a amamentar e famílias com crianças, das primeiras papas às refeições da escola.",
-        "fotografia": ""
+        "fotografia": "nutricao-equipa-sofia.jpg"
       }
     ],
+    "formacao": ["Licenciatura em Ciências da Nutrição (toda a equipa)", "Pós-graduação em Nutrição Desportiva (Pedro Exemplo)", "Formação em alimentação na gravidez e na infância (Sofia Exemplo)"],
     "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
     "paraQuem": ["Crianças", "Adultos", "Grávidas", "Desportistas"],
     "areas": ["Alimentação saudável", "Gestão do peso", "Nutrição desportiva", "Alimentação infantil", "Gravidez e amamentação", "Diabetes"],
@@ -91,7 +95,9 @@
     ],
     "naoAcompanho": ["Perturbações do comportamento alimentar numa fase aguda: encaminhamos para uma equipa com psiquiatria e psicologia"],
     "perguntas": [
-      { "pergunta": "Posso trazer o meu filho à mesma consulta?", "resposta": "Sim. Nas consultas de alimentação infantil, os pais estão sempre presentes. Se quiser também uma consulta para si, marcamos a seguir." }
+      { "pergunta": "Posso trazer o meu filho à mesma consulta?", "resposta": "Sim. Nas consultas de alimentação infantil, os pais estão sempre presentes. Se quiser também uma consulta para si, marcamos a seguir." },
+      { "pergunta": "Posso escolher o nutricionista?", "resposta": "Sim. Ao marcar, diga com quem prefere ter consulta. Se não tiver preferência, marcamos com quem tiver a primeira hora livre na área que procura." },
+      { "pergunta": "Acompanham quem faz uma alimentação vegetariana?", "resposta": "Sim. O Pedro Exemplo acompanha quem é vegetariano ou quer comer menos carne, para que a alimentação fique equilibrada e caiba na rotina de cada um." }
     ],
     "primeiraConsulta": "Na primeira consulta conversamos sobre a sua alimentação e a sua saúde, fazemos a avaliação da composição corporal e combinamos os objetivos. Se tiver análises recentes, traga-as.",
     "sobre": [

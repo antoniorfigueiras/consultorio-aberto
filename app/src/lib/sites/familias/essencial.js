@@ -40,6 +40,9 @@ function renderizar(ctx) {
   // seguir ao cartão (no computador, por baixo da frase) e, no computador, as próximas horas livres ao lado do cartão.
   // Nada de selos de «verificado» nem de avaliações: a publicidade em saúde não os deixa.
   const monograma = html`<span class="perfil__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</span>`;
+  // A primeira fotografia do espaço como a capa do cartão (como a de um perfil): sai da secção do consultório
+  const capaDoEspaco = () =>
+    html`<figure class="perfil__capa">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 1100px) 440px, 90vw', prioridade: true, largura: 900, altura: 450 })}</figure>`;
   let capa = '';
   let quem;
   if (inicio === 'retrato' && ctx.clinica) {
@@ -49,10 +52,12 @@ function renderizar(ctx) {
       (membro, i) => html`<figure class="perfil__cara">${imagemHtml(membro.imagem, { tamanhos: '96px', prioridade: i === 0, largura: 240, altura: 240 })}</figure>`,
     )}</div>`;
   } else if (inicio === 'retrato') {
+    // Com fotografias do espaço, a primeira é a capa, e o retrato fica por cima da beira dela (9/11/2026)
+    if (ctx.imagens.galeria.length) capa = capaDoEspaco();
     quem = html`<figure class="perfil__foto">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 1100px) 128px, 104px', prioridade: true, largura: 320, altura: 320 })}</figure>`;
   } else {
-    // Com a fotografia do espaço, a capa do cartão (como a de um perfil), e o monograma por cima da beira dela
-    if (inicio === 'sala') capa = html`<figure class="perfil__capa">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 1100px) 440px, 90vw', prioridade: true, largura: 900, altura: 450 })}</figure>`;
+    // Com a fotografia do espaço, a capa do cartão, e o monograma por cima da beira dela
+    if (inicio === 'sala') capa = capaDoEspaco();
     quem = monograma;
   }
   // A lista com vistos: cada linha com o principal e, por baixo, o pormenor
@@ -173,8 +178,8 @@ function renderizar(ctx) {
     ),
   );
 
-  // ---------- O espaço: as fotografias numa grelha ----------
-  const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
+  // ---------- O espaço: as fotografias numa grelha (sem a que está na capa do cartão) ----------
+  const galeria = ctx.imagens.galeria.slice(capa ? 1 : 0);
   if (galeria.length || ctx.comoChegar.length) {
     partes.push(
       seccao(

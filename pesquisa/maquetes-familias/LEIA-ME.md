@@ -13,7 +13,8 @@
 - **o Som** (`som.html`, terapia da fala, a Teresa) está feito em maquete: a onda do nome, com uma barra por som e a sílaba tónica em destaque, sai do retrato. A regra das três famílias exclusivas por profissão e as fases estão no `08`, em «Famílias exclusivas de cada profissão»;
 - **o congelamento de 9/11/2026** (`17-avaliacao-e-plano.md`): até ao lançamento, só a Sala passa para o motor, porque a comunicação é só para psicólogos. O Movimento, a Mesa e o Som ficam em maquete até essas profissões terem marketing próprio;
 - **`geradores/`:** os programas que geraram a onda do Som (`som/onda.cjs`: as sílabas, a tónica, a altura de cada barra, os nomes compridos) e o goniómetro e as trajetórias do Movimento (`movimento/gerar.cjs`). Servem para passar estas famílias para o motor. Os caminhos que têm lá dentro são os da pasta temporária onde foram feitos;
-- **as quatro famílias de hoje** têm, desde 9/11/2026, cada uma o seu primeiro ecrã, já no motor: a capa de revista na Editorial, o arco na Atelier, a grelha de azulejos no Mosaico e o cartão de perfil na Essencial (`primeiros-ecras.md`, com as capturas em `capturas/primeiros-ecras/`). A comparação das sete está em `capturas/todas-390-ecra.png`.
+- **as quatro famílias de hoje** têm, desde 9/11/2026, cada uma o seu primeiro ecrã, já no motor: a capa de revista na Editorial, o arco na Atelier, a grelha de azulejos no Mosaico e o cartão de perfil na Essencial (`primeiros-ecras.md`, com as capturas em `capturas/primeiros-ecras/`). A comparação das sete está em `capturas/todas-390-ecra.png`;
+- **os exemplos com mais fotografias, logótipos e informação** (9/11/2026): as capturas de cada `/exemplos/<nome>` a 390 e 1280 px, «Os desenhos» da página principal (a do pré-lançamento e a do lançamento) e as seis imagens antes e depois estão em `capturas/exemplos-ricos/`.
 
 **As decisões da Sala e do Movimento** (as notas de cada uma estão em `sala.md` e `movimento.md`):
 - **Sala:**

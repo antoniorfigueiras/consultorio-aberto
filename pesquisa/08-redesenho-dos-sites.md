@@ -63,8 +63,10 @@ Datas que mandam:
   - uma faixa de azulejos por cima dos contactos.
 - **Os exemplos, um por profissão:**
   - a Inês, psicóloga em Braga, em Editorial (`/exemplos/ines`);
-  - a Rita, fisioterapeuta em Lisboa, só no consultório e sem fotografias, em Atelier (`/exemplos/rita`);
-  - a Clínica de Nutrição Exemplo, no Porto, com três nutricionistas (as iniciais em vez de retratos) e a fotografia da sala, em Mosaico (`/exemplos/nutricao`, fotografia em `app/modelos/exemplo-nutricao/`, com os créditos).
+  - a Rita, fisioterapeuta em Lisboa, só no consultório, em Atelier (`/exemplos/rita`);
+  - a Clínica de Nutrição Exemplo, no Porto, com três nutricionistas e a fotografia da sala, em Mosaico (`/exemplos/nutricao`, fotografias em `app/modelos/exemplo-nutricao/`, com os créditos).
+  
+  **Desde 9/11/2026, os exemplos têm mais fotografias e informação:** cada pessoa tem o retrato (a Marta, psicóloga de crianças, só o espaço), a clínica tem as caras da equipa, cada consultório tem 2 a 4 fotografias do espaço (nenhuma repetida noutro exemplo, e uma cara só num exemplo), a clínica e a Teresa têm um logótipo inventado, e todos têm as línguas e mais perguntas próprias. Na Essencial, com o retrato e fotografias do espaço, a primeira passa a ser a capa do cartão, com o retrato na beira dela. Os casos sem fotografias (o arco com o monograma, a sala num azulejo, a capa com o monograma) verificam-se com sites do próprio teste `familias`. Os créditos estão no `CREDITOS.md` de cada pasta.
   
   A Clínica Mente Serena, com 3 psicólogos, deu lugar à clínica de nutrição: assim há um exemplo de cada profissão.
 - **A biblioteca v0** (`app/modelos/textos/<profissão>.json`), para as quatro profissões:
@@ -274,7 +276,7 @@ Uma composição nova pedida por um cliente pode passar a ser uma alternativa pa
 ## Decisões que são tuas
 
 - **Primeira semana:**
-  - as fotografias dos exemplos (opcional): a Rita mostra o site sem fotografias, e a clínica de nutrição usa uma sala do Pexels e as iniciais da equipa; se quiseres, escolhe mais fotografias do espaço da clínica (sem ecrãs nem documentos à vista), para a secção "A clínica" aparecer;
+  - ~~as fotografias dos exemplos~~: **feito a 9/11/2026** (os retratos, as caras da equipa da clínica, 2 a 4 fotografias do espaço em cada consultório e dois logótipos inventados; ver "Os exemplos, um por profissão", acima);
   - confirmar os nomes exatos das especialidades da Ordem.
 - ~~**Até ao fim de fevereiro:** o preço e as regras do desenho à medida~~: **decidido a 9/11/2026** (ver "Esqueletos diferentes e o desenho à medida", acima).
 - **Até março:**

@@ -3,7 +3,7 @@
 // site publicado leva só as letras da sua família. Usa os exemplos de modelos/exemplos/ e um pedido a sério.
 const fs = require('node:fs');
 const path = require('node:path');
-const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, obter, publicar, texto, verificar } = require('./ajudas.cjs');
+const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, fotografia, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
 const SECCOES = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'online', 'sobre', 'textos', 'perguntas', 'contactos'];
 
@@ -58,13 +58,15 @@ executar(async () => {
     // ---------- A Rita, fisioterapeuta, em Atelier, a clínica de nutrição em Mosaico, a Teresa em Essencial, a Marta,
     // psicóloga de crianças, em Caderno, e a Inês na Sala (só da psicologia) ----------
     const paginas = { editorial: html };
-    const comuns = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'como-trabalho', 'primeira-consulta', 'sobre', 'textos', 'perguntas', 'contactos'];
+    const comuns = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'sobre', 'textos', 'perguntas', 'contactos'];
+    // A clínica e a Teresa têm um logótipo (inventado, desde 9/11/2026): no cabeçalho, no lugar do monograma e do nome
+    const comLogotipo = { nutricao: 'nutricao-logotipo.png', teresa: 'terapia-da-fala-logotipo.png' };
     for (const [nome, familia, letra, seccoes] of [
       ['rita', 'atelier', 'fraunces-suave-v1.woff2', comuns],
       ['nutricao', 'mosaico', 'bricolage-v1.woff2', [...comuns, 'equipa', 'online']],
       ['teresa', 'essencial', 'figtree-v1.woff2', [...comuns, 'online']],
-      ['marta', 'caderno', 'fredoka-v1.woff2', [...comuns, 'caminho', 'online', 'quando-nao']],
-      ['ines-sala', 'sala', 'spectral-300-v1.woff2', [...comuns, 'caminho', 'online', 'quando-nao']],
+      ['marta', 'caderno', 'fredoka-v1.woff2', [...comuns, 'online', 'quando-nao']],
+      ['ines-sala', 'sala', 'spectral-300-v1.woff2', [...comuns, 'online', 'quando-nao']],
     ]) {
       html = await texto(`/exemplos/${nome}`);
       paginas[familia] = html;
@@ -72,17 +74,41 @@ executar(async () => {
       const faltam = seccoes.filter((id) => !html.includes(`id="${id}"`) || !html.includes(`id="t-${id}"`));
       verificar(`${nome}: todas as secções, cada uma com o título ligado`, faltam.length === 0, faltam.join(', '));
       verificar(`${nome}: as letras da família são pré-carregadas`, html.includes(`href="/recursos/sites/letras/${letra}" as="font"`));
-      verificar(`${nome}: o pedido de marcação, o monograma e nada carregado de fora`, html.includes('<dialog class="pedido" id="pedido"') && html.includes('class="topo__monograma"><svg') && !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')));
+      const marca = comLogotipo[nome]
+        ? html.includes(`<img class="topo__logotipo" src="/exemplos/${nome}/imagens/${comLogotipo[nome]}"`) && !html.includes('class="topo__monograma"')
+        : html.includes('class="topo__monograma"><svg');
+      verificar(
+        `${nome}: o pedido de marcação, ${comLogotipo[nome] ? 'o logótipo' : 'o monograma'} no cabeçalho e nada carregado de fora`,
+        html.includes('<dialog class="pedido" id="pedido"') && marca && !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')),
+      );
       // A Marta e a Inês são psicólogas: têm a caixa de crise, junto dos contactos (verificada mais abaixo); os outros não
       if (!['caderno', 'sala'].includes(familia)) verificar(`${nome}: sem a caixa de crise (só nos sites de psicologia)`, !html.includes('class="urgencias"') && !html.includes('ligue 112'));
       verificar(`${nome}: o aviso de privacidade no mesmo desenho`, (await texto(`/exemplos/${nome}/privacidade`)).includes(`data-familia="${familia}"`));
     }
+    // Os logótipos dos exemplos são escuros: veem-se nos cabeçalhos claros sem placa (o tom vem de lib/sites/aspeto.js)
+    const logotipos = await Promise.all(Object.entries(comLogotipo).map(([nome, ficheiro]) => obter(`/exemplos/${nome}/imagens/${ficheiro}`)));
+    verificar(
+      'os logótipos da clínica e da Teresa servem-se em PNG, com o tom escuro e o nome no texto alternativo',
+      logotipos.every((resposta) => resposta.status === 200 && resposta.headers.get('content-type') === 'image/png') &&
+        /<img class="topo__logotipo" src="[^"]+" alt="Clínica de Nutrição Exemplo" height="44" data-tom="escuro">/.test(paginas.mosaico) &&
+        /<img class="topo__logotipo" src="[^"]+" alt="Teresa Exemplo" height="44" data-tom="escuro">/.test(paginas.essencial),
+    );
     html = paginas.atelier;
     verificar(
       'rita: a cédula da Ordem dos Fisioterapeutas e a licença de funcionamento',
       html.includes('<dt>Cédula profissional</dt><dd>N.º 0000, emitida pela Ordem dos Fisioterapeutas (Portugal)</dd>') && html.includes('<dt>Licença de funcionamento</dt><dd>N.º L-000/2024</dd>'),
     );
-    verificar('rita: o arco com o monograma, o sublinhado e as ondas, gerados', html.includes('class="arco__monograma"') && html.includes('class="sublinhado"') && html.includes('padrao--onda') && html.includes('padrao--forma'));
+    // Desde 9/11/2026, a Rita tem retrato e quatro fotografias do espaço (o arco com o monograma, sem fotografias, verifica-se
+    // num site do teste, mais abaixo)
+    verificar(
+      'rita: o retrato no arco (recortado pelo foco), o sublinhado e as ondas, gerados, e o percurso das quatro fotografias do espaço',
+      /<section class="abertura abertura--retrato" id="inicio"/.test(html) &&
+        /<figure class="arco"><img src="\/exemplos\/rita\/imagens\/fisioterapia-exemplo-retrato\.jpg" alt="Fotografia de Rita Exemplo"[^>]+style="object-position:\d+% \d+%"[^>]+fetchpriority="high"/.test(html) &&
+        html.includes('class="sublinhado"') &&
+        html.includes('padrao--onda') &&
+        html.includes('padrao--forma') &&
+        html.includes('<ol class="percurso percurso--4">'),
+    );
     // O seixo na base do arco (9/11/2026): as poucas vagas e a próxima hora livre; e o botão principal em forma de seixo
     verificar(
       'rita: o seixo com as vagas e a próxima hora na base do arco, e o botão de marcar em forma de seixo',
@@ -99,12 +125,20 @@ executar(async () => {
     );
     verificar('rita: sem consultas online, os horários livres são todos no consultório', !html.includes('id="online"') && !/data-quando="[^"]+"><a[^>]*>(?:(?!<\/a>).)*Online/.test(html));
     html = paginas.mosaico;
-    verificar('nutricao: a equipa, cada um com a cédula da Ordem dos Nutricionistas', (html.match(/class="cartao-pessoa"/g) ?? []).length === 3 && html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'));
-    verificar('nutricao: na identificação legal, a ordem da equipa e a ERS', html.includes('os nutricionistas são membros da Ordem dos Nutricionistas') && html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>'));
-    // Desde 9/11/2026, a abertura é uma grelha de azulejos: a sala num azulejo quadrado, a próxima hora em grande e a primeira consulta
     verificar(
-      'nutricao: a abertura em azulejos (a sala num quadrado, a próxima hora, a primeira consulta e onde), com azulejos gerados no de marcar e na faixa dos contactos',
-      html.includes('<figure class="ladrilho ladrilho--foto"><img') &&
+      'nutricao: a equipa, cada um com a fotografia e a cédula da Ordem dos Nutricionistas',
+      (html.match(/class="cartao-pessoa"/g) ?? []).length === 3 &&
+        ['joana', 'pedro', 'sofia'].every((nome) => html.includes(`src="/exemplos/nutricao/imagens/nutricao-equipa-${nome}.jpg"`)) &&
+        html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'),
+    );
+    verificar('nutricao: na identificação legal, a ordem da equipa e a ERS', html.includes('os nutricionistas são membros da Ordem dos Nutricionistas') && html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>'));
+    // Desde 9/11/2026, a abertura é uma grelha de azulejos: as caras da equipa (até 9/11/2026, a sala; a sala num azulejo
+    // quadrado verifica-se num site do teste, mais abaixo), a próxima hora em grande e a primeira consulta
+    const aberturaDaClinica = html.slice(html.indexOf('id="inicio"'), html.indexOf('id="horarios"'));
+    verificar(
+      'nutricao: a abertura em azulejos (as três caras da equipa em azulejos redondos, a próxima hora, a primeira consulta e onde), com azulejos gerados no de marcar e na faixa dos contactos',
+      aberturaDaClinica.includes('<div class="ladrilho ladrilho--foto ladrilho--padrao">') &&
+        (aberturaDaClinica.match(/<figure class="redondo"><img/g) ?? []).length === 3 &&
         /class="ladrilho ladrilho--hora" data-com-horarios>.*?<a href="#horarios" data-atalho="[^"]+T10:00" data-atalho-quem="eu"><strong class="ladrilho__grande">10:00<\/strong>/.test(html) &&
         html.includes('<span class="ladrilho__rotulo">Primeira consulta</span><p class="ladrilho__grande">50 €</p><p>60 minutos</p>') &&
         (html.match(/padrao--azulejos/g) ?? []).length >= 2,
@@ -114,8 +148,9 @@ executar(async () => {
     // ainda aparece nas perguntas frequentes da nutrição, por isso só se procura na secção)
     const seccaoDe = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
     verificar(
-      'nutricao: como chegar na secção do espaço (a única fotografia está na abertura), e o texto das consultas online no lugar dos passos e da frase de sempre',
+      'nutricao: como chegar na secção do espaço, por cima das duas fotografias, e o texto das consultas online no lugar dos passos e da frase de sempre',
       seccaoDe('caminho').includes('<div class="caminho-texto"><p>A clínica fica no 2.º andar') &&
+        seccaoDe('caminho').includes('<div class="grelha-fotos grelha-fotos--2">') &&
         seccaoDe('online').includes('um pequeno questionário sobre a sua alimentação') &&
         !seccaoDe('online').includes('class="grelha-passos"') &&
         !seccaoDe('online').includes('As consultas online são feitas por videochamada'),
@@ -127,14 +162,22 @@ executar(async () => {
       'teresa: a cédula da ACSS, a licença e as regras da terapia da fala',
       html.includes('<dt>Cédula profissional</dt><dd>N.º C-000000000, emitida pela ') && html.includes('<dt>Licença de funcionamento</dt><dd>N.º L-000/2025</dd>') && html.includes('Regras da profissão'),
     );
-    // Desde 9/11/2026, o primeiro ecrã é o cartão de perfil (a fotografia do espaço na capa, o monograma, a lista com vistos)
-    // com as próximas horas ao lado, em vez do texto ao lado da fotografia e da faixa de confiança
+    // Desde 9/11/2026, o primeiro ecrã é o cartão de perfil (a fotografia do espaço na capa, o retrato por cima da beira
+    // dela, a lista com vistos) com as próximas horas ao lado, em vez do texto ao lado da fotografia e da faixa de confiança.
+    // O monograma num quadrado do acento, com a capa e sem retrato, verifica-se num site do teste, mais abaixo
+    const doPerfil = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
     verificar(
-      'teresa: o cartão de perfil, com o monograma num quadrado do acento, a fotografia do espaço na capa, a cédula da ACSS na lista com vistos e as próximas horas',
-      html.includes('<rect width="100" height="100" rx="22" fill="var(--acento)"/>') &&
-        html.includes('class="perfil__capa"><img') &&
+      'teresa: o cartão de perfil, com a fotografia do espaço na capa e o retrato por cima da beira dela, a cédula da ACSS na lista com vistos, as línguas e as próximas horas',
+      html.includes('<div class="perfil__cartao perfil__cartao--com-capa">') &&
+        /<figure class="perfil__capa"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-1\.jpg" alt=""/.test(html) &&
+        /<figure class="perfil__foto"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-retrato\.jpg" alt="Fotografia de Teresa Exemplo"/.test(html) &&
         /class="perfil__lista"><li>.*?Cédula profissional <span class="junto">n\.º C-000000000<\/span><span class="perfil__pormenor">ACSS<\/span>/.test(html) &&
+        html.includes('Sessões em português e francês') &&
         html.includes('class="perfil__horas"'),
+    );
+    verificar(
+      'teresa: a fotografia da capa não se repete na secção do consultório, que fica com as outras duas',
+      doPerfil('caminho').includes('class="fotografias fotografias--2"') && !doPerfil('caminho').includes('terapia-da-fala-exemplo-1.jpg'),
     );
     verificar('teresa: "sessão" e a tabela de preços', html.includes('>Marque a sua primeira sessão</h2>') && html.includes('class="tabela-precos"'));
 
@@ -434,9 +477,39 @@ executar(async () => {
         !fs.existsSync(path.join(pasta, 'letras', 'spectral-300-v1.woff2')) &&
         base.cliente('Marta Teste').dados.identidade.familia === 'sala',
     );
+    // Sem fotografias, o arco do Atelier leva o monograma sobre a forma gerada (até 9/11/2026, verificava-se no exemplo da
+    // Rita, que agora tem retrato)
+    verificar(
+      'no Atelier, sem fotografias: o monograma no arco, o sublinhado e as ondas, gerados',
+      /<section class="abertura abertura--tipografico" id="inicio"/.test(fora) && fora.includes('class="arco__monograma"') && fora.includes('class="sublinhado"') && fora.includes('padrao--onda') && fora.includes('padrao--forma'),
+    );
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.profissao', 'psicologia') WHERE id = ?").run(marta.id);
     r = await publicar(admin, marta.id);
     verificar('e volta à Sala quando volta à psicologia', r.status === 200 && fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('data-familia="sala"'));
+
+    // ---------- Sem retrato, com uma fotografia do espaço (desde 9/11/2026, os exemplos têm todos retrato ou a equipa) ----------
+    const espaco = new Blob([await fotografia({ largura: 1200, altura: 900, cor: '#C9B79C' })], { type: 'image/jpeg' });
+    r = await fazerPedido(
+      { nome: 'Rui Espaço', cedula: '12348', email: 'rui.espaco@example.com', identidade: { familia: 'mosaico', semente: 'rui', matiz: 160, croma: 0.08, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'sala' } } },
+      { campos: { galeria: espaco } },
+    );
+    const rui = base.cliente('Rui Espaço');
+    verificar('um pedido com uma fotografia do espaço e sem retrato entra', r.status === 200 && rui?.dados.galeria?.length === 1 && !rui.dados.fotografia, JSON.stringify(r.corpo));
+    r = await publicar(admin, rui.id);
+    const doRui = () => fs.readFileSync(path.join(app.publicar, rui.slug, 'index.html'), 'utf8');
+    verificar('no Mosaico, a sala num azulejo quadrado, na abertura', r.status === 200 && /<figure class="ladrilho ladrilho--foto">(?:<picture><source[^>]*>)?<img/.test(doRui()));
+    base.bd
+      .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
+      .run(JSON.stringify({ familia: 'essencial', semente: 'rui', matiz: 255, croma: 0.1, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'sala' } }), rui.id);
+    r = await publicar(admin, rui.id);
+    verificar(
+      'na Essencial, a sala na capa do cartão e o monograma num quadrado do acento, por cima da beira dela',
+      r.status === 200 &&
+        doRui().includes('<div class="perfil__cartao perfil__cartao--com-capa">') &&
+        /<figure class="perfil__capa">(?:<picture><source[^>]*>)?<img/.test(doRui()) &&
+        /<span class="perfil__monograma" aria-hidden="true"><svg[^]*?<rect width="100" height="100" rx="22" fill="var\(--acento\)"\/>/.test(doRui()) &&
+        !doRui().includes('class="perfil__foto"'),
+    );
     // No /comecar: a Sala desenha-se na psicologia; noutra profissão (uma proposta guardada de antes), no Atelier
     const previaEm = async (profissao) =>
       (

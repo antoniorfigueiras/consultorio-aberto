@@ -31,7 +31,7 @@ As capturas foram tiradas com «reduzir movimento» (tudo já no sítio). Nos ex
 
 - **A frase de abertura** (o `h1`) vem por cima do cartão. No computador, fica ao lado dele, com a apresentação por baixo.
 - **O cartão** tem:
-  - a fotografia redonda (com a sala, a fotografia é a capa do cartão e o monograma fica na beira dela, como num perfil; sem fotografia, o monograma; numa clínica, as caras da equipa em fila);
+  - a fotografia redonda (com a sala, a fotografia é a capa do cartão e o monograma fica na beira dela, como num perfil; com o retrato e fotografias do espaço, desde 9/11/2026, a primeira do espaço é a capa e o retrato fica na beira dela, e essa sai da secção do consultório; sem fotografia, o monograma; numa clínica, as caras da equipa em fila);
   - o nome e o título;
   - uma lista curta com vistos:
     - a cédula e a ordem (a ACSS, na terapia da fala); numa clínica, «Equipa de 3 nutricionistas» e a ordem;

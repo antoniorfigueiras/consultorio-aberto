@@ -251,6 +251,12 @@ h3 {
   background: var(--superficie-forte);
 }
 
+/* Com a capa, o retrato também sobe para a beira dela, num aro do fundo */
+.perfil__cartao--com-capa .perfil__foto {
+  margin-top: -44px;
+  border: 4px solid var(--fundo);
+}
+
 /* Numa clínica, as caras da equipa numa fila, com um aro do fundo, e o nome por baixo */
 .perfil__caras {
   display: flex;

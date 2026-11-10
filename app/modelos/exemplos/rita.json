@@ -1,5 +1,5 @@
 {
-  "imagens": "exemplo",
+  "imagens": "exemplo-fisioterapia",
   "dados": {
     "profissao": "fisioterapia",
     "nome": "Rita Exemplo",
@@ -15,15 +15,18 @@
       "croma": 0.09,
       "estrategia": "complementar",
       "intensidade": "suave",
-      "variantes": { "inicio": "tipografico" }
+      "variantes": { "inicio": "retrato" }
     },
+    "galeria": ["fisioterapia-exemplo-1.jpg", "fisioterapia-exemplo-2.jpg", "fisioterapia-exemplo-3.jpg", "fisioterapia-exemplo-4.jpg"],
+    "fotografia": "fisioterapia-exemplo-retrato.jpg",
     "frase": "Fisioterapia para voltar a mexer-se com confiança, em Lisboa.",
     "apresentacao": "Acompanho adultos e desportistas com dor nas costas, lesões e na recuperação depois de uma cirurgia. Sessões no consultório, em Arroios.",
     "consultasOnde": "No consultório, em Lisboa (Arroios).",
     "online": "nao",
+    "linguas": ["Português", "Inglês"],
     "cidade": "Lisboa",
     "vagas": "poucas",
-    "horario": ["Segunda a sexta, das 8h às 20h"],
+    "horario": ["Segunda a sexta, das 8h às 20h", "Sábado, das 9h às 13h"],
     "duracao": "45 minutos",
     "preco": "40 €",
     "servicos": [
@@ -48,7 +51,7 @@
       "As sessões juntam técnicas manuais e exercício. Antes de cada técnica, explico o que vou fazer, e pode pedir para parar a qualquer momento."
     ],
     "comoChegar": [
-      "O consultório fica no rés-do-chão, sem degraus, e tem casa de banho adaptada.",
+      "O consultório fica no rés-do-chão do prédio de azulejos: é a porta verde. Há um degrau à entrada; lá dentro, fica tudo no mesmo piso, com casa de banho adaptada.",
       "O metro de Arroios fica a três minutos a pé. Há estacionamento pago na rua."
     ],
     "naoAcompanho": [
@@ -56,7 +59,9 @@
       "Bebés e crianças pequenas: indico colegas que trabalham com estas idades"
     ],
     "perguntas": [
-      { "pergunta": "Há sessões ao fim do dia?", "resposta": "Sim. Durante a semana há horários até às 20h, para quem sai tarde do trabalho." }
+      { "pergunta": "Há sessões ao fim do dia?", "resposta": "Sim. Durante a semana há horários até às 20h, para quem sai tarde do trabalho, e ao sábado de manhã." },
+      { "pergunta": "Posso continuar a treinar?", "resposta": "Na maior parte dos casos, sim, com ajustes. Na primeira sessão, vemos juntos o que pode manter, o que convém adaptar e o que deve esperar." },
+      { "pergunta": "Acompanha desportistas de competição?", "resposta": "Sim. Acompanho desde quem corre ao fim de semana até atletas federados e, quando faz sentido, falo com o treinador para o plano de treino e o de recuperação andarem juntos." }
     ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que o traz cá, faço uma avaliação e explico o que encontrei. No fim, combinamos juntos o plano. Traga roupa confortável e os exames que tiver.",
     "sobre": [
@@ -64,7 +69,7 @@
       "Gosto de explicar o que se passa e de dar exercícios simples para fazer em casa, para que cada sessão conte também entre as sessões."
     ],
     "notaContacto": "Respondo às mensagens no próprio dia útil.",
-    "morada": "Rua do Exemplo, 20, 1150-000 Lisboa",
+    "morada": "Rua do Exemplo, 5, 1150-000 Lisboa",
     "mapa": "",
     "telefone": "+351 900 000 001",
     "whatsapp": "+351 900 000 001",
