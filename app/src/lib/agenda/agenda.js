@@ -6,7 +6,8 @@
 // 'link' (a agenda online do profissional, em marcacaoOnline). Sem ela, vale 'link' com marcacaoOnline e 'contacto' sem.
 // dados.agenda = { semanas, profissionais: { <id>: { duracao, intervalo, horario, fechados, ocupadas, pedidas } } },
 // com o id 'eu' num site individual e o id de cada pessoa da equipa numa clínica. horario = { '1': [{ de, ate, onde }] },
-// de 0 (domingo) a 6 (sábado). pedidas = { '2026-11-10T15:00': quando foi pedida }: fica fora do site 24 horas.
+// de 0 (domingo) a 6 (sábado). pedidas = { '2026-11-10T15:00': quando foi pedida }: fica fora do site até o profissional
+// responder ao «Ficou marcado?» (desde 10/11/2026; antes, 24 horas), para o site nunca mostrar uma hora que já não existe.
 //
 // Corre no browser e no servidor: não pode importar módulos do Node.
 import { agoraEmLisboa, horariosFuturos, somarDias } from './disponibilidade';
@@ -124,14 +125,16 @@ export function normalizarAgenda(entrada, pessoas, agora = agoraEmLisboa()) {
   return { agenda: { semanas, profissionais } };
 }
 
-// Uma pedida conta durante 24 horas: depois, a hora volta ao site (se não ficou marcada)
-export const pedidaValida = (quando, agoraISO = new Date().toISOString()) => Date.parse(agoraISO) - Date.parse(quando) < HORAS_DA_PEDIDA * 3_600_000;
+// Uma pedida fica fora do site até o profissional responder: «Sim» passa-a a ocupada, «Não» devolve-a ao site. Ao fim de
+// HORAS_DA_PEDIDA sem resposta, a app lembra-o uma vez (lib/base/tarefas.js). Antes de 10/11/2026, voltava sozinha ao
+// fim de 24 horas, mesmo que tivesse sido marcada por telefone.
+export const pedidaPorLembrar = (quando, agoraISO = new Date().toISOString()) => Date.parse(agoraISO) - Date.parse(quando) >= HORAS_DA_PEDIDA * 3_600_000;
 
 // O estado de uma hora: 'fechada' (o dia), 'ocupada', 'pedida' ou 'livre'
-function estadoDaHora(prof, chave, dia, agoraISO) {
+function estadoDaHora(prof, chave, dia) {
   if (prof.fechados.includes(dia)) return 'fechada';
   if (prof.ocupadas.includes(chave)) return 'ocupada';
-  if (prof.pedidas[chave] && pedidaValida(prof.pedidas[chave], agoraISO)) return 'pedida';
+  if (prof.pedidas[chave]) return 'pedida';
   return 'livre';
 }
 
@@ -144,7 +147,7 @@ export function horasDoProfissional(prof, { semanas = 2, agora = agoraEmLisboa()
       for (let t = minutos(de); t + prof.duracao <= minutos(ate); t += prof.duracao + prof.intervalo) {
         if (i === 0 && hora(t) <= agora.hora) continue;
         const chave = `${dia}T${hora(t)}`;
-        lista.push({ dia, hora: hora(t), chave, onde, estado: estadoDaHora(prof, chave, dia, agoraISO) });
+        lista.push({ dia, hora: hora(t), chave, onde, estado: estadoDaHora(prof, chave, dia) });
       }
     }
   }
@@ -171,14 +174,23 @@ export function horasLivresDe(dados, { agora = agoraEmLisboa(), agoraISO = new D
   return lista.sort((a, b) => `${a.dia} ${a.hora}`.localeCompare(`${b.dia} ${b.hora}`));
 }
 
-// As pedidas que já passaram das 24 horas saem (a hora volta ao site). Devolve a agenda nova, ou null se nada mudou.
-export function semPedidasAntigas(agenda, agoraISO = new Date().toISOString()) {
+// As pedidas de horas que já passaram saem (só arrumam a agenda: essas horas já não aparecem). Devolve a agenda nova,
+// ou null se nada mudou.
+export function semPedidasPassadas(agenda, agora = agoraEmLisboa()) {
   let mudou = false;
   const profissionais = {};
   for (const [id, prof] of Object.entries(agenda?.profissionais ?? {})) {
-    const pedidas = Object.fromEntries(Object.entries(prof.pedidas ?? {}).filter(([, quando]) => pedidaValida(quando, agoraISO)));
+    const pedidas = Object.fromEntries(Object.entries(prof.pedidas ?? {}).filter(([chave]) => `${chave.slice(0, 10)} ${chave.slice(11)}` > `${agora.dia} ${agora.hora}`));
     if (Object.keys(pedidas).length !== Object.keys(prof.pedidas ?? {}).length) mudou = true;
     profissionais[id] = { ...prof, pedidas };
   }
   return mudou ? { ...agenda, profissionais } : null;
 }
+
+// As pedidas sem resposta há HORAS_DA_PEDIDA ou mais: [{ id, chave }], para o lembrete (lib/base/tarefas.js)
+export const pedidasPorLembrar = (agenda, agoraISO = new Date().toISOString()) =>
+  Object.entries(agenda?.profissionais ?? {}).flatMap(([id, prof]) =>
+    Object.entries(prof.pedidas ?? {})
+      .filter(([, quando]) => pedidaPorLembrar(quando, agoraISO))
+      .map(([chave]) => ({ id, chave })),
+  );

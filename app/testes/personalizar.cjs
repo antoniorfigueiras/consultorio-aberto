@@ -278,6 +278,15 @@ executar(async () => {
     verificar('e o pedido de marcação a funcionar, para quem o experimenta', html.includes('id="pedido"') && html.includes('pedido.showModal()'));
     verificar('e as fotografias dele abrem', (await obter(`/api/fotografias/${primeira}`)).status === 200);
     verificar('tem uma faixa a dizer que é um exemplo, em cada página', html.includes('class="faixa-exemplo"') && (await texto('/exemplo/privacidade')).includes('Este é um site de exemplo'));
+    // Sites inventados (a cédula 00000, fotografias de modelos): o Google não os pode mostrar a quem procura um psicólogo
+    const exemploNovo = await texto('/exemplos/ines-sala');
+    const fotografiaDoExemplo = await obter(`/exemplos/clinica-psicologia/imagens/${JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'exemplos', 'clinica-psicologia.json'), 'utf8')).dados.galeria[0]}`);
+    verificar(
+      'e o Google não indexa os exemplos: noindex em cada página (uma vez só) e nas fotografias',
+      [html, exemploNovo, await texto('/exemplo/privacidade')].every((pagina) => (pagina.match(/<meta name="robots" content="noindex">/g) ?? []).length === 1) &&
+        fotografiaDoExemplo.status === 200 &&
+        fotografiaDoExemplo.headers.get('x-robots-tag') === 'noindex',
+    );
     const { fotografia: retrato } = JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'exemplo.json'), 'utf8'));
     verificar('e o retrato da Inês, de uma modelo do Pexels', html.includes(`src="/api/fotografias/${retrato}"`) && (await obter(`/api/fotografias/${retrato}`)).status === 200);
   } finally {

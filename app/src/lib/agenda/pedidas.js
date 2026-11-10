@@ -1,6 +1,7 @@
 // A hora pedida no site (a agenda, lib/agenda/agenda.js): quando um paciente toca numa hora livre, o site avisa as
-// estatísticas (modelos/site/site.js) com a hora e de quem é. A hora fica «pedida»: sai do site durante 24 horas, para
-// mais ninguém a pedir, e o profissional recebe a notificação «Ficou marcado?». Não sabemos quem pediu: a mensagem
+// estatísticas (modelos/site/site.js) com a hora e de quem é. A hora fica «pedida»: sai do site até o profissional
+// responder à notificação «Ficou marcado?» («Sim» deixa-a ocupada, «Não» devolve-a ao site), para mais ninguém a pedir e
+// para o site nunca a mostrar depois de marcada por telefone. Sem resposta em 24 horas, a app lembra uma vez. Não sabemos quem pediu: a mensagem
 // segue pelo WhatsApp, do telemóvel do paciente para o do profissional.
 import { horasDoProfissional } from './agenda';
 import { atualizarCliente, obterClientePorSlug } from '../base/bd';
@@ -40,16 +41,28 @@ export async function pedirHoraDoSite({ site, quem, quando }) {
     console.error(`A hora pedida não saiu do site de ${cliente.slug}: ${erro.message}`);
   }
 
+  await avisarDaPedida(cliente, id, chave);
+  return true;
+}
+
+/**
+ * A notificação «Ficou marcado?» de uma hora pedida, com «Sim, tirar do site» e «Não, volta ao site». lembrete: a de
+ * 24 horas depois, quando ainda não houve resposta (lib/base/tarefas.js).
+ */
+export async function avisarDaPedida(cliente, id, chave, { lembrete = false } = {}) {
+  const [dia, hora] = chave.split('T');
   const com = cliente.dados.tipo === 'clinica' ? (cliente.dados.equipa ?? []).find((membro) => membro.id === id)?.nome : '';
+  const quando = `${comMaiuscula(diaPorExtenso(dia))}, às ${hora}${com ? `, com ${com}` : ''}`;
   await notificarCliente(cliente.id, {
-    titulo: 'Pediram uma hora no site',
-    texto: `${comMaiuscula(diaPorExtenso(hora.dia))}, às ${hora.hora}${com ? `, com ${com}` : ''}. A mensagem chega pelo WhatsApp. Ficou marcado?`,
+    titulo: lembrete ? 'Uma hora por responder' : 'Pediram uma hora no site',
+    texto: lembrete
+      ? `${quando}. Ficou marcado? Enquanto não responderes, a hora fica fora do site.`
+      : `${quando}. A mensagem chega pelo WhatsApp. Ficou marcado?`,
     url: enderecoDaPedida(id, chave),
     tag: `pedida-${id}-${chave}`,
     acoes: [
       { acao: 'sim', titulo: 'Sim, tirar do site', url: enderecoDaPedida(id, chave, 'sim') },
-      { acao: 'nao', titulo: 'Ainda não' },
+      { acao: 'nao', titulo: 'Não, volta ao site', url: enderecoDaPedida(id, chave, 'nao') },
     ],
   });
-  return true;
 }

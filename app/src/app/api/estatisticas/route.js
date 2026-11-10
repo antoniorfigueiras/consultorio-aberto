@@ -26,7 +26,7 @@ export async function POST(pedido) {
     return vazio;
   }
   const contou = registarEvento({ ip: ipDoPedido(pedido), site: corpo.site, tipo: corpo.tipo, texto: corpo.texto, de: corpo.de });
-  // Uma hora livre da agenda: fica pedida (sai do site 24 horas) e o profissional recebe «Ficou marcado?». Para ninguém
+  // Uma hora livre da agenda: fica pedida (sai do site até o profissional responder) e o profissional recebe «Ficou marcado?». Para ninguém
   // esvaziar a agenda de outro, só conta uma vez por pessoa (o registarEvento) e até 4 por hora do mesmo endereço.
   if (contou && corpo.tipo === 'horario' && corpo.quando && !excedeLimite('pedidas', pedido, 4, 60 * 60)) {
     await pedirHoraDoSite({ site: corpo.site, quem: corpo.quem, quando: corpo.quando });

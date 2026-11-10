@@ -1,12 +1,12 @@
 // A agenda sem dados de pacientes (lib/agenda/agenda.js, componentes/app/AgendaMeu.js, pesquisa/14-agenda-e-marcacoes.md): a forma
 // de marcar (pelo contacto, com horas livres no site, ou numa agenda online), o horário da semana que dá as horas
 // sozinho, as ocupadas, os dias fechados, o aviso (férias) e «Sem vagas» a tirá-las do site, e numa clínica um horário
-// por pessoa, com o nome em cada hora. A hora tocada no site fica pedida (sai do site 24 horas) e o profissional recebe
-// «Ficou marcado?»; a página «A sua consulta» (marcado.html) vai em cada site. No browser: numa clínica, «Com quem?» por
+// por pessoa, com o nome em cada hora. A hora tocada no site fica pedida (sai do site até o profissional responder) e
+// ele recebe «Ficou marcado?», com um lembrete ao fim de 24 horas sem resposta; a página «A sua consulta» (marcado.html) vai em cada site. No browser: numa clínica, «Com quem?» por
 // cima das horas, e tocar numa hora abre o pedido em 3 toques só com as perguntas que faltam.
 const fs = require('node:fs');
 const path = require('node:path');
-const { APP, BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, executar, fazerPedido, json, obter, publicar, servicoDeNotificacoes, texto, verificar } = require('./ajudas.cjs');
+const { APP, BASE, abrirBaseDeDados, arrancarApp, diaLisboa, entrarComoCliente, entrarNoPainel, esperarPor, executar, fazerPedido, json, obter, publicar, servicoDeNotificacoes, texto, verificar } = require('./ajudas.cjs');
 
 const { abrirNavegador } = require(path.join(APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
@@ -111,17 +111,24 @@ executar(async () => {
     verificar('tocar numa hora no site deixa-a pedida', Boolean(pedidas()[`${dia}T14:00`]));
     verificar('e ela sai do site, para mais ninguém a pedir', !site(ana).includes(`data-quando="${dia}T14:00"`) && site(ana).includes(`data-quando="${dia}T15:00"`));
     const aviso = push.recebidas('/ana').at(-1);
-    verificar('o profissional recebe «Ficou marcado?», com «Sim, tirar do site»', Boolean(aviso?.texto.includes('Ficou marcado?') && aviso.acoes?.[0]?.acao === 'sim' && aviso.acoes[0].url.includes('resposta=sim') && aviso.acoes[1]?.acao === 'nao' && !aviso.acoes[1].url));
+    verificar('o profissional recebe «Ficou marcado?», com «Sim, tirar do site»', Boolean(aviso?.texto.includes('Ficou marcado?') && aviso.acoes?.[0]?.acao === 'sim' && aviso.acoes[0].url.includes('resposta=sim') && aviso.acoes[1]?.acao === 'nao' && aviso.acoes[1].url.includes('resposta=nao')));
     await tocar(`${dia}T14:00`, '10.0.0.2');
     await tocar(`${dia}T13:00`, '10.0.0.3');
     await tocar(`${dia}T15:00`, '10.0.0.4', 'outra');
     verificar('uma hora já pedida, fora do horário ou de quem não existe não conta', Object.keys(pedidas()).length === 1 && push.recebidas('/ana').length === 1);
     html = await texto('/meu', sessao);
-    verificar('a app mostra a hora pedida, com «Sim, tirar do site» e «Ainda não»', html.includes('Pediram uma hora no site') && html.includes('Sim, tirar do site') && html.includes('Ainda não'));
+    verificar(
+      'a app mostra a hora pedida, com «Sim, tirar do site» e «Não, volta ao site», e diz que fica fora do site até responder',
+      html.includes('Pediram uma hora no site') && html.includes('Sim, tirar do site') && html.includes('Não, volta ao site') && html.includes('Enquanto não responderes, a hora fica fora do site.'),
+    );
     r = await meu({ agenda: agenda({ ocupadas: [`${dia}T14:00`] }) });
     verificar('com «Sim», fica ocupada e deixa de estar pedida', r.status === 200 && r.corpo.agenda.profissionais.eu.ocupadas.includes(`${dia}T14:00`) && !r.corpo.agenda.profissionais.eu.pedidas[`${dia}T14:00`]);
-    r = await meu({ agenda: agenda({ pedidas: { [`${dia}T16:00`]: new Date(Date.now() - 25 * 3_600_000).toISOString() } }) });
-    verificar('uma pedida com mais de 24 horas volta ao site', site(ana).includes(`data-quando="${dia}T16:00"`));
+    // Desde 10/11/2026, uma pedida sem resposta não volta sozinha: podia já estar marcada por telefone
+    const pedidaAntiga = { [`${dia}T16:00`]: new Date(Date.now() - 25 * 3_600_000).toISOString() };
+    r = await meu({ agenda: agenda({ pedidas: pedidaAntiga }) });
+    verificar('uma pedida sem resposta fica fora do site, mesmo com mais de 24 horas', r.status === 200 && !site(ana).includes(`data-quando="${dia}T16:00"`));
+    r = await meu({ agenda: agenda() });
+    verificar('com «Não», deixa de estar pedida e volta ao site', r.status === 200 && site(ana).includes(`data-quando="${dia}T16:00"`));
     const marcado = fs.readFileSync(path.join(app.publicar, ana.slug, 'marcado.html'), 'utf8');
     verificar('o site tem a página «A sua consulta», fora das pesquisas, com o calendário', marcado.includes('A sua consulta') && marcado.includes('noindex') && marcado.includes('BEGIN:VCALENDAR') && marcado.includes('Rua do Souto'));
 
@@ -189,10 +196,29 @@ executar(async () => {
       pedida = Object.keys(base.cliente('Clínica do Largo').dados.agenda.profissionais[ids[1]].pedidas ?? {}).length === 1;
     }
     verificar('e a hora fica pedida (sai do site)', pedida);
+
+    // Para o lembrete (abaixo): a Ana outra vez com as horas no site, e uma hora pedida há 25 horas, sem resposta
+    r = await meu({ formaDeMarcar: 'horas', agenda: agenda({ pedidas: pedidaAntiga }) });
+    verificar('(a Ana com uma hora pedida há 25 horas)', r.status === 200);
   } finally {
     base?.fechar();
     await nav?.fechar();
     await app.parar();
+  }
+
+  // ---------- O lembrete: as tarefas de hora a hora lembram uma vez a hora pedida sem resposta há 24 horas ----------
+  const comTarefas = await arrancarApp({ pasta: app.pasta, env: { URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '1' } });
+  try {
+    const lembrete = () => push.recebidas('/ana').find((notificacao) => notificacao.titulo === 'Uma hora por responder');
+    await esperarPor(() => Boolean(lembrete()), 15000);
+    const aviso = lembrete();
+    verificar(
+      'sem resposta em 24 horas, a app lembra, com «Sim» e «Não», e diz que a hora continua fora do site',
+      Boolean(aviso?.texto.includes('Ficou marcado? Enquanto não responderes, a hora fica fora do site.') && aviso.acoes?.[0]?.acao === 'sim' && aviso.acoes?.[1]?.url.includes('resposta=nao')),
+      JSON.stringify(aviso),
+    );
+  } finally {
+    await comTarefas.parar();
     await push.fechar();
   }
 });

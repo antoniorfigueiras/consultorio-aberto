@@ -27,7 +27,8 @@ export async function GET(_pedido, { params }) {
     if (!ficheiro) return naoEncontrado();
     try {
       return new Response(await readFile(ficheiro), {
-        headers: { 'content-type': TIPOS[path.extname(ficheiro).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'public, max-age=3600' },
+        // As fotografias dos exemplos (de modelos) também não entram nas imagens do Google
+        headers: { 'content-type': TIPOS[path.extname(ficheiro).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'public, max-age=3600', 'x-robots-tag': 'noindex' },
       });
     } catch {
       return naoEncontrado();

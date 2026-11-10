@@ -59,8 +59,9 @@ executar(async () => {
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));
     verificar('e tem o que o artigo 28.º pede', ['dura enquanto durar o serviço', 'avisamos-te', 'avaliação de impacto', 'auditorias e inspeções', 'nunca é gravado em disco'].every((parte) => html.includes(parte)));
     verificar(
-      'o acordo explica as horas pedidas, a página «A sua consulta» e a segurança da entrada',
-      ['tirarmos do site durante 24 horas', 'só a hora e, numa clínica, com quem é', 'que o browser não envia a nenhum servidor', 'links e códigos que servem uma vez', 'pede dois passos'].every((parte) => html.includes(parte)),
+      'o acordo explica as horas pedidas (fora do site até responderes, desde 10/11/2026), a página «A sua consulta» e a segurança da entrada',
+      ['tirarmos do site até nos responderes', 'até nos responderes se ficou marcada', 'só a hora e, numa clínica, com quem é', 'que o browser não envia a nenhum servidor', 'links e códigos que servem uma vez', 'pede dois passos'].every((parte) => html.includes(parte)) &&
+        !html.includes('24 horas'),
     );
 
     // ---------- Aviso de privacidade do Consultório Aberto ----------

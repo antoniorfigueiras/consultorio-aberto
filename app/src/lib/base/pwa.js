@@ -46,7 +46,7 @@ self.addEventListener('push', (evento) => {
 
 self.addEventListener('notificationclick', (evento) => {
   evento.notification.close();
-  // Um botão da notificação: abre o endereço dele, ou, sem endereço («Ainda não»), só fecha
+  // Um botão da notificação: abre o endereço dele, ou, sem endereço, só fecha
   const acao = evento.action ? (evento.notification.data?.acoes || []).find((candidata) => candidata.acao === evento.action) : null;
   if (acao && !acao.url) return;
   const url = new URL(acao?.url || evento.notification.data?.url || INICIO, self.location.origin).href;

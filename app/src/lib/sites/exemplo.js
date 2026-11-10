@@ -28,9 +28,14 @@ export function clienteDeExemplo() {
 }
 
 // A faixa no topo de cada página do site de exemplo: diz que é um exemplo (a Inês e os números não existem,
-// e o retrato é de uma modelo do Pexels: modelos/exemplo/CREDITOS.md)
+// e o retrato é de uma modelo do Pexels: modelos/exemplo/CREDITOS.md). E o Google não as indexa (noindex, desde
+// 10/11/2026): são sites inventados, com a cédula 00000 e fotografias de modelos, que não podem aparecer a quem procura
+// um psicólogo. A página inicial liga para elas, por isso sem isto o Google encontrava-as.
 export const comFaixaDeExemplo = (html) =>
-  html.replace(
-    /<body([^>]*)>/,
-    '<body$1>\n<div class="faixa-exemplo"><p>Este é um site de exemplo, feito com o Consultório Aberto. <a href="/">Fazer o meu</a></p></div>',
-  );
+  html
+    .replace(/<meta name="robots"[^>]*>\s*/g, '')
+    .replace(/<head([^>]*)>/, '<head$1>\n<meta name="robots" content="noindex">')
+    .replace(
+      /<body([^>]*)>/,
+      '<body$1>\n<div class="faixa-exemplo"><p>Este é um site de exemplo, feito com o Consultório Aberto. <a href="/">Fazer o meu</a></p></div>',
+    );

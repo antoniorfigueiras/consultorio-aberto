@@ -1,4 +1,5 @@
-import { semPedidasAntigas } from '../agenda/agenda';
+import { pedidasPorLembrar, semPedidasPassadas } from '../agenda/agenda';
+import { avisarDaPedida } from '../agenda/pedidas';
 import {
   apagarAcessosAntigos,
   apagarCliente,
@@ -112,13 +113,17 @@ export async function apagarPedidosParados(hoje = agoraEmLisboa().dia) {
   return parados.length;
 }
 
-// Os sites publicados com a agenda ligada: tira as pedidas com mais de 24 horas e volta a publicar. Com todos=true
-// (uma vez por dia), publica-os todos, para as horas avançarem um dia. Devolve quantos publicou.
+// Os sites publicados com a agenda ligada: as horas pedidas sem resposta há 24 horas recebem um lembrete (uma vez cada),
+// e as pedidas de horas que já passaram saem. Com todos=true (uma vez por dia), publica-os todos, para as horas avançarem
+// um dia. Devolve quantos publicou.
 export async function atualizarAgendas(todos = false) {
   let publicados = 0;
   for (const cliente of listarClientes()) {
     if (cliente.estado !== 'publicado' || cliente.dados.formaDeMarcar !== 'horas' || !cliente.dados.agenda) continue;
-    const limpa = semPedidasAntigas(cliente.dados.agenda);
+    for (const { id, chave } of pedidasPorLembrar(cliente.dados.agenda)) {
+      if (marcarTarefa(`lembrete-pedida-${cliente.id}-${id}-${chave}`)) await avisarDaPedida(cliente, id, chave, { lembrete: true });
+    }
+    const limpa = semPedidasPassadas(cliente.dados.agenda);
     if (!limpa && !todos) continue;
     const atualizado = limpa ? atualizarCliente(cliente.id, { slug: cliente.slug, dados: { ...cliente.dados, agenda: limpa } }) : cliente;
     try {
@@ -140,7 +145,7 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
   // A entrada nas apps: os aparelhos sem entradas há um ano, e os links e códigos por email fora do prazo
   if (marcarTarefa(`limpar-acessos-${agora.dia}`)) apagarAcessosAntigos();
 
-  // A agenda: as pedidas com mais de 24 horas voltam ao site (de hora a hora), e os dias novos aparecem (uma vez por dia)
+  // A agenda: o lembrete das horas pedidas sem resposta há 24 horas (de hora a hora), e os dias novos aparecem (uma vez por dia)
   await atualizarAgendas(marcarTarefa(`agendas-${agora.dia}`));
 
   // O email do lançamento, se estiver a meio: continua a enviar, sem passar o limite diário do serviço de email

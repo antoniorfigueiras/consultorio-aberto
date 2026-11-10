@@ -11,7 +11,7 @@ export function avisoDePrivacidade(ctx) {
     ? html`${dados.entidade || dados.nome}${dados.nif ? `, NIF ${dados.nif}` : ''}. ${contacto}`
     : html`${dados.nome}, ${dados.titulo}, com cédula profissional n.º ${dados.cedula} (${profissao.ordem}). ${contacto}`;
   const conservacao = conservacaoDoSite(dados);
-  // Com horas livres no site (lib/agenda/pedidas.js): tocar numa hora avisa o servidor, que a tira do site durante 24 horas
+  // Com horas livres no site (lib/agenda/pedidas.js): tocar numa hora avisa o servidor, que a tira do site até o profissional responder
   const comHoras = formaDeMarcar(dados) === 'horas';
   return html`<section class="seccao seccao--legal" aria-labelledby="t-privacidade"><div class="contentor estreito legal">
     <h1 id="t-privacidade">Aviso de privacidade</h1>
@@ -32,7 +32,7 @@ export function avisoDePrivacidade(ctx) {
     <h2>Este site</h2>
     <p>Este site não usa cookies e não carrega conteúdos de outros sites. As ligações para o WhatsApp, para o mapa e para a marcação online só abrem esses serviços se carregar nelas. Quando o botão de marcar faz umas perguntas antes de abrir o WhatsApp, a mensagem é escrita no seu telemóvel: as respostas não são enviadas a este site.</p>
     <p>${nos ? 'Para sabermos' : 'Para eu saber'} quantas pessoas visitam o site e de onde vêm (por exemplo, de uma pesquisa no Google), cada visita e cada toque nos botões de contacto são contados no servidor do Consultório Aberto, que faz e aloja este site e trata estes dados só por ${nos ? 'nossa' : 'minha'} conta. Só ficam os totais de cada dia: o seu endereço IP e o que possa identificá-lo não são guardados.</p>
-    ${comHoras ? cru(`<p>Quando toca numa hora livre, o site avisa o mesmo servidor de que essa hora foi pedida, para a tirar do site durante um dia. Só envia a hora (e, se for o caso, com quem é a consulta): o seu nome e o seu contacto não são enviados. Se receber a ligação para a página «A sua consulta», ela é montada no seu telemóvel: o dia, a hora e o local não são enviados a nenhum servidor.</p>`) : ''}
+    ${comHoras ? cru(`<p>Quando toca numa hora livre, o site avisa o mesmo servidor de que essa hora foi pedida, para a tirar do site enquanto se confirma a marcação (no máximo, até essa hora passar). Só envia a hora (e, se for o caso, com quem é a consulta): o seu nome e o seu contacto não são enviados. Se receber a ligação para a página «A sua consulta», ela é montada no seu telemóvel: o dia, a hora e o local não são enviados a nenhum servidor.</p>`) : ''}
     <h2>Os seus direitos</h2>
     <p>Pode pedir o acesso, a correção, o apagamento ou a portabilidade dos seus dados, a limitação do tratamento, ou opor-se a ele, através de <a href="mailto:${dados.email}">${dados.email}</a>.</p>
     <p>Pode também apresentar queixa à Comissão Nacional de Proteção de Dados, em <a href="https://www.cnpd.pt" rel="noopener">cnpd.pt</a>.</p>

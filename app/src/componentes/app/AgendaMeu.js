@@ -149,9 +149,16 @@ export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publ
     if (ok) setConfirmacao({ texto: mensagemDeConfirmacao(h) });
   }
 
-  function aindaNao(h) {
-    setRespondidas((lista) => [...lista, `${h.quem}~${h.chave}`]);
-    setMensagem({ tipo: 'ok', texto: `${diaCurto(h.dia)}, às ${h.hora}: fica fora do site até 24 horas depois do pedido. Se não a marcares, volta sozinha.` });
+  // «Não»: não ficou marcado, e a hora volta ao site. Enquanto não houver resposta, fica fora dele (lib/agenda/agenda.js)
+  async function devolverPedida(h) {
+    const prof = agenda.profissionais[h.quem];
+    const pedidasDaPessoa = { ...prof.pedidas };
+    delete pedidasDaPessoa[h.chave];
+    const ok = await guardar(
+      { agenda: { ...agenda, profissionais: { ...agenda.profissionais, [h.quem]: { ...prof, pedidas: pedidasDaPessoa } } } },
+      `${diaCurto(h.dia)}, às ${h.hora}: não ficou marcado, voltou ao site.`,
+    );
+    if (ok) setRespondidas((lista) => [...lista, `${h.quem}~${h.chave}`]);
   }
 
   async function copiarConfirmacao() {
@@ -176,6 +183,8 @@ export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publ
       if (h.estado === 'pedida') marcarPedida(comNome);
       else if (h.estado === 'ocupada') setConfirmacao({ texto: mensagemDeConfirmacao(comNome) });
     }
+    // «Não, volta ao site», na notificação
+    if (parametros.get('resposta') === 'nao' && h?.estado === 'pedida' && pessoa) devolverPedida({ ...h, quem, nome: pessoa.nome });
     // Sai do endereço, para um recarregar não responder outra vez
     window.history.replaceState(null, '', `${window.location.pathname}#t-agenda`);
     // Só uma vez, ao abrir
@@ -271,12 +280,13 @@ export default function AgendaMeu({ inicial, clinica, opcoesOnde, semVagas, publ
               {diaCurto(h.dia)}, às {h.hora}
               {clinica ? `, com ${h.nome}` : ''}. A mensagem chega pelo WhatsApp. Ficou marcado?
             </p>
+            <p className="campo__ajuda">Enquanto não responderes, a hora fica fora do site.</p>
             <div className="agenda-acoes">
               <button type="button" className="botao botao--tinta" disabled={ocupado} onClick={() => marcarPedida(h)}>
                 Sim, tirar do site
               </button>
-              <button type="button" className="botao botao--contorno" disabled={ocupado} onClick={() => aindaNao(h)}>
-                Ainda não
+              <button type="button" className="botao botao--contorno" disabled={ocupado} onClick={() => devolverPedida(h)}>
+                Não, volta ao site
               </button>
             </div>
           </div>
