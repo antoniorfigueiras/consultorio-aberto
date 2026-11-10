@@ -228,7 +228,7 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
   - **Mesa** (nutrição): o prato dividido no topo, os serviços como fichas de receita e um calendário dos produtos da época;
   - **Som** (terapia da fala): a onda sonora gerada a partir das sílabas do nome, balões de fala e as letras como formas.
 - **Quando:** mais tarde, sem data.
-- **Os cartões das propostas mostram o site** (pedido a 9/11/2026): no «Experimenta» da página principal e no `/comecar`, em vez das iniciais e das três bolinhas de cor, uma miniatura do primeiro ecrã de cada família, para a diferença se ver antes de abrir a proposta. Hoje as bolinhas são o acento, um claro e um escuro, e só o acento muda de proposta para proposta (`identidade/paleta.js`, `bloco2` e `bloco3`): os três cartões parecem o mesmo. Faz-se quando as famílias novas estiverem escolhidas, para as miniaturas já as mostrarem.
+- **Os cartões das propostas mostram o site** (pedido a 9/11/2026): no «Experimenta» da página principal e no `/comecar`, em vez das iniciais e das três bolinhas de cor, uma miniatura do primeiro ecrã de cada família, para a diferença se ver antes de abrir a proposta. Hoje as bolinhas são o acento, um claro e um escuro, e só o acento muda de proposta para proposta (`identidade/paleta.js`, `bloco2` e `bloco3`): os três cartões parecem o mesmo. **Feito a 10/11/2026:** cada cartão tem o primeiro ecrã do site nessa família, o próprio site encolhido num quadro (no «Experimenta», com o nome escrito e as fotografias do exemplo; no `/comecar`, com as respostas e as fotografias de quem pede, em `componentes/pedido/MiniaturaDoSite.js`); enquanto não chega, o monograma ou a amostra. As bolinhas saíram.
 - **Como se junta uma família** (o motor já está pronto para isso):
   - um ficheiro em `app/src/lib/sites/familias/` e um CSS em `app/modelos/sites/familias/`;
   - o registo em `familias/index.js`;
@@ -246,7 +246,7 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
 1. **Famílias com esqueletos diferentes:**
    - as famílias novas, com composição e componentes próprios (maquetes Cartaz, Linha e Caderno em `maquetes-familias/`);
    - o primeiro ecrã de cada uma das quatro atuais, refeito para ser só dela;
-   - as miniaturas nos cartões das propostas.
+   - as miniaturas nos cartões das propostas (feitas a 10/11/2026).
 2. **Alternativas em cada secção, escolhidas pelo gerador:**
    - 2 ou 3 composições por secção principal: preços, áreas, equipa, perguntas, contactos, como hoje a abertura;
    - o gerador escolhe-as para cada site, como já escolhe a cor e a abertura (`identidade.variantes`);

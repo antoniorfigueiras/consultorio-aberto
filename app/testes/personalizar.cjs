@@ -54,12 +54,17 @@ executar(async () => {
 
     // ---------- A secção "Experimenta" da página principal ----------
     html = await texto('/');
-    // Os cartões das propostas: a identidade de cada um (em data-identidade), o monograma e qual está escolhido
+    // Os cartões das propostas: a identidade de cada um (em data-identidade), o monograma (o que se vê enquanto a
+    // miniatura do site não chega) e qual está escolhido
     const cartoes = (pagina) =>
-      [...pagina.matchAll(/<button type="button" class="experimenta__proposta" aria-pressed="(true|false)" data-identidade="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(([, escolhido, identidade, dentro]) => ({
+      [
+        ...pagina.matchAll(
+          /<div class="experimenta__cartao"[^>]*><span class="experimenta__miniatura" aria-hidden="true" inert><span class="experimenta__monograma">(<svg[\s\S]*?<\/svg>)<\/span><\/span><button type="button" class="experimenta__proposta" aria-pressed="(true|false)" data-identidade="([^"]+)">/g,
+        ),
+      ].map(([, monograma, escolhido, identidade]) => ({
         escolhido: escolhido === 'true',
         identidade: JSON.parse(identidade.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')),
-        monograma: dentro.match(/<span class="experimenta__monograma" aria-hidden="true">(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '',
+        monograma,
       }));
     const doExemplo = cartoes(html);
     verificar(
@@ -69,6 +74,13 @@ executar(async () => {
     );
     verificar('a primeira escolhida, e sem os botões das famílias e das cores de antes', doExemplo.map((c) => c.escolhido).join() === 'true,false,false' && !html.includes('name="familia"') && !html.includes('data-surpresa'));
     verificar('e o "Outras três"', html.includes('data-outras') && html.includes('Outras três</button>'));
+    verificar(
+      'cada proposta com a miniatura do site, num quadro que o script põe fora do botão, sem se poder mexer lá dentro',
+      html.includes("document.createElement('iframe')") &&
+        html.includes("miniatura.setAttribute('sandbox', 'allow-same-origin')") &&
+        html.includes('miniatura.tabIndex = -1') &&
+        !/<button[^>]*experimenta__proposta[^>]*>(?:(?!<\/button>)[\s\S])*<iframe/.test(html),
+    );
     verificar(
       'com o script que pede as propostas e o site, e leva ao /comecar',
       html.includes('data-experimenta') && html.includes('fetch(`/api/experimenta?') && html.includes("fetch('/api/pre-visualizar-pedido'") && html.includes('href="/comecar" data-continuar'),

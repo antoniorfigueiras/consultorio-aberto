@@ -3250,47 +3250,61 @@ main.seccao {
   border: 0;
 }
 
-/* As propostas: três cartões, cada um com o monograma do nome no estilo e nas cores de uma família (lib/experimenta.js),
-   a família, as três palavras e três cores. Três numa linha; num telemóvel estreito, um por linha, deitados */
+/* As propostas: três cartões lado a lado, cada um com a miniatura do site nessa família (o primeiro ecrã, desenhado a
+   390 px e encolhido para a largura do cartão: --m-escala, que o script mede), a família e as três palavras
+   (lib/experimenta.js). Enquanto o site não chega, o monograma do nome no fundo e nas cores da família. O botão cobre o
+   cartão inteiro (o quadro da miniatura não pode ir dentro dele), e é ele que leva o contorno da escolhida. */
 .experimenta__propostas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-.experimenta__proposta {
+.experimenta__cartao {
+  position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 10px;
+  grid-template-rows: auto 1fr;
   min-width: 0;
-  padding: 0 0 12px;
-  overflow: hidden;
-  border: 1.5px solid var(--borda);
   border-radius: 14px;
   background: var(--branco);
-  color: var(--tinta);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
-.experimenta__proposta:hover {
-  border-color: var(--tinta);
+.experimenta__miniatura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 390 / 560;
+  overflow: hidden;
+  border-bottom: 1px solid var(--p-linha);
+  border-radius: 14px 14px 0 0;
+  background: var(--p-fundo);
 }
 
-.experimenta__proposta[aria-pressed='true'] {
-  border-color: var(--tinta);
-  box-shadow: 0 0 0 1.5px var(--tinta);
+.experimenta__miniatura iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 390px;
+  height: calc(100% / var(--m-escala, 0.3));
+  border: 0;
+  opacity: 0;
+  transform: scale(var(--m-escala, 0.3));
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.experimenta__miniatura--pronta iframe {
+  opacity: 1;
 }
 
 /* O monograma, no fundo da família: vira o nome escrito (com um pequeno movimento, sem "reduzir movimento") */
 .experimenta__monograma {
   display: grid;
   place-items: center;
-  height: 96px;
-  padding: 16px;
-  border-bottom: 1px solid var(--p-linha);
-  background: var(--p-fundo);
+  width: 64%;
+  height: 34%;
 }
 
 .experimenta__monograma svg {
@@ -3313,62 +3327,76 @@ main.seccao {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .experimenta__miniatura iframe {
+    transition: none;
+  }
+}
+
+.experimenta__proposta {
+  display: block;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* O contorno do cartão, por cima da miniatura; clicar em qualquer sítio do cartão é clicar no botão */
+.experimenta__proposta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--borda);
+  border-radius: 14px;
+}
+
+.experimenta__cartao:hover .experimenta__proposta::after {
+  border-color: var(--tinta);
+}
+
+.experimenta__proposta[aria-pressed='true']::after {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
 .experimenta__familia {
   display: grid;
   gap: 2px;
-  padding: 0 12px;
   font-size: 13px;
   line-height: 1.3;
   color: var(--grafite);
 }
 
 .experimenta__familia strong {
+  overflow-wrap: anywhere;
   font-size: 15px;
   color: var(--tinta);
 }
 
-.experimenta__amostras {
-  display: flex;
-  gap: 5px;
-  padding: 0 12px;
-}
-
-.experimenta__amostras i {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-
+/* No telemóvel, os cartões ficam estreitos: só o nome da família, que as palavras já se veem no site */
 @media (max-width: 479.98px) {
   .experimenta__propostas {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 
   .experimenta__proposta {
-    grid-template-columns: 112px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: 14px;
-    row-gap: 6px;
-    padding: 0 12px 0 0;
+    padding: 8px 4px 10px;
   }
 
-  .experimenta__monograma {
-    grid-row: 1 / 3;
-    height: 88px;
-    padding: 14px;
-    border-right: 1px solid var(--p-linha);
-    border-bottom: 0;
+  .experimenta__familia > span {
+    display: none;
   }
 
-  .experimenta__familia {
-    align-self: end;
-    padding: 0;
-  }
-
-  .experimenta__amostras {
-    align-self: start;
-    padding: 0;
+  /* A letra encolhe com o ecrã, para «Essencial» caber inteiro até nos 280 px */
+  .experimenta__familia strong {
+    overflow-wrap: normal;
+    font-size: clamp(11px, 3.6vw, 14px);
+    text-align: center;
   }
 }
 
@@ -3401,10 +3429,14 @@ main.seccao {
   border-color: var(--tinta);
 }
 
-.experimenta__proposta:focus-visible,
-.experimenta__surpresa:focus-visible {
+.experimenta__surpresa:focus-visible,
+.experimenta__proposta:focus-visible::after {
   outline: 3px solid var(--luz);
   outline-offset: 3px;
+}
+
+.experimenta__proposta:focus-visible {
+  outline: none;
 }
 
 .experimenta__acao .botao {

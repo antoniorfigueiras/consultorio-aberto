@@ -45,6 +45,7 @@ const SEIS = [
   ['ines-essencial', 'Essencial', 'Clara · Simples · Profissional', 'A Inês, noutro desenho'],
 ];
 const controloDosDesenhos = entre('      <!-- As setas e os pontos', '      </div>\n');
+const controloDoInclui = entre('      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js)', '      </div>\n');
 const desenhos = `  <!-- ========== Os desenhos: só com psicologia (o site da Inês em cada desenho e a Marta no Caderno; as imagens saem de
        scripts/exemplos.cjs) ========== -->
   <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
@@ -72,15 +73,37 @@ if (!chamadaERodape.startsWith('  <!-- ========== Chamada final')) throw new Err
 
 const SETA = '<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUBLINHADO = '<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>';
-// Os ícones de «O que tens no primeiro dia», com o traço da marca
-const ICONE = {
-  relogio: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>',
-  escudo: '<path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/>',
-  vagas: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10 6.8h4"/><circle cx="12" cy="13" r="2.6"/>',
-  papel: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+// Os desenhos de «O que tens no primeiro dia»: o que se vê de cada coisa, em pequeno (como os da página completa, em
+// index.html: as vagas e os papéis são os de lá). O site pronto é a imagem do exemplo da Inês na Sala, a mesma de «Os
+// desenhos» (só se descarrega uma vez).
+const CERTO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const VISUAL = {
+  pronto: `<div class="pre__visual ui-pronto" aria-hidden="true">
+            <span class="ui-pronto__ecra"><img src="/recursos/principal/exemplos/ines-sala.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <p class="ui-pronto__aviso"><b>O teu site está pronto.</b><span>Vês tudo antes de pagar.</span><i>Aprovar</i></p>
+          </div>`,
+  regras: `<div class="pre__visual ui-regras" aria-hidden="true">
+            <div class="ui-regras__folha">
+              <p class="ui-regras__nome"><strong>Inês Exemplo</strong><span>Psicóloga clínica</span></p>
+              <p>${CERTO}Cédula profissional n.º 00000</p>
+              <p>${CERTO}Registo na ERS</p>
+              <p>${CERTO}Livro de Reclamações</p>
+              <p>${CERTO}Aviso de privacidade</p>
+            </div>
+          </div>`,
+  vagas: `<div class="pre__visual ui-vagas" aria-hidden="true">
+            <p class="ui-vagas__opcao ui-vagas__opcao--ativa"><b class="verde"></b>Aceito novos pacientes</p>
+            <p class="ui-vagas__opcao"><b class="laranja"></b>Poucas vagas</p>
+            <p class="ui-vagas__opcao"><b class="cinza"></b>Sem vagas</p>
+            <p class="ui-vagas__guardado">Guardado. O site já mostra isto.</p>
+          </div>`,
+  papeis: `<div class="pre__visual ui-papeis-caixa" aria-hidden="true">
+            <div class="ui-papeis">
+              <div class="ui-papeis__folha"><strong>Contrato terapêutico</strong><i></i><i></i><i></i></div>
+              <div class="ui-papeis__folha"><strong>Consentimento informado</strong><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>`,
 };
-const icone = (nome) =>
-  `<svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[nome]}</svg>`;
 
 const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
        com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura ========== -->
@@ -116,13 +139,29 @@ const inclui = `  <!-- ========== O que tens no primeiro dia: quatro coisas só 
     <div class="contentor">
       <p class="sobretitulo">No lançamento</p>
       <h2 id="t-inclui">O que tens <em>no primeiro dia</em>.</h2>
-      <ul class="pre__inclui">
-        <li>${icone('relogio')}<h3>Pronto em 3 dias úteis</h3><p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e envias-te o site para aprovares.</p></li>
-        <li>${icone('escudo')}<h3>As regras da Ordem, já cumpridas</h3><p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p></li>
-        <li>${icone('vagas')}<h3>As vagas sempre certas</h3><p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p></li>
-        <li>${icone('papel')}<h3>Os papéis do consultório</h3><p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p></li>
+      <ul class="pre__inclui" data-carrossel>
+        <li>
+          ${VISUAL.pronto}
+          <h3>Pronto em 3 dias úteis</h3>
+          <p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares.</p>
+        </li>
+        <li>
+          ${VISUAL.regras}
+          <h3>As regras da Ordem, já cumpridas</h3>
+          <p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p>
+        </li>
+        <li>
+          ${VISUAL.vagas}
+          <h3>As vagas sempre certas</h3>
+          <p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p>
+        </li>
+        <li>
+          ${VISUAL.papeis}
+          <h3>Os papéis do consultório</h3>
+          <p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p>
+        </li>
       </ul>
-    </div>
+${controloDoInclui}    </div>
   </section>
 `;
 

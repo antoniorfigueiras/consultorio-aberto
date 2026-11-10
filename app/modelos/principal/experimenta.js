@@ -1,16 +1,16 @@
-// A secção "Experimenta" da página principal (lib/experimenta.js): quem visita escreve o nome e vê-o virar monograma em
-// três propostas feitas para si (pedidas a /api/experimenta enquanto escreve); escolhe uma e vê o site a sério a mudar
-// num telemóvel. É o mesmo site do /comecar (/api/pre-visualizar-pedido), com respostas de exemplo para o resto e as
-// fotografias do consultório do site de exemplo. O site entra no quadro sem o recarregar, e o que mudou brilha um
-// instante, como no /comecar (componentes/AssistentePedido.js, morfar e atualizarQuadro); outra família (outras folhas
-// de estilo) recarrega-o. "Continuar" leva ao /comecar com o nome e a proposta já escolhidos: ficam no browser, como as
-// respostas do /comecar, e não vão no endereço.
+// A secção "Experimenta" da página principal (lib/experimenta.js): quem visita escreve o nome e vê-o virar site em
+// três propostas feitas para si (pedidas a /api/experimenta enquanto escreve), cada uma com a miniatura do primeiro ecrã;
+// escolhe uma e vê o site a sério a mudar num telemóvel. É o mesmo site do /comecar (/api/pre-visualizar-pedido), com
+// respostas de exemplo para o resto e as fotografias do consultório do site de exemplo. O site entra no quadro sem o
+// recarregar, e o que mudou brilha um instante, como no /comecar (componentes/AssistentePedido.js, morfar e
+// atualizarQuadro); outra família (outras folhas de estilo) recarrega-o. "Continuar" leva ao /comecar com o nome e a
+// proposta já escolhidos: ficam no browser, como as respostas do /comecar, e não vão no endereço.
 (() => {
   const seccao = document.querySelector('[data-experimenta]');
   if (!seccao) return;
   const formulario = seccao.querySelector('form');
   const campoNome = formulario.elements.nome;
-  const quadro = seccao.querySelector('iframe');
+  const quadro = seccao.querySelector('.experimenta__ecra iframe');
   const ecra = seccao.querySelector('.experimenta__ecra');
   const endereco = seccao.querySelector('[data-endereco]');
   const continuar = seccao.querySelector('[data-continuar]');
@@ -51,9 +51,27 @@
       return null;
     }
   };
-  const respostas = () => {
-    const escolha = identidade();
-    return { ...RESTO, nome: nomeEscrito() || NOME_DO_EXEMPLO, ...(escolha ? { identidade: escolha } : {}) };
+  // As respostas do site de uma proposta (as do telemóvel são as da escolhida)
+  const respostasDe = (escolha) => ({ ...RESTO, nome: nomeEscrito() || NOME_DO_EXEMPLO, ...(escolha ? { identidade: escolha } : {}) });
+  const respostas = () => respostasDe(identidade());
+
+  // O site de umas respostas pede-se uma vez só: a miniatura da escolhida e o telemóvel usam o mesmo, e voltar a uma
+  // proposta já vista é logo. Guardam-se os últimos 30.
+  const sites = new Map();
+  const siteDe = (respostasDoSite) => {
+    const chave = JSON.stringify(respostasDoSite);
+    if (!sites.has(chave)) {
+      if (sites.size >= 30) sites.delete(sites.keys().next().value);
+      const pedido = fetch('/api/pre-visualizar-pedido', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ respostas: respostasDoSite, fotografiasDoExemplo: true }),
+      }).then((resposta) => (resposta.ok ? resposta.text() : Promise.reject(new Error(`pré-visualização: ${resposta.status}`))));
+      // Um pedido que falhou não fica guardado: tenta-se outra vez na próxima
+      pedido.catch(() => sites.delete(chave));
+      sites.set(chave, pedido);
+    }
+    return sites.get(chave);
   };
 
   // O endereço do site em consultorioaberto.pt, como o painel o cria (gerarSlug, em lib/bd.js)
@@ -114,9 +132,10 @@
     }
   };
 
-  const atualizarQuadro = (html) => {
-    const documento = quadro.contentDocument;
-    if (!documento?.body || quadro.dataset.pronto !== 'sim') return false;
+  // O site novo entra no quadro sem o recarregar (no telemóvel, com o que mudou a brilhar; nas miniaturas, não)
+  const atualizarQuadro = (alvo, html, brilhar = false) => {
+    const documento = alvo.contentDocument;
+    if (!documento?.body || alvo.dataset.pronto !== 'sim') return false;
     const novo = new DOMParser().parseFromString(html, 'text/html');
     // Outra família (outras folhas de estilo): carrega-se do zero. A cor (o <style id="identidade">) troca-se aqui.
     const folhas = (doc) => [...doc.querySelectorAll('link[rel="stylesheet"]')].map((ligacao) => ligacao.getAttribute('href')).join('|');
@@ -129,7 +148,7 @@
     for (const { name, value } of [...novo.documentElement.attributes]) if (raiz.getAttribute(name) !== value) raiz.setAttribute(name, value);
     const mudados = new Set();
     morfar(documento.body, novo.body, mudados);
-    if (mudados.size <= 8) {
+    if (brilhar && mudados.size <= 8) {
       for (const elemento of mudados) {
         if (!elemento?.classList || elemento === documento.body) continue;
         elemento.classList.remove('previa-mudou');
@@ -154,35 +173,74 @@
     });
     quadro.dataset.pronto = 'sim';
     seccao.classList.add('experimenta--pronta');
-    if (ultimo && ultimo !== quadro.srcdoc) atualizarQuadro(ultimo);
+    if (ultimo && ultimo !== quadro.srcdoc) atualizarQuadro(quadro, ultimo, true);
   });
 
-  // Pede o site pouco depois da última mudança (o primeiro, logo)
+  // Pede o site pouco depois da última mudança (o primeiro, logo). Só conta o último pedido: um mais antigo que chegue
+  // depois já não entra.
   let ultimo = '';
   let espera = null;
-  let controlo = null;
+  let vez = 0;
   let iniciado = false;
   const pedir = (logo = false) => {
     clearTimeout(espera);
     espera = setTimeout(async () => {
-      controlo?.abort();
-      controlo = new AbortController();
+      const esta = ++vez;
       try {
-        const resposta = await fetch('/api/pre-visualizar-pedido', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ respostas: respostas(), fotografiasDoExemplo: true }),
-          signal: controlo.signal,
-        });
-        if (!resposta.ok) return;
-        ultimo = await resposta.text();
-        if (!atualizarQuadro(ultimo)) quadro.srcdoc = ultimo;
+        const html = await siteDe(respostas());
+        if (esta !== vez) return;
+        ultimo = html;
+        if (!atualizarQuadro(quadro, ultimo, true)) quadro.srcdoc = ultimo;
       } catch {}
     }, logo ? 0 : 250);
   };
+
+  // As miniaturas: o primeiro ecrã do site de cada proposta, num quadro pequeno (o site é desenhado a 390 px e encolhido
+  // para a largura do cartão, --m-escala). Sem barras de deslizar, e sem se poder mexer lá dentro (o cartão é o botão).
+  const ESTILO_DA_MINIATURA = '<style>html { overflow: hidden !important; scrollbar-width: none; } html::-webkit-scrollbar { display: none; }</style>';
+  const desenharMiniatura = async (botao) => {
+    const caixa = botao.closest('.experimenta__cartao')?.querySelector('.experimenta__miniatura');
+    if (!caixa) return;
+    let html;
+    try {
+      html = await siteDe(respostasDe(JSON.parse(botao.dataset.identidade)));
+    } catch {
+      return;
+    }
+    // Entretanto, o cartão já mudou (outro nome, outras três): fica para o pedido dessa vez
+    if (!botao.isConnected) return;
+    let miniatura = caixa.querySelector('iframe');
+    if (!miniatura) {
+      miniatura = document.createElement('iframe');
+      miniatura.title = '';
+      miniatura.tabIndex = -1;
+      miniatura.setAttribute('sandbox', 'allow-same-origin');
+      miniatura.setAttribute('scrolling', 'no');
+      miniatura.addEventListener('load', () => {
+        if (!miniatura.contentDocument?.querySelector('link[rel="stylesheet"]')) return;
+        miniatura.dataset.pronto = 'sim';
+        caixa.classList.add('experimenta__miniatura--pronta');
+      });
+      caixa.append(miniatura);
+    }
+    // Na mesma família, o site muda lá dentro sem recarregar (não pisca enquanto se escreve); noutra, carrega-se de novo
+    if (!atualizarQuadro(miniatura, html)) {
+      miniatura.dataset.pronto = '';
+      miniatura.srcdoc = html.replace('</head>', `${ESTILO_DA_MINIATURA}\n</head>`);
+    }
+  };
+  const desenharMiniaturas = () => cartoes().forEach(desenharMiniatura);
+  const medirMiniaturas = () => {
+    const caixa = caixaDasPropostas.querySelector('.experimenta__miniatura');
+    if (caixa?.clientWidth) caixaDasPropostas.style.setProperty('--m-escala', String(caixa.clientWidth / LARGURA_DO_SITE));
+  };
+  medirMiniaturas();
+  if ('ResizeObserver' in window) new ResizeObserver(medirMiniaturas).observe(caixaDasPropostas);
+
   const comecar = () => {
     if (iniciado) return;
     iniciado = true;
+    desenharMiniaturas();
     pedir(true);
   };
   const mudou = () => (iniciado ? pedir(true) : comecar());
@@ -202,8 +260,31 @@
     comecar();
   }
 
-  // As propostas do nome escrito: pedem-se pouco depois da última tecla (ou logo, em "Outras três") e, quando chegam, o
-  // site muda para a escolhida. O monograma de cada uma entra com um pequeno movimento (estilos.css).
+  // Os cartões novos entram nos que já lá estão, um a um: o quadro de cada miniatura fica (o site muda lá dentro), e o
+  // resto troca-se (as cores, o monograma de enquanto o site não chega e o botão)
+  const trocarCartoes = (html) => {
+    const molde = document.createElement('div');
+    molde.innerHTML = html;
+    const novos = [...molde.children];
+    const atuais = [...caixaDasPropostas.children];
+    novos.forEach((novo, i) => {
+      const atual = atuais[i];
+      const monograma = atual?.querySelector('.experimenta__monograma');
+      const botao = atual?.querySelector('.experimenta__proposta');
+      if (!monograma || !botao) {
+        if (atual) atual.replaceWith(novo);
+        else caixaDasPropostas.append(novo);
+        return;
+      }
+      atual.setAttribute('style', novo.getAttribute('style') ?? '');
+      monograma.replaceWith(novo.querySelector('.experimenta__monograma'));
+      botao.replaceWith(novo.querySelector('.experimenta__proposta'));
+    });
+    for (const sobra of atuais.slice(novos.length)) sobra.remove();
+  };
+
+  // As propostas do nome escrito: pedem-se pouco depois da última tecla (ou logo, em "Outras três") e, quando chegam, as
+  // miniaturas e o site mudam para elas.
   let esperaDasPropostas = null;
   let controloDasPropostas = null;
   const pedirPropostas = (logo = false) => {
@@ -217,10 +298,11 @@
         if (!resposta.ok) return;
         // A família escolhida continua escolhida, se vier nas novas (noutro lugar); senão, fica o mesmo lugar
         const familia = identidade()?.familia;
-        caixaDasPropostas.innerHTML = await resposta.text();
+        trocarCartoes(await resposta.text());
         const mesmaFamilia = cartoes().findIndex((cartao) => cartao.dataset.identidade.includes(`"familia":"${familia}"`));
         if (mesmaFamilia >= 0) escolhida = mesmaFamilia;
         for (const [i, cartao] of cartoes().entries()) cartao.setAttribute('aria-pressed', String(i === escolhida));
+        if (iniciado) desenharMiniaturas();
         mudou();
       } catch {}
     }, logo ? 0 : 250);

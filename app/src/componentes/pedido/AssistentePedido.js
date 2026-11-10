@@ -23,6 +23,8 @@ import { corBase, coresDaImagem } from '@/lib/sites/identidade/fotografia';
 import { APRESENTACAO, CORES_DO_GOSTO, SENTIR, comCriancas, familiaServe, feitaPara, outraCor, outroPadrao, profissoesDe, propostasPara, sementeNova } from '@/lib/sites/identidade/propostas';
 import { desviar, propostasLivres } from '@/lib/sites/identidade/unicidade';
 import AmostraProposta from '@/componentes/pedido/AmostraProposta';
+import MiniaturaDoSite from '@/componentes/pedido/MiniaturaDoSite';
+import { ESTILO_DO_QUADRO, atualizarQuadro } from '@/componentes/pedido/quadroDoSite';
 import CampoTelefone from '@/componentes/comuns/CampoTelefone';
 import EscolherDominio from '@/componentes/pedido/EscolherDominio';
 
@@ -81,87 +83,6 @@ function enderecoDe(nome) {
     .replace(/^-+|-+$/g, '')
     .slice(0, 50);
   return `consultorioaberto.pt/${slug || 'o-teu-nome'}`;
-}
-
-// O brilho no que acabou de mudar no site. O site não tem scripts: é esta página que o muda e o faz brilhar.
-const ESTILO_DO_QUADRO = `
-.previa-mudou { outline: 3px solid rgba(242, 166, 90, 0); outline-offset: 4px; animation: previa-mudou 1.6s ease-out; }
-@keyframes previa-mudou { from { outline-color: rgba(242, 166, 90, 0.95); } to { outline-color: rgba(242, 166, 90, 0); } }
-@media (prefers-reduced-motion: reduce) { .previa-mudou { animation: none; } }
-`;
-
-// Passa o que está em "antigo" a ser igual a "novo", mexendo só no que mudou, e junta a "mudados" o que mudou à vista.
-// Os elementos com id (as secções) encontram-se pelo id, para uma secção nova não desarrumar as que vêm a seguir.
-function morfar(antigo, novo, mudados) {
-  if (antigo.nodeType !== 1) {
-    if (antigo.nodeValue !== novo.nodeValue) {
-      antigo.nodeValue = novo.nodeValue;
-      if (antigo.nodeType === 3 && novo.nodeValue.trim()) mudados.add(antigo.parentElement);
-    }
-    return;
-  }
-  for (const { name } of [...antigo.attributes]) if (!novo.hasAttribute(name)) antigo.removeAttribute(name);
-  for (const { name, value } of [...novo.attributes]) {
-    if (antigo.getAttribute(name) === value) continue;
-    antigo.setAttribute(name, value);
-    if (name === 'src' || name === 'srcset') mudados.add(antigo);
-  }
-  const porId = new Map();
-  for (const filho of antigo.children) if (filho.id) porId.set(filho.id, filho);
-  let cursor = antigo.firstChild;
-  for (const filhoNovo of [...novo.childNodes]) {
-    let par = null;
-    if (filhoNovo.nodeType === 1 && filhoNovo.id) par = porId.get(filhoNovo.id) ?? null;
-    else if (cursor && cursor.nodeName === filhoNovo.nodeName && !(cursor.nodeType === 1 && cursor.id)) par = cursor;
-    if (par) {
-      if (par === cursor) cursor = cursor.nextSibling;
-      else antigo.insertBefore(par, cursor);
-      morfar(par, filhoNovo, mudados);
-    } else {
-      const importado = antigo.ownerDocument.importNode(filhoNovo, true);
-      antigo.insertBefore(importado, cursor);
-      if (importado.nodeType === 1) mudados.add(importado);
-      else if (importado.nodeType === 3 && importado.nodeValue.trim()) mudados.add(antigo);
-    }
-  }
-  while (cursor) {
-    const seguinte = cursor.nextSibling;
-    cursor.remove();
-    cursor = seguinte;
-  }
-}
-
-// Põe o site novo no quadro sem o recarregar: não pisca, fica no mesmo sítio, e o que mudou brilha um instante.
-// Devolve false se o quadro ainda não tem um site carregado (aí, carrega-se do zero).
-function atualizarQuadro(quadro, html) {
-  const documento = quadro?.contentDocument;
-  if (!documento?.body || quadro.dataset.pronto !== 'sim') return false;
-  const novo = new DOMParser().parseFromString(html, 'text/html');
-  // Outra família do novo desenho (outras folhas de estilo e letras): carrega-se do zero. As cores de uma proposta
-  // (o <style id="identidade">) trocam-se aqui, sem recarregar.
-  const folhas = (doc) => [...doc.querySelectorAll('link[rel="stylesheet"]')].map((ligacao) => ligacao.getAttribute('href')).join('|');
-  if (folhas(documento) !== folhas(novo)) return false;
-  const coresAgora = documento.getElementById('identidade');
-  const coresNovas = novo.getElementById('identidade');
-  if (coresAgora && coresNovas && coresAgora.textContent !== coresNovas.textContent) coresAgora.textContent = coresNovas.textContent;
-  // O <html> leva o estilo, a letra e as cores
-  const raiz = documento.documentElement;
-  for (const { name } of [...raiz.attributes]) if (!novo.documentElement.hasAttribute(name)) raiz.removeAttribute(name);
-  for (const { name, value } of [...novo.documentElement.attributes]) if (raiz.getAttribute(name) !== value) raiz.setAttribute(name, value);
-  documento.title = novo.title;
-  const mudados = new Set();
-  morfar(documento.body, novo.body, mudados);
-  // Uma mudança em muitos sítios (o estilo, por exemplo) já salta à vista: o brilho é para as pequenas
-  if (mudados.size <= 8) {
-    for (const elemento of mudados) {
-      if (!elemento?.classList || elemento === documento.body) continue;
-      elemento.classList.remove('previa-mudou');
-      void elemento.offsetWidth;
-      elemento.classList.add('previa-mudou');
-      elemento.addEventListener('animationend', () => elemento.classList.remove('previa-mudou'), { once: true });
-    }
-  }
-  return true;
 }
 
 // As respostas ficam guardadas neste browser, para não se perderem se a página fechar a meio
@@ -517,23 +438,27 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     if (carregadas.current && respostas !== RESPOSTAS_INICIAIS) guardar(respostas);
   }, [respostas]);
 
+  // O pedido do site com as respostas e uma proposta (as fotografias ainda só existem neste browser: vão os endereços)
+  const pedirSite = (identidade, signal) =>
+    fetch('/api/pre-visualizar-pedido', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        respostas: { ...respostas, identidade },
+        fotografiaPrevia: fotografia?.url ?? '',
+        logotipoPrevia: logotipo?.url ?? '',
+        logotipoTom: logotipo?.tom ?? '',
+        galeriaPrevia: galeria.map((foto) => foto.url),
+      }),
+      signal,
+    });
+
   // Pede ao servidor o site com as respostas, pouco depois da última mudança
   useEffect(() => {
     const controlo = new AbortController();
     const espera = setTimeout(async () => {
       try {
-        const resposta = await fetch('/api/pre-visualizar-pedido', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            respostas: { ...respostas, identidade: escolhida },
-            fotografiaPrevia: fotografia?.url ?? '',
-            logotipoPrevia: logotipo?.url ?? '',
-            logotipoTom: logotipo?.tom ?? '',
-            galeriaPrevia: galeria.map((foto) => foto.url),
-          }),
-          signal: controlo.signal,
-        });
+        const resposta = await pedirSite(escolhida, controlo.signal);
         if (!resposta.ok) return;
         const novo = await resposta.text();
         ultimoHtml.current = novo;
@@ -548,6 +473,32 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
       controlo.abort();
     };
   }, [respostas, fotografia, logotipo, galeria, escolhida]);
+
+  // As miniaturas das propostas, só no passo delas: o site de cada uma, com as mesmas respostas e fotografias que o site
+  // ao lado (a escolhida é a mesma do site ao lado). Escolher uma não as pede outra vez: contam as respostas sem a escolha.
+  // Ficam só as das propostas à vista.
+  const [miniaturas, setMiniaturas] = useState({});
+  const respostasSemEscolha = JSON.stringify({ ...respostas, identidade: null });
+  const naMiniatura = (proposta) => ({ ...proposta, variantes: { inicio } });
+  useEffect(() => {
+    if (passo !== 'propostas') return undefined;
+    const controlo = new AbortController();
+    const espera = setTimeout(() => {
+      const chaves = propostas.map((proposta) => JSON.stringify(proposta));
+      propostas.forEach(async (proposta, i) => {
+        try {
+          const resposta = await pedirSite(naMiniatura(proposta), controlo.signal);
+          if (!resposta.ok) return;
+          const novo = await resposta.text();
+          setMiniaturas((antes) => Object.fromEntries(chaves.map((chave) => [chave, chave === chaves[i] ? novo : antes[chave]]).filter(([, site]) => site)));
+        } catch {}
+      });
+    }, 300);
+    return () => {
+      clearTimeout(espera);
+      controlo.abort();
+    };
+  }, [passo, propostas, respostasSemEscolha, fotografia, logotipo, galeria, inicio]);
 
   // O site é desenhado à largura do aparelho escolhido e encolhido para caber no quadro
   useEffect(() => {
@@ -1772,33 +1723,38 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <h1 ref={titulo} tabIndex={-1}>
               {primeiroNome ? `Três propostas, feitas para ti, ${primeiroNome}` : 'Três propostas, feitas para ti'}
             </h1>
-            <p className="passo__ajuda">Escolhe a de que gostas mais: o site ao lado muda logo. Em cada uma podes pedir outra cor.</p>
+            <p className="passo__ajuda">Cada uma já é o teu site, noutro desenho. Escolhe a de que gostas mais e vê-a em grande; em cada uma podes pedir outra cor.</p>
             <ul className="propostas">
               {propostas.map((proposta, i) => {
                 const apresentacao = APRESENTACAO[proposta.familia];
                 const ativa = mesmaProposta(proposta, escolhida);
                 return (
                   <li key={i} className="proposta" data-escolhida={ativa ? 'sim' : undefined}>
-                    <AmostraProposta proposta={proposta} nome={respostas.nome.trim() || (clinica ? 'A tua clínica' : 'O teu nome')} />
-                    <p className="proposta__titulo">
-                      <strong>{apresentacao.titulo}</strong>
-                      <span>{apresentacao.palavras.join(' · ')}</span>
-                    </p>
-                    {feitaPara(proposta.familia) && <p className="proposta__origem proposta__origem--profissao">{feitaPara(proposta.familia)}</p>}
-                    {daPaginaPrincipal && i === 0 && <p className="proposta__origem">A que escolheste na página principal</p>}
-                    <div className="proposta__acoes">
-                      <button type="button" className={`botao botao--pequeno ${ativa ? 'botao--tinta' : 'botao--contorno'}`} aria-pressed={ativa} onClick={() => escolherProposta(proposta)}>
-                        {ativa && CERTO}
-                        {ativa ? 'Escolhida' : 'Escolher esta'}
-                      </button>
-                      <button type="button" className="botao botao--texto botao--pequeno" onClick={() => variar(i, 'cor')}>
-                        Outra cor<span className="escondido"> na proposta {apresentacao.titulo}</span>
-                      </button>
-                      {apresentacao.padrao && (
-                        <button type="button" className="botao botao--texto botao--pequeno" onClick={() => variar(i, 'padrao')}>
-                          Outro padrão<span className="escondido"> na proposta {apresentacao.titulo}</span>
+                    {/* O primeiro ecrã do site nesta proposta; enquanto não chega, a amostra (o nome nas letras e nas cores dela) */}
+                    <MiniaturaDoSite html={miniaturas[JSON.stringify(proposta)]}>
+                      <AmostraProposta proposta={proposta} nome={respostas.nome.trim() || (clinica ? 'A tua clínica' : 'O teu nome')} />
+                    </MiniaturaDoSite>
+                    <div className="proposta__corpo">
+                      <p className="proposta__titulo">
+                        <strong>{apresentacao.titulo}</strong>
+                        <span>{apresentacao.palavras.join(' · ')}</span>
+                      </p>
+                      {feitaPara(proposta.familia) && <p className="proposta__origem proposta__origem--profissao">{feitaPara(proposta.familia)}</p>}
+                      {daPaginaPrincipal && i === 0 && <p className="proposta__origem">A que escolheste na página principal</p>}
+                      <div className="proposta__acoes">
+                        <button type="button" className={`botao botao--pequeno ${ativa ? 'botao--tinta' : 'botao--contorno'}`} aria-pressed={ativa} onClick={() => escolherProposta(proposta)}>
+                          {ativa && CERTO}
+                          {ativa ? 'Escolhida' : 'Escolher esta'}
                         </button>
-                      )}
+                        <button type="button" className="botao botao--texto botao--pequeno" onClick={() => variar(i, 'cor')}>
+                          Outra cor<span className="escondido"> na proposta {apresentacao.titulo}</span>
+                        </button>
+                        {apresentacao.padrao && (
+                          <button type="button" className="botao botao--texto botao--pequeno" onClick={() => variar(i, 'padrao')}>
+                            Outro padrão<span className="escondido"> na proposta {apresentacao.titulo}</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </li>
                 );

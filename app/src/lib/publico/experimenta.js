@@ -4,7 +4,8 @@ import { desenhoDasPecas } from '../sites/pecas.js';
 
 // A secção "Experimenta" da página principal (modelos/principal/index.html): quem visita escreve o nome e vê-o virar
 // monograma em três propostas feitas para si, como as do /comecar (identidade/propostas.js): cada uma noutra família,
-// com o monograma das iniciais no estilo e nas cores dela. Escolhe uma e vê o site a sério a mudar num telemóvel
+// com a miniatura do site nessa família (e, enquanto chega, o monograma das iniciais no estilo e nas cores dela).
+// Escolhe uma e vê o site a sério a mudar num telemóvel
 // (modelos/principal/experimenta.js); "Outras três" passa à ronda seguinte. O mesmo nome dá sempre as mesmas propostas.
 // O monograma desenha-se aqui, no servidor (a página principal não leva o motor dos sites): as propostas pedem-se a
 // /api/experimenta enquanto se escreve.
@@ -25,9 +26,11 @@ const sementeDo = (nome) =>
   }`;
 
 /**
- * As três propostas de um nome, já em HTML (os cartões da secção): cada uma com o monograma das iniciais nas cores e no
- * estilo da família, o nome da família, as três palavras e três cores, e a identidade (em data-identidade) para a
- * pré-visualização e para o /comecar. escolhida: a que fica marcada (por omissão, a primeira).
+ * As três propostas de um nome, já em HTML (os cartões da secção): cada uma com a miniatura do site (o primeiro ecrã,
+ * que o script da secção põe num quadro pequeno; até lá, o monograma das iniciais nas cores e no estilo da família), o
+ * nome da família e as três palavras, e a identidade (em data-identidade) para a pré-visualização e para o /comecar.
+ * A miniatura fica fora do botão (um quadro não pode ir dentro de um botão), mas o botão cobre o cartão inteiro.
+ * escolhida: a que fica marcada (por omissão, a primeira).
  */
 export function propostasDaExperiencia(nomeEscrito = '', ronda = 0, escolhida = 0) {
   const nome = String(nomeEscrito).replace(/\s+/g, ' ').trim().slice(0, 80) || NOME_DO_EXEMPLO;
@@ -38,8 +41,7 @@ export function propostasDaExperiencia(nomeEscrito = '', ronda = 0, escolhida = 
     .map((identidade, i) => {
       const { cores, monogramaGrande } = desenhoDasPecas({ dados: { nome, tipo: 'individual', identidade } });
       const apresentacao = APRESENTACAO[identidade.familia];
-      const amostras = [cores.acento, cores.bloco2, cores.bloco3].map((cor) => `<i style="background:${cor}"></i>`).join('');
-      return `<button type="button" class="experimenta__proposta" aria-pressed="${i === escolhida}" data-identidade="${escapar(JSON.stringify(identidade))}" style="--p-fundo:${cores.fundo};--p-linha:${cores.linha}"><span class="experimenta__monograma" aria-hidden="true">${monogramaGrande}</span><span class="experimenta__familia"><strong>${escapar(apresentacao.titulo)}</strong><span>${escapar(apresentacao.palavras.join(' · '))}</span></span><span class="experimenta__amostras" aria-hidden="true">${amostras}</span></button>`;
+      return `<div class="experimenta__cartao" style="--p-fundo:${cores.fundo};--p-linha:${cores.linha}"><span class="experimenta__miniatura" aria-hidden="true" inert><span class="experimenta__monograma">${monogramaGrande}</span></span><button type="button" class="experimenta__proposta" aria-pressed="${i === escolhida}" data-identidade="${escapar(JSON.stringify(identidade))}"><span class="experimenta__familia"><strong>${escapar(apresentacao.titulo)}</strong><span>${escapar(apresentacao.palavras.join(' · '))}</span></span></button></div>`;
     })
     .join('');
 }

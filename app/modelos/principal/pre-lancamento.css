@@ -277,20 +277,38 @@
   margin-bottom: 32px;
 }
 
-/* O que tens no primeiro dia: quatro cartões, um por linha no telemóvel, dois a partir de 700 px e quatro a partir de
-   1040 px */
+/* O que tens no primeiro dia: quatro cartões, cada um com um desenho do que é (o site pronto a aprovar, as regras no
+   site, as vagas e os papéis). No telemóvel deslizam para o lado, com o seguinte a espreitar (carrossel.js, com as setas
+   e os pontos por baixo): um por linha, com os desenhos, eram quase 1.700 px. Dois a partir de 700 px e quatro a partir
+   de 1040 px, com os títulos todos à mesma altura (os desenhos têm a mesma). */
 .pre__inclui {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (max-width: 699.98px) {
+  .pre__inclui {
+    grid-auto-columns: 84%;
+    grid-auto-flow: column;
+    gap: 14px;
+    margin: 0 -24px;
+    padding: 4px 24px 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+  }
+
+  .pre__inclui li {
+    scroll-snap-align: start;
+  }
+}
+
 @media (min-width: 700px) {
   .pre__inclui {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
   }
 }
 
@@ -302,48 +320,188 @@
 
 .pre__inclui li {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 4px 14px;
-  padding: 20px;
-  border-radius: 20px;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 14px 22px;
+  border-radius: 22px;
   background: var(--branco);
 }
 
-@media (min-width: 1040px) {
-  .pre__inclui li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 24px;
-  }
-}
-
-.pre__icone {
-  grid-row: span 2;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  border-radius: 14px;
-  background: var(--salva);
-  color: var(--tinta);
-}
-
-@media (min-width: 1040px) {
-  .pre__icone {
-    grid-row: auto;
-  }
-}
-
-.pre__inclui h3 {
+/* Só o título e o texto do cartão (os desenhos têm os seus) */
+.pre__inclui li > h3 {
+  margin-top: 8px;
+  padding: 0 6px;
   font-family: var(--letra-titulos);
   font-size: 22px;
   font-weight: 400;
   line-height: 1.15;
 }
 
-.pre__inclui p {
+.pre__inclui li > p {
+  padding: 0 6px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--grafite);
+}
+
+/* A caixa de cada desenho: a mesma altura nos quatro, em areia */
+.pre__visual {
+  position: relative;
+  height: 184px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--areia);
+}
+
+/* O site pronto: o primeiro ecrã do site da Inês num telemóvel pequeno e, por cima, o aviso para aprovar */
+.ui-pronto__ecra {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 118px;
+  height: 200px;
+  overflow: hidden;
+  border: 5px solid #17201C;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--branco);
+}
+
+.ui-pronto__ecra img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ui-pronto__aviso {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  left: 74px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--branco);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--grafite);
+  box-shadow: 0 12px 26px -12px rgba(20, 53, 45, 0.45);
+}
+
+.ui-pronto__aviso b {
+  color: var(--tinta);
+}
+
+.ui-pronto__aviso i {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--areia);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* As regras: o fim de um site, com a cédula e o resto marcados */
+.ui-regras {
+  display: grid;
+  align-items: end;
+  padding: 16px 16px 0;
+}
+
+.ui-regras__folha {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  border-radius: 12px 12px 0 0;
+  background: var(--branco);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--tinta);
+  box-shadow: 0 12px 26px -16px rgba(20, 53, 45, 0.45);
+}
+
+.ui-regras__folha p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ui-regras__folha svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--verde);
+}
+
+.ui-regras__folha .ui-regras__nome {
+  display: grid;
+  gap: 0;
+  margin-bottom: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.ui-regras__nome strong {
+  font-family: var(--letra-titulos);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ui-regras__nome span {
+  color: var(--grafite);
+}
+
+/* As vagas (as da página completa, mais pequenas): a primeira escolhida e o «Guardado» */
+.pre__visual.ui-vagas {
+  align-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.pre__visual .ui-vagas__opcao {
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+
+.pre__visual .ui-vagas__guardado {
+  margin-top: 2px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+/* Os papéis (os da página completa, mais pequenos) */
+.ui-papeis-caixa .ui-papeis {
+  height: 100%;
+  margin: 0;
+}
+
+.ui-papeis-caixa .ui-papeis__folha {
+  height: 132px;
+  padding: 14px;
+}
+
+.ui-papeis-caixa .ui-papeis__folha:first-child {
+  top: 16px;
+  left: 30%;
+}
+
+.ui-papeis-caixa .ui-papeis__folha:last-child {
+  top: 48px;
+  left: 6%;
+}
+
+.ui-papeis-caixa .ui-papeis__folha strong {
+  font-size: 15px;
 }
 
 /* O preço: no telemóvel, o texto, o cartão e depois o piloto e as clínicas; a partir de 900 px, o texto e o piloto à

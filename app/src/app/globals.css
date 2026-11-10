@@ -5095,13 +5095,98 @@ h2 + .seguranca__titulo {
   list-style: none;
 }
 
+/* Cada proposta: a miniatura do site à esquerda (componentes/pedido/MiniaturaDoSite.js) e, ao lado, a família, as
+   palavras e os botões */
 .proposta {
   display: grid;
-  gap: 10px;
+  grid-template-columns: clamp(76px, 27vw, 104px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
   padding: 12px;
   border: 1.5px solid #CFC6B6;
   border-radius: 18px;
   background: var(--branco);
+}
+
+/* Nos telemóveis mais estreitos, a miniatura encolhe, para «Escolher esta» caber numa linha */
+@media (max-width: 359.98px) {
+  .proposta {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .proposta {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+.proposta__corpo {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+/* A miniatura: o primeiro ecrã do site, desenhado a 390 px e encolhido para a largura da caixa (--m-escala). Enquanto
+   não chega, a amostra da proposta (o nome nas letras e nas cores dela) */
+.miniatura {
+  position: relative;
+  aspect-ratio: 390 / 620;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--areia);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.miniatura__espera {
+  position: absolute;
+  inset: 0;
+}
+
+.miniatura__espera .proposta__amostra {
+  height: 100%;
+  align-content: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 0;
+}
+
+.miniatura__espera .proposta__nome {
+  font-size: 15px;
+}
+
+.miniatura__espera .proposta__botao {
+  display: none;
+}
+
+.miniatura iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 390px;
+  height: calc(100% / var(--m-escala));
+  border: 0;
+  opacity: 0;
+  transform: scale(var(--m-escala));
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.miniatura[data-pronta='sim'] iframe {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miniatura iframe {
+    transition: none;
+  }
 }
 
 .proposta[data-escolhida='sim'] {

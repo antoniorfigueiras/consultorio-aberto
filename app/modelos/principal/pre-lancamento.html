@@ -72,7 +72,7 @@
       <div class="experimenta__cabeca">
         <p class="sobretitulo">Experimenta aqui</p>
         <h2 id="t-experimenta">Escreve o teu nome e vê o teu <em>site</em>.</h2>
-        <p class="experimenta__texto">O teu nome vira monograma em três propostas feitas para ti. Escolhe uma e vê o site a sério, como os teus pacientes o vão ver no telemóvel.</p>
+        <p class="experimenta__texto">O teu nome vira site em três propostas feitas para ti, cada uma noutro desenho. Escolhe uma e vê-a a sério, como os teus pacientes a vão ver no telemóvel.</p>
       </div>
       <div class="experimenta__nome">
         <label for="e-nome">O teu nome</label>
@@ -109,12 +109,55 @@
     <div class="contentor">
       <p class="sobretitulo">No lançamento</p>
       <h2 id="t-inclui">O que tens <em>no primeiro dia</em>.</h2>
-      <ul class="pre__inclui">
-        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg><h3>Pronto em 3 dias úteis</h3><p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e envias-te o site para aprovares.</p></li>
-        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg><h3>As regras da Ordem, já cumpridas</h3><p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p></li>
-        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10 6.8h4"/><circle cx="12" cy="13" r="2.6"/></svg><h3>As vagas sempre certas</h3><p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p></li>
-        <li><svg class="pre__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/></svg><h3>Os papéis do consultório</h3><p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p></li>
+      <ul class="pre__inclui" data-carrossel>
+        <li>
+          <div class="pre__visual ui-pronto" aria-hidden="true">
+            <span class="ui-pronto__ecra"><img src="/recursos/principal/exemplos/ines-sala.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <p class="ui-pronto__aviso"><b>O teu site está pronto.</b><span>Vês tudo antes de pagar.</span><i>Aprovar</i></p>
+          </div>
+          <h3>Pronto em 3 dias úteis</h3>
+          <p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares.</p>
+        </li>
+        <li>
+          <div class="pre__visual ui-regras" aria-hidden="true">
+            <div class="ui-regras__folha">
+              <p class="ui-regras__nome"><strong>Inês Exemplo</strong><span>Psicóloga clínica</span></p>
+              <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cédula profissional n.º 00000</p>
+              <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registo na ERS</p>
+              <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Livro de Reclamações</p>
+              <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aviso de privacidade</p>
+            </div>
+          </div>
+          <h3>As regras da Ordem, já cumpridas</h3>
+          <p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p>
+        </li>
+        <li>
+          <div class="pre__visual ui-vagas" aria-hidden="true">
+            <p class="ui-vagas__opcao ui-vagas__opcao--ativa"><b class="verde"></b>Aceito novos pacientes</p>
+            <p class="ui-vagas__opcao"><b class="laranja"></b>Poucas vagas</p>
+            <p class="ui-vagas__opcao"><b class="cinza"></b>Sem vagas</p>
+            <p class="ui-vagas__guardado">Guardado. O site já mostra isto.</p>
+          </div>
+          <h3>As vagas sempre certas</h3>
+          <p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p>
+        </li>
+        <li>
+          <div class="pre__visual ui-papeis-caixa" aria-hidden="true">
+            <div class="ui-papeis">
+              <div class="ui-papeis__folha"><strong>Contrato terapêutico</strong><i></i><i></i><i></i></div>
+              <div class="ui-papeis__folha"><strong>Consentimento informado</strong><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <h3>Os papéis do consultório</h3>
+          <p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p>
+        </li>
       </ul>
+      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js); no computador cabem todos e isto fica escondido -->
+      <div class="carrossel__controlo" data-carrossel-controlo hidden>
+        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carrossel__pontos"></div>
+        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
   </section>
 

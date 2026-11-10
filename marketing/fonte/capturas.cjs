@@ -411,6 +411,12 @@ async function capturarProduto(pasta) {
       }
       if ((await passoAtual()) !== estado.passo) throw new Error(`O /comecar não chegou ao passo «${estado.passo}» (ficou em «${await passoAtual()}»).`);
       await esperar(1400);
+      // No passo das propostas, cada cartão tem a miniatura do site (componentes/pedido/MiniaturaDoSite.js): espera pelas três
+      if (estado.passo === 'propostas') {
+        const prontas = `document.querySelectorAll('.miniatura[data-pronta="sim"]').length >= document.querySelectorAll('.proposta').length`;
+        for (let i = 0; i < 60 && !(await navegador.avaliar(prontas)); i++) await esperar(100);
+        await esperar(400);
+      }
       const progresso = await navegador.avaliar(`(() => {
         const barra = document.querySelector('.progresso').getBoundingClientRect();
         const texto = document.querySelector('.progresso__texto').getBoundingClientRect();
