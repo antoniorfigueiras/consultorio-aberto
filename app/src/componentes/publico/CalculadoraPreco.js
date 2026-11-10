@@ -428,13 +428,12 @@ function Chamada({ preLancamento, oferta, origem, colega, profissoes, profissao 
       {preLancamento ? (
         <>
           <p className="campo__ajuda">
-            O Consultório Aberto faz sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de
-            newsletters.
+            O Consultório Aberto faz sites para psicólogos, prontos em até 3 dias úteis. Abrimos em breve: deixa o teu email e avisamos-te no dia. É só esse email, nada de newsletters.
           </p>
           {oferta && (
             <p className="calculadora__oferta">
               <strong>Preço de lançamento para quem está na lista:</strong> {oferta.precoLancamento} € em vez de {oferta.preco} €, e {oferta.anuidadeLancamento} € por
-              ano em vez de {oferta.anuidade} €, enquanto renovares. Basta pedires o site nos {oferta.dias} dias a seguir à abertura.
+              ano em vez de {oferta.anuidade} € nas duas primeiras renovações. Basta pedires o site nos {oferta.dias} dias a seguir à abertura.
             </p>
           )}
           <form className="calculadora__lista" method="post" action="/api/lancamento">
@@ -445,17 +444,22 @@ function Chamada({ preLancamento, oferta, origem, colega, profissoes, profissao 
                 Empresa <input name="empresa" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
-            <div className="campo">
-              <label htmlFor="calc-profissao">A tua profissão</label>
-              {/* Começa com a profissão escolhida lá em cima, e segue-a enquanto não se mexer aqui */}
-              <select key={profissao} id="calc-profissao" name="profissao" required defaultValue={Object.hasOwn(profissoes, profissao) ? profissao : 'psicologia'}>
-                {Object.entries(profissoes).map(([valor, nome]) => (
-                  <option key={valor} value={valor}>
-                    {nome}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {/* Antes de abrir, só a psicologia (pesquisa/17): a profissão vai escondida, como na lista da página principal */}
+            {Object.keys(profissoes).length === 1 ? (
+              <input type="hidden" name="profissao" value={Object.keys(profissoes)[0]} />
+            ) : (
+              <div className="campo">
+                <label htmlFor="calc-profissao">A tua profissão</label>
+                {/* Começa com a profissão escolhida lá em cima, e segue-a enquanto não se mexer aqui */}
+                <select key={profissao} id="calc-profissao" name="profissao" required defaultValue={Object.hasOwn(profissoes, profissao) ? profissao : 'psicologia'}>
+                  {Object.entries(profissoes).map(([valor, nome]) => (
+                    <option key={valor} value={valor}>
+                      {nome}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="campo">
               <label htmlFor="calc-email">O teu email</label>
               <input id="calc-email" name="email" type="email" autoComplete="email" maxLength={200} required />
@@ -574,18 +578,21 @@ export default function CalculadoraPreco({ fiscal, iniciais = {}, preLancamento 
 
         <form className="grupo" id="numeros" data-seccao="Os teus números" onSubmit={(evento) => evento.preventDefault()} aria-labelledby="t-numeros">
           <h2 id="t-numeros">Os teus números</h2>
-          {/* A profissão muda os textos ("consulta" ou "sessão", o IVA e a quota da Ordem); as contas são as mesmas */}
-          <div className="calculadora__profissao">
-            <Escolhas
-              nome="profissao"
-              pergunta="A tua profissão"
-              opcoes={Object.entries(profissoes)
-                .filter(([valor]) => valor !== 'outra')
-                .map(([valor, nome]) => ({ valor, nome }))}
-              valor={valores.profissao}
-              mudar={mudar}
-            />
-          </div>
+          {/* A profissão muda os textos ("consulta" ou "sessão", o IVA e a quota da Ordem); as contas são as mesmas. Com uma
+              só (antes de abrir, a psicologia), não há o que escolher */}
+          {Object.keys(profissoes).filter((valor) => valor !== 'outra').length > 1 && (
+            <div className="calculadora__profissao">
+              <Escolhas
+                nome="profissao"
+                pergunta="A tua profissão"
+                opcoes={Object.entries(profissoes)
+                  .filter(([valor]) => valor !== 'outra')
+                  .map(([valor, nome]) => ({ valor, nome }))}
+                valor={valores.profissao}
+                mudar={mudar}
+              />
+            </div>
+          )}
           <div className="calculadora__campos">
             {[fica ? 'preco' : 'liquidoMes', 'consultasSemana', 'semanasAno', 'faltas', 'custosMes'].map((nome, indice) => (
               <CampoNumero key={nome} nome={nome} valor={valores[nome]} mudar={mudar} p={p} destaque={indice === 0} invalido={faltam.includes(nome)} />

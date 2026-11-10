@@ -1,4 +1,4 @@
-import { lerDeTodos, lerDoCliente, listarClientes } from '../base/bd';
+import { lerDeTodos, lerDoCliente, listarClientes, pagamentosDoCliente } from '../base/bd';
 import { LARGURAS_WEBP, nomeWebp } from '../imagens/fotografias';
 import { configPrincipal, escapar } from '../sites/modelo';
 import { paraCentimos } from './pagamentos';
@@ -21,26 +21,35 @@ const somar = (valor, mais) => {
   return Number.isInteger(total) ? String(total) : total.toFixed(2).replace('.', ',');
 };
 
+// O preço de lançamento vale para a entrada (com o primeiro ano) e para as primeiras renovações; a partir da seguinte, a
+// anuidade normal (decidido a 10/11/2026: um preço de renovação para sempre prendia a receita, porque os primeiros
+// clientes vão ser a maioria durante muito tempo). O de fundador fica enquanto renovar (são só 5: lib/publico/piloto.js).
+export const RENOVACOES_A_PRECO_DE_LANCAMENTO = 2;
+
 // O preço normal (config.json), sem o combinado com um fundador:
 // - uma clínica paga o seu preço, com os profissionais a mais da equipa somados à anuidade;
-// - quem estava na lista de lançamento (precoLancamento) paga o preço de lançamento;
+// - quem estava na lista de lançamento (precoLancamento) paga o preço de lançamento: a entrada e as duas primeiras
+//   renovações (anuidadesPagas: as anuidades que já pagou);
 // - os outros, o preço normal;
 // - com o domínio tratado por nós, mais o preço dele.
-export function precoBase(dados = {}) {
+export function precoBase(dados = {}, { anuidadesPagas = 0 } = {}) {
   const config = configPrincipal();
   const dominio = precoDoDominio(dados);
   let base;
   if (dados.tipo === 'clinica') {
     const aMais = Math.max(0, (dados.equipa?.length ?? 0) - Number(config.profissionaisIncluidos));
     base = { entrada: config.precoClinica, anuidade: String(Number(config.anuidadeClinica) + aMais * Number(config.anuidadeProfissionalExtra)) };
-  } else if (dados.precoLancamento === 'sim') base = { entrada: config.precoLancamento, anuidade: config.anuidadeLancamento };
+  } else if (dados.precoLancamento === 'sim') {
+    base = { entrada: config.precoLancamento, anuidade: anuidadesPagas < RENOVACOES_A_PRECO_DE_LANCAMENTO ? config.anuidadeLancamento : config.anuidade };
+  }
   else base = { entrada: config.preco, anuidade: config.anuidade };
   return { entrada: somar(base.entrada, dominio), anuidade: somar(base.anuidade, dominio) };
 }
 
-// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador (mais o domínio), ou o normal (precoBase)
-export function precosDoCliente(fundador, cliente) {
-  const base = precoBase(cliente?.dados);
+// O preço da entrada e da anuidade deste cliente: o combinado, se for fundador (mais o domínio), ou o normal (precoBase,
+// com as anuidades que já pagou). pagamentos: os do cliente, se já estiverem lidos (no painel, os de todos de uma vez)
+export function precosDoCliente(fundador, cliente, pagamentos = cliente?.id ? pagamentosDoCliente(cliente.id) : []) {
+  const base = precoBase(cliente?.dados, { anuidadesPagas: pagamentos.filter((pagamento) => pagamento.tipo === 'anuidade').length });
   const dominio = precoDoDominio(cliente?.dados);
   return {
     entrada: fundador?.entrada ? somar(fundador.entrada, dominio) : base.entrada,

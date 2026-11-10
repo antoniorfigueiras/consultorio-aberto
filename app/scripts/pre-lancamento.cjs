@@ -174,13 +174,13 @@ const preco = `  <!-- ========== O preço: um cartão só, o de lançamento, e o
         <p>A entrada inclui o primeiro ano, e pagas quando aprovares o site. A seguir, uma vez por ano, para o manter no ar.</p>
       </div>
       <div class="pre__preco-extra">
-        <p class="pre__fundador"><strong>Queres ser dos primeiros?</strong> Em janeiro escolhemos 5 psicólogos para fazerem o site antes de todos, a preço de fundador: {{precoFundador}}&nbsp;€ de entrada e {{anuidadeFundador}}&nbsp;€ por ano. Inscreve-te e marca a caixa do piloto na confirmação.</p>
+        <p class="pre__fundador"><strong>Queres ser dos primeiros?</strong> Em janeiro escolhemos 5 psicólogos para fazerem o site antes de todos, a preço de fundador. Inscreve-te e marca a caixa do piloto na confirmação: contamos-te tudo por email.</p>
         <p class="pre__clinicas">Tens uma clínica? <a href="/clinicas">Vê o site para clínicas</a>.</p>
       </div>
       <div class="preco__cartao">
         <p class="preco__etiqueta">Preço de lançamento</p>
         <p class="preco__valor"><s class="preco__antes" aria-label="Em vez de {{preco}} euros">{{preco}}&nbsp;€</s><strong>{{precoLancamento}}&nbsp;€</strong><span>de entrada</span></p>
-        <p class="preco__anual">E depois {{anuidadeLancamento}}&nbsp;€ por ano, enquanto renovares, se pedires o site nos {{diasPrecoLancamento}} dias a seguir à abertura. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
+        <p class="preco__anual">E depois {{anuidadeLancamento}}&nbsp;€ por ano nas duas primeiras renovações, se pedires o site nos {{diasPrecoLancamento}} dias a seguir à abertura. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
         <a class="botao botao--primario botao--largo" href="#lista">Entrar na lista${SETA}</a>
       </div>
     </div>
@@ -220,7 +220,7 @@ const perguntas = `  <!-- ========== As perguntas de quem ainda está a decidir 
         </details>
         <details>
           <summary>Quanto custa?</summary>
-          <p>Para quem está na lista, {{precoLancamento}}&nbsp;€ de entrada, com o primeiro ano, e depois {{anuidadeLancamento}}&nbsp;€ por ano enquanto renovares. Só pagas depois de veres o site pronto e o aprovares.</p>
+          <p>Para quem está na lista, {{precoLancamento}}&nbsp;€ de entrada, com o primeiro ano, e depois {{anuidadeLancamento}}&nbsp;€ por ano nas duas primeiras renovações; a seguir, o preço normal, {{anuidade}}&nbsp;€ por ano. Só pagas depois de veres o site pronto e o aprovares.</p>
         </details>
         <details>
           <summary>Preciso de saber de informática?</summary>

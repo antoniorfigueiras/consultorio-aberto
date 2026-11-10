@@ -24,12 +24,17 @@ executar(async () => {
       /<input type="radio" name="peca"[^>]*checked=""[^>]*value="consentimento"/.test(html) && html.includes('Criar o documento') && html.includes('class="previa"'),
     );
     verificar(
-      'o cabeçalho fica no topo, com o menu da página principal, como na calculadora',
-      html.includes('<header class="topo">') &&
+      'o cabeçalho (escuro, com a abertura verde) fica no topo, com o menu da página principal, como na calculadora',
+      html.includes('<header class="topo topo--escuro">') &&
+        html.includes('class="abertura-pinho abertura-pinho--pousada"') &&
         html.includes('class="topo__menu"') &&
         html.includes('href="/consentimento-informado" aria-current="page"') &&
         html.includes('Voltar ao início') &&
         ['o-que-diz', 'o-teu-site'].every((id) => html.includes(`id="${id}" data-seccao="`)),
+    );
+    verificar(
+      'antes de abrir, só para psicólogos: a profissão vai escondida, sem as outras',
+      html.includes('<input type="hidden" id="d-profissao" name="profissao" value="psicologia"/>') && !html.includes('nutricionistas') && !html.includes('Na nutrição') && html.includes('<title>Consentimento informado para psicólogos: modelo grátis'),
     );
     verificar('antes de abrir, leva à lista de lançamento', html.includes('href="/#lista"') && !html.includes('href="/comecar"'));
     verificar('e conta a visita na origem certa', html.includes('consentimento') && html.includes('instagram'));

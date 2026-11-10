@@ -147,7 +147,7 @@ executar(async () => {
     verificar('o email que pede a opinião sai', r.status === 200 && (await chegaram(antes + 4)) && ultimo().para.includes('rita@exemplo.test'));
     const opiniao = ultimo();
     verificar('com o site e as seis perguntas', opiniao.cabecalhos.includes('Seis perguntas sobre o teu site') && opiniao.texto.includes('Olá, Rita!') && opiniao.texto.includes(`/${rita.slug}/`) && opiniao.texto.includes('5. Na app'));
-    verificar('a 4 pergunta pelo preço normal', opiniao.texto.includes('4. Pagavas o preço normal, 199 € e 119 € por ano? O que faltava para dizeres que sim?'));
+    verificar('a 4 pergunta pelo preço normal e pelos 149 € por ano', opiniao.texto.includes('4. Pagavas o preço normal, 199 € e 119 € por ano? E se fossem 149 € por ano? O que faltava para dizeres que sim?'));
     verificar(
       'e a 6 pelo plano mensal',
       opiniao.texto.includes('6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?'),
@@ -155,6 +155,14 @@ executar(async () => {
     verificar('sem dizer que é grátis', semGratis(opiniao.texto));
     html = await texto('/painel/lancamento', admin);
     verificar('o painel diz quando saiu, e já não tem o aviso do fim', html.includes('Opinião pedida a') && html.includes('Pedir a opinião outra vez') && !html.includes('Avisar do fim'));
+
+    // ---------- Os fundadores são só 5: com 5 convites, não há um 6.º (10/11/2026) ----------
+    const conviteNovo = (nota) => obter('/api/piloto', { method: 'POST', ...json({ nota }, admin) });
+    const feitos = base.bd.prepare('SELECT COUNT(*) AS n FROM convites_piloto').get().n;
+    for (let i = feitos; i < 5; i++) await conviteNovo(`Convidado ${i + 1}`);
+    r = await conviteNovo('O sexto');
+    const sexto = await r.json();
+    verificar('com 5 convites do piloto, o 6.º é recusado', r.status === 400 && sexto.erro.includes('os fundadores são só 5') && base.bd.prepare('SELECT COUNT(*) AS n FROM convites_piloto').get().n === 5, JSON.stringify(sexto));
   } finally {
     base?.fechar();
     await app.parar();

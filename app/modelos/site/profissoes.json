@@ -29,7 +29,8 @@
       },
       {
         "pergunta": "E se não me sentir à vontade?",
-        "resposta": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-me: falar sobre isso também faz parte. E se sentir que não sou a pessoa certa para si, posso sugerir-lhe outros colegas."
+        "resposta": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-me: falar sobre isso também faz parte. E se sentir que não sou a pessoa certa para si, posso sugerir-lhe outros colegas.",
+        "respostaClinica": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-nos: falar sobre isso também faz parte. E se sentir que o psicólogo que o acompanha não é a pessoa certa para si, pode continuar com outro da equipa, ou sugerimos-lhe outros colegas."
       },
       {
         "pergunta": "Há fatura? Posso pedir reembolso ao seguro?",

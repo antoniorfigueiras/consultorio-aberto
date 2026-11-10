@@ -29,10 +29,15 @@ executar(async () => {
     verificar('antes de abrir, o pedido do fim leva à lista de lançamento', html.includes('href="/#lista">Avisa-me no lançamento</a>'));
     verificar('e a visita conta como dos guias, na origem certa', html.includes('"pagina":"guias"') && html.includes('"de":"instagram"'));
     html = await texto('/guias/quanto-cobrar-por-consulta-de-psicologia');
+    verificar(
+      'antes de abrir, só para psicólogos: o guia de quanto cobrar sem as outras profissões, e a imagem de partilha dos psicólogos',
+      !html.includes('Nutrição, fisioterapia e terapia da fala') && !html.includes('nutricionistas') && html.includes('Guia para psicólogos') && html.includes('/partilha-psicologos.png'),
+    );
     verificar('o guia de quanto cobrar liga à calculadora', html.includes('href="/quanto-cobrar"') && html.includes('21,4%') && html.includes('29 542 €'));
     verificar(
-      'os guias têm o cabeçalho comum, com os guias marcados no menu, e os títulos do guia são as secções do menu',
-      html.includes('<header class="topo">') &&
+      'os guias têm o cabeçalho comum (escuro, com a abertura verde), com os guias marcados no menu, e os títulos do guia são as secções do menu',
+      html.includes('<header class="topo topo--escuro">') &&
+        html.includes('<header class="abertura-pinho">') &&
         html.includes('href="/guias" aria-current="page"') &&
         html.includes('Voltar ao início') &&
         html.includes('<h2 id="a-seguranca-social" data-seccao="A Segurança Social">'),
@@ -54,6 +59,9 @@ executar(async () => {
   try {
     const html = await texto(`/guias/${GUIAS[0].slug}`);
     verificar('depois de abrir, o pedido do fim leva ao /comecar', html.includes('href="/comecar">Vê o teu site em 3 minutos</a>'));
+    const quantoCobrar = await texto('/guias/quanto-cobrar-por-consulta-de-psicologia');
+    verificar('e o guia de quanto cobrar volta a ter as outras profissões', quantoCobrar.includes('Nutrição, fisioterapia e terapia da fala') && quantoCobrar.includes('Guia para profissionais de saúde'));
+    verificar('e a lista também', (await texto('/guias')).includes('Guias para profissionais de saúde') && (await texto('/guias')).includes('Também para nutricionistas'));
   } finally {
     await app.parar();
   }

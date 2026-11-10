@@ -11,14 +11,21 @@ import { DURACOES, ONDE, TITULOS } from '@/lib/pedido/assistente';
 import { PROFISSOES } from '@/lib/pedido/profissao';
 import { ERROS_DO_FORMULARIO } from '@/lib/publico/consentimento';
 import { preLancamento } from '@/lib/publico/lancamento';
-import { profissoesVisiveis } from '@/lib/sites/modelo';
+import { profissoesAbertas } from '@/lib/sites/modelo';
 import { origemPrincipal } from '@/lib/numeros/origens';
 
-export const metadata = {
-  title: 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis · Consultório Aberto',
-  description:
-    'Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de psicologia, nutrição, fisioterapia ou terapia da fala. Também o contrato terapêutico. Grátis e sem registo.',
-};
+// Antes de abrir, só para psicólogos (pesquisa/17), também no Google
+export function generateMetadata() {
+  const soPsicologos = preLancamento();
+  return {
+    title: soPsicologos
+      ? 'Consentimento informado para psicólogos: modelo grátis · Consultório Aberto'
+      : 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis · Consultório Aberto',
+    description: `Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de ${
+      soPsicologos ? 'psicologia, com o Código Deontológico da Ordem' : 'psicologia, nutrição, fisioterapia ou terapia da fala'
+    }. Também o contrato terapêutico. Grátis e sem registo.`,
+  };
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -66,33 +73,42 @@ export default async function ConsentimentoInformado({ searchParams }) {
   const origem = origemPrincipal({ de, referer: (await headers()).get('referer') });
   const mensagemDeErro = ERROS_DO_FORMULARIO[erro];
   const antesDeAbrir = preLancamento();
+  const profissoes = profissoesAbertas();
 
   return (
     <>
       <CabecalhoDoSite pagina="consentimento" />
-      <main className="contentor">
+      <main>
+        {/* A abertura verde-pinho, como a das outras páginas (modelos/partilhado/cabecalho.css), com o formulário e a folha
+            pousados na fronteira */}
+        <section className="abertura-pinho abertura-pinho--pousada">
+          <div className="contentor">
+            <div className="ferramenta__principal">
+              <h1 className="titulo-pagina">Consentimento informado</h1>
+              <p className="intro">
+                O consentimento informado, ou o contrato terapêutico, com os teus dados e pronto a imprimir ou a guardar em PDF.{' '}
+                {antesDeAbrir ? 'Para psicólogos, com o Código Deontológico da Ordem.' : 'Para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala.'}
+              </p>
+              <ul className="selos">
+                <li>
+                  <Certo />
+                  {antesDeAbrir ? 'Segue o Código Deontológico' : 'Segue o código da tua profissão'}
+                </li>
+                <li>
+                  <Certo />
+                  Grátis e sem registo
+                </li>
+                <li>
+                  <Certo />
+                  Não guardamos nada do que escreves
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <div className="contentor pousado">
         <div className="ferramenta">
           <div className="ferramenta__principal">
-            <h1 className="titulo-pagina">Consentimento informado</h1>
-            <p className="intro">
-              O consentimento informado, ou o contrato terapêutico, com os teus dados e pronto a imprimir ou a guardar em PDF. Para psicólogos, nutricionistas,
-              fisioterapeutas e terapeutas da fala.
-            </p>
-            <ul className="selos">
-              <li>
-                <Certo />
-                Segue o código da tua profissão
-              </li>
-              <li>
-                <Certo />
-                Grátis e sem registo
-              </li>
-              <li>
-                <Certo />
-                Não guardamos nada do que escreves
-              </li>
-            </ul>
-
             <form id="formulario" method="post" action="/consentimento-informado/documento" target="_blank">
               {/* Quando falta um dado, o formulário volta com ?erro=<passo>#formulario: a mensagem fica logo à vista */}
               {mensagemDeErro && (
@@ -136,16 +152,22 @@ export default async function ConsentimentoInformado({ searchParams }) {
                 <fieldset className="campos-grupo">
                   <legend>Quem és</legend>
                   <div className="campos-documento">
-                    <div className="campo">
-                      <label htmlFor="d-profissao">Profissão</label>
-                      <select id="d-profissao" name="profissao" defaultValue="psicologia">
-                        {Object.entries(profissoesVisiveis()).map(([valor, { nome }]) => (
-                          <option key={valor} value={valor}>
-                            {nome}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    {/* Antes de abrir, só a psicologia (pesquisa/17): a profissão vai escondida, com o mesmo id, para as
+                        sugestões e a folha ao lado a lerem na mesma */}
+                    {Object.keys(profissoes).length === 1 ? (
+                      <input type="hidden" id="d-profissao" name="profissao" value={Object.keys(profissoes)[0]} />
+                    ) : (
+                      <div className="campo">
+                        <label htmlFor="d-profissao">Profissão</label>
+                        <select id="d-profissao" name="profissao" defaultValue="psicologia">
+                          {Object.entries(profissoes).map(([valor, { nome }]) => (
+                            <option key={valor} value={valor}>
+                              {nome}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
                     <div className="campo">
                       <label htmlFor="d-nome">Nome</label>
                       <input id="d-nome" name="nome" type="text" autoComplete="name" maxLength={80} required aria-describedby="d-nome-erro" />
@@ -269,7 +291,7 @@ export default async function ConsentimentoInformado({ searchParams }) {
                 ))}
               </ul>
               <p className="campo__ajuda">
-                Na nutrição, na fisioterapia e na terapia da fala, o documento segue o código de cada profissão. É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
+                {antesDeAbrir ? '' : 'Na nutrição, na fisioterapia e na terapia da fala, o documento segue o código de cada profissão. '}É um modelo: lê-o com atenção e adapta-o à tua prática. Não substitui o aconselhamento jurídico. Para saberes mais, lê o guia{' '}
                 <a href="/guias/consentimento-informado-o-que-deve-ter">o que deve ter um consentimento informado</a>.
               </p>
             </section>
@@ -296,13 +318,14 @@ export default async function ConsentimentoInformado({ searchParams }) {
             <PreVisualizacaoDocumento
               formulario="formulario"
               profissoes={Object.fromEntries(
-                Object.entries(profissoesVisiveis()).map(([chave, { ordem, regulador, corTexto, documentos }]) => [
+                Object.entries(profissoes).map(([chave, { ordem, regulador, corTexto, documentos }]) => [
                   chave,
                   { ordem, regulador, cor: corTexto, acompanhamento: documentos.acompanhamento, sessoes: PROFISSOES[chave].sessoes, exemploTitulo: PROFISSOES[chave].exemploTitulo },
                 ]),
               )}
             />
           </aside>
+        </div>
         </div>
       </main>
       <ScriptOrigem pagina="consentimento" de={origem} />

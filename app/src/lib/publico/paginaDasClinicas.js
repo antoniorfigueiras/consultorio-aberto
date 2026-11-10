@@ -8,10 +8,27 @@ import { scriptOrigem } from '../numeros/origens';
 // contacto direto (marketing/clinicas/LEIA-ME.md). Antes de abrir, os botões levam à lista, com "É para uma clínica"
 // já marcado (lib/publico/lancamento.js, formularioDaLista); depois, ao pedido da clínica (/comecar?para=clinica).
 
+// A legenda da clínica de exemplo (modelos/exemplos/clinica-psicologia.json), por baixo do telemóvel
+const LEGENDA_DO_EXEMPLO = 'A Clínica de Psicologia Exemplo, em Lisboa, com três psicólogos';
+
 /** origem: o endereço da app (para o endereço canónico); de: a origem da visita (lib/numeros/origens.js) */
 export function paginaDasClinicas({ origem, de }) {
   const antesDeAbrir = preLancamento();
   const pedido = antesDeAbrir ? { ligacao: '#lista', botao: 'Avisa-me no lançamento' } : { ligacao: '/comecar?para=clinica', botao: 'Pedir o site da clínica' };
+  // Antes de abrir, só clínicas de psicologia (pesquisa/17: até ao lançamento, tudo só para psicólogos), com a lista no
+  // primeiro ecrã, como a página principal (clinicas-pre-lancamento.html); a profissão da lista vai escondida
+  if (antesDeAbrir) {
+    return paginaPrincipal('clinicas-pre-lancamento', {
+      canonico: `${urlPublico() || origem}/clinicas`,
+      topoLigacao: '#lista',
+      topoBotao: 'Avisa-me',
+      principalLigacao: '#lista',
+      principalBotao: 'Avisa-me no lançamento',
+      formularioDaListaHtml: formularioDaLista({ de, clinica: true, profissao: 'psicologia' }),
+      legendaDoExemplo: LEGENDA_DO_EXEMPLO,
+      scriptOrigem: `<script>\n${scriptOrigem({ pagina: 'clinicas', de })}</script>`,
+    });
+  }
   return paginaPrincipal('clinicas', {
     canonico: `${urlPublico() || origem}/clinicas`,
     seloTexto: antesDeAbrir ? 'Abrimos em breve · Para clínicas' : 'Para clínicas e equipas',

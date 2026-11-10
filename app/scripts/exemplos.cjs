@@ -13,7 +13,7 @@ const { abrirNavegador, esperar } = require(path.join(a.APP, '..', 'marketing', 
 
 // Os da Inês noutros desenhos (ines-atelier, ines-mosaico, ines-essencial) são os de «Os desenhos» do pré-lançamento, só
 // com psicologia (pre-lancamento.html)
-const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 'ines-atelier', 'ines-mosaico', 'ines-essencial'];
+const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 'ines-atelier', 'ines-mosaico', 'ines-essencial', 'clinica-psicologia'];
 const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 // O ecrã de um telemóvel comum, com o dobro dos pixéis (para ecrãs nítidos)
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };

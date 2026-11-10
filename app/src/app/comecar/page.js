@@ -3,7 +3,7 @@ import AssistentePedido from '@/componentes/pedido/AssistentePedido';
 import ScriptOrigem from '@/componentes/publico/ScriptOrigem';
 import { quemConvida, valorDoConvite } from '@/lib/publico/convites';
 import { colegaQueConvida, preLancamento } from '@/lib/publico/lancamento';
-import { configPrincipal, profissoesVisiveis } from '@/lib/sites/modelo';
+import { configPrincipal, profissoesAbertas } from '@/lib/sites/modelo';
 import { origemPrincipal } from '@/lib/numeros/origens';
 import { conviteDePilotoLivre, precoDoPiloto } from '@/lib/publico/piloto';
 
@@ -31,9 +31,7 @@ export default async function Comecar({ searchParams }) {
         colega={codigoDoColega}
         para={para === 'clinica' ? 'clinica' : ''}
         // Antes de abrir, só para psicólogos (pesquisa/17): o /comecar só tem a psicologia
-        profissoes={Object.entries(profissoesVisiveis())
-          .filter(([valor]) => !preLancamento() || valor === 'psicologia')
-          .map(([valor, { nome, cor }]) => ({ valor, nome, cor }))}
+        profissoes={Object.entries(profissoesAbertas()).map(([valor, { nome, cor }]) => ({ valor, nome, cor }))}
         precoDominio={configPrincipal().precoDominio}
       />
       <ScriptOrigem pagina="comecar" de={origem} convite={codigo} colega={codigoDoColega} />

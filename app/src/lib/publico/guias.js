@@ -6,7 +6,14 @@ import { scriptOrigem } from '../numeros/origens';
 // Os guias para profissionais de saúde (/guias): textos para quem pesquisa no Google, com o que publicamos no Instagram.
 // A lista, os títulos, para quem é cada um e as descrições estão em modelos/guias/guias.json; o texto de cada guia, em modelos/guias/<endereço>.html.
 
-export const listaDeGuias = () => JSON.parse(ler('guias/guias.json'));
+// Antes de abrir, só para psicólogos (pesquisa/17): os guias para «profissionais de saúde» passam a ser para psicólogos,
+// e a frase e a secção das outras profissões saem (outrasProfissoes, em guias.json, e o que está entre
+// <!-- outras-profissoes --> e <!-- /outras-profissoes --> no texto do guia)
+export const listaDeGuias = () =>
+  JSON.parse(ler('guias/guias.json')).map(({ outrasProfissoes, ...guia }) =>
+    preLancamento() ? { ...guia, para: 'psicólogos' } : { ...guia, descricao: outrasProfissoes ? `${guia.descricao} ${outrasProfissoes}` : guia.descricao },
+  );
+const semOutrasProfissoes = (html) => (preLancamento() ? html.replace(/<!-- outras-profissoes[\s\S]*?<!-- \/outras-profissoes -->\n?/g, '') : html);
 export const guiaPorEndereco = (endereco) => listaDeGuias().find((guia) => guia.slug === endereco) ?? null;
 
 const itemDaLista = (guia) =>
@@ -34,10 +41,10 @@ export function paginaDoGuia(guia, { origem, de }) {
     descricao: guia.descricao,
     canonico,
     atualizado: dataPorExtenso(`${guia.atualizado}T12:00:00Z`),
-    corpo: comSeccoes(ler(`guias/${guia.slug}.html`)),
+    corpo: comSeccoes(semOutrasProfissoes(ler(`guias/${guia.slug}.html`))),
     chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 3 dias úteis',
     chamadaTexto: antesDeAbrir
-      ? 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Deixa o teu email e avisamos-te no dia em que abrirmos.'
+      ? 'Sites para psicólogos, com as vagas sempre certas e feitos para as regras da Ordem. Deixa o teu email e avisamos-te no dia em que abrirmos.'
       : 'Sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, com as vagas sempre certas e feitos para as regras de cada profissão. Vês o site pronto antes de pagar.',
     chamadaLigacao: antesDeAbrir ? '/#lista' : '/comecar',
     chamadaBotao: antesDeAbrir ? 'Avisa-me no lançamento' : 'Vê o teu site em 3 minutos',

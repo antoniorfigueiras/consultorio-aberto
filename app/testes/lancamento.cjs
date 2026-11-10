@@ -27,7 +27,7 @@ executar(async () => {
     // Antes de abrir, a página principal é a do pré-lançamento (para psicólogos): as clínicas têm a página delas, com a lista
     verificar('e as clínicas têm a página delas, com a lista', html.includes('<a href="/clinicas">Vê o site para clínicas</a>') && (await texto('/clinicas')).includes('action="/api/lancamento"'));
     const dasClinicas = await texto('/clinicas');
-    verificar('na página das clínicas, a lista continua com as quatro profissões e «Outra»', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => dasClinicas.includes(`>${nome}</option>`)));
+    verificar('na página das clínicas, antes de abrir, a lista é só de psicologia, com a profissão escondida', dasClinicas.includes('<input type="hidden" name="profissao" value="psicologia">') && !dasClinicas.includes('>Nutrição</option>'));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
     verificar('e o assistente fica para experimentar', html.includes('href="/comecar" data-continuar>Continuar o meu site') && !html.includes('Experimentar grátis'));
@@ -43,7 +43,10 @@ executar(async () => {
       html.includes('Sites para <em class="sublinhado">psicólogos') && html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
     );
     verificar('e curta: sem o «Como funciona», a rede e a comparação, que voltam no lançamento', !html.includes('id="como-funciona"') && !html.includes('id="rede"') && !html.includes('id="comparar"'));
-    verificar('nas clínicas, a lista começa sem profissão escolhida', dasClinicas.includes('<select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>'));
+    // O Experimenta, só para psicólogos como a página: a Sala (a família da psicologia) é a primeira proposta
+    const familiasDe = (cartoes) => [...cartoes.matchAll(/data-identidade="([^"]+)"/g)].map(([, json]) => JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, '&')).familia);
+    const daJoana = familiasDe(await (await obter('/api/experimenta?nome=Joana%20Silva')).text());
+    verificar('no Experimenta, a primeira proposta é a Sala, a da psicologia (na página e com outro nome)', familiasDe(html)[0] === 'sala' && daJoana[0] === 'sala' && new Set(daJoana).size === 3, JSON.stringify(daJoana));
     verificar('sem psicólogos suficientes na lista, o bilhete não mostra a contagem', !html.includes('bilhete__contagem'));
     verificar('o cabeçalho leva às secções desta página', html.includes('<a href="#experimenta">Experimenta</a>') && html.includes('<a href="#desenhos">Os desenhos</a>') && !html.includes('<a href="#rede">'));
 

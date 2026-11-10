@@ -602,41 +602,6 @@
   margin-top: 16px;
 }
 
-/* O cabeçalho escuro, como a abertura: a página começa inteira em verde-pinho. Com duas classes, para ganhar ao
-   cabecalho.css, que carrega depois deste */
-.topo.topo--escuro {
-  border-bottom-color: rgba(250, 247, 242, 0.08);
-  background: rgba(20, 53, 45, 0.94);
-}
-
-.topo--escuro .topo__nav a {
-  color: rgba(250, 247, 242, 0.78);
-}
-
-.topo--escuro .topo__nav a:hover {
-  color: var(--areia);
-}
-
-.topo--escuro .topo__botao {
-  background: var(--luz);
-  color: var(--tinta);
-}
-
-.topo--escuro .topo__botao:hover {
-  background: #F5B575;
-}
-
-.topo--escuro .topo__menu-botao {
-  background: var(--areia);
-  box-shadow: none;
-  color: var(--tinta);
-}
-
-.topo--escuro .topo__menu-botao:hover {
-  background: var(--linho);
-  box-shadow: none;
-}
-
 /* A barra fixa do telemóvel: escondida enquanto o bilhete da lista está no ecrã (o script no fim da página) */
 .barra-movel {
   transition: transform 0.25s ease, visibility 0s;
@@ -652,5 +617,44 @@
   .barra-movel,
   .barra-movel--escondida {
     transition: none;
+  }
+}
+
+/* ---------- A página das clínicas antes de abrir (clinicas-pre-lancamento.html), com a abertura e o bilhete desta:
+   «O que muda numa clínica» com a clínica de exemplo ao lado (no computador, a acompanhar os pontos) ---------- */
+.clinicas-pre__muda {
+  display: grid;
+  grid-template-areas: 'cabeca' 'exemplo' 'pontos';
+  gap: 32px;
+}
+
+.clinicas-pre__cabeca {
+  grid-area: cabeca;
+}
+
+.clinicas-pre__cabeca h2 {
+  margin-bottom: 0;
+}
+
+.clinicas-pre__muda .clinicas__exemplo {
+  grid-area: exemplo;
+}
+
+.clinicas-pre__muda .pontos {
+  grid-area: pontos;
+  margin: 0;
+}
+
+@media (min-width: 980px) {
+  .clinicas-pre__muda {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: 'cabeca exemplo' 'pontos exemplo';
+    align-items: start;
+    gap: 36px 64px;
+  }
+
+  .clinicas-pre__muda .clinicas__exemplo {
+    position: sticky;
+    top: 104px;
   }
 }

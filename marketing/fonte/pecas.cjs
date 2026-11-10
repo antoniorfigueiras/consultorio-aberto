@@ -1495,6 +1495,8 @@ const PARTILHA = imagemDePartilha('Sites para profissionais de saúde, prontos e
 const PARTILHA_CLINICAS = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.');
 // A da página do pré-lançamento, só para psicólogos (pesquisa/17): diz «Abrimos em breve», porque só se usa antes de abrir
 const PARTILHA_PSICOLOGOS = imagemDePartilha('Sites para *psicólogos*, prontos em 3 dias úteis.', 'Abrimos em breve · consultorioaberto.pt');
+// A da página das clínicas antes de abrir, só de psicologia (app/modelos/principal/clinicas-pre-lancamento.html)
+const PARTILHA_CLINICAS_PSICOLOGIA = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.', 'Clínicas de psicologia · Abrimos em breve');
 
 // A capa do vídeo (publicação 3)
 const CAPA_DO_VIDEO = `<div class="peca peca--pinho story capa-video">
@@ -1939,6 +1941,7 @@ function todasAsPecas() {
   pecas.push({ id: 'partilha-principal', largura: 1200, altura: 630, destino: '../app/public/partilha.png', html: PARTILHA });
   pecas.push({ id: 'partilha-clinicas', largura: 1200, altura: 630, destino: '../app/public/partilha-clinicas.png', html: PARTILHA_CLINICAS });
   pecas.push({ id: 'partilha-psicologos', largura: 1200, altura: 630, destino: '../app/public/partilha-psicologos.png', html: PARTILHA_PSICOLOGOS });
+  pecas.push({ id: 'partilha-clinicas-psicologia', largura: 1200, altura: 630, destino: '../app/public/partilha-clinicas-psicologia.png', html: PARTILHA_CLINICAS_PSICOLOGIA });
   for (const { ficheiro, html } of STORIES) pecas.push({ id: ficheiro, ...STORY, destino: `stories/${ficheiro}.png`, html });
   for (const [id, camada] of Object.entries(camadasDosVideos())) pecas.push({ id, transparente: false, destino: null, ...camada });
   return pecas;

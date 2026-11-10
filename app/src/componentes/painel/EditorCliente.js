@@ -278,6 +278,7 @@ export default function EditorCliente({ cliente: inicial, profissoes, precos, te
                 desmarcacao={cliente.dados.desmarcacao || deSempre.desmarcacao}
                 ocultas={cliente.dados.perguntasOcultas ?? []}
                 ordem={cliente.dados.ordemDasPerguntas ?? []}
+                clinica={cliente.dados.tipo === 'clinica'}
               />
             )}
           </div>

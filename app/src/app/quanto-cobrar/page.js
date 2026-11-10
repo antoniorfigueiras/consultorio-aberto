@@ -15,8 +15,12 @@ export const dynamic = 'force-dynamic';
 // As ligações partilhadas (?modo=fica&preco=50) mostram a mesma página: o endereço canónico é sempre o sem parâmetros
 export function generateMetadata() {
   const { ano } = dadosFiscais();
-  const titulo = `Quanto cobrar por consulta? Calculadora ${ano} para psicólogos, nutricionistas e fisioterapeutas`;
-  const descricao = `O preço mínimo da tua consulta, ou quanto te fica ao fim do mês, com a Segurança Social, o IRS de ${ano}, o IRS Jovem e os custos do consultório. Grátis e sem registo, para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala em Portugal.`;
+  // Antes de abrir, só para psicólogos (pesquisa/17), também no Google e no que aparece ao partilhar
+  const soPsicologos = preLancamento();
+  const titulo = soPsicologos ? `Quanto cobrar por consulta de psicologia? Calculadora ${ano}` : `Quanto cobrar por consulta? Calculadora ${ano} para psicólogos, nutricionistas e fisioterapeutas`;
+  const descricao = `O preço mínimo da tua consulta, ou quanto te fica ao fim do mês, com a Segurança Social, o IRS de ${ano}, o IRS Jovem e os custos do consultório. Grátis e sem registo, para ${
+    soPsicologos ? 'psicólogos' : 'psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala'
+  } em Portugal.`;
   const endereco = `${enderecoDaApp()}/quanto-cobrar`;
   return {
     title: `${titulo} · Consultório Aberto`,
@@ -29,8 +33,13 @@ export function generateMetadata() {
       siteName: 'Consultório Aberto',
       locale: 'pt_PT',
       type: 'website',
-      // A imagem de partilha da página principal (marketing/fonte/pecas.cjs, partilha-principal)
-      images: [{ url: `${enderecoDaApp()}/partilha.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis' }],
+      // A imagem de partilha da página principal (marketing/fonte/pecas.cjs, partilha-principal; antes de abrir, a dos
+      // psicólogos, partilha-psicologos)
+      images: [
+        soPsicologos
+          ? { url: `${enderecoDaApp()}/partilha-psicologos.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis' }
+          : { url: `${enderecoDaApp()}/partilha.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis' },
+      ],
     },
     twitter: { card: 'summary_large_image' },
   };
@@ -67,24 +76,32 @@ export default async function QuantoCobrar({ searchParams }) {
         topo={antesDeAbrir ? { ligacao: '#avisa-me', texto: 'Avisa-me' } : undefined}
         chamada={antesDeAbrir ? { ligacao: '#avisa-me', texto: 'Avisa-me no lançamento' } : undefined}
       />
-      <main className="contentor contentor--estreito">
-        <h1 className="titulo-pagina">Quanto cobrar por consulta?</h1>
-        <p className="intro">O teu preço mínimo, ou quanto te fica ao fim do mês, já com a Segurança Social, o IRS e os custos do consultório.</p>
-        <ul className="selos">
-          <li>
-            <Certo />
-            Regras de {fiscal.ano}, verificadas a {verificado}
-          </li>
-          <li>
-            <Certo />
-            Grátis e sem registo
-          </li>
-          <li>
-            <Certo />
-            Não guardamos nada do que escreves
-          </li>
-        </ul>
-        <CalculadoraPreco fiscal={fiscal} iniciais={valoresDaLigacao(parametros)} preLancamento={antesDeAbrir} oferta={oferta} origem={origem} colega={codigoDoColega} profissoes={profissoesParaEscolher()} />
+      <main>
+        {/* A abertura verde-pinho, como a das outras páginas (modelos/partilhado/cabecalho.css), com a calculadora pousada na
+            fronteira */}
+        <section className="abertura-pinho abertura-pinho--pousada">
+          <div className="contentor contentor--estreito">
+            <h1 className="titulo-pagina">Quanto cobrar por consulta?</h1>
+            <p className="intro">O teu preço mínimo, ou quanto te fica ao fim do mês, já com a Segurança Social, o IRS e os custos do consultório.</p>
+            <ul className="selos">
+              <li>
+                <Certo />
+                Regras de {fiscal.ano}, verificadas a {verificado}
+              </li>
+              <li>
+                <Certo />
+                Grátis e sem registo
+              </li>
+              <li>
+                <Certo />
+                Não guardamos nada do que escreves
+              </li>
+            </ul>
+          </div>
+        </section>
+        <div className="contentor contentor--estreito pousado">
+          <CalculadoraPreco fiscal={fiscal} iniciais={antesDeAbrir ? { ...valoresDaLigacao(parametros), profissao: 'psicologia' } : valoresDaLigacao(parametros)} preLancamento={antesDeAbrir} oferta={oferta} origem={origem} colega={codigoDoColega} profissoes={antesDeAbrir ? { psicologia: 'Psicologia' } : profissoesParaEscolher()} />
+        </div>
       </main>
       <ScriptOrigem pagina="calculadora" de={origem} convite={codigo} colega={codigoDoColega} />
     </>

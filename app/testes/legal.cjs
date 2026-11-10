@@ -28,8 +28,15 @@ executar(async () => {
       html.includes(`${CONFIG.responsavel}, com o número de identificação fiscal ${CONFIG.nif} e morada em ${CONFIG.morada}`),
     );
     verificar('dizem que o serviço é para profissionais', html.includes('O serviço é para profissionais, para a sua atividade profissional.'));
-    verificar('os preços são finais, com o IVA', html.includes('Os preços são finais.') && html.includes('artigo 53.º do Código do IVA'));
-    verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20&nbsp;€ de desconto na anuidade seguinte') && html.includes('por exemplo como fundador'));
+    verificar(
+      'os preços são finais enquanto isentos de IVA; se deixarmos de estar, o IVA acresce, com aviso',
+      html.includes('Os preços são finais enquanto estivermos isentos de IVA') && html.includes('artigo 53.º do Código do IVA') && html.includes('o IVA acresce a estes preços') && !html.includes('o IVA fica incluído'),
+    );
+    verificar(
+      'o preço de lançamento vale nas duas primeiras renovações, e os fundadores são só os 5 do piloto',
+      html.includes('por ano nas duas primeiras renovações') && html.includes('A partir da terceira renovação, paga a anuidade normal') && html.includes('convidamos até 5 psicólogos da lista'),
+    );
+    verificar('com as regras dos convites e dos preços combinados', html.includes('tens 20&nbsp;€ de desconto na anuidade seguinte') && html.includes('Se combinarmos contigo um preço diferente'));
     verificar('a limitação de responsabilidade respeita a lei', html.includes('Estes limites não se aplicam quando houver dolo ou culpa grave'));
     verificar('e o foro segue a lei geral', html.includes('tribunais portugueses competentes'));
     verificar('dizem como se faz o contrato (Decreto-Lei 7/2004, artigo 28.º)', html.includes('Como se faz o contrato') && html.includes('O contrato é em português'));

@@ -10,10 +10,10 @@
 <meta property="og:title" content="{{titulo}}">
 <meta property="og:description" content="{{descricao}}">
 <meta property="og:url" content="{{canonico}}">
-<meta property="og:image" content="{{url}}/partilha.png">
+<meta property="og:image" content="{{url}}/{{partilhaImagem}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis">
+<meta property="og:image:alt" content="{{partilhaAlt}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pt_PT">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -28,11 +28,17 @@
 {{{cabecalhoHtml}}}
 
 <!-- Um guia (lib/guias.js; o texto está em modelos/guias/, e para quem é, em guias.json) -->
-<main class="seccao">
-  <article class="contentor estreito legal guia">
-    <p class="sobretitulo">Guia para {{para}}</p>
-    <h1>{{titulo}}</h1>
-    <p class="legal__data">Atualizado a {{atualizado}}</p>
+<main>
+<article>
+  <header class="abertura-pinho">
+    <div class="contentor estreito legal guia">
+      <p class="sobretitulo">Guia para {{para}}</p>
+      <h1>{{titulo}}</h1>
+      <p class="legal__data">Atualizado a {{atualizado}}</p>
+    </div>
+  </header>
+  <div class="seccao">
+  <div class="contentor estreito legal guia">
     {{{corpo}}}
     <aside class="guia__chamada" aria-label="O Consultório Aberto">
       <p class="guia__chamada-titulo">{{chamadaTitulo}}</p>
@@ -43,7 +49,9 @@
       <h2 id="t-outros">Outros guias</h2>
       <ul class="guias__lista">{{{outrosHtml}}}</ul>
     </nav>
-  </article>
+  </div>
+  </div>
+</article>
 </main>
 
 <footer class="rodape rodape--simples">

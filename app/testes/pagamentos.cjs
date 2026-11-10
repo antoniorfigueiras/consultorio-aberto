@@ -73,6 +73,20 @@ executar(async () => {
     pagina = await texto(`/painel/${dina.id}`, admin);
     verificar('quem está por rever ainda não paga', pagina.includes('O site ainda não está publicado'));
 
+    // ---------- O preço de lançamento: a entrada e as duas primeiras renovações; a partir da terceira, o normal (10/11/2026) ----------
+    // A anuidade que a página do cliente sugere para o próximo pagamento (nos dados do componente dos pagamentos)
+    const anuidadeSugerida = async (cliente) => (await texto(`/painel/${cliente.id}`, admin)).match(/anuidade\\?"\s*:\s*\\?"(\d+)/)?.[1];
+    await fazerPedido({ nome: 'Lia Lancamento' });
+    const lia = base.cliente('Lia Lancamento');
+    await publicar(admin, lia.id);
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.precoLancamento', 'sim') WHERE id = ?").run(lia.id);
+    await pagar(lia, { dia: '2025-01-10', tipo: 'entrada', valor: '149' });
+    verificar('com o preço de lançamento, a primeira renovação é a 99 €', (await anuidadeSugerida(lia)) === '99', await anuidadeSugerida(lia));
+    await pagar(lia, { dia: '2026-01-10', tipo: 'anuidade', valor: '99' });
+    verificar('e a segunda também', (await anuidadeSugerida(lia)) === '99', await anuidadeSugerida(lia));
+    await pagar(lia, { dia: diaLisboa(0), tipo: 'anuidade', valor: '99' });
+    verificar('a terceira já é a anuidade normal (119 €)', (await anuidadeSugerida(lia)) === '119', await anuidadeSugerida(lia));
+
     subscreverAdmin(base, push.subscricao('/admin'));
     base.fechar();
     base = null;

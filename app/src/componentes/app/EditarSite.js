@@ -210,6 +210,7 @@ export default function EditarSite({
                 ocultas={extras.perguntasOcultas ?? []}
                 ordem={extras.ordemDasPerguntas ?? []}
                 semTitulo
+                clinica={clinica}
               />
             )}
           </div>

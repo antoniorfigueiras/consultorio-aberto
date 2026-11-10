@@ -51,13 +51,14 @@ export default async function PaginaCliente({ params }) {
   const { profissionaisIncluidos, anuidadeProfissionalExtra } = configPrincipal();
   const precosDasClinicas = { profissionaisIncluidos, anuidadeExtra: anuidadeProfissionalExtra };
   const pagamentos = pagamentosDoCliente(cliente.id);
-  // O preço normal deste cliente (individual, de lançamento ou de clínica), antes do combinado com um fundador
-  const { entrada: preco, anuidade } = precoBase(cliente.dados);
+  // O preço normal deste cliente (individual, de lançamento ou de clínica), antes do combinado com um fundador; o de
+  // lançamento só nas duas primeiras renovações (conta as anuidades já pagas)
+  const { entrada: preco, anuidade } = precoBase(cliente.dados, { anuidadesPagas: pagamentos.filter((pagamento) => pagamento.tipo === 'anuidade').length });
   const fundador = exemplo ? null : fundadorDoCliente(cliente.id);
   const primeiroNome = cliente.dados.nome.split(/\s+/)[0];
   const numeroWhatsapp = numeroInternacional(cliente.dados.whatsapp || cliente.dados.telefone || '');
   // O preço dele (o combinado, se for fundador), com o desconto dos convites na próxima anuidade
-  const precos = precosDoCliente(fundador, cliente);
+  const precos = precosDoCliente(fundador, cliente, pagamentos);
   const convites = exemplo ? null : convitesDoCliente(cliente, precos.anuidade);
   const origem = origensDosClientes().get(cliente.id)?.origem;
   // O domínio tratado por nós: por registar, pergunta-se ao registo se continua livre; e os dados do titular para copiar

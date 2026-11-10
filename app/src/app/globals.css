@@ -4874,65 +4874,78 @@ h2 + .seguranca__titulo {
   }
 }
 
+/* Com as miniaturas, dois por linha mesmo no telemóvel: um por linha, as seis famílias e as versões passavam dos 4.000 px */
 .aspeto__familias,
 .aspeto__anteriores {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.aspeto__familia {
+/* Cada cartão: a miniatura do site nessa família (ou nessa versão) e, por baixo, o botão com o nome, que cobre o cartão
+   todo e leva o contorno da escolhida */
+.aspeto__cartao {
+  position: relative;
   display: grid;
-  gap: 8px;
-  width: 100%;
+  grid-template-rows: auto 1fr;
   height: 100%;
-  padding: 8px;
-  border: 1.5px solid #CFC6B6;
   border-radius: 16px;
   background: var(--branco);
+}
+
+.aspeto__cartao .miniatura {
+  aspect-ratio: 390 / 440;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+}
+
+.aspeto__familia {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  background: none;
   color: var(--tinta);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.aspeto__familia[aria-pressed='true'] {
+.aspeto__familia::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #CFC6B6;
+  border-radius: 16px;
+}
+
+.aspeto__cartao:hover .aspeto__familia::after {
+  border-color: var(--tinta);
+}
+
+.aspeto__familia[aria-pressed='true']::after {
   border-color: var(--tinta);
   box-shadow: inset 0 0 0 1.5px var(--tinta);
 }
 
-.aspeto__familia .proposta__amostra {
-  gap: 10px;
-  padding: 12px;
+.aspeto__familia:focus-visible {
+  outline: none;
 }
 
-.aspeto__familia .proposta__nome {
-  font-size: 19px;
+.aspeto__familia:focus-visible::after {
+  outline: 3px solid var(--luz);
+  outline-offset: 2px;
 }
 
-.aspeto__familia .proposta__botao {
-  padding: 4px 9px;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-/* No telemóvel, dois cartões por linha: sem as bolinhas das cores, o botão cabe numa linha */
-@media (max-width: 480px) {
-  .aspeto__familia .proposta__cores {
-    display: none;
-  }
-
-  .aspeto__familia .proposta__nome {
-    font-size: 17px;
-  }
-}
-
-.aspeto__familia .proposta__cores span {
-  width: 14px;
-  height: 14px;
+/* Enquanto o site não chega, a amostra (o nome nas letras e nas cores da família) */
+.aspeto__cartao .proposta__nome {
+  font-size: 17px;
 }
 
 .aspeto .fichas {

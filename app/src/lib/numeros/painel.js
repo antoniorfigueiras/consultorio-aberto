@@ -135,7 +135,7 @@ export function numerosDaFaturacao(abertura, hoje = agoraEmLisboa().dia) {
     const estado = estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? [], hoje)?.estado;
     const grupo = { atraso: 'atraso', renova: 'renovar', sem: 'semEntrada' }[estado];
     if (!grupo) continue;
-    const precos = precosDoCliente(fundadores.get(cliente.id), cliente);
+    const precos = precosDoCliente(fundadores.get(cliente.id), cliente, pagamentos.get(cliente.id) ?? []);
     porReceber[grupo].numero++;
     porReceber[grupo].centimos += paraCentimos(grupo === 'semEntrada' ? precos.entrada : precos.anuidade) ?? 0;
   }

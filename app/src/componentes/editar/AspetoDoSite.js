@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import AmostraProposta from '../pedido/AmostraProposta';
+import MiniaturaDoSite from '../pedido/MiniaturaDoSite';
 import { APRESENTACAO, familiasPara, feitaPara, outraCor, outroPadrao, propostasPara } from '@/lib/sites/identidade/propostas';
 import { conflitos, desviar } from '@/lib/sites/identidade/unicidade';
 import { emCidade } from '@/lib/textos/cidades';
@@ -89,6 +90,34 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
       controlo.abort();
     };
   }, [escolha, api]);
+
+  // As miniaturas: o primeiro ecrã do site em cada família (com as cores escolhidas) e em cada versão anterior, para a
+  // diferença se ver antes de escolher (componentes/pedido/MiniaturaDoSite.js). Pedem-se pouco depois da última mudança
+  // das cores ou da abertura; mudar só de família não as pede outra vez. Ficam só as dos cartões à vista.
+  const [miniaturas, setMiniaturas] = useState({});
+  const familias = familiasPara(profissoes);
+  const semFamilia = JSON.stringify({ ...escolha, familia: null });
+  const daMiniatura = (identidade) => JSON.stringify(identidade);
+  useEffect(() => {
+    const controlo = new AbortController();
+    const espera = setTimeout(() => {
+      const identidades = [...familias.map((familia) => ({ ...escolha, familia })), ...anteriores];
+      const chaves = identidades.map(daMiniatura);
+      identidades.forEach(async (identidade, i) => {
+        try {
+          const resposta = await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ identidade }), signal: controlo.signal });
+          if (!resposta.ok) return;
+          const novo = await resposta.text();
+          setMiniaturas((antes) => Object.fromEntries(chaves.map((chave) => [chave, chave === chaves[i] ? novo : antes[chave]]).filter(([, site]) => site)));
+        } catch {}
+      });
+    }, 400);
+    return () => {
+      clearTimeout(espera);
+      controlo.abort();
+    };
+    // familias muda com as profissões (uma lista nova a cada desenho, com as mesmas famílias): conta o que tem
+  }, [semFamilia, anteriores, api, familias.join()]);
 
   // O site desenha-se à largura de um telemóvel e encolhe para caber na caixa
   useEffect(() => {
@@ -191,11 +220,14 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
       <div className="aspeto__grelha">
         <div className="aspeto__escolhas">
           <h3 className="grupo__subtitulo">A família</h3>
+          {/* Cada família com a miniatura do site nela (fora do botão, que não pode levar um quadro, mas cobre o cartão todo) */}
           <ul className="aspeto__familias">
-            {familiasPara(profissoes).map((familia) => (
-              <li key={familia}>
-                <button type="button" className="aspeto__familia" aria-pressed={escolha.familia === familia} onClick={() => mudar({ familia })}>
+            {familias.map((familia) => (
+              <li key={familia} className="aspeto__cartao">
+                <MiniaturaDoSite html={miniaturas[daMiniatura({ ...escolha, familia })]}>
                   <AmostraProposta proposta={{ ...escolha, familia }} nome={nome} />
+                </MiniaturaDoSite>
+                <button type="button" className="aspeto__familia" aria-pressed={escolha.familia === familia} onClick={() => mudar({ familia })}>
                   <span className="proposta__titulo">
                     <strong>{APRESENTACAO[familia].titulo}</strong>
                     <span>{APRESENTACAO[familia].palavras.join(' · ')}</span>
@@ -263,9 +295,11 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
               <h3 className="grupo__subtitulo">As versões anteriores</h3>
               <ul className="aspeto__anteriores">
                 {anteriores.map((anterior, i) => (
-                  <li key={i}>
-                    <button type="button" className="aspeto__familia" aria-pressed={mesma(anterior, escolha)} onClick={() => mudar(anterior)}>
+                  <li key={i} className="aspeto__cartao">
+                    <MiniaturaDoSite html={miniaturas[daMiniatura(anterior)]}>
                       <AmostraProposta proposta={anterior} nome={nome} />
+                    </MiniaturaDoSite>
+                    <button type="button" className="aspeto__familia" aria-pressed={mesma(anterior, escolha)} onClick={() => mudar(anterior)}>
                       <span className="proposta__titulo">
                         <strong>{APRESENTACAO[anterior.familia]?.titulo}</strong>
                         <span>{i === 0 ? 'A anterior' : `Há ${i + 1} versões`}</span>

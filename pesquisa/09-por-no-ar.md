@@ -24,7 +24,7 @@ do servidor estão em `app/producao/LEIA-ME.md`; aqui fica o caminho todo e o qu
 | O quê | Onde | Custo |
 |---|---|---|
 | Domínio `consultorioaberto.pt` | OVHcloud | cerca de 21 € no 1.º ano (16,99 € + IVA); depois, cerca de 16,50 € por ano (13,39 € + IVA) |
-| Servidor (VPS) na União Europeia, com cópias de segurança | OVHcloud | 5 a 8 € por mês |
+| Servidor (VPS) na União Europeia, com cópias de segurança | OVHcloud (VPS-1: 2 vCores, 4 GB de memória, 40 GB, uma cópia por dia incluída) | 4,69 € por mês (3,81 € + IVA), o preço a 10/11/2026. Não é «Alojamento web»: esse só corre PHP e WordPress, e a app precisa de Node |
 | Caixa de correio `ola@consultorioaberto.pt` | OVHcloud (Zimbra Starter, incluída com o domínio) | 0 € (1 caixa de 15 GB); cada caixa a mais, 0,37 € por mês |
 | Envio de emails da app (confirmações da lista) | Brevo (França) | 0 €, no plano grátis |
 | Alertas quando o site cai | UptimeRobot ou Better Stack | 0 € |

@@ -12,18 +12,18 @@ import { MAXIMO_PERGUNTAS, idDePergunta, perguntasDaProfissao } from '@/lib/pedi
  * pergunta de desmarcar só aparece com ela); ocultas e ordem: dados.perguntasOcultas e dados.ordemDasPerguntas.
  * semTitulo: na app, a página da parte já tem o título.
  */
-export default function EditarPerguntas({ inicial = [], erro, daProfissao = [], desmarcacao = '', ocultas: ocultasIniciais = [], ordem: ordemInicial = [], semTitulo = false }) {
+export default function EditarPerguntas({ inicial = [], erro, daProfissao = [], desmarcacao = '', ocultas: ocultasIniciais = [], ordem: ordemInicial = [], semTitulo = false, clinica = false }) {
   const [itens, setItens] = useState(() => {
     // As que vêm sem id ficam com um pela posição: igual no servidor e no browser, senão o HTML não bate certo
     const proprias = inicial.map((item, i) => ({ chave: item.id ?? `p${i}`, propria: true, pergunta: '', resposta: '', ...item, id: item.id ?? `p${i}` }));
-    const outras = perguntasDaProfissao(daProfissao, desmarcacao).filter((item) => !ocultasIniciais.includes(item.chave));
+    const outras = perguntasDaProfissao(daProfissao, desmarcacao, { clinica }).filter((item) => !ocultasIniciais.includes(item.chave));
     const posicao = (chave) => (ordemInicial.includes(chave) ? ordemInicial.indexOf(chave) : ordemInicial.length);
     return [...proprias, ...outras]
       .map((item, i) => ({ item, i }))
       .sort((a, b) => posicao(a.item.chave) - posicao(b.item.chave) || a.i - b.i)
       .map(({ item }) => item);
   });
-  const [tiradas, setTiradas] = useState(() => perguntasDaProfissao(daProfissao, desmarcacao).filter((item) => ocultasIniciais.includes(item.chave)));
+  const [tiradas, setTiradas] = useState(() => perguntasDaProfissao(daProfissao, desmarcacao, { clinica }).filter((item) => ocultasIniciais.includes(item.chave)));
   const proprias = itens.filter((item) => item.propria);
 
   const mudar = (chave, campo, valor) => setItens((atuais) => atuais.map((item) => (item.chave === chave ? { ...item, [campo]: valor } : item)));

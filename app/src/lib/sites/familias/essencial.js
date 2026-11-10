@@ -40,9 +40,10 @@ function renderizar(ctx) {
   // seguir ao cartão (no computador, por baixo da frase) e, no computador, as próximas horas livres ao lado do cartão.
   // Nada de selos de «verificado» nem de avaliações: a publicidade em saúde não os deixa.
   const monograma = html`<span class="perfil__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</span>`;
-  // A primeira fotografia do espaço como a capa do cartão (como a de um perfil): sai da secção do consultório
+  // A primeira fotografia do espaço como a capa do cartão (como a de um perfil): sai da secção do consultório, por isso
+  // leva o texto alternativo dela («O consultório de …»), para quem usa um leitor de ecrã saber que existe
   const capaDoEspaco = () =>
-    html`<figure class="perfil__capa">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 1100px) 440px, 90vw', prioridade: true, largura: 900, altura: 450 })}</figure>`;
+    html`<figure class="perfil__capa">${imagemHtml(ctx.imagens.galeria[0], { tamanhos: '(min-width: 1100px) 440px, 90vw', prioridade: true, largura: 900, altura: 450 })}</figure>`;
   let capa = '';
   let quem;
   if (inicio === 'retrato' && ctx.clinica) {

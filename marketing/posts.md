@@ -146,7 +146,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 > Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões e o Google Maps.
 >
-> Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois, o preço passa a 199 € e 119 € por ano. Vês o site pronto antes de pagar.
+> Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano nas duas primeiras renovações. Depois, o preço passa a 199 € e 119 € por ano. Vês o site pronto antes de pagar.
 >
 > Abrimos em breve: entra na lista (ligação na bio).
 >

@@ -98,17 +98,23 @@ executar(async () => {
     verificar('compara com um salário', html.includes('É como ganhar') && html.includes('brutos por mês'));
     verificar('e leva o preço ao consentimento grátis', /href="\/consentimento-informado\?preco=\d+"/.test(html));
     verificar(
-      'o cabeçalho fica no topo, com o menu da página principal (a calculadora marcada e o regresso ao início), e as secções estão marcadas',
-      html.includes('<header class="topo">') &&
+      'o cabeçalho (escuro, como a abertura verde) fica no topo, com o menu da página principal (a calculadora marcada e o regresso ao início), e as secções estão marcadas',
+      html.includes('<header class="topo topo--escuro">') &&
+        html.includes('class="abertura-pinho abertura-pinho--pousada"') &&
         html.includes('class="topo__menu"') &&
         html.includes('href="/quanto-cobrar" aria-current="page"') &&
         html.includes('Voltar ao início') &&
         ['numeros', 'situacao', 'resultado', 'reparticao', 'avisa-me', 'contas', 'como-fazemos'].every((id) => html.includes(`id="${id}" data-seccao="`)),
     );
     verificar(
-      'e inscreve na lista ali mesmo, com a origem e a profissão (as quatro, com psicologia escolhida)',
-      html.includes('action="/api/lancamento"') && html.includes('name="profissao"') && html.includes('>Terapia da fala</option>') && /value="psicologia" selected/.test(html) &&
-        html.includes('name="origem" value="grupo-psicologos"') && !html.includes('href="/comecar"'),
+      'e inscreve na lista ali mesmo, com a origem e a profissão (antes de abrir, só psicólogos: a psicologia, escondida, e sem a escolha da profissão)',
+      html.includes('action="/api/lancamento"') &&
+        html.includes('<input type="hidden" name="profissao" value="psicologia"/>') &&
+        !html.includes('Terapia da fala') &&
+        !html.includes('nutricionistas') &&
+        !html.includes('A tua profissão') &&
+        html.includes('name="origem" value="grupo-psicologos"') &&
+        !html.includes('href="/comecar"'),
     );
     verificar('logo a seguir ao resultado, antes das contas', html.indexOf('action="/api/lancamento"') < html.indexOf('id="t-contas"'));
     verificar('com o preço de lançamento de quem está na lista', html.includes(`${CONFIG.precoLancamento} € em vez de ${CONFIG.preco} €`) && html.includes(`nos ${CONFIG.diasPrecoLancamento} dias a seguir à abertura`));
@@ -119,11 +125,9 @@ executar(async () => {
     verificar('quem passa recibos há anos não vê os próximos anos (nada muda)', !html.includes('E nos próximos anos?'));
     html = await texto('/quanto-cobrar?profissao=fisioterapia');
     verificar(
-      'uma ligação com a profissão abre com ela: sessões, a quota da Ordem dela e a inscrição na lista já com a profissão',
-      /name="profissao" checked="" value="fisioterapia"/.test(html) && html.includes('Sessões por semana') && html.includes('a quota da Ordem (144 € por ano)') && /<option value="fisioterapia" selected="">/.test(html),
+      'antes de abrir, uma ligação com outra profissão abre na psicologia (só para psicólogos)',
+      !html.includes('Sessões por semana') && !html.includes('144 € por ano') && html.includes('<input type="hidden" name="profissao" value="psicologia"/>'),
     );
-    html = await texto('/quanto-cobrar?profissao=terapia-da-fala');
-    verificar('na terapia da fala, sem quota de Ordem', html.includes('Não há quota de Ordem.'));
     html = await texto('/quanto-cobrar?modo=fica&preco=5');
     verificar('um preço que não paga as contas diz quanto falta', html.includes('não sobra nada') && html.includes('Ver o preço mínimo'));
     html = await texto('/quanto-cobrar?inicio=1');
@@ -140,6 +144,13 @@ executar(async () => {
     const html = await texto('/quanto-cobrar');
     verificar('depois de abrir, o fim leva ao /comecar', html.includes('href="/comecar"') && !html.includes('action="/api/lancamento"'));
     verificar('e o cartão do resultado já não fala do lançamento', !html.includes('preço de lançamento'));
+    verificar('e volta a escolha da profissão, com as quatro', html.includes('A tua profissão') && html.includes('Terapia da fala'));
+    const daFisioterapia = await texto('/quanto-cobrar?profissao=fisioterapia');
+    verificar(
+      'uma ligação com a profissão abre com ela: sessões e a quota da Ordem dela',
+      /name="profissao" checked="" value="fisioterapia"/.test(daFisioterapia) && daFisioterapia.includes('Sessões por semana') && daFisioterapia.includes('a quota da Ordem (144 € por ano)'),
+    );
+    verificar('na terapia da fala, sem quota de Ordem', (await texto('/quanto-cobrar?profissao=terapia-da-fala')).includes('Não há quota de Ordem.'));
   } finally {
     await app.parar();
   }

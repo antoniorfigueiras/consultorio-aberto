@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { convitePiloto, convitePilotoDoInscrito, criarConvitePiloto, inscritoPorId, marcarEmailDoPiloto, obterCliente } from '../base/bd';
+import { convitePiloto, convitePilotoDoInscrito, convitesPiloto, criarConvitePiloto, inscritoPorId, marcarEmailDoPiloto, obterCliente } from '../base/bd';
 import { urlPublico } from '../base/caminhos';
 import { enviarEmail } from '../base/email';
 import { emailComMarca } from '../base/emailHtml';
@@ -31,7 +31,12 @@ export function conviteDePilotoLivre(codigo) {
 }
 
 // Cria um convite. nota: para quem é (o nome ou o email), só para o painel. Devolve { convite } ou { erro }.
+// Os fundadores são só os do piloto, e o piloto tem 5 (decidido a 10/11/2026, para a exceção não virar o preço habitual):
+// com 5 convites feitos, não há mais
+export const MAXIMO_DE_FUNDADORES = 5;
+
 export function novoConviteDePiloto(nota, inscritoId = null) {
+  if (convitesPiloto().length >= MAXIMO_DE_FUNDADORES) return { erro: `Já há ${MAXIMO_DE_FUNDADORES} convites do piloto: os fundadores são só ${MAXIMO_DE_FUNDADORES}.` };
   const limpa = String(nota ?? '').replace(/\s+/g, ' ').trim();
   if (!limpa) return { erro: 'Escreve para quem é o convite: o nome ou o email.' };
   if (limpa.length > MAXIMO_NOTA_PILOTO) return { erro: `Escreve até ${MAXIMO_NOTA_PILOTO} caracteres.` };
@@ -89,6 +94,10 @@ export const emailDoConvite = (ligacao) =>
 const saudacao = (cliente) => (cliente.dados.tipo === 'clinica' ? 'Olá!' : `Olá, ${String(cliente.dados.nome ?? '').trim().split(/\s+/)[0]}!`);
 const RODAPE_CLIENTE = 'Recebes este email porque o teu site faz parte do piloto do Consultório Aberto.';
 
+// A anuidade que a pergunta 4 experimenta, a quem trabalha sozinho: se o preço normal (119 €) pode subir daqui a um ano
+// (decidido a 10/11/2026)
+const ANUIDADE_A_EXPERIMENTAR = 149;
+
 // Depois de o site estar publicado: as seis perguntas do piloto (marketing/plano.md, "O piloto"). A 4 é sobre o preço
 // normal (o de uma clínica, numa clínica), porque o do piloto é o de fundador; a 6, sobre o plano mensal (pesquisa/17)
 export function emailDaOpiniao(cliente, origem = '') {
@@ -105,7 +114,7 @@ export function emailDaOpiniao(cliente, origem = '') {
         '1. O que foi mais difícil ou confuso quando pediste o site?',
         '2. O site parece teu? O que mudavas?',
         '3. Mostravas este site a um paciente? Porquê?',
-        `4. Pagavas o preço normal, ${normal.entrada} € e ${normal.anuidade} € por ano? O que faltava para dizeres que sim?`,
+        `4. Pagavas o preço normal, ${normal.entrada} € e ${normal.anuidade} € por ano?${cliente.dados.tipo === 'clinica' ? '' : ` E se fossem ${ANUIDADE_A_EXPERIMENTAR} € por ano?`} O que faltava para dizeres que sim?`,
         '5. Na app, o que usaste e o que ficou por perceber?',
         '6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?',
       ].join('\n'),
@@ -125,7 +134,8 @@ export async function enviarConviteDePiloto(inscritoId, origem = '') {
   if (!inscrito?.confirmadoEm || !inscrito.pilotoEm) return { erro: 'Esta pessoa não pediu para entrar no piloto.', estado: 404 };
   if (!preLancamento()) return { erro: 'Já abrimos: os convites do piloto deixaram de funcionar.', estado: 409 };
   if (convitePilotoDoInscrito(inscrito.id)) return { erro: 'Esta pessoa já tem um convite.', estado: 409 };
-  const { convite } = novoConviteDePiloto(inscrito.email, inscrito.id);
+  const { convite, erro } = novoConviteDePiloto(inscrito.email, inscrito.id);
+  if (erro) return { erro, estado: 409 };
   const mensagem = emailDoConvite(ligacaoDoPiloto(convite.codigo, origem));
   if (!(await enviarEmail({ para: inscrito.email, ...mensagem }))) {
     return { erro: 'O convite ficou criado, mas o email não saiu. Copia a mensagem e envia-a à mão.', estado: 502 };

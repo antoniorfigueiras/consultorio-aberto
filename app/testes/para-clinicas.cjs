@@ -11,13 +11,27 @@ executar(async () => {
     // ---------- Antes de abrir ----------
     let html = await texto('/clinicas?de=instagram-stories');
     verificar(
-      'a página das clínicas: o título, a clínica de exemplo, o preço da clínica e as perguntas',
-      html.includes('Um site para a clínica') && html.includes('href="/exemplos/nutricao"') && html.includes('499&nbsp;€') && html.includes('Temos profissionais de várias profissões'),
+      'a página das clínicas antes de abrir, só de psicologia: o título, a clínica de exemplo de psicologia, o preço da clínica e as perguntas',
+      html.includes('Um site para a clínica') &&
+        html.includes('href="/exemplos/clinica-psicologia"') &&
+        html.includes('499&nbsp;€') &&
+        html.includes('Somos vários psicólogos') &&
+        html.includes('/partilha-clinicas-psicologia.png') &&
+        !/nutri[cç]|fisioterap|terapia da fala/i.test(html),
     );
-    verificar('as secções entram no menu do cabeçalho', ['O que muda numa clínica', 'Como funciona', 'Preço', 'Perguntas'].every((seccao) => html.includes(`data-seccao="${seccao}"`)));
     verificar(
-      'antes de abrir, os botões levam à lista, com "É para uma clínica" já marcado',
-      html.includes('href="#lista"') && html.includes('A profissão principal da clínica') && /name="clinica" value="sim" checked/.test(html) && !html.includes('href="/comecar?para=clinica">Pedir'),
+      'com a lista no primeiro ecrã, como a página principal, e o cabeçalho escuro',
+      html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && html.includes('<header class="topo topo--escuro">'),
+    );
+    verificar('as secções entram no menu do cabeçalho', ['A lista', 'O que muda numa clínica', 'Preço', 'Perguntas'].every((seccao) => html.includes(`data-seccao="${seccao}"`)));
+    verificar(
+      'antes de abrir, os botões levam à lista, com "É para uma clínica" já marcado e a psicologia escondida',
+      html.includes('href="#lista"') &&
+        html.includes('O email da clínica') &&
+        html.includes('<input type="hidden" name="profissao" value="psicologia">') &&
+        !html.includes('A profissão principal da clínica') &&
+        /name="clinica" value="sim" checked/.test(html) &&
+        !html.includes('href="/comecar?para=clinica">Pedir'),
     );
     verificar('a visita conta como da página das clínicas, com a origem', html.includes('"pagina":"clinicas"') && html.includes('instagram-stories'));
     const principal = await texto('/');
@@ -45,6 +59,10 @@ executar(async () => {
     app = await arrancarApp({ env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao' } });
     html = await texto('/clinicas');
     verificar('depois de abrir, os botões levam ao pedido da clínica, sem a lista', html.includes('href="/comecar?para=clinica"') && html.includes('Pedir o site da clínica') && !html.includes('name="clinica"'));
+    verificar(
+      'e volta a página das quatro profissões, com a clínica de nutrição e o cabeçalho claro',
+      html.includes('href="/exemplos/nutricao"') && html.includes('Temos profissionais de várias profissões') && html.includes('<header class="topo">'),
+    );
     verificar('e "clinicas" não pode ser o endereço de um cliente', (await obter('/clinicas')).headers.get('content-type').includes('text/html'));
   } finally {
     base?.fechar();

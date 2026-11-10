@@ -221,7 +221,7 @@ function pilotoHtml(inscrito) {
   const config = configPrincipal();
   return `<section class="pergunta" id="piloto" aria-labelledby="t-piloto">
     <h2 id="t-piloto">Queres entrar no piloto?</h2>
-    <p>Antes de abrirmos, vamos fazer o site a 5 profissionais da lista, em troca da opinião sincera deles. É a preço de fundador, ${escapar(config.precoFundador)}&nbsp;€ de entrada e ${escapar(config.anuidadeFundador)}&nbsp;€ por ano, e só se paga depois de aprovar o site.</p>
+    <p>Antes de abrirmos, vamos fazer o site a 5 psicólogos da lista, em troca da opinião sincera deles. É a preço de fundador, ${escapar(config.precoFundador)}&nbsp;€ de entrada e ${escapar(config.anuidadeFundador)}&nbsp;€ por ano, e só se paga depois de aprovar o site.</p>
     <form method="post" action="/api/lancamento/piloto">
       <input type="hidden" name="t" value="${escapar(inscrito.token)}">
       <label class="pergunta__opcao"><input type="checkbox" name="piloto" value="sim" required> Quero ser convidado. Aceito receber um email com o convite, se for um dos escolhidos.</label>
@@ -232,7 +232,7 @@ function pilotoHtml(inscrito) {
 
 // O que segue com a ligação de convite, no WhatsApp, por email ou pela partilha do telemóvel
 const mensagemDoConvite = (ligacao) =>
-  `Conheces o Consultório Aberto? São sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
+  `Conheces o Consultório Aberto? São sites para psicólogos, prontos em até 3 dias úteis, e abre em breve. Se te inscreveres na lista por esta ligação, passo à frente na fila: ${ligacao}`;
 
 /**
  * A página de confirmação (o link do email), para quem está na lista: o lugar na fila e a ligação para convidar colegas,
@@ -301,7 +301,7 @@ function frasePrecoDeLancamento() {
   const config = configPrincipal();
   const fim = fimDoPrecoDeLancamento();
   const ate = fim ? `se pedires o site até ${diaEMes(fim)}` : `se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura`;
-  return `Por estares na lista, tens o preço de lançamento: ${config.precoLancamento} € de entrada, com o primeiro ano, e ${config.anuidadeLancamento} € por ano depois, ${ate}. Pede-o com o email com que te inscreveste.`;
+  return `Por estares na lista, tens o preço de lançamento: ${config.precoLancamento} € de entrada, com o primeiro ano, e ${config.anuidadeLancamento} € por ano nas duas primeiras renovações, ${ate}. Pede-o com o email com que te inscreveste.`;
 }
 
 // A mensagem do lançamento que o painel sugere. A ligação leva ?de=lista, para o painel contar quem chega por ela.
@@ -348,7 +348,7 @@ export function lembreteSugerido(etapa, origem = '') {
     texto: [
       'Olá!',
       `O preço de lançamento acaba ${fim ? `a ${diaEMes(fim)}` : 'daqui a uns dias'}. Depois, o site passa a custar ${config.preco} € de entrada e ${config.anuidade} € por ano.`,
-      `Para ficares com os ${config.precoLancamento} € e os ${config.anuidadeLancamento} € por ano, pede o site com o email com que te inscreveste: ${comecar}`,
+      `Para ficares com os ${config.precoLancamento} € e os ${config.anuidadeLancamento} € por ano nas duas primeiras renovações, pede o site com o email com que te inscreveste: ${comecar}`,
       ...fecho,
     ].join('\n\n'),
   };
@@ -416,15 +416,15 @@ export async function enviarLote(origem = '') {
 const porMes = (anuidade) => new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(anuidade) / 12);
 
 // O cartão do preço e a linha "Quanto custa" da comparação. Antes de abrir, mostram o preço de lançamento, que é de
-// quem está na lista e pede o site nos dias a seguir à abertura (fimDoPrecoDeLancamento), e fica enquanto renovar
-// (lib/pagamentos/fundadores.js); depois, o preço normal.
+// quem está na lista e pede o site nos dias a seguir à abertura (fimDoPrecoDeLancamento), e vale nas duas primeiras
+// renovações (lib/pagamentos/fundadores.js); depois, o preço normal.
 function precosDaPaginaPrincipal(antesDeAbrir) {
   const config = configPrincipal();
   if (antesDeAbrir) {
     return {
       precoEtiqueta: 'Preço de lançamento, para quem está na lista',
       precoValor: config.precoLancamento,
-      precoAnualTexto: `E depois ${config.anuidadeLancamento}\u00a0€ por ano, enquanto renovares, se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. Depois, o preço normal é ${config.preco}\u00a0€ e ${config.anuidade}\u00a0€ por ano.`,
+      precoAnualTexto: `E depois ${config.anuidadeLancamento}\u00a0€ por ano nas duas primeiras renovações, se pedires o site nos ${config.diasPrecoLancamento} dias a seguir à abertura. Depois, o preço normal é ${config.preco}\u00a0€ e ${config.anuidade}\u00a0€ por ano.`,
       precoComparar: `${config.precoLancamento}\u00a0€, com o primeiro ano (preço de lançamento)`,
       clinicaLigacao: '#lista',
       clinicaBotao: 'Avisa-me no lançamento',

@@ -1,9 +1,9 @@
-import { escapar, ler } from '../sites/modelo';
+import { escapar, ler, preLancamento } from '../sites/modelo';
 import { APRESENTACAO, propostasPara } from '../sites/identidade/propostas.js';
 import { desenhoDasPecas } from '../sites/pecas.js';
 
 // A secção "Experimenta" da página principal (modelos/principal/index.html): quem visita escreve o nome e vê-o virar
-// monograma em três propostas feitas para si, como as do /comecar (identidade/propostas.js): cada uma noutra família,
+// site em três propostas feitas para si, como as do /comecar (identidade/propostas.js): cada uma noutra família,
 // com a miniatura do site nessa família (e, enquanto chega, o monograma das iniciais no estilo e nas cores dela).
 // Escolhe uma e vê o site a sério a mudar num telemóvel
 // (modelos/principal/experimenta.js); "Outras três" passa à ronda seguinte. O mesmo nome dá sempre as mesmas propostas.
@@ -35,8 +35,9 @@ const sementeDo = (nome) =>
 export function propostasDaExperiencia(nomeEscrito = '', ronda = 0, escolhida = 0) {
   const nome = String(nomeEscrito).replace(/\s+/g, ' ').trim().slice(0, 80) || NOME_DO_EXEMPLO;
   const volta = Math.min(MAXIMO_DE_RONDAS, Math.max(0, Math.floor(Number(ronda) || 0)));
-  // Com as fotografias do consultório do site de exemplo, a abertura é a sala (como a pré-visualização da secção)
-  const propostas = propostasPara({ semente: sementeDo(nome), gosto: {}, inicio: 'sala', ronda: volta });
+  // Com as fotografias do consultório do site de exemplo, a abertura é a sala (como a pré-visualização da secção).
+  // Antes de abrir, só para psicólogos (pesquisa/17): a Sala, a família da psicologia, vem primeiro, como no /comecar
+  const propostas = propostasPara({ semente: sementeDo(nome), gosto: {}, inicio: 'sala', ronda: volta, profissoes: preLancamento() ? ['psicologia'] : [] });
   return propostas
     .map((identidade, i) => {
       const { cores, monogramaGrande } = desenhoDasPecas({ dados: { nome, tipo: 'individual', identidade } });

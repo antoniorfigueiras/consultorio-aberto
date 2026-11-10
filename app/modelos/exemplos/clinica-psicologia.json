@@ -1,0 +1,134 @@
+{
+  "imagens": "exemplo-clinica-psicologia",
+  "dados": {
+    "profissao": "psicologia",
+    "tipo": "clinica",
+    "nome": "Clínica de Psicologia Exemplo",
+    "titulo": "Clínica de psicologia",
+    "entidade": "Psicologia Exemplo, Lda.",
+    "cedula": "",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "sala",
+      "semente": "clinica-psicologia-exemplo",
+      "matiz": 165,
+      "croma": 0.07,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": { "inicio": "retrato" }
+    },
+    "galeria": ["clinica-psicologia-exemplo-1.jpg", "clinica-psicologia-exemplo-2.jpg"],
+    "frase": "Psicologia clínica para jovens e adultos, em Lisboa e online.",
+    "apresentacao": "Uma equipa de três psicólogos para adolescentes, adultos e casais. Consultas na clínica, nas Avenidas Novas, e online por videochamada.",
+    "consultasOnde": "Na clínica, em Lisboa (Avenidas Novas), e online por videochamada.",
+    "online": "sim",
+    "linguas": ["Português", "Inglês", "Francês"],
+    "cidade": "Lisboa",
+    "vagas": "sim",
+    "horario": ["Segunda a sexta, das 9h às 21h", "Sábado de manhã, só online"],
+    "duracao": "50 minutos",
+    "preco": "55 €",
+    "servicos": [
+      { "nome": "Consulta de psicologia", "duracao": "50 minutos", "preco": "55 €", "modo": "Na clínica e online" },
+      { "nome": "Primeira consulta", "duracao": "60 minutos", "preco": "60 €", "nota": "Para conhecer o pedido e combinarmos os próximos passos" },
+      { "nome": "Consulta de casal", "duracao": "60 minutos", "preco": "70 €", "nota": "Com o Miguel Exemplo, na clínica" }
+    ],
+    "equipa": [
+      {
+        "id": "mhelena",
+        "nome": "Helena Exemplo",
+        "profissao": "psicologia",
+        "titulo": "Psicóloga clínica",
+        "cedula": "00000",
+        "areas": ["Depressão", "Luto", "Trauma"],
+        "sobre": "Acompanha adultos na depressão, no luto e depois de experiências difíceis, com terapia cognitivo-comportamental e muito tempo para ouvir.",
+        "fotografia": "clinica-psicologia-equipa-helena.jpg"
+      },
+      {
+        "id": "mmiguel",
+        "nome": "Miguel Exemplo",
+        "profissao": "psicologia",
+        "titulo": "Psicólogo clínico",
+        "cedula": "00001",
+        "areas": ["Relações", "Ansiedade", "Stress e burnout"],
+        "sobre": "Trabalha com adultos em fases de ansiedade e desgaste, e com casais que querem perceber o que se repete nas discussões.",
+        "fotografia": "clinica-psicologia-equipa-miguel.jpg"
+      },
+      {
+        "id": "mbeatriz",
+        "nome": "Beatriz Exemplo",
+        "profissao": "psicologia",
+        "titulo": "Psicóloga clínica",
+        "cedula": "00002",
+        "areas": ["Ansiedade", "Autoestima", "Orientação vocacional"],
+        "sobre": "Acompanha adolescentes a partir dos 14 anos e estudantes do ensino superior, na ansiedade, na autoestima e nas escolhas do curso e da carreira.",
+        "fotografia": "clinica-psicologia-equipa-beatriz.jpg"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica (toda a equipa)",
+      "Formação em terapia cognitivo-comportamental (Helena Exemplo e Beatriz Exemplo)",
+      "Formação em intervenção com casais e famílias (Miguel Exemplo)",
+      "Membros efetivos da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": ["Adolescentes a partir dos 14 anos", "Adultos", "Casais", "Estudantes do ensino superior"],
+    "areas": ["Ansiedade", "Depressão", "Stress e burnout", "Luto", "Relações", "Trauma", "Autoestima", "Orientação vocacional"],
+    "tom": "sereno",
+    "textosDasAreas": {
+      "Ansiedade": "Compreender a ansiedade, reconhecer os pensamentos que a alimentam e aprender a responder-lhes de outra forma.",
+      "Depressão": "Um espaço para perceber o que mantém o desânimo e retomar, aos poucos, o que dá sentido aos dias.",
+      "Stress e burnout": "Identificar o que está a gerar desgaste, no trabalho ou fora dele, e encontrar formas de recuperar o equilíbrio.",
+      "Luto": "Acompanhar o luto ao ritmo de cada pessoa, sem pressa para seguir em frente.",
+      "Relações": "Para casais e para quem sente que os mesmos conflitos se repetem com o par, a família ou os amigos.",
+      "Trauma": "Trabalhar as experiências traumáticas em segurança, ao ritmo de cada pessoa.",
+      "Autoestima": "Para adolescentes e adultos a quem custa reconhecer o próprio valor e que querem uma relação mais justa consigo.",
+      "Orientação vocacional": "Para quem está a escolher um curso ou a pensar mudar de caminho, e quer decidir com mais clareza."
+    },
+    "comoTrabalho": [
+      "Cada psicólogo da equipa tem as suas áreas, mas a forma de trabalhar é comum: ouvir sem julgar, explicar o que fazemos e porquê, e definir os objetivos em conjunto.",
+      "Quando faz sentido, e com o seu acordo, falamos com o médico de família ou com o psiquiatra que o acompanha."
+    ],
+    "comoChegar": [
+      "A estação de metro do Saldanha fica a três minutos a pé, e há várias paragens de autocarro na avenida. Na rua, o estacionamento é pago.",
+      "A clínica fica no 3.º andar, com elevador. Toque na campainha e aguarde na sala de espera: vamos buscá-lo à hora marcada."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Pode alternar entre a clínica e o online, conforme lhe der mais jeito. Escolha um sítio onde possa falar à vontade, sem ser interrompido."
+    ],
+    "naoAcompanho": [
+      "Crianças até aos 13 anos: indicamos colegas que trabalham com estas idades",
+      "Avaliações psicológicas para tribunal ou para a carta de condução",
+      "Quando é preciso um acompanhamento psiquiátrico mais próximo, ajudamos a encontrar quem o faça"
+    ],
+    "perguntas": [
+      { "pergunta": "Posso escolher o psicólogo?", "resposta": "Sim. Ao marcar, diga com quem prefere ter consulta. Se não tiver preferência, conte-nos em poucas palavras o que o traz cá, e sugerimos quem trabalha mais com esse tema." },
+      { "pergunta": "Como são as consultas de casal?", "resposta": "São com o Miguel Exemplo, na clínica. A primeira é com os dois, para conhecer o pedido de cada um e combinar como vamos trabalhar. Pode haver também uma consulta com cada um, em separado." },
+      { "pergunta": "Os pais vêm às consultas dos adolescentes?", "resposta": "Na primeira consulta, sim: uma parte é com os pais e outra só com o jovem. Depois, as consultas são com o adolescente, e combinamos em conjunto quando faz sentido voltar a falar com os pais." },
+      { "pergunta": "E se não me sentir à vontade?", "resposta": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-nos: falar sobre isso também faz parte. E se sentir que outro psicólogo, da equipa ou de fora dela, se ajusta mais ao que procura, ajudamos a fazer a mudança." }
+    ],
+    "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos os próximos passos e com quem da equipa vai continuar.",
+    "sobre": [
+      "Somos uma clínica de psicologia em Lisboa, com três psicólogos, cada um com as suas áreas.",
+      "As consultas são um espaço seguro e sem julgamentos. Quando um pedido cabe mais nas áreas de outro colega, dizemos-lhe e fazemos a passagem com cuidado."
+    ],
+    "notaContacto": "Respondemos às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 40, 1000-000 Lisboa",
+    "mapa": "",
+    "telefone": "+351 900 000 005",
+    "whatsapp": "+351 900 000 005",
+    "email": "psicologia@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "como-escolher-um-psicologo",
+        "titulo": "Como escolher um psicólogo: quatro perguntas antes de marcar",
+        "corpo": "Escolher um psicólogo pode parecer difícil, sobretudo quando é a primeira vez. Não há uma resposta igual para todos, mas há algumas perguntas que ajudam a decidir.\n\n## Antes de marcar\n\n- Tem cédula profissional da Ordem dos Psicólogos Portugueses? O número deve estar no site, ou ser-lhe dado quando pergunta.\n- Trabalha com o tema que o preocupa e com pessoas da sua idade?\n- Quanto tempo dura cada consulta, quanto custa e com que frequência costuma ser?\n- As consultas são presenciais, online ou as duas?\n\n## Na primeira consulta\n\nRepare se se sente ouvido e se as explicações fazem sentido para si. A relação com o psicólogo conta muito, e é normal precisar de uma ou duas consultas para perceber se está no sítio certo.\n\nSe sentir que não está, diga-o. O psicólogo pode ajudá-lo a encontrar um colega que trabalhe mais com o que procura.",
+        "criadoEm": "2026-10-27T10:00:00.000Z"
+      }
+    ]
+  }
+}

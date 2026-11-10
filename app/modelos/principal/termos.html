@@ -15,10 +15,15 @@
 <body>
 {{{cabecalhoHtml}}}
 
-<main class="seccao">
-  <div class="contentor estreito legal">
-    <h1>Termos do serviço</h1>
-    <p class="legal__data">Última atualização: {{atualizado}}</p>
+<main>
+  <section class="abertura-pinho">
+    <div class="contentor estreito legal">
+      <h1>Termos do serviço</h1>
+      <p class="legal__data">Última atualização: {{atualizado}}</p>
+    </div>
+  </section>
+  <div class="seccao">
+    <div class="contentor estreito legal">
     {{{avisoRascunho}}}
 
     <h2>Quem somos</h2>
@@ -48,11 +53,11 @@
     <h2>Preço e pagamento</h2>
     <p>A entrada custa {{preco}}&nbsp;€ e inclui o primeiro ano. Depois, o site custa {{anuidade}}&nbsp;€ por ano.</p>
     <p>O site de uma clínica custa {{precoClinica}}&nbsp;€ de entrada, com o primeiro ano, e {{anuidadeClinica}}&nbsp;€ por ano, com até {{profissionaisIncluidos}} profissionais na equipa. Cada profissional a mais soma {{anuidadeProfissionalExtra}}&nbsp;€ à anuidade, contados no dia da renovação.</p>
-    <p>Quem confirmou a inscrição na lista de lançamento e pede o site com o mesmo email, nos {{diasPrecoLancamento}} dias a seguir à abertura, paga o preço de lançamento: {{precoLancamento}}&nbsp;€ de entrada e {{anuidadeLancamento}}&nbsp;€ por ano, enquanto renovar sem interrupção.</p>
-    <p>Os preços são finais. Enquanto estivermos isentos de IVA (artigo 53.º do Código do IVA), as faturas não têm IVA. Se deixarmos de estar, o IVA fica incluído nestes preços.</p>
+    <p>Quem confirmou a inscrição na lista de lançamento e pede o site com o mesmo email, nos {{diasPrecoLancamento}} dias a seguir à abertura, paga o preço de lançamento: {{precoLancamento}}&nbsp;€ de entrada, com o primeiro ano, e {{anuidadeLancamento}}&nbsp;€ por ano nas duas primeiras renovações, se renovar sem interrupção. A partir da terceira renovação, paga a anuidade normal.</p>
+    <p>Os preços são finais enquanto estivermos isentos de IVA (artigo 53.º do Código do IVA): as faturas não têm IVA. Se deixarmos de estar, o IVA acresce a estes preços, à taxa legal, a partir da renovação seguinte, e avisamos-te por email com pelo menos 30 dias de antecedência.</p>
     <p>Só pagas a entrada depois de veres e aprovares o teu site. Passamos fatura-recibo de cada pagamento.</p>
-    <p>Se combinarmos contigo um preço diferente, por exemplo como fundador, as condições ficam por escrito (uma mensagem ou um email chegam). Esse preço mantém-se enquanto renovares sem interrupção, a não ser que tenhamos combinado outra coisa.</p>
-    <p>Antes de abrirmos, convidamos alguns profissionais da lista para um piloto. Quem faz o site por um desses convites é fundador e paga o preço de fundador: {{precoFundador}}&nbsp;€ de entrada, com o primeiro ano, e {{anuidadeFundador}}&nbsp;€ por ano, enquanto renovar sem interrupção. Como nos outros sites, a entrada paga-se depois de ver e aprovar o site. Se não o aprovar, não paga e não fica com o site: fazemos como num cancelamento, enviamos-lhe os textos, as fotografias e os dados e apagamos o resto.</p>
+    <p>Se combinarmos contigo um preço diferente, as condições ficam por escrito (uma mensagem ou um email chegam). Esse preço mantém-se enquanto renovares sem interrupção, a não ser que tenhamos combinado outra coisa.</p>
+    <p>Antes de abrirmos, convidamos até 5 psicólogos da lista para um piloto. Os fundadores são só eles: quem faz o site por um desses convites é fundador e paga o preço de fundador: {{precoFundador}}&nbsp;€ de entrada, com o primeiro ano, e {{anuidadeFundador}}&nbsp;€ por ano, enquanto renovar sem interrupção. Como nos outros sites, a entrada paga-se depois de ver e aprovar o site. Se não o aprovar, não paga e não fica com o site: fazemos como num cancelamento, enviamos-lhe os textos, as fotografias e os dados e apagamos o resto.</p>
 
     <h2>Convites</h2>
     <p>Na app, tens um link para convidar colegas. Por cada colega que faça o site por esse link e pague a entrada, tens {{descontoConvite}}&nbsp;€ de desconto na anuidade seguinte, e o teu colega tem o mesmo desconto na primeira anuidade dele. O desconto não passa do valor da anuidade e não se troca por dinheiro.</p>
@@ -102,6 +107,7 @@
 
     <h2>Lei aplicável</h2>
     <p>Aplica-se a lei portuguesa. Os litígios são resolvidos pelos tribunais portugueses competentes, nos termos gerais da lei.</p>
+    </div>
   </div>
 </main>
 

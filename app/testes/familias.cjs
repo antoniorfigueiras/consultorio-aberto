@@ -169,7 +169,7 @@ executar(async () => {
     verificar(
       'teresa: o cartão de perfil, com a fotografia do espaço na capa e o retrato por cima da beira dela, a cédula da ACSS na lista com vistos, as línguas e as próximas horas',
       html.includes('<div class="perfil__cartao perfil__cartao--com-capa">') &&
-        /<figure class="perfil__capa"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-1\.jpg" alt=""/.test(html) &&
+        /<figure class="perfil__capa"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-1\.jpg" alt="O consultório de Teresa Exemplo[^"]*"/.test(html) &&
         /<figure class="perfil__foto"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-retrato\.jpg" alt="Fotografia de Teresa Exemplo"/.test(html) &&
         /class="perfil__lista"><li>.*?Cédula profissional <span class="junto">n\.º C-000000000<\/span><span class="perfil__pormenor">ACSS<\/span>/.test(html) &&
         html.includes('Sessões em português e francês') &&

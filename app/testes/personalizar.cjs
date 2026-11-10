@@ -205,6 +205,10 @@ executar(async () => {
     verificar('o site tem a equipa, cada um com a cédula e a ordem', html.includes('id="equipa"') && html.includes('Ana Primeira') && html.includes('Cédula profissional n.º 33333, Ordem dos Psicólogos Portugueses'));
     verificar('sem fotografia, cada um tem as iniciais (do primeiro e do último nome)', html.includes('<div class="membro__iniciais" aria-hidden="true">AP</div>') && html.includes('<div class="membro__iniciais" aria-hidden="true">BS</div>'));
     verificar('e fala no plural', html.includes('Como podemos ajudar') && html.includes('Sobre nós') && html.includes('Aceitamos novos pacientes'));
+    verificar(
+      'também nas perguntas da profissão: «E se não me sentir à vontade?» responde pela equipa (respostaClinica)',
+      html.includes('diga-nos: falar sobre isso também faz parte') && html.includes('pode continuar com outro da equipa') && !html.includes('não sou a pessoa certa para si'),
+    );
     verificar('a identificação no rodapé é a da empresa', html.includes('Mente Serena, Lda. (Clínica Mente Serena)') && html.includes('Na equipa, os psicólogos são membros da Ordem dos Psicólogos Portugueses (Portugal). A cédula de cada um está em «A equipa».') && html.includes('<dt>NIF</dt><dd>123456789</dd>'));
     verificar('sem a cédula de uma pessoa nos selos', html.includes('Equipa de 2 psicólogos') && !html.includes('Cédula profissional n.º </li>'));
     verificar('numa clínica, o pedido de marcação pergunta com quem, e fala no plural', html.includes('data-frase="com Ana Primeira"') && html.includes('já tive consultas convosco'));

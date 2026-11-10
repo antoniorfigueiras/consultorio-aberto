@@ -53,6 +53,9 @@ export const linkDeMensagem = (config, mensagem) =>
 export const profissoes = () => JSON.parse(ler('site/profissoes.json'));
 // As que se podem escolher: uma com "oculta": true fica escondida (desde 3 de novembro de 2026, as quatro estão abertas)
 export const profissoesVisiveis = () => Object.fromEntries(Object.entries(profissoes()).filter(([, profissao]) => !profissao.oculta));
+// As que se podem escolher agora nas páginas abertas (o /comecar, a calculadora, o consentimento grátis, a lista): antes
+// de abrir, só a psicologia (pesquisa/17: até ao lançamento, tudo só para psicólogos); depois, as visíveis
+export const profissoesAbertas = () => Object.fromEntries(Object.entries(profissoesVisiveis()).filter(([valor]) => !preLancamento() || valor === 'psicologia'));
 
 // ---------- As profissões de um site, para os dois desenhos (este e o de lib/sites) ----------
 
@@ -260,13 +263,17 @@ export function preLancamento() {
 
 // As páginas dos modelos e o que mostram no cabeçalho (lib/publico/cabecalho.js): a página principal tem as suas ligações, e os
 // guias ficam marcados no menu
-const CABECALHOS = { index: 'inicio', 'pre-lancamento': 'pre', guias: 'guias', guia: 'guias' };
+const CABECALHOS = { index: 'inicio', 'pre-lancamento': 'pre', guias: 'guias', guia: 'guias', clinicas: 'clinicas' };
 
 // extra: valores que só uma página usa (por exemplo, os fundadores na página inicial)
 export function paginaPrincipal(pagina, extra = {}) {
   const config = configPrincipal();
   const valores = {
     ...config,
+    // Antes de abrir, só para psicólogos (pesquisa/17): para quem são os guias e a imagem de quando se partilha o link
+    paraQuem: preLancamento() ? 'psicólogos' : 'profissionais de saúde',
+    partilhaImagem: preLancamento() ? 'partilha-psicologos.png' : 'partilha.png',
+    partilhaAlt: `Consultório Aberto: sites para ${preLancamento() ? 'psicólogos' : 'profissionais de saúde'}, prontos em 3 dias úteis`,
     ...extra,
     // O cabeçalho comum: na página principal, os botões são os dela (a lista antes de abrir, o /comecar depois)
     cabecalhoHtml: cabecalhoDoSite({

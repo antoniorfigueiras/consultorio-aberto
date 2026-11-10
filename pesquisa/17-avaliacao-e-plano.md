@@ -163,3 +163,13 @@ A lista original do que mudava:
   - a meta da lista é de psicólogos.
 - **`07-crescimento-e-numeros.md`:** com a atividade aberta em janeiro, a faturação de 2027 conta desde janeiro para o limite dos 15.000 € da isenção de IVA, e a isenção da Segurança Social dos primeiros 12 meses começa em janeiro.
 - **O índice** (`LEIA-ME.md`) e as memórias do calendário e do piloto.
+
+## Os preços: o que mudou a 10/11/2026
+
+Uma segunda avaliação, só dos preços, levou a cinco mudanças (todas feitas no código, nos termos, nas páginas e nos emails):
+
+- **O preço de lançamento já não é para sempre:** 149 € de entrada, com o 1.º ano, e 99 € por ano nas duas primeiras renovações; a partir da terceira, a anuidade normal (119 €). Os primeiros clientes vão ser a maioria durante muito tempo: a 99 € para sempre, a meta de uns 73 clientes deixava cerca de 1.460 € por ano na mesa. No código, `RENOVACOES_A_PRECO_DE_LANCAMENTO` em `app/src/lib/pagamentos/fundadores.js` (conta as anuidades já pagas).
+- **O de fundador fica enquanto renovar, mas são só 5:** os do piloto. Custa uns 200 € por ano e é o agradecimento a quem arrisca primeiro. Os termos dizem «até 5 psicólogos», e o painel não deixa fazer um 6.º convite (`MAXIMO_DE_FUNDADORES` em `app/src/lib/publico/piloto.js`).
+- **Em público, só o normal riscado e o de lançamento:** a caixa do piloto na página do pré-lançamento já não mostra os 99 € e os 79 € (o `marketing/plano.md` já o dizia). Os números ficam nos termos, na confirmação da lista (só para quem se inscreveu) e no convite.
+- **Os 119 € por ano são para testar:** a pergunta 4 do piloto pergunta também «E se fossem 149 € por ano?» (a quem trabalha sozinho). Com 5 pessoas é um sinal, não uma prova: o teste a sério é quantos pedem o site no lançamento.
+- **O IVA:** os preços são finais enquanto estivermos isentos (artigo 53.º). Se deixarmos de estar, o IVA acresce, a partir da renovação seguinte, com 30 dias de aviso (antes, os termos diziam que ficava incluído: com os preços garantidos, perdíamos 18,7% de cada um, 23/123). **Rever os preços quando a faturação do ano passar os 12.000 €**, e confirmar com o contabilista a regra exata de quando se perde a isenção (desde 2025, passar os 15.000 € em mais de 25% acaba com ela logo, tanto quanto sabemos).

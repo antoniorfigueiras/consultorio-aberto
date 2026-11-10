@@ -35,8 +35,8 @@ const SETA_PARA_TRAS = seta('M16 10H5M9 5l-5 5 5 5');
 
 /**
  * O HTML do cabeçalho.
- * pagina: inicio (a página principal), pre (a página principal antes de abrir), calculadora, consentimento, guias (a lista e cada guia) ou texto (os textos
- * legais e as mensagens da lista). antesDeAbrir: no pré-lançamento, os botões levam à lista em vez do /comecar.
+ * pagina: inicio (a página principal), pre (a página principal antes de abrir), calculadora, consentimento, guias (a lista e cada guia), clinicas
+ * (a página das clínicas depois de abrir) ou texto (os textos legais, as mensagens da lista e as clínicas antes de abrir). antesDeAbrir: no pré-lançamento, os botões levam à lista em vez do /comecar.
  * topo: { ligacao, texto } do botão do cabeçalho no computador; chamada: { ligacao, texto } do botão do menu.
  */
 export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
@@ -56,8 +56,9 @@ export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
   }).join('');
   const voltar = inicio ? '' : `\n              <a class="topo__menu-acao" href="/">${SETA_PARA_TRAS}Voltar ao início</a>`;
 
-  // Na página do pré-lançamento, o cabeçalho é escuro, como a abertura (modelos/principal/pre-lancamento.css)
-  const escuro = pagina === 'pre';
+  // O cabeçalho é escuro, como a abertura de cada página (a do pré-lançamento, ou a .abertura-pinho das outras: em
+  // modelos/partilhado/cabecalho.css), menos nas páginas completas do início e das clínicas, que têm a abertura clara
+  const escuro = pagina !== 'inicio' && pagina !== 'clinicas';
   return `<header class="topo${inicio ? ' topo--inicio' : ''}${escuro ? ' topo--escuro' : ''}">
   <div class="topo__linha">
     <a class="topo__logo" href="${pagina === 'pre' ? '#lista' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}

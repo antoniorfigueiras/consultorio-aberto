@@ -66,12 +66,16 @@ export const chaveDaPergunta = (texto) =>
 
 export const PERGUNTA_DE_DESMARCAR = 'E se precisar de desmarcar?';
 
-/** As da profissão (profissoes.json) e a de desmarcar, com a regra do site (sem regra, não vai), cada uma com a chave */
-export const perguntasDaProfissao = (daProfissao = [], desmarcacao = '') =>
-  [...daProfissao, ...(desmarcacao ? [{ pergunta: PERGUNTA_DE_DESMARCAR, resposta: desmarcacao }] : [])].map(({ pergunta, resposta }) => ({
+/**
+ * As da profissão (profissoes.json) e a de desmarcar, com a regra do site (sem regra, não vai), cada uma com a chave.
+ * clinica: numa clínica, a respostaClinica, se a pergunta a tiver (no plural: «diga-nos», «outro da equipa»), em vez da
+ * resposta na primeira pessoa. A chave é a da pergunta, que é a mesma nos dois casos.
+ */
+export const perguntasDaProfissao = (daProfissao = [], desmarcacao = '', { clinica = false } = {}) =>
+  [...daProfissao, ...(desmarcacao ? [{ pergunta: PERGUNTA_DE_DESMARCAR, resposta: desmarcacao }] : [])].map(({ pergunta, resposta, respostaClinica }) => ({
     chave: `profissao:${chaveDaPergunta(pergunta)}`,
     pergunta,
-    resposta,
+    resposta: clinica && respostaClinica ? respostaClinica : resposta,
     daProfissao: true,
   }));
 
@@ -86,7 +90,7 @@ export function perguntasDoSite(dados = {}, daProfissao = [], desmarcacao = '') 
     .map((item, i) => ({ chave: item.id ?? `p${i}`, pergunta: item.pergunta, resposta: item.resposta }));
   const escritas = new Set(proprias.map((item) => chaveDaPergunta(item.pergunta)));
   const ocultas = new Set(Array.isArray(dados.perguntasOcultas) ? dados.perguntasOcultas : []);
-  const outras = perguntasDaProfissao(daProfissao, desmarcacao).filter((item) => !ocultas.has(item.chave) && !escritas.has(chaveDaPergunta(item.pergunta)));
+  const outras = perguntasDaProfissao(daProfissao, desmarcacao, { clinica: dados.tipo === 'clinica' }).filter((item) => !ocultas.has(item.chave) && !escritas.has(chaveDaPergunta(item.pergunta)));
   const ordem = Array.isArray(dados.ordemDasPerguntas) ? dados.ordemDasPerguntas : [];
   const posicao = (chave) => (ordem.includes(chave) ? ordem.indexOf(chave) : ordem.length);
   return [...proprias, ...outras]
