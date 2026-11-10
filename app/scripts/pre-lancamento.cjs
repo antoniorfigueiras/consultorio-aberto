@@ -85,6 +85,7 @@ const icone = (nome) =>
 const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
        com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura ========== -->
   <section class="pre" id="lista" data-seccao="A lista" aria-labelledby="t-inicio">
+    <div class="pre__fundo" aria-hidden="true"><svg class="pre__simbolo" viewBox="11 8.21 68.74 84.79"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M66.68 25.08L73.74 14.21" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></div>
     <div class="contentor pre__grelha">
       <div class="pre__texto">
         <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
@@ -126,7 +127,7 @@ const inclui = `  <!-- ========== O que tens no primeiro dia: quatro coisas só 
 `;
 
 const preco = `  <!-- ========== O preço: um cartão só, o de lançamento, e o piloto ========== -->
-  <section class="seccao pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
+  <section class="seccao seccao--linho pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
     <div class="contentor pre__preco">
       <div class="pre__preco-texto">
         <p class="sobretitulo">Preço</p>
@@ -138,8 +139,8 @@ const preco = `  <!-- ========== O preço: um cartão só, o de lançamento, e o
         <p class="pre__clinicas">Tens uma clínica? <a href="/clinicas">Vê o site para clínicas</a>.</p>
       </div>
       <div class="preco__cartao">
-        <p class="preco__etiqueta">Preço de lançamento, para quem está na lista</p>
-        <p class="preco__valor"><strong>{{precoLancamento}}&nbsp;€</strong><span>de entrada</span></p>
+        <p class="preco__etiqueta">Preço de lançamento</p>
+        <p class="preco__valor"><s class="preco__antes" aria-label="Em vez de {{preco}} euros">{{preco}}&nbsp;€</s><strong>{{precoLancamento}}&nbsp;€</strong><span>de entrada</span></p>
         <p class="preco__anual">E depois {{anuidadeLancamento}}&nbsp;€ por ano, enquanto renovares, se pedires o site nos {{diasPrecoLancamento}} dias a seguir à abertura. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
         <a class="botao botao--primario botao--largo" href="#lista">Entrar na lista${SETA}</a>
       </div>
@@ -149,7 +150,7 @@ const preco = `  <!-- ========== O preço: um cartão só, o de lançamento, e o
 
 const quem = `  <!-- ========== Quem está por trás: antes de abrir não há clientes nem testemunhos, e a confiança vem de uma pessoa.
        O nome é o dos termos (responsavel, em config.json) ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
+  <section class="seccao pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
     <div class="contentor pre__quem">
       <div>
         <p class="sobretitulo">Quem está por trás</p>
@@ -167,7 +168,7 @@ const quem = `  <!-- ========== Quem está por trás: antes de abrir não há cl
 `;
 
 const perguntas = `  <!-- ========== As perguntas de quem ainda está a decidir se entra na lista ========== -->
-  <section class="seccao pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
+  <section class="seccao seccao--linho pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
         <p class="sobretitulo">Perguntas</p>

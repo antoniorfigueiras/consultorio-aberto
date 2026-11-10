@@ -56,9 +56,11 @@ export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
   }).join('');
   const voltar = inicio ? '' : `\n              <a class="topo__menu-acao" href="/">${SETA_PARA_TRAS}Voltar ao início</a>`;
 
-  return `<header class="topo${inicio ? ' topo--inicio' : ''}">
+  // Na página do pré-lançamento, o cabeçalho é escuro, como a abertura (modelos/principal/pre-lancamento.css)
+  const escuro = pagina === 'pre';
+  return `<header class="topo${inicio ? ' topo--inicio' : ''}${escuro ? ' topo--escuro' : ''}">
   <div class="topo__linha">
-    <a class="topo__logo" href="${pagina === 'pre' ? '#lista' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
+    <a class="topo__logo" href="${pagina === 'pre' ? '#lista' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
     <a class="topo__botao" href="${escapar(botaoDoTopo.ligacao)}">${escapar(botaoDoTopo.texto)}</a>
     <details class="topo__menu">
       <summary class="topo__menu-botao"><span class="topo__menu-icone" aria-hidden="true"><i></i><i></i><b></b></span><span class="topo__menu-abrir">Menu</span><span class="topo__menu-fechar">Fechar</span></summary>

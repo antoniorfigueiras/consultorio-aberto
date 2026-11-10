@@ -22,7 +22,7 @@ executar(async () => {
     verificar('só para psicólogos: a profissão vai escondida, e a página não fala das outras', html.includes('<input type="hidden" name="profissao" value="psicologia">') && !html.includes('id="lista-profissao"') && !html.includes('Também para nutricionistas'));
     verificar(
       'antes de abrir, o preço é o de lançamento, com o normal ao lado',
-      html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149&nbsp;€</strong>') && html.includes('O preço normal é 199&nbsp;€ e 119&nbsp;€ por ano'),
+      html.includes('<p class="preco__etiqueta">Preço de lançamento</p>') && html.includes('<s class="preco__antes" aria-label="Em vez de 199 euros">199&nbsp;€</s>') && html.includes('<strong>149&nbsp;€</strong>') && html.includes('O preço normal é 199&nbsp;€ e 119&nbsp;€ por ano'),
     );
     // Antes de abrir, a página principal é a do pré-lançamento (para psicólogos): as clínicas têm a página delas, com a lista
     verificar('e as clínicas têm a página delas, com a lista', html.includes('<a href="/clinicas">Vê o site para clínicas</a>') && (await texto('/clinicas')).includes('action="/api/lancamento"'));
