@@ -1,6 +1,6 @@
 {
   "url": "https://consultorioaberto.pt",
-  "whatsapp": "910733587",
+  "whatsapp": "",
   "email": "ola@consultorioaberto.pt",
   "emailGoogle": "consultorioaberto.pt@gmail.com",
   "preco": "199",
@@ -27,6 +27,6 @@
   "fornecedorServidor": "OVH SAS (França)",
   "exemplo": "ines-exemplo",
   "atualizado": "10 de novembro de 2026",
-  "termosRevistos": false,
+  "termosRevistos": true,
   "preLancamento": true
 }

@@ -6,11 +6,11 @@ confirma o código da atividade, a Segurança Social e o IRS Jovem com um contab
 
 ## O que fazer, e quando
 
-**Antes de a página ir para o ar (até 26 de fevereiro de 2027):**
+**Antes de a página ir para o ar (até 13 de dezembro de 2026, `17-avaliacao-e-plano.md`):**
 
 - [ ] Um número de telemóvel só do projeto (ver 2). Instalar o WhatsApp Business com ele e trocar o `whatsapp` em `app/modelos/principal/config.json`, para o teu número pessoal nunca circular.
 
-**Antes do lançamento (até 20 de abril de 2027):**
+**Antes do piloto pago (até 8 de janeiro de 2027): o primeiro pedido pago é do piloto, no início de janeiro**
 
 - [ ] Confirmar que o contrato de trabalho não tem cláusula de exclusividade (ver 5).
 - [ ] Uma consulta a um contabilista: o código da atividade, a Segurança Social e o IRS Jovem.
@@ -65,7 +65,7 @@ Decidido a 6/11/2026: os clientes pagam por transferência, por MB Way ou por re
 - **Já está na app** (`app/src/lib/pagamentos/eupago.js` e `cobrancas.js`): depois de aprovar o site, a página de aprovação mostra "Referência Multibanco", "MB Way" e "Transferência". A referência é a mesma enquanto não for paga; o MB Way envia o pedido e a página espera que o cliente o aprove (5 minutos). O aviso de pagamento da Eupago (`/api/pagamentos/eupago`) só conta com a nossa chave, o nosso identificador e o valor certo, e uma vez só; o pagamento regista-se como no painel, e recebes uma notificação para publicar. Sem a chave, a página mostra só a transferência. Teste `cobrancas`, com uma Eupago a fingir.
 - **Para ligar:**
   1. Já: criar a conta de testes em sandbox.eupago.pt, copiar a chave do canal (Canais → Listagem de Canais) e pô-la no `.env.local` do teu computador: `EUPAGO_CHAVE=…` e `EUPAGO_URL=https://sandbox.eupago.pt`. Para o aviso de pagamento chegar ao teu computador, é preciso o túnel do README (o endereço público); sem ele, a referência e o pedido MB Way funcionam, mas o "pago" não aparece sozinho.
-  2. No lançamento, depois de abrir a atividade: a conta a sério em eupago.pt (com o NIF, a atividade e o IBAN da conta do projeto), a chave nova no `.env.local` do servidor, `EUPAGO_URL=https://clientes.eupago.pt`, e no canal "Receber notificação para um URL" com `https://consultorioaberto.pt/api/pagamentos/eupago`.
+  2. Antes do piloto pago, logo depois de abrir a atividade (início de janeiro): a conta a sério em eupago.pt (com o NIF, a atividade e o IBAN da conta do projeto), a chave nova no `.env.local` do servidor, `EUPAGO_URL=https://clientes.eupago.pt`, e no canal "Receber notificação para um URL" com `https://consultorioaberto.pt/api/pagamentos/eupago`.
   3. Um pagamento de teste de ponta a ponta: uma referência de 1 € e um MB Way, pagos por ti.
 - **Por confirmar com a conta de testes:** a documentação da Eupago é inconsistente nalguns pontos (onde vai a chave na referência Multibanco, o formato do aviso). A app manda a chave no corpo e no cabeçalho e aceita o aviso no endereço ou no corpo; se o teste de ponta a ponta mostrar outra coisa, muda-se só `lib/pagamentos/eupago.js`.
 - **Se fosse sem o serviço,** com o MB Way do projeto no teu telemóvel:
@@ -82,12 +82,12 @@ Decidido a 6/11/2026: os clientes pagam por transferência, por MB Way ou por re
    - regista-te com um código CAE, por exemplo 62100 (programação informática), e não com um código da tabela do artigo 151.º do Código do IRS (a das profissões liberais);
    - fora dessa tabela, pagas IRS sobre 35% do que recebes (coeficiente 0,35); dentro dela, sobre 75%;
    - confirma o código com a AT ou com o contabilista antes de submeter.
-3. **O IVA:** o regime de isenção do artigo 53.º. Para ele conta a previsão de faturação de abril a dezembro, abaixo de 15.000 €.
+3. **O IVA:** o regime de isenção do artigo 53.º. Para ele conta a previsão de faturação de janeiro a dezembro de 2027, abaixo de 15.000 €.
 4. **O IRS:** o regime simplificado (fica sozinho).
 5. **A Segurança Social** é avisada pelas Finanças. Depois confirmas o enquadramento na Segurança Social Direta.
 6. **A cada pagamento,** uma fatura-recibo no Portal ("Faturas e Recibos Verdes"). Marca a isenção do artigo 53.º e a dispensa de retenção na fonte, que podes ter por faturares menos de 15.000 € por ano. Sem ela, as clínicas que são empresas tinham de reter IRS do que te pagam.
 
-**Quando:** mesmo antes do primeiro pedido pago, no lançamento. Antes não faz falta (o piloto é grátis), e abrir mais cedo só começa a contar os prazos e as obrigações. Não declarar dá coima de 300 a 7.500 € (artigo 117.º do RGIT).
+**Quando:** no início de janeiro de 2027, antes do primeiro pedido pago, que é do piloto (desde 9/11/2026, o piloto é pago a preço de fundador: `17-avaliacao-e-plano.md`). Abrir mais cedo só começa a contar os prazos e as obrigações. Não declarar dá coima de 300 a 7.500 € (artigo 117.º do RGIT).
 
 ## 5. Os impostos e a Segurança Social
 
