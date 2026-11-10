@@ -30,7 +30,10 @@ export default async function Comecar({ searchParams }) {
         pilotoUsado={Boolean(piloto) && !doPiloto && preLancamento()}
         colega={codigoDoColega}
         para={para === 'clinica' ? 'clinica' : ''}
-        profissoes={Object.entries(profissoesVisiveis()).map(([valor, { nome, cor }]) => ({ valor, nome, cor }))}
+        // Antes de abrir, só para psicólogos (pesquisa/17): o /comecar só tem a psicologia
+        profissoes={Object.entries(profissoesVisiveis())
+          .filter(([valor]) => !preLancamento() || valor === 'psicologia')
+          .map(([valor, { nome, cor }]) => ({ valor, nome, cor }))}
         precoDominio={configPrincipal().precoDominio}
       />
       <ScriptOrigem pagina="comecar" de={origem} convite={codigo} colega={codigoDoColega} />

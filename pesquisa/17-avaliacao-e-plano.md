@@ -31,10 +31,9 @@ Este documento é a reavaliação com essa restrição e o plano que sai dela. S
    - A campanha no Instagram começa em janeiro.
    - O lançamento decide-se com os dados do piloto: pode ser antes de 20 de abril.
 2. **O piloto passa a ser pago,** a preço de fundador (99 € de entrada, com o 1.º ano, e 79 € por ano), e paga-se depois de aprovar o site. Por isso a atividade abre no início de janeiro, antes do primeiro pedido do piloto.
-3. **Comunicar para psicólogos primeiro.**
-   - O produto continua aberto às quatro profissões: o código já existe e não custa nada a manter.
-   - O marketing, os grupos e o piloto são só para psicólogos até os psicólogos funcionarem.
-   - A lista continua a perguntar a profissão, para medir a procura das outras.
+3. **Começar só com psicólogos** (corrigido a 10/11/2026; a 9/11 ficara «comunicar para psicólogos primeiro, com o produto aberto às quatro», e o dono esclareceu: «era para começar só com psicólogos»).
+   - **Até ao lançamento, tudo é só para psicólogos:** a página principal (não fala das outras profissões), a lista (não pergunta a profissão: vai «psicologia»), o `/comecar` (só tem a psicologia), o marketing, os grupos e o piloto.
+   - **O que fica:** o código das outras três profissões e a página das clínicas (`/clinicas`, onde a lista ainda pergunta a profissão principal). Voltam à comunicação quando os psicólogos estiverem a funcionar.
 4. **Congelar.** A partir de 9/11/2026, só entra o que está em «O que se pode fazer até ao lançamento», abaixo.
 
 ## O calendário novo

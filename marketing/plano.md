@@ -4,7 +4,7 @@
 
 **110 psicólogos confirmados na lista de lançamento, em 8 semanas** (mudado a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`: a campanha é só para psicólogos até os psicólogos funcionarem). É com essa lista que lanças (ver "Quando lançar", no fim), e é o primeiro passo da meta: 15.000 € faturados em 2027, até 31 de dezembro (`pesquisa/07-crescimento-e-numeros.md`).
 
-Para lá chegar, são uns 14 psicólogos confirmados por semana de publicações: 55 na semana 4 (o ponto de situação 1), 80 na semana 6 e 110 no fim. As outras profissões continuam a poder inscrever-se, e o painel mostra os confirmados de cada uma, para medir a procura sem campanha. Antes, a meta era de 180 das quatro profissões (110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala).
+Para lá chegar, são uns 14 psicólogos confirmados por semana de publicações: 55 na semana 4 (o ponto de situação 1), 80 na semana 6 e 110 no fim. Desde 10/11/2026, a página principal e o `/comecar` são só para psicólogos (a lista não pergunta a profissão); só a página das clínicas ainda pergunta a profissão principal. Antes, a meta era de 180 das quatro profissões (110 psicólogos, 40 nutricionistas, 20 fisioterapeutas e 10 terapeutas da fala).
 
 ## A quem falamos
 

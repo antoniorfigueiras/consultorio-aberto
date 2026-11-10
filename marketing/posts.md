@@ -27,14 +27,14 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 **Imagens:** [posts/1-abrimos-em-breve/](posts/1-abrimos-em-breve/), 5 slides.
 
 1. **Capa:** Sites para psicólogos. O teu consultório, *aberto* na internet. Abrimos em breve.
-2. Um site feito para *psicólogos*. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. Também para nutricionistas, fisioterapeutas e terapeutas da fala. (O site de exemplo no computador e no telemóvel.)
+2. Um site feito para *psicólogos*. Com a cédula à vista e as regras do Código Deontológico. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
 3. As vagas, *sempre certas*. Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera. (A app e o site sem vagas.)
 4. Feito para as regras da *Ordem*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem testemunhos nem promessas e domínio em teu nome.
 5. Abrimos em *breve*. Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada. Ligação na bio. (A inscrição na lista, no telemóvel.)
 
 **Legenda:**
 
-> Estamos a construir o Consultório Aberto: sites para psicólogos, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras da Ordem. (Também para nutricionistas, fisioterapeutas e terapeutas da fala.)
+> Estamos a construir o Consultório Aberto: sites para psicólogos, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras da Ordem dos Psicólogos.
 >
 > Ainda não abrimos. Se queres saber primeiro, entra na lista (ligação na bio): avisamos-te no dia, com um email e mais nada.
 >

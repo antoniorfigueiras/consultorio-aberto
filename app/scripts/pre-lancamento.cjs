@@ -21,8 +21,52 @@ let cabeca = entre('<!doctype html>', '{{{conviteHtml}}}');
 const css = '<link rel="stylesheet" href="/recursos/principal/estilos.css">';
 if (!cabeca.includes(css)) throw new Error('não encontrei o CSS da página principal');
 cabeca = cabeca.replace(css, `${css}\n<link rel="stylesheet" href="/recursos/principal/pre-lancamento.css">`);
+// Só para psicólogos, também no que aparece quando se partilha o link (WhatsApp, Instagram) e no Google
+const ETIQUETAS = [
+  [/<title>[^<]*<\/title>/, '<title>Consultório Aberto · Sites para psicólogos, prontos em 3 dias úteis</title>'],
+  [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Sites para psicólogos, prontos em até 3 dias úteis, feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas. Abrimos em breve: entra na lista.">'],
+  [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem. Vês o site pronto antes de pagar. Abrimos em breve.">'],
+  [/<meta property="og:image" content="\{\{url\}\}\/partilha\.png">/, '<meta property="og:image" content="{{url}}/partilha-psicologos.png">'],
+  [/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis">'],
+];
+for (const [padrao, etiqueta] of ETIQUETAS) {
+  if (!padrao.test(cabeca)) throw new Error('não encontrei a etiqueta: ' + padrao);
+  cabeca = cabeca.replace(padrao, etiqueta);
+}
 const experimenta = entre('  <!-- ========== Experimenta', '</noscript>');
-const desenhos = entre('  <!-- ========== Os desenhos', '</section>');
+// «Os desenhos» só com psicologia (10/11/2026: até ao lançamento, tudo só para psicólogos): o site da Inês em cada
+// desenho e a Marta no Caderno, com a Sala primeiro. Os controlos do carrossel vêm de index.html.
+const SEIS = [
+  ['ines-sala', 'Sala', 'Serena · Acolhedora · Discreta', 'Feito para a psicologia'],
+  ['ines', 'Editorial', 'Revista · Serena · Elegante', 'A Inês, psicóloga em Braga'],
+  ['ines-atelier', 'Atelier', 'Acolhedora · Calorosa · Próxima', 'A Inês, noutro desenho'],
+  ['marta', 'Caderno', 'Cuidada · Familiar · Organizada', 'A Marta, psicóloga de crianças'],
+  ['ines-mosaico', 'Mosaico', 'Viva · Geométrica · Alegre', 'A Inês, noutro desenho'],
+  ['ines-essencial', 'Essencial', 'Clara · Simples · Profissional', 'A Inês, noutro desenho'],
+];
+const controloDosDesenhos = entre('      <!-- As setas e os pontos', '      </div>\n');
+const desenhos = `  <!-- ========== Os desenhos: só com psicologia (o site da Inês em cada desenho e a Marta no Caderno; as imagens saem de
+       scripts/exemplos.cjs) ========== -->
+  <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
+    <div class="contentor">
+      <p class="sobretitulo">Os desenhos</p>
+      <h2 class="desenhos__titulo" id="t-desenhos">Seis desenhos, <em>a tua cor</em>.</h2>
+      <p class="desenhos__intro">O mesmo site, o da Inês, em cada um dos seis desenhos, um deles feito só para a psicologia. O teu ganha as tuas cores, o teu monograma e as tuas fotografias. No questionário, escolhes entre três propostas feitas para ti, e na tua app mudas quando quiseres.</p>
+      <ul class="desenhos" data-carrossel>
+${SEIS.map(
+  ([exemplo, nome, palavras, quem]) => `        <li>
+          <a class="desenho" href="/exemplos/${exemplo}">
+            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/${exemplo}.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="desenho__nome" data-carrossel-nome>${nome}</span>
+            <span class="desenho__palavras">${palavras}</span>
+            <span class="desenho__quem">${quem}</span>
+          </a>
+        </li>`,
+).join('\n')}
+      </ul>
+${controloDosDesenhos}      <p class="desenhos__nota">Abre um para ver o site de exemplo inteiro.</p>
+    </div>
+  </section>`;
 const chamadaERodape = index.slice(index.indexOf('  <!-- ========== Chamada final'));
 if (!chamadaERodape.startsWith('  <!-- ========== Chamada final')) throw new Error('não encontrei a chamada final');
 
@@ -51,7 +95,6 @@ const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17)
           <li><span aria-hidden="true">2</span>Revemos em 3 dias úteis</li>
           <li><span aria-hidden="true">3</span>Aprovas, e só então pagas</li>
         </ol>
-        <p class="pre__outras">Também para nutricionistas, fisioterapeutas e terapeutas da fala.</p>
       </div>
       <div class="bilhete">
         <div class="bilhete__topo">

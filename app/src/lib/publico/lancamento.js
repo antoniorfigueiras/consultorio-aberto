@@ -516,17 +516,22 @@ export function contagemDaListaHtml() {
  * O formulário da lista de lançamento (na página principal e na das clínicas): o email, a profissão, se é para uma
  * clínica e o consentimento. de: a origem da visita; colega: o código de quem convidou; clinica: a caixa já marcada.
  */
-export function formularioDaLista({ de = '', colega = '', clinica = false } = {}) {
+// profissao: a profissão já sabida (no pré-lançamento, a página principal é só para psicólogos: pesquisa/17), que vai
+// escondida em vez de se perguntar
+export function formularioDaLista({ de = '', colega = '', clinica = false, profissao = '' } = {}) {
   const opcoes = Object.entries(profissoesParaEscolher())
     .map(([valor, nome]) => `<option value="${escapar(valor)}">${escapar(nome)}</option>`)
     .join('');
+  const campoDaProfissao = profissao
+    ? `<input type="hidden" name="profissao" value="${escapar(profissao)}">`
+    : `<label for="lista-profissao">${clinica ? 'A profissão principal da clínica' : 'A tua profissão'}</label>
+        <select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>${opcoes}</select>`;
   return `<form class="lista__formulario" method="post" action="/api/lancamento">
         <input type="hidden" name="origem" value="${escapar(de)}">${colega ? `\n        <input type="hidden" name="colega" value="${escapar(colega)}">` : ''}
         <p class="lista__isco" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
         <label for="lista-email">${clinica ? 'O email da clínica' : 'O teu email'}</label>
         <input id="lista-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        <label for="lista-profissao">${clinica ? 'A profissão principal da clínica' : 'A tua profissão'}</label>
-        <select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>${opcoes}</select>
+        ${campoDaProfissao}
         <label class="lista__consentimento lista__clinica"><input type="checkbox" name="clinica" value="sim"${clinica ? ' checked' : ''}> <span>É para uma clínica, com uma equipa</span></label>
         <label class="lista__consentimento"><input type="checkbox" name="consentimento" value="sim" required> <span>Aceito receber um email quando o Consultório Aberto abrir. Posso sair da lista quando quiser (<a href="/privacidade">aviso de privacidade</a>).</span></label>
         <button class="botao botao--primario" type="submit">Avisa-me no lançamento</button>

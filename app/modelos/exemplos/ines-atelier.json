@@ -1,0 +1,136 @@
+{
+  "imagens": "exemplo",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Inês Exemplo",
+    "titulo": "Psicóloga clínica",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "atelier",
+      "semente": "ines-atelier",
+      "matiz": 22,
+      "croma": 0.09,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": {
+        "inicio": "retrato"
+      }
+    },
+    "galeria": [
+      "ines-exemplo-1.jpg",
+      "ines-exemplo-2.jpg",
+      "ines-exemplo-3.jpg"
+    ],
+    "fotografia": "ines-exemplo-5.jpg",
+    "frase": "Psicologia clínica para adultos, em Braga e online.",
+    "apresentacao": "Acompanho pessoas em momentos de ansiedade, stress e mudança. Consultas presenciais e por videochamada.",
+    "consultasOnde": "Presenciais em Braga e online por videochamada.",
+    "online": "sim",
+    "linguas": [
+      "Português",
+      "Inglês"
+    ],
+    "cidade": "Braga",
+    "vagas": "sim",
+    "rede": "sim",
+    "horario": [
+      "Segunda a sexta, das 9h às 20h",
+      "Sábado de manhã, só online"
+    ],
+    "duracao": "50 minutos",
+    "preco": "55 €",
+    "servicos": [
+      {
+        "nome": "Consulta de psicologia",
+        "duracao": "50 minutos",
+        "preco": "55 €",
+        "modo": "No consultório e online"
+      },
+      {
+        "nome": "Primeira consulta",
+        "duracao": "60 minutos",
+        "preco": "55 €",
+        "nota": "Para conhecer o pedido e combinarmos os próximos passos"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica",
+      "Formação em terapia cognitivo-comportamental",
+      "Membro efetivo da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": [
+      "Adultos a partir dos 18 anos",
+      "Estudantes do ensino superior",
+      "Pessoas em fases de mudança"
+    ],
+    "areas": [
+      "Ansiedade",
+      "Depressão",
+      "Stress e burnout",
+      "Luto",
+      "Autoestima",
+      "Relações"
+    ],
+    "tom": "sereno",
+    "textosDasAreas": {
+      "Ansiedade": "Compreender a ansiedade, reconhecer os pensamentos que a alimentam e aprender a responder-lhes de outra forma.",
+      "Depressão": "Um espaço para perceber o que mantém o desânimo e retomar, aos poucos, o que dá sentido aos dias.",
+      "Stress e burnout": "Identificar o que está a gerar desgaste e encontrar formas de recuperar o equilíbrio.",
+      "Luto": "Acompanhar o processo de luto ao ritmo de cada pessoa, sem pressa para seguir em frente.",
+      "Autoestima": "Olhar para a forma como se vê e construir uma relação mais justa consigo.",
+      "Relações": "Perceber os padrões que se repetem nas relações e experimentar outras formas de comunicar."
+    },
+    "comoTrabalho": [
+      "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
+      "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."
+    ],
+    "comoChegar": [
+      "O consultório fica no 1.º andar, com elevador. A entrada é pela porta ao lado da farmácia.",
+      "Há estacionamento pago na rua e um parque a cinco minutos a pé. A paragem de autocarro mais perto fica mesmo em frente."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+    ],
+    "naoAcompanho": [
+      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Avaliações psicológicas para tribunal ou para a carta de condução",
+      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Posso alternar entre o consultório e o online?",
+        "resposta": "Sim. Pode ter umas consultas no consultório e outras por videochamada, conforme lhe der mais jeito. Basta dizer quando marcar."
+      },
+      {
+        "pergunta": "As consultas ao sábado são só online?",
+        "resposta": "Sim. Ao sábado de manhã há consultas por videochamada. Durante a semana, pode escolher entre o consultório e o online."
+      }
+    ],
+    "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.",
+    "sobre": [
+      "Sou psicóloga clínica e trabalho com adultos em momentos de ansiedade, stress e mudança.",
+      "As consultas são um espaço seguro e sem julgamentos. Trabalhamos ao seu ritmo, com objetivos que definimos juntos."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 10, 4700-000 Braga",
+    "mapa": "",
+    "telefone": "+351 900 000 000",
+    "whatsapp": "+351 900 000 000",
+    "email": "ines@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "exemplo1",
+        "slug": "ansiedade-quando-pedir-ajuda",
+        "titulo": "Ansiedade: quando vale a pena pedir ajuda",
+        "corpo": "Todos sentimos ansiedade. Antes de um exame, de uma entrevista ou de uma conversa difícil, ela ajuda-nos a preparar e a dar o nosso melhor. O problema começa quando aparece sem motivo claro, dura semanas ou começa a decidir por nós o que fazemos e o que evitamos.\n\n## Sinais a que vale a pena dar atenção\n\n- Preocupações que não param, mesmo quando tenta pensar noutra coisa\n- Dificuldade em adormecer ou acordar várias vezes durante a noite\n- Coração acelerado, aperto no peito ou falta de ar sem causa física\n- Evitar sítios, pessoas ou tarefas por medo do que possa sentir\n\n## O que acontece numa consulta\n\nNa primeira consulta conversamos sobre o que está a sentir, há quanto tempo e em que situações. Não precisa de chegar com tudo organizado: arrumamos as ideias juntos.\n\nA terapia cognitivo-comportamental é uma das abordagens usadas na ansiedade. Aprende a reconhecer os pensamentos que a alimentam e a responder-lhes de outra forma, com exercícios práticos para o dia a dia.\n\nSe se reconhece nestes sinais, não precisa de esperar que piorem para pedir ajuda.",
+        "criadoEm": "2026-10-20T09:00:00.000Z",
+        "atualizadoEm": "2026-10-20T09:00:00.000Z"
+      }
+    ]
+  }
+}

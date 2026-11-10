@@ -22,7 +22,7 @@ export function GET(pedido) {
   return respostaHtml(
     paginaPrincipal(antesDeAbrir ? 'pre-lancamento' : 'index', {
       ...valoresDaPaginaPrincipal(de, colega),
-      ...(antesDeAbrir ? { formularioDaListaHtml: formularioDaLista({ de, colega }), contagemDaListaHtml: contagemDaListaHtml() } : {}),
+      ...(antesDeAbrir ? { formularioDaListaHtml: formularioDaLista({ de, colega, profissao: 'psicologia' }), contagemDaListaHtml: contagemDaListaHtml() } : {}),
       ...valoresDaExperiencia(),
       fundadoresHtml: fundadoresHtml(),
       conviteHtml: conviteHtml(convidou) || colegaHtml(daLista),

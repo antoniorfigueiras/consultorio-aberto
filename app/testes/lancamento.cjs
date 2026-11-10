@@ -18,30 +18,32 @@ executar(async () => {
     let html = await texto('/?de=instagram');
     verificar('a página principal mostra a lista de lançamento', html.includes('id="lista"') && html.includes('action="/api/lancamento"') && html.includes('Avisa-me no lançamento'));
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
-    verificar('com a psicologia e "outra", para medir a procura', ['Psicologia', 'Outra'].every((nome) => html.includes(`>${nome}</option>`)));
+    // Desde 10/11/2026, o pré-lançamento é só para psicólogos (pesquisa/17): a profissão vai escondida
+    verificar('só para psicólogos: a profissão vai escondida, e a página não fala das outras', html.includes('<input type="hidden" name="profissao" value="psicologia">') && !html.includes('id="lista-profissao"') && !html.includes('Também para nutricionistas'));
     verificar(
       'antes de abrir, o preço é o de lançamento, com o normal ao lado',
       html.includes('Preço de lançamento, para quem está na lista') && html.includes('<strong>149&nbsp;€</strong>') && html.includes('O preço normal é 199&nbsp;€ e 119&nbsp;€ por ano'),
     );
     // Antes de abrir, a página principal é a do pré-lançamento (para psicólogos): as clínicas têm a página delas, com a lista
     verificar('e as clínicas têm a página delas, com a lista', html.includes('<a href="/clinicas">Vê o site para clínicas</a>') && (await texto('/clinicas')).includes('action="/api/lancamento"'));
-    verificar('com as quatro profissões, desde 3/11/2026', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala'].every((nome) => html.includes(`>${nome}</option>`)));
+    const dasClinicas = await texto('/clinicas');
+    verificar('na página das clínicas, a lista continua com as quatro profissões e «Outra»', ['Psicologia', 'Nutrição', 'Fisioterapia', 'Terapia da fala', 'Outra'].every((nome) => dasClinicas.includes(`>${nome}</option>`)));
     verificar('não promete o site esta semana', html.includes('Abrimos em breve') && !html.includes('esta semana'));
     verificar('os botões principais levam à lista', html.includes('href="#lista">Avisa-me</a>') && html.includes('href="#lista">Avisa-me no lançamento'));
     verificar('e o assistente fica para experimentar', html.includes('href="/comecar" data-continuar>Continuar o meu site') && !html.includes('Experimentar grátis'));
     verificar('e as ligações para o diretório saem', !html.includes('href="/psicologos"') && !html.includes('Encontrar um psicólogo'));
     // A imagem de quando se partilha o link (WhatsApp, Instagram), de marketing/fonte/pecas.cjs, e não o ícone quadrado
-    const partilha = await obter('/partilha.png');
+    const partilha = await obter('/partilha-psicologos.png');
     verificar(
       'um link partilhado mostra a imagem larga da página (1200 × 630)',
-      html.includes('/partilha.png">') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
+      html.includes('/partilha-psicologos.png">') && html.includes('Sites para psicólogos, prontos em até 3 dias úteis') && !html.includes('nutricionistas') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
     );
     verificar(
       'a página do pré-lançamento: para psicólogos, com o bilhete da lista no primeiro ecrã e o CSS dela',
       html.includes('Sites para <em class="sublinhado">psicólogos') && html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
     );
     verificar('e curta: sem o «Como funciona», a rede e a comparação, que voltam no lançamento', !html.includes('id="como-funciona"') && !html.includes('id="rede"') && !html.includes('id="comparar"'));
-    verificar('a lista começa sem profissão escolhida, para ninguém contar como psicólogo sem escolher', html.includes('<select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>'));
+    verificar('nas clínicas, a lista começa sem profissão escolhida', dasClinicas.includes('<select id="lista-profissao" name="profissao" required><option value="">Escolhe</option>'));
     verificar('sem psicólogos suficientes na lista, o bilhete não mostra a contagem', !html.includes('bilhete__contagem'));
     verificar('o cabeçalho leva às secções desta página', html.includes('<a href="#experimenta">Experimenta</a>') && html.includes('<a href="#desenhos">Os desenhos</a>') && !html.includes('<a href="#rede">'));
 

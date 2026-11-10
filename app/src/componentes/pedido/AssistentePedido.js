@@ -1095,31 +1095,44 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         {passo === 'profissao' && (
           <>
             <Fichas rotulo="Para quem é o site" opcoes={TIPOS} escolhidas={[respostas.tipo]} aoEscolher={(valor) => mudar('tipo', valor)} classe="fichas--alternar" />
+            {/* Com uma profissão só (antes de abrir, só a psicologia: pesquisa/17), não se pergunta: diz-se para quem é */}
             <h1 ref={titulo} tabIndex={-1}>
-              {clinica ? 'Olá! Que consultas dá a clínica?' : 'Olá! Qual é a tua profissão?'}
+              {profissoes.length === 1
+                ? clinica
+                  ? 'Olá! Vamos fazer o site da clínica.'
+                  : 'Olá! Vamos fazer o teu site.'
+                : clinica
+                  ? 'Olá! Que consultas dá a clínica?'
+                  : 'Olá! Qual é a tua profissão?'}
             </h1>
             <p className="passo__ajuda">
-              {clinica
-                ? 'Escolhe a principal. Na equipa, cada pessoa pode ser de outra profissão.'
-                : 'O site segue as regras da tua profissão, e as perguntas a seguir são as dela.'}
+              {profissoes.length === 1
+                ? profissoes[0].valor === 'psicologia'
+                  ? 'Por agora, só para psicólogos: o site segue as regras da Ordem, e as perguntas a seguir são as da psicologia.'
+                  : `As perguntas a seguir são as de ${profissoes[0].nome.toLowerCase()}.`
+                : clinica
+                  ? 'Escolhe a principal. Na equipa, cada pessoa pode ser de outra profissão.'
+                  : 'O site segue as regras da tua profissão, e as perguntas a seguir são as dela.'}
             </p>
-            <div className="opcoes-aspeto opcoes-profissao" role="group" aria-label="Profissão">
-              {profissoes.map((profissao) => (
-                <button
-                  key={profissao.valor}
-                  type="button"
-                  className="opcao-aspeto opcao-profissao"
-                  aria-pressed={respostas.profissao === profissao.valor}
-                  onClick={() => mudarProfissao(profissao.valor)}
-                >
-                  <SimboloProfissao cor={profissao.cor} />
-                  <strong>
-                    {respostas.profissao === profissao.valor && CERTO}
-                    {profissao.nome}
-                  </strong>
-                </button>
-              ))}
-            </div>
+            {profissoes.length > 1 && (
+              <div className="opcoes-aspeto opcoes-profissao" role="group" aria-label="Profissão">
+                {profissoes.map((profissao) => (
+                  <button
+                    key={profissao.valor}
+                    type="button"
+                    className="opcao-aspeto opcao-profissao"
+                    aria-pressed={respostas.profissao === profissao.valor}
+                    onClick={() => mudarProfissao(profissao.valor)}
+                  >
+                    <SimboloProfissao cor={profissao.cor} />
+                    <strong>
+                      {respostas.profissao === profissao.valor && CERTO}
+                      {profissao.nome}
+                    </strong>
+                  </button>
+                ))}
+              </div>
+            )}
             <ul className="passo__garantias">
               <li>{CERTO}Uns 3 minutos</li>
               <li>{CERTO}Não precisas de nada preparado</li>

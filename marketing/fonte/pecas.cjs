@@ -435,7 +435,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'Um site feito para *psicólogos*.',
-          texto: 'Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. Também para nutricionistas, fisioterapeutas e terapeutas da fala.',
+          texto: 'Com a cédula à vista e as regras do Código Deontológico. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto.',
           visual: janela({ captura: 'site-computador', largura: 900, x: 190, y: 660, endereco: 'inesexemplo.pt' }) + telemovel({ captura: 'site', largura: 290, x: 88, y: 800, z: 2 }),
         }),
       (n, t) =>
@@ -1483,16 +1483,18 @@ const CAPA_FACEBOOK = `<div class="peca peca--pinho facebook">
 // A imagem que aparece quando se partilha um link da página principal (WhatsApp, Instagram, Facebook, LinkedIn), em
 // app/public: 1200 × 630. Sem «Abrimos em breve», para servir antes e depois do lançamento; o essencial fica no meio,
 // porque alguns sítios cortam os lados e mostram-na quadrada.
-const imagemDePartilha = (frase) => `<div class="peca peca--pinho partilha">
+const imagemDePartilha = (frase, nota = 'Psicologia · Nutrição · Fisioterapia · Terapia da fala') => `<div class="peca peca--pinho partilha">
   ${anelGrande({ x: 900, y: -120, largura: 420 })}
   <div class="partilha__meio">
     ${logotipo({ escuro: true, largura: 380 })}
     <p class="titulo partilha__frase">${realcar(frase, { traco: false })}</p>
-    <p class="partilha__nota">Psicologia · Nutrição · Fisioterapia · Terapia da fala</p>
+    <p class="partilha__nota">${nota}</p>
   </div>
 </div>`;
 const PARTILHA = imagemDePartilha('Sites para profissionais de saúde, prontos em *3 dias úteis*.');
 const PARTILHA_CLINICAS = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.');
+// A da página do pré-lançamento, só para psicólogos (pesquisa/17): diz «Abrimos em breve», porque só se usa antes de abrir
+const PARTILHA_PSICOLOGOS = imagemDePartilha('Sites para *psicólogos*, prontos em 3 dias úteis.', 'Abrimos em breve · consultorioaberto.pt');
 
 // A capa do vídeo (publicação 3)
 const CAPA_DO_VIDEO = `<div class="peca peca--pinho story capa-video">
@@ -1936,6 +1938,7 @@ function todasAsPecas() {
   // As imagens de partilha da página principal vão direitas para a app (app/public)
   pecas.push({ id: 'partilha-principal', largura: 1200, altura: 630, destino: '../app/public/partilha.png', html: PARTILHA });
   pecas.push({ id: 'partilha-clinicas', largura: 1200, altura: 630, destino: '../app/public/partilha-clinicas.png', html: PARTILHA_CLINICAS });
+  pecas.push({ id: 'partilha-psicologos', largura: 1200, altura: 630, destino: '../app/public/partilha-psicologos.png', html: PARTILHA_PSICOLOGOS });
   for (const { ficheiro, html } of STORIES) pecas.push({ id: ficheiro, ...STORY, destino: `stories/${ficheiro}.png`, html });
   for (const [id, camada] of Object.entries(camadasDosVideos())) pecas.push({ id, transparente: false, destino: null, ...camada });
   return pecas;
