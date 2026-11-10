@@ -3,7 +3,7 @@ import { PAGINAS_PRINCIPAIS, nomeDaOrigem } from './campanhas';
 import { agoraEmLisboa, somarDias } from '../agenda/disponibilidade';
 import { precosDoCliente } from '../pagamentos/fundadores';
 import { estadoGoogle, temConsultorio } from '../presenca/google';
-import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, FIM_DA_META, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
+import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, FIM_DA_META, clientesEsperados, contaParaALista, faturacaoEsperada, listaEsperada } from './meta';
 import { diaEmLisboa, mesDe, somarMeses } from './metas';
 import { resumoDasOrigens } from './origens';
 import { esperaPorTi, etapaDoPedido } from '../pagamentos/etapas.js';
@@ -72,12 +72,13 @@ const visitasEm = (visitas, hoje, de, ate) =>
   visitas.filter((visita) => visita.dia > somarDias(hoje, -de) && visita.dia <= somarDias(hoje, -ate)).reduce((soma, visita) => soma + visita.total, 0);
 
 /**
- * Antes de abrir: a lista de lançamento.
+ * Antes de abrir: a lista de lançamento, só com os psicólogos, como a meta (lib/numeros/meta.js; as outras profissões
+ * estão em /painel/lancamento).
  * { confirmados, porConfirmar, ultimos7, anteriores7, esperadoHoje, etapa: { ate, confirmados, nome, falta, porDia },
- *   pontos (o caminho até aos 180), semanas (as últimas 10), origens (dos últimos 30 dias), visitas7, visitasAnteriores7 }
+ *   pontos (o caminho até aos 110), semanas (as últimas 10), origens (dos últimos 30 dias), visitas7, visitasAnteriores7 }
  */
 export function numerosDaLista(hoje = agoraEmLisboa().dia) {
-  const lista = listaDeLancamento();
+  const lista = listaDeLancamento().filter(contaParaALista);
   const confirmacoes = lista.filter((inscrito) => inscrito.confirmadoEm).map((inscrito) => ({ dia: diaEmLisboa(inscrito.confirmadoEm), origem: inscrito.origem }));
   const ate = (n) => confirmacoes.filter((confirmacao) => confirmacao.dia > somarDias(hoje, -n) && confirmacao.dia <= hoje).length;
   const etapa = ETAPAS_DA_LISTA.find((uma) => hoje <= uma.ate) ?? ETAPAS_DA_LISTA.at(-1);

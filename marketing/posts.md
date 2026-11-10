@@ -26,15 +26,15 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 **Imagens:** [posts/1-abrimos-em-breve/](posts/1-abrimos-em-breve/), 5 slides.
 
-1. **Capa:** Sites para profissionais de saúde. O teu consultório, *aberto* na internet. Abrimos em breve.
-2. Um site feito para a *tua profissão*. Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. (O site de exemplo no computador e no telemóvel.)
+1. **Capa:** Sites para psicólogos. O teu consultório, *aberto* na internet. Abrimos em breve.
+2. Um site feito para *psicólogos*. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. Também para nutricionistas, fisioterapeutas e terapeutas da fala. (O site de exemplo no computador e no telemóvel.)
 3. As vagas, *sempre certas*. Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera. (A app e o site sem vagas.)
-4. Feito para as regras da *profissão*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem testemunhos nem promessas e domínio em teu nome.
+4. Feito para as regras da *Ordem*: cédula e registo na ERS à vista, aviso de privacidade, Livro de Reclamações, sem testemunhos nem promessas e domínio em teu nome.
 5. Abrimos em *breve*. Entra na lista e sabe primeiro: avisamos-te no dia, com um email e mais nada. Ligação na bio. (A inscrição na lista, no telemóvel.)
 
 **Legenda:**
 
-> Estamos a construir o Consultório Aberto: sites para psicólogos, nutricionistas, fisioterapeutas e terapeutas da fala, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras de cada profissão.
+> Estamos a construir o Consultório Aberto: sites para psicólogos, prontos em até 3 dias úteis, com as vagas sempre certas e feitos para as regras da Ordem. (Também para nutricionistas, fisioterapeutas e terapeutas da fala.)
 >
 > Ainda não abrimos. Se queres saber primeiro, entra na lista (ligação na bio): avisamos-te no dia, com um email e mais nada.
 >
@@ -136,15 +136,15 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 **Imagens:** [posts/6-o-que-vem-incluido/](posts/6-o-que-vem-incluido/), 6 slides.
 
 1. **Capa:** O que vem num site do *Consultório Aberto*.
-2. O site, pronto em *3 dias úteis*. Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
+2. O site, pronto em *3 dias úteis*. Num de seis desenhos, com as tuas cores, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
-5. Ser *encontrado*. O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas. (O diretório.)
+5. Ser *encontrado*. O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade, para quem te procura. (O site no telemóvel.)
 6. 149 € de entrada, com o primeiro ano. 99 € por ano, a partir do segundo. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. Depois, 199 € e 119 € por ano. Vês o site pronto antes de pagar. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões, o Google Maps, o diretório e a rede de colegas.
+> Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões e o Google Maps.
 >
 > Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano, enquanto renovares. Depois, o preço passa a 199 € e 119 € por ano. Vês o site pronto antes de pagar.
 >
@@ -292,7 +292,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 1. **Capa:** Também para *clínicas*.
 2. A *equipa*, com a cédula de cada um. Cada profissional com a fotografia, o título, as áreas e a cédula, como a lei pede. Também em equipas de várias profissões. (A equipa, no telemóvel.)
 3. Várias profissões, *as regras de cada uma*: cada um com a sua Ordem, ou a ACSS; o registo na ERS e a licença à vista; a ajuda em crise só onde faz sentido; sem testemunhos nem promessas; o site não guarda dados de pacientes.
-4. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
+4. O *aspeto* da clínica. As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num dos nossos desenhos. E a app, para mudarem tudo. (O site de uma clínica no computador, a abrir com a equipa.)
 5. 499 € de entrada, com o primeiro ano. 249 € por ano, com até 5 profissionais. Tudo em consultorioaberto.pt/clinicas. (O preço de cada profissional a mais está na página.)
 
 **Legenda:**

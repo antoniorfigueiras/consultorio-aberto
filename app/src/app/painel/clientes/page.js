@@ -21,7 +21,6 @@ const dataCurta = (dia) => `${Number(dia.slice(8))} ${MESES[Number(dia.slice(5, 
 // O pagamento de cada cliente publicado, em poucas palavras, para a lista
 const PAGAMENTO_CURTO = {
   sem: () => 'Sem pagamentos registados',
-  piloto: () => 'Grátis, no piloto',
   pago: (estado) => `Pago até ${dataCurta(estado.ate)}`,
   renova: (estado) => `Renova a ${dataCurta(estado.ate)}`,
   atraso: (estado) => `Em atraso desde ${dataCurta(estado.ate)}`,

@@ -51,6 +51,78 @@
   color: rgba(250, 247, 242, 0.86);
 }
 
+/* Os três passos, por baixo do título: o último é a garantia (vês antes de pagar) */
+.pre__passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.pre__passos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(250, 247, 242, 0.18);
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.08);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--areia);
+}
+
+.pre__passos span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--luz);
+  color: var(--tinta);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* No telemóvel, as pastilhas ficavam uma por linha e empurravam o bilhete para fora do primeiro ecrã: passam a uma
+   frase com setas */
+@media (max-width: 699.98px) {
+  .pre__passos {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Cada passo inteiro numa linha («Revemos em 3 / dias úteis» partia-se a meio) */
+  .pre__passos li {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    white-space: nowrap;
+  }
+
+  .pre__passos span {
+    display: inline-grid;
+    width: 18px;
+    height: 18px;
+    margin-right: 5px;
+    font-size: 11px;
+    vertical-align: 1px;
+  }
+
+  .pre__passos li:not(:last-child)::after {
+    content: ' →';
+    margin-right: 4px;
+    color: var(--luz);
+    font-weight: 700;
+  }
+}
+
 .pre__outras {
   font-size: 15px;
   color: rgba(250, 247, 242, 0.72);
@@ -131,6 +203,11 @@
   border: 0;
   background: none;
   box-shadow: none;
+}
+
+/* As clínicas inscrevem-se na página delas (/clinicas), com a lista: aqui, a caixa sai e o formulário fica mais curto */
+.bilhete .lista__clinica {
+  display: none;
 }
 
 .bilhete .lista__formulario .botao {
@@ -276,6 +353,44 @@
 
 .pre__clinicas a {
   color: var(--tinta);
+}
+
+/* Quem está por trás: o título e, ao lado (a partir de 900 px), a carta, assinada com o nome dos termos */
+.pre__quem {
+  display: grid;
+  gap: 8px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .pre__quem {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+  }
+}
+
+.pre__carta {
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: var(--branco);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--grafite);
+}
+
+.pre__carta p + p {
+  margin-top: 12px;
+}
+
+.pre__assinatura {
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-style: italic;
+  color: var(--tinta);
+}
+
+.pre__carta .botao {
+  margin-top: 16px;
 }
 
 /* A barra fixa do telemóvel: escondida enquanto o bilhete da lista está no ecrã (o script no fim da página) */

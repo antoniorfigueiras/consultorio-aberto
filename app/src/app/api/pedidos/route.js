@@ -1,7 +1,7 @@
 import { after } from 'next/server';
 import { identidadesOcupadas } from '@/lib/sites/aspetoDoSite';
 import { dadosDoAssistente, errosDasRespostas } from '@/lib/pedido/assistente';
-import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, listarClientes, usarConvitePiloto } from '@/lib/base/bd';
+import { atualizarCliente, criarCliente, emailBase, emailBaseConfirmadoNaLista, guardarNoCliente, listarClientes, usarConvitePiloto } from '@/lib/base/bd';
 import { arrumarDominio, erroDoDominio } from '@/lib/presenca/dominio';
 import { estadoDoDominio } from '@/lib/presenca/dominioLivre';
 import { limparOrigem } from '@/lib/numeros/campanhas';
@@ -11,7 +11,8 @@ import { aindaNaoAbrimos, preLancamento, precoDeLancamentoEmVigor } from '@/lib/
 import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
 import { configPrincipal, profissoesVisiveis } from '@/lib/sites/modelo';
 import { notificarAdmin } from '@/lib/base/notificacoes';
-import { conviteDePilotoLivre } from '@/lib/publico/piloto';
+import { conviteDePilotoLivre, precoDoPiloto } from '@/lib/publico/piloto';
+import { normalizarFundador } from '@/lib/pagamentos/fundadores';
 import { normalizarIdentidade } from '@/lib/sites/identidade/index.js';
 import { desviar } from '@/lib/sites/identidade/unicidade.js';
 import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
@@ -19,7 +20,7 @@ import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
 const pedidoInvalido = () => Response.json({ ok: false, erro: 'Não foi possível ler as respostas.' }, { status: 400 });
 
 // Recebe as respostas do assistente (/comecar) e guarda o cliente como "por rever". Antes de abrir, só aceita pedidos
-// com um convite do piloto ainda por usar (lib/publico/piloto.js).
+// com um convite do piloto ainda por usar (lib/publico/piloto.js), que ficam logo como fundadores.
 export async function POST(pedido) {
   // Quem pede um site manda um pedido, ou poucos: 20 por hora, em cada IP, chegam e sobram
   const espera = excedeLimite('pedidos', pedido, 20, 60 * 60);
@@ -101,7 +102,13 @@ export async function POST(pedido) {
   // atualização dos textos legais, "atualizado" em config.json; o texto de cada versão fica no histórico do git)
   dados.termosAceites = { em: new Date().toISOString(), versao: configPrincipal().atualizado };
   const cliente = criarCliente(dados, { origem, convidadoPor: convidou?.id ?? null });
-  if (piloto) usarConvitePiloto(piloto.codigo, cliente.id);
+  if (piloto) {
+    usarConvitePiloto(piloto.codigo, cliente.id);
+    // O piloto é pago a preço de fundador: o pedido fica fundador, como se o marcasses no painel (api/clientes/[id]/fundador),
+    // e a entrada paga-se depois de aprovar o site, como nos outros (lib/pagamentos/cobrancas.js)
+    const { fundador } = normalizarFundador({ fundador: true, ...precoDoPiloto() }, null);
+    if (fundador) guardarNoCliente('fundador', cliente.id, fundador);
+  }
   // Numa clínica não há retrato: uma fotografia que venha como tal (uma fotografia de grupo) vai para a frente das do
   // espaço, se couber
   if (fotografia && dados.tipo === 'clinica') {

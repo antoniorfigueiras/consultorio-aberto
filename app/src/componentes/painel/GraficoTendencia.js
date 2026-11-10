@@ -34,7 +34,7 @@ function datasDoEixo(pontos, x) {
 }
 
 /**
- * O acumulado real face ao que o plano contava, dia a dia: a lista até aos 180, ou a faturação do 1.º ano.
+ * O acumulado real face ao que o plano contava, dia a dia: a lista até aos 110 psicólogos, ou a faturação do 1.º ano.
  * pontos: [{ dia, real (null nos dias que ainda não chegaram), plano }]; euros: os valores são euros;
  * unidade: [um, vários] ("confirmado", "confirmados"); vazio: o que dizer enquanto não há nada real.
  * Ao passar o rato, ao tocar ou com as setas do teclado, a linha de cima diz o real e o plano desse dia.

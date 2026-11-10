@@ -220,7 +220,7 @@ export default function MeuConsultorio({
                 ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está pronto. Vê-o e aprova-o antes de pagar.`
                 : aprovacao.estado === 'alteracoes'
                   ? `Pediste alterações a ${t.site}. Avisamos-te quando estiverem feitas.`
-                  : `Aprovaste ${t.site}. ${aprovacao.piloto ? 'Publicamos em breve.' : 'Publicamos assim que o pagamento chegar.'}`}
+                  : `Aprovaste ${t.site}. Publicamos assim que o pagamento chegar.`}
             </p>
             <a className={`botao ${aprovacao.estado === 'enviado' ? 'botao--tinta' : 'botao--contorno'} botao--pequeno`} href="/meu/aprovar">
               {aprovacao.estado === 'enviado' ? 'Ver e aprovar' : 'Ver o site'}

@@ -133,8 +133,8 @@ executar(async () => {
     const inicio = (await texto('/painel/', admin)).replace(/<!-- -->/g, '');
     verificar('o menu do painel liga à lista de lançamento', inicio.includes('href="/painel/lancamento"'));
     verificar(
-      'antes de abrir, o Início conta os confirmados contra os 180, com a etapa seguinte e o gráfico',
-      /class="numero__valor">3 <span class="numero__de">de 180<\/span>/.test(inicio) && inicio.includes('Próxima etapa') && inicio.includes('A caminho dos 180 confirmados'),
+      'antes de abrir, o Início conta os psicólogos confirmados (sem a de "Outra") contra os 110, com a etapa seguinte e o gráfico',
+      /class="numero__valor">2 <span class="numero__de">de 110<\/span>/.test(inicio) && inicio.includes('Próxima etapa') && inicio.includes('A caminho dos 110 psicólogos confirmados'),
     );
     r = await obter('/painel/lancamento/lista.csv', { headers: { cookie: admin } });
     const csv = await r.text();
@@ -161,8 +161,8 @@ executar(async () => {
     verificar('o painel mostra o convite, ainda sem pedido, com a ligação', html.includes('Rita Piloto (rita@exemplo.test)') && html.includes('Ainda sem pedido') && html.includes(`piloto=${convite.codigo}`));
     html = await texto(`/comecar?piloto=${convite.codigo}&de=piloto`);
     verificar(
-      'com o convite, o /comecar é o do piloto: grátis e sem a lista',
-      html.includes('Convite para o piloto') && html.includes('30 dias depois do lançamento') && !html.includes('Ainda não abrimos'),
+      'com o convite, o /comecar é o do piloto: a preço de fundador, pago depois de aprovar, e sem a lista',
+      html.includes('Convite para o piloto') && html.includes('a preço de fundador (99 € de entrada e 79 € por ano), e só pagas depois de o aprovares') && !html.includes('Ainda não abrimos'),
     );
     const pedirComConvite = (nome, codigo) => fazerPedido({ nome, email: `${nome.split(' ')[0].toLowerCase()}.piloto@exemplo.test` }, { campos: { piloto: codigo } });
     verificar('um código inventado não abre os pedidos', (await pedirComConvite('Rita Piloto', 'inventado0')).status === 409 && !base.cliente('Rita Piloto'));
@@ -170,7 +170,8 @@ executar(async () => {
     const rita = base.cliente('Rita Piloto');
     verificar('com o convite, o pedido entra antes de abrir, marcado como piloto', pedidoPiloto.status === 200 && rita?.dados.piloto === 'sim', JSON.stringify(pedidoPiloto));
     verificar('o convite só serve uma vez', (await pedirComConvite('Outra Pessoa', convite.codigo)).status === 409 && !base.cliente('Outra Pessoa'));
-    verificar('o obrigado do piloto não manda para a lista', (await obter('/comecar/obrigado?piloto=1')).status === 200);
+    r = await obter('/comecar/obrigado?piloto=1');
+    verificar('o obrigado do piloto não manda para a lista, e diz o preço de fundador', r.status === 200 && (await r.text()).includes('Só pagas depois de o aprovares, a preço de fundador: 99 € de entrada'));
     html = await texto(`/comecar?piloto=${convite.codigo}`);
     verificar('um convite usado volta a ser só para experimentar', html.includes('Este convite para o piloto já não é válido') && !html.includes('Convite para o piloto.'));
     html = await texto('/painel/lancamento', admin);
@@ -182,10 +183,14 @@ executar(async () => {
     // As boas-vindas da Rita (api/clientes/[id]/publicar): o 6.º email
     verificar('publicado, sai o email de boas-vindas', (await chegaram(6)) && correio.recebidos[5].texto.includes('O teu site está no ar'));
     html = await texto(`/painel/${rita.id}`, admin);
-    verificar('publicado, o site do piloto não fica "a cobrar"', html.includes('Piloto: grátis até ao fim do preço de lançamento') && !html.includes('Sem pagamentos registados'));
-    verificar('nem aparece no filtro', !(await texto('/painel/clientes?ver=a_cobrar', admin)).includes('Rita Piloto'));
+    // Desde 9/11/2026, o piloto é pago (lib/publico/piloto.js): sem pagamentos, fica "a cobrar", como os outros
+    verificar('publicado sem pagamentos, o site do piloto fica "a cobrar", como os outros', html.includes('Sem pagamentos registados') && !html.includes('Piloto: grátis'));
+    verificar('e aparece no filtro', (await texto('/painel/clientes?ver=a_cobrar', admin)).includes('Rita Piloto'));
     html = await texto('/painel/clientes', admin);
-    verificar('e a lista de clientes marca-o', html.includes('cartao-cliente__fundador">Piloto</span>') && html.includes('Grátis, no piloto'));
+    verificar(
+      'e a lista de clientes marca-o como do piloto e fundador',
+      html.includes('cartao-cliente__fundador">Piloto</span>') && html.includes('cartao-cliente__fundador">Fundador</span>') && !html.includes('Grátis, no piloto'),
+    );
     // Sai, para não mexer nas contas do lançamento, mais abaixo
     base.bd.prepare('DELETE FROM clientes WHERE id = ?').run(rita.id);
     verificar('sem o pedido, o convite fica como usado', (await texto('/painel/lancamento', admin)).includes('Usado (o pedido já foi apagado)'));

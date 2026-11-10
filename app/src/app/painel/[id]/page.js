@@ -96,7 +96,7 @@ export default async function PaginaCliente({ params }) {
             <div data-painel="pedido">
               <AprovacaoCliente
                 key={`aprovacao-${cliente.atualizadoEm}`}
-                cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null, piloto: cliente.dados.piloto ?? '' } }}
+                cliente={{ id: cliente.id, estado: cliente.estado, dados: { nome: cliente.dados.nome, aprovacao: cliente.dados.aprovacao ?? null } }}
                 versao={versaoDoSite(cliente)}
                 entradaPaga={(() => {
                   const dia = pagamentos.find((pagamento) => pagamento.tipo === 'entrada')?.dia;

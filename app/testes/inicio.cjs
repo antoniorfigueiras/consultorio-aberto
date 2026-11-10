@@ -1,4 +1,4 @@
-// O painel: o Início (antes de abrir, a lista a caminho dos 180; depois, a faturação face ao plano), as metas de cada
+// O painel: o Início (antes de abrir, a lista a caminho dos 110 psicólogos; depois, a faturação face ao plano), as metas de cada
 // mês, o menu, a lista de clientes em /painel/clientes e as definições. E as contas do plano (lib/numeros/meta.js).
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -13,9 +13,16 @@ const marcada = (html, nome) => new RegExp(`<a[^>]*aria-current="page"[^>]*>${no
 executar(async () => {
   // ---------- As contas do plano ----------
   const { euros, faturacaoEsperada, clientesEsperados, listaEsperada } = await import(pathToFileURL(path.join(APP, 'src/lib/numeros/meta.js')).href);
+  // O calendário de 9/11/2026 (pesquisa/17): a página no ar até 13 de dezembro, o arranque discreto, a pausa do Natal e a
+  // campanha de 4 de janeiro a 28 de fevereiro, só para psicólogos
+  const caminho = [
+    ['2026-11-10', 0], ['2026-12-13', 0], ['2026-12-19', 10], ['2026-12-25', 10], ['2027-01-03', 10], ['2027-01-24', 41],
+    ['2027-01-31', 55], ['2027-02-14', 80], ['2027-02-28', 110], ['2027-04-20', 110],
+  ];
   verificar(
-    'o caminho da lista: 0 a 27 de fevereiro, 68 três semanas depois e as etapas, sem pausa',
-    [['2027-02-27', 0], ['2027-03-21', 68], ['2027-03-28', 90], ['2027-04-11', 135], ['2027-04-18', 180], ['2027-06-01', 180]].every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
+    'o caminho da lista: 0 até 13 de dezembro, 10 no arranque discreto, parada no Natal, 41 três semanas depois e as etapas (55, 80 e 110)',
+    caminho.every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
+    JSON.stringify(caminho.map(([dia]) => [dia, Math.round(listaEsperada(dia))])),
   );
   verificar(
     'a faturação e os clientes do plano: o lançamento nas duas primeiras semanas e, a 31 de dezembro, os 15 000 € e os 73 clientes',
@@ -42,6 +49,8 @@ executar(async () => {
       inscrever.run(`pessoa${i}@exemplo.test`, 'psicologia', origem, `token-${i}`, momento, momento, `pessoa${i}@exemplo.test`);
     });
     inscrever.run('falta@exemplo.test', 'psicologia', '', 'token-falta', `${diaLisboa(0)}T09:00:00.000Z`, null, 'falta@exemplo.test');
+    // E uma nutricionista confirmada hoje, que não conta para a meta (só os psicólogos contam)
+    inscrever.run('nutri@exemplo.test', 'nutricao', 'instagram', 'token-nutri', `${diaLisboa(0)}T10:00:00.000Z`, `${diaLisboa(0)}T10:00:00.000Z`, 'nutri@exemplo.test');
     // 60 visitas nos últimos 7 dias
     const visitar = base.bd.prepare('INSERT INTO visitas_principal (dia, pagina, origem, total) VALUES (?, ?, ?, ?)');
     for (let n = 0; n < 6; n++) visitar.run(diaLisboa(-n), 'inicio', 'instagram', 10);
@@ -51,12 +60,15 @@ executar(async () => {
       'o Início abre com o menu de todas as páginas, e o Início marcado',
       marcada(html, 'Início') && ['/painel/clientes', '/painel/metas', '/painel/lancamento', '/painel/origens', '/painel/definicoes'].every((ligacao) => html.includes(`href="${ligacao}"`)),
     );
-    verificar('antes de abrir, conta os confirmados contra os 180', /class="numero__valor">6 <span class="numero__de">de 180<\/span>/.test(html));
+    verificar(
+      'antes de abrir, conta os psicólogos confirmados contra os 110, sem a nutricionista',
+      /Psicólogos confirmados<\/p><p class="numero__valor">6 <span class="numero__de">de 110<\/span>/.test(html) && html.includes('Só contam os psicólogos, como a meta'),
+    );
     verificar(
       'e os dos últimos 7 dias, face aos 7 anteriores, e quantos visitantes confirmaram',
       /Confirmados nos últimos 7 dias<\/p><p class="numero__valor">3<\/p>/.test(html) && html.includes('▲ +2 face aos 7 dias anteriores') && html.includes('5 % confirmaram a inscrição'),
     );
-    verificar('o gráfico mostra o real e o plano', html.includes('A caminho dos 180 confirmados') && html.includes('class="tendencia__real"') && html.includes('class="tendencia__plano"'));
+    verificar('o gráfico mostra o real e o plano', html.includes('A caminho dos 110 psicólogos confirmados') && html.includes('class="tendencia__real"') && html.includes('class="tendencia__plano"'));
     verificar('e de onde vêm os confirmados', /<span class="partes__nome">Instagram<\/span><span class="partes__valor">4<\/span>/.test(html));
     verificar('sem pedidos por rever nem clientes a cobrar, não há nada à espera', html.includes('Nada à tua espera'));
 
@@ -80,7 +92,7 @@ executar(async () => {
       html.includes(`<strong>${noMes}</strong> de 1`) && html.includes('✓</span> Cumprida') && /▼<\/span> Atrás|•<\/span> Ainda é cedo/.test(html) && !html.includes('Pedidos de site</span>'),
     );
     html = await pagina('/painel/metas', admin);
-    verificar('a página das metas tem o formulário dos próximos meses e o plano', html.includes('Guardar as metas de') && html.includes('O plano') && html.includes('90 confirmados até 28 de março'));
+    verificar('a página das metas tem o formulário dos próximos meses e o plano', html.includes('Guardar as metas de') && html.includes('O plano') && html.includes('Lista de lançamento (psicólogos confirmados):') && html.includes('55 até 31 de janeiro · 80 até 14 de fevereiro · 110 até 28 de fevereiro'));
     await guardar({ inscritos: '1', visitas: '' , pedidos: '0', clientes: '0', faturacao: '0' });
     verificar('em branco, a meta marcada sai (volta a valer a sugerida pelo plano)', !('visitas' in guardadas()));
     base.fechar();

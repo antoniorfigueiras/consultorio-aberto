@@ -89,12 +89,12 @@ async function paraFazer() {
   return itens;
 }
 
-// Antes de abrir: a lista de lançamento a caminho dos 180
+// Antes de abrir: a lista de lançamento a caminho dos 110 psicólogos (só eles contam, como na meta: lib/numeros/meta.js)
 function AntesDeAbrir({ hoje }) {
   const lista = numerosDaLista(hoje);
   const { etapa } = lista;
   const ritmo = lista.ultimos7 / 7;
-  // Antes de o plano começar (o Instagram, a 27 de fevereiro), ainda não há "à frente" nem "atrás"
+  // Antes de o plano começar (o arranque discreto, a 14 de dezembro), ainda não há "à frente" nem "atrás"
   const comecou = lista.esperadoHoje > 0;
   const doPlano = comecou
     ? faceAoPlano(lista.confirmados - lista.esperadoHoje, numero)
@@ -109,12 +109,12 @@ function AntesDeAbrir({ hoje }) {
     <>
       <div className="numeros numeros--painel">
         <NumeroDoPainel
-          rotulo="Confirmados na lista"
+          rotulo="Psicólogos confirmados"
           valor={numero(lista.confirmados)}
           de={`de ${META.lista}`}
           progresso={lista.confirmados / META.lista}
           marca={comecou ? lista.esperadoHoje / META.lista : undefined}
-          medidor={`${lista.confirmados} de ${META.lista} confirmados. O plano contava com ${lista.esperadoHoje} a esta altura.`}
+          medidor={`${lista.confirmados} de ${META.lista} psicólogos confirmados. O plano contava com ${lista.esperadoHoje} a esta altura.`}
           {...doPlano}
         />
         <NumeroDoPainel
@@ -132,18 +132,24 @@ function AntesDeAbrir({ hoje }) {
           detalhe={lista.visitas7 ? `${percentagem(lista.ultimos7, lista.visitas7)} confirmaram a inscrição` : 'Ainda sem visitas às páginas'}
         />
       </div>
+      {/* Num span, porque a nota é flex: assim o texto e a ligação ficam na mesma linha */}
+      <p className="numeros__nota">
+        <span>
+          Só contam os psicólogos, como a meta. As outras profissões estão na <Link href="/painel/lancamento">Lista de lançamento</Link>.
+        </span>
+      </p>
       {comecou && (
         <p className="numeros__nota">
           <span className="numeros__marca" aria-hidden="true" /> A marca fina na barra é onde o plano contava estar hoje.
         </p>
       )}
 
-      <section className="grupo" aria-label="A caminho dos 180 confirmados">
+      <section className="grupo" aria-label={`A caminho dos ${META.lista} psicólogos confirmados`}>
         <GraficoTendencia
-          titulo={`A caminho dos ${META.lista} confirmados`}
+          titulo={`A caminho dos ${META.lista} psicólogos confirmados`}
           pontos={lista.pontos}
           unidade={['confirmado', 'confirmados']}
-          vazio="O Instagram começa a 27 de fevereiro: a linha real aparece com o primeiro confirmado."
+          vazio="O arranque é a 14 de dezembro: a linha real aparece com o primeiro psicólogo confirmado."
         />
       </section>
 

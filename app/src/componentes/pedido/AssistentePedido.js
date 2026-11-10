@@ -381,8 +381,9 @@ function ZonaDeLargar({ aoLargar, children }) {
 // origem: de onde veio quem está a responder (lib/numeros/origens.js); convite: { codigo, nome, desconto } de quem o convidou, ou null.
 // Antes de abrir (preLancamento), dá para experimentar tudo, mas o último passo inscreve na lista de lançamento em vez de
 // enviar o pedido: as respostas ficam neste browser para o dia em que abrirmos. colega: o código da ligação de um colega
-// da lista que convidou (lib/publico/lancamento.js). piloto: { codigo, ate } de um convite do piloto ainda por usar (lib/publico/piloto.js),
-// que deixa enviar o pedido antes de abrir; pilotoUsado: veio com um convite que já foi usado ou não existe.
+// da lista que convidou (lib/publico/lancamento.js). piloto: { codigo, entrada, anuidade } de um convite do piloto ainda por
+// usar (lib/publico/piloto.js), com o preço de fundador, que deixa enviar o pedido antes de abrir; pilotoUsado: veio com
+// um convite que já foi usado ou não existe.
 // para: 'clinica' quando se chega pelo botão das clínicas (/comecar?para=clinica). profissoes: [{ valor, nome, cor }], as
 // que se podem escolher (as de modelos/site/profissoes.json que não estão escondidas).
 export default function AssistentePedido({ origem = '', convite = null, preLancamento = false, piloto = null, pilotoUsado = false, colega = '', para = '', profissoes = [], precoDominio = '30' }) {
@@ -1009,7 +1010,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         )}
         {piloto && (
           <p className="assistente__convite">
-            <strong>Convite para o piloto.</strong> O teu site é grátis {piloto.ate}, sem compromisso. Em troca, pedimos-te a tua opinião sincera.
+            <strong>Convite para o piloto.</strong> Fazemos o teu site antes de abrirmos, a preço de fundador ({piloto.entrada}&nbsp;€ de entrada e {piloto.anuidade}&nbsp;€
+            por ano), e só pagas depois de o aprovares. Em troca, pedimos-te a tua opinião sincera.
           </p>
         )}
         {fechado && (
@@ -1860,8 +1862,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             </p>
             {piloto ? (
               <p className="passo__ajuda">
-                É o piloto: não pagas nada {piloto.ate}. Depois, se quiseres ficar com o site, passas a fundador; se não, enviamos-te os teus textos e
-                fotografias e não pagas nada.
+                É o piloto, a preço de fundador: {piloto.entrada}&nbsp;€ de entrada, já com o primeiro ano, e {piloto.anuidade}&nbsp;€ por ano. Pagas depois de
+                veres o site e o aprovares; se não o aprovares, não pagas e enviamos-te os teus textos e fotografias.
               </p>
             ) : (
               <p className="passo__ajuda">

@@ -10,11 +10,11 @@ const dia = (iso) => dataCompleta(iso.slice(0, 10));
  * Os convites do piloto, no painel (lib/publico/piloto.js).
  * pediram: [{ id, email, origem, pediuEm }], quem pediu para entrar na página de confirmação da lista e ainda não tem
  * convite: o convite vai por email. convites: [{ codigo, nota, ligacao, mensagem, cliente: { id, nome, publicado } | null,
- * usado, enviadoEm, opiniaoEm, fimEm }]: os outros mandam-se à mão, com a mensagem pronta; depois do pedido, o painel
- * envia o email que pede a opinião e o do fim do piloto. aberto: depois de abrirmos, já não se criam convites.
- * semEmail: o envio de emails ainda não está ligado.
+ * usado, enviadoEm, opiniaoEm }]: os outros mandam-se à mão, com a mensagem pronta; com o site publicado, o painel envia
+ * o email que pede a opinião. preco: { entrada, anuidade }, o de fundador. aberto: depois de abrirmos, já não se criam
+ * convites. semEmail: o envio de emails ainda não está ligado.
  */
-export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maximoNota, semEmail }) {
+export default function ConvitesDoPiloto({ convites, pediram, preco, aberto, maximoNota, semEmail }) {
   const router = useRouter();
   const [nota, setNota] = useState('');
   const [erro, setErro] = useState('');
@@ -63,9 +63,9 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
     router.refresh();
   }
 
-  // O email que pede a opinião ("opiniao") ou o do fim do piloto ("fim"), a quem já fez o pedido
-  async function enviarEmail(convite, tipo) {
-    const resultado = await pedir(`/api/piloto/${convite.codigo}/email`, comJson({ tipo }));
+  // O email que pede a opinião, a quem já tem o site publicado
+  async function pedirOpiniao(convite) {
+    const resultado = await pedir(`/api/piloto/${convite.codigo}/email`, comJson({ tipo: 'opiniao' }));
     if (!resultado) return;
     setMensagem(resultado.ok ? { tipo: 'ok', texto: `Email enviado a ${convite.cliente.nome}.` } : { tipo: 'erro', texto: resultado.erro ?? 'Não foi possível enviar.' });
     router.refresh();
@@ -96,7 +96,6 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
           Pedido feito: <a href={`/painel/${convite.cliente.id}`}>{convite.cliente.nome}</a>
           {!convite.cliente.publicado && ' (ainda por publicar)'}
           {convite.opiniaoEm && ` · Opinião pedida a ${dia(convite.opiniaoEm)}`}
-          {convite.fimEm && ` · Fim avisado a ${dia(convite.fimEm)}`}
         </>
       );
     }
@@ -108,9 +107,10 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
     <section className="grupo" aria-labelledby="t-piloto">
       <h2 id="t-piloto">O piloto</h2>
       <p className="campo__ajuda">
-        Antes de abrir, 5 profissionais (2 psicólogos e 1 de cada uma das outras profissões) fazem o site sem pagar, em troca da opinião deles, escolhidos pelo post 14 (&quot;Comenta PILOTO&quot;) e pela lista. Cada convite serve para um pedido, mesmo com o /comecar
-        fechado. O site fica grátis {ate}; para ficar com ele, a pessoa passa a fundador. Só a quem não conheces pessoalmente (marketing/plano.md, &quot;O
-        piloto&quot;).
+        Antes de abrir, 5 psicólogos fazem o site a preço de fundador ({preco.entrada}&nbsp;€ de entrada, com o 1.º ano, e {preco.anuidade}&nbsp;€ por ano), em troca da opinião
+        deles, escolhidos pelo post 14 (&quot;Comenta PILOTO&quot;) e pela lista. Cada convite serve para um pedido, mesmo com o /comecar fechado, e o pedido já fica
+        como fundador. Pagam como os outros, depois de aprovarem o site; se não o aprovarem, cancelas o pedido. Só a quem não conheces pessoalmente
+        (marketing/plano.md, &quot;O piloto&quot;).
       </p>
       {semEmail && <p className="nota-app">O envio de emails ainda não está ligado (producao/LEIA-ME.md, passo 9): por agora, os convites mandam-se à mão.</p>}
 
@@ -163,11 +163,8 @@ export default function ConvitesDoPiloto({ convites, pediram, ate, aberto, maxim
                 )}
                 {convite.cliente?.publicado && (
                   <div className="convite-piloto__acoes">
-                    <button type="button" className="botao botao--contorno botao--pequeno" onClick={() => enviarEmail(convite, 'opiniao')} disabled={ocupado || semEmail}>
+                    <button type="button" className="botao botao--contorno botao--pequeno" onClick={() => pedirOpiniao(convite)} disabled={ocupado || semEmail}>
                       {convite.opiniaoEm ? 'Pedir a opinião outra vez' : 'Pedir a opinião'}
-                    </button>
-                    <button type="button" className="botao botao--texto botao--pequeno" onClick={() => enviarEmail(convite, 'fim')} disabled={ocupado || semEmail}>
-                      {convite.fimEm ? 'Avisar do fim outra vez' : 'Avisar do fim do piloto'}
                     </button>
                   </div>
                 )}

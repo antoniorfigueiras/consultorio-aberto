@@ -45,7 +45,12 @@
       <div class="pre__texto">
         <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
         <h1 id="t-inicio">Sites para <em class="sublinhado">psicólogos<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em>, prontos em 3&nbsp;dias úteis.</h1>
-        <p class="pre__sub">Feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas. Vês o site pronto antes de pagar.</p>
+        <p class="pre__sub">Feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas.</p>
+        <ol class="pre__passos" aria-label="Como funciona">
+          <li><span aria-hidden="true">1</span>Respondes em 3 minutos</li>
+          <li><span aria-hidden="true">2</span>Revemos em 3 dias úteis</li>
+          <li><span aria-hidden="true">3</span>Aprovas, e só então pagas</li>
+        </ol>
         <p class="pre__outras">Também para nutricionistas, fisioterapeutas e terapeutas da fala.</p>
       </div>
       <div class="bilhete">
@@ -203,8 +208,26 @@
     </div>
   </section>
 
+  <!-- ========== Quem está por trás: antes de abrir não há clientes nem testemunhos, e a confiança vem de uma pessoa.
+       O nome é o dos termos (responsavel, em config.json) ========== -->
+  <section class="seccao seccao--linho pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
+    <div class="contentor pre__quem">
+      <div>
+        <p class="sobretitulo">Quem está por trás</p>
+        <h2 id="t-quem">Uma pessoa, <em>não uma plataforma</em>.</h2>
+      </div>
+      <div class="pre__carta">
+        <p>Olá! Quem abre consultório costuma ter duas saídas para ter um site: semanas a lutar com um construtor de sites, ou centenas de euros a uma agência. E, no fim, muitas vezes, um site que não mostra a cédula, esquece o registo na ERS e continua a dizer «aceito novos pacientes» quando a agenda já encheu.</p>
+        <p>O Consultório Aberto é a terceira saída. Respondes a umas perguntas, eu revejo o teu site à mão, linha a linha, contra as regras da Ordem, e só o publico quando o aprovares. A partir daí, mudas tu as vagas no telemóvel, num toque.</p>
+        <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na fila, escreve-me.</p>
+        <p class="pre__assinatura">{{responsavel}}</p>
+        <a class="botao botao--secundario botao--pequeno" href="{{mensagemLink}}">Enviar mensagem</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== As perguntas de quem ainda está a decidir se entra na lista ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
+  <section class="seccao pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
         <p class="sobretitulo">Perguntas</p>

@@ -57,7 +57,7 @@ export default async function Metas() {
           <h2 id="t-plano">O plano</h2>
           <ul className="lista-simples plano-resumo">
             <li>
-              <strong>Lista de lançamento:</strong> {ETAPAS_DA_LISTA.map((etapa) => `${etapa.confirmados} confirmados até ${diaLongo(etapa.ate)}`).join(' · ')}.
+              <strong>Lista de lançamento (psicólogos confirmados):</strong> {ETAPAS_DA_LISTA.map((etapa) => `${etapa.confirmados} até ${diaLongo(etapa.ate)}`).join(' · ')}.
             </li>
             <li>
               <strong>Lançamento (19 a 25 de abril):</strong> 22 vendas, das quais 6 fundadores (~{euros(2978)}), que entram nas duas semanas seguintes.

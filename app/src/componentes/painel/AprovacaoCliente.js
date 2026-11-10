@@ -59,7 +59,7 @@ export default function AprovacaoCliente({ cliente: inicial, versao, seccoes, wh
   const textoDoWhatsapp =
     (aprovacao?.envios ?? 1) > 1
       ? `Olá ${primeiroNome}! O teu site já tem as alterações. Vê-o e diz-nos se o aprovas: ${link}`
-      : `Olá ${primeiroNome}! O teu site está pronto. Vê-o e diz-nos se o aprovas: ${link}\n\nSe quiseres mudar alguma coisa, pedes lá mesmo. ${cliente.dados?.piloto === 'sim' ? 'Depois de o aprovares, publicamos.' : 'Depois de o aprovares, pagas a entrada e publicamos.'}`;
+      : `Olá ${primeiroNome}! O teu site está pronto. Vê-o e diz-nos se o aprovas: ${link}\n\nSe quiseres mudar alguma coisa, pedes lá mesmo. Depois de o aprovares, pagas a entrada e publicamos.`;
 
   return (
     <section className="grupo aprovacao-cliente" aria-labelledby="t-aprovacao">

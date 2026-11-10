@@ -1,13 +1,17 @@
 import { listaDeLancamento, listarClientes, metasGuardadas, pagamentosPorCliente, visitasPrincipalPorDia } from '../base/bd';
 import { agoraEmLisboa, somarDias } from '../agenda/disponibilidade';
 import { dataDoLancamento } from '../publico/lancamento';
-import { FIM_DA_META, LANCAMENTO_PREVISTO, clientesEsperados, faturacaoEsperada, listaEsperada } from './meta';
+import { FIM_DA_META, LANCAMENTO_PREVISTO, clientesEsperados, contaParaALista, faturacaoEsperada, listaEsperada } from './meta';
 
 // As metas de cada mês, que se marcam no painel (/painel/metas) e aparecem no Início. Cada indicador conta-se a partir
 // da base de dados; sem meta marcada, vale a sugerida pelo plano (lib/numeros/meta.js), quando o plano diz alguma coisa
 // sobre esse mês. Uma meta 0 quer dizer "sem meta" nesse mês.
 export const INDICADORES = {
-  inscritos: { nome: 'Confirmados na lista', unidade: 'confirmados', ajuda: 'Inscrições na lista de lançamento confirmadas no mês.' },
+  inscritos: {
+    nome: 'Psicólogos confirmados na lista',
+    unidade: 'confirmados',
+    ajuda: 'Inscrições de psicólogos na lista de lançamento confirmadas no mês. As outras profissões não contam, como na meta da lista.',
+  },
   visitas: { nome: 'Visitas às páginas para psicólogos', unidade: 'visitas', ajuda: 'A página principal, a calculadora, o /comecar e os guias.' },
   pedidos: { nome: 'Pedidos de site', unidade: 'pedidos', ajuda: 'Pedidos feitos no /comecar.' },
   clientes: { nome: 'Clientes novos', unidade: 'clientes', ajuda: 'Pagaram a entrada no mês.' },
@@ -35,7 +39,7 @@ export const nomeDoMes = (mes) => new Intl.DateTimeFormat('pt-PT', { month: 'lon
 export function realPorMes() {
   const porMes = {};
   const mes = (chave) => (porMes[chave] ??= ZERO());
-  for (const inscrito of listaDeLancamento()) if (inscrito.confirmadoEm) mes(mesDe(diaEmLisboa(inscrito.confirmadoEm))).inscritos++;
+  for (const inscrito of listaDeLancamento()) if (inscrito.confirmadoEm && contaParaALista(inscrito)) mes(mesDe(diaEmLisboa(inscrito.confirmadoEm))).inscritos++;
   for (const visita of visitasPrincipalPorDia('0000-00-00')) mes(mesDe(visita.dia)).visitas += visita.total;
   for (const cliente of listarClientes()) if (cliente.estado !== 'exemplo') mes(mesDe(diaEmLisboa(cliente.criadoEm))).pedidos++;
   const pagantes = {};

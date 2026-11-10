@@ -5,14 +5,14 @@ import { quemConvida, valorDoConvite } from '@/lib/publico/convites';
 import { colegaQueConvida, preLancamento } from '@/lib/publico/lancamento';
 import { configPrincipal, profissoesVisiveis } from '@/lib/sites/modelo';
 import { origemPrincipal } from '@/lib/numeros/origens';
-import { ateQuandoEGratis, conviteDePilotoLivre } from '@/lib/publico/piloto';
+import { conviteDePilotoLivre, precoDoPiloto } from '@/lib/publico/piloto';
 
 export const metadata = { title: 'O teu site · Consultório Aberto' };
 
 // Com ?convite=<código>, o assistente diz quem convidou e o pedido fica ligado a essa pessoa (lib/publico/convites.js).
 // Antes de abrir (lib/publico/lancamento.js), dá para experimentar, mas o último passo inscreve na lista de lançamento em vez de
 // enviar o pedido (com o colega da lista que convidou, se vier por ?colega=<código>). Com um convite do piloto
-// (?piloto=<código>, lib/publico/piloto.js), envia o pedido mesmo antes de abrir.
+// (?piloto=<código>, lib/publico/piloto.js), envia o pedido mesmo antes de abrir, e diz o preço de fundador.
 export default async function Comecar({ searchParams }) {
   const { de, convite, colega, para, piloto } = await searchParams;
   const convidou = quemConvida(convite);
@@ -26,7 +26,7 @@ export default async function Comecar({ searchParams }) {
         origem={origem}
         convite={convidou ? { codigo, nome: convidou.dados.nome, desconto: valorDoConvite() } : null}
         preLancamento={preLancamento()}
-        piloto={doPiloto ? { codigo: doPiloto.codigo, ate: ateQuandoEGratis() } : null}
+        piloto={doPiloto ? { codigo: doPiloto.codigo, ...precoDoPiloto() } : null}
         pilotoUsado={Boolean(piloto) && !doPiloto && preLancamento()}
         colega={codigoDoColega}
         para={para === 'clinica' ? 'clinica' : ''}

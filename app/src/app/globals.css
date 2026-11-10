@@ -3478,11 +3478,6 @@ h2 + .seguranca__titulo {
   color: var(--grafite);
 }
 
-.estado-pagamento--piloto {
-  background: var(--salva);
-  color: var(--grafite);
-}
-
 /* Numa linha só sua, por baixo da informação do cliente (que já ocupa a linha toda) */
 .cartao-cliente__pagamento {
   margin-top: 2px;

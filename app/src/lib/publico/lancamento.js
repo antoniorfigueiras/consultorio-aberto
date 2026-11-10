@@ -210,18 +210,18 @@ function perguntaHtml(inscrito) {
   </section>`;
 }
 
-// O pedido para entrar no piloto (lib/publico/piloto.js), na página de confirmação: para as profissões que fazemos (não para
-// "outra"), e sem JavaScript. A caixa
+// O pedido para entrar no piloto (lib/publico/piloto.js, pago a preço de fundador), na página de confirmação: para as
+// profissões que fazemos (não para "outra"), e sem JavaScript. A caixa
 // é o consentimento para o email do convite, porque a inscrição na lista só promete o email do lançamento.
 function pilotoHtml(inscrito) {
   if (!Object.hasOwn(profissoesVisiveis(), inscrito.profissao)) return '';
   if (inscrito.pilotoEm) {
     return '<section class="pergunta" id="piloto"><p class="pergunta__obrigado"><strong>Pediste para entrar no piloto.</strong> Se fores um dos escolhidos, recebes o convite por email.</p></section>';
   }
-  const dias = Number(configPrincipal().diasPrecoLancamento) || 30;
+  const config = configPrincipal();
   return `<section class="pergunta" id="piloto" aria-labelledby="t-piloto">
     <h2 id="t-piloto">Queres entrar no piloto?</h2>
-    <p>Antes de abrirmos, vamos fazer o site a 5 profissionais da lista sem pagarem nada, em troca da opinião sincera deles. O site fica grátis até ${dias} dias depois do lançamento, sem compromisso.</p>
+    <p>Antes de abrirmos, vamos fazer o site a 5 profissionais da lista, em troca da opinião sincera deles. É a preço de fundador, ${escapar(config.precoFundador)}&nbsp;€ de entrada e ${escapar(config.anuidadeFundador)}&nbsp;€ por ano, e só se paga depois de aprovar o site.</p>
     <form method="post" action="/api/lancamento/piloto">
       <input type="hidden" name="t" value="${escapar(inscrito.token)}">
       <label class="pergunta__opcao"><input type="checkbox" name="piloto" value="sim" required> Quero ser convidado. Aceito receber um email com o convite, se for um dos escolhidos.</label>

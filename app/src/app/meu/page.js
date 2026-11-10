@@ -97,9 +97,7 @@ export default async function Meu({ searchParams }) {
       // No primeiro mês, o cartão «Põe a app pronta» começa por «O teu site está no ar» (componentes/app/AppPronta.js)
       publicadoHaPouco={publicado && Date.now() - Date.parse(cliente.publicadoEm ?? 0) < 30 * 86_400_000}
       // O site enviado para aprovar (lib/pagamentos/aprovacao.js), enquanto não está publicado
-      aprovacao={
-        cliente.estado === 'por_rever' && cliente.dados.aprovacao?.estado ? { estado: cliente.dados.aprovacao.estado, piloto: cliente.dados.piloto === 'sim' } : null
-      }
+      aprovacao={cliente.estado === 'por_rever' && cliente.dados.aprovacao?.estado ? { estado: cliente.dados.aprovacao.estado } : null}
       linkSite={publicado ? urlDoSite(cliente) : null}
       linkAjuda={linkDeMensagem(config, `${quemEscreve} Queria mudar no ${clinica ? 'nosso' : 'meu'} site: `)}
       partilha={

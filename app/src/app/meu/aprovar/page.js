@@ -54,7 +54,7 @@ export default async function Aprovar() {
             nome={clinica ? '' : dados.nome.trim().split(/\s+/)[0]}
             clinica={clinica}
             falta={listaDoQueFalta(faltaLegal(dados))}
-            precos={dados.piloto === 'sim' ? null : precos}
+            precos={precos}
             pagamento={{ iban: config.iban ?? '', titular: config.titularIban || config.responsavel || '', mbway: config.mbway ?? '' }}
             online={online}
             seccoes={SECCOES_DAS_ALTERACOES}

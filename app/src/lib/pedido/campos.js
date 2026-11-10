@@ -167,7 +167,7 @@ export const CAMPOS = {
       { valor: 'nao', nome: 'Não' },
       { valor: 'sim', nome: 'Sim, entrou por um convite do piloto' },
     ],
-    ajuda: 'Fica sozinho em "Sim" quando o pedido chega por um convite do piloto. Sem pagamentos, o site não fica "A cobrar". Se passar a fundador, regista a entrada como sempre.',
+    ajuda: 'Fica sozinho em "Sim" quando o pedido chega por um convite do piloto, e o pedido fica logo como fundador, com o preço de fundador (em "Mais"). Paga como os outros, depois de aprovar o site.',
   },
 };
 

@@ -1,23 +1,23 @@
 import { randomInt } from 'node:crypto';
 import { convitePiloto, convitePilotoDoInscrito, criarConvitePiloto, inscritoPorId, marcarEmailDoPiloto, obterCliente } from '../base/bd';
 import { urlPublico } from '../base/caminhos';
-import { diaPorExtenso } from '../agenda/disponibilidade';
 import { enviarEmail } from '../base/email';
 import { emailComMarca } from '../base/emailHtml';
-import { fimDoPrecoDeLancamento, preLancamento } from './lancamento';
+import { preLancamento } from './lancamento';
 import { configPrincipal } from '../sites/modelo';
 import { urlDoSite } from './rede';
 
-// O piloto (decidido a 3/11/2026): antes de abrirmos, 5 psicólogos fazem o site sem pagar, em troca da opinião deles,
-// para a app ser testada por pessoas reais antes de haver vendas. Escolhem-se pelo Instagram (o post 14, "Comenta
-// PILOTO") e pela lista. Cada um recebe um convite (/comecar?piloto=<código>) que serve para um pedido. O site fica
-// grátis até ao fim do preço de lançamento; para ficar com ele, a pessoa passa a fundador, já com a atividade aberta.
-// O pedido fica com "piloto": "sim" (lib/pedido/campos.js), e os pagamentos não o contam como "a cobrar" enquanto não houver
-// nenhum (lib/pagamentos/pagamentos.js).
+// O piloto (decidido a 3/11/2026, pago desde 9/11/2026: pesquisa/17-avaliacao-e-plano.md, «O piloto pago»): antes de
+// abrirmos, 5 psicólogos fazem o site a preço de fundador, em troca da opinião deles, para a app ser testada por pessoas
+// reais e para sabermos se pagam. Escolhem-se pelo Instagram (o post 14, "Comenta PILOTO") e pela lista. Cada um recebe
+// um convite (/comecar?piloto=<código>) que serve para um pedido. O pedido fica com "piloto": "sim" (lib/pedido/campos.js)
+// e já como fundador, com o preço de fundador (app/api/pedidos/route.js e lib/pagamentos/fundadores.js). Paga-se como
+// nos outros pedidos, depois de aprovar o site (lib/pagamentos/aprovacao.js e cobrancas.js): se não o aprovar, não paga
+// e não fica com ele. Por isso a atividade abre antes do piloto.
 //
 // Os emails: a lista de lançamento só promete o email do lançamento, por isso o convite só vai por email a quem pediu
 // para entrar no piloto, na página de confirmação (lib/publico/lancamento.js). Os outros recebem-no à mão, pela mensagem pronta.
-// Depois do pedido, já são clientes: o painel envia-lhes o email que pede a opinião e o do fim do piloto.
+// Depois do pedido, já são clientes: com o site publicado, o painel envia-lhes o email que pede a opinião.
 
 const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789';
 const TAMANHO = 10;
@@ -42,24 +42,24 @@ export function novoConviteDePiloto(nota, inscritoId = null) {
   throw new Error('Não foi possível criar o convite do piloto.');
 }
 
-// Até quando o site do piloto é grátis: "até 20 de maio de 2027" depois de abrirmos, ou "até 30 dias depois do
-// lançamento" enquanto não há data (dataDoLancamento em config.json)
-export function ateQuandoEGratis() {
-  const fim = fimDoPrecoDeLancamento();
-  if (fim) return `até ${diaPorExtenso(fim, { day: 'numeric', month: 'long', year: 'numeric' })}`;
-  return `até ${Number(configPrincipal().diasPrecoLancamento) || 30} dias depois do lançamento`;
+// O preço do piloto, o de fundador (precoFundador e anuidadeFundador em config.json): { entrada, anuidade }
+export function precoDoPiloto() {
+  const config = configPrincipal();
+  return { entrada: config.precoFundador, anuidade: config.anuidadeFundador };
 }
 
 // A ligação do convite, com a origem "piloto" para o painel
 export const ligacaoDoPiloto = (codigo, origem = '') => `${urlPublico() || origem}/comecar?piloto=${codigo}&de=piloto`;
 
-const condicoes = () =>
-  `O site fica grátis ${ateQuandoEGratis()}, sem compromisso. Se depois quiseres ficar com ele, passas a fundador, com um preço só para os primeiros. Se não, não pagas nada e enviamos-te os teus textos e fotografias.`;
+function condicoes() {
+  const { entrada, anuidade } = precoDoPiloto();
+  return `É a preço de fundador: ${entrada} € de entrada, já com o primeiro ano, e ${anuidade} € por ano depois, enquanto renovares. Só pagas depois de veres o site e o aprovares. Se não o aprovares, não pagas e não ficas com ele: enviamos-te os teus textos e fotografias.`;
+}
 
 // A mensagem pronta para mandar à mão, do Instagram do projeto (a quem comentou PILOTO ou mandou mensagem) ou do ola@
 export const mensagemDoPiloto = (ligacao) =>
   [
-    'Olá! Obrigado por quereres entrar no piloto do Consultório Aberto: és um dos escolhidos. Fazemos o teu site sem pagares nada e, em troca, pedimos-te a tua opinião sincera.',
+    'Olá! Obrigado por quereres entrar no piloto do Consultório Aberto: és um dos escolhidos. Fazemos o teu site antes de abrirmos e, em troca, pedimos-te a tua opinião sincera.',
     condicoes(),
     `Este link é só teu e serve para um pedido: ${ligacao}`,
   ].join('\n\n');
@@ -77,7 +77,7 @@ export const emailDoConvite = (ligacao) =>
     'O teu convite para o piloto do Consultório Aberto',
     [
       'Olá!',
-      'Pediste para entrar no piloto do Consultório Aberto, e gostávamos muito de contar contigo. Fazemos o teu site sem pagares nada e, em troca, pedimos-te a tua opinião sincera.',
+      'Pediste para entrar no piloto do Consultório Aberto, e gostávamos muito de contar contigo. Fazemos o teu site antes de abrirmos e, em troca, pedimos-te a tua opinião sincera.',
       condicoes(),
       `Começa aqui. O link é só teu e serve para um pedido: ${ligacao}`,
       'Se tiveres alguma dúvida, responde a este email.',
@@ -89,12 +89,14 @@ export const emailDoConvite = (ligacao) =>
 const saudacao = (cliente) => (cliente.dados.tipo === 'clinica' ? 'Olá!' : `Olá, ${String(cliente.dados.nome ?? '').trim().split(/\s+/)[0]}!`);
 const RODAPE_CLIENTE = 'Recebes este email porque o teu site faz parte do piloto do Consultório Aberto.';
 
-// Depois de o site estar publicado: as cinco perguntas do piloto (marketing/plano.md, "O piloto")
+// Depois de o site estar publicado: as seis perguntas do piloto (marketing/plano.md, "O piloto"). A 4 é sobre o preço
+// normal (o de uma clínica, numa clínica), porque o do piloto é o de fundador; a 6, sobre o plano mensal (pesquisa/17)
 export function emailDaOpiniao(cliente, origem = '') {
   const config = configPrincipal();
+  const normal = cliente.dados.tipo === 'clinica' ? { entrada: config.precoClinica, anuidade: config.anuidadeClinica } : { entrada: config.preco, anuidade: config.anuidade };
   const site = urlDoSite(cliente).startsWith('http') ? urlDoSite(cliente) : `${urlPublico() || origem}${urlDoSite(cliente)}`;
   return email(
-    'Cinco perguntas sobre o teu site',
+    'Seis perguntas sobre o teu site',
     [
       saudacao(cliente),
       `O teu site já está no ar: ${site}`,
@@ -103,31 +105,12 @@ export function emailDaOpiniao(cliente, origem = '') {
         '1. O que foi mais difícil ou confuso quando pediste o site?',
         '2. O site parece teu? O que mudavas?',
         '3. Mostravas este site a um paciente? Porquê?',
-        `4. Pagavas ${config.precoLancamento} € por ele, e ${config.anuidadeLancamento} € por ano? O que faltava para dizeres que sim?`,
+        `4. Pagavas o preço normal, ${normal.entrada} € e ${normal.anuidade} € por ano? O que faltava para dizeres que sim?`,
         '5. Na app, o que usaste e o que ficou por perceber?',
+        '6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?',
       ].join('\n'),
       'Se preferires, combinamos 15 minutos ao telefone.',
       'Obrigado!\nConsultório Aberto',
-    ].join('\n\n'),
-    RODAPE_CLIENTE,
-  );
-}
-
-// Perto do fim: passar a fundador, ou deixar o site sair do ar
-export function emailDoFim(cliente) {
-  const config = configPrincipal();
-  const preco =
-    cliente.dados.tipo === 'clinica'
-      ? 'passam a fundadores, com um preço só para os primeiros, que combinamos convosco'
-      : `passas a fundador: ${config.precoFundador} € de entrada, já com o primeiro ano, e ${config.anuidadeFundador} € por ano depois, enquanto renovares`;
-  return email(
-    'O teu piloto está a acabar',
-    [
-      saudacao(cliente),
-      `Obrigado por teres entrado no piloto. O teu site é grátis ${ateQuandoEGratis()}.`,
-      `Para ficares com ele, ${preco}. Responde a este email e tratamos de tudo.`,
-      'Se não quiseres, não precisas de fazer nada: nesse dia, o site sai do ar e enviamos-te os teus textos e fotografias.',
-      'Consultório Aberto',
     ].join('\n\n'),
     RODAPE_CLIENTE,
   );
@@ -152,16 +135,16 @@ export async function enviarConviteDePiloto(inscritoId, origem = '') {
 }
 
 /**
- * Envia a um cliente do piloto o email que pede a opinião ("opiniao") ou o do fim do piloto ("fim"). Só depois de o site
- * estar publicado. Devolve { convite } ou { erro, estado }.
+ * Envia a um cliente do piloto o email que pede a opinião ("opiniao"), o único que há desde que o piloto é pago (o do fim
+ * do piloto grátis saiu a 10/11/2026). Só depois de o site estar publicado. Devolve { convite } ou { erro, estado }.
  */
 export async function enviarEmailDoPiloto(codigo, tipo, origem = '') {
-  if (!['opiniao', 'fim'].includes(tipo)) return { erro: 'Email desconhecido.', estado: 400 };
+  if (tipo !== 'opiniao') return { erro: 'Email desconhecido.', estado: 400 };
   const convite = convitePiloto(codigo);
   const cliente = convite?.clienteId ? obterCliente(convite.clienteId) : null;
   if (!cliente) return { erro: 'Este convite ainda não tem um pedido.', estado: 404 };
   if (cliente.estado !== 'publicado') return { erro: 'Publica o site primeiro.', estado: 409 };
-  const mensagem = tipo === 'opiniao' ? emailDaOpiniao(cliente, origem) : emailDoFim(cliente);
+  const mensagem = emailDaOpiniao(cliente, origem);
   if (!(await enviarEmail({ para: cliente.dados.email, ...mensagem }))) return { erro: 'O email não saiu. Tenta outra vez daqui a pouco.', estado: 502 };
   marcarEmailDoPiloto(codigo, tipo);
   return { convite: convitePiloto(codigo) };

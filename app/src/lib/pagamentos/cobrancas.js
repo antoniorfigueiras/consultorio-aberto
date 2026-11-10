@@ -11,9 +11,12 @@ import { euros, paraCentimos } from './pagamentos';
 
 export const METODOS = { multibanco: 'referência Multibanco', mbway: 'MB Way' };
 
-/** A entrada a pagar agora ({ tipo, valorCentimos }): com o site aprovado e por publicar, sem pagamento da entrada, e fora do piloto */
+/**
+ * A entrada a pagar agora ({ tipo, valorCentimos }): com o site aprovado e por publicar, e sem pagamento da entrada. Também
+ * no piloto, que é pago a preço de fundador (lib/publico/piloto.js)
+ */
 export function entradaPorPagar(cliente) {
-  if (cliente.estado !== 'por_rever' || cliente.dados.aprovacao?.estado !== 'aprovado' || cliente.dados.piloto === 'sim') return null;
+  if (cliente.estado !== 'por_rever' || cliente.dados.aprovacao?.estado !== 'aprovado') return null;
   if (pagamentosDoCliente(cliente.id).some((pagamento) => pagamento.tipo === 'entrada')) return null;
   const valorCentimos = paraCentimos(precosDoCliente(fundadorDoCliente(cliente.id), cliente).entrada);
   return valorCentimos ? { tipo: 'entrada', valorCentimos } : null;

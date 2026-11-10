@@ -10,7 +10,7 @@ const dataPorExtenso = (iso) => (iso ? new Intl.DateTimeFormat('pt-PT', { day: '
  * A página de aprovação, na app (app/meu/aprovar/page.js e lib/pagamentos/aprovacao.js): o site num telemóvel (e em ecrã inteiro),
  * "Aprovar o site" (com a confirmação dos dados e das fotografias, o preço e como pagar) e "Pedir alterações".
  * inicial: { estado, aprovadoEm, ultimaAlteracao }; versao: a do site à vista (a aprovação confere-a no servidor);
- * falta: o que a lei pede e falta no site ("o registo na ERS e o NIF"); precos: { entrada, anuidade } (null no piloto);
+ * falta: o que a lei pede e falta no site ("o registo na ERS e o NIF"); precos: { entrada, anuidade } (no piloto, os de fundador);
  * pagamento: { iban, titular, mbway }, vazios enquanto não houver; online: com o serviço de pagamentos ligado
  * (lib/pagamentos/cobrancas.js), { referencia (a por pagar, se houver), pagoEm (se já pagou), telemovel (para o MB Way) }.
  */
@@ -72,10 +72,10 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
       <h1 className="titulo-pagina">{titulo}</h1>
       {estado === 'aprovado' ? (
         <p className="intro">
-          A {dataPorExtenso(aprovadoEm)}. {precos ? 'Assim que o pagamento chegar, publicamos o site e avisamos-te.' : 'Publicamos o site em breve e avisamos-te.'}
+          A {dataPorExtenso(aprovadoEm)}. Assim que o pagamento chegar, publicamos o site e avisamos-te.
         </p>
       ) : (
-        <p className="intro">Vê-o como os pacientes o vão ver. Se gostares, aprova-o; se quiseres mudar alguma coisa, diz-nos. {precos ? 'Depois de o aprovares, pagas a entrada e publicamos.' : 'Depois de o aprovares, publicamos.'}</p>
+        <p className="intro">Vê-o como os pacientes o vão ver. Se gostares, aprova-o; se quiseres mudar alguma coisa, diz-nos. Depois de o aprovares, pagas a entrada e publicamos.</p>
       )}
       {mensagem && (
         <div className={`aviso aviso--${mensagem.tipo}`} role={mensagem.tipo === 'erro' ? 'alert' : 'status'}>
@@ -107,18 +107,16 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
       </div>
 
       {estado === 'aprovado' ? (
-        precos && (
-          <section className="grupo" aria-labelledby="t-pagar">
-            {online ? (
-              <PagarEntrada precos={precos} pagamento={pagamento} online={online} />
-            ) : (
-              <>
-                <h2 id="t-pagar">Como pagar</h2>
-                <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} />
-              </>
-            )}
-          </section>
-        )
+        <section className="grupo" aria-labelledby="t-pagar">
+          {online ? (
+            <PagarEntrada precos={precos} pagamento={pagamento} online={online} />
+          ) : (
+            <>
+              <h2 id="t-pagar">Como pagar</h2>
+              <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} />
+            </>
+          )}
+        </section>
       ) : (
         <>
           <section className="grupo" aria-labelledby="t-aprovar">
@@ -132,19 +130,15 @@ export default function AprovarSite({ inicial, versao, nome, clinica, falta, pre
               </div>
             ) : (
               <>
-                {precos ? (
-                  online ? (
-                    <div className="aprovar__pagamento">
-                      <p>
-                        <strong>{precos.entrada} € de entrada</strong>, e depois {precos.anuidade} € por ano para manter o site no ar.
-                      </p>
-                      <p className="campo__ajuda">Depois de aprovares, pagas a entrada aqui mesmo: por referência Multibanco, MB Way{pagamento.iban ? ' ou transferência' : ''}.</p>
-                    </div>
-                  ) : (
-                    <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} depois />
-                  )
+                {online ? (
+                  <div className="aprovar__pagamento">
+                    <p>
+                      <strong>{precos.entrada} € de entrada</strong>, e depois {precos.anuidade} € por ano para manter o site no ar.
+                    </p>
+                    <p className="campo__ajuda">Depois de aprovares, pagas a entrada aqui mesmo: por referência Multibanco, MB Way{pagamento.iban ? ' ou transferência' : ''}.</p>
+                  </div>
                 ) : (
-                  <p>No piloto, o site é grátis.</p>
+                  <Pagamento precos={precos} pagamento={pagamento} comoPagar={comoPagar} depois />
                 )}
                 <label className="escolha aprovar__confirmar">
                   <input type="checkbox" checked={confirmo} onChange={(evento) => setConfirmo(evento.target.checked)} />

@@ -135,7 +135,8 @@ function bd() {
   if (!colunas.includes('fundador')) ligacao.exec("ALTER TABLE clientes ADD COLUMN fundador TEXT NOT NULL DEFAULT ''");
   // Os convites para o piloto (lib/publico/piloto.js): cada código serve para um pedido, antes de abrirmos (cliente_id: quem o
   // usou). inscrito_id: a inscrição da lista que pediu para entrar, se o convite foi por email; os _em: quando saiu o
-  // email do convite, o que pede a opinião e o do fim do piloto.
+  // email do convite e o que pede a opinião. As bases de antes de 10/11/2026 têm também fim_em, do email do fim do
+  // piloto grátis, que já não se usa.
   ligacao.exec('CREATE TABLE IF NOT EXISTS convites_piloto (codigo TEXT PRIMARY KEY, nota TEXT NOT NULL, criado_em TEXT NOT NULL, cliente_id INTEGER)');
   // Os pedidos de pagamento pelo serviço de pagamentos (lib/pagamentos/cobrancas.js): uma referência Multibanco ou um pedido MB Way.
   // O identificador é nosso e vai para o serviço; quando o pagamento entra, regista-se em pagamentos.
@@ -196,7 +197,7 @@ function bd() {
     )
   `);
   const colunasDoPiloto = ligacao.prepare('PRAGMA table_info(convites_piloto)').all().map((coluna) => coluna.name);
-  for (const coluna of ['inscrito_id INTEGER', 'enviado_em TEXT', 'opiniao_em TEXT', 'fim_em TEXT']) {
+  for (const coluna of ['inscrito_id INTEGER', 'enviado_em TEXT', 'opiniao_em TEXT']) {
     if (!colunasDoPiloto.includes(coluna.split(' ')[0])) ligacao.exec(`ALTER TABLE convites_piloto ADD COLUMN ${coluna}`);
   }
   // De onde veio o pedido (por exemplo, instagram) e quem o convidou
@@ -871,7 +872,6 @@ const paraConvitePiloto = (linha) => ({
   inscritoId: linha.inscrito_id == null ? null : Number(linha.inscrito_id),
   enviadoEm: linha.enviado_em ?? null,
   opiniaoEm: linha.opiniao_em ?? null,
-  fimEm: linha.fim_em ?? null,
 });
 
 // O convite que já foi criado para esta inscrição da lista, se houver
@@ -880,8 +880,8 @@ export function convitePilotoDoInscrito(inscritoId) {
   return linha ? paraConvitePiloto(linha) : null;
 }
 
-// Quando saiu cada email do piloto: enviado (o convite), opiniao ou fim
-const COLUNAS_DOS_EMAILS = { enviado: 'enviado_em', opiniao: 'opiniao_em', fim: 'fim_em' };
+// Quando saiu cada email do piloto: enviado (o convite) ou opiniao
+const COLUNAS_DOS_EMAILS = { enviado: 'enviado_em', opiniao: 'opiniao_em' };
 export function marcarEmailDoPiloto(codigo, email) {
   const coluna = COLUNAS_DOS_EMAILS[email];
   if (!coluna) throw new Error(`Email do piloto desconhecido: ${email}`);

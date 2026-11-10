@@ -430,12 +430,12 @@ const PUBLICACOES = [
   {
     pasta: '1-abrimos-em-breve',
     slides: [
-      () => capa({ etiqueta: 'Sites para profissionais de saúde', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132, foto: 'sala-de-consulta', foco: 'center 62%' }),
+      () => capa({ etiqueta: 'Sites para psicólogos', titulo: 'O teu consultório, *aberto* na internet.', sub: 'Abrimos em breve.', tamanho: 132, foto: 'sala-de-consulta', foco: 'center 62%' }),
       (n, t) =>
         conteudo({
           numero: n, total: t,
-          titulo: 'Um site feito para a *tua profissão*.',
-          texto: 'Psicologia, nutrição, fisioterapia ou terapia da fala. Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto.',
+          titulo: 'Um site feito para *psicólogos*.',
+          texto: 'Pronto em até 3 dias úteis: respondes a umas perguntas, e nós tratamos do resto. Também para nutricionistas, fisioterapeutas e terapeutas da fala.',
           visual: janela({ captura: 'site-computador', largura: 900, x: 190, y: 660, endereco: 'inesexemplo.pt' }) + telemovel({ captura: 'site', largura: 290, x: 88, y: 800, z: 2 }),
         }),
       (n, t) =>
@@ -448,7 +448,7 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t, fundo: 'linho', centrar: true,
-          titulo: 'Feito para as regras da *profissão*.',
+          titulo: 'Feito para as regras da *Ordem*.',
           visual: lista(['Cédula e ERS à vista', 'Aviso de privacidade', 'Livro de Reclamações', 'Sem testemunhos nem promessas', 'Domínio em teu nome'], { topo: 72 }),
         }),
       (n, t) =>
@@ -600,7 +600,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'O site, pronto em *3 dias úteis*.',
-          texto: 'Com um desenho e uma cor feitos para ti, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
+          texto: 'Num de seis desenhos, com as tuas cores, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
           visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
         }),
       (n, t) =>
@@ -625,8 +625,8 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'Ser *encontrado*.',
-          texto: 'O perfil no Google Maps (se tiveres consultório), o diretório da tua profissão e a rede de colegas.',
-          visual: telemovelEmBaixo('diretorio', { y: 640 }),
+          texto: 'O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade, para quem te procura.',
+          visual: telemovelEmBaixo('site', { y: 640 }),
         }),
       (n, t) =>
         final({
@@ -883,7 +883,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'O *aspeto* da clínica.',
-          texto: 'As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num de quatro desenhos. E a app, para mudarem tudo.',
+          texto: 'As caras da equipa logo no topo, o logótipo, as fotografias do espaço e as cores da clínica, num dos nossos desenhos. E a app, para mudarem tudo.',
           visual: janela({ captura: 'clinica-computador', largura: 960, x: 60, y: 690, endereco: 'menteserena.pt' }),
         }),
       (n, t) =>

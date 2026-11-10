@@ -182,10 +182,9 @@ O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novo
     > Obrigado por quereres entrar! Desta vez escolhemos outros colegas, para termos casos variados. Entra na lista (ligação na bio): no dia em que abrirmos, tens o preço de lançamento.
 - **Depois do convite:**
   - cada convite serve para um pedido: a pessoa faz o pedido no `/comecar`, mesmo fechado, e tu publicas o site como sempre, em até 3 dias úteis;
-  - com o site publicado, carregas em "Pedir a opinião" (o email com as cinco perguntas abaixo);
-  - uma semana antes do fim, carregas em "Avisar do fim do piloto";
+  - com o site publicado, carregas em "Pedir a opinião" (o email com as seis perguntas abaixo);
   - as respostas chegam ao `ola@`.
-- **O que pedes em troca:** respostas curtas, por escrito, a cinco perguntas (ou 15 minutos de chamada, se a pessoa preferir):
+- **O que pedes em troca:** respostas curtas, por escrito, a seis perguntas (ou 15 minutos de chamada, se a pessoa preferir):
   1. O que foi mais difícil ou confuso no `/comecar`?
   2. O site parece teu? O que mudavas?
   3. Mostravas este site a um paciente? Porquê?
@@ -197,7 +196,6 @@ O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novo
 - **Depois:**
   - a pessoa já é fundadora desde o convite (99 € de entrada, com o 1.º ano, e 79 € por ano), e paga a entrada quando aprovar o site;
   - **se não aprovar,** não paga: cancelas o pedido no painel e a pessoa recebe os textos e as fotografias que enviou ("Descarregar o conteúdo");
-  - no dia a seguir ao fim, o painel avisa-te de quem ainda não decidiu.
 - **A frase de fundador** na página principal só aparece com autorização escrita, como para os outros fundadores.
 
 ## Como medir (15 minutos por semana)

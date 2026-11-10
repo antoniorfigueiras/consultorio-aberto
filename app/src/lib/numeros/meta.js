@@ -5,9 +5,14 @@ export const euros = (valor) =>
 
 // A meta (pesquisa/07-crescimento-e-numeros.md): decidida a 30/10/2026 como 12.000 € no 1.º ano; a 6/11/2026 passou a
 // 15.000 € faturados em 2027, do lançamento a 31 de dezembro, que é também o limite da isenção de IVA (artigo 53.º do
-// Código do IVA, contado por ano civil). Uns 73 clientes, a partir de 180 confirmados na lista. O Início do painel
-// compara o que já há com o que devia haver a esta altura, se o ano corresse como o plano.
-export const META = { faturacao: 15000, clientes: 73, lista: 180 };
+// Código do IVA, contado por ano civil). Uns 73 clientes. O Início do painel compara o que já há com o que devia haver a
+// esta altura, se o ano corresse como o plano.
+// A lista: a 9/11/2026 (pesquisa/17-avaliacao-e-plano.md), a campanha passou a ser só para psicólogos, e a meta passou de
+// 180 confirmados das quatro profissões a 110 psicólogos confirmados. As outras profissões continuam a inscrever-se, mas não
+// contam para a meta (o painel mostra-as em Lista de lançamento).
+export const META = { faturacao: 15000, clientes: 73, lista: 110 };
+export const PROFISSAO_DA_LISTA = 'psicologia';
+export const contaParaALista = (inscrito) => inscrito.profissao === PROFISSAO_DA_LISTA;
 export const FIM_DA_META = '2027-12-31';
 export const ANO_DA_META = FIM_DA_META.slice(0, 4);
 
@@ -17,24 +22,37 @@ export const LIMITE_DO_IVA = 15000;
 export const LIMITE_DO_IVA_IMEDIATO = 18750;
 
 // O dia do lançamento que o plano prevê (a semana de 19 a 25 de abril de 2027; o calendário passou para a frente a
-// 3/11/2026): conta para as metas sugeridas enquanto "dataDoLancamento" (modelos/principal/config.json) está em branco
+// 3/11/2026): conta para as metas sugeridas enquanto "dataDoLancamento" (modelos/principal/config.json) está em branco.
+// Desde 9/11/2026 (pesquisa/17), o lançamento só se decide no fim de fevereiro, com os dados da lista e do piloto: pode
+// ser em março, para psicólogos, ou a 20 de abril. Até lá, fica 20 de abril, a data mais tarde.
 export const LANCAMENTO_PREVISTO = '2027-04-20';
 
-// Antes de abrir: as metas da lista em cada etapa do calendário do Instagram (marketing/plano.md)
+// Antes de abrir: as metas da lista (psicólogos confirmados) em cada etapa da campanha do Instagram, de 4 de janeiro a
+// 28 de fevereiro de 2027 (marketing/plano.md, «Objetivo» e «Quando lançar»)
 export const ETAPAS_DA_LISTA = [
-  { ate: '2027-03-28', confirmados: 90, nome: 'da semana 4 (até 28 de março)' },
-  { ate: '2027-04-11', confirmados: 135, nome: 'da semana 6 (até 11 de abril)' },
-  { ate: '2027-04-18', confirmados: 180, nome: 'de antes de abrir (até 18 de abril)' },
+  { ate: '2027-01-31', confirmados: 55, nome: 'da semana 4 (até 31 de janeiro)' },
+  { ate: '2027-02-14', confirmados: 80, nome: 'da semana 6 (até 14 de fevereiro)' },
+  { ate: '2027-02-28', confirmados: 110, nome: 'do fim da campanha (até 28 de fevereiro)' },
 ];
 
-// O caminho da lista até aos 180, para o gráfico do Início e as metas de cada mês: o Instagram começa a 27 de
-// fevereiro, as três primeiras semanas levam-na a ~68 (três quartos das 90 da semana 4), e depois vêm as etapas, sem
-// pausa: na Páscoa, os psicólogos não param como no Natal.
-export const CAMINHO_DA_LISTA = [['2027-02-27', 0], ['2027-03-21', 68], ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados])];
+// O caminho da lista até aos 110, para o gráfico do Início e as metas de cada mês (pesquisa/17, «O calendário novo»):
+// - a página vai para o ar até 13 de dezembro de 2026, e o arranque discreto (14 a 19 de dezembro) leva-a a ~10: os
+//   psicólogos das 10 conversas de novembro, que recebem o link, e os 2 grupos do Facebook. É uma estimativa nossa, porque
+//   o plano não tem meta para dezembro;
+// - na pausa do Natal (20 de dezembro a 3 de janeiro), a lista fica aberta, sem campanha: o plano não conta com mais ninguém;
+// - a campanha começa a 4 de janeiro, e as três primeiras semanas levam-na a ~41 (três quartos dos 55 da semana 4);
+// - e depois vêm as etapas.
+export const CAMINHO_DA_LISTA = [
+  ['2026-12-13', 0],
+  ['2026-12-19', 10],
+  ['2027-01-03', 10],
+  ['2027-01-24', 41],
+  ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados]),
+];
 
 const dias = (de, ate) => (Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86_400_000;
 
-// Quantos confirmados o plano contava ter neste dia (em linha reta entre os pontos do caminho)
+// Quantos psicólogos confirmados o plano contava ter neste dia (em linha reta entre os pontos do caminho)
 export function listaEsperada(dia) {
   if (dia <= CAMINHO_DA_LISTA[0][0]) return 0;
   for (let i = 1; i < CAMINHO_DA_LISTA.length; i++) {

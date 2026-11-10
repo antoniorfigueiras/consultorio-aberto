@@ -15,7 +15,7 @@ import {
 } from '@/lib/publico/lancamento';
 import { configPrincipal } from '@/lib/sites/modelo';
 import { dataCompleta } from '@/lib/pagamentos/pagamentos';
-import { MAXIMO_NOTA_PILOTO, ateQuandoEGratis, ligacaoDoPiloto, mensagemDoPiloto } from '@/lib/publico/piloto';
+import { MAXIMO_NOTA_PILOTO, ligacaoDoPiloto, mensagemDoPiloto, precoDoPiloto } from '@/lib/publico/piloto';
 import { eAdmin } from '@/lib/acesso/sessao';
 import { origemDoPedido } from '@/lib/base/vistas';
 
@@ -69,7 +69,6 @@ export default async function Lancamento() {
       usado: convite.clienteId !== null,
       enviadoEm: convite.enviadoEm,
       opiniaoEm: convite.opiniaoEm,
-      fimEm: convite.fimEm,
     };
   });
   const pediramPiloto = pedidosDoPiloto().map((inscrito) => ({
@@ -107,7 +106,7 @@ export default async function Lancamento() {
         <ConvitesDoPiloto
           convites={doPiloto}
           pediram={pediramPiloto}
-          ate={ateQuandoEGratis()}
+          preco={precoDoPiloto()}
           aberto={aberto}
           maximoNota={MAXIMO_NOTA_PILOTO}
           semEmail={!emailConfigurado()}
