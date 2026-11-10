@@ -4,7 +4,7 @@
 
 A 9/11/2026, o dono recebeu uma avaliação externa do negócio. O veredito: **viável como rendimento complementar, com poucas hipóteses de substituir um salário só com sites, e com um risco principal, que é continuar a construir em vez de vender.**
 
-Revimos a avaliação ponto a ponto contra o que já estava decidido. O dono concordou com quatro mudanças, com uma restrição: **o domínio só se regista em dezembro.**
+Revimos a avaliação ponto a ponto contra o que já estava decidido. O dono concordou com quatro mudanças, com uma restrição: **o domínio só se regista em dezembro.** A 10/11/2026, ele levantou-a: o calendário foi antecipado (abaixo, «O calendário antecipado»).
 
 Este documento é a reavaliação com essa restrição e o plano que sai dela. Substitui as datas de `calendario` (3/11/2026) e a parte "Quando" do piloto em `marketing/plano.md`, até esses documentos serem atualizados.
 
@@ -36,7 +36,22 @@ Este documento é a reavaliação com essa restrição e o plano que sai dela. S
    - **O que fica:** o código das outras três profissões e a página das clínicas (`/clinicas`, onde a lista ainda pergunta a profissão principal). Voltam à comunicação quando os psicólogos estiverem a funcionar.
 4. **Congelar.** A partir de 9/11/2026, só entra o que está em «O que se pode fazer até ao lançamento», abaixo.
 
-## O calendário novo
+## O calendário antecipado (10/11/2026)
+
+O domínio e o servidor compram-se já. A página vai para o ar **sem anúncio** na semana de 17 a 23 de novembro: as conversas de novembro passam a ter o site a sério para mostrar, e quem gostar inscreve-se logo. O arranque discreto passa para 1 de dezembro, e a decisão do lançamento pode vir no fim de janeiro. O piloto pago e a campanha ficam em janeiro: precisam da atividade e da conta do projeto, e em dezembro batiam no Natal.
+
+| Quando | O quê |
+|---|---|
+| **10 a 16 de novembro** | **Confirmar** que o contrato de trabalho não tem cláusula de exclusividade. **Comprar** o domínio e o servidor (`09-por-no-ar.md`, secção 1). **Criar** o Instagram do projeto e a conta da Brevo; **arranjar** o número do projeto. **Começar** as conversas |
+| **17 a 23 de novembro** | **Montar** o servidor (`producao/LEIA-ME.md`, passos 1 a 9), o envio de emails, os alertas e as cópias; **trocar** o WhatsApp no `config.json`; **pôr a página no ar sem anúncio**, com uma inscrição de teste do início ao fim. As conversas já com o link |
+| **24 a 30 de novembro** | Mais conversas. No fim, o ponto de situação dos critérios de novembro (abaixo) |
+| **1 a 19 de dezembro** | **Arranque discreto:** os grupos de psicólogos do Facebook e as primeiras publicações no Instagram, pelas contas do projeto; quem falou connosco recebe o link. **Marcar** o contabilista |
+| **20 de dezembro a 3 de janeiro** | **Pausa do Natal:** a lista fica aberta, sem campanha |
+| **Até 8 de janeiro** | Como estava: a atividade, a conta do projeto, o Livro de Reclamações e os textos legais revistos |
+| **Janeiro** | Como estava: a campanha a 4 de janeiro, a chamada do piloto na semana 1 e os 5 sites do piloto até 31 |
+| **Fim de janeiro** | **Ponto de situação:** se já houver 50 psicólogos confirmados e o piloto tiver corrido bem (os critérios abaixo), **decidir já o lançamento**, em vez de esperar pelo fim de fevereiro |
+
+## O calendário de 9/11/2026 (substituído pelo de cima)
 
 | Quando | O quê |
 |---|---|
@@ -55,14 +70,14 @@ Este documento é a reavaliação com essa restrição e o plano que sai dela. S
 
 Sem domínio não há página, mas há conversa. **Por mensagem escrita, sem reuniões** (o dono não quer reuniões, decidido a 28/10/2026). Pelo Instagram, pelo LinkedIn e pelos grupos do Facebook do projeto (nunca pela conta pessoal), falar com **10 psicólogos** que estejam a começar ou que tenham consultório há pouco tempo. Também serve uma publicação nos grupos com a pergunta 3, como a da página de confirmação da lista.
 
-**O que mostrar:** as imagens e o vídeo do marketing (`marketing/posts/3-um-site-em-3-minutos`, os exemplos). Ainda não há link para mostrar.
+**O que mostrar:** as imagens e o vídeo do marketing (`marketing/posts/3-um-site-em-3-minutos`, os exemplos) e, a partir da página no ar (17 a 23 de novembro), o link: o Experimenta e os sites de exemplo.
 
 **O que perguntar:**
 1. Como é que os pacientes te encontram hoje?
 2. Tens site? Quanto pagaste, e quanto tempo te leva?
 3. O que te custa mais no consultório, fora as consultas? (a mesma pergunta da página de confirmação da lista)
 4. Pagavas 149 € por um site assim, e 99 € por ano? E 9 a 15 € por mês, se tivesse as marcações com lembretes?
-5. Posso avisar-te quando a página abrir, em dezembro?
+5. Queres o link da página? Tem uma lista para quem quiser ser avisado do lançamento.
 
 **O que guardar:** as respostas numa tabela, em `pesquisa/18-conversas.md`, sem nomes nem contactos (a profissão, a cidade, os anos de consultório e as respostas).
 

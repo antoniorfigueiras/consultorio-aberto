@@ -327,7 +327,7 @@ Para recomeçar do zero no teu computador, apaga a pasta `dados/`.
 
 ## Antes de ir para produção
 
-Tudo o que ficou por fazer, em três fases, com o calendário de 9/11/2026 (`pesquisa/17-avaliacao-e-plano.md`): a página no ar com a lista em dezembro (fase 1); a atividade, a conta e os textos legais antes do piloto pago, até 8 de janeiro de 2027 (fase 1b); e o lançamento, decidido no fim de fevereiro (fase 2). Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
+Tudo o que ficou por fazer, em três fases, com o calendário antecipado de 10/11/2026 (`pesquisa/17-avaliacao-e-plano.md`): a página no ar com a lista, sem anúncio, de 17 a 23 de novembro (fase 1); a atividade, a conta e os textos legais antes do piloto pago, até 8 de janeiro de 2027 (fase 1b); e o lançamento, decidido no fim de fevereiro (fase 2). Os pormenores do servidor estão em `producao/LEIA-ME.md`. Quando aparecer mais alguma coisa assim, junta-a aqui.
 
 ### Quanto custa
 
@@ -347,9 +347,9 @@ Até ao lançamento, são uns 40 a 60 €. Depois, o primeiro cliente (149 € a
 
 ### Fase 1: pôr a página no ar com a lista de lançamento
 
-De 1 a 13 de dezembro de 2026 (o domínio só se regista em dezembro): o arranque discreto no Instagram é de 14 a 19 de dezembro, e a campanha de 4 de janeiro a 28 de fevereiro (`marketing/plano.md`). Ainda não recebes dinheiro, por isso a atividade fica para a fase 1b.
+De 10 a 23 de novembro de 2026 (antecipado a 10/11/2026): a página vai para o ar sem anúncio, para as conversas com psicólogos já terem o link; o arranque discreto é de 1 a 19 de dezembro, e a campanha de 4 de janeiro a 28 de fevereiro (`marketing/plano.md`). Ainda não recebes dinheiro, por isso a atividade fica para a fase 1b.
 
-- [ ] **No início de dezembro:** registar `consultorioaberto.pt` na OVHcloud, com a conta do projeto (a 3/11/2026 ainda estava livre, e o `.com` também; a marca, o email e o Instagram dependem dele). Na mesma conta ficam os domínios dos clientes, e liga a renovação automática.
+- [ ] **Já (semana de 10 a 16 de novembro):** registar `consultorioaberto.pt` na OVHcloud, com a conta do projeto (a 3/11/2026 ainda estava livre, e o `.com` também; a marca, o email e o Instagram dependem dele). Na mesma conta ficam os domínios dos clientes, e liga a renovação automática.
 - [ ] Um número de telemóvel só do projeto (um cartão ou eSIM de um tarifário barato; com dois cartões, fica no mesmo telemóvel): o WhatsApp Business, que passa a ser o contacto da página, das mensagens da app e do piloto, e depois o MB Way da conta do projeto (fase 2). Troca o `whatsapp` em `modelos/principal/config.json` antes de a página ir para o ar: assim o teu número pessoal nunca circula, e deixas de receber lá as mensagens do projeto.
 - [ ] Criar a caixa de correio `ola@consultorioaberto.pt` (ou outra, e mudar `email` em `config.json`). É o contacto dos termos e dos avisos de privacidade, recebe os emails de teste do lançamento, e o Caddy usa-o para os certificados.
 - [ ] Os teus dados em `modelos/principal/config.json`:

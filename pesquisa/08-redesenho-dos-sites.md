@@ -7,7 +7,7 @@ se confunde com nenhum outro. O desenho junta três camadas:
 - **o conteúdo dela.**
 
 Datas que mandam:
-- **mudado a 9/11/2026** (`17-avaliacao-e-plano.md`): a página fica no ar até 13 de dezembro de 2026 e o Instagram vai de 4 de janeiro a 28 de fevereiro de 2027, só para psicólogos;
+- **mudado a 9/11/2026 e antecipado a 10/11/2026** (`17-avaliacao-e-plano.md`): a página fica no ar, sem anúncio, de 17 a 23 de novembro de 2026 e o Instagram vai de 4 de janeiro a 28 de fevereiro de 2027, só para psicólogos;
 - o lançamento decide-se no fim de fevereiro: em março, para psicólogos, ou a 20 de abril de 2027;
 - até lá, o redesenho está congelado: só a Sala e as propostas da profissão entram no motor.
 

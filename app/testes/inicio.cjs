@@ -13,14 +13,15 @@ const marcada = (html, nome) => new RegExp(`<a[^>]*aria-current="page"[^>]*>${no
 executar(async () => {
   // ---------- As contas do plano ----------
   const { euros, faturacaoEsperada, clientesEsperados, listaEsperada } = await import(pathToFileURL(path.join(APP, 'src/lib/numeros/meta.js')).href);
-  // O calendário de 9/11/2026 (pesquisa/17): a página no ar até 13 de dezembro, o arranque discreto, a pausa do Natal e a
-  // campanha de 4 de janeiro a 28 de fevereiro, só para psicólogos
+  // O calendário antecipado de 10/11/2026 (pesquisa/17): a página no ar sem anúncio a 23 de novembro, as conversas, o
+  // arranque discreto de 1 a 19 de dezembro, a pausa do Natal e a campanha de 4 de janeiro a 28 de fevereiro, só para
+  // psicólogos
   const caminho = [
-    ['2026-11-10', 0], ['2026-12-13', 0], ['2026-12-19', 10], ['2026-12-25', 10], ['2027-01-03', 10], ['2027-01-24', 41],
+    ['2026-11-10', 0], ['2026-11-23', 0], ['2026-11-30', 5], ['2026-12-19', 15], ['2026-12-25', 15], ['2027-01-03', 15], ['2027-01-24', 41],
     ['2027-01-31', 55], ['2027-02-14', 80], ['2027-02-28', 110], ['2027-04-20', 110],
   ];
   verificar(
-    'o caminho da lista: 0 até 13 de dezembro, 10 no arranque discreto, parada no Natal, 41 três semanas depois e as etapas (55, 80 e 110)',
+    'o caminho da lista: 0 até 23 de novembro, 5 com as conversas, 15 no arranque discreto, parada no Natal, 41 três semanas depois e as etapas (55, 80 e 110)',
     caminho.every(([dia, total]) => Math.round(listaEsperada(dia)) === total),
     JSON.stringify(caminho.map(([dia]) => [dia, Math.round(listaEsperada(dia))])),
   );

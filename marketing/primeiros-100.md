@@ -20,13 +20,13 @@ Sem a ajuda das pessoas que conheces, o arranque é mais lento nos primeiros dia
 
 ## Antes de 14 de dezembro (semana 0)
 
-Mudado a 9/11/2026 (`pesquisa/17-avaliacao-e-plano.md`): a página fica no ar até 13 de dezembro, o arranque discreto é de 14 a 19 de dezembro e a campanha, só para psicólogos, vai de 4 de janeiro a 28 de fevereiro.
+Mudado a 9/11/2026 e antecipado a 10/11/2026 (`pesquisa/17-avaliacao-e-plano.md`): a página fica no ar, sem anúncio, de 17 a 23 de novembro, o arranque discreto é de 1 a 19 de dezembro e a campanha, só para psicólogos, vai de 4 de janeiro a 28 de fevereiro.
 
 - [ ] O perfil completo, como em `plano.md` ("O perfil"), e a conta profissional.
 - [ ] Uma página de Facebook "Consultório Aberto", com a mesma fotografia e a mesma descrição. O Facebook pede um perfil pessoal para criar a página, mas quem a gere não aparece a ninguém, e o que a página publica não chega aos teus amigos.
 - [ ] A página no ar com a lista (a fase 1 do `app/README.md`).
 - [ ] Uma lista de 30 contas para seguir nos primeiros dias: psicólogos e nutricionistas portugueses com 2 000 a 20 000 seguidores, alguns fisioterapeutas e terapeutas da fala com conteúdo, núcleos de estudantes das quatro profissões, espaços que alugam consultórios à hora e as Ordens (e a APTF, na terapia da fala).
-- [ ] No arranque discreto (14 a 19 de dezembro), os posts 1, 2 e 6 publicados de seguida: quem chega encontra um perfil com conteúdo.
+- [ ] No arranque discreto (1 a 19 de dezembro), os posts 1, 2 e 6 publicados de seguida: quem chega encontra um perfil com conteúdo.
 
 ## Todos os dias, 15 minutos
 

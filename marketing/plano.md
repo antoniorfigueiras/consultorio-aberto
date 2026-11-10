@@ -81,8 +81,8 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábado, ao fim do dia) e **stories em 4 ou 5 dias por semana**, com pelo menos um autocolante (quiz, sondagem ou emoji) em cada dia. Nem tudo é sobre a app: em cada semana há uma peça de factos ou do dia a dia do consultório (as publicações 18 a 22, os quizzes, as sondagens, o bingo e o "Adiciona o teu"). Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
 **As datas** (mudadas a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`):
-- **A página:** fica no ar com a lista até 13 de dezembro de 2026 (o domínio só se regista em dezembro).
-- **O arranque discreto:** de 14 a 19 de dezembro; de 20 de dezembro a 3 de janeiro, a pausa do Natal.
+- **A página:** fica no ar com a lista, sem anúncio, de 17 a 23 de novembro de 2026 (antecipado a 10/11/2026): as conversas de novembro já levam o link.
+- **O arranque discreto:** de 1 a 19 de dezembro; de 20 de dezembro a 3 de janeiro, a pausa do Natal.
 - **A campanha:** as 8 semanas vão de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
 - **O lançamento:** já não está marcado. Decide-se no fim de fevereiro, com os critérios do `17` («Quando lançar», abaixo): em março, para psicólogos, ou a 20 de abril.
 - **No Carnaval** (terça, 9 de fevereiro), publica-se na mesma.
@@ -91,7 +91,7 @@ Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábad
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
-| 0, arranque discreto | 14 a 19 de dezembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. Os psicólogos das conversas de novembro recebem o link. A página em 2 grupos de psicólogos do Facebook |
+| 0, arranque discreto | 1 a 19 de dezembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. Os psicólogos das conversas de novembro recebem o link. A página em 2 grupos de psicólogos do Facebook |
 | Natal | 20 de dezembro a 3 de janeiro | | | Pausa: a lista fica aberta, sem campanha. Até 8 de janeiro: abrir atividade, a conta do projeto e a revisão dos textos legais (`17`) |
 | 1 | 4 a 10 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 7, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 10 (ver "O piloto") |
 | 2 | 11 a 17 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 11, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |

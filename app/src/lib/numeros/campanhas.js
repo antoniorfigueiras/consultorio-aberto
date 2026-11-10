@@ -25,6 +25,8 @@ export const NOMES_DAS_ORIGENS = {
   lista: 'Email do lançamento',
   assinatura: 'Assinatura nos sites dos clientes',
   direto: 'Link direto, QR ou WhatsApp',
+  // O link das conversas de novembro com psicólogos (pesquisa/18-conversas.md)
+  conversas: 'Conversas com psicólogos',
   outros: 'Outros sites',
 };
 

@@ -6,7 +6,7 @@ confirma o código da atividade, a Segurança Social e o IRS Jovem com um contab
 
 ## O que fazer, e quando
 
-**Antes de a página ir para o ar (até 13 de dezembro de 2026, `17-avaliacao-e-plano.md`):**
+**Antes de a página ir para o ar (de 17 a 23 de novembro de 2026, `17-avaliacao-e-plano.md`):**
 
 - [ ] Um número de telemóvel só do projeto (ver 2). Instalar o WhatsApp Business com ele e trocar o `whatsapp` em `app/modelos/principal/config.json`, para o teu número pessoal nunca circular.
 

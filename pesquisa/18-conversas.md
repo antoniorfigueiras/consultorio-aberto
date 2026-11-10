@@ -1,13 +1,13 @@
 # As conversas com psicólogos (novembro de 2026)
 
-**Para quê:** antes de haver página (o domínio só se regista em dezembro), perceber se o problema existe e se pagariam. É o primeiro critério do plano (`17-avaliacao-e-plano.md`, «Os critérios»): **10 conversas até ao fim de novembro.**
+**Para quê:** perceber se o problema existe e se pagariam. A página vai para o ar sem anúncio de 17 a 23 de novembro (antecipado a 10/11/2026): a partir daí, as conversas levam o link. É o primeiro critério do plano (`17-avaliacao-e-plano.md`, «Os critérios»): **10 conversas até ao fim de novembro.**
 
 **As regras:**
 - **por mensagem escrita, sem reuniões nem chamadas**;
 - **sempre a partir das contas do projeto:** o Instagram @consultorioaberto, o LinkedIn e a página de Facebook do projeto. Nunca a tua conta pessoal, nunca os teus contactos, e nada do emprego;
 - **só psicólogos que não conheças:** a começar, ou com consultório há pouco tempo;
 - **não se vende nada nesta conversa:** o objetivo é ouvir, e aprende-se mais assim;
-- **não guardes nomes nem contactos fora do Instagram:** na tabela vão só a situação, a cidade e as respostas. Quem quiser ser avisado em dezembro fica na conversa do próprio Instagram, e é aí que lhe escreves.
+- **não guardes nomes nem contactos fora do Instagram:** na tabela vão só a situação, a cidade e as respostas. Quem quiser o link fica na conversa do próprio Instagram, e é aí que lho mandas.
 
 ## Onde encontrar quem está a começar
 
@@ -27,18 +27,18 @@
 > 1. Como é que os teus pacientes te encontram hoje?
 > 2. Tens site? Se sim, quanto pagaste e quanto tempo te leva a mantê-lo? Se não, porquê?
 > 3. Fora as consultas, o que te tira mais tempo no consultório?
-> 4. Se um site destes, pronto em 3 dias e feito para as regras da Ordem, custasse 149 € com o primeiro ano, e depois 99 € por ano, pagavas? O que faltava para dizeres que sim?
+> 4. Se um site destes, pronto em 3 dias e feito para as regras da Ordem, custasse 149 € com o primeiro ano, e depois 99 € por ano nos dois anos seguintes, pagavas? O que faltava para dizeres que sim?
 > 5. E pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?
 
-**3. Se a pessoa pedir para ver,** envia duas ou três imagens do marketing: o site de exemplo no telemóvel e o vídeo «um site em 3 minutos» (`marketing/posts/3-um-site-em-3-minutos/`). O link ainda não existe: só em dezembro.
+**3. Se a pessoa pedir para ver,** envia duas ou três imagens do marketing: o site de exemplo no telemóvel e o vídeo «um site em 3 minutos» (`marketing/posts/3-um-site-em-3-minutos/`). Com a página no ar (de 17 a 23 de novembro), manda também o link, com `?de=conversas`: lá, a pessoa escreve o nome e vê o site dela no Experimenta.
 
 **4. O agradecimento:**
 
-> Muito obrigado, ajudou mesmo! A página abre em dezembro, com uma lista para quem quiser ser avisado do lançamento e, para os primeiros, um preço de fundador. Queres que te mande o link aqui quando abrir?
+> Muito obrigado, ajudou mesmo! A página tem uma lista para quem quiser ser avisado do lançamento e, para os primeiros, um preço de fundador. Queres que te mande o link?
 
-**5. Em dezembro,** a quem disse que sim (na mesma conversa):
+**5. A quem disse que sim** (na mesma conversa; se a página ainda não estiver no ar, quando estiver):
 
-> Olá, [nome]! Como prometido: a página já abriu, [link com ?de=conversas]. Se quiseres, inscreve-te na lista. Em janeiro vamos escolher 5 psicólogos para fazerem o site primeiro, a preço de fundador. Obrigado outra vez pela ajuda em novembro!
+> Olá, [nome]! Como prometido: a página é esta, [link com ?de=conversas]. Se quiseres, inscreve-te na lista. Em janeiro vamos escolher 5 psicólogos para fazerem o site primeiro, a preço de fundador. Obrigado outra vez pela ajuda!
 
 **A publicação nos grupos do Facebook:**
 

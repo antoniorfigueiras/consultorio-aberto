@@ -35,17 +35,20 @@ export const ETAPAS_DA_LISTA = [
   { ate: '2027-02-28', confirmados: 110, nome: 'do fim da campanha (até 28 de fevereiro)' },
 ];
 
-// O caminho da lista até aos 110, para o gráfico do Início e as metas de cada mês (pesquisa/17, «O calendário novo»):
-// - a página vai para o ar até 13 de dezembro de 2026, e o arranque discreto (14 a 19 de dezembro) leva-a a ~10: os
-//   psicólogos das 10 conversas de novembro, que recebem o link, e os 2 grupos do Facebook. É uma estimativa nossa, porque
-//   o plano não tem meta para dezembro;
+// O caminho da lista até aos 110, para o gráfico do Início e as metas de cada mês (pesquisa/17, «O calendário
+// antecipado», de 10/11/2026):
+// - a página vai para o ar sem anúncio a 23 de novembro de 2026, e as conversas de novembro levam-na a ~5 (metade dos 10
+//   psicólogos com quem se fala, que recebem o link);
+// - o arranque discreto (1 a 19 de dezembro: os grupos do Facebook e as primeiras publicações) leva-a a ~15. São
+//   estimativas nossas, porque o plano não tem metas antes de janeiro;
 // - na pausa do Natal (20 de dezembro a 3 de janeiro), a lista fica aberta, sem campanha: o plano não conta com mais ninguém;
 // - a campanha começa a 4 de janeiro, e as três primeiras semanas levam-na a ~41 (três quartos dos 55 da semana 4);
 // - e depois vêm as etapas.
 export const CAMINHO_DA_LISTA = [
-  ['2026-12-13', 0],
-  ['2026-12-19', 10],
-  ['2027-01-03', 10],
+  ['2026-11-23', 0],
+  ['2026-11-30', 5],
+  ['2026-12-19', 15],
+  ['2027-01-03', 15],
   ['2027-01-24', 41],
   ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados]),
 ];

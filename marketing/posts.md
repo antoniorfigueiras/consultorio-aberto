@@ -8,7 +8,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 As datas são as da campanha de 9/11/2026: de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
 
-- **No arranque discreto** (14 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **No arranque discreto** (1 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
 - **Semanas 1 a 3** (4 a 24 de janeiro): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto, agora pago), na quinta, 7; na 2, a 18 (sabias que?) e a 13 (clínicas); na 3, a 20 (POV) e a 23 (as horas livres sozinhas).
 - **Semanas 4 a 6** (25 de janeiro a 14 de fevereiro): a 7 e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
 - **Semana 7** (15 a 21 de fevereiro): a 8 e uma publicação com o que o piloto mudou.

@@ -1,12 +1,12 @@
 # Pôr no ar, passo a passo: domínio, servidor, emails e redes sociais
 
 Tudo o que é preciso para a página principal estar no ar com a lista de lançamento, e para as redes sociais estarem
-prontas, **até 13 de dezembro de 2026** (mudado a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`). As primeiras publicações saem no
-arranque discreto, de 14 a 19 de dezembro, e a campanha vai de 4 de janeiro a 28 de fevereiro de 2027 (o calendário está em
+prontas, **sem anúncio, de 17 a 23 de novembro de 2026** (antecipado a 10/11/2026, `pesquisa/17-avaliacao-e-plano.md`). As primeiras publicações saem no
+arranque discreto, de 1 a 19 de dezembro, e a campanha vai de 4 de janeiro a 28 de fevereiro de 2027 (o calendário está em
 `marketing/plano.md`).
 
 **Podes fazer já** criar o Instagram com o nome `consultorioaberto` (passo 8), sem publicar nada, para ninguém o levar. O
-domínio (passo 1) regista-se no início de dezembro, e o resto logo a seguir: o servidor só começa a custar quando o compras.
+domínio (passo 1) regista-se já, na semana de 10 a 16 de novembro, e o resto logo a seguir: o servidor só começa a custar quando o compras.
 
 Os passos estão pela ordem certa: o domínio demora umas horas a "pegar", por isso vem primeiro. Os pormenores técnicos
 do servidor estão em `app/producao/LEIA-ME.md`; aqui fica o caminho todo e o que esse guia não diz.
@@ -171,7 +171,7 @@ Tudo com as contas do projeto. Nunca a partir da tua conta pessoal, e nunca escr
    - **Ligações:** "Entra na lista", com `https://consultorioaberto.pt/?de=instagram`, e "Calculadora: quanto cobrar", com `https://consultorioaberto.pt/quanto-cobrar?de=instagram`.
 6. **Ativa a verificação em 2 passos:** Definições e atividade → Centro de Contas → Palavra-passe e segurança → Autenticação de dois fatores.
 7. **Os destaques** ("Lista", "O que inclui" e "Perguntas") só se criam com stories já publicadas.
-   - No arranque discreto (14 a 19 de dezembro), publica uma story com a ligação da lista e guarda-a no destaque "Lista". A story 6 (a contagem decrescente) fica para quando houver data de lançamento.
+   - No arranque discreto (1 a 19 de dezembro), publica uma story com a ligação da lista e guarda-a no destaque "Lista". A story 6 (a contagem decrescente) fica para quando houver data de lançamento.
    - Os outros dois enchem-se com as stories das semanas seguintes.
 8. **Antes de 14 de dezembro, prepara** a lista de 30 contas para seguir:
    - psicólogos portugueses com 2 000 a 20 000 seguidores;
@@ -209,7 +209,7 @@ Mesmo assim:
 
 ### O primeiro dia e os seguintes
 
-- **No arranque discreto (14 a 19 de dezembro),** publica os posts 1, 2 e 6, de seguida: quem chega encontra um perfil com conteúdo. As imagens estão em `marketing/posts/` e os textos em `marketing/posts.md`.
+- **No arranque discreto (1 a 19 de dezembro),** publica os posts 1, 2 e 6, de seguida: quem chega encontra um perfil com conteúdo. As imagens estão em `marketing/posts/` e os textos em `marketing/posts.md`.
 - **A partir daí,** 15 minutos por dia, como em `marketing/primeiros-100.md`:
   - seguir, até 20 contas por dia (o Instagram trava as contas novas que seguem muita gente de repente);
   - comentar com utilidade;
