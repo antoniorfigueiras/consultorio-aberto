@@ -3,6 +3,10 @@ import { clienteDeExemplo } from '@/lib/sites/exemplo';
 import { demasiadosPedidos, excedeLimite } from '@/lib/base/limites';
 import { paginasCliente, respostaHtml } from '@/lib/sites/modelo';
 import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
+import { clienteDeExemploNovo } from '@/lib/sites/exemplos';
+
+// No Experimenta, as fotografias de cada desenho: as do exemplo que o mostra na página principal (modelos/exemplos)
+const EXEMPLO_DO_DESENHO = { sala: 'sofia', atelier: 'duarte', caderno: 'marta', mosaico: 'carolina', essencial: 'beatriz' };
 
 // Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada, por isso também
 // funciona antes de abrir, para experimentar (os pedidos, esses, só depois).
@@ -39,11 +43,17 @@ export async function POST(pedido) {
     if (['escuro', 'claro'].includes(corpo?.logotipoTom)) dados.logotipoTom = corpo.logotipoTom;
   }
   if (Array.isArray(corpo?.galeriaPrevia)) dados.galeria = corpo.galeriaPrevia.filter(blob).slice(0, 4);
-  // A secção "Experimenta" da página principal usa as fotografias do consultório do site de exemplo, já servidas em
-  // /api/fotografias/. O retrato só vai com o nome da Inês: é de uma modelo, e só aparece como exemplo (CREDITOS.md).
+  // A secção "Experimenta" da página principal usa as fotografias de um consultório de exemplo. Cada desenho tem o seu
+  // (desde 11/11/2026, pesquisa/19: com a mesma sala nas três propostas, pareciam peles do mesmo site): as do exemplo
+  // desse desenho, servidas em /exemplos/<nome>/imagens/, sem retratos. O Mosaico fica sem fotografias, como a Carolina.
+  // No Editorial, as da Inês, já servidas em /api/fotografias/. O retrato só vai com o nome da Inês: é de uma modelo, e
+  // só aparece como exemplo (CREDITOS.md).
   if (corpo?.fotografiasDoExemplo === true) {
+    const doDesenho = EXEMPLO_DO_DESENHO[dados.identidade?.familia];
     const exemplo = clienteDeExemplo()?.dados;
-    if (exemplo) {
+    if (doDesenho) {
+      dados.galeria = (clienteDeExemploNovo(doDesenho)?.dados.galeria ?? []).map((nome) => `/exemplos/${doDesenho}/imagens/${nome}`);
+    } else if (exemplo) {
       dados.galeria = (exemplo.galeria ?? []).map((nome) => `/api/fotografias/${nome}`);
       if (exemplo.fotografia && dados.nome === exemplo.nome) dados.fotografia = `/api/fotografias/${exemplo.fotografia}`;
     }

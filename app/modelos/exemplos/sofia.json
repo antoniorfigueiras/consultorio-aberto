@@ -1,0 +1,129 @@
+{
+  "imagens": "exemplo-sofia",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Sofia Exemplo",
+    "titulo": "Psicóloga clínica",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "sala",
+      "semente": "sofia-exemplo",
+      "matiz": 38,
+      "croma": 0.085,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": {
+        "inicio": "sala"
+      }
+    },
+    "galeria": [
+      "sofia-exemplo-1.jpg",
+      "sofia-exemplo-2.jpg",
+      "sofia-exemplo-3.jpg"
+    ],
+    "frase": "Um espaço para pensar com calma, em Lisboa.",
+    "apresentacao": "Acompanho adultos no luto, nas mudanças de vida e nas relações. Consultas no consultório, em Campo de Ourique.",
+    "consultasOnde": "No consultório, em Lisboa.",
+    "online": "nao",
+    "linguas": [
+      "Português",
+      "Francês"
+    ],
+    "cidade": "Lisboa",
+    "vagas": "sim",
+    "rede": "sim",
+    "horario": [
+      "Segunda a quinta, das 10h às 19h",
+      "Sexta, das 9h às 13h"
+    ],
+    "duracao": "50 minutos",
+    "preco": "65 €",
+    "servicos": [
+      {
+        "nome": "Consulta de psicologia",
+        "duracao": "50 minutos",
+        "preco": "65 €",
+        "modo": "No consultório"
+      },
+      {
+        "nome": "Primeira consulta",
+        "duracao": "60 minutos",
+        "preco": "65 €",
+        "nota": "Para nos conhecermos e percebermos o que procura"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica e da Saúde",
+      "Formação em intervenção no luto",
+      "Membro efetivo da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": [
+      "Adultos",
+      "Pessoas em luto",
+      "Quem atravessa uma separação ou uma mudança"
+    ],
+    "areas": [
+      "Luto",
+      "Separação e divórcio",
+      "Mudanças de vida",
+      "Ansiedade",
+      "Relações familiares"
+    ],
+    "tom": "sereno",
+    "textosDasAreas": {
+      "Luto": "Um lugar para falar de quem se perdeu, ao ritmo de cada pessoa e sem prazos.",
+      "Separação e divórcio": "Arrumar o que acabou e pensar no que vem a seguir, para si e para quem depende de si.",
+      "Mudanças de vida": "Um emprego novo, a reforma, a chegada de um filho, mudar de país: o que muda por fora também mexe por dentro.",
+      "Ansiedade": "Perceber de onde vem a inquietação e encontrar formas de viver com mais descanso.",
+      "Relações familiares": "Olhar para os lugares que cada um ocupa na família e para o que se repete de geração em geração."
+    },
+    "comoTrabalho": [
+      "As consultas são uma conversa, sem guião. Começamos pelo que traz nesse dia e vamos ligando os fios.",
+      "De tempos a tempos, paramos para ver juntos o que mudou e o que ainda falta."
+    ],
+    "comoChegar": [
+      "O consultório fica num rés do chão, com entrada direta da rua. Toque à campainha e espere na sala da entrada.",
+      "O elétrico 28 e o autocarro 709 param a dois minutos. Há estacionamento pago nas ruas à volta."
+    ],
+    "naoAcompanho": [
+      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Relatórios para tribunal",
+      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      {
+        "pergunta": "De quanto em quanto tempo são as consultas?",
+        "resposta": "Em regra, uma vez por semana, no mesmo dia e à mesma hora. Com o tempo, podemos espaçá-las."
+      },
+      {
+        "pergunta": "Posso ir só a uma consulta, para ver como é?",
+        "resposta": "Pode. A primeira consulta serve para isso mesmo, e no fim decide se quer continuar."
+      }
+    ],
+    "primeiraConsulta": "Na primeira consulta, conta-me o que a traz ou o traz cá, pela ordem que quiser. No fim, digo-lhe como costumo trabalhar e combinamos se faz sentido continuar.",
+    "sobre": [
+      "Sou psicóloga clínica e trabalho com adultos, sobretudo em momentos de perda e de mudança.",
+      "Gosto de trabalhar devagar: há coisas que precisam de tempo para se dizerem."
+    ],
+    "notaContacto": "Respondo às mensagens até ao fim do dia útil seguinte.",
+    "morada": "Rua do Exemplo, 24, 1350-000 Lisboa",
+    "mapa": "",
+    "telefone": "+351 900 000 000",
+    "whatsapp": "+351 900 000 000",
+    "email": "sofia@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "sofia1",
+        "slug": "o-luto-nao-tem-prazo",
+        "titulo": "O luto não tem prazo",
+        "corpo": "Depois de uma perda, é comum ouvir que «já devia estar melhor». O luto não segue um calendário: há dias leves e dias em que tudo volta, e isso não quer dizer que esteja a correr mal.\n\n## O que costuma ajudar\n\n- Falar de quem se perdeu, pelo nome\n- Manter algumas rotinas, mesmo pequenas\n- Aceitar ajuda prática de quem está perto\n\n## Quando vale a pena pedir ajuda\n\nSe passado algum tempo o dia a dia continua muito difícil, ou se sente que ficou sozinho com isto, uma consulta pode ser um bom sítio para começar a falar.",
+        "criadoEm": "2026-10-20T09:00:00.000Z",
+        "atualizadoEm": "2026-10-20T09:00:00.000Z"
+      }
+    ]
+  }
+}

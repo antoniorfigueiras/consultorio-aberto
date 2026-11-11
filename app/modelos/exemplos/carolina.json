@@ -1,0 +1,125 @@
+{
+  "imagens": "exemplo",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Carolina Exemplo",
+    "titulo": "Psicóloga clínica",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "mosaico",
+      "semente": "carolina-exemplo",
+      "matiz": 350,
+      "croma": 0.11,
+      "estrategia": "complementar",
+      "intensidade": "viva",
+      "variantes": {
+        "inicio": "tipografico"
+      }
+    },
+    "galeria": [],
+    "frase": "Psicologia online, em português, esteja onde estiver.",
+    "apresentacao": "Acompanho portugueses que vivem fora e quem prefere ter consultas a partir de casa. Sempre por videochamada.",
+    "consultasOnde": "Só online, por videochamada.",
+    "online": "sim",
+    "linguas": [
+      "Português",
+      "Inglês"
+    ],
+    "cidade": "",
+    "vagas": "sim",
+    "rede": "sim",
+    "horario": [
+      "Segunda a sexta, das 8h às 22h (hora de Lisboa)"
+    ],
+    "duracao": "50 minutos",
+    "preco": "45 €",
+    "servicos": [
+      {
+        "nome": "Consulta online",
+        "duracao": "50 minutos",
+        "preco": "45 €",
+        "modo": "Por videochamada"
+      },
+      {
+        "nome": "Primeira consulta",
+        "duracao": "30 minutos",
+        "preco": "Gratuita",
+        "nota": "Para nos conhecermos e ver se faz sentido"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica",
+      "Formação em intervenção psicológica à distância",
+      "Membro efetivo da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": [
+      "Portugueses a viver no estrangeiro",
+      "Quem vive longe de uma cidade",
+      "Quem tem horários difíceis"
+    ],
+    "areas": [
+      "Viver longe de casa",
+      "Ansiedade",
+      "Stress no trabalho",
+      "Maternidade",
+      "Sono"
+    ],
+    "tom": "proximo",
+    "textosDasAreas": {
+      "Viver longe de casa": "As saudades, a língua, recomeçar do zero: emigrar pesa de formas que nem sempre se dizem em voz alta.",
+      "Ansiedade": "Reconhecer os sinais cedo e aprender a acalmar o corpo e a cabeça.",
+      "Stress no trabalho": "Pôr limites, descansar sem culpa e perceber o que é seu para resolver e o que não é.",
+      "Maternidade": "A gravidez e os primeiros anos mexem com tudo. Um espaço só seu, sem ter de sair de casa.",
+      "Sono": "Dormir mal semanas seguidas muda os dias. Vemos os hábitos e as preocupações que não deixam desligar."
+    },
+    "comoTrabalho": [
+      "As consultas são por videochamada, sempre no mesmo dia e à mesma hora, para criar rotina.",
+      "Entre consultas, pode enviar-me uma mensagem para remarcar. O resto fica para a consulta."
+    ],
+    "comoOnline": [
+      "O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Escolha um sítio onde possa falar à vontade. Auscultadores ajudam.",
+      "Se a ligação falhar, ligo-lhe por telefone e continuamos."
+    ],
+    "naoAcompanho": [
+      "Situações de crise ou de urgência: nesses casos, ligue 112 ou procure o serviço de urgência mais próximo",
+      "Crianças com menos de 16 anos",
+      "Quando é preciso acompanhamento presencial, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Vivo noutro fuso horário. Há horas para mim?",
+        "resposta": "Há consultas das 8h às 22h, hora de Lisboa. Diga-me onde vive e encontramos uma hora que sirva."
+      },
+      {
+        "pergunta": "O online resulta tão bem como o presencial?",
+        "resposta": "Para muitas pessoas e muitas situações, sim. Na primeira consulta vemos se é o seu caso; se não for, ajudo a encontrar acompanhamento presencial."
+      }
+    ],
+    "primeiraConsulta": "A primeira consulta dura 30 minutos e é gratuita. Serve para me contar o que procura e para eu explicar como trabalho.",
+    "sobre": [
+      "Sou psicóloga clínica e trabalho só online desde 2021.",
+      "Vivi cinco anos fora de Portugal: sei o que é procurar ajuda numa língua que não é a nossa."
+    ],
+    "notaContacto": "Respondo por email ou por mensagem em menos de um dia útil.",
+    "morada": "",
+    "mapa": "",
+    "telefone": "+351 900 000 000",
+    "whatsapp": "+351 900 000 000",
+    "email": "carolina@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "carolina1",
+        "slug": "consultas-online-como-preparar",
+        "titulo": "Consultas online: como se preparar",
+        "corpo": "Uma consulta por videochamada pede poucas coisas, mas fazem diferença.\n\n## Antes de começar\n\n- Um sítio onde ninguém entre durante 50 minutos\n- Auscultadores, se tiver\n- O telemóvel em silêncio e fora de vista\n\n## E se não tiver privacidade em casa?\n\nHá quem faça a consulta no carro, estacionado, ou numa sala do trabalho à hora de almoço. O importante é poder falar à vontade.",
+        "criadoEm": "2026-10-20T09:00:00.000Z",
+        "atualizadoEm": "2026-10-20T09:00:00.000Z"
+      }
+    ]
+  }
+}

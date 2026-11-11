@@ -33,39 +33,51 @@ for (const [padrao, etiqueta] of ETIQUETAS) {
   if (!padrao.test(cabeca)) throw new Error('não encontrei a etiqueta: ' + padrao);
   cabeca = cabeca.replace(padrao, etiqueta);
 }
-const experimenta = entre('  <!-- ========== Experimenta', '</noscript>');
-// «Os desenhos» só com psicologia (10/11/2026: até ao lançamento, tudo só para psicólogos): o site da Inês em cada
-// desenho e a Marta no Caderno, com a Sala primeiro. Os controlos do carrossel vêm de index.html.
+// Sem a etiqueta por cima do título nem o itálico (pesquisa/19: nesta página, só a abertura tem etiqueta, e o itálico
+// fica para dois títulos)
+const semFormula = (html, etiqueta, titulo, tituloSimples) => {
+  for (const parte of [etiqueta, titulo]) if (!html.includes(parte)) throw new Error('não encontrei: ' + parte.slice(0, 60));
+  return html.replace(etiqueta, '').replace(titulo, tituloSimples);
+};
+const experimenta = semFormula(
+  entre('  <!-- ========== Experimenta', '</noscript>'),
+  '        <p class="sobretitulo">Experimenta aqui</p>\n',
+  'Escreve o teu nome e vê o teu <em>site</em>.',
+  'Escreve o teu nome e vê o teu site.',
+);
+// «Os desenhos» só com psicologia (até ao lançamento, tudo só para psicólogos), e cada um com uma pessoa, uma cidade e
+// fotografias diferentes (pesquisa/19, 11/11/2026: com a mesma fotografia da Inês em cinco dos seis, pareciam peles do
+// mesmo site). Dois não têm retrato e um não tem fotografia nenhuma: também se vê que o site funciona assim. Os controlos
+// do carrossel vêm de index.html.
 const SEIS = [
-  ['ines-sala', 'Sala', 'Serena · Acolhedora · Discreta', 'Feito para a psicologia'],
-  ['ines', 'Editorial', 'Revista · Serena · Elegante', 'A Inês, psicóloga em Braga'],
-  ['ines-atelier', 'Atelier', 'Acolhedora · Calorosa · Próxima', 'A Inês, noutro desenho'],
-  ['marta', 'Caderno', 'Cuidada · Familiar · Organizada', 'A Marta, psicóloga de crianças'],
-  ['ines-mosaico', 'Mosaico', 'Viva · Geométrica · Alegre', 'A Inês, noutro desenho'],
-  ['ines-essencial', 'Essencial', 'Clara · Simples · Profissional', 'A Inês, noutro desenho'],
+  ['sofia', 'Sala', 'A Sofia, em Lisboa', 'Só o consultório, sem retrato'],
+  ['ines', 'Editorial', 'A Inês, em Braga', 'Com retrato e consultas online'],
+  ['duarte', 'Atelier', 'O Duarte, no Porto', 'Para jovens adultos e estudantes'],
+  ['marta', 'Caderno', 'A Marta, em Aveiro', 'Psicóloga de crianças'],
+  ['carolina', 'Mosaico', 'A Carolina, só online', 'Sem fotografias: só o monograma'],
+  ['beatriz', 'Essencial', 'A Beatriz, em Coimbra', 'Consultas em português e em inglês'],
 ];
 const controloDosDesenhos = entre('      <!-- As setas e os pontos', '      </div>\n');
 const controloDoInclui = entre('      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js)', '      </div>\n');
-const desenhos = `  <!-- ========== Os desenhos: só com psicologia (o site da Inês em cada desenho e a Marta no Caderno; as imagens saem de
+const desenhos = `  <!-- ========== Os desenhos: só com psicologia, um consultório diferente em cada um (as imagens saem de
        scripts/exemplos.cjs) ========== -->
   <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
     <div class="contentor">
-      <p class="sobretitulo">Os desenhos</p>
-      <h2 class="desenhos__titulo" id="t-desenhos">Seis desenhos, <em>a tua cor</em>.</h2>
-      <p class="desenhos__intro">O mesmo site, o da Inês, em cada um dos seis desenhos, um deles feito só para a psicologia. O teu ganha as tuas cores, o teu monograma e as tuas fotografias. No questionário, escolhes entre três propostas feitas para ti, e na tua app mudas quando quiseres.</p>
-      <ul class="desenhos" data-carrossel>
+      <h2 class="desenhos__titulo" id="t-desenhos">Seis psicólogos, <em>seis sites</em>.</h2>
+      <p class="desenhos__intro">Nenhum é igual ao outro, e o teu também não vai ser: ganha as tuas cores, o teu monograma e as tuas fotografias. Ou nenhuma, que há sites sem retrato. Escolhes entre três propostas feitas para ti e mudas na tua app quando quiseres.</p>
+      <ul class="desenhos desenhos--soltos" data-carrossel>
 ${SEIS.map(
-  ([exemplo, nome, palavras, quem]) => `        <li>
+  ([exemplo, nome, quem, nota]) => `        <li>
           <a class="desenho" href="/exemplos/${exemplo}">
             <span class="desenho__ecra"><img src="/recursos/principal/exemplos/${exemplo}.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__nome" data-carrossel-nome>${nome}</span>
-            <span class="desenho__palavras">${palavras}</span>
-            <span class="desenho__quem">${quem}</span>
+            <span class="desenho__pessoa">${quem}</span>
+            <span class="desenho__quem">${nota}</span>
+            <span class="desenho__familia">Desenho <span data-carrossel-nome>${nome}</span></span>
           </a>
         </li>`,
 ).join('\n')}
       </ul>
-${controloDosDesenhos}      <p class="desenhos__nota">Abre um para ver o site de exemplo inteiro.</p>
+${controloDosDesenhos}      <p class="desenhos__nota">São sites de exemplo, com pessoas inventadas. Abre um e vê-o inteiro, como um paciente o veria.</p>
     </div>
   </section>`;
 const chamadaERodape = index.slice(index.indexOf('  <!-- ========== Chamada final'));
@@ -74,12 +86,12 @@ if (!chamadaERodape.startsWith('  <!-- ========== Chamada final')) throw new Err
 const SETA = '<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SUBLINHADO = '<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>';
 // Os desenhos de «O que tens no primeiro dia»: o que se vê de cada coisa, em pequeno (como os da página completa, em
-// index.html: as vagas e os papéis são os de lá). O site pronto é a imagem do exemplo da Inês na Sala, a mesma de «Os
+// index.html: as vagas e os papéis são os de lá). O site pronto é a imagem do exemplo da Sofia, na Sala, a mesma de «Os
 // desenhos» (só se descarrega uma vez).
 const CERTO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const VISUAL = {
   pronto: `<div class="pre__visual ui-pronto" aria-hidden="true">
-            <span class="ui-pronto__ecra"><img src="/recursos/principal/exemplos/ines-sala.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="ui-pronto__ecra"><img src="/recursos/principal/exemplos/sofia.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
             <p class="ui-pronto__aviso"><b>O teu site está pronto.</b><span>Vês tudo antes de pagar.</span><i>Aprovar</i></p>
           </div>`,
   regras: `<div class="pre__visual ui-regras" aria-hidden="true">
@@ -114,11 +126,7 @@ const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17)
         <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
         <h1 id="t-inicio">Sites para <em class="sublinhado">psicólogos${SUBLINHADO}</em>, prontos em 3&nbsp;dias úteis.</h1>
         <p class="pre__sub">Feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas.</p>
-        <ol class="pre__passos" aria-label="Como funciona">
-          <li><span aria-hidden="true">1</span>Respondes em 3 minutos</li>
-          <li><span aria-hidden="true">2</span>Revemos em 3 dias úteis</li>
-          <li><span aria-hidden="true">3</span>Aprovas, e só então pagas</li>
-        </ol>
+        <p class="pre__como">Respondes a umas perguntas em 3 minutos. Revemos tudo à mão. <strong>Só pagas depois de veres o site e o aprovares.</strong></p>
       </div>
       <div class="bilhete">
         <div class="bilhete__topo">
@@ -134,16 +142,16 @@ const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17)
   </section>
 `;
 
-const inclui = `  <!-- ========== O que tens no primeiro dia: quatro coisas só (a página completa volta no lançamento) ========== -->
+const inclui = `  <!-- ========== O que tens no primeiro dia: quatro coisas só, com a primeira em destaque (a página completa volta no
+       lançamento) ========== -->
   <section class="seccao seccao--linho pre__seccao" id="inclui" data-seccao="No primeiro dia" aria-labelledby="t-inclui">
     <div class="contentor">
-      <p class="sobretitulo">No lançamento</p>
-      <h2 id="t-inclui">O que tens <em>no primeiro dia</em>.</h2>
+      <h2 id="t-inclui">O que tens no primeiro dia.</h2>
       <ul class="pre__inclui" data-carrossel>
-        <li>
+        <li class="pre__inclui-destaque">
           ${VISUAL.pronto}
-          <h3>Pronto em 3 dias úteis</h3>
-          <p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares.</p>
+          <h3>O teu site, pronto em 3 dias úteis</h3>
+          <p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares. Se não gostares, não pagas.</p>
         </li>
         <li>
           ${VISUAL.regras}
@@ -155,7 +163,7 @@ const inclui = `  <!-- ========== O que tens no primeiro dia: quatro coisas só 
           <h3>As vagas sempre certas</h3>
           <p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p>
         </li>
-        <li>
+        <li class="pre__inclui-largo">
           ${VISUAL.papeis}
           <h3>Os papéis do consultório</h3>
           <p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p>
@@ -169,8 +177,7 @@ const preco = `  <!-- ========== O preço: um cartão só, o de lançamento, e o
   <section class="seccao seccao--linho pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
     <div class="contentor pre__preco">
       <div class="pre__preco-texto">
-        <p class="sobretitulo">Preço</p>
-        <h2 id="t-preco">Um preço simples. <em>Vês o site antes de pagar.</em></h2>
+        <h2 id="t-preco">Um preço simples. Vês o site antes de pagar.</h2>
         <p>A entrada inclui o primeiro ano, e pagas quando aprovares o site. A seguir, uma vez por ano, para o manter no ar.</p>
       </div>
       <div class="pre__preco-extra">
@@ -191,9 +198,14 @@ const quem = `  <!-- ========== Quem está por trás: antes de abrir não há cl
        O nome é o dos termos (responsavel, em config.json) ========== -->
   <section class="seccao pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
     <div class="contentor pre__quem">
-      <div>
-        <p class="sobretitulo">Quem está por trás</p>
-        <h2 id="t-quem">Uma pessoa, <em>não uma plataforma</em>.</h2>
+      <div class="pre__quem-lado">
+        <h2 id="t-quem">Uma pessoa, não uma plataforma.</h2>
+        <p class="pre__gratis">Enquanto não abrimos, já podes usar o que fizemos para psicólogos, de graça e sem te inscreveres:</p>
+        <ul class="pre__gratis-lista">
+          <li><a href="/quanto-cobrar">A calculadora de quanto cobrar por consulta</a></li>
+          <li><a href="/consentimento-informado">O consentimento informado, pronto a imprimir</a></li>
+          <li><a href="/guias">Os guias para abrir consultório</a></li>
+        </ul>
       </div>
       <div class="pre__carta">
         <p>Olá! Quem abre consultório costuma ter duas saídas para ter um site: semanas a lutar com um construtor de sites, ou centenas de euros a uma agência. E, no fim, muitas vezes, um site que não mostra a cédula, esquece o registo na ERS e continua a dizer «aceito novos pacientes» quando a agenda já encheu.</p>
@@ -207,11 +219,10 @@ const quem = `  <!-- ========== Quem está por trás: antes de abrir não há cl
 `;
 
 const perguntas = `  <!-- ========== As perguntas de quem ainda está a decidir se entra na lista ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
+  <section class="seccao pre__seccao pre__seccao--seguida" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
-        <p class="sobretitulo">Perguntas</p>
-        <h2 id="t-perguntas">Perguntas <em>frequentes</em></h2>
+        <h2 id="t-perguntas">Perguntas frequentes</h2>
       </div>
       <div class="perguntas">
         <details>
@@ -255,7 +266,10 @@ const SCRIPT_DA_BARRA = `<script>
   new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting)).observe(bilhete);
 })();
 </script>`;
-const rodape = chamadaERodape.replace(BARRA, '<div class="barra-movel barra-movel--escondida">').replace('{{{scriptOrigem}}}', `{{{scriptOrigem}}}\n${SCRIPT_DA_BARRA}`);
+// «Como funciona» não existe nesta página: a ligação do rodapé sai
+const COMO_FUNCIONA = /\s*<a href="#como-funciona">Como funciona<\/a>/;
+if (!COMO_FUNCIONA.test(chamadaERodape)) throw new Error('não encontrei a ligação «Como funciona» do rodapé');
+const rodape = chamadaERodape.replace(COMO_FUNCIONA, '').replace(BARRA, '<div class="barra-movel barra-movel--escondida">').replace('{{{scriptOrigem}}}', `{{{scriptOrigem}}}\n${SCRIPT_DA_BARRA}`);
 const pagina = `${cabeca}
 
 ${abertura}

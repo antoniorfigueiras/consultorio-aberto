@@ -11,9 +11,9 @@ const sharp = require('sharp');
 const a = require('../testes/ajudas.cjs');
 const { abrirNavegador, esperar } = require(path.join(a.APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
-// Os da Inês noutros desenhos (ines-atelier, ines-mosaico, ines-essencial) são os de «Os desenhos» do pré-lançamento, só
-// com psicologia (pre-lancamento.html)
-const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 'ines-atelier', 'ines-mosaico', 'ines-essencial', 'clinica-psicologia'];
+// A Sofia, o Duarte, a Carolina e a Beatriz são os de «Os desenhos» do pré-lançamento, só com psicologia
+// (pre-lancamento.html): cada desenho com uma pessoa, uma cidade e fotografias diferentes (pesquisa/19, 11/11/2026)
+const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 'sofia', 'duarte', 'carolina', 'beatriz', 'clinica-psicologia'];
 const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 // O ecrã de um telemóvel comum, com o dobro dos pixéis (para ecrãs nítidos)
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };

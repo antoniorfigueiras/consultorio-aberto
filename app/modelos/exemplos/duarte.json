@@ -1,0 +1,136 @@
+{
+  "imagens": "exemplo-duarte",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Duarte Exemplo",
+    "titulo": "Psicólogo clínico",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "atelier",
+      "semente": "duarte-exemplo",
+      "matiz": 150,
+      "croma": 0.07,
+      "estrategia": "complementar",
+      "intensidade": "suave",
+      "variantes": {
+        "inicio": "retrato"
+      }
+    },
+    "galeria": [
+      "duarte-exemplo-1.jpg",
+      "duarte-exemplo-2.jpg"
+    ],
+    "fotografia": "duarte-exemplo-retrato.jpg",
+    "frase": "Psicologia para jovens adultos, no Porto.",
+    "apresentacao": "Acompanho jovens adultos e estudantes na ansiedade, nas escolhas de carreira e no cansaço. No consultório, na Boavista, e por videochamada.",
+    "consultasOnde": "No consultório, no Porto, e online por videochamada.",
+    "online": "sim",
+    "linguas": [
+      "Português",
+      "Inglês",
+      "Espanhol"
+    ],
+    "cidade": "Porto",
+    "vagas": "sim",
+    "rede": "sim",
+    "horario": [
+      "Terça a sexta, das 12h às 21h",
+      "Sábado, das 9h às 13h"
+    ],
+    "duracao": "50 minutos",
+    "preco": "50 €",
+    "servicos": [
+      {
+        "nome": "Consulta de psicologia",
+        "duracao": "50 minutos",
+        "preco": "50 €",
+        "modo": "No consultório e online"
+      },
+      {
+        "nome": "Consulta para estudantes",
+        "duracao": "50 minutos",
+        "preco": "40 €",
+        "nota": "Com o cartão de estudante do ensino superior"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica",
+      "Pós-graduação em orientação de carreira",
+      "Membro efetivo da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": [
+      "Jovens adultos, dos 18 aos 35 anos",
+      "Estudantes do ensino superior",
+      "Quem está a começar a trabalhar"
+    ],
+    "areas": [
+      "Ansiedade",
+      "Escolhas de carreira",
+      "Burnout",
+      "Autoestima",
+      "Solidão",
+      "Procrastinação"
+    ],
+    "tom": "proximo",
+    "textosDasAreas": {
+      "Ansiedade": "Perceber o que dispara a ansiedade e treinar formas de lhe responder no dia a dia.",
+      "Escolhas de carreira": "Mudar de curso, de emprego ou de cidade: pôr as hipóteses em cima da mesa e decidir com mais clareza.",
+      "Burnout": "Quando o cansaço já não passa com um fim de semana. Olhamos para o que desgasta e para o que se pode mudar.",
+      "Autoestima": "A forma como fala consigo conta. Trabalhamos para que seja mais justa.",
+      "Solidão": "Estar rodeado de gente e sentir-se só é mais comum do que parece. Aqui, pode falar disso.",
+      "Procrastinação": "Adiar raramente é preguiça. Vemos o que está por trás e experimentamos formas de começar."
+    },
+    "comoTrabalho": [
+      "Trabalho com terapia cognitivo-comportamental e com exercícios para fazer entre consultas, quando fazem sentido.",
+      "Combinamos objetivos no início e voltamos a eles de tempos a tempos, para ver o que mudou."
+    ],
+    "comoChegar": [
+      "O consultório fica no 3.º andar, com elevador. Na entrada, toque no 3.º Esquerdo.",
+      "A estação de metro da Casa da Música fica a sete minutos a pé."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+    ],
+    "naoAcompanho": [
+      "Crianças e adolescentes com menos de 16 anos",
+      "Avaliações psicológicas para concursos ou para a carta de condução",
+      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Há consultas ao fim do dia?",
+        "resposta": "Sim. De terça a sexta, a última consulta começa às 20h, a pensar em quem estuda ou trabalha."
+      },
+      {
+        "pergunta": "Sou estudante. Como funciona o preço para estudantes?",
+        "resposta": "Basta mostrar o cartão de estudante do ensino superior na primeira consulta. O preço mantém-se enquanto estiver a estudar."
+      }
+    ],
+    "primeiraConsulta": "Na primeira consulta, conversamos sobre o que o trouxe cá e sobre o que gostava que fosse diferente. No fim, proponho-lhe um plano e decidimos juntos.",
+    "sobre": [
+      "Sou psicólogo clínico e trabalho sobretudo com jovens adultos, numa fase em que há muitas decisões para tomar ao mesmo tempo.",
+      "Nas consultas, falo de forma direta e sem palavras difíceis."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia, de terça a sábado.",
+    "morada": "Avenida do Exemplo, 310, 4100-000 Porto",
+    "mapa": "",
+    "telefone": "+351 900 000 000",
+    "whatsapp": "+351 900 000 000",
+    "email": "duarte@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "duarte1",
+        "slug": "adiar-nao-e-preguica",
+        "titulo": "Adiar não é preguiça",
+        "corpo": "Quase toda a gente adia tarefas de vez em quando. Quando passa a ser regra, raramente é falta de vontade: costuma haver medo de falhar, perfeccionismo ou simplesmente cansaço.\n\n## Três coisas para experimentar\n\n- Começar por dez minutos, com um relógio à vista\n- Partir a tarefa em passos tão pequenos que pareçam ridículos\n- Decidir de véspera a que horas e onde vai começar\n\n## Quando pedir ajuda\n\nSe adiar já está a custar notas, trabalho ou noites de sono, vale a pena conversar sobre o que está por trás.",
+        "criadoEm": "2026-10-20T09:00:00.000Z",
+        "atualizadoEm": "2026-10-20T09:00:00.000Z"
+      }
+    ]
+  }
+}

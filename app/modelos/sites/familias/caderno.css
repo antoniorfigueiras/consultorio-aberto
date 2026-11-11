@@ -617,8 +617,9 @@ main {
   text-decoration: none;
 }
 
+/* O dia parte-se em duas linhas quando não cabe (a 360 px, «Segunda, 16» saía 5 px do post-it) */
 .post-it__dia {
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .post-it__horas a:hover .post-it__dia {

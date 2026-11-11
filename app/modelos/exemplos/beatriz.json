@@ -1,0 +1,139 @@
+{
+  "imagens": "exemplo-beatriz",
+  "dados": {
+    "profissao": "psicologia",
+    "nome": "Beatriz Exemplo",
+    "titulo": "Psicóloga clínica",
+    "cedula": "00000",
+    "ers": "E000000",
+    "nif": "000000000",
+    "identidade": {
+      "familia": "essencial",
+      "semente": "beatriz-exemplo",
+      "matiz": 250,
+      "croma": 0.11,
+      "estrategia": "analoga",
+      "intensidade": "suave",
+      "variantes": {
+        "inicio": "retrato"
+      }
+    },
+    "galeria": [
+      "beatriz-exemplo-1.jpg",
+      "beatriz-exemplo-2.jpg"
+    ],
+    "fotografia": "beatriz-exemplo-retrato.jpg",
+    "frase": "Psicologia para adultos e casais, em Coimbra.",
+    "apresentacao": "Acompanho adultos e casais, em português e em inglês. No consultório, na Baixa de Coimbra, e por videochamada.",
+    "consultasOnde": "No consultório, em Coimbra, e online por videochamada.",
+    "online": "sim",
+    "linguas": [
+      "Português",
+      "Inglês"
+    ],
+    "cidade": "Coimbra",
+    "vagas": "sim",
+    "rede": "sim",
+    "horario": [
+      "Segunda, quarta e sexta, das 9h às 18h",
+      "Terça e quinta, das 14h às 20h"
+    ],
+    "duracao": "50 minutos",
+    "preco": "60 €",
+    "servicos": [
+      {
+        "nome": "Consulta individual",
+        "duracao": "50 minutos",
+        "preco": "60 €",
+        "modo": "No consultório e online"
+      },
+      {
+        "nome": "Consulta de casal",
+        "duracao": "75 minutos",
+        "preco": "80 €",
+        "modo": "No consultório"
+      },
+      {
+        "nome": "Consultation in English",
+        "duracao": "50 minutos",
+        "preco": "60 €",
+        "nota": "Para estudantes e trabalhadores estrangeiros"
+      }
+    ],
+    "formacao": [
+      "Mestrado em Psicologia Clínica",
+      "Formação em terapia de casal",
+      "Membro efetivo da Ordem dos Psicólogos Portugueses"
+    ],
+    "desmarcacao": "Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.",
+    "paraQuem": [
+      "Adultos",
+      "Casais",
+      "Estudantes e trabalhadores estrangeiros"
+    ],
+    "areas": [
+      "Relações de casal",
+      "Ansiedade",
+      "Depressão",
+      "Comunicação",
+      "Adaptação a Portugal"
+    ],
+    "tom": "sobrio",
+    "textosDasAreas": {
+      "Relações de casal": "Um espaço para os dois falarem e serem ouvidos, com alguém de fora a ajudar a desfazer os nós.",
+      "Ansiedade": "Compreender a ansiedade e aprender a lidar com ela no dia a dia.",
+      "Depressão": "Perceber o que mantém o desânimo e recuperar, passo a passo, o que dá sentido aos dias.",
+      "Comunicação": "Dizer o que se precisa sem atacar, e ouvir sem se defender. Treina-se.",
+      "Adaptação a Portugal": "Support in English for those settling in Portugal: a new language, a new routine, far from family."
+    },
+    "comoTrabalho": [
+      "Nas consultas individuais, definimos juntos o que quer trabalhar e revemos o caminho de dois em dois meses.",
+      "Nas consultas de casal, os dois têm o mesmo tempo para falar. Não há lados."
+    ],
+    "comoChegar": [
+      "O consultório fica no 2.º andar, sem elevador. Se as escadas forem um problema, diga-me: há uma sala no rés do chão.",
+      "Fica a cinco minutos a pé da estação de Coimbra-A. Há um parque de estacionamento a 200 metros."
+    ],
+    "comoOnline": [
+      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
+      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+    ],
+    "naoAcompanho": [
+      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Mediação familiar para tribunal",
+      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Do you offer sessions in English?",
+        "resposta": "Yes. Sessions in English are available in person and online, at the same price."
+      },
+      {
+        "pergunta": "Na consulta de casal, temos de ir sempre os dois?",
+        "resposta": "Sim. As consultas de casal são com os dois presentes. Se um não puder, remarcamos."
+      }
+    ],
+    "primeiraConsulta": "Na primeira consulta, ouço o que o traz ou a traz cá e faço algumas perguntas. No fim, explico como podemos trabalhar e quanto tempo costuma levar.",
+    "sobre": [
+      "Sou psicóloga clínica e trabalho com adultos e com casais, em português e em inglês.",
+      "Estudei e trabalhei três anos em Inglaterra antes de abrir consultório em Coimbra."
+    ],
+    "notaContacto": "Respondo às mensagens no próprio dia útil.",
+    "morada": "Rua do Exemplo, 8, 3000-000 Coimbra",
+    "mapa": "",
+    "telefone": "+351 900 000 000",
+    "whatsapp": "+351 900 000 000",
+    "email": "beatriz@example.com",
+    "prazoContactos": "6 meses",
+    "textos": [
+      {
+        "id": "beatriz1",
+        "slug": "quando-procurar-consulta-de-casal",
+        "titulo": "Quando procurar uma consulta de casal",
+        "corpo": "Muitos casais chegam à consulta quando já estão exaustos. Não é preciso esperar tanto.\n\n## Sinais de que pode ajudar\n\n- As mesmas discussões repetem-se sem solução\n- Falam cada vez menos do que importa\n- Há uma decisão grande pela frente e não se entendem\n\n## O que acontece na consulta\n\nCada um conta a sua versão, com o mesmo tempo. O meu papel é ajudar a que se ouçam, não decidir quem tem razão.",
+        "criadoEm": "2026-10-20T09:00:00.000Z",
+        "atualizadoEm": "2026-10-20T09:00:00.000Z"
+      }
+    ]
+  }
+}
