@@ -24,6 +24,33 @@ const ROSTOS = {
   ups: { olhos: 'pontos', boca: 'M37 69q3.5-4 7 0t7 0', braco: 'M68 30L75 37' },
   dormir: { olhos: 'dormir', boca: 'M41 68h6', braco: 'M68 30h10', zzz: true },
 };
+// O braço tem a forma do acento do símbolo (desde 16/11/2026): uma cunha, fina junto ao anel e redonda na ponta, com os
+// lados um pouco curvos (as medidas de pesquisa/marca/gerador/marca-v2.cjs). Cada pose dá o princípio e o fim do braço,
+// como o traço de antes (M x y L x y, ou M x y h dx); a cunha ocupa o mesmo comprimento.
+function cunha(d) {
+  const n = d.match(/-?[\d.]+/g).map(Number);
+  const a = [n[0], n[1]];
+  const b = /h/.test(d) ? [n[0] + n[2], n[1]] : [n[2], n[3]];
+  const comp = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u = [(b[0] - a[0]) / comp, (b[1] - a[1]) / comp];
+  const v = [-u[1], u[0]];
+  const r1 = 2.1;
+  const r2 = 6.1;
+  const s = [a[0] - 2.14 * u[0], a[1] - 2.14 * u[1]];
+  const B = [b[0] - 0.6 * u[0], b[1] - 0.6 * u[1]];
+  const D = Math.hypot(B[0] - s[0], B[1] - s[1]);
+  const gama = Math.asin((r2 - r1) / D);
+  const nor = (k) => [-Math.sin(gama) * u[0] + k * Math.cos(gama) * v[0], -Math.sin(gama) * u[1] + k * Math.cos(gama) * v[1]];
+  const mais = (p, r, w) => [p[0] + r * w[0], p[1] + r * w[1]];
+  const pt = (p) => p.map((x) => Number(x.toFixed(2))).join(' ');
+  const lado = (p, q, w) => 'Q' + pt([(p[0] + q[0]) / 2 + 0.7 * w[0], (p[1] + q[1]) / 2 + 0.7 * w[1]]) + ' ' + pt(q);
+  const b1 = mais(B, r2, nor(1));
+  const s1 = mais(s, r1, nor(1));
+  const s2 = mais(s, r1, nor(-1));
+  const b2 = mais(B, r2, nor(-1));
+  return 'M' + pt(b1) + lado(b1, s1, nor(1)) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + pt(s2) + lado(s2, b2, nor(-1)) + 'A' + r2 + ' ' + r2 + ' 0 1 1 ' + pt(b1) + 'Z';
+}
+
 function mascote(rosto = 'ola', { anel = PINHO, braco = ALPERCE, tamanho = 140, rostoCor } = {}) {
   const r = ROSTOS[rosto];
   const cor = rostoCor ?? anel;
@@ -38,7 +65,7 @@ function mascote(rosto = 'ola', { anel = PINHO, braco = ALPERCE, tamanho = 140, 
   }[r.olhos];
   const boca = r.boca === 'O' ? `<circle cx="44" cy="68" r="3.4" fill="none" stroke="${cor}" stroke-width="3.2"/>` : linha(r.boca);
   const zzz = r.zzz ? `<text x="72" y="20" font-family="Instrument Sans" font-weight="700" font-size="11" fill="${braco}">z</text><text x="80" y="11" font-family="Instrument Sans" font-weight="700" font-size="8" fill="${braco}">z</text>` : '';
-  return `<svg viewBox="8 0 80 92" width="${tamanho}" height="${(tamanho * 92) / 80}" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/>${olhos}${boca}<path d="${r.braco}" fill="none" stroke="${braco}" stroke-width="12" stroke-linecap="round"/>${zzz}</svg>`;
+  return `<svg viewBox="8 0 80 92" width="${tamanho}" height="${(tamanho * 92) / 80}" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/>${olhos}${boca}<path d="${cunha(r.braco)}" fill="${braco}"/>${zzz}</svg>`;
 }
 
 const EXPRESSOES = [

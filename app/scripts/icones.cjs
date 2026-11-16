@@ -26,8 +26,9 @@ const ALPERCE = '#F2A65A';
 // O símbolo num quadrado: o lado é a altura do símbolo, e ele fica ao meio
 const lado = Math.max(largura, altura);
 const caixa = `${(x - (lado - largura) / 2).toFixed(2)} ${(y - (lado - altura) / 2).toFixed(2)} ${lado} ${lado}`;
+// O arco é um traço; o ponto (o acento), desde 16/11/2026, é uma forma cheia (uma cunha: pesquisa/marca/gerador)
 const tracos = (corDoArco) =>
-  `<path d="${arco}" fill="none" stroke="${corDoArco}" stroke-width="${TRACO}" stroke-linecap="round"/><path d="${ponto}" fill="none" stroke="${ALPERCE}" stroke-width="${TRACO}" stroke-linecap="round"/>`;
+  `<path d="${arco}" fill="none" stroke="${corDoArco}" stroke-width="${TRACO}" stroke-linecap="round"/><path d="${ponto}" fill="${ALPERCE}"/>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixa}"><style>.arco{stroke:${PINHO}}@media (prefers-color-scheme:dark){.arco{stroke:${CREME}}}</style>${tracos(PINHO).replace('<path ', '<path class="arco" ')}</svg>\n`;
 fs.writeFileSync(path.join(PUBLICO, 'icone.svg'), svg);

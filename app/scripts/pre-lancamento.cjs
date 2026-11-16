@@ -120,7 +120,7 @@ const VISUAL = {
 const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
        com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura ========== -->
   <section class="pre" id="lista" data-seccao="A lista" aria-labelledby="t-inicio">
-    <div class="pre__fundo" aria-hidden="true"><svg class="pre__simbolo" viewBox="11 8.21 68.74 84.79"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M66.68 25.08L73.74 14.21" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></div>
+    <div class="pre__fundo" aria-hidden="true"><svg class="pre__simbolo" viewBox="11 8.21 68.74 84.79"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="currentColor"/></svg></div>
     <div class="contentor pre__grelha">
       <div class="pre__texto">
         <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>

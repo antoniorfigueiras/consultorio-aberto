@@ -18,10 +18,11 @@ const realcar = (texto, { traco = true } = {}) =>
   textoHtml(texto).replace(/\*([^*]+)\*/g, (_, palavras) => (traco ? `<em class="sublinhado">${palavras}${TRACO}</em>` : `<em>${palavras}</em>`));
 
 const ANEL = 'M64.06 41.93A27 27 0 1 1 37.47 33.8';
-const TRACO_DO_SIMBOLO = 'M66.68 25.08L73.74 14.21';
+// O acento do símbolo: uma cunha cheia, desde 16/11/2026 (pesquisa/marca/gerador/marca-v2.cjs)
+const ACENTO_DO_SIMBOLO = 'M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z';
 // traco: a cor do traço (o alperce da marca ou, no símbolo de uma profissão, a cor dela)
 const simbolo = ({ anel = '#14352D', traco = '#F2A65A', altura = 46 } = {}) =>
-  `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="${traco}" stroke-width="12" stroke-linecap="round"/></svg>`;
+  `<svg class="simbolo" style="height:${altura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${ACENTO_DO_SIMBOLO}" fill="${traco}"/></svg>`;
 
 // As cores de cada profissão, as mesmas dos sites e dos logótipos (app/modelos/site/profissoes.json)
 const PROFISSOES = require('../../app/modelos/site/profissoes.json');
@@ -45,7 +46,7 @@ const naCorDa = (profissao, html) => {
 
 // O símbolo em grande, como fundo, num só tom (o traço alperce, em grande, parece uma mancha)
 const anelGrande = ({ anel = '#1F4A3F', largura = 760, x = 360, y = 640 } = {}) =>
-  `<svg class="anel" style="left:${x}px;top:${y}px;width:${largura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${TRACO_DO_SIMBOLO}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/></svg>`;
+  `<svg class="anel" style="left:${x}px;top:${y}px;width:${largura}px" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="${ANEL}" fill="none" stroke="${anel}" stroke-width="12" stroke-linecap="round"/><path d="${ACENTO_DO_SIMBOLO}" fill="${anel}"/></svg>`;
 
 const logotipo = ({ escuro = false, largura = 290 } = {}) => `<img class="logotipo" src="/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="" style="width:${largura}px">`;
 

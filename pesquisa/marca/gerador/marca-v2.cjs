@@ -18,31 +18,55 @@ const rad = (g) => (g * Math.PI) / 180;
 const f = (n) => Number(n.toFixed(2));
 
 // ---------- Símbolo: um anel aberto em cima, à direita, e o acento a sair da abertura ----------
-// Coordenadas numa grelha de 100. O acento é um traço inclinado como um acento agudo, à direita do meio da abertura.
-const G = { cx: 44, cy: 60, r: 27, traco: 12, abertura: [-104, -42], acento: { angulo: -57, de: 1.22, ate: 2.3 } };
+// Coordenadas numa grelha de 100. O anel é um traço de 12 com as pontas redondas.
+// O acento (desde 16/11/2026) é um acento agudo a sério, em forma cheia: uma cunha, fina junto ao anel e redonda na
+// ponta de fora, com os lados ligeiramente curvos, ao longo do raio a -57° (aponta ao centro do anel, como o traço que
+// era antes). d1 e d2: as distâncias ao centro das duas pontas; r1 e r2: os raios delas; bojo: a curva dos lados.
+// Experimentou-se também o anel com o traço a variar, como numa letra, mas parecia rodado (a abertura não é simétrica):
+// o anel ficou como estava. As contas estão em pesquisa/19-design-da-pagina.md.
+const G = { cx: 44, cy: 60, r: 27, traco: 12, abertura: [-104, -42], acento: { angulo: -57, d1: 39.5, d2: 54, r1: 2.1, r2: 6.1, bojo: 0.7 } };
 
 function pecasDoSimbolo(g = G) {
   const p = (r, a) => [g.cx + r * Math.cos(rad(a)), g.cy + r * Math.sin(rad(a))];
   const [x1, y1] = p(g.r, g.abertura[1]);
   const [x2, y2] = p(g.r, g.abertura[0] + 360);
   const anel = `M${f(x1)} ${f(y1)}A${g.r} ${g.r} 0 1 1 ${f(x2)} ${f(y2)}`;
-  const [a1x, a1y] = p(g.r + g.traco * g.acento.de, g.acento.angulo);
-  const [a2x, a2y] = p(g.r + g.traco * g.acento.ate, g.acento.angulo);
-  const acento = `M${f(a1x)} ${f(a1y)}L${f(a2x)} ${f(a2y)}`;
-  // Caixa à volta de tudo (o anel e as pontas redondas do acento)
+  // O acento: as duas pontas ao longo do raio, ligadas pelas tangentes de fora (um pouco curvas)
+  const ac = g.acento;
+  const s = p(ac.d1, ac.angulo);
+  const B = p(ac.d2, ac.angulo);
+  const u = [Math.cos(rad(ac.angulo)), Math.sin(rad(ac.angulo))];
+  const v = [-u[1], u[0]];
+  const gama = Math.asin((ac.r2 - ac.r1) / (ac.d2 - ac.d1));
+  const n = (sinal) => [-Math.sin(gama) * u[0] + sinal * Math.cos(gama) * v[0], -Math.sin(gama) * u[1] + sinal * Math.cos(gama) * v[1]];
+  const mais = (q, r, w) => [q[0] + r * w[0], q[1] + r * w[1]];
+  const pt = (q) => `${f(q[0])} ${f(q[1])}`;
+  const lado = (a, b, w) => `Q${pt([(a[0] + b[0]) / 2 + ac.bojo * w[0], (a[1] + b[1]) / 2 + ac.bojo * w[1]])} ${pt(b)}`;
+  const b1 = mais(B, ac.r2, n(1));
+  const s1 = mais(s, ac.r1, n(1));
+  const s2 = mais(s, ac.r1, n(-1));
+  const b2 = mais(B, ac.r2, n(-1));
+  const acento = `M${pt(b1)}${lado(b1, s1, n(1))}A${ac.r1} ${ac.r1} 0 0 1 ${pt(s2)}${lado(s2, b2, n(-1))}A${ac.r2} ${ac.r2} 0 1 1 ${pt(b1)}Z`;
+  // Caixa à volta de tudo (o anel com as pontas redondas, e a ponta de fora do acento)
   const meio = g.traco / 2;
   const minX = g.cx - g.r - meio;
-  const maxX = Math.max(g.cx + g.r + meio, a2x + meio);
-  const minY = Math.min(a2y - meio, g.cy - g.r - meio);
+  const maxX = Math.max(g.cx + g.r + meio, B[0] + ac.r2);
+  const minY = Math.min(B[1] - ac.r2, g.cy - g.r - meio);
   const maxY = g.cy + g.r + meio;
   return { anel, acento, caixa: { minX, minY, maxX, maxY } };
 }
+
+// O símbolo em SVG: o anel em traço e o acento em forma cheia
+const pecasSvg = (anelCor, acentoCor) => {
+  const { anel, acento } = pecasDoSimbolo();
+  return `<path d="${anel}" fill="none" stroke="${anelCor}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="${acentoCor}"/>`;
+};
 
 const simboloSvg = ({ anelCor, acentoCor, margem = 0, rotulo = true }) => {
   const { anel, acento, caixa } = pecasDoSimbolo();
   const vb = [caixa.minX - margem, caixa.minY - margem, caixa.maxX - caixa.minX + margem * 2, caixa.maxY - caixa.minY + margem * 2].map(f);
   const aria = rotulo ? ' role="img" aria-label="Consultório Aberto"' : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"${aria}><path d="${anel}" fill="none" stroke="${anelCor}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${acentoCor}" stroke-width="${G.traco}" stroke-linecap="round"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"${aria}>${pecasSvg(anelCor, acentoCor)}</svg>`;
 };
 
 // Ícone da app: o símbolo claro em fundo pinho, dentro da zona segura dos ícones adaptáveis (80 % ao centro)
@@ -53,7 +77,7 @@ const iconeSvg = ({ tamanho, raio = 0 }) => {
   const escala = (100 * 0.56) / Math.max(largura, altura);
   const tx = 50 - (caixa.minX + largura / 2) * escala;
   const ty = 50 - (caixa.minY + altura / 2) * escala;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${tamanho}" height="${tamanho}"><rect width="100" height="100" rx="${raio}" fill="${COR.pinho}"/><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})"><path d="${anel}" fill="none" stroke="${COR.papel}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${COR.alperce}" stroke-width="${G.traco}" stroke-linecap="round"/></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${tamanho}" height="${tamanho}"><rect width="100" height="100" rx="${raio}" fill="${COR.pinho}"/><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})">${pecasSvg(COR.papel, COR.alperce)}</g></svg>`;
 };
 
 // ---------- Logótipo: símbolo + nome ----------
@@ -93,7 +117,7 @@ function logotipoSvg({ corNome, anelCor, acentoCor, comItalico }) {
   const fundo = Math.max(nome.maxY, ty + baseAnel * escala);
   const margem = 4;
   const vb = [-margem, topo - margem, xNome + nome.largura + margem * 2, fundo - topo + margem * 2].map(f);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" role="img" aria-label="Consultório Aberto"><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})"><path d="${anel}" fill="none" stroke="${anelCor}" stroke-width="${G.traco}" stroke-linecap="round"/><path d="${acento}" fill="none" stroke="${acentoCor}" stroke-width="${G.traco}" stroke-linecap="round"/></g><path transform="translate(${f(xNome)} 0)" fill="${corNome}" d="${nome.d}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" role="img" aria-label="Consultório Aberto"><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(escala)})">${pecasSvg(anelCor, acentoCor)}</g><path transform="translate(${f(xNome)} 0)" fill="${corNome}" d="${nome.d}"/></svg>`;
 }
 
 // ICO com imagens PNG lá dentro (formato aceite por todos os browsers desde o Windows Vista)

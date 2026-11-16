@@ -127,3 +127,14 @@ A maior parte destas fontes são blogues de empresas que vendem ferramentas. Os 
 - **D (a fotografia de quem está por trás):** por decidir.
 - **E (provas):** feito. A calculadora, o consentimento e os guias ao lado da carta; cada exemplo abre o site inteiro.
 - **Por fazer:** a página depois do lançamento (`index.html`) ainda tem as etiquetas e a galeria antiga com as outras profissões; as peças do marketing que mostram os desenhos.
+
+## 8. O logótipo (16 de novembro de 2026)
+
+O pedido foi deixá-lo «mais bonito, igual e perfeito», sem o reinventar. Duas rondas de símbolos novos (o «ó» da letra, uma porta, um balão de conversa, uma fresta de luz, duas metades) foram recusadas: nenhuma era melhor do que o anel aberto.
+
+O que se experimentou no próprio logótipo:
+- **O anel com o traço a variar, como numa letra** (mais grosso dos lados): com contraste forte, lia-se como um «U»; com o eixo do itálico, parecia rodado; com o eixo direito, a geometria ficava direita mas o anel **parecia** rodado, porque a abertura não é simétrica (o eixo da tinta rodava 3,5° em relação ao de hoje). Ficou o anel de sempre.
+- **O acento do «ó» de «Consultório» em alperce**: bonito em grande, mas quase não se via no telemóvel (o alperce tem 1,9:1 de contraste com o papel). O nome ficou como estava.
+- **O acento do símbolo**: passou de um traço com as duas pontas iguais a um acento agudo a sério, em cunha, fino junto ao anel e redondo na ponta, a apontar ao centro do anel com a inclinação de antes. Foi a única mudança.
+
+Onde está: `pesquisa/marca/gerador/marca-v2.cjs` (a geometria, `G.acento`), os ficheiros da marca, os ícones e favicons da app (`app/scripts/icones.cjs`), o símbolo desenhado à mão no fundo do cabeçalho (`cabecalho.css`), nas aberturas antes de abrir e no `/comecar`, e as peças do marketing. Na mascote (`pesquisa/marca/mascote`), o acento é o braço: passou a ter a mesma forma de cunha em todas as poses (na pose «olá» coincide com o acento do símbolo), e o quadro foi desenhado outra vez.

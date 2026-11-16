@@ -6,6 +6,8 @@ Identidade 2, de 27 de outubro de 2026. Substitui a primeira versão (o «ó» c
 
 Em português, «ó» é um o aberto. O símbolo é um anel aberto em cima, à direita, com o acento a sair da abertura: lê-se «ó» e diz «aberto». O anel é verde-pinho e o acento é alperce. Nas profissões, o acento muda de cor.
 
+Desde 16 de novembro de 2026, o acento é um acento agudo a sério: uma cunha fina junto ao anel e redonda na ponta de fora, a apontar ao centro do anel. Antes era um traço com as duas pontas iguais. O anel e o nome ficaram iguais. O que se experimentou e porquê (o anel com o traço a variar parecia rodado; o acento do «ó» do nome em alperce quase não se via no telemóvel) está em `pesquisa/19-design-da-pagina.md`.
+
 O resto da identidade quer passar calma e confiança, como uma sala de consultas bem cuidada:
 
 - verde-pinho, a cor das marcas de saúde mental em que as pessoas confiam;
