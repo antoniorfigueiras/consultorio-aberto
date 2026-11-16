@@ -69,8 +69,8 @@ executar(async () => {
     verificar('o aviso diz o que se faz com os pagamentos, as origens e os convites', ['Os pagamentos (datas e valores)', 'De onde veio o teu pedido', 'quem te convidou'].every((parte) => html.includes(parte)));
     verificar('com o fundamento de cada coisa', ['alínea b)', 'alínea c)', 'alínea f)', 'alínea a)'].every((parte) => html.includes(parte)));
     verificar(
-      'e diz que serviço envia os emails, nos da app e nos da lista (fornecedorEmail)',
-      (html.match(new RegExp(`\\(${CONFIG.fornecedorEmail.replace(/[()]/g, '\\$&')}, na União Europeia\\)`, 'g')) ?? []).length === 2,
+      'e diz que serviço envia os emails, nos da app, nos da lista e nos do guia por email (fornecedorEmail)',
+      (html.match(new RegExp(`\\(${CONFIG.fornecedorEmail.replace(/[()]/g, '\\$&')}, na União Europeia\\)`, 'g')) ?? []).length === 3,
     );
     verificar('diz quanto tempo ficam os pedidos que não avançam', html.includes('apagamo-lo ao fim de um ano sem novidades'));
     verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Quadro de Privacidade de Dados UE-EUA'));

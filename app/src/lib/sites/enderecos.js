@@ -8,6 +8,7 @@ export const ENDERECOS_RESERVADOS = new Set([
   'clinicas',
   'comecar',
   'consentimento-informado',
+  'curso',
   'exemplo',
   'exemplos',
   'lancamento',

@@ -2965,6 +2965,71 @@ main.seccao {
   text-underline-offset: 3px;
 }
 
+/* O guia por email (lib/publico/cursoEmail.js), no guia «Abrir consultório»: o email e o botão na mesma linha, e no
+   telemóvel um por baixo do outro */
+.curso-email {
+  margin: 28px 0;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--linho);
+}
+
+.curso-email__titulo {
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.curso-email__texto {
+  margin: 6px 0 14px;
+  color: var(--grafite);
+}
+
+.curso-email__escondido {
+  position: absolute;
+  left: -9999px;
+}
+
+.curso-email__rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.curso-email__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.curso-email__linha input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--branco);
+  font: inherit;
+}
+
+.curso-email__aceito {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--grafite);
+}
+
+.curso-email__aceito input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}
+
 .guia__conta {
   padding: 14px 18px;
   border: 1px solid var(--borda);

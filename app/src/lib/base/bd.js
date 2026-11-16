@@ -98,6 +98,18 @@ function bd() {
       texto TEXT NOT NULL,
       comecado_em TEXT NOT NULL
     );
+    -- O guia «Abrir consultório» por email (lib/publico/cursoEmail.js): quem pediu os 5 emails, um por dia. É outro
+    -- consentimento, à parte da lista de lançamento. enviados: quantos já saíram; ultimo_em: quando saiu o último.
+    CREATE TABLE IF NOT EXISTS curso_email (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT NOT NULL UNIQUE,
+      origem TEXT NOT NULL DEFAULT '',
+      token TEXT NOT NULL UNIQUE,
+      criado_em TEXT NOT NULL,
+      confirmado_em TEXT,
+      enviados INTEGER NOT NULL DEFAULT 0,
+      ultimo_em TEXT
+    );
     -- Visitas às páginas do Consultório Aberto para psicólogos, por dia e por origem (lib/numeros/origens.js). Nada sobre quem visita.
     CREATE TABLE IF NOT EXISTS visitas_principal (
       dia TEXT NOT NULL,
@@ -807,6 +819,62 @@ export function apagarInscricoesAntigas(agora = Date.now()) {
     bd().prepare('DELETE FROM lista_lancamento WHERE avisado_em IS NOT NULL AND avisado_em < ?').run(dias(90)).changes
   );
 }
+
+// ---------- O guia «Abrir consultório» por email (lib/publico/cursoEmail.js) ----------
+
+const paraCurso = (linha) =>
+  linha && {
+    id: linha.id,
+    email: linha.email,
+    origem: linha.origem,
+    token: linha.token,
+    criadoEm: linha.criado_em,
+    confirmadoEm: linha.confirmado_em ?? null,
+    enviados: Number(linha.enviados ?? 0),
+    ultimoEm: linha.ultimo_em ?? null,
+  };
+
+// Junta o email, se ainda lá não estiver. Devolve a inscrição (a nova ou a que já existia).
+export function inscreverNoCurso({ email, origem, token }) {
+  bd().prepare('INSERT INTO curso_email (email, origem, token, criado_em) VALUES (?, ?, ?, ?) ON CONFLICT (email) DO NOTHING').run(email, origem, token, new Date().toISOString());
+  return paraCurso(bd().prepare('SELECT * FROM curso_email WHERE email = ?').get(email));
+}
+
+export const inscritoNoCursoPorToken = (token) => paraCurso(bd().prepare('SELECT * FROM curso_email WHERE token = ?').get(String(token ?? '')));
+
+// Confirma a inscrição (se ainda não estava). Devolve a inscrição, ou null se o token não existir.
+export function confirmarCurso(token) {
+  bd().prepare('UPDATE curso_email SET confirmado_em = ? WHERE token = ? AND confirmado_em IS NULL').run(new Date().toISOString(), String(token ?? ''));
+  return inscritoNoCursoPorToken(token);
+}
+
+// Sair apaga a inscrição. Devolve true se havia uma.
+export const sairDoCurso = (token) => bd().prepare('DELETE FROM curso_email WHERE token = ?').run(String(token ?? '')).changes > 0;
+
+// Quem tem um email para receber: confirmou, ainda não recebeu os todos, e o último saiu há pelo menos 23 horas (ou
+// ainda não saiu nenhum)
+export const cursoPorEnviar = (total, agora = Date.now()) =>
+  bd()
+    .prepare('SELECT * FROM curso_email WHERE confirmado_em IS NOT NULL AND enviados < ? AND (ultimo_em IS NULL OR ultimo_em <= ?) ORDER BY id')
+    .all(Number(total), new Date(agora - 23 * 3_600_000).toISOString())
+    .map(paraCurso);
+
+// Marca que saiu mais um email, se ainda estava no número esperado (dois envios ao mesmo tempo não contam duas vezes).
+// Devolve true se marcou.
+export const marcarCursoEnviado = (id, enviados) =>
+  bd().prepare('UPDATE curso_email SET enviados = enviados + 1, ultimo_em = ? WHERE id = ? AND enviados = ?').run(new Date().toISOString(), Number(id), Number(enviados)).changes > 0;
+
+// O aviso de privacidade promete: as inscrições por confirmar saem ao fim de 7 dias, e as que já receberam os emails
+// todos, 30 dias depois do último
+export function apagarCursoAntigo(total, agora = Date.now()) {
+  const dias = (n) => new Date(agora - n * 86_400_000).toISOString();
+  return (
+    bd().prepare('DELETE FROM curso_email WHERE confirmado_em IS NULL AND criado_em < ?').run(dias(7)).changes +
+    bd().prepare('DELETE FROM curso_email WHERE enviados >= ? AND ultimo_em < ?').run(Number(total), dias(30)).changes
+  );
+}
+
+export const contarNoCurso = () => bd().prepare('SELECT COUNT(*) AS n FROM curso_email WHERE confirmado_em IS NOT NULL').get().n;
 
 // ---------- Links de convite (lib/publico/convites.js) ----------
 

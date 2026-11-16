@@ -18,6 +18,7 @@ import { agoraEmLisboa, horariosFuturos, somarDias } from '../agenda/disponibili
 import { resumoEstatisticas } from '../numeros/estatisticas';
 import { apagarFotografias } from '../imagens/fotografias';
 import { enviarLote } from '../publico/lancamento';
+import { enviarCurso, limparCurso } from '../publico/cursoEmail';
 import { notificarAdmin, notificarCliente } from './notificacoes';
 import { estadoDoPagamento } from '../pagamentos/pagamentos';
 import { republicarSePublicado } from '../sites/publicar';
@@ -142,6 +143,8 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
   if (marcarTarefa(`limpar-pedidos-${agora.dia}`)) await apagarPedidosParados(agora.dia);
   // A lista de lançamento: as inscrições por confirmar há mais de 7 dias, e as avisadas há mais de 90, saem
   if (marcarTarefa(`limpar-lista-${agora.dia}`)) apagarInscricoesAntigas();
+  // O guia por email: as inscrições por confirmar há mais de 7 dias, e as acabadas há mais de 30, saem
+  if (marcarTarefa(`limpar-curso-${agora.dia}`)) limparCurso();
   // A entrada nas apps: os aparelhos sem entradas há um ano, e os links e códigos por email fora do prazo
   if (marcarTarefa(`limpar-acessos-${agora.dia}`)) apagarAcessosAntigos();
 
@@ -150,6 +153,9 @@ export async function correrTarefas(agora = agoraEmLisboa()) {
 
   // O email do lançamento, se estiver a meio: continua a enviar, sem passar o limite diário do serviço de email
   if (envioLancamento()) await enviarLote();
+
+  // O guia «Abrir consultório» por email: o email seguinte a quem já o pode receber (um por dia)
+  await enviarCurso();
 
   // O resumo sai à segunda-feira a partir das 9h. Se o servidor estiver parado nessa altura, sai quando voltar, na mesma semana.
   const semana = segundaFeira(agora.dia);

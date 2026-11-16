@@ -2,6 +2,7 @@ import { urlPublico } from '../base/caminhos';
 import { preLancamento } from './lancamento';
 import { dataPorExtenso, escapar, ler, paginaPrincipal } from '../sites/modelo';
 import { scriptOrigem } from '../numeros/origens';
+import { formularioDoCurso } from './cursoEmail';
 
 // Os guias para profissionais de saúde (/guias): textos para quem pesquisa no Google, com o que publicamos no Instagram.
 // A lista, os títulos, para quem é cada um e as descrições estão em modelos/guias/guias.json; o texto de cada guia, em modelos/guias/<endereço>.html.
@@ -41,7 +42,8 @@ export function paginaDoGuia(guia, { origem, de }) {
     descricao: guia.descricao,
     canonico,
     atualizado: dataPorExtenso(`${guia.atualizado}T12:00:00Z`),
-    corpo: comSeccoes(semOutrasProfissoes(ler(`guias/${guia.slug}.html`))),
+    // O formulário do guia por email, no sítio de <!-- curso-por-email --> (só no guia «Abrir consultório»)
+    corpo: comSeccoes(semOutrasProfissoes(ler(`guias/${guia.slug}.html`))).replace('<!-- curso-por-email -->', formularioDoCurso(de)),
     chamadaTitulo: antesDeAbrir ? 'Abrimos em breve' : 'O teu site em 3 dias úteis',
     chamadaTexto: antesDeAbrir
       ? 'Sites para psicólogos, com as vagas sempre certas e feitos para as regras da Ordem. Deixa o teu email e avisamos-te no dia em que abrirmos.'
