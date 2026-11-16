@@ -127,7 +127,8 @@ Sem domínio não há página, mas há conversa. **Por mensagem escrita, sem reu
 A avaliação propõe um plano de 15 a 25 €/mês com a gestão do perfil Google, textos e relatórios. A gestão do perfil e os textos feitos à mão comem horas, que é a fraqueza seguinte. A proposta é um plano só com coisas automáticas, por **9 a 15 €/mês**:
 - as marcações completas, com lembretes e sinais (o extra pago previsto em `14`);
 - o domínio incluído;
-- um relatório mensal por email (as visitas, os contactos e de onde vieram).
+- um relatório mensal por email (as visitas, os contactos e de onde vieram);
+- 4 publicações por mês para o Instagram (juntado a 16/11/2026, de uma avaliação de fora): o mesmo calendário para todos, cada publicação com a identidade do site de cada um (as cores, o monograma, o nome), os textos da biblioteca na versão menos usada na cidade e revistos pelo verificador do código, e aprovadas por cada um antes de publicar. Feitas pelo gerador das peças (`marketing/fonte`), nunca à mão.
 
 Só se constrói se o piloto e as conversas o pedirem: pelo menos 3 em 15 a dizer que sim.
 

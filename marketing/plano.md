@@ -192,7 +192,7 @@ O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novo
   3. Mostravas este site a um paciente? Porquê?
   4. Pagavas o preço normal, 199 € e 119 € por ano? O que faltava para dizeres que sim?
   5. Na app, o que usaste e o que ficou por perceber?
-  6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal? (`pesquisa/17`, «O plano mensal»)
+  6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio, um relatório mensal e 4 publicações por mês para o teu Instagram, com o aspeto do teu site? Qual destas coisas te fazia pagar? (`pesquisa/17`, «O plano mensal»)
 
   Guarda as respostas nas notas do cliente, no painel. Não peças testemunhos nem estrelas.
 - **Depois:**

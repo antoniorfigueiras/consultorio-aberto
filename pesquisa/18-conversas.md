@@ -28,7 +28,7 @@
 > 2. Tens site? Se sim, quanto pagaste e quanto tempo te leva a mantê-lo? Se não, porquê?
 > 3. Fora as consultas, o que te tira mais tempo no consultório?
 > 4. Se um site destes, pronto em 3 dias e feito para as regras da Ordem, custasse 149 € com o primeiro ano, e depois 99 € por ano nos dois anos seguintes, pagavas? O que faltava para dizeres que sim?
-> 5. E pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?
+> 5. E pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio, um relatório mensal das visitas e 4 publicações por mês para o teu Instagram, com o aspeto do teu site? Qual destas coisas te fazia pagar?
 
 **3. Se a pessoa pedir para ver,** envia duas ou três imagens do marketing: o site de exemplo no telemóvel e o vídeo «um site em 3 minutos» (`marketing/posts/3-um-site-em-3-minutos/`). Com a página no ar (de 17 a 23 de novembro), manda também o link, com `?de=conversas`: lá, a pessoa escreve o nome e vê o site dela no Experimenta.
 
@@ -65,7 +65,7 @@ Uma linha por conversa, sem nomes nem contactos. Põe «–» quando a pessoa n�
 
 - **O problema existe?** Pelo menos metade diz que o site atual (ou a falta dele) é um problema. Se não, a mensagem e o público mudam antes de dezembro (por exemplo, só quem está a começar).
 - **Pagavam?** Quantos dizem que sim aos 149 € + 99 €/ano, e o que faltava aos outros.
-- **O plano mensal:** quantos dizem que sim aos 9 a 15 €/mês. São precisos pelo menos 3 em 15 (contando com o piloto) para se pensar em construí-lo.
+- **O plano mensal:** quantos dizem que sim aos 9 a 15 €/mês, e qual das partes pesa mais (as marcações, as publicações para o Instagram, o relatório). São precisos pelo menos 3 em 15 (contando com o piloto) para se pensar em construí-lo.
 - **As palavras deles:** as frases que usam para descrever o problema vão para a página e para as publicações de janeiro.
 
 Traz-me a tabela preenchida e eu leio-a contigo.
