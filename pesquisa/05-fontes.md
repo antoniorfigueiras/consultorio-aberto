@@ -49,3 +49,9 @@
 ## Ferramentas
 - [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md)
 - [Claude Code: sessões e /export](https://code.claude.com/docs/en/sessions)
+
+## O guia «Abrir consultório de psicologia» (confirmado a 16/11/2026)
+- [ERS: perguntas frequentes sobre o registo (as taxas nas perguntas 13 e 15, o registo antes de começar e a certidão afixada)](https://www.ers.pt/pt/prestadores/perguntas-frequentes/faqs/perguntas-frequentes-sobre-obrigatoriedade-de-registo-na-ers/)
+- [Portal das Finanças: a tabela de atividades do artigo 151.º do CIRS (Psicólogos, 1010)](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs151.aspx)
+- [Ordem dos Psicólogos: perguntas frequentes sobre o seguro de responsabilidade civil profissional](https://www.ordemdospsicologos.pt/ficheiros/documentos/faqs_rcp_opp_final.pdf)
+- O Livro de Reclamações e a publicidade em saúde: `06-revisao-juridica.md`; a Segurança Social e o IRS: o guia de quanto cobrar.

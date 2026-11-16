@@ -168,7 +168,7 @@ O que já trazia gente sozinho continua: os convites na lista, as ligações de 
 
 > Olá, [nome]! Sou do Consultório Aberto, que faz sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem. Muitos dos psicólogos que trabalham no vosso espaço precisam de um site e não têm tempo para o fazer. Podemos enviar-vos um cartaz A4 para a sala de espera, com um QR para a nossa página (com o preço de lançamento para quem lá trabalha). Não custa nada nem pedimos nada em troca. Querem que o enviemos?
 
-**O que está por fazer para estes canais:** o guia «Abrir consultório» e, depois dele, os cinco emails. O cartaz está feito (16/11/2026): `imagens/cartaz-espacos.pdf`, pronto a imprimir em A4, e `.png` para enviar por mensagem; o QR do geral leva a `?de=espaco`, e o de cada espaço à ligação dele.
+**O que está por fazer para estes canais:** o envio dos cinco emails (a inscrição de propósito, um por dia e a ligação para sair). O guia está no ar em `/guias/abrir-consultorio-de-psicologia` (16/11/2026) e os textos dos emails em `emails/abrir-consultorio.md`. O cartaz está feito (16/11/2026): `imagens/cartaz-espacos.pdf`, pronto a imprimir em A4, e `.png` para enviar por mensagem; o QR do geral leva a `?de=espaco`, e o de cada espaço à ligação dele.
 
 ## O piloto (decidido a 3/11/2026, pago desde 9/11/2026)
 
