@@ -2,6 +2,7 @@
 
 ## Psicólogos e saúde mental em Portugal
 - [Ordem dos Psicólogos Portugueses (gov.pt)](https://www2.gov.pt/pt-PT/entidades/ordem-dos-psicologos-portugueses)
+- [Ordem dos Psicólogos: atribuições de cédula de membro efetivo, 2020–2025 (gráfico 11; 1.372 em 2025)](https://www.ordemdospsicologos.pt/ficheiros/documentos/24e6c72326aac1a99cd45a7d3beff56c_1_.pdf)
 - [Renascença: estágios e 1.530 novos psicólogos em 2025 (junho de 2026)](https://rr.pt/especial/pais/2026/06/12/precisam-de-psicologos-mas-nao-tem-verba-jovens-denunciam-falta-de-estagios-governo-admite-constrangimentos/474079/)
 - [Sábado: 2,3 milhões de pessoas precisam de apoio psicológico](https://www.sabado.pt/ultima-hora/detalhe/em-portugal-23-milhoes-de-pessoas-precisam-de-apoio-psicologico)
 - [Postal: falta de psicólogos no SNS](https://postal.pt/nacional/psicologos-alertam-para-aumento-de-doentes-e-falta-de-profissionais-no-sns/)

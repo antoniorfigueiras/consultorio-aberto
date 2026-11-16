@@ -2,7 +2,7 @@
 
 ## A procura
 
-- **~1.500 psicólogos novos por ano.** Em 2025, 1.530 começaram o Ano Profissional Júnior, o número mais alto dos últimos 5 anos. Muitos querem abrir consultório e precisam de clientes.
+- **~1.400 psicólogos por ano passam a poder abrir consultório.** Em 2025, a Ordem atribuiu 1.372 cédulas de membro efetivo (1.410 em 2024), e 1.530 começaram o Ano Profissional Júnior, o número mais alto dos últimos 5 anos (16/11/2026: até aqui, contava-se os que começavam o estágio, que ainda não podem exercer sozinhos). Muitos querem abrir consultório e precisam de clientes.
 - **Há muita gente à procura de psicólogo.** A Ordem estima que 2,3 milhões de portugueses precisam de apoio psicológico, e o SNS não chega.
 - **Consultas:** em média 55€ (2022). A DECO encontrou preços entre 10 e 100€.
 - **A Ordem dos Psicólogos tem mais de 26 mil membros.**

@@ -10,7 +10,7 @@ Para lá chegar, são uns 14 psicólogos confirmados por semana de publicações
 
 Profissionais de saúde em Portugal com consultório privado, ou a abri-lo, a trabalhar sozinhos ou numa clínica (também com equipas de várias profissões). Desde 3 de novembro de 2026, quatro profissões (`pesquisa/10-outras-profissoes.md`):
 
-- **Psicólogos,** o maior grupo e a maior parte das publicações. Mais de 26 mil na Ordem; em 2025, 1530 começaram o estágio profissional, o número mais alto dos últimos cinco anos.
+- **Psicólogos,** o maior grupo e a maior parte das publicações. Mais de 26 mil na Ordem; em 2025, 1.372 receberam a cédula de membro efetivo (o momento em que podem abrir consultório sozinhos), e 1.530 começaram o estágio profissional, o número mais alto dos últimos cinco anos (a onda do ano seguinte).
 - **Nutricionistas,** a outra aposta: 5488 com inscrição ativa, muitos por conta própria e online. A Ordem recebe queixas de quem usa o título sem cédula, por isso a cédula à vista conta.
 - **Fisioterapeutas:** 14 485 cédulas, muitos em clínicas e ginásios. Quem tem espaço próprio precisa da licença de funcionamento.
 - **Terapeutas da fala:** sem Ordem (a cédula é da ACSS) e muito trabalho com crianças e famílias. Um site sóbrio, que informa sem vender.
@@ -19,7 +19,7 @@ Profissionais de saúde em Portugal com consultório privado, ou a abri-lo, a tr
 
 Quem são, nas quatro:
 
-- **Quem está a começar,** e vai abrir consultório nos próximos anos.
+- **Quem acabou de receber a cédula de membro efetivo** (1.372 em 2025): pode abrir consultório e precisa de saber como começar. E quem está no estágio, que chega lá no ano seguinte.
 - **Quem tem consultório e não tem site,** ou tem um que não consegue mudar.
 - **Quem depende de plataformas** (como a Doctoralia) e queria ter um sítio só seu.
 

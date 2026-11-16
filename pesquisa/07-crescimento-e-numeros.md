@@ -40,7 +40,7 @@ Desde 3/11/2026, o lançamento é para quatro profissões (`11-quatro-profissoes
 
 | | Profissionais | Quanto encaixam no produto |
 |---|---|---|
-| **Psicologia** | Mais de 26.000 membros da Ordem; 1530 começaram o estágio em 2025 | Muito: muitos têm consultório próprio ou trabalham a recibos verdes, e é para eles que o produto nasceu |
+| **Psicologia** | Mais de 26.000 membros da Ordem; 1.372 cédulas de membro efetivo atribuídas em 2025 (1.410 em 2024), e 1530 começaram o estágio em 2025 | Muito: muitos têm consultório próprio ou trabalham a recibos verdes, e é para eles que o produto nasceu |
 | **Nutrição** | 5.488 com inscrição ativa (6.412 membros efetivos), no fim de 2025 | Muito: muito trabalho por conta própria e online, e a cédula à vista conta (a Ordem recebe queixas de quem usa o título sem ela) |
 | **Fisioterapia** | 14.485 cédulas em setembro de 2025 (eram 10.208 em 2023; a Ordem prevê ~16.000 no fim de 2026) | Menos: muitos estão empregados em clínicas e ginásios. Encaixam sobretudo as clínicas e quem tem espaço próprio (com licença) |
 | **Terapia da fala** | Sem número oficial (1.564 cédulas em 2011, hoje mais) | Pequeno: muito trabalho com crianças, em clínicas, escolas e no SNS. Encaixa quem tem gabinete |
