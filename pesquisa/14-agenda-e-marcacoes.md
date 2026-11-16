@@ -350,6 +350,15 @@ A pergunta: a agenda nova atrai pessoas, faz o negócio valer mais, e deixa subi
 
 **A conclusão:** vale a pena fazer a agenda, mais para os clientes ficarem e para a venda se fazer com facilidade do que para trazer pessoas novas sozinha. Os preços ficam em 2027; a receita por cliente cresce com o extra e, a partir de 2028, com preços revistos com provas.
 
+## 12. Uma primeira conversa, em vez das horas todas (ideia de 16/11/2026, para depois do piloto)
+
+Uma avaliação de fora propôs que o site mostre só horas para **uma primeira conversa de 15 minutos**, por telefone ou videochamada, que o psicólogo define uma vez (por exemplo, 3 por semana), em vez de todas as horas livres.
+
+- **Porque faz sentido:** muitos psicólogos preferem falar antes de aceitar alguém, e há muito menos horas para manter atualizadas.
+- **Como se faria:** como uma opção a mais em «Como te marcam consulta?», ao lado do contacto, das horas no site e da agenda online. A agenda serve como está (o horário, as horas pedidas, «Ficou marcado?»): mudam a duração (15 minutos) e o texto no site («uma primeira conversa por telefone ou videochamada»).
+- **Na nutrição e na fisioterapia faz menos sentido:** por isso é uma opção, e não a substituição das horas.
+- **Quando se decide:** depois do piloto. Mede-se quantos dos 5 ligam as horas no site e quantos as mantêm ao fim de 3 semanas. Se forem poucos, esta é a resposta natural.
+
 ## Fontes
 
 - [Doctoralia Portugal: preços dos planos](https://pro.doctoralia.com/pt/preco)
