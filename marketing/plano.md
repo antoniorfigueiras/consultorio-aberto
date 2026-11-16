@@ -76,6 +76,10 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 | Autocolante de ligação nas stories | `consultorioaberto.pt/?de=instagram-stories` |
 | Cada parceria | `consultorioaberto.pt/?de=parceria-joana` (com o nome da pessoa) |
 | Cada grupo de Facebook | `consultorioaberto.pt/quanto-cobrar?de=grupo-psicologos-lisboa` ou `consultorioaberto.pt/consentimento-informado?de=grupo-psicologos-lisboa` (com o nome do grupo). Depois do lançamento, nos grupos das outras profissões, a calculadora abre já com a profissão: `consultorioaberto.pt/quanto-cobrar?profissao=nutricao&de=grupo-nutricionistas-porto` (ou `fisioterapia`, `terapia-da-fala`); antes, a calculadora é só para psicólogos |
+| Cada contabilista | `consultorioaberto.pt/?de=contabilista-silva` (com o nome do gabinete) |
+| Cada espaço de salas | `consultorioaberto.pt/?de=espaco-salas-avenidas` (com o nome do espaço; vai no QR do cartaz) |
+| TikTok e YouTube | `consultorioaberto.pt/?de=tiktok` e `consultorioaberto.pt/?de=youtube` |
+| O teste no Google Ads | `consultorioaberto.pt/?de=google-ads` (a ligação do anúncio) |
 | Os convites dos inscritos | Não precisas de fazer nada: cada um tem a sua ligação, e o painel conta-os em "Convites de colegas da lista" |
 
 ## Calendário de 8 semanas
@@ -140,6 +144,31 @@ Mensagem modelo (troca o que está entre parênteses retos):
 > Olá, [nome]! Aqui é o Consultório Aberto. Estamos a lançar sites para psicólogos, prontos em até 3 dias úteis, feitos para as regras da profissão e com as vagas a mudar no telemóvel. Gostávamos de te oferecer [a oferta, por exemplo o preço de fundador] em troca de mostrares o teu site numa story quando abrirmos. Podes ver como fica em consultorioaberto.pt/exemplo. Obrigado!
 
 Cada parceria leva a sua ligação (`?de=parceria-nome`), para veres no painel quem trouxe inscritos.
+
+## Canais novos: chegar a quem está a abrir consultório (16/11/2026)
+
+O que já trazia gente sozinho continua: os convites na lista, as ligações de convite dos clientes e a assinatura «Site feito por Consultório Aberto» em cada site. Faltavam canais que chegassem às pessoas **no momento em que abrem consultório** (quem acabou de receber a cédula de membro efetivo). As regras de sempre: só as contas do projeto, nunca os teus contactos pessoais nem nada da empresa onde trabalhas, e sem reuniões.
+
+| Quando | Canal | O que se faz |
+|---|---|---|
+| Dezembro (arranque discreto) | **Contabilistas de profissionais de saúde** | Uma mensagem a uns 20 gabinetes que anunciam contabilidade para psicólogos. São quem vê primeiro alguém a abrir atividade. Cada um leva a sua ligação. Sem comissões, para começar. |
+| Dezembro | **Espaços que alugam salas a psicólogos à hora** (Lisboa, Porto, Braga) | Cada espaço tem dezenas de psicólogos por conta própria. Um cartaz A4 com QR na sala de espera (a fazer no gerador das peças, com a ligação do espaço) e a mensagem abaixo. |
+| Dezembro a janeiro | **O guia «Abrir consultório» por email** | Cinco emails, um por dia, para quem se inscrever de propósito (outro consentimento: a lista só recebe os emails do lançamento). Faz-se depois do guia «Abrir consultório de psicologia: a lista», com a Brevo. |
+| Já, sem custo | **TikTok e YouTube Shorts** | Os mesmos vídeos do Instagram, nas contas do projeto. Quem acabou de receber a cédula tem 23 a 27 anos e está lá. |
+| Janeiro (teste) | **Google Ads, 50 a 100 €** | Nas pesquisas «site para psicólogos» e «abrir consultório de psicologia». São poucas pesquisas, mas de quem quer mesmo. Se não trouxer inscritos em 3 semanas, para. |
+| Depois do lançamento | **LinkedIn** | Os guias e os dados. A página é do projeto, mas tem de ser gerida a partir de um perfil pessoal (que não aparece em público): confirma antes que isso não te expõe no emprego. |
+| Depois do lançamento | **Empresas de formação para psicólogos** (cursos, supervisão) | As newsletters chegam a quem está a começar: uma menção paga ou um artigo como convidado. |
+| Fim de 2027 | **Imprensa** | Com o relatório «O primeiro ano do psicólogo em Portugal», de dados agregados e anónimos. |
+
+**Mensagem para os contabilistas** (por email, do `ola@`; troca o que está entre parênteses retos):
+
+> Olá, [nome]! Sou do Consultório Aberto, que faz sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem (a cédula, o registo na ERS, o Livro de Reclamações). Sei que acompanham psicólogos que estão a abrir atividade, e é nesse momento que costumam precisar de um site. Fizemos um guia grátis, «Abrir consultório de psicologia: a lista», que podem enviar aos vossos clientes: [ligação com ?de=contabilista-nome]. Se acharem útil, partilhem; não pedimos nada em troca. Obrigado!
+
+**Mensagem para os espaços de salas** (por email ou pelo Instagram do projeto):
+
+> Olá, [nome]! Sou do Consultório Aberto, que faz sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem. Muitos dos psicólogos que trabalham no vosso espaço precisam de um site e não têm tempo para o fazer. Podemos enviar-vos um cartaz A4 para a sala de espera, com um QR para a nossa página (com o preço de lançamento para quem lá trabalha). Não custa nada nem pedimos nada em troca. Querem que o enviemos?
+
+**O que está por fazer para estes canais:** o cartaz A4 com QR (no gerador das peças, `fonte/pecas.cjs`), o guia «Abrir consultório» e, depois dele, os cinco emails.
 
 ## O piloto (decidido a 3/11/2026, pago desde 9/11/2026)
 
