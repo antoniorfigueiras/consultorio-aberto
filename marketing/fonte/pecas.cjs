@@ -199,12 +199,13 @@ function final({ numero, total, titulo, texto = '', pedido = 'Entra na lista: li
 
 // Story: o texto em cima, longe dos 250 px de cima e de baixo, e espaço livre para os autocolantes do Instagram.
 // Com uma fotografia, ela enche a story, com um véu pinho por cima (mais escuro onde está o texto).
+// pintura: a fotografia é uma pintura nossa, já nas cores da marca (fonte/pintura.cjs): o véu é leve e só em cima.
 // marca: false tira o símbolo e o endereço de baixo (quando tapariam o que a fotografia tem lá).
 // cheia: para as stories sem autocolante, o conteúdo fica ao meio da zona útil, em vez de deixar o espaço livre em baixo.
-function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true, foto = '', foco = 'center', marca = true, cheia = false }) {
+function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = '', tamanho = 116, anel = true, foto = '', foco = 'center', pintura = false, marca = true, cheia = false }) {
   const escuro = fundo === 'pinho' || Boolean(foto);
   const decoracao = foto
-    ? `<div class="story__foto">${fotografia(foto, foco)}<i class="veu"></i></div>`
+    ? `<div class="story__foto${pintura ? ' story__foto--pintura' : ''}">${fotografia(foto, foco)}<i class="veu"></i></div>`
     : anel
       ? anelGrande(escuro ? { x: 560, y: -170, largura: 620 } : { anel: fundo === 'linho' ? '#E6DED0' : '#EEE8DE', x: 560, y: -170, largura: 620 })
       : '';
@@ -1446,7 +1447,7 @@ STORIES.push(
   },
   {
     ficheiro: '45-mostra-o-teu-consultorio',
-    html: story({ etiqueta: 'Adiciona o teu', titulo: 'Mostra-nos o teu *consultório*.', tamanho: 120, foto: 'sala-com-sol', texto: 'Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.' }),
+    html: story({ etiqueta: 'Adiciona o teu', titulo: 'Mostra-nos o teu *consultório*.', tamanho: 120, foto: 'consultorio-pintado', pintura: true, texto: 'Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.' }),
   },
   {
     ficheiro: '46-termina-a-frase',
@@ -1768,6 +1769,7 @@ ul { list-style: none; }
 .capa--foto .etiqueta { padding: 14px 26px 14px 22px; border-radius: 999px; background: rgba(20, 53, 45, 0.88); color: #FAF7F2; }
 .story__foto { position: absolute; inset: 0; z-index: 0; }
 .story__foto .veu { background: linear-gradient(to bottom, rgba(20, 53, 45, 0.94) 0%, rgba(20, 53, 45, 0.82) 30%, rgba(20, 53, 45, 0.3) 58%, rgba(20, 53, 45, 0.2) 78%, rgba(20, 53, 45, 0.55) 100%); }
+.story__foto--pintura .veu { background: linear-gradient(to bottom, rgba(12, 38, 32, 0.55) 0%, rgba(12, 38, 32, 0.3) 40%, rgba(12, 38, 32, 0) 50%); }
 .cartao-foto { position: absolute; z-index: 1; overflow: hidden; border-radius: 36px; box-shadow: 0 50px 90px -45px rgba(20, 53, 45, 0.6), 0 20px 40px -24px rgba(20, 53, 45, 0.25); }
 .capa__meio { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .capa__sub { margin-top: 44px; font-size: 44px; line-height: 1.32; color: rgba(250, 247, 242, 0.82); }

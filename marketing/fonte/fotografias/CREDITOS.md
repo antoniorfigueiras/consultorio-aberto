@@ -28,3 +28,7 @@ Por isso, as caras só aparecem nos psicólogos de exemplo (a equipa da clínica
 | `fruta-e-legumes.jpg` | Stories 32 e 38a (nutrição) | [Fruta, legumes, pão e flores numa mesa de madeira](https://www.pexels.com/photo/1334131/) | Ella Olsson |
 | `sala-de-fisioterapia.jpg` | Stories 33, 36 e 39a (fisioterapia) | [Sala clara com uma marquesa azul](https://www.pexels.com/photo/7789603/) | Ivan Babydov |
 | `letras-de-brincar.jpg` | Stories 34 e 40a (terapia da fala) | [Letras coloridas de brincar](https://www.pexels.com/photo/7335412/) | MART PRODUCTION |
+
+## A pintura
+
+`consultorio-pintado.jpg` (story 45) não é uma fotografia: é um consultório pintado por código, pincelada a pincelada, nas cores da marca. Sai de `node marketing/fonte/pintura.cjs` e é nossa.

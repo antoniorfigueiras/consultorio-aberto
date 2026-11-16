@@ -277,7 +277,7 @@ Duas stories seguidas.
 
 ## 45. Mostra-nos o teu consultório (semana 3)
 
-- **Imagem:** `45-mostra-o-teu-consultorio.png`, a sala com sol: "Mostra-nos o teu consultório." Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.
+- **Imagem:** `45-mostra-o-teu-consultorio.png`, um consultório pintado (`fonte/pintura.cjs`): "Mostra-nos o teu consultório." Usa o autocolante e passa a um colega. Sem pacientes nem papéis à vista.
 - **Autocolante:** "Adiciona o teu", com "O meu consultório 📸". Cada pessoa que adiciona a sua leva a corrente aos seguidores dela.
 
 ## 46. Termina a frase (semana 4)
