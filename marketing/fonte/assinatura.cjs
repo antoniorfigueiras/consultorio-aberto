@@ -1,5 +1,6 @@
 // A assinatura dos emails do ola@consultorioaberto.pt: um cartão com o ícone, o nome, os contactos e uma faixa da marca
-// que leva à página (?de=assinatura, para se ver no painel quem veio pelos emails).
+// que leva à página (?de=assinatura, para se ver no painel quem veio pelos emails). O cartão é pinho, com o texto claro:
+// o modo escuro dos programas de email (e do telemóvel) muda os fundos claros, mas deixa os escuros como estão.
 //
 //   node marketing/fonte/assinatura.cjs
 //
@@ -23,8 +24,6 @@ const PINHO_CLARO = '#1F4A3F';
 const PAPEL = '#FAF7F2';
 const SALVA = '#DCE6D5';
 const ALPERCE = '#F2A65A';
-const GRAFITE = '#4D5A54';
-const BORDA = '#E5DFD4';
 
 const SITE = 'https://consultorioaberto.pt';
 const LIGACAO = `${SITE}/?de=assinatura`;
@@ -44,16 +43,15 @@ const letra = (nome) => `data:font/woff2;base64,${fs.readFileSync(path.join(RAIZ
 
 // ---------- As imagens ----------
 
-// O ícone da app, com os cantos redondos
+// O símbolo num quadrado de cantos redondos, em pinho claro (para se destacar do cartão pinho)
 async function icone() {
-  const lado = 168;
-  const mascara = Buffer.from(`<svg width="${lado}" height="${lado}"><rect width="${lado}" height="${lado}" rx="${lado * 0.24}" fill="#fff"/></svg>`);
-  await sharp(path.join(PUBLICO, 'icon-512.png')).resize(lado, lado).composite([{ input: mascara, blend: 'dest-in' }]).png().toFile(path.join(PUBLICO, 'assinatura.png'));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 168 168"><rect width="168" height="168" rx="40" fill="${PINHO_CLARO}"/><g transform="translate(46.3 37.6) scale(1.1)"><g transform="translate(-11 -8.61)"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="${PAPEL}" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="${ALPERCE}"/></g></g></svg>`;
+  await sharp(Buffer.from(svg)).png().toFile(path.join(PUBLICO, 'assinatura.png'));
 }
 
-// Os ícones dos contactos: um círculo salva com o desenho a pinho
+// Os ícones dos contactos: um círculo pinho claro com o desenho a papel
 async function iconeDeContacto(ficheiro, desenho) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="${SALVA}"/><g fill="none" stroke="${PINHO}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${desenho}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="${PINHO_CLARO}"/><g fill="none" stroke="${PAPEL}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${desenho}</g></svg>`;
   await sharp(Buffer.from(svg)).resize(40, 40).png().toFile(path.join(PUBLICO, ficheiro));
 }
 
@@ -64,7 +62,7 @@ const paginaDaFaixa = () => `<!doctype html><html lang="pt-PT"><head><meta chars
 @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(${letra('instrument-sans.woff2')}); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; }
-.faixa { position: relative; width: ${FAIXA.largura}px; height: ${FAIXA.altura}px; overflow: hidden; border-radius: 14px; background: ${PINHO}; color: ${PAPEL}; }
+.faixa { position: relative; width: ${FAIXA.largura}px; height: ${FAIXA.altura}px; overflow: hidden; border-radius: 14px; background: ${PINHO_CLARO}; color: ${PAPEL}; }
 .simbolo { position: absolute; right: 16px; top: 14px; width: 118px; }
 h1 { position: absolute; z-index: 0; left: 20px; top: 16px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -0.015em; }
 h1 em { position: relative; font-style: italic; white-space: nowrap; }
@@ -73,7 +71,7 @@ h1 em svg { position: absolute; z-index: -1; left: -2%; bottom: 0.1em; width: 10
 .botao svg { display: block; width: 13px; height: 13px; }
 </style></head><body>
 <div class="faixa">
-  <svg class="simbolo" viewBox="11 8.61 68.51 84.39" aria-hidden="true"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="${PINHO_CLARO}" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="${ALPERCE}"/></svg>
+  <svg class="simbolo" viewBox="11 8.61 68.51 84.39" aria-hidden="true"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="${PINHO}" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="${ALPERCE}"/></svg>
   <h1>O teu consultório,<br><em>aberto<svg viewBox="0 0 220 24" preserveAspectRatio="none"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em> na internet.</h1>
   <div class="botao">Vê o teu site em segundos<svg viewBox="0 0 14 14"><path d="M2.5 7h9M8 3.2 11.8 7 8 10.800" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
@@ -85,16 +83,16 @@ const assinatura = ({ nome, linha }, imagem = (ficheiro) => `${SITE}/${ficheiro}
   const texto = `font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;`;
   const contacto = (ficheiro, alt, url, rotulo, primeiro) => `
           <td style="vertical-align:middle;padding:0 7px 0 ${primeiro ? 0 : 16}px;"><img src="${imagem(ficheiro)}" width="20" height="20" alt="${alt}" style="display:block;border:0;width:20px;height:20px;"></td>
-          <td style="vertical-align:middle;${texto}white-space:nowrap;"><a href="${url}" style="color:${PINHO};text-decoration:none;">${rotulo}</a></td>`;
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${CARTAO}" style="width:${CARTAO}px;max-width:100%;border-collapse:separate;background:${PAPEL};border:1px solid ${BORDA};border-radius:20px;">
+          <td style="vertical-align:middle;${texto}white-space:nowrap;"><a href="${url}" style="color:${PAPEL};text-decoration:none;">${rotulo}</a></td>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${CARTAO}" bgcolor="${PINHO}" style="width:${CARTAO}px;max-width:100%;border-collapse:separate;background:${PINHO};background-color:${PINHO};border-radius:20px;">
   <tr>
-    <td style="padding:18px 20px 15px 20px;">
+    <td bgcolor="${PINHO}" style="padding:18px 20px 15px 20px;background-color:${PINHO};border-radius:20px 20px 0 0;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td style="vertical-align:middle;padding:0 14px 0 0;"><a href="${LIGACAO}" style="text-decoration:none;"><img src="${imagem('assinatura.png')}" width="52" height="52" alt="Consultório Aberto" style="display:block;border:0;width:52px;height:52px;border-radius:12px;"></a></td>
           <td style="vertical-align:middle;">
-            <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:26px;color:${PINHO};">${nome}</div>
-            <div style="${texto}color:${GRAFITE};">${linha}</div>
+            <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:26px;color:${PAPEL};">${nome}</div>
+            <div style="${texto}color:${SALVA};">${linha}</div>
           </td>
         </tr>
       </table>
@@ -105,7 +103,7 @@ const assinatura = ({ nome, linha }, imagem = (ficheiro) => `${SITE}/${ficheiro}
     </td>
   </tr>
   <tr>
-    <td style="padding:0 7px 7px 7px;"><a href="${LIGACAO}" style="text-decoration:none;"><img src="${imagem('assinatura-faixa.png')}" width="${FAIXA.largura}" alt="O teu consultório, aberto na internet. Vê o teu site em segundos, em consultorioaberto.pt" style="display:block;border:0;width:100%;max-width:${FAIXA.largura}px;height:auto;border-radius:14px;"></a></td>
+    <td bgcolor="${PINHO}" style="padding:0 7px 7px 7px;background-color:${PINHO};border-radius:0 0 20px 20px;"><a href="${LIGACAO}" style="text-decoration:none;"><img src="${imagem('assinatura-faixa.png')}" width="${FAIXA.largura}" alt="O teu consultório, aberto na internet. Vê o teu site em segundos, em consultorioaberto.pt" style="display:block;border:0;width:100%;max-width:${FAIXA.largura}px;height:auto;border-radius:14px;"></a></td>
   </tr>
 </table>`;
 };
