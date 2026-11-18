@@ -1,6 +1,7 @@
 // A secção "Experimenta" da página principal (lib/experimenta.js): quem visita escreve o nome e vê-o virar site em
 // três propostas feitas para si (pedidas a /api/experimenta enquanto escreve), cada uma com a miniatura do primeiro ecrã;
-// escolhe uma e vê o site a sério a mudar num telemóvel. É o mesmo site do /comecar (/api/pre-visualizar-pedido), com
+// escolhe uma e vê o site a sério a mudar num telemóvel (no telemóvel a sério, onde o telemóvel desenhado não cabe,
+// tocar numa proposta abre o site em ecrã inteiro). É o mesmo site do /comecar (/api/pre-visualizar-pedido), com
 // respostas de exemplo para o resto e as fotografias do consultório do site de exemplo. O site entra no quadro sem o
 // recarregar, e o que mudou brilha um instante, como no /comecar (componentes/AssistentePedido.js, morfar e
 // atualizarQuadro); outra família (outras folhas de estilo) recarrega-o. "Continuar" leva ao /comecar com o nome e a
@@ -13,7 +14,12 @@
   const quadro = seccao.querySelector('.experimenta__ecra iframe');
   const ecra = seccao.querySelector('.experimenta__ecra');
   const endereco = seccao.querySelector('[data-endereco]');
-  const continuar = seccao.querySelector('[data-continuar]');
+  // O «Continuar o meu site» por baixo das propostas e o do site em ecrã inteiro
+  const continuares = [...seccao.querySelectorAll('[data-continuar]')];
+  const continuar = continuares[0];
+  // No telemóvel (como no estilos.css): sem o telemóvel desenhado, e as propostas abrem o site em ecrã inteiro
+  const noTelemovel = window.matchMedia('(max-width: 699.98px)');
+  const movimento = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const caixaDasPropostas = seccao.querySelector('[data-propostas]');
   const outras = seccao.querySelector('[data-outras]');
   const CHAVE = 'consultorio-aberto:pedido';
@@ -320,7 +326,67 @@
     escolhida = Math.max(0, cartoes().indexOf(cartao));
     for (const outro of cartoes()) outro.setAttribute('aria-pressed', String(outro === cartao));
     mudou();
+    abrirInteiro(cartao);
   });
+
+  // O site em ecrã inteiro, no telemóvel: o mesmo quadro do telemóvel desenhado (que lá não aparece), à largura do ecrã,
+  // com o endereço e o fechar em cima e o «Continuar o meu site» em baixo. Fecha no X, com o Escape e com o «voltar» do
+  // telemóvel (abrir junta um passo ao histórico, que o fechar tira). Enquanto está aberto, o foco não sai dele.
+  const telemovel = seccao.querySelector('.experimenta__telemovel');
+  const fechar = seccao.querySelector('[data-fechar]');
+  let quemAbriu = null;
+  let comPasso = false;
+  const aberto = () => seccao.classList.contains('experimenta--inteiro');
+  function abrirInteiro(cartao) {
+    if (!fechar || !noTelemovel.matches || aberto()) return;
+    quemAbriu = cartao;
+    seccao.classList.add('experimenta--inteiro');
+    document.documentElement.classList.add('experimenta-aberta');
+    telemovel.setAttribute('role', 'dialog');
+    telemovel.setAttribute('aria-modal', 'true');
+    telemovel.setAttribute('aria-label', 'O teu site, em ecrã inteiro');
+    try {
+      window.history.pushState({ experimenta: true }, '');
+      comPasso = true;
+    } catch {}
+    fechar.focus({ preventScroll: true });
+  }
+  const fecharInteiro = () => {
+    if (!aberto()) return;
+    seccao.classList.remove('experimenta--inteiro');
+    document.documentElement.classList.remove('experimenta-aberta');
+    for (const atributo of ['role', 'aria-modal', 'aria-label']) telemovel.removeAttribute(atributo);
+    quemAbriu?.focus({ preventScroll: true });
+  };
+  fechar?.addEventListener('click', () => {
+    // Com o passo no histórico, é o «voltar» que fecha (no popstate, abaixo)
+    if (comPasso) window.history.back();
+    else fecharInteiro();
+  });
+  window.addEventListener('popstate', () => {
+    comPasso = false;
+    fecharInteiro();
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && aberto()) fechar.click();
+  });
+  document.addEventListener('focusin', (evento) => {
+    if (aberto() && !telemovel.contains(evento.target)) fechar.focus({ preventScroll: true });
+  });
+  // O ecrã ficou largo (o telemóvel deitado, por exemplo): volta o telemóvel desenhado
+  noTelemovel.addEventListener?.('change', () => {
+    if (!noTelemovel.matches && aberto()) fechar.click();
+  });
+
+  // No telemóvel, tocar no nome sobe a secção até ele: com o teclado aberto, as propostas ficam à vista logo por baixo,
+  // e vê-se o nome mudar nelas enquanto se escreve. Enquanto se escreve, a barra fixa do fundo sai (experimenta-a-escrever,
+  // no estilos.css): com o teclado aberto, subia e tapava as propostas.
+  campoNome.addEventListener('focus', () => {
+    document.documentElement.classList.add('experimenta-a-escrever');
+    if (!noTelemovel.matches) return;
+    setTimeout(() => campoNome.closest('.experimenta__nome')?.scrollIntoView({ block: 'start', behavior: movimento() }), 300);
+  });
+  campoNome.addEventListener('blur', () => document.documentElement.classList.remove('experimenta-a-escrever'));
 
   // "Outras três": a ronda seguinte, para o mesmo nome (como "Ver outras três" no /comecar)
   outras.addEventListener('click', () => {
@@ -335,7 +401,7 @@
 
   // "Continuar": o nome e a proposta escolhida seguem para o /comecar, juntos com o que lá já estivesse respondido. A
   // proposta vai também à parte (propostaDaPaginaPrincipal): lá, fica à frente das três, mesmo depois do gosto.
-  continuar.addEventListener('click', () => {
+  const guardarParaOComecar = () => {
     try {
       const guardadas = JSON.parse(window.localStorage.getItem(CHAVE) || '{}');
       const nome = nomeEscrito();
@@ -345,7 +411,8 @@
         JSON.stringify({ ...guardadas, ...(nome ? { nome } : {}), ...(escolha ? { identidade: escolha, propostaDaPaginaPrincipal: escolha } : {}) }),
       );
     } catch {}
-  });
+  };
+  for (const ligacao of continuares) ligacao.addEventListener('click', guardarParaOComecar);
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
     continuar.click();

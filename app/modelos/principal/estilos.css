@@ -3122,8 +3122,9 @@ main.seccao {
 }
 
 /* ---------- Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ----------
-   No telemóvel, por esta ordem: o título, o nome, as propostas (ao escrever o nome, os monogramas mudam logo por baixo,
-   mesmo com o teclado aberto) e o site. No computador, o site fica à direita, a toda a altura. */
+   No computador, o site fica à direita, num telemóvel desenhado, a toda a altura. Num ecrã médio, por baixo das
+   propostas. No telemóvel (até 700 px, mais abaixo), sem o telemóvel desenhado: as propostas, grandes, são a
+   pré-visualização, e tocar numa abre o site em ecrã inteiro. */
 .experimenta {
   overflow: hidden;
 }
@@ -3443,28 +3444,6 @@ main.seccao {
   color: var(--tinta);
 }
 
-/* No telemóvel, os cartões ficam estreitos: só o nome da família, que as palavras já se veem no site */
-@media (max-width: 479.98px) {
-  .experimenta__propostas {
-    gap: 8px;
-  }
-
-  .experimenta__proposta {
-    padding: 8px 4px 10px;
-  }
-
-  .experimenta__familia > span {
-    display: none;
-  }
-
-  /* A letra encolhe com o ecrã, para «Essencial» caber inteiro até nos 280 px */
-  .experimenta__familia strong {
-    overflow-wrap: normal;
-    font-size: clamp(11px, 3.6vw, 14px);
-    text-align: center;
-  }
-}
-
 /* "Outras três": a ronda seguinte de propostas, para o mesmo nome */
 /* «Outras três»: à largura dos cartões das propostas, com o texto ao meio (sozinho no canto, parecia esquecido) */
 .experimenta__surpresa {
@@ -3512,6 +3491,182 @@ main.seccao {
   margin: 14px 0 0;
   font-size: 15px;
   color: var(--grafite);
+}
+
+/* O fechar e o botão de baixo só aparecem com o site em ecrã inteiro (no telemóvel, abaixo) */
+.experimenta__fechar,
+.experimenta__fim {
+  display: none;
+}
+
+/* No telemóvel (até 700 px), sem o telemóvel desenhado: num ecrã pequeno, encolhia o site e cortava-o, e ocupava quase
+   um ecrã. As três propostas são a pré-visualização, em cartões grandes que deslizam para o lado (com a seguinte a
+   espreitar), logo por baixo do nome: ao escrever, vê-se o nome mudar nelas. Tocar numa abre o site em ecrã inteiro
+   (experimenta--inteiro, com o experimenta.js): o mesmo quadro do telemóvel desenhado, à largura do ecrã, com o
+   endereço e o fechar em cima e o «Continuar o meu site» em baixo. */
+@media (max-width: 699.98px) {
+  .experimenta__grelha {
+    gap: 22px;
+  }
+
+  .experimenta__propostas {
+    grid-template-columns: none;
+    grid-auto-columns: 74%;
+    grid-auto-flow: column;
+    gap: 12px;
+    margin: 0 -24px;
+    padding: 6px 24px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+
+  .experimenta__propostas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .experimenta__cartao {
+    scroll-snap-align: start;
+  }
+
+  /* O primeiro ecrã do site, cortado um pouco mais acima, para o cartão caber por baixo do nome com o teclado aberto */
+  .experimenta__miniatura {
+    aspect-ratio: 390 / 470;
+  }
+
+  .experimenta__proposta {
+    padding: 12px 14px 14px;
+  }
+
+  /* À direita do nome da família, o sinal de que o cartão abre o site em ecrã inteiro */
+  .experimenta__familia {
+    position: relative;
+    padding-right: 42px;
+  }
+
+  .experimenta__familia::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border-radius: 50%;
+    background: var(--linho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314352D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+  }
+
+  .experimenta__familia > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .experimenta__telemovel {
+    display: none;
+  }
+
+  /* O site em ecrã inteiro, por cima de tudo (também do cabeçalho) */
+  .experimenta--inteiro .experimenta__telemovel {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overscroll-behavior: contain;
+  }
+
+  .experimenta--inteiro .experimenta__barra {
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 10px 10px 16px;
+  }
+
+  .experimenta--inteiro .experimenta__endereco {
+    font-size: 13.5px;
+  }
+
+  .experimenta--inteiro .experimenta__fechar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1.5px solid var(--borda);
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+
+  .experimenta__fechar svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .experimenta__fechar:focus-visible {
+    outline: 3px solid var(--luz);
+    outline-offset: 2px;
+  }
+
+  /* O site à largura do ecrã, sem encolher (o width de 1 px com o min-width é para o Safari do iPhone, que senão
+     alarga o quadro à largura do conteúdo); se o Safari o esticar à altura do conteúdo, desliza a caixa à volta */
+  .experimenta--inteiro .experimenta__ecra {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .experimenta--inteiro .experimenta__ecra iframe {
+    width: 1px;
+    min-width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .experimenta--inteiro .experimenta__fim {
+    display: block;
+    flex: none;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borda);
+    background: #F4F0E9;
+  }
+
+  .experimenta__fim .botao {
+    width: 100%;
+  }
+}
+
+@media (max-width: 699.98px) and (prefers-reduced-motion: no-preference) {
+  .experimenta--inteiro .experimenta__telemovel {
+    animation: experimenta-inteiro 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes experimenta-inteiro {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+}
+
+/* Com o site em ecrã inteiro, a página por trás não desliza */
+html.experimenta-aberta,
+html.experimenta-aberta body {
+  overflow: hidden;
+}
+
+/* Enquanto se escreve o nome no Experimenta, a barra fixa do fundo sai: com o teclado aberto, subia e tapava as
+   propostas */
+html.experimenta-a-escrever .barra-movel {
+  visibility: hidden;
 }
 
 /* ---------- A página para clínicas (/clinicas, modelos/principal/clinicas.html) ---------- */
