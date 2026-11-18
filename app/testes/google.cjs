@@ -65,12 +65,14 @@ executar(async () => {
     verificar('o site serve o WebP', r.status === 200 && r.headers.get('content-type') === 'image/webp');
 
     // ---------- Termos do serviço e acordo de dados ----------
+    // O aviso «Rascunho» só aparece até à revisão (termosRevistos em config.json)
+    const revistos = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modelos', 'principal', 'config.json'), 'utf8')).termosRevistos === true;
     html = await texto('/termos');
     verificar('os termos do serviço abrem, com os preços', html.includes('<h1>Termos do serviço</h1>') && html.includes('A entrada custa 199&nbsp;€') && html.includes('119&nbsp;€ por ano') && html.includes('O site de uma clínica custa 499&nbsp;€'));
-    verificar('marcados como rascunho até à revisão final', html.includes('class="aviso-rascunho"'));
+    verificar(revistos ? 'sem o aviso de rascunho, já revistos' : 'marcados como rascunho até à revisão final', html.includes('class="aviso-rascunho"') !== revistos);
     verificar('e ligam ao acordo de dados e à privacidade', html.includes('href="/acordo-dados"') && html.includes('href="/privacidade"'));
     html = await texto('/acordo-dados');
-    verificar('o acordo de tratamento de dados abre', html.includes('<h1>Acordo de tratamento de dados</h1>') && html.includes('artigo 28.º') && html.includes('class="aviso-rascunho"'));
+    verificar('o acordo de tratamento de dados abre', html.includes('<h1>Acordo de tratamento de dados</h1>') && html.includes('artigo 28.º') && html.includes('class="aviso-rascunho"') !== revistos);
     html = await texto('/');
     verificar('a página principal liga aos dois', html.includes('href="/termos"') && html.includes('href="/acordo-dados"'));
     base.fechar();
