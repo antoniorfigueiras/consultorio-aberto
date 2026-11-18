@@ -25,7 +25,7 @@ Os comandos abaixo são para correr no servidor, como `root`. Onde aparece `IP_D
 ## Antes de começar
 
 - **O domínio `consultorioaberto.pt`**, registado num registador de domínios `.pt`.
-- **Um servidor virtual (VPS)** com Ubuntu 24.04 LTS e pelo menos 2 GB de memória (a compilação da app precisa). Escolhe um fornecedor com centros de dados na União Europeia, por causa do RGPD (por exemplo, a OVH, com o VPS-1 num centro de dados em França: tem 4 GB e uma cópia de segurança diária incluída). Liga as cópias de segurança automáticas do fornecedor: copiam o disco todo e salvam-te se perderes o servidor.
+- **Um servidor virtual (VPS)** com Ubuntu 26.04 LTS (ou 24.04) e pelo menos 2 GB de memória (a compilação da app precisa). Escolhe um fornecedor com centros de dados na União Europeia, por causa do RGPD (por exemplo, a OVH, com o VPS-1 num centro de dados em França: tem 4 GB e uma cópia de segurança diária incluída). Liga as cópias de segurança automáticas do fornecedor: copiam o disco todo e salvam-te se perderes o servidor.
 - **Uma chave SSH** no teu computador. Se ainda não tens, cria-a no PowerShell com `ssh-keygen -t ed25519` e carrega no Enter a todas as perguntas.
 - **Acesso ao repositório** no GitHub.
 
@@ -33,7 +33,7 @@ Faz também a lista "Antes de ir para produção", no `README.md` da app.
 
 ## 1. Criar o servidor e apontar o domínio
 
-1. Cria o servidor com Ubuntu 24.04 e a tua chave SSH (sem palavra-passe). Anota o IPv4 e, se tiver, o IPv6.
+1. Cria o servidor com Ubuntu 26.04 LTS (ou 24.04) e a tua chave SSH (sem palavra-passe). Anota o IPv4 e, se tiver, o IPv6.
 2. No registador do domínio, cria estes registos no DNS:
 
    | Tipo | Nome | Valor |
@@ -53,6 +53,8 @@ No PowerShell do teu computador:
 ```
 ssh root@IP_DO_SERVIDOR
 ```
+
+Na OVH, o Ubuntu não deixa entrar como `root`: entra com `ssh ubuntu@IP_DO_SERVIDOR` e passa a `root` com `sudo -i`.
 
 E já no servidor:
 
@@ -141,6 +143,7 @@ Abre o `.env.local` com `sudo -u consultorio nano .env.local` e preenche:
 | Linha | Valor |
 |---|---|
 | `ADMIN_PALAVRA_PASSE` | Uma palavra-passe forte e nova, diferente da do teu computador |
+| `ADMIN_EMAIL` | `consultorioaberto.pt@gmail.com` (tira o `#`): recebe o código de reserva do painel |
 | `URL_PUBLICO` | `https://consultorioaberto.pt` (tira o `#` do início da linha) |
 | `SESSAO_SEGREDO` | O segredo gerado pelo primeiro comando |
 | `VAPID_PUBLICA` e `VAPID_PRIVADA` | As chaves do segundo comando (Public Key e Private Key) |
