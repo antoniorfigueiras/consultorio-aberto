@@ -20,6 +20,7 @@ import { chavePublica } from '@/lib/base/notificacoes';
 import { colegaParaAApp, enderecoCompleto, enderecoCurto, indicadosDe, urlDoSite } from '@/lib/publico/rede';
 import { clienteDaSessao } from '@/lib/acesso/sessao';
 import { origemDoPedido } from '@/lib/base/vistas';
+import { dadosDoEditor, resumoDaParte } from './site/dadosDoEditor';
 
 export const metadata = { title: 'O meu consultório' };
 
@@ -89,13 +90,20 @@ export default async function Meu({ searchParams }) {
       }
     : null;
 
+  // As partes do site (o aspeto, as fotografias, os contactos…), cada uma com o resumo do que o site mostra: na aba
+  // «O site», levam à página de cada uma (/meu/site/<parte>)
+  const editor = dadosDoEditor(cliente);
+  const partes = editor.partes.map((parte) => ({ id: parte.id, titulo: parte.titulo, resumo: resumoDaParte(parte.id, editor) }));
+
   return (
     <MeuConsultorio
       inicial={{ nome, clinica, vagas, rede, diretorio, vagasAtualizadoEm }}
+      partes={partes}
+      linkAjudaDoSite={editor.linkAjuda}
+      // O endereço do site, como se escreve (o domínio, ou consultorioaberto.pt/<endereço>)
+      endereco={dados.dominio || enderecoCurto(enderecoCompleto(cliente, origem))}
       vagasPorConfirmar={vagas !== 'oculto' && Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000}
       publicado={publicado}
-      // No primeiro mês, o cartão «Põe a app pronta» começa por «O teu site está no ar» (componentes/app/AppPronta.js)
-      publicadoHaPouco={publicado && Date.now() - Date.parse(cliente.publicadoEm ?? 0) < 30 * 86_400_000}
       // O site enviado para aprovar (lib/pagamentos/aprovacao.js), enquanto não está publicado
       aprovacao={cliente.estado === 'por_rever' && cliente.dados.aprovacao?.estado ? { estado: cliente.dados.aprovacao.estado } : null}
       linkSite={publicado ? urlDoSite(cliente) : null}

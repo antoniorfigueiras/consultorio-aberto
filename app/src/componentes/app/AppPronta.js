@@ -7,14 +7,14 @@ import { aparelhoAtivado, ativarPasskey, temPasskeys } from '../entrar/passkeysN
 const FECHADO = 'consultorio-aberto:app-pronta-fechada';
 
 /**
- * No topo da app, com o site publicado: «Põe a app pronta», os 3 passos da mensagem de boas-vindas
+ * No início da app, com o site publicado: «Põe a app pronta», os 3 passos da mensagem de boas-vindas
  * (lib/acesso/boasVindas.js) neste aparelho, cada um com o seu botão e marcado quando está feito: entrar com a
- * impressão digital ou o rosto, instalar no ecrã principal e ligar as notificações. Some quando está tudo feito, ou com
- * «Fechar» (só neste aparelho; os mesmos botões estão mais abaixo, em «Notificações» e «Segurança»).
- * titulo: com o site acabado de publicar, «O teu site está no ar»; instalar: o pedido do browser para instalar
- * (Android e computador), que a app guarda; instalarApp: mostra-o.
+ * impressão digital ou o rosto, instalar no ecrã principal e ligar as notificações. É uma linha, com quantos faltam,
+ * que abre ao tocar (abertos, os passos empurravam as vagas para fora do primeiro ecrã). Some quando está tudo feito,
+ * ou com «Fechar» (só neste aparelho; os mesmos botões estão em «Mais», em «Notificações» e «Segurança»).
+ * instalar: o pedido do browser para instalar (Android e computador), que a app guarda; instalarApp: mostra-o.
  */
-export default function AppPronta({ titulo, chavePublica, instalar, instalarApp }) {
+export default function AppPronta({ chavePublica, instalar, instalarApp }) {
   const [aparelho, setAparelho] = useState(null);
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
@@ -142,12 +142,19 @@ export default function AppPronta({ titulo, chavePublica, instalar, instalarApp 
     },
   };
 
+  const feitos = passos.length - porFazer.length;
+  const faltam = porFazer.length === 1 ? 'Falta 1 passo neste aparelho' : `Faltam ${porFazer.length} passos neste aparelho`;
   return (
-    <section className="grupo app-pronta" aria-labelledby="t-app-pronta">
-      <h2 id="t-app-pronta">{titulo ?? 'Põe a app pronta'}</h2>
-      <p className="campo__ajuda">
-        {porFazer.length ? 'Para a app ficar pronta neste aparelho:' : 'Está tudo pronto neste aparelho.'}
-      </p>
+    <details className="app-pronta">
+      <summary>
+        <span className="app-pronta__conta" aria-hidden="true">
+          {feitos}/{passos.length}
+        </span>
+        <span className="app-pronta__titulo">
+          <strong id="t-app-pronta">Põe a app pronta</strong>
+          <span>{porFazer.length ? faltam : 'Está tudo pronto neste aparelho'}</span>
+        </span>
+      </summary>
       <ol className="app-pronta__passos">
         {passos.map((passo, i) => (
           <li key={passo.id} className={passo.feito ? 'app-pronta__passo app-pronta__passo--feito' : 'app-pronta__passo'}>
@@ -170,6 +177,6 @@ export default function AppPronta({ titulo, chavePublica, instalar, instalarApp 
       <button type="button" className="agenda-texto app-pronta__fechar" onClick={fechar}>
         {porFazer.length ? 'Fechar' : 'Fechar, está tudo pronto'}
       </button>
-    </section>
+    </details>
   );
 }

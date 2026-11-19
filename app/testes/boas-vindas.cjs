@@ -82,7 +82,16 @@ executar(async () => {
     await esperar(1200);
     const cartao = () => nav.avaliar(`document.querySelector('.app-pronta')?.innerText ?? ''`);
     let noCartao = await cartao();
-    verificar('com o site no ar, a app mostra «O teu site está no ar» e os passos', ['O teu site está no ar', 'Entrar com a impressão digital ou o rosto', 'Instalar no ecrã principal', 'Ligar as notificações'].every((parte) => noCartao.includes(parte)), noCartao);
+    const noSite = await nav.avaliar(`document.querySelector('.site-cartao')?.innerText ?? ''`);
+    verificar(
+      'com o site no ar, o início diz «O teu site está no ar», e os passos ficam numa linha, por abrir',
+      noSite.includes('O teu site está no ar') && noCartao.includes('Põe a app pronta') && noCartao.includes('Faltam 3 passos') && !noCartao.includes('Instalar no ecrã principal'),
+      `${noSite} | ${noCartao}`,
+    );
+    await nav.avaliar(`document.querySelector('.app-pronta summary').click()`);
+    await esperar(200);
+    noCartao = await cartao();
+    verificar('ao tocar, abre com os três passos', ['Entrar com a impressão digital ou o rosto', 'Instalar no ecrã principal', 'Ligar as notificações'].every((parte) => noCartao.includes(parte)), noCartao);
     verificar('sem o convite da chave à parte', !(await nav.avaliar(`Boolean(document.querySelector('.convite-face-id'))`)));
     await nav.avaliar(`document.querySelector('.app-pronta button.botao').click()`);
     await esperarPor(() => base.bd.prepare('SELECT COUNT(*) AS n FROM passkeys WHERE cliente_id = ?').get(ana.id).n === 1, 8000);

@@ -38,10 +38,13 @@ executar(async () => {
     });
     const [nome, valor] = sessao.split(';')[0].split('=');
     await nav.pedir('Network.setCookie', { name: nome, value: valor, domain: 'localhost', path: '/' });
-    // A segurança está na aba «Mais» (componentes/app/MeuConsultorio.js): o endereço abre-a
+    // O convite fica no início da app; a segurança está em «Mais» (componentes/app/MeuConsultorio.js), e o endereço abre-a
+    await nav.abrir(`${LOCAL}/meu/`, { largura: 390, altura: 844, movel: true });
+    await esperar(800);
+    const conviteNoInicio = await nav.avaliar(`document.body.innerText.includes('Da próxima vez, entra sem link')`);
     await nav.abrir(`${LOCAL}/meu/#mais`, { largura: 390, altura: 844, movel: true });
     await esperar(800);
-    verificar('a app convida a ativar o Face ID, no topo e na segurança', await nav.avaliar(`document.body.innerText.includes('Da próxima vez, entra sem link') && document.body.innerText.includes('Ativar neste aparelho')`));
+    verificar('a app convida a ativar o Face ID, no início e na segurança', conviteNoInicio && (await nav.avaliar(`document.body.innerText.includes('Ativar neste aparelho')`)));
     await nav.avaliar(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Ativar neste aparelho').click()`);
     await esperarPor(() => chavesDaAna() === 1, 8000);
     verificar('ativar guarda a chave (só a pública)', chavesDaAna() === 1 && Boolean(base.bd.prepare('SELECT chave_publica FROM passkeys WHERE cliente_id = ?').get(ana.id).chave_publica));

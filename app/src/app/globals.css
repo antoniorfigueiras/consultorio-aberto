@@ -5878,9 +5878,6 @@ h2 + .seguranca__titulo {
   vertical-align: 2px;
 }
 
-.meu__mensagem {
-  margin: 0 0 16px;
-}
 
 @media (max-width: 339px) {
   .abas-meu button {
@@ -6048,4 +6045,466 @@ h2 + .seguranca__titulo {
   .assistente__previa:not(.assistente__previa--aberta) {
     transition: none;
   }
+}
+
+/* ---------- A app «O meu consultório» como uma app (19/11/2026, componentes/app/MeuConsultorio.js) ----------
+   Quatro partes numa barra ao fundo do ecrã (no computador, em cima), sempre à vista; no início, o site num cartão
+   pinho, os passos de preparar a app numa linha que abre, e as vagas curtas, com a explicação só na escolhida. Antes,
+   o primeiro ecrã era o «Olá», dois botões e os três passos: as vagas só apareciam a deslizar. */
+/* O logótipo alinhado com o conteúdo (a coluna estreita da app) */
+.meu--inicio .cabecalho {
+  max-width: 760px;
+  min-height: 56px;
+  padding-block: 10px;
+}
+
+.meu--inicio .cabecalho img {
+  height: 26px;
+}
+
+/* Espaço para a barra do fundo não tapar o fim da página */
+.meu--inicio .contentor {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.saudacao {
+  margin: 4px 0 16px;
+  font-size: clamp(34px, 9.4vw, 48px);
+}
+
+/* O cartão do site: se está no ar, onde, e os dois caminhos (vê-lo e mudá-lo) */
+.site-cartao {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+  padding: 20px 20px 22px;
+  border-radius: 26px;
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+/* O anel do símbolo, quase da cor do fundo, a sair do canto */
+.site-cartao::after {
+  content: '';
+  position: absolute;
+  top: -64px;
+  right: -52px;
+  width: 190px;
+  height: 190px;
+  border: 28px solid #1F4A3F;
+  border-radius: 50%;
+}
+
+.site-cartao > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site-cartao__estado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.site-cartao__ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7BD389;
+  box-shadow: 0 0 0 4px rgba(123, 211, 137, 0.22);
+}
+
+.site-cartao__estado--espera .site-cartao__ponto {
+  background: var(--luz);
+  box-shadow: 0 0 0 4px rgba(242, 166, 90, 0.24);
+}
+
+.site-cartao__endereco {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: rgba(250, 247, 242, 0.76);
+  overflow-wrap: anywhere;
+}
+
+.site-cartao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Um botão de contorno sobre pinho */
+.botao--papel {
+  border: 1.5px solid rgba(250, 247, 242, 0.5);
+  background: transparent;
+  color: var(--areia);
+}
+
+.site-cartao + .aprovacao-app {
+  margin: 0 0 16px;
+}
+
+/* A barra das partes: ao fundo do ecrã, com o ícone e o nome de cada uma; a escolhida leva uma pastilha salva atrás do
+   ícone. Enquanto se escreve (o teclado aberto), sai, para não tapar o campo. */
+.nav-meu {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--borda);
+  background: var(--branco);
+}
+
+.nav-meu button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-height: 56px;
+  padding: 7px 2px 5px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--grafite);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-meu button::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 56px;
+  height: 30px;
+  margin-left: -28px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background 0.18s ease;
+}
+
+.nav-meu__icone {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-meu button > span {
+  position: relative;
+}
+
+.nav-meu button[aria-selected='true'] {
+  color: var(--tinta);
+}
+
+.nav-meu button[aria-selected='true']::before {
+  background: var(--salva);
+}
+
+.nav-meu button[aria-selected='true'] .nav-meu__icone {
+  stroke-width: 2.1;
+}
+
+.nav-meu button:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: -3px;
+}
+
+/* As vagas por confirmar: um ponto alperce ao canto do ícone */
+.nav-meu button > .nav-meu__ponto {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: 8px;
+  border: 2px solid var(--branco);
+  border-radius: 50%;
+  background: var(--luz);
+  box-sizing: content-box;
+}
+
+@media (max-width: 759.98px) {
+  .meu--inicio:has(input:not([type='checkbox']):not([type='radio']):focus, textarea:focus, select:focus) .nav-meu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-meu button::before {
+    transition: none;
+  }
+}
+
+/* No computador, a barra fica em cima, por baixo do logótipo, com o ícone ao lado do nome */
+@media (min-width: 760px) {
+  .nav-meu {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 6px;
+    max-width: 760px;
+    margin: 0 auto 6px;
+    padding: 8px 20px;
+    border-top: 0;
+    border-bottom: 1px solid var(--borda);
+    background: rgba(250, 247, 242, 0.97);
+  }
+
+  .nav-meu button {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  .nav-meu button::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .nav-meu button > .nav-meu__ponto {
+    position: static;
+    margin: 0;
+    border: 0;
+  }
+
+  .meu--inicio .contentor {
+    padding-bottom: 64px;
+  }
+}
+
+/* O que se guardou: por cima da barra, em qualquer parte, e sai sozinho */
+.meu__mensagem {
+  position: fixed;
+  right: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  z-index: 21;
+  margin: 0;
+  box-shadow: 0 14px 30px -14px rgba(20, 53, 45, 0.5);
+}
+
+@media (min-width: 760px) {
+  .meu__mensagem {
+    right: auto;
+    bottom: 24px;
+    left: 50%;
+    width: max-content;
+    max-width: 520px;
+    transform: translateX(-50%);
+  }
+}
+
+/* «Põe a app pronta»: uma linha com quantos passos faltam, que abre ao tocar (componentes/app/AppPronta.js) */
+.app-pronta {
+  margin-bottom: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: var(--branco);
+}
+
+.app-pronta > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.app-pronta > summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-pronta > summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 4px auto;
+  border-right: 2.5px solid var(--tinta);
+  border-bottom: 2.5px solid var(--tinta);
+  transform: rotate(45deg);
+}
+
+.app-pronta[open] > summary::after {
+  margin-bottom: -4px;
+  transform: rotate(-135deg);
+}
+
+.app-pronta__conta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--luz);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-pronta__titulo {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.app-pronta__titulo strong {
+  font-size: 16px;
+}
+
+.app-pronta__titulo span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.app-pronta .app-pronta__passos {
+  margin: 4px 16px 0;
+}
+
+.app-pronta > .aviso {
+  margin: 14px 16px 0;
+}
+
+.app-pronta .app-pronta__fechar {
+  margin: 14px 16px 16px;
+}
+
+/* As vagas, curtas: as quatro numa coluna, e a explicação só na escolhida */
+.opcoes-vagas--compactas {
+  gap: 8px;
+}
+
+.opcoes-vagas--compactas .opcao-vagas {
+  padding: 13px 16px;
+  border-color: var(--borda);
+}
+
+.opcoes-vagas--compactas .opcao-vagas[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: #F4F8F1;
+}
+
+/* O visto da escolhida, à direita */
+.opcoes-vagas--compactas .opcao-vagas[aria-pressed='true']::after {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FAF7F2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4 6.6 11.4 12.4 4.8'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.vagas__mudado {
+  margin-top: 12px;
+}
+
+/* Um grupo que abre e fecha, com uma linha por baixo do título a dizer para que serve (o aviso de férias) */
+.dobravel__titulo {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dobravel__titulo > span {
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+/* As estatísticas, na app: os dois números à vista, e o resto a abrir */
+.estatisticas--compactas .numeros {
+  margin: 14px 0 6px;
+}
+
+.estatisticas--compactas .numero__valor {
+  font-size: 34px;
+}
+
+.estatisticas__mais {
+  margin: 8px 0 0;
+}
+
+/* As partes do site, dentro do cartão «Editar o meu site»: linhas com um traço a separar, em vez de cartões soltos */
+.partes-do-site--lista {
+  margin-top: 10px;
+}
+
+.partes-do-site--lista ul {
+  gap: 0;
+  margin: 0;
+}
+
+.partes-do-site--lista .parte-do-site {
+  padding: 14px 2px;
+  border: 0;
+  border-top: 1px solid var(--borda);
+  border-radius: 0;
+  background: none;
+}
+
+.partes-do-site--lista li:first-child .parte-do-site {
+  border-top: 0;
+}
+
+.partes-do-site__nota {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+/* O que se pode imprimir, em linhas com a seta de abrir noutro separador */
+.meu--inicio .lista-imprimir {
+  gap: 0;
+  margin-top: 10px;
+}
+
+.meu--inicio .lista-imprimir a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  border-top: 1px solid var(--borda);
+  text-decoration: none;
+}
+
+.meu--inicio .lista-imprimir li:first-child a {
+  border-top: 0;
+}
+
+.meu--inicio .lista-imprimir a::after {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234D5A54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h8v8M15 5 5 15'/%3E%3C/svg%3E") center / contain no-repeat;
 }

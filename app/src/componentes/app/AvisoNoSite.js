@@ -16,10 +16,12 @@ const MODELOS = [
   { nome: 'Ausência', texto: (ate) => `Estou ausente até ${diaEMes(ate)}. Volto a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
 ];
 
-// Um aviso no topo do site, com datas: aparece e desaparece sozinho
+// Um aviso no topo do site, com datas: aparece e desaparece sozinho. Na app, é uma linha que abre ao tocar (usa-se
+// poucas vezes por ano); com um aviso guardado, começa aberta, para se ver o que o site mostra.
 export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
   const hoje = agoraEmLisboa().dia;
   const [aviso, setAviso] = useState(inicial);
+  const [aberto, setAberto] = useState(Boolean(inicial));
   const [rascunho, setRascunho] = useState(inicial ?? { texto: '', de: hoje, ate: '' });
   const [mensagem, setMensagem] = useState(null);
   const [ocupado, setOcupado] = useState(false);
@@ -53,9 +55,14 @@ export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
   };
 
   return (
-    <section className="grupo" aria-labelledby="t-aviso">
-      <h2 id="t-aviso">Aviso no site</h2>
-      <p className="campo__ajuda">Para as férias ou uma ausência: aparece no topo do site nos dias que escolheres, e desaparece sozinho.</p>
+    <details className="grupo grupo--dobravel" open={aberto} onToggle={(evento) => setAberto(evento.currentTarget.open)}>
+      <summary>
+        <span className="dobravel__titulo">
+          <h2 id="t-aviso">Aviso no site</h2>
+          <span>Para as férias ou uma ausência</span>
+        </span>
+      </summary>
+      <p className="campo__ajuda">Aparece no topo do site nos dias que escolheres, e desaparece sozinho.</p>
 
       {aviso && (
         <div className="aviso-atual">
@@ -121,6 +128,6 @@ export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
           {mensagem.texto}
         </p>
       )}
-    </section>
+    </details>
   );
 }

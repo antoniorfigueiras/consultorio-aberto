@@ -19,7 +19,7 @@ export default async function MeuSite() {
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
       </header>
       <main className="contentor contentor--estreito">
-        <a className="voltar" href="/meu/">
+        <a className="voltar" href="/meu/#site">
           ← Voltar
         </a>
         <h1 className="titulo-pagina">{clinica ? 'O site da clínica' : 'O meu site'}</h1>

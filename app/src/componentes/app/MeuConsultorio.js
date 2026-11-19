@@ -21,7 +21,6 @@ import { pedirMeu } from './pedirMeu';
 const TEXTOS = {
   individual: {
     ola: (nome) => nome.split(/\s+/)[0],
-    intro: 'Muda aqui as tuas vagas e o teu site. Atualiza-se sozinho.',
     site: 'o teu site',
     editar: 'Editar o meu site',
     ver: 'Ver o meu site',
@@ -41,7 +40,6 @@ const TEXTOS = {
   },
   clinica: {
     ola: (nome) => nome,
-    intro: 'Muda aqui as vagas e o site da clínica. Atualiza-se sozinho.',
     site: 'o site',
     editar: 'Editar o site',
     ver: 'Ver o site',
@@ -72,22 +70,41 @@ const dataPorExtenso = (iso) =>
  * pedido do domínio tratado por nós (componentes/app/DominioMeu.js). indicados: os colegas que indica quando está sem vagas
  * (componentes/app/ColegasIndicados.js).
  */
-// O início da app em quatro abas (fixas no topo, como as das apps), em vez de tudo seguido. Por cima delas fica só o que
-// pede uma ação: a aprovação, «Põe a app pronta» e o Google Maps na vez do cliente. A aba fica no endereço (#vagas,
-// #site, #divulgar, #mais), e um endereço com o id de uma parte (por exemplo, /meu/#t-seguranca, das notificações) abre
-// a aba onde ela está.
+// O início da app em quatro partes, numa barra ao fundo do ecrã como as das apps (no computador, em cima): sempre à
+// vista, com um toque do polegar. A primeira é o dia a dia (o site, as vagas, o aviso de férias e, para quem as usa,
+// as horas livres); «O site» tem tudo o que muda o site; «Divulgar» e «Mais», o resto. A parte fica no endereço
+// (#vagas, #site, #divulgar, #mais), e um endereço com o id de uma secção (por exemplo, /meu/#t-seguranca, das
+// notificações) abre a parte onde ela está.
 const ABAS = [
-  { id: 'vagas', nome: 'Vagas' },
+  { id: 'vagas', nome: 'Início' },
   { id: 'site', nome: 'O site' },
   { id: 'divulgar', nome: 'Divulgar' },
   { id: 'mais', nome: 'Mais' },
 ];
 
+// Os ícones da barra (24 × 24, só traço): a casa, a janela do site, o megafone e os três pontos
+const ICONES = {
+  vagas: <path d="M4 11.2 12 4.6l8 6.6V19a1 1 0 0 1-1 1h-4.2v-5.4H9.2V20H5a1 1 0 0 1-1-1z" />,
+  site: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="2.6" />
+      <path d="M3.5 9.4h17M6.6 7.2h.01M9 7.2h.01" />
+    </>
+  ),
+  divulgar: <path d="M3.5 10.6v2.8a1 1 0 0 0 1 1h2.2l1.1 4.6h2.4l-.9-4.6 8.2 3.4V6.2l-8.6 3.4H4.5a1 1 0 0 0-1 1zM20.5 10.4v3.2" />,
+  mais: (
+    <>
+      <circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none" />
+    </>
+  ),
+};
+
 export default function MeuConsultorio({
   inicial,
   vagasPorConfirmar,
   publicado,
-  publicadoHaPouco = false,
   linkSite,
   linkAjuda,
   partilha,
@@ -105,6 +122,9 @@ export default function MeuConsultorio({
   dominio,
   indicados = [],
   aprovacao = null,
+  partes = [],
+  linkAjudaDoSite = '',
+  endereco = '',
 }) {
   const [estado, setEstado] = useState(inicial);
   const [porConfirmar, setPorConfirmar] = useState(vagasPorConfirmar);
@@ -146,10 +166,16 @@ export default function MeuConsultorio({
     setAba(id);
     setMensagem(null);
     window.history.replaceState(window.history.state, '', `#${id}`);
-    // Com a página já descida, as abas voltam ao topo do ecrã, com o começo da aba nova à vista
-    const abas = document.getElementById('abas-meu');
-    if (abas && abas.getBoundingClientRect().top < 0) abas.scrollIntoView({ block: 'start' });
+    // A parte nova começa no topo do ecrã
+    window.scrollTo(0, 0);
   }
+
+  // O que se guardou (as vagas, a rede, o diretório) aparece por cima da barra e sai sozinho; um erro fica até se mexer
+  useEffect(() => {
+    if (mensagem?.tipo !== 'ok') return undefined;
+    const espera = setTimeout(() => setMensagem(null), 5000);
+    return () => clearTimeout(espera);
+  }, [mensagem]);
 
   // As setas do teclado mudam de aba (como pedem as regras de acessibilidade das abas)
   function setas(evento) {
@@ -193,84 +219,94 @@ export default function MeuConsultorio({
     return escolha?.outcome;
   }
 
+  const oSite = `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)}`;
+  // Quem marca por horas livres mexe nelas no dia a dia: ficam no início. Para os outros, «como te marcam consulta» é
+  // uma escolha do site, e fica em «O site». (Conta a forma com que a app abriu: mudá-la não muda a secção de sítio.)
+  const agendaNoInicio = agenda.forma === 'horas';
+  const aAgenda = <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} linkSite={linkSite ?? ''} />;
+
   return (
-    <div className="meu">
+    <div className="meu meu--inicio">
       <header className="cabecalho">
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
       </header>
+
+      <div className="nav-meu" id="abas-meu" role="tablist" aria-label="As partes da app">
+        {ABAS.map((cada) => (
+          <button
+            key={cada.id}
+            type="button"
+            role="tab"
+            id={`aba-${cada.id}`}
+            aria-selected={aba === cada.id}
+            aria-controls={`painel-${cada.id}`}
+            tabIndex={aba === cada.id ? 0 : -1}
+            onClick={() => escolherAba(cada.id)}
+            onKeyDown={setas}
+          >
+            <svg className="nav-meu__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {ICONES[cada.id]}
+            </svg>
+            <span>{cada.nome}</span>
+            {/* As vagas por confirmar: um ponto no início, para se ver de qualquer parte */}
+            {cada.id === 'vagas' && porConfirmar && <span className="nav-meu__ponto" role="img" aria-label="(vagas por confirmar)" />}
+          </button>
+        ))}
+      </div>
+
       <main className="contentor contentor--estreito">
-        <h1 className="titulo-pagina">Olá, {t.ola(estado.nome)}</h1>
-        <p className="intro">{t.intro}</p>
-        <div className="acoes meu__acoes">
-          <a className="botao botao--tinta" href="/meu/site">
-            {t.editar}
-          </a>
-          {linkSite && (
-            <a className="botao botao--contorno" href={linkSite} target="_blank" rel="noopener">
-              {t.ver}
-            </a>
-          )}
-        </div>
-
-        {/* O site enviado para aprovar, antes de publicado (app/meu/aprovar e lib/pagamentos/aprovacao.js) */}
-        {aprovacao && (
-          <div className={`nota-app aprovacao-app aprovacao-app--${aprovacao.estado}`}>
-            <p>
-              {aprovacao.estado === 'enviado'
-                ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está pronto. Vê-o e aprova-o antes de pagar.`
-                : aprovacao.estado === 'alteracoes'
-                  ? `Pediste alterações a ${t.site}. Avisamos-te quando estiverem feitas.`
-                  : `Aprovaste ${t.site}. Publicamos assim que o pagamento chegar.`}
-            </p>
-            <a className={`botao ${aprovacao.estado === 'enviado' ? 'botao--tinta' : 'botao--contorno'} botao--pequeno`} href="/meu/aprovar">
-              {aprovacao.estado === 'enviado' ? 'Ver e aprovar' : 'Ver o site'}
-            </a>
-          </div>
-        )}
-
-        {/* Com o site no ar, os passos das boas-vindas (a chave, instalar e as notificações); antes, só o convite da chave */}
-        {publicado ? (
-          <AppPronta
-            titulo={publicadoHaPouco ? `${t.site.charAt(0).toUpperCase()}${t.site.slice(1)} está no ar` : undefined}
-            chavePublica={chavePublica}
-            instalar={instalar}
-            instalarApp={instalarApp}
-          />
-        ) : (
-          seguranca && <ConviteFaceId temChaves={seguranca.passkeys?.length > 0} />
-        )}
-
-        {/* Na vez do cliente, os passos ficam no topo; depois, o estado do perfil fica na aba «Divulgar» */}
-        {google?.inicial.estado === 'cliente' && <GoogleMapsMeu {...google} />}
-
-        <div className="abas-meu" id="abas-meu" role="tablist" aria-label="As partes da app">
-          {ABAS.map((cada) => (
-            <button
-              key={cada.id}
-              type="button"
-              role="tab"
-              id={`aba-${cada.id}`}
-              aria-selected={aba === cada.id}
-              aria-controls={`painel-${cada.id}`}
-              tabIndex={aba === cada.id ? 0 : -1}
-              onClick={() => escolherAba(cada.id)}
-              onKeyDown={setas}
-            >
-              {cada.nome}
-              {/* As vagas por confirmar: um ponto na aba, para se ver de qualquer uma */}
-              {cada.id === 'vagas' && porConfirmar && <span className="abas-meu__ponto" role="img" aria-label="(por confirmar)" />}
-            </button>
-          ))}
-        </div>
-
-        {/* O que se guardou (as vagas, a rede, o diretório), por baixo das abas: vê-se em qualquer uma */}
-        {mensagem && (
-          <p className={`aviso aviso--${mensagem.tipo} meu__mensagem`} role="status">
-            {mensagem.texto}
-          </p>
-        )}
-
         <div {...painel('vagas')}>
+          <h1 className="titulo-pagina saudacao">Olá, {t.ola(estado.nome)}</h1>
+
+          {/* O site, logo à vista: se está no ar, onde, e os dois caminhos (vê-lo e mudá-lo) */}
+          <section className="site-cartao" aria-label={oSite}>
+            <p className={`site-cartao__estado site-cartao__estado--${publicado ? 'no-ar' : 'espera'}`}>
+              <span className="site-cartao__ponto" aria-hidden="true" />
+              {publicado ? `${oSite} está no ar` : `${oSite} ainda não está no ar`}
+            </p>
+            {publicado && endereco && <p className="site-cartao__endereco">{endereco}</p>}
+            <div className="site-cartao__acoes">
+              {linkSite && (
+                <a className="botao botao--luz botao--pequeno" href={linkSite} target="_blank" rel="noopener">
+                  {t.ver}
+                </a>
+              )}
+              <a
+                className="botao botao--papel botao--pequeno"
+                href="#site"
+                onClick={(evento) => {
+                  evento.preventDefault();
+                  escolherAba('site');
+                }}
+              >
+                {t.editar}
+              </a>
+            </div>
+          </section>
+
+          {/* O site enviado para aprovar, antes de publicado (app/meu/aprovar e lib/pagamentos/aprovacao.js) */}
+          {aprovacao && (
+            <div className={`nota-app aprovacao-app aprovacao-app--${aprovacao.estado}`}>
+              <p>
+                {aprovacao.estado === 'enviado'
+                  ? `${oSite} está pronto. Vê-o e aprova-o antes de pagar.`
+                  : aprovacao.estado === 'alteracoes'
+                    ? `Pediste alterações a ${t.site}. Avisamos-te quando estiverem feitas.`
+                    : `Aprovaste ${t.site}. Publicamos assim que o pagamento chegar.`}
+              </p>
+              <a className={`botao ${aprovacao.estado === 'enviado' ? 'botao--tinta' : 'botao--contorno'} botao--pequeno`} href="/meu/aprovar">
+                {aprovacao.estado === 'enviado' ? 'Ver e aprovar' : 'Ver o site'}
+              </a>
+            </div>
+          )}
+
+          {/* Com o site no ar, os passos das boas-vindas (a chave, instalar e as notificações), numa linha que abre; antes,
+              só o convite da chave */}
+          {publicado ? <AppPronta chavePublica={chavePublica} instalar={instalar} instalarApp={instalarApp} /> : seguranca && <ConviteFaceId temChaves={seguranca.passkeys?.length > 0} />}
+
+          {/* Na vez do cliente, os passos do Google Maps ficam aqui; depois, o estado do perfil fica em «Divulgar» */}
+          {google?.inicial.estado === 'cliente' && <GoogleMapsMeu {...google} />}
+
           <section className="grupo" aria-labelledby="t-vagas">
             <h2 id="t-vagas">{t.tituloVagas}</h2>
             {porConfirmar && (
@@ -281,7 +317,8 @@ export default function MeuConsultorio({
                 </button>
               </div>
             )}
-            <div className="opcoes-vagas" role="group" aria-labelledby="t-vagas">
+            {/* As quatro, curtas; a explicação só na escolhida */}
+            <div className="opcoes-vagas opcoes-vagas--compactas" role="group" aria-labelledby="t-vagas">
               {t.vagas.map((opcao) => (
                 <button
                   key={opcao.valor}
@@ -294,17 +331,47 @@ export default function MeuConsultorio({
                   <span className="opcao-vagas__ponto" aria-hidden="true" />
                   <span className="opcao-vagas__texto">
                     <strong>{opcao.nome}</strong>
-                    <span>{opcao.ajuda}</span>
+                    {estado.vagas === opcao.valor && <span>{opcao.ajuda}</span>}
                   </span>
                 </button>
               ))}
             </div>
-            {estado.vagasAtualizadoEm && <p className="campo__ajuda">Mudado a {dataPorExtenso(estado.vagasAtualizadoEm)}.</p>}
+            {estado.vagasAtualizadoEm && <p className="campo__ajuda vagas__mudado">Mudado a {dataPorExtenso(estado.vagasAtualizadoEm)}.</p>}
           </section>
 
-          <AgendaMeu inicial={agenda} clinica={estado.clinica} opcoesOnde={opcoesOnde} semVagas={estado.vagas === 'nao'} publicado={publicado} linkSite={linkSite ?? ''} />
+          {agendaNoInicio && aAgenda}
 
           <AvisoNoSite inicial={aviso} publicado={publicado} clinica={estado.clinica} />
+        </div>
+
+        <div {...painel('site')}>
+          {estatisticas && <EstatisticasSite resumo={estatisticas} compacto />}
+
+          {/* Tudo o que o site mostra, parte a parte (app/meu/site/<parte>), com o que lá está agora */}
+          <section className="grupo" aria-labelledby="t-editar">
+            <h2 id="t-editar">{t.editar}</h2>
+            <p className="campo__ajuda">Escolhe o que queres mudar. Cada parte guarda-se à parte, e o site atualiza-se sozinho.</p>
+            <nav className="partes-do-site partes-do-site--lista" aria-label="As partes do site">
+              <ul>
+                {partes.map((parte) => (
+                  <li key={parte.id}>
+                    <a className="parte-do-site" href={`/meu/site/${parte.id}`}>
+                      <span className="parte-do-site__titulo">{parte.titulo}</span>
+                      <span className="parte-do-site__resumo">{parte.resumo}</span>
+                      <span className="parte-do-site__seta" aria-hidden="true">
+                        ›
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <p className="campo__ajuda partes-do-site__nota">
+              O nome, o título, a cédula, o registo na ERS e o NIF mudam-se connosco, para confirmarmos os dados. <a href={linkAjudaDoSite}>Envia-nos mensagem</a>.
+            </p>
+          </section>
+
+          {!agendaNoInicio && aAgenda}
 
           <section className="grupo" aria-labelledby="t-rede">
             <h2 id="t-rede">Rede de colegas</h2>
@@ -322,11 +389,6 @@ export default function MeuConsultorio({
             </label>
             {estado.rede === 'sim' && <ColegasIndicados inicial={indicados} comConvite={Boolean(convite)} clinica={estado.clinica} />}
           </section>
-
-        </div>
-
-        <div {...painel('site')}>
-          {estatisticas && <EstatisticasSite resumo={estatisticas} />}
 
           <section className="grupo" aria-labelledby="t-textos">
             <h2 id="t-textos">Textos</h2>
@@ -363,7 +425,6 @@ export default function MeuConsultorio({
           </section>
 
           {google && google.inicial.estado !== 'cliente' && <GoogleMapsMeu {...google} />}
-
 
           {fraseNaPaginaPrincipal && <PaginaPrincipalMeu frase={fraseNaPaginaPrincipal} />}
 
@@ -406,6 +467,13 @@ export default function MeuConsultorio({
           )}
         </div>
       </main>
+
+      {/* O que se guardou, por cima da barra: vê-se em qualquer parte */}
+      {mensagem && (
+        <p className={`aviso aviso--${mensagem.tipo} meu__mensagem`} role="status">
+          {mensagem.texto}
+        </p>
+      )}
     </div>
   );
 }

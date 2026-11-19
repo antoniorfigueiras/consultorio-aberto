@@ -28,7 +28,8 @@ export default async function ParteDoSite({ params }) {
         <img src="/recursos/partilhado/marca/logotipo-claro.svg" alt="Consultório Aberto" />
       </header>
       <main className="contentor contentor--estreito">
-        <a className="voltar" href="/meu/site">
+        {/* De volta à aba «O site» da app, onde estão as partes todas */}
+        <a className="voltar" href="/meu/#site">
           ← {clinica ? 'O site da clínica' : 'O meu site'}
         </a>
         <h1 className="titulo-pagina">{parte.titulo}</h1>
