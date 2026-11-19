@@ -2400,14 +2400,38 @@ a {
   }
 }
 
-/* No telemóvel a sério (até 700 px), sem o telemóvel desenhado à volta do site: num ecrã pequeno, o aro encolhia o site
-   e cortava-o. Na janela pequena, o site à largura dela, com a barra do endereço, por baixo da faixa do «Ver em grande»
-   (no passo de preencher, a faixa e o endereço ficam à vista); em grande, à largura do ecrã, ao tamanho real. No modo
-   «Computador», fica a moldura do computador. */
+/* No telemóvel a sério (até 700 px): a pré-visualização é sempre a faixa compacta (o título, o «Ver em grande» e o
+   endereço do site, que muda com o nome), em todos os passos, para a pergunta ficar à vista no primeiro ecrã; o site
+   vê-se em grande, à largura do ecrã e ao tamanho real, sem o telemóvel desenhado (o aro encolhia-o). Quando o site
+   muda, o «Ver em grande» acende-se um instante (data-mudou). No modo «Computador», fica a moldura do computador. */
 @media (max-width: 699.98px) {
   .assistente__previa:not(.assistente__previa--aberta) {
-    height: min(320px, 40svh);
+    height: 92px;
   }
+
+  .previa__abrir-botao[data-mudou] {
+    animation: previa-mudou 1.4s ease-out;
+  }
+
+  @keyframes previa-mudou {
+    0% {
+      box-shadow: 0 0 0 0 rgba(242, 166, 90, 0.95);
+      background: #2A5A4C;
+    }
+
+    100% {
+      box-shadow: 0 0 0 14px rgba(242, 166, 90, 0);
+    }
+  }
+}
+
+@media (max-width: 699.98px) and (prefers-reduced-motion: reduce) {
+  .previa__abrir-botao[data-mudou] {
+    animation: none;
+  }
+}
+
+@media (max-width: 699.98px) {
 
   .assistente__previa:not(.assistente__previa--aberta) .moldura--telemovel {
     padding: 50px 10px 0;

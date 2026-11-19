@@ -333,6 +333,8 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   // O primeiro site vai para o quadro do zero; os seguintes entram por cima (atualizarQuadro), sem o recarregar
   const [html, setHtml] = useState('');
   const [previaAberta, setPreviaAberta] = useState(false);
+  // Quantas vezes o site chegou: no telemóvel, a cada mudança o «Ver em grande» acende-se (o primeiro site não conta)
+  const [chegadas, setChegadas] = useState(0);
   const [largura, setLargura] = useState('telemovel');
   const carregadas = useRef(false);
   const quadro = useRef(null);
@@ -461,6 +463,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         const resposta = await pedirSite(escolhida, controlo.signal);
         if (!resposta.ok) return;
         const novo = await resposta.text();
+        if (novo !== ultimoHtml.current) setChegadas((n) => n + 1);
         ultimoHtml.current = novo;
         if (atualizarQuadro(quadro.current, novo)) return;
         posicao.current = quadro.current?.contentWindow?.scrollY ?? 0;
@@ -1034,7 +1037,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
         {!previaAberta && (
           <button type="button" className="previa__abrir" onClick={() => setPreviaAberta(true)}>
             <span className="previa__abrir-titulo">O teu site, a nascer</span>
-            <span className="previa__abrir-botao">
+            <span className="previa__abrir-botao" key={chegadas} data-mudou={chegadas > 1 ? '' : undefined}>
               {AMPLIAR}
               Ver em grande
             </span>

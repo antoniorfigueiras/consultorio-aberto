@@ -3089,6 +3089,11 @@ main.seccao {
   list-style: none;
 }
 
+/* Dentro de um guia, o recuo das listas (.guia ul) ganhava ao de cima e empurrava os cartões para a direita */
+.guia .guias__lista {
+  padding-left: 0;
+}
+
 .guias__lista li + li {
   margin-top: 0;
 }
@@ -3565,6 +3570,15 @@ main.seccao {
 
   .experimenta__telemovel {
     display: none;
+  }
+
+  /* O «Continuar o meu site» à largura das propostas, como o «Outras três» por cima, e a nota ao meio */
+  .experimenta__acao {
+    text-align: center;
+  }
+
+  .experimenta__acao .botao {
+    width: 100%;
   }
 
   /* O site em ecrã inteiro, por cima de tudo (também do cabeçalho) */
