@@ -13,17 +13,36 @@ import { ERROS_DO_FORMULARIO } from '@/lib/publico/consentimento';
 import { preLancamento } from '@/lib/publico/lancamento';
 import { profissoesAbertas } from '@/lib/sites/modelo';
 import { origemPrincipal } from '@/lib/numeros/origens';
+import { enderecoDaApp } from '@/lib/publico/rede';
 
-// Antes de abrir, só para psicólogos (pesquisa/17), também no Google
+// Antes de abrir, só para psicólogos (pesquisa/17), também no Google e no que aparece ao partilhar. As ligações com
+// ?de= (as campanhas) mostram a mesma página: o endereço canónico é sempre o sem parâmetros (como na calculadora).
 export function generateMetadata() {
   const soPsicologos = preLancamento();
+  const titulo = soPsicologos ? 'Consentimento informado para psicólogos: modelo grátis' : 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis';
+  const descricao = `Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de ${
+    soPsicologos ? 'psicologia, com o Código Deontológico da Ordem' : 'psicologia, nutrição, fisioterapia ou terapia da fala'
+  }. Também o contrato terapêutico. Grátis e sem registo.`;
+  const endereco = `${enderecoDaApp()}/consentimento-informado`;
   return {
-    title: soPsicologos
-      ? 'Consentimento informado para psicólogos: modelo grátis · Consultório Aberto'
-      : 'Consentimento informado para psicólogos e outros profissionais de saúde: modelo grátis · Consultório Aberto',
-    description: `Escreve o teu nome, a cédula e os contactos e sai o consentimento informado pronto a imprimir, para as tuas consultas de ${
-      soPsicologos ? 'psicologia, com o Código Deontológico da Ordem' : 'psicologia, nutrição, fisioterapia ou terapia da fala'
-    }. Também o contrato terapêutico. Grátis e sem registo.`,
+    title: `${titulo} · Consultório Aberto`,
+    description: descricao,
+    alternates: { canonical: endereco },
+    openGraph: {
+      title: titulo,
+      description: 'O consentimento informado e o contrato terapêutico com os teus dados, prontos a imprimir ou a guardar em PDF. Grátis e sem registo.',
+      url: endereco,
+      siteName: 'Consultório Aberto',
+      locale: 'pt_PT',
+      type: 'website',
+      // A imagem de partilha da página principal, como na calculadora (antes de abrir, a dos psicólogos)
+      images: [
+        soPsicologos
+          ? { url: `${enderecoDaApp()}/partilha-psicologos.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis' }
+          : { url: `${enderecoDaApp()}/partilha.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis' },
+      ],
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

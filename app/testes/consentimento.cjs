@@ -16,6 +16,10 @@ executar(async () => {
     let html = await texto('/consentimento-informado?de=instagram');
     verificar('a página tem o formulário, que abre o documento num separador novo', html.includes('action="/consentimento-informado/documento"') && html.includes('target="_blank"'));
     verificar('com os dois documentos', html.includes('value="consentimento"') && html.includes('value="contrato"'));
+    verificar(
+      'com o endereço canónico (sem o ?de= das campanhas) e a pré-visualização para as redes',
+      /rel="canonical" href="[^"?]+\/consentimento-informado"/.test(await texto('/consentimento-informado?de=facebook')) && html.includes('<meta property="og:title"') && html.includes('<meta property="og:image"'),
+    );
     verificar('e diz que não guarda nada', /não guardamos nada do que escreves/i.test(html));
     verificar('o preço da calculadora (?preco=37) chega já escrito', /id="d-preco"[^>]*value="37"/.test(await texto('/consentimento-informado?preco=37')));
     verificar('um preço que não é um preço não entra', !(await texto('/consentimento-informado?preco=<b>1</b>')).includes('<b>1</b>'));

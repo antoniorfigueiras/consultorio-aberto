@@ -17,6 +17,7 @@ executar(async () => {
     // ---------- A página principal em pré-lançamento ----------
     let html = await texto('/?de=instagram');
     verificar('a página principal mostra a lista de lançamento', html.includes('id="lista"') && html.includes('action="/api/lancamento"') && html.includes('Avisa-me no lançamento'));
+    verificar('com o endereço canónico, o mesmo com as ligações de campanha', /<link rel="canonical" href="https?:\/\/[^"?]+\/">/.test(await texto('/?de=instagram')));
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
     // Desde 10/11/2026, o pré-lançamento é só para psicólogos (pesquisa/17): a profissão vai escondida
     verificar('só para psicólogos: a profissão vai escondida, e a página não fala das outras', html.includes('<input type="hidden" name="profissao" value="psicologia">') && !html.includes('id="lista-profissao"') && !html.includes('Também para nutricionistas'));

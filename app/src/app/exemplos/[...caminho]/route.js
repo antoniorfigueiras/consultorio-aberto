@@ -5,6 +5,7 @@ import { clienteDeExemploNovo, imagemDeExemplo } from '@/lib/sites/exemplos';
 import { comFaixaDeExemplo } from '@/lib/sites/exemplo';
 import { paginaTexto, paginasCliente, respostaHtml } from '@/lib/sites/modelo';
 import { ligacoesServidor, naoEncontrado } from '@/lib/base/vistas';
+import { ePagina, paginaNaoEncontrada } from '@/lib/publico/naoEncontrada';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(_pedido, { params }) {
   const [nome, ...resto] = (await params).caminho;
   const cliente = clienteDeExemploNovo(nome);
-  if (!cliente) return naoEncontrado();
+  if (!cliente) return ePagina(resto) ? paginaNaoEncontrada() : naoEncontrado();
   const base = `/exemplos/${nome}`;
   const ligacoes = { ...ligacoesServidor(base), raizFotografia: `${base}/imagens/` };
 

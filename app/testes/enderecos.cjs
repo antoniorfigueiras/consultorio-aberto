@@ -47,7 +47,21 @@ executar(async () => {
     verificar('o endereço antigo leva ao novo (os QR já impressos)', r.status === 308 && r.headers.get('location') === `/${ana.slug}/`);
     r = await obter(`/sites/${ana.slug}/privacidade.html?de=maps`);
     verificar('com a mesma página e o ?de=', r.status === 308 && r.headers.get('location') === `/${ana.slug}/privacidade.html?de=maps`);
-    verificar('um endereço que não existe dá 404', (await obter('/ninguem-com-este-nome/')).status === 404);
+    r = await obter('/ninguem-com-este-nome/');
+    const html = await r.text();
+    verificar('um endereço que não existe dá 404', r.status === 404);
+    verificar(
+      'com a página «não existe» da marca, o caminho de volta e fora do Google',
+      r.headers.get('content-type').startsWith('text/html') && html.includes('<h1>Esta página não existe</h1>') && html.includes('href="/">Ir para a página principal') && html.includes('href="/guias"') && html.includes('name="robots" content="noindex"'),
+    );
+    r = await obter(`/${ana.slug}/pagina-que-o-site-nao-tem.html`);
+    verificar('uma página que o site não tem, também', r.status === 404 && (await r.text()).includes('Esta página não existe'));
+    r = await obter('/ninguem-com-este-nome/fotografia.jpg');
+    verificar('um ficheiro que não existe fica com o texto simples', r.status === 404 && r.headers.get('content-type').startsWith('text/plain'));
+    r = await obter('/api/nada-disto');
+    verificar('e a API também', r.status === 404 && r.headers.get('content-type').startsWith('text/plain'));
+    r = await obter('/guias/um-guia-que-nao-existe');
+    verificar('um guia que não existe mostra a mesma página', r.status === 404 && (await r.text()).includes('Esta página não existe'));
     verificar('as páginas da app continuam no sítio', (await texto('/termos')).includes('<h1>Termos do serviço</h1>') && (await obter('/psicologos')).status === 200);
     r = await obter('/site.webmanifest');
     verificar('e os ficheiros públicos também', r.status === 200 && (await r.text()).includes('"name"') && (await obter('/favicon.ico')).status === 200);
