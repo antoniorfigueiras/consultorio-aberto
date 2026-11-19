@@ -2400,6 +2400,40 @@ a {
   }
 }
 
+/* No telemóvel a sério (até 700 px), sem o telemóvel desenhado à volta do site: num ecrã pequeno, o aro encolhia o site
+   e cortava-o. Na janela pequena, o site à largura dela, com a barra do endereço, por baixo da faixa do «Ver em grande»
+   (no passo de preencher, a faixa e o endereço ficam à vista); em grande, à largura do ecrã, ao tamanho real. No modo
+   «Computador», fica a moldura do computador. */
+@media (max-width: 699.98px) {
+  .assistente__previa:not(.assistente__previa--aberta) {
+    height: min(320px, 40svh);
+  }
+
+  .assistente__previa:not(.assistente__previa--aberta) .moldura--telemovel {
+    padding: 50px 10px 0;
+  }
+
+  .assistente__previa:not(.assistente__previa--aberta) .moldura--telemovel .moldura__aparelho {
+    max-width: none;
+    border: 1px solid #D9D1C3;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: none;
+  }
+
+  .assistente__previa--aberta .moldura--telemovel {
+    padding: 0;
+  }
+
+  .assistente__previa--aberta .moldura--telemovel .moldura__aparelho {
+    max-width: none;
+    border: 0;
+    border-top: 1px solid #D9D1C3;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 @media (min-width: 1000px) {
   .previa__abrir,
   .so-telemovel {
