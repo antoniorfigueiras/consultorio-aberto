@@ -92,6 +92,7 @@ Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábad
 - **A campanha:** as 8 semanas vão de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
 - **O lançamento:** já não está marcado. Decide-se no fim de fevereiro, com os critérios do `17` («Quando lançar», abaixo): em março, para psicólogos, ou a 20 de abril.
 - **No Carnaval** (terça, 9 de fevereiro), publica-se na mesma.
+- **Os valores fiscais:** as peças com contas têm os valores de 2026: os posts 2 e 21, e as stories 3b, 9, 18 e 35. O post 2 sai em dezembro, ainda com eles. Antes de 4 de janeiro, depois de pores os valores de 2027 em `app/modelos/fiscal.json` (está na lista do README), corre o gerador outra vez: as capturas da calculadora mudam sozinhas. Os números escritos à mão em `fonte/pecas.cjs` (a nota do post 21, o exemplo da Segurança Social e o gráfico do IRS Jovem do post 2) reveem-se nessa altura.
 
 **As publicações das outras profissões ficam guardadas** para quando elas tiverem marketing próprio: os posts 15 (nutricionistas), 16 (fisioterapeutas) e 17 (terapeutas da fala), as stories 31 (que profissão?), 32, 33, 34 e 36 (a licença), os quizzes 38, 39 e 40, e os grupos e parcerias delas. As publicações gerais falam com os psicólogos.
 
@@ -99,8 +100,8 @@ Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábad
 |---|---|---|---|---|
 | 0, arranque discreto | 1 a 19 de dezembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. Os psicólogos das conversas de novembro recebem o link. A página em 2 grupos de psicólogos do Facebook |
 | Natal | 20 de dezembro a 3 de janeiro | | | Pausa: a lista fica aberta, sem campanha. Até 8 de janeiro: abrir atividade, a conta do projeto e a revisão dos textos legais (`17`) |
-| 1 | 4 a 10 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 7, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é a tua cor?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 10 (ver "O piloto") |
-| 2 | 11 a 17 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da tua Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 11, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |
+| 1 | 4 a 10 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 7, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é o teu desenho?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 10 (ver "O piloto") |
+| 2 | 11 a 17 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 11, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |
 | 3 | 18 a 24 de janeiro | Posts 5 (Google Maps), 20 (POV) e 23 (as horas livres sozinhas) | Stories 4, 5, 45 (mostra o teu consultório), 12 e 48 (no dia a seguir ao post 23) | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria. Os sites do piloto, um a um |
 | 4 | 25 a 31 de janeiro | Posts 7 (plataformas) e 19 (só quem tem consultório) | Stories 8, 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana e de onde. Os pagamentos e as opiniões do piloto, até ao fim do mês |
 | 5 | 1 a 7 de fevereiro | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Mais grupos de psicólogos, se os primeiros não trouxeram inscritos |
@@ -205,7 +206,7 @@ O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novo
 
   - **Mensagem a quem comentou ou respondeu:**
 
-    > Olá, [nome]! Obrigado por quereres entrar no piloto. Para escolhermos os 5, diz-nos quatro coisas: a tua profissão, onde dás consultas (a cidade, ou se é só online), há quanto tempo tens consultório (ou se ainda vais abrir) e se já tens site. Escolhemos no domingo e respondemos a todos.
+    > Olá, [nome]! Obrigado por quereres entrar no piloto. Para escolhermos os 5, diz-nos três coisas: onde dás consultas (a cidade, ou se é só online), há quanto tempo tens consultório (ou se ainda vais abrir) e se já tens site. Escolhemos no domingo e respondemos a todos.
 
   - **Aos escolhidos:** no painel, em "Lista de lançamento" → "O piloto", crias o convite com o @ da pessoa e copias a mensagem pronta, com o link só dela. A quem marcou a caixa na lista, carregas em "Enviar o convite por email".
   - **Aos outros:**

@@ -221,8 +221,17 @@ function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = ''
 
 // ---------- Imagens dos slides ----------
 
+// Os sites de exemplo que as peças mostram além do da Inês (capturas.cjs, EXEMPLOS_DA_PAGINA), cada um com a cor do topo
+// do site, para a barra de estado do telemóvel: outra pessoa, outra cidade e outro desenho em cada peça (pesquisa/19)
+const EXEMPLOS = {
+  sofia: { captura: 'exemplo-sofia', barra: '#EBE3D6' },
+  duarte: { captura: 'exemplo-duarte', barra: '#FBEEDE' },
+  marta: { captura: 'exemplo-marta', barra: '#ECE5DB' },
+  beatriz: { captura: 'exemplo-beatriz', barra: '#FAFCFE' },
+};
+
 // Um telemóvel ao fundo do slide, a sair pela margem de baixo
-const telemovelEmBaixo = (captura, { largura = 470, y = 640, x } = {}) => telemovel({ captura, largura, x: x ?? Math.round((1080 - largura) / 2), y });
+const telemovelEmBaixo = (captura, { largura = 470, y = 640, x, barra } = {}) => telemovel({ captura, largura, x: x ?? Math.round((1080 - largura) / 2), y, ...(barra ? { barra } : {}) });
 
 // Um telemóvel numa story, que se desvanece em baixo para deixar lugar ao autocolante
 const telemovelNaStory = (captura, { largura = 500, y = 700, altura = 760, alturaCss = 844 } = {}) =>
@@ -237,7 +246,7 @@ const cartoesNaStory = (y = 840) =>
   `<div class="desvanecer" style="left:0;top:${y}px;width:1080px;height:720px">${papel({ captura: 'papel-cartaz-qr', largura: 470, x: 160, y: 40, rodar: -5 })}${papel({ captura: 'papel-cartao', largura: 540, x: 300, y: 350, rodar: 4, z: 2 })}</div>`;
 
 // A cédula como aparece no site: quem a emite e o número de cada profissão
-const cartaoDaCedula = (texto = 'Ordem dos Psicólogos Portugueses n.º 00000') =>
+const cartaoDaCedula = (texto = 'Ordem dos Psicólogos Portugueses n.º 00000') =>
   `<div class="cedula-cartao"><span class="lista__icone">${ICONE.certo}</span><p><small>Cédula profissional</small>${escapar(texto)}</p></div>`;
 
 // A capa da publicação de uma profissão: o símbolo por cima do título (a publicação toda fica na cor dela: naCorDa)
@@ -250,10 +259,16 @@ const pilulas = (itens, { soltas = false } = {}) => `<ul class="pilulas${soltas 
 // Uma fotografia dentro de um arco, a forma de uma porta (a da marca), com pílulas por baixo
 const arcoComFoto = ({ foto, foco = 'center', itens = [] }) => `<div class="arco"><div class="arco__foto">${fotografia(foto, foco)}</div>${itens.length ? pilulas(itens) : ''}</div>`;
 
-// As quatro profissões, cada uma com o seu símbolo (o traço na cor dela) e o nome, numa grelha de 2 × 2
-const quatroCores = () =>
-  `<div class="cores-grelha">${Object.values(PROFISSOES)
-    .map(({ nome, cor, corClara, corTexto }) => `<div class="cores-grelha__item" style="background:${corClara};color:${corTexto}">${simbolo({ traco: cor, altura: 96 })}<span>${escapar(nome)}</span></div>`)
+// Quatro dos seis desenhos, cada um com o primeiro ecrã do site de um exemplo e o nome por baixo (a story 41: a sondagem
+// do Instagram tem até 4 opções)
+const quatroDesenhos = () =>
+  `<div class="desenhos-fila">${[
+    ['exemplo-sofia', 'Sala'],
+    ['site', 'Editorial'],
+    ['exemplo-duarte', 'Atelier'],
+    ['exemplo-marta', 'Caderno'],
+  ]
+    .map(([captura, nome]) => `<div class="desenhos-fila__item"><div class="desenhos-fila__ecra"><img src="/capturas/${captura}.png" alt=""></div><span>${escapar(nome)}</span></div>`)
     .join('')}</div>`;
 
 // Uma conversa de mensagens: [texto, hora, eu]
@@ -261,13 +276,13 @@ const conversa = (mensagens) =>
   `<div class="conversa">${mensagens.map(([texto, hora, eu]) => `<p class="bolha${eu ? ' bolha--eu' : ''}">${textoHtml(texto)}<small>${escapar(hora)}</small></p>`).join('')}</div>`;
 
 // Um facto com um número grande, na paleta da profissão (sem profissão, no pinho ou no linho da marca)
-function facto({ numero, total, profissao = '', valor, titulo, texto = '', fonte, fundo = 'linho' }) {
+function facto({ numero, total, profissao = '', rotulo = true, valor, titulo, texto = '', fonte, fundo = 'linho' }) {
   return naCorDa(
     profissao,
     `<div class="peca peca--${fundo} facto">
     <div class="topo">${contador(numero, total)}${simbolo(fundo === 'pinho' ? { anel: '#FAF7F2' } : {})}</div>
     <div class="facto__corpo">
-      ${profissao ? `<span class="etiqueta">${escapar(PROFISSOES[profissao].nome)}</span>` : ''}
+      ${profissao && rotulo ? `<span class="etiqueta">${escapar(PROFISSOES[profissao].nome)}</span>` : ''}
       <p class="facto__valor">${escapar(valor)}</p>
       <h2 class="titulo facto__titulo">${realcar(titulo, { traco: fundo !== 'pinho' })}</h2>
       ${texto ? `<p class="texto facto__texto">${textoHtml(texto)}</p>` : ''}
@@ -416,7 +431,7 @@ const situacao = ({ numero, total, icone, titulo, texto = '', profissao = '', qu
 // quanto cobrar e na calculadora)
 const NOTA = {
   titulo: 'Coisas que ninguém me disse quando abri atividade',
-  data: '12 de março de 2027 às 23:12',
+  data: '28 de janeiro de 2027 às 23:12',
   itens: [
     'Nos primeiros 12 meses, não se paga Segurança Social (se é a primeira vez a recibos verdes).',
     'No 1.º ano, o IRS só conta 37,5% do que se fatura; no 2.º, 56,25% (sem salário).',
@@ -602,8 +617,8 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'O site, pronto em *3 dias úteis*.',
-          texto: 'Num de seis desenhos, com as tuas cores, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt).',
-          visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 690, endereco: 'inesexemplo.pt' }),
+          texto: 'Num de seis desenhos, com as tuas cores e as fotografias do consultório. Um domínio em teu nome (como inesexemplo.pt) é opcional: mais 30 € por ano.',
+          visual: janela({ captura: 'site-computador', largura: 960, x: 60, y: 740, endereco: 'inesexemplo.pt' }),
         }),
       (n, t) =>
         conteudo({
@@ -626,9 +641,9 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t,
-          titulo: 'Ser *encontrado*.',
-          texto: 'O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade, para quem te procura.',
-          visual: telemovelEmBaixo('site', { y: 640 }),
+          titulo: 'Para te *encontrarem*.',
+          texto: 'O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade.',
+          visual: telemovelEmBaixo(EXEMPLOS.sofia.captura, { y: 640, barra: EXEMPLOS.sofia.barra }),
         }),
       (n, t) =>
         final({
@@ -655,7 +670,7 @@ const PUBLICACOES = [
       (n, t) =>
         conteudo({
           numero: n, total: t, centrar: true, fundo: 'linho', tamanho: 112,
-          titulo: 'Mas lá, não estás *sozinho*.',
+          titulo: 'Mas lá, não estás *só*.',
           texto: 'Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.',
         }),
       (n, t) =>
@@ -663,7 +678,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: 'O site é a tua *casa*.',
           texto: 'O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista.',
-          visual: telemovelEmBaixo('site', { y: 700 }),
+          visual: telemovelEmBaixo(EXEMPLOS.duarte.captura, { y: 700, barra: EXEMPLOS.duarte.barra }),
         }),
       (n, t) =>
         conteudo({
@@ -720,7 +735,7 @@ const PUBLICACOES = [
           titulo: 'No Consultório Aberto, a primeira página já vem *assim*.',
           texto: 'Abrimos em breve.',
           pedido: 'Ligação na bio',
-          visual: telemovel({ captura: 'site', largura: 400, x: 640, y: 300 }),
+          visual: telemovel({ captura: EXEMPLOS.beatriz.captura, largura: 400, x: 640, y: 300, barra: EXEMPLOS.beatriz.barra }),
         }),
     ],
   },
@@ -1049,12 +1064,12 @@ const PUBLICACOES = [
           etiqueta: 'Sabias que?', titulo: '6 factos sobre ter *consultório de psicologia*.', sub: 'Guarda para ler com calma.', tamanho: 116,
           antes: `<div class="capa__simbolos">${simbolo({ anel: '#FAF7F2', traco: PROFISSOES.psicologia.cor, altura: 86 })}</div>`,
         }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '1530', titulo: 'psicólogos começaram o *estágio* em 2025.', texto: 'O número mais alto dos últimos cinco anos.', fonte: 'Renascença, junho de 2026' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '5', titulo: 'anos, no mínimo, a guardar os *registos* de cada cliente.', texto: 'Contados a partir do fim da intervenção. Os registos são do cliente.', fonte: 'Código Deontológico, ponto 5.5' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '16', titulo: 'anos: a partir daqui, o jovem também dá o *consentimento*.', texto: 'Nas intervenções clínicas, conforme a maturidade, além dos pais.', fonte: 'Código Deontológico, ponto 1.8' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '10', titulo: 'dias úteis para responder a uma *reclamação*.', texto: 'A do Livro de Reclamações, que depois segue para a ERS com a resposta.', fonte: 'Decreto-Lei n.º 156/2005 e ERS' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', valor: '650 €', titulo: 'de coima, no mínimo, sem o *Livro de Reclamações* no site.', texto: 'O acesso ao livro eletrónico tem de estar à vista, de forma destacada.', fonte: 'Decreto-Lei n.º 156/2005' }),
-      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', fundo: 'pinho', valor: '0%', titulo: 'de IVA nas consultas de *psicologia*.', texto: 'Estão isentas, como as das outras profissões de saúde.', fonte: 'Código do IVA, artigo 9.º' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, valor: '1530', titulo: 'psicólogos começaram o *estágio* em 2025.', texto: 'O número mais alto dos últimos cinco anos.', fonte: 'Renascença, junho de 2026' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, fundo: 'pinho', valor: '5', titulo: 'anos, no mínimo, a guardar os *registos* de cada cliente.', texto: 'Contados a partir do fim da intervenção. Os registos são do cliente.', fonte: 'Código Deontológico, ponto 5.5' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, valor: '16', titulo: 'anos: a partir daqui, o jovem também dá o *consentimento*.', texto: 'Nas intervenções clínicas, conforme a maturidade, além dos pais.', fonte: 'Código Deontológico, ponto 1.8' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, fundo: 'pinho', valor: '10', titulo: 'dias úteis para responder a uma *reclamação*.', texto: 'A do Livro de Reclamações, que depois segue para a ERS com a resposta.', fonte: 'Decreto-Lei n.º 156/2005 e ERS' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, valor: '650 €', titulo: 'de coima, no mínimo, sem o *Livro de Reclamações* no site.', texto: 'O acesso ao livro eletrónico tem de estar à vista, de forma destacada.', fonte: 'Decreto-Lei n.º 156/2005' }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, fundo: 'pinho', valor: '0 €', titulo: 'de IVA nas consultas de *psicologia*.', texto: 'Estão isentas, como as das outras profissões de saúde: não cobras IVA.', fonte: 'Código do IVA, artigo 9.º' }),
       (n, t) =>
         final({
           numero: n, total: t,
@@ -1119,7 +1134,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, centrar: true,
           titulo: 'Uma coisa a menos: *o site*.',
-          texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão.',
+          texto: 'Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da Ordem.',
           visual: lista(['As vagas mudam no telemóvel', 'A cédula e a ERS à vista', 'Vês o site antes de pagar'], { topo: 56 }),
         }),
       (n, t) =>
@@ -1143,7 +1158,7 @@ const PUBLICACOES = [
         final({
           numero: n, total: t,
           titulo: 'Qual *não* sabias?',
-          texto: 'Valores de 2026, para quem trabalha sozinho. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti.',
+          texto: 'Valores de 2026, para quem trabalha por conta própria. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti.',
           pedido: 'A calculadora: ligação na bio',
         }),
     ],
@@ -1163,7 +1178,7 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t, fundo: 'linho',
           titulo: '«Ficou *marcado*?»',
-          texto: 'Quando alguém pede uma hora no site, a app pergunta. Um toque, e ela sai do site. A mensagem do paciente chega pelo WhatsApp, como sempre.',
+          texto: 'Quando alguém pede uma hora, ela sai do site e a app pergunta. Um toque, e fica marcada ou volta a aparecer. A mensagem chega pelo WhatsApp, como sempre.',
           visual: telemovelEmBaixo('app-agenda-pedida'),
         }),
       (n, t) =>
@@ -1250,7 +1265,7 @@ const STORIES = [
     ficheiro: '12-papeis-do-consultorio',
     html: story({
       fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Os papéis, já *preenchidos*.', tamanho: 112,
-      texto: 'Consentimento, contrato e aviso de privacidade, com os teus dados e as regras da tua profissão.',
+      texto: 'Consentimento, contrato e aviso de privacidade, com os teus dados e as regras da Ordem.',
       visual: papeisNaStory(),
     }),
   },
@@ -1259,7 +1274,7 @@ const STORIES = [
     ficheiro: '14-diretorio',
     html: story({
       fundo: 'papel', etiqueta: 'O que inclui', titulo: 'Os pacientes procuram por *cidade*.', tamanho: 112,
-      texto: 'No diretório da tua profissão, apareces com as tuas áreas e as tuas vagas.',
+      texto: 'No diretório de psicólogos, apareces com as tuas áreas e as tuas vagas.',
       visual: telemovelNaStory('diretorio', { y: 960, altura: 560, largura: 480 }),
     }),
   },
@@ -1267,7 +1282,7 @@ const STORIES = [
     ficheiro: '15-dica-cedula',
     html: story({
       fundo: 'linho', etiqueta: 'Dica rápida', titulo: 'Põe a tua *cédula* à vista.', tamanho: 116,
-      texto: 'No site, junto ao nome da tua Ordem (ou da ACSS, na terapia da fala). Quem te procura quer saber que tens cédula.',
+      texto: 'No site, junto ao nome da Ordem. Quem te procura quer saber que tens cédula.',
       visual: cartaoDaCedula(),
     }),
   },
@@ -1387,8 +1402,8 @@ const STORIES = [
   {
     ficheiro: '35-quota-da-ordem',
     html: story({
-      fundo: 'pinho', etiqueta: 'Ferramenta grátis', titulo: 'Quanto cobrar, com a *quota* da tua Ordem.', tamanho: 108,
-      texto: 'Escolhe a tua profissão: a calculadora diz o que entra nos custos.',
+      fundo: 'pinho', etiqueta: 'Ferramenta grátis', titulo: 'Quanto cobrar, com a *quota* da Ordem.', tamanho: 108,
+      texto: 'A calculadora diz o que entra nos custos: o gabinete, a quota, o seguro e a supervisão.',
       visual: telemovelNaStory('calculadora-resultado', { y: 900, altura: 620, largura: 480 }),
     }),
   },
@@ -1421,8 +1436,9 @@ STORIES.push(
     ficheiro: '40b-resposta-terapeutas-da-fala',
     html: naCorDa('terapia-da-fala', story({ fundo: 'pinho', etiqueta: 'A resposta', titulo: 'Não *tem*.', tamanho: 200, texto: 'A cédula é emitida pelo Estado, através da ACSS, desde a lei de 1999. No site, nunca «membro da Ordem».', visual: pilulas(['Decreto-Lei n.º 320/99'], { soltas: true }) })),
   },
-  // A sondagem das cores (o autocolante tem até 4 opções) e o emoji dos recibos verdes
-  { ficheiro: '41-qual-e-a-tua-cor', html: story({ fundo: 'papel', etiqueta: 'Sondagem', titulo: 'Qual é a *tua* cor?', tamanho: 140, visual: quatroCores() }) },
+  // A sondagem dos desenhos (o autocolante tem até 4 opções) e o emoji dos recibos verdes. Até 20/11/2026 era «Qual é a
+  // tua cor?», com as cores das quatro profissões (quatroCores): até ao lançamento, só psicólogos
+  { ficheiro: '41-qual-e-o-teu-desenho', html: story({ fundo: 'papel', etiqueta: 'Sondagem', titulo: 'Qual é o *teu* desenho?', tamanho: 128, texto: 'Quatro dos seis desenhos dos nossos sites.', visual: quatroDesenhos() }) },
   { ficheiro: '42-recibos-verdes', html: story({ etiqueta: 'Diz-nos', titulo: 'Quanto *adoras* passar recibos verdes?', tamanho: 116, foto: 'calculadora-e-euros', foco: 'center 30%' }) },
   {
     ficheiro: '43-consultorio-ou-online',
@@ -1646,9 +1662,11 @@ ul { list-style: none; }
 .story--arco .story__marca { top: 1640px; }
 
 /* As quatro cores (a sondagem da story 41) */
-.cores-grelha { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 64px; }
-.cores-grelha__item { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 44px; min-height: 290px; padding: 40px 42px; border-radius: 40px; }
-.cores-grelha__item span { font-size: 40px; font-weight: 600; }
+.desenhos-fila { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 60px; }
+.desenhos-fila__item { display: grid; gap: 16px; justify-items: center; }
+.desenhos-fila__ecra { width: 100%; height: 560px; overflow: hidden; border: 5px solid #14352D; border-radius: 30px; background: #fff; }
+.desenhos-fila__ecra img { display: block; width: 100%; }
+.desenhos-fila__item span { font-size: 34px; font-weight: 600; }
 
 /* Uma situação: o emoji num círculo, a frase grande */
 .situacao__corpo { position: relative; z-index: 2; margin: auto 0; }

@@ -48,6 +48,10 @@ const RESTO_DA_EXPERIENCIA = {
   sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
 };
 
+// Os sites de exemplo que as peças mostram além do da Inês (app/modelos/exemplos/<nome>.json): a Sofia (Sala, Lisboa), o
+// Duarte (Atelier, Porto), a Marta (Caderno, Aveiro) e a Beatriz (Essencial, Coimbra)
+const EXEMPLOS_DA_PAGINA = ['sofia', 'duarte', 'marta', 'beatriz'];
+
 // As quatro famílias da story 26, pela ordem do vídeo (videos.js e pecas.cjs), cada uma com a sua cor
 const FAMILIAS_DA_STORY = [['editorial', '#B0503A'], ['atelier', '#2F6B57'], ['mosaico', '#2C6E9E'], ['essencial', '#B2456E']];
 
@@ -235,6 +239,15 @@ async function capturarProduto(pasta) {
     await navegador.abrir(`${a.BASE}/${slug}/`, COMPUTADOR);
     guardar('site-computador', await navegador.capturar());
 
+    // Os sites de exemplo da página principal (modelos/exemplos), cada um de outra pessoa, noutra cidade e noutro desenho,
+    // para as peças não mostrarem sempre a Inês (pesquisa/19). Sem a faixa «Este é um site de exemplo».
+    for (const nome of EXEMPLOS_DA_PAGINA) {
+      await navegador.abrir(`${a.BASE}/exemplos/${nome}`, TELEMOVEL);
+      await navegador.avaliar(`document.querySelector('.faixa-exemplo')?.remove(), true`);
+      await esperar(250);
+      guardar(`exemplo-${nome}`, await navegador.capturar());
+    }
+
     // A clínica: o topo, no telemóvel e no computador, e a equipa
     await navegador.abrir(`${a.BASE}/${clinica}/`, TELEMOVEL);
     guardar('clinica', await navegador.capturar());
@@ -316,32 +329,46 @@ async function capturarProduto(pasta) {
       posicoes[`experimenta-${n}-nome`] = await posicaoDe(navegador, '.topo__nome');
     }
 
-    // A app: o topo (as abas e as vagas), as visitas (na aba «O site») e as vagas, antes e depois do toque em "Sem vagas".
+    // A app (redesenhada a 19/11/2026: a barra das partes fica fixa ao fundo do ecrã): o início (o cartão do site e as
+    // vagas), as visitas (em «O site») e as vagas, antes e depois do toque em "Sem vagas".
+    // Cada captura é o ecrã do telemóvel depois de deslizar até à zona, com a barra em baixo, como na app. Um recorte da
+    // página (como nas outras capturas) desenhava a barra fixa a meio da imagem.
+    const ecraDaApp = async (seletor, acima = 14) => {
+      await navegador.avaliar(`(() => {
+        const zona = document.querySelector(${JSON.stringify(seletor)});
+        const topo = zona.getBoundingClientRect().top + scrollY;
+        // Espaço por baixo, para a zona conseguir subir até ao cimo do ecrã
+        document.querySelector('main').style.minHeight = (topo + 1400) + 'px';
+        window.scrollTo(0, Math.round(topo - ${acima}));
+        return true;
+      })()`);
+      await esperar(250);
+      return navegador.capturar();
+    };
     // O cartão «Põe a app pronta» (de quem acabou de ter o site no ar) fica fechado, como a quem já pôs a app pronta.
     await navegador.avaliar(`localStorage.setItem('consultorio-aberto:app-pronta-fechada', 'sim'), true`);
     await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
+    // No cartão do site, o endereço público em vez do da app de testes
+    await navegador.avaliar(`(() => { const endereco = document.querySelector('.site-cartao__endereco'); if (endereco) endereco.textContent = 'consultorioaberto.pt/ines-exemplo'; return true; })()`);
     guardar('app', await navegador.capturar());
     await navegador.abrir(`${a.BASE}/meu/#site`, TELEMOVEL);
     await esperar(300);
-    // A partir das abas (com «O site» escolhido), para o cartão das visitas, que é o que a peça mostra, ficar logo por baixo
-    const abas = await posicaoDe(navegador, '#abas-meu');
-    guardar('app-visitas', await navegador.capturar({ y: Math.round(abas.y - 12), largura: 390, altura: 844 }));
+    // «O site» começa pelas visitas, que é o que a peça mostra
+    guardar('app-visitas', await navegador.capturar());
     await navegador.abrir(`${a.BASE}/meu/#vagas`, TELEMOVEL);
     await esperar(300);
-    const vagas = await posicaoDe(navegador, 'section[aria-labelledby="t-vagas"]');
-    // 14 px acima das vagas: por baixo da linha das abas (que fica 18 px acima)
-    const zonaVagas = { y: Math.round(vagas.y - 14), largura: 390, altura: 844 };
-    guardar('app-vagas', await navegador.capturar(zonaVagas));
-    const botao = await posicaoDe(navegador, '.opcao-vagas--nao');
-    posicoes.toqueSemVagas = { x: botao.x + botao.largura * 0.42, y: botao.y - zonaVagas.y + botao.altura * 0.4 };
+    // As vagas no cimo do ecrã, 18 px abaixo do topo
+    guardar('app-vagas', await ecraDaApp('section[aria-labelledby="t-vagas"]', 18));
+    // Onde toca o dedo do vídeo (story 4), no ecrã
+    posicoes.toqueSemVagas = await navegador.avaliar(`(() => { const r = document.querySelector('.opcao-vagas--nao').getBoundingClientRect(); return { x: r.left + r.width * 0.42, y: r.top + r.height * 0.5 }; })()`);
     await navegador.avaliar(`document.querySelector('.opcao-vagas--nao').click(), true`);
     for (let i = 0; i < 50 && !(await navegador.avaliar(`/Guardado/.test(document.body.innerText)`)); i++) await esperar(100);
     await esperar(400);
-    // O «Guardado» aparece por baixo das abas e empurra as vagas: sai antes da captura, para as vagas ficarem no mesmo sítio
-    // da captura anterior (o vídeo passa de uma para a outra)
+    // O «Guardado» aparece por cima da barra e sai sozinho: na captura, fica só a escolha nova (o vídeo passa de uma
+    // captura para a outra, com as vagas no mesmo sítio)
     await navegador.avaliar(`document.querySelector('.meu__mensagem')?.remove(), true`);
     await esperar(150);
-    guardar('app-sem-vagas', await navegador.capturar(zonaVagas));
+    guardar('app-sem-vagas', await navegador.capturar());
 
     // O site já sem vagas (a app publica-o sozinha) e a página dos colegas com vagas
     for (let i = 0; i < 60 && !/Lista de espera/.test(await a.texto(`/${slug}/`)); i++) await esperar(250);
@@ -362,19 +389,16 @@ async function capturarProduto(pasta) {
     // horas no site. Com as vagas abertas outra vez; o aviso de férias vem depois (fecharia os dias dele).
     const horarioDaSemana = { 2: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 4: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 5: [{ de: '09:00', ate: '13:00', onde: 'online' }] };
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', formaDeMarcar: 'horas', agenda: { semanas: 2, profissionais: { eu: { duracao: 50, intervalo: 10, horario: horarioDaSemana } } } }, cliente) });
+    // Quem marca por horas livres tem a agenda no início da app, por baixo das vagas
     await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
-    const agenda = await posicaoDe(navegador, 'section[aria-labelledby="t-agenda"]');
-    guardar('app-agenda', await navegador.capturar({ y: Math.round(agenda.y - 28), largura: 390, altura: 844 }));
-    const diasDaAgenda = await posicaoDe(navegador, '.agenda-dias');
-    guardar('app-agenda-horario', await navegador.capturar({ y: Math.round(diasDaAgenda.y - 230), largura: 390, altura: 844 }));
-    const legenda = await posicaoDe(navegador, '.agenda-legenda');
-    guardar('app-agenda-horas', await navegador.capturar({ y: Math.round(legenda.y - 130), largura: 390, altura: 844 }));
+    guardar('app-agenda', await ecraDaApp('section[aria-labelledby="t-agenda"]', 28));
+    guardar('app-agenda-horario', await ecraDaApp('.agenda-dias', 230));
+    guardar('app-agenda-horas', await ecraDaApp('.agenda-legenda', 130));
     // Um paciente toca na primeira hora livre do site: fica pedida, e a app pergunta «Ficou marcado?»
     const [, primeiraHora] = (await a.texto(`/${slug}/`)).match(/data-quando="([^"]+)" data-quem="eu"/) ?? [];
     await a.obter('/api/estatisticas', { method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: slug, tipo: 'horario', quando: primeiraHora, quem: 'eu' }) });
     await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
-    const pedida = await posicaoDe(navegador, '.agenda-pedida');
-    guardar('app-agenda-pedida', await navegador.capturar({ y: Math.round(pedida.y - 140), largura: 390, altura: 844 }));
+    guardar('app-agenda-pedida', await ecraDaApp('.agenda-pedida', 140));
     await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
     await navegador.avaliar(`(() => { window.scrollTo(0, document.getElementById('horarios').getBoundingClientRect().top + scrollY - 60); return true; })()`);
     await esperar(300);

@@ -221,6 +221,7 @@ A app envia três tipos de email: a confirmação de quem se inscreve na lista d
    ```
    Na porta 587, a app só envia depois de cifrar a ligação. `EMAIL_MAXIMO_POR_DIA` é o limite diário do plano do serviço (os grátis andam pelos 200 a 300): o email do lançamento nunca passa dele, e o resto sai sozinho nos dias seguintes.
 4. Reinicia a app: `systemctl restart consultorio-aberto`.
+   Na Brevo, o primeiro envio falha com `525 5.7.1 Unauthorized IP address`: em «SMTP e API», em «Endereços IP não autorizados», aparece o IP do servidor, e é preciso autorizá-lo (o ✓ na linha dele). Depois disso, os emails saem sem reiniciar nada.
 5. Experimenta: inscreve-te na lista de lançamento, na página principal, e confirma que o email chega à caixa de entrada (e não ao spam). Se não chegar, vê `journalctl -u consultorio-aberto -n 50`: os erros de envio aparecem lá.
 
 ## Quando um cliente tem domínio próprio

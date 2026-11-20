@@ -10,8 +10,8 @@ As semanas são as da campanha de 9/11/2026 (`plano.md`): de 4 de janeiro a 28 d
 
 | Semana | Stories |
 |---|---|
-| 1 (4 a 10 de janeiro) | 28 (escreve o teu nome, vídeo), 41 (qual é a tua cor?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
-| 2 (11 a 17 de janeiro) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 37a e 37b (quiz dos psicólogos), 44 (bingo), 35 (a quota da tua Ordem) |
+| 1 (4 a 10 de janeiro) | 28 (escreve o teu nome, vídeo), 41 (qual é o teu desenho?), 29 (o piloto, no dia do post 14), 30 (o piloto, no sábado) |
+| 2 (11 a 17 de janeiro) | 2 (caixa de perguntas), 3a e 3b (quiz e calculadora), 37a e 37b (quiz dos psicólogos), 44 (bingo), 35 (a quota da Ordem) |
 | 3 (18 a 24 de janeiro) | 4 (vagas num toque), 5 (site de exemplo), 45 (mostra o teu consultório), 12 (os papéis), 48 (no dia a seguir ao post 23) |
 | 4 (25 a 31 de janeiro) | 8 (rede de colegas), 46 (termina a frase), 14 (diretório), 15 (dica da cédula) |
 | 5 (1 a 7 de fevereiro) | 1 (pergunta rápida), 42 (recibos verdes), 10 (consentimento grátis), 18 (guia de quanto cobrar) |
@@ -108,7 +108,7 @@ Duas stories seguidas.
 
 ## 12. Os papéis do consultório
 
-- **Imagem:** `12-papeis-do-consultorio.png`: "Os papéis, já preenchidos." Com os teus dados e as regras da tua profissão. (O consentimento e o contrato.)
+- **Imagem:** `12-papeis-do-consultorio.png`: "Os papéis, já preenchidos." Com os teus dados e as regras da Ordem. (O consentimento e o contrato.)
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 13. Caixa de perguntas: a primeira consulta
@@ -119,12 +119,12 @@ Duas stories seguidas.
 
 ## 14. O diretório
 
-- **Imagem:** `14-diretorio.png`: "Os pacientes procuram por cidade." No diretório da tua profissão. (O diretório de Braga, no telemóvel.)
+- **Imagem:** `14-diretorio.png`: "Os pacientes procuram por cidade." No diretório de psicólogos. (O diretório de Braga, no telemóvel.)
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 15. Dica rápida: a cédula
 
-- **Imagem:** `15-dica-cedula.png`: "Põe a tua cédula à vista." Junto ao nome da tua Ordem (ou da ACSS, na terapia da fala).
+- **Imagem:** `15-dica-cedula.png`: "Põe a tua cédula à vista." Junto ao nome da Ordem.
 - **Autocolante de ligação:** "Mais dicas", para `consultorioaberto.pt/guias?de=instagram-stories`.
 
 ## 16. Manter o site em dia
@@ -225,9 +225,9 @@ Duas stories seguidas.
 - **Imagem:** `34-terapeutas-da-fala.png`, no framboesa da terapia da fala: "Terapeuta da fala? Isto é para ti." As letras de brincar num arco, e as pílulas "A cédula da ACSS", "Sem promessas" e "Pronto em 3 dias úteis".
 - **Autocolante:** sondagem, "És terapeuta da fala?", com "Sou!" e "Conheço um 👀". Logo a seguir, partilha o post 17 nas stories, com a ligação "Entra na lista".
 
-## 35. A quota da tua Ordem (semana 2)
+## 35. A quota da Ordem (semana 2)
 
-- **Imagem:** `35-quota-da-ordem.png`: "Quanto cobrar, com a quota da tua Ordem." Escolhe a tua profissão: a calculadora diz o que entra nos custos. (A calculadora, no telemóvel.)
+- **Imagem:** `35-quota-da-ordem.png`: "Quanto cobrar, com a quota da Ordem." A calculadora diz o que entra nos custos: o gabinete, a quota, o seguro e a supervisão. (A calculadora, no telemóvel.) Até ao lançamento, a calculadora é só para psicólogos, e não pergunta a profissão.
 - **Autocolante de ligação:** "Calculadora", para `consultorioaberto.pt/quanto-cobrar?de=instagram-stories`.
 
 ## 36. A licença (semana 5)
@@ -255,10 +255,11 @@ Duas stories seguidas.
 - **40a:** `40a-quiz-terapeutas-da-fala.png`, as letras com um véu framboesa: "A terapia da fala tem Ordem?" Autocolante de quiz: "Tem" e "Não tem" (a certa).
 - **40b:** `40b-resposta-terapeutas-da-fala.png`, no framboesa: "Não tem." A cédula é emitida pelo Estado, através da ACSS, desde a lei de 1999. No site, nunca «membro da Ordem».
 
-## 41. Qual é a tua cor? (semana 1)
+## 41. Qual é o teu desenho? (semana 1)
 
-- **Imagem:** `41-qual-e-a-tua-cor.png`: "Qual é a tua cor?" Os quatro símbolos, cada um com a cor da profissão.
-- **Autocolante:** sondagem, com "Lilás", "Verde", "Azul" e "Framboesa".
+- **Imagem:** `41-qual-e-o-teu-desenho.png`: "Qual é o teu desenho?" Quatro dos seis desenhos dos nossos sites, cada um com o primeiro ecrã de um site de exemplo e o nome por baixo: Sala (a Sofia, de Lisboa), Editorial (a Inês, de Braga), Atelier (o Duarte, do Porto) e Caderno (a Marta, de Aveiro).
+- **Autocolante:** sondagem, com "Sala", "Editorial", "Atelier" e "Caderno".
+- Até 20/11/2026 era "Qual é a tua cor?", com as cores das quatro profissões: até ao lançamento, as peças são só para psicólogos.
 
 ## 42. Recibos verdes (semana 5)
 

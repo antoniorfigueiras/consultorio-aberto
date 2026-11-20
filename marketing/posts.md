@@ -1,4 +1,4 @@
-# 22 publicações para o Instagram
+# 23 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -136,15 +136,15 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 **Imagens:** [posts/6-o-que-vem-incluido/](posts/6-o-que-vem-incluido/), 6 slides.
 
 1. **Capa:** O que vem num site do *Consultório Aberto*.
-2. O site, pronto em *3 dias úteis*. Num de seis desenhos, com as tuas cores, as fotografias do consultório e o domínio em teu nome (como inesexemplo.pt). (O site no computador.)
+2. O site, pronto em *3 dias úteis*. Num de seis desenhos, com as tuas cores e as fotografias do consultório. Um domínio em teu nome (como inesexemplo.pt) é opcional: mais 30 € por ano. (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
-5. Ser *encontrado*. O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade, para quem te procura. (O site no telemóvel.)
+5. Para te *encontrarem*. O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade. (O site da Sofia, de Lisboa, no telemóvel.)
 6. 149 € de entrada, com o primeiro ano. 99 € por ano, no 2.º e no 3.º ano. Preço de lançamento, para quem entra na lista e pede o site no primeiro mês. O preço normal é 199 € e 119 € por ano. Vês o site pronto antes de pagar. Entra na lista: ligação na bio.
 
 **Legenda:**
 
-> Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões e o Google Maps.
+> Tudo o que vem incluído, sem letras pequenas: o site, a app para mudares as vagas, os papéis do consultório, os cartões e o Google Maps. Um domínio em teu nome é opcional, por mais 30 € por ano.
 >
 > Preço de lançamento, para quem entra na lista e pede o site nos 30 dias a seguir à abertura: 149 € de entrada, com o primeiro ano, e depois 99 € por ano nas duas primeiras renovações. Depois, o preço passa a 199 € e 119 € por ano. Vês o site pronto antes de pagar.
 >
@@ -160,8 +160,8 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 1. **Capa:** Plataformas de marcação ou site próprio? *Podes ter os dois.*
 2. As plataformas *trazem* pacientes. Muitas pessoas procuram lá, e marcar é fácil. Para muitos psicólogos, valem a pena.
-3. Mas lá, não estás *sozinho*. Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.
-4. O site é a tua *casa*. O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista. (O site no telemóvel.)
+3. Mas lá, não estás *só*. Estás ao lado de outros colegas, com as regras e os preços da plataforma, que podem mudar.
+4. O site é a tua *casa*. O teu nome, a tua abordagem e as tuas vagas. Quem te procura pelo nome encontra-te a ti, e não uma lista. (O site do Duarte, do Porto, no telemóvel.)
 5. Os dois, *juntos*: na plataforma, quem procura um psicólogo; no site, quem te procura a ti; e o botão de marcar do site pode levar à agenda que já usas.
 6. Um site teu, em *3 dias úteis*. Com o botão de marcar a levar à tua agenda online, se já usas uma. Abrimos em breve. Entra na lista: ligação na bio.
 
@@ -187,7 +187,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 4. **Ponto 3:** Como *marcar*. Um botão bem à vista: WhatsApp, telefone ou a tua agenda online. Quanto menos passos, melhor.
 5. **Ponto 4:** A tua *cédula*. O número e o nome da Ordem, à vista. Quem procura ajuda quer saber que és mesmo psicólogo.
 6. **Ponto 5:** Uma fotografia *tua*. Com boa luz e a olhar para a câmara. As pessoas escolhem quem lhes inspira confiança.
-7. No Consultório Aberto, a primeira página já vem *assim*. Abrimos em breve. Ligação na bio. (O site no telemóvel.)
+7. No Consultório Aberto, a primeira página já vem *assim*. Abrimos em breve. Ligação na bio. (O site da Beatriz, de Coimbra, no telemóvel.)
 
 **Legenda:**
 
@@ -409,7 +409,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 4. 16 anos: a partir daqui, o jovem também dá o *consentimento*. Nas intervenções clínicas, conforme a maturidade, além dos pais. Fonte: Código Deontológico, ponto 1.8.
 5. 10 dias úteis para responder a uma *reclamação*. A do Livro de Reclamações, que depois segue para a ERS com a resposta. Fonte: Decreto-Lei n.º 156/2005 e ERS.
 6. 650 € de coima, no mínimo, sem o *Livro de Reclamações* no site. O acesso ao livro eletrónico tem de estar à vista, de forma destacada. Fonte: Decreto-Lei n.º 156/2005.
-7. 0% de IVA nas consultas de *psicologia*. Estão isentas, como as das outras profissões de saúde. Fonte: Código do IVA, artigo 9.º.
+7. 0 € de IVA nas consultas de *psicologia*. Estão isentas, como as das outras profissões de saúde: não cobras IVA. Fonte: Código do IVA, artigo 9.º. (É uma isenção, e não uma taxa de 0%: por isso o número é «0 €».)
 8. Qual destes *não sabias*? Diz-nos nos comentários. E envia a um colega que vai gostar de saber. Entra na lista: ligação na bio.
 
 **Legenda:**
@@ -451,7 +451,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 1. **Capa:** POV: Abriste *consultório*. E ninguém te avisou do resto. (Fotografia: a sala branca; o autocolante "É real.")
 2. Agora também tratas *de*… As contas e os recibos. As mensagens às 23h. O site. O Instagram. O IRS em abril. (Em etiquetas tortas, cada uma com o seu ícone: a calculadora, o balão, a janela, a máquina fotográfica e o calendário.)
 3. E as consultas? *Também*. Entre duas consultas, ainda respondes a três mensagens. («Olá! Ainda tem vaga para hoje?» «Tenho às 18h! Envio já a morada 🙂»)
-4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da tua profissão. As vagas mudam no telemóvel. A cédula e a ERS à vista. Vês o site antes de pagar.
+4. Uma coisa a menos: *o site*. Respondes a umas perguntas em 3 minutos. Nós fazemos o resto, em até 3 dias úteis, com as regras da Ordem. As vagas mudam no telemóvel. A cédula e a ERS à vista. Vês o site antes de pagar.
 5. Marca quem vive *isto*. A começar ou com anos de consultório: o caos é o mesmo. Entra na lista: ligação na bio.
 
 **Legenda:**
@@ -466,7 +466,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 ## 21. Notas do telemóvel: "Coisas que ninguém me disse quando abri atividade"
 
-**Imagens:** [posts/21-ninguem-me-disse/](posts/21-ninguem-me-disse/), 7 slides. Na semana 5. A nota vai-se escrevendo de slide para slide: em cada um, mais um item, realçado. Valores de 2026, do guia de quanto cobrar.
+**Imagens:** [posts/21-ninguem-me-disse/](posts/21-ninguem-me-disse/), 7 slides. Na semana 5. A nota vai-se escrevendo de slide para slide: em cada um, mais um item, realçado. A nota tem a data de 28 de janeiro de 2027, antes da semana em que a publicação sai. Valores de 2026, do guia de quanto cobrar: antes de publicar, confirma-os com os de 2027 (ver «Os valores fiscais», no [plano](plano.md)).
 
 1. **Capa:** Guarda isto. Coisas que *ninguém* me disse quando abri atividade. Nas notas do telemóvel, às 23h12. (O autocolante "Guarda isto".)
 2. Nos primeiros 12 meses, não se paga Segurança Social (se é a primeira vez a recibos verdes).
@@ -474,13 +474,13 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 4. Até aos 35 anos, o IRS Jovem isenta 100% no 1.º ano de trabalho.
 5. Só com recibos verdes, até cerca de 12 000 € por ano, não há IRS a pagar.
 6. Com um salário de pelo menos 537,13 €, a Segurança Social dos recibos verdes muitas vezes é zero.
-7. Qual *não* sabias? Valores de 2026, para quem trabalha sozinho. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti. A calculadora: ligação na bio.
+7. Qual *não* sabias? Valores de 2026, para quem trabalha por conta própria. Antes de decidires, confirma com um contabilista. A nossa calculadora faz estas contas por ti. A calculadora: ligação na bio.
 
 **Legenda:**
 
 > Coisas que ninguém me disse quando abri atividade 📌 Guarda para quando abrires (ou envia a quem vai abrir).
 >
-> Valores de 2026, para quem trabalha sozinho. Cada caso é um caso: confirma com um contabilista. A nossa calculadora grátis faz as contas por ti (ligação na bio).
+> Valores de 2026, para quem trabalha por conta própria. Cada caso é um caso: confirma com um contabilista. A nossa calculadora grátis faz as contas por ti (ligação na bio).
 >
 > #recibosverdes #irsjovem #psicologia #psicologos
 
@@ -506,13 +506,13 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 1. **Capa:** As horas livres aparecem *sozinhas*. Dizes uma vez o teu horário. O site faz o resto.
 2. O horário, *uma vez*. Os dias, as horas e onde dás consulta. As horas livres das próximas semanas calculam-se sozinhas. (O horário na app e as horas no site.)
-3. «Ficou *marcado*?» Quando alguém pede uma hora no site, a app pergunta. Um toque, e ela sai do site. A mensagem do paciente chega pelo WhatsApp, como sempre. (A hora pedida, na app.)
+3. «Ficou *marcado*?» Quando alguém pede uma hora, ela sai do site e a app pergunta. Um toque, e fica marcada ou volta a aparecer. A mensagem chega pelo WhatsApp, como sempre. (A hora pedida, na app.)
 4. Só se *quiseres*. Pelo contacto: só o WhatsApp. Com horas livres no site. Na tua agenda online. Sem dados dos teus pacientes. Sem mensalidade.
 5. Menos uma coisa para *gerir*. Vem com o teu site. Abrimos em breve: entra na lista e sabe primeiro.
 
 **Legenda:**
 
-> Marcar consultas não devia ser trabalho extra. No teu site, dizes uma vez o horário e as horas livres das próximas semanas aparecem sozinhas. O paciente escolhe uma, o WhatsApp abre com o pedido escrito, e a app pergunta-te se ficou marcado: um toque, e a hora sai do site.
+> Marcar consultas não devia ser trabalho extra. No teu site, dizes uma vez o horário e as horas livres das próximas semanas aparecem sozinhas. O paciente escolhe uma, o WhatsApp abre com o pedido escrito, e a app pergunta-te se ficou marcado: um toque, e a hora fica marcada ou volta a aparecer no site.
 >
 > Se preferires, fica só o botão do WhatsApp. Em nenhum caso guardamos dados dos teus pacientes, e não há mensalidade.
 >
