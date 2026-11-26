@@ -163,6 +163,11 @@ executar(async () => {
     r = await conviteNovo('O sexto');
     const sexto = await r.json();
     verificar('com 5 convites do piloto, o 6.º é recusado', r.status === 400 && sexto.erro.includes('os fundadores são só 5') && base.bd.prepare('SELECT COUNT(*) AS n FROM convites_piloto').get().n === 5, JSON.stringify(sexto));
+    // Se um cliente do piloto sair ou não aprovar e for apagado, a vaga liberta-se para outro colega
+    r = await obter(`/api/clientes/${rita.id}`, { method: 'DELETE', headers: { cookie: admin } });
+    verificar('apagar um cliente do piloto apaga o convite dele e liberta a vaga', r.status === 200 && base.bd.prepare('SELECT COUNT(*) AS n FROM convites_piloto').get().n === 4);
+    r = await conviteNovo('Substituta');
+    verificar('e volta a dar para criar o 5.º convite', r.status === 200 && base.bd.prepare('SELECT COUNT(*) AS n FROM convites_piloto').get().n === 5);
   } finally {
     base?.fechar();
     await app.parar();

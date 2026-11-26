@@ -11,6 +11,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { after } from 'next/server';
 import {
   aparelhosDoCliente,
+  apagarCodigoDeEntrada,
   apagarLinkDeEmail,
   clientePorLinkDeAprovacao,
   clientePorLinkDeEmail,
@@ -45,10 +46,13 @@ export function linkDeEntrada(token) {
   return null;
 }
 
-/** Depois de entrar: o link do painel e o do email já não servem outra vez */
+/** Depois de entrar: o link do painel e o do email já não servem outra vez (e o código do mesmo email também sai) */
 export function gastarLink({ tipo, cliente, hash }) {
   if (tipo === 'painel') marcarLinkDoPainelUsado(cliente.id);
-  if (tipo === 'email') apagarLinkDeEmail(hash);
+  if (tipo === 'email') {
+    apagarLinkDeEmail(hash);
+    apagarCodigoDeEntrada(cliente.id);
+  }
 }
 
 /** «iPhone · Safari», «Android · Chrome», «Windows · Edge»: para a lista de aparelhos e para o aviso */

@@ -283,10 +283,11 @@ export function paginaPrincipal(pagina, extra = {}) {
       chamada: extra.principalLigacao ? { ligacao: extra.principalLigacao, texto: extra.principalBotao } : undefined,
     }),
     mensagemLink: linkDeMensagem(config, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'),
-    // O WhatsApp no rodapé, só se houver número (o email está sempre lá)
+    // O WhatsApp no rodapé e nos termos, só se houver número (o email está sempre lá)
     whatsappRodapeHtml: config.whatsapp
       ? `<a href="${escapar(linkWhatsapp(config.whatsapp, 'Olá, tenho uma pergunta sobre o site para o meu consultório.'))}">WhatsApp</a>`
       : '',
+    whatsappTermosHtml: config.whatsapp ? ` ou WhatsApp ${escapar(config.whatsapp)}` : '',
     ano: new Date().getFullYear(),
     // Os termos e o acordo de dados são rascunhos até à revisão final, antes de abrir (termosRevistos em config.json)
     avisoRascunho: config.termosRevistos

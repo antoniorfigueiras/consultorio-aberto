@@ -1,4 +1,5 @@
-import { mkdir, writeFile, cp, rm, readdir, readFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import { mkdir, writeFile, cp, rm, readdir, readFile, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { listarClientes, marcarPublicado } from '../base/bd';
 import { MODELOS, FOTOGRAFIAS, PUBLICAR, PUBLICAR_DOMINIOS, urlPublico } from '../base/caminhos';
@@ -10,91 +11,124 @@ import { enderecoCompleto } from '../publico/rede';
 import { textosOrdenados } from '../textos/textos';
 import { contactoDoCliente } from './vcard';
 
+// Pasta temporária ao lado do destino (mesmo disco, para a troca com rename ser imediata, e a começar por ponto para
+// nunca coincidir com um endereço nem com um domínio)
+const pastaTemporaria = (destino, prefixo) => path.join(path.dirname(destino), `.${prefixo}-${path.basename(destino)}-${randomBytes(4).toString('hex')}`);
+
+// Troca a pasta publicada de uma só vez: enquanto o site se escreve (imagens, WebP, HTML), a versão anterior fica no ar.
+// Se algo falhar na troca, repõe a versão anterior.
+async function substituirPasta(nova, destino) {
+  const antiga = pastaTemporaria(destino, 'antiga');
+  let tinhaAntiga = false;
+  try {
+    await rename(destino, antiga);
+    tinhaAntiga = true;
+  } catch (erro) {
+    if (erro?.code !== 'ENOENT') throw erro;
+  }
+  try {
+    await rename(nova, destino);
+  } catch (erro) {
+    if (tinhaAntiga) await rename(antiga, destino).catch(() => {});
+    throw erro;
+  }
+  if (tinhaAntiga) await rm(antiga, { recursive: true, force: true }).catch(() => {});
+}
+
 /**
- * Escreve o site do cliente, como ficheiros estáticos, numa pasta (apaga o que lá houver).
+ * Escreve o site do cliente, como ficheiros estáticos, numa pasta (substituindo a versão anterior só quando tudo está
+ * pronto).
  * urlSite: o endereço completo, para a pré-visualização dos links ('' se não se souber).
  * urlRede e urlEstatisticas: a página dos colegas com vagas e onde contar as visitas ('' para não contar).
  */
 async function escreverSite(cliente, destino, { urlSite, urlRede, urlEstatisticas }) {
-  await rm(destino, { recursive: true, force: true });
-  await mkdir(destino, { recursive: true });
-  // O foco e as medidas das fotografias guardadas antes de 4/11/2026 (lib/imagens/fotografias.js), para os cortes e as versões WebP
-  await garantirInfo(fotografiasDoCliente(cliente.dados), cliente.dados.galeria ?? []);
+  await mkdir(path.dirname(destino), { recursive: true });
+  const temporaria = pastaTemporaria(destino, 'novo');
+  await mkdir(temporaria, { recursive: true });
+  try {
+    // O foco e as medidas das fotografias guardadas antes de 4/11/2026 (lib/imagens/fotografias.js), para os cortes e as versões WebP
+    await garantirInfo(fotografiasDoCliente(cliente.dados), cliente.dados.galeria ?? []);
 
-  // A imagem da partilha do link (lib/sites/partilha.js): só com o endereço completo, que as redes precisam. Se falhar,
-  // o site publica-se na mesma, sem ela
-  let imagemDePartilha = '';
-  if (urlSite) {
-    try {
-      imagemDePartilha = nomeDaPartilha(cliente);
-      await writeFile(path.join(destino, imagemDePartilha), await desenharImagemDePartilha(cliente));
-    } catch (erro) {
-      console.error(`A imagem de partilha de ${cliente.slug} falhou: ${erro.message}`);
-      imagemDePartilha = '';
+    // A imagem da partilha do link (lib/sites/partilha.js): só com o endereço completo, que as redes precisam. Se falhar,
+    // o site publica-se na mesma, sem ela
+    let imagemDePartilha = '';
+    if (urlSite) {
+      try {
+        imagemDePartilha = nomeDaPartilha(cliente);
+        await writeFile(path.join(temporaria, imagemDePartilha), await desenharImagemDePartilha(cliente));
+      } catch (erro) {
+        console.error(`A imagem de partilha de ${cliente.slug} falhou: ${erro.message}`);
+        imagemDePartilha = '';
+      }
     }
-  }
 
-  // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
-  const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true, imagemDePartilha };
-  const { index, privacidade, marcado } = paginasCliente(cliente, {
-    ...comuns,
-    raizPartilhado: '',
-    raizModelo: '',
-    raizSites: '',
-    raizFotografia: '',
-    linkInicio: 'index.html',
-    linkPrivacidade: 'privacidade.html',
-    linkContacto: 'contacto.vcf',
-    raizTextos: 'textos/',
-  });
-
-  await writeFile(path.join(destino, 'index.html'), index);
-  await writeFile(path.join(destino, 'privacidade.html'), privacidade);
-  // «A sua consulta», sempre: as ligações já enviadas aos pacientes continuam a abrir, mesmo que a agenda se desligue
-  await writeFile(path.join(destino, 'marcado.html'), marcado);
-  await writeFile(path.join(destino, 'contacto.vcf'), await contactoDoCliente(cliente, urlSite));
-  // O CSS comum, o da família e só as letras que ela usa (com as licenças)
-  const { familia, letras, licencas } = ficheirosDoDesenho(clienteComIdentidade(cliente).dados);
-  await mkdir(path.join(destino, 'familias'));
-  await mkdir(path.join(destino, 'letras'));
-  await cp(path.join(MODELOS, 'sites', 'base.css'), path.join(destino, 'base.css'));
-  await cp(path.join(MODELOS, 'sites', 'familias', `${familia}.css`), path.join(destino, 'familias', `${familia}.css`));
-  for (const ficheiro of [...letras, ...licencas]) await cp(path.join(MODELOS, 'sites', 'letras', ficheiro), path.join(destino, 'letras', ficheiro));
-  // Todas as imagens (retrato, logótipo, fotografias do consultório e da equipa); as fotografias também em WebP
-  for (const nome of imagensDoCliente(cliente.dados)) await cp(path.join(FOTOGRAFIAS, nome), path.join(destino, nome));
-  for (const nome of fotografiasDoCliente(cliente.dados)) await gravarVersoesWebp(nome, destino);
-
-  // Cada texto na sua página, dentro da pasta textos/
-  const textos = textosOrdenados(cliente.dados.textos);
-  if (textos.length) await mkdir(path.join(destino, 'textos'));
-  for (const texto of textos) {
-    const html = paginaTexto(cliente, texto.slug, {
+    // comWebp: a fotografia vai também em WebP, mais leve (só no site publicado, que tem esses ficheiros)
+    const comuns = { urlSite, urlRede, urlEstatisticas, comWebp: true, imagemDePartilha };
+    const { index, privacidade, marcado } = paginasCliente(cliente, {
       ...comuns,
-      raizPartilhado: '../',
-      raizModelo: '../',
-      raizSites: '../',
-      raizFotografia: '../',
-      linkInicio: '../',
-      linkPrivacidade: '../privacidade.html',
-      linkContacto: '../contacto.vcf',
-      raizTextos: '',
+      raizPartilhado: '',
+      raizModelo: '',
+      raizSites: '',
+      raizFotografia: '',
+      linkInicio: 'index.html',
+      linkPrivacidade: 'privacidade.html',
+      linkContacto: 'contacto.vcf',
+      raizTextos: 'textos/',
     });
-    await writeFile(path.join(destino, 'textos', `${texto.slug}.html`), html);
-  }
 
-  // Com domínio próprio, o Google encontra as páginas pelo sitemap.xml, indicado no robots.txt
-  if (cliente.dados.dominio) {
-    const paginas = [
-      { endereco: urlSite, data: cliente.atualizadoEm },
-      ...textos.map((texto) => ({ endereco: `${urlSite}textos/${texto.slug}.html`, data: texto.atualizadoEm })),
-    ];
-    await writeFile(
-      path.join(destino, 'sitemap.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
-        .map(({ endereco, data }) => `  <url><loc>${endereco}</loc><lastmod>${data.slice(0, 10)}</lastmod></url>`)
-        .join('\n')}\n</urlset>\n`,
-    );
-    await writeFile(path.join(destino, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${urlSite}sitemap.xml\n`);
+    await writeFile(path.join(temporaria, 'index.html'), index);
+    await writeFile(path.join(temporaria, 'privacidade.html'), privacidade);
+    // «A sua consulta», sempre: as ligações já enviadas aos pacientes continuam a abrir, mesmo que a agenda se desligue
+    await writeFile(path.join(temporaria, 'marcado.html'), marcado);
+    await writeFile(path.join(temporaria, 'contacto.vcf'), await contactoDoCliente(cliente, urlSite));
+    // O CSS comum, o da família e só as letras que ela usa (com as licenças)
+    const { familia, letras, licencas } = ficheirosDoDesenho(clienteComIdentidade(cliente).dados);
+    await mkdir(path.join(temporaria, 'familias'));
+    await mkdir(path.join(temporaria, 'letras'));
+    await cp(path.join(MODELOS, 'sites', 'base.css'), path.join(temporaria, 'base.css'));
+    await cp(path.join(MODELOS, 'sites', 'familias', `${familia}.css`), path.join(temporaria, 'familias', `${familia}.css`));
+    for (const ficheiro of [...letras, ...licencas]) await cp(path.join(MODELOS, 'sites', 'letras', ficheiro), path.join(temporaria, 'letras', ficheiro));
+    // Todas as imagens (retrato, logótipo, fotografias do consultório e da equipa); as fotografias também em WebP
+    for (const nome of imagensDoCliente(cliente.dados)) await cp(path.join(FOTOGRAFIAS, nome), path.join(temporaria, nome));
+    for (const nome of fotografiasDoCliente(cliente.dados)) await gravarVersoesWebp(nome, temporaria);
+
+    // Cada texto na sua página, dentro da pasta textos/
+    const textos = textosOrdenados(cliente.dados.textos);
+    if (textos.length) await mkdir(path.join(temporaria, 'textos'));
+    for (const texto of textos) {
+      const html = paginaTexto(cliente, texto.slug, {
+        ...comuns,
+        raizPartilhado: '../',
+        raizModelo: '../',
+        raizSites: '../',
+        raizFotografia: '../',
+        linkInicio: '../',
+        linkPrivacidade: '../privacidade.html',
+        linkContacto: '../contacto.vcf',
+        raizTextos: '',
+      });
+      await writeFile(path.join(temporaria, 'textos', `${texto.slug}.html`), html);
+    }
+
+    // Com domínio próprio, o Google encontra as páginas pelo sitemap.xml, indicado no robots.txt
+    if (cliente.dados.dominio) {
+      const paginas = [
+        { endereco: urlSite, data: cliente.atualizadoEm },
+        ...textos.map((texto) => ({ endereco: `${urlSite}textos/${texto.slug}.html`, data: texto.atualizadoEm })),
+      ];
+      await writeFile(
+        path.join(temporaria, 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
+          .map(({ endereco, data }) => `  <url><loc>${endereco}</loc><lastmod>${data.slice(0, 10)}</lastmod></url>`)
+          .join('\n')}\n</urlset>\n`,
+      );
+      await writeFile(path.join(temporaria, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${urlSite}sitemap.xml\n`);
+    }
+
+    await substituirPasta(temporaria, destino);
+  } catch (erro) {
+    await rm(temporaria, { recursive: true, force: true }).catch(() => {});
+    throw erro;
   }
 }
 
@@ -117,6 +151,7 @@ export async function publicarCliente(cliente) {
 async function apagarCopiasDeDominio(cliente, manter = '') {
   await mkdir(PUBLICAR_DOMINIOS, { recursive: true });
   for (const pasta of await readdir(PUBLICAR_DOMINIOS)) {
+    if (pasta.startsWith('.')) continue;
     const dono = await readFile(path.join(PUBLICAR_DOMINIOS, pasta, '.cliente'), 'utf8').catch(() => '');
     if (dono === String(cliente.id) && pasta !== manter) {
       await rm(path.join(PUBLICAR_DOMINIOS, pasta), { recursive: true, force: true });
@@ -132,9 +167,15 @@ async function copiarParaODominio(cliente, origem) {
   if (!cliente.dados.dominio) return;
 
   const destino = path.join(PUBLICAR_DOMINIOS, cliente.dados.dominio);
-  await rm(destino, { recursive: true, force: true });
-  await cp(origem, destino, { recursive: true });
-  await writeFile(path.join(destino, '.cliente'), String(cliente.id));
+  const temporaria = pastaTemporaria(destino, 'novo');
+  try {
+    await cp(origem, temporaria, { recursive: true });
+    await writeFile(path.join(temporaria, '.cliente'), String(cliente.id));
+    await substituirPasta(temporaria, destino);
+  } catch (erro) {
+    await rm(temporaria, { recursive: true, force: true }).catch(() => {});
+    throw erro;
+  }
 }
 
 // Tira o site do ar: apaga a pasta publicada e as cópias de domínio

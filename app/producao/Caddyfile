@@ -34,6 +34,11 @@ consultorioaberto.pt {
 	import seguranca
 	encode zstd gzip
 
+	# Só o próprio Caddy (em 127.0.0.1) pergunta que domínios podem ter certificado
+	handle /api/dominio-permitido {
+		respond 404
+	}
+
 	# As fotografias chegam a ter 10 MB, mais as respostas do assistente
 	request_body {
 		max_size 12MB

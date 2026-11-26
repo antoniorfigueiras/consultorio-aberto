@@ -121,6 +121,9 @@ executar(async () => {
     );
     await aviso(certo);
     verificar('um aviso repetido não regista outra vez', pagamentosDe('Paula Paga').length === 1);
+    // Se a Paula pagar também a referência Multibanco que tinha pedido antes, não entra uma segunda entrada
+    r = await aviso({ valor: '199.00', referencia: referencia.referencia, identificador: referencia.id, mp: 'PC:PT', chave_api: CHAVE, entidade: '12345' });
+    verificar('pagar também outra cobrança pendente da mesma entrada não duplica o pagamento', r.status === 200 && (await estado(referencia.id)) === 'paga' && pagamentosDe('Paula Paga').length === 1);
     r = await pagar(paula, { metodo: 'multibanco' });
     verificar('paga a entrada, já não há nada por pagar', r.status === 409);
     verificar('a página diz que recebemos o pagamento', (await texto('/meu/aprovar', paula)).includes('Recebemos o pagamento'));

@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { COOKIE_APARELHO, abrirSessao, resumoDoCodigo } from '@/lib/acesso/acesso';
-import { apagarCodigoDeEntrada, clientePorEmail, codigoDeEntrada, codigoErrado } from '@/lib/base/bd';
+import { apagarCodigoDeEntrada, apagarLinksDeEmailDoCliente, clientePorEmail, codigoDeEntrada, codigoErrado } from '@/lib/base/bd';
 import { excedeLimite } from '@/lib/base/limites';
 
 const MAXIMO_DE_TENTATIVAS = 5;
@@ -29,6 +29,7 @@ export async function POST(pedido) {
     return NextResponse.json({ ok: false, erro: ERRADO }, { status: 400 });
   }
   apagarCodigoDeEntrada(cliente.id);
+  apagarLinksDeEmailDoCliente(cliente.id);
   const chaveAparelho = (await cookies()).get(COOKIE_APARELHO)?.value;
   return abrirSessao(NextResponse.json({ ok: true }), cliente, { chaveAparelho, userAgent: pedido.headers.get('user-agent') });
 }

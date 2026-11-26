@@ -15,6 +15,7 @@ function bd() {
   const ligacao = new DatabaseSync(path.join(DADOS, 'consultorio.db'));
   ligacao.exec(`
     PRAGMA journal_mode = WAL;
+    PRAGMA busy_timeout = 10000;
     CREATE TABLE IF NOT EXISTS clientes (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL UNIQUE,
@@ -582,6 +583,11 @@ export function apagarLinkDeEmail(hash) {
   bd().prepare('DELETE FROM links_email WHERE hash = ?').run(String(hash));
 }
 
+// Quando o cliente entra pelo código de 6 algarismos do mesmo email, os links por usar desse email também saem
+export function apagarLinksDeEmailDoCliente(clienteId) {
+  bd().prepare('DELETE FROM links_email WHERE cliente_id = ?').run(Number(clienteId));
+}
+
 // O cliente de um link pedido por email que ainda está dentro do prazo, ou null
 export function clientePorLinkDeEmail(hash) {
   const linha = bd().prepare('SELECT cliente_id FROM links_email WHERE hash = ? AND expira > ?').get(String(hash), Date.now());
@@ -1099,7 +1105,7 @@ export function apagarCliente(id) {
   const ligacao = bd();
   ligacao.exec('BEGIN');
   try {
-    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'cobrancas', 'convites', 'links_email', 'documentos_editados', 'aparelhos', 'passkeys', 'codigos_entrada']) {
+    for (const tabela of ['subscricoes_clientes', 'estatisticas', 'pagamentos', 'cobrancas', 'convites', 'convites_piloto', 'links_email', 'documentos_editados', 'aparelhos', 'passkeys', 'codigos_entrada']) {
       ligacao.prepare(`DELETE FROM ${tabela} WHERE cliente_id = ?`).run(Number(id));
     }
     ligacao.prepare('UPDATE clientes SET convidado_por = NULL WHERE convidado_por = ?').run(Number(id));

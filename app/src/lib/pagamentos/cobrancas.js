@@ -90,13 +90,28 @@ export function avisoDePagamento(parametros) {
     return { estado: 200 };
   }
   if (!marcarCobrancaPaga(cobranca.identificador)) return { estado: 200 };
+  const nome = obterCliente(cobranca.clienteId)?.dados.nome ?? 'Um cliente';
+  // Se o cliente gerou uma referência e pagou por MB Way (ou vice-versa) e acabou por pagar as duas, não regista duas
+  // entradas: avisa-te para confirmares e devolveres o valor repetido
+  const jaTemEntrada = cobranca.tipo === 'entrada' && pagamentosDoCliente(cobranca.clienteId).some((pagamento) => pagamento.tipo === 'entrada');
+  if (jaTemEntrada) {
+    console.error(`Eupago: pagamento duplicado da entrada do cliente ${cobranca.clienteId} (${cobranca.identificador})`);
+    return {
+      estado: 200,
+      notificacao: {
+        titulo: 'Pagamento duplicado',
+        texto: `${nome} pagou outra vez a entrada (${euros(cobranca.valorCentimos)}) por ${METODOS[cobranca.metodo]}. Confirma e devolve.`,
+        url: `/painel/${cobranca.clienteId}`,
+        tag: `pagamento-duplicado-${cobranca.clienteId}`,
+      },
+    };
+  }
   registarPagamento(cobranca.clienteId, {
     dia: agoraEmLisboa().dia,
     tipo: cobranca.tipo,
     valorCentimos: cobranca.valorCentimos,
     nota: `Por ${METODOS[cobranca.metodo]} (Eupago${cobranca.referencia ? `, referência ${cobranca.referencia}` : ''})`,
   });
-  const nome = obterCliente(cobranca.clienteId)?.dados.nome ?? 'Um cliente';
   return {
     estado: 200,
     notificacao: {

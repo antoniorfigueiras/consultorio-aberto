@@ -85,6 +85,26 @@ executar(async () => {
     const r = await obter(`/api/curso/sair?t=${token}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' });
     verificar('o botão «Cancelar subscrição» do programa de email apaga o pedido', r.status === 200 && !inscritos().some((i) => i.email === 'bea@exemplo.test'));
     verificar('o aviso de privacidade fala do guia por email', (await texto('/privacidade')).includes('O guia «Abrir consultório» por email'));
+
+    // ---------- Depois de abrir: o último email aponta para /comecar e não diz «Ainda não abrimos» ----------
+    base.bd
+      .prepare("INSERT INTO curso_email (email, origem, token, criado_em, confirmado_em, enviados, ultimo_em) VALUES ('diana@exemplo.test', 'guia', 'token-diana', ?, ?, 4, ?)")
+      .run(new Date().toISOString(), new Date().toISOString(), new Date(Date.now() - 25 * 3_600_000).toISOString());
+  } catch (erro) {
+    await correio.fechar?.();
+    throw erro;
+  } finally {
+    base?.fechar();
+    base = null;
+    await app.parar();
+  }
+
+  app = await arrancarApp({ pasta: app.pasta, env: { ...correio.env, CONSULTORIO_PRE_LANCAMENTO: 'nao', URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '1' } });
+  try {
+    base = abrirBaseDeDados(app);
+    verificar('com o serviço aberto, o 5.º email sai sem texto de pré-lançamento', (await chegaram(5)) && await esperarPor(() => inscritos().some((i) => i.email === 'diana@exemplo.test' && i.enviados === 5), 8000));
+    const aberto = correio.recebidos.find((m) => m.para.includes('diana@exemplo.test'));
+    verificar('leva ao /comecar e não diz «Ainda não abrimos»', Boolean(aberto?.texto.includes('/comecar?de=curso-email') && !aberto.texto.includes('Ainda não abrimos') && !aberto.texto.includes('lista de lançamento')), aberto?.texto);
   } finally {
     base?.fechar();
     await app.parar();

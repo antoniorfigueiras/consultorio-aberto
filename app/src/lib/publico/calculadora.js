@@ -186,7 +186,7 @@ export function valoresDaLigacao(parametros) {
   if (parametros.modo === 'cobrar' || parametros.modo === 'fica') valores.modo = parametros.modo;
   if (['1', '2', '3'].includes(parametros.inicio)) valores.inicio = parametros.inicio;
   if (Number(valores.salarioMes?.replace(',', '.')) > 0) valores.salario = 'sim';
-  if (/^([1-9]|1[01])$/.test(String(parametros.jovem ?? ''))) Object.assign(valores, { jovem: 'sim', anoJovem: parametros.jovem });
+  if (/^([1-9]|10)$/.test(String(parametros.jovem ?? ''))) Object.assign(valores, { jovem: 'sim', anoJovem: parametros.jovem });
   return valores;
 }
 

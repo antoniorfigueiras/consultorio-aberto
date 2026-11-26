@@ -9,7 +9,7 @@ import { emailComMarca } from '../base/emailHtml';
 import { urlPublico } from '../base/caminhos';
 import { limparOrigem } from '../numeros/campanhas';
 import { escapar } from '../sites/modelo';
-import { maximoPorDia } from './lancamento';
+import { maximoPorDia, preLancamento } from './lancamento';
 
 export const GUIA_DO_CURSO = 'abrir-consultorio-de-psicologia';
 const endereco = (origem) => urlPublico() || origem;
@@ -79,8 +79,15 @@ export const EMAILS_DO_CURSO = [
       'O último passo: pores o preço e fazeres com que te encontrem.',
       `O preço. Antes de olhares para o preço dos colegas, faz a tua conta: de cada consulta saem a Segurança Social, o IRS e os custos do consultório. A calculadora grátis diz-te o preço mínimo: ${ligacao(origem, '/quanto-cobrar')}`,
       'O site. Um site teu, com a cédula, o registo na ERS e o Livro de Reclamações à vista, e sem testemunhos nem promessas de resultados, como pede o Código Deontológico. É isso que fazemos no Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis, e só pagas depois de veres o site e o aprovares.',
-      { botao: 'Ver o meu site em segundos', url: ligacao(origem, '/#experimenta') },
-      'Ainda não abrimos. Se quiseres saber primeiro e ter o preço de lançamento, entra na lista na mesma página.',
+      ...(preLancamento()
+        ? [
+            { botao: 'Ver o meu site em segundos', url: ligacao(origem, '/#experimenta') },
+            'Ainda não abrimos. Se quiseres saber primeiro e ter o preço de lançamento, entra na lista na mesma página.',
+          ]
+        : [
+            { botao: 'Ver o meu site em 3 minutos', url: ligacao(origem, '/comecar') },
+            'Respondes a umas perguntas e vês o teu site a nascer, grátis e sem compromisso.',
+          ]),
       'Boa sorte com o consultório,\nConsultório Aberto',
     ],
   },
@@ -125,7 +132,9 @@ export function mensagemDoCurso(n, inscrito, origem = '') {
     { ...email, blocos: email.blocos(origem) },
     {
       rodape: ultimo
-        ? 'Este é o último email do guia «Abrir consultório». Não te enviamos mais nada, a não ser que entres na lista de lançamento.'
+        ? preLancamento()
+          ? 'Este é o último email do guia «Abrir consultório». Não te enviamos mais nada, a não ser que entres na lista de lançamento.'
+          : 'Este é o último email do guia «Abrir consultório». Não te enviamos mais nada.'
         : 'Recebes este email porque pediste o guia «Abrir consultório» por email.',
       sair: ultimo ? '' : `${endereco(origem)}/curso/sair?t=${inscrito.token}`,
       sairDireto: `${endereco(origem)}/api/curso/sair?t=${inscrito.token}`,

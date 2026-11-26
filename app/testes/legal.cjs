@@ -50,10 +50,10 @@ executar(async () => {
     verificar(
       CONFIG.whatsapp
         ? 'com número no config.json, as mensagens vão para o WhatsApp'
-        : 'sem número no config.json, as mensagens vão para o email e o WhatsApp sai do rodapé',
+        : 'sem número no config.json, as mensagens vão para o email e o WhatsApp sai do rodapé e dos termos',
       CONFIG.whatsapp
-        ? principal.includes(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '').length === 9 ? '351' : ''}${CONFIG.whatsapp.replace(/\D/g, '')}`)
-        : principal.includes('href="mailto:ola@consultorioaberto.pt?subject=') && !principal.includes('https://wa.me/'),
+        ? principal.includes(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '').length === 9 ? '351' : ''}${CONFIG.whatsapp.replace(/\D/g, '')}`) && html.includes(`ou WhatsApp ${CONFIG.whatsapp}.`)
+        : principal.includes('href="mailto:ola@consultorioaberto.pt?subject=') && !principal.includes('https://wa.me/') && !html.includes('ou WhatsApp'),
     );
     html = await texto('/acordo-dados');
     verificar('o acordo de dados nomeia o fornecedor do servidor', html.includes(FORNECEDOR) && !PENDENTES.test(html));
@@ -73,7 +73,7 @@ executar(async () => {
       (html.match(new RegExp(`\\(${CONFIG.fornecedorEmail.replace(/[()]/g, '\\$&')}, na União Europeia\\)`, 'g')) ?? []).length === 3,
     );
     verificar('diz quanto tempo ficam os pedidos que não avançam', html.includes('apagamo-lo ao fim de um ano sem novidades'));
-    verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Quadro de Privacidade de Dados UE-EUA'));
+    verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Eupago, em Portugal') && html.includes('Quadro de Privacidade de Dados UE-EUA'));
     verificar(
       'e explica os cookies da entrada e o que fica guardado no browser',
       ['um mantém a sessão iniciada (até 180 dias)', 'reconhece o aparelho', 'de 5 minutos', 'as respostas ficam guardadas no teu browser', 'se fechaste os convites'].every((parte) => html.includes(parte)),

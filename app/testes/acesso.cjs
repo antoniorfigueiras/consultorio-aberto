@@ -52,7 +52,7 @@ executar(async () => {
     const linkPorEmail = linkDoEmail(correio.recebidos[0]);
     const doAndroid = await entrarPeloLink(linkPorEmail, { agente: ANDROID });
     verificar('o link do email entra noutro aparelho', doAndroid.estado === 303 && Boolean(doAndroid.sessao));
-    verificar('e o email também só serve uma vez', (await obter(caminho(linkPorEmail))).headers.get('location') === '/meu/?erro=link');
+    verificar('e o email também só serve uma vez (e apaga o código do mesmo email)', (await obter(caminho(linkPorEmail))).headers.get('location') === '/meu/?erro=link' && base.bd.prepare('SELECT COUNT(*) AS n FROM codigos_entrada WHERE cliente_id = ?').get(ana.id).n === 0);
     await esperarPor(() => push.recebidas('/ana').length >= 1 && correio.recebidos.length >= 2, 8000);
     const aviso = push.recebidas('/ana').at(-1);
     verificar('a Ana recebe o aviso do aparelho novo, por notificação', aviso?.titulo === 'Entrou um aparelho novo na tua app' && aviso.texto.includes('Android · Chrome'));
