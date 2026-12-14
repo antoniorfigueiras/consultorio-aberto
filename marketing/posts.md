@@ -1,4 +1,4 @@
-# 23 publicações para o Instagram
+# 24 publicações para o Instagram
 
 As imagens estão em [posts/](posts/), uma pasta por publicação, com os slides numerados pela ordem do carrossel. Aqui tens a legenda e as hashtags de cada uma, e o que diz cada slide (as palavras entre asteriscos, *assim*, estão em itálico).
 
@@ -8,7 +8,7 @@ Ordem sugerida (ver o calendário no [plano](plano.md)):
 
 As datas são as da campanha de 9/11/2026: de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
 
-- **No arranque discreto** (1 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2 e 6.
+- **No arranque discreto** (1 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2, 6 e 24 (o custo do registo na ERS).
 - **Semanas 1 a 3** (4 a 24 de janeiro): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto, agora pago), na quinta, 7; na 2, a 18 (sabias que?) e a 13 (clínicas); na 3, a 20 (POV) e a 23 (as horas livres sozinhas).
 - **Semanas 4 a 6** (25 de janeiro a 14 de fevereiro): a 7 e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
 - **Semana 7** (15 a 21 de fevereiro): a 8 e uma publicação com o que o piloto mudou.
@@ -519,3 +519,27 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 > Abrimos em breve. Entra na lista: ligação na bio.
 >
 > #psicologia #psicologos #consultorio
+
+---
+
+## 24. Útil: "O registo na ERS custa 1000 €. Ou 200 €."
+
+**Imagens:** [posts/24-registo-na-ers/](posts/24-registo-na-ers/), 7 slides (por gerar). No arranque discreto. As regras e os valores são os das perguntas frequentes da ERS sobre o registo (as taxas nas perguntas 13 e 15, a certidão na 2, quem se regista nas 5 a 8 e na 11, a coima na 12) e do Regulamento n.º 1058/2016 (o número na publicidade, `pesquisa/06-revisao-juridica.md`). A página da ERS é de dezembro de 2023, com os valores da Portaria n.º 150/2015: antes de publicar, confirma que não mudaram.
+
+1. **Capa:** O registo na *ERS* custa 1000 €. Ou 200 €. O que ninguém te diz antes de abrir consultório. Guarda para quando abrires.
+2. Quem tem de se *registar*? Todos os gabinetes de psicologia, antes da primeira consulta. Também quem só dá consultas online e quem vai a casa dos pacientes. Numa sala arrendada, se passas as faturas em teu nome, em regra precisas de registo teu.
+3. *1000 €* de registo, pagos na inscrição. E 500 € por ano, a partir de 12 meses depois. É o mínimo, para quem trabalha sozinho: com mais profissionais, sobe.
+4. Quando baixa para *200 €* (e 25 € por ano)? Se trabalhas sozinho, em espaço teu e menos de 28 horas por semana, e ao mesmo tempo trabalhas na saúde noutra instituição ou tens reforma.
+5. Sem registo, a coima vai de *1000 €* a 3740,98 €, para quem trabalha em nome individual.
+6. Depois do registo: a certidão *afixada* no consultório, à vista dos pacientes. E o número de registo no site, nos cartões e em tudo o que divulga as consultas, junto com a cédula.
+7. Qual é o *teu* caso? A lista grátis do que tratar para abrir consultório, por ordem, está na ligação da bio. Valores do site da ERS: confirma o teu caso antes de decidires. Envia a um colega que vai abrir consultório.
+
+**Legenda:**
+
+> O registo na ERS é obrigatório antes da primeira consulta, e custa 1000 € (mais 500 € por ano). Mas há um caso em que baixa para 200 € (e 25 € por ano). Vê se é o teu.
+>
+> Fizemos uma lista grátis com tudo o que tens de tratar para abrir consultório, por ordem: as Finanças, a Segurança Social, a ERS, o Livro de Reclamações, o seguro e o resto. Está na ligação da bio.
+>
+> Valores do site da ERS. Cada caso é um caso: confirma o teu antes de decidires.
+>
+> #psicologia #psicologos #consultorio #sabiasque
