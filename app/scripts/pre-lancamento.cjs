@@ -21,13 +21,15 @@ let cabeca = entre('<!doctype html>', '{{{conviteHtml}}}');
 const css = '<link rel="stylesheet" href="/recursos/principal/estilos.css">';
 if (!cabeca.includes(css)) throw new Error('não encontrei o CSS da página principal');
 cabeca = cabeca.replace(css, `${css}\n<link rel="stylesheet" href="/recursos/principal/pre-lancamento.css">`);
-// Só para psicólogos, também no que aparece quando se partilha o link (WhatsApp, Instagram) e no Google
+// Só para psicólogos, também no que aparece quando se partilha o link (WhatsApp, Instagram) e no Google. Desde
+// 14/12/2026, com a promessa de abrir consultório, e não só o site, também na imagem de partilha (marketing/fonte/pecas.cjs)
 const ETIQUETAS = [
-  [/<title>[^<]*<\/title>/, '<title>Consultório Aberto · Sites para psicólogos, prontos em 3 dias úteis</title>'],
-  [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Sites para psicólogos, prontos em até 3 dias úteis, feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas. Abrimos em breve: entra na lista.">'],
-  [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Sites para psicólogos, prontos em até 3 dias úteis e feitos para as regras da Ordem. Vês o site pronto antes de pagar. Abrimos em breve.">'],
+  [/<title>[^<]*<\/title>/, '<title>Consultório Aberto · Abrir consultório de psicologia, com tudo em ordem</title>'],
+  [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Vais abrir consultório de psicologia? O teu site pronto em 3 dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem. Abrimos em breve: entra na lista.">'],
+  [/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Consultório Aberto · Vais abrir consultório? Começa com tudo em ordem.">'],
+  [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Para psicólogos: o site pronto em 3 dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem. Vês o site pronto antes de pagar. Abrimos em breve.">'],
   [/<meta property="og:image" content="\{\{url\}\}\/partilha\.png">/, '<meta property="og:image" content="{{url}}/partilha-psicologos.png">'],
-  [/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis">'],
+  [/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="Consultório Aberto: vais abrir consultório? Começa com tudo em ordem. Para psicólogos, abrimos em breve.">'],
 ];
 for (const [padrao, etiqueta] of ETIQUETAS) {
   if (!padrao.test(cabeca)) throw new Error('não encontrei a etiqueta: ' + padrao);
@@ -118,26 +120,62 @@ const VISUAL = {
 };
 
 const abertura = `  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
-       com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura ========== -->
+       com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura.
+       Desde 14/12/2026, a promessa é a de abrir consultório: quem ainda está no início tem logo a lista grátis do que
+       tratar, e o bilhete diz o que se ganha em entrar na lista (o preço de lançamento) ========== -->
   <section class="pre" id="lista" data-seccao="A lista" aria-labelledby="t-inicio">
     <div class="pre__fundo" aria-hidden="true"><svg class="pre__simbolo" viewBox="11 8.21 68.74 84.79"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="currentColor"/></svg></div>
     <div class="contentor pre__grelha">
       <div class="pre__texto">
         <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
-        <h1 id="t-inicio">Sites para <em class="sublinhado">psicólogos${SUBLINHADO}</em>, prontos em 3&nbsp;dias úteis.</h1>
-        <p class="pre__sub">Feitos para as regras da Ordem, com a cédula à vista e as vagas sempre certas.</p>
+        <h1 id="t-inicio">Vais abrir <em class="sublinhado">consultório${SUBLINHADO}</em>? Começa com tudo em&nbsp;ordem.</h1>
+        <p class="pre__sub">Para psicólogos: o teu site pronto em 3&nbsp;dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem.</p>
         <p class="pre__como">Respondes a umas perguntas em 3 minutos. Revemos tudo à mão. <strong>Só pagas depois de veres o site e o aprovares.</strong></p>
+        <p class="pre__guia">Ainda estás a tratar das Finanças e da ERS? <a href="/guias/abrir-consultorio-de-psicologia">Vê a lista do que tratar, por ordem</a>. É grátis.</p>
       </div>
       <div class="bilhete">
         <div class="bilhete__topo">
           <p class="bilhete__titulo">O teu lugar na fila</p>
-          <p class="bilhete__texto">Deixa o teu email e avisamos-te no dia em que abrirmos. O email sai pela ordem da fila.</p>
+          <p class="bilhete__texto">Deixa o teu email e avisamos-te no dia em que abrirmos, pela ordem da fila. Quem está na lista paga {{precoLancamento}}&nbsp;€ em vez de {{preco}}&nbsp;€, se pedir o site nos {{diasPrecoLancamento}} dias a seguir à abertura.</p>
           {{{contagemDaListaHtml}}}
         </div>
         <div class="bilhete__corte" aria-hidden="true"></div>
         {{{formularioDaListaHtml}}}
         <p class="bilhete__nota">Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente. Só te enviamos os emails do lançamento.</p>
       </div>
+    </div>
+  </section>
+`;
+
+// Abrir consultório, por ordem (14/12/2026): a promessa da abertura, passo a passo. Os passos e os valores são os do guia
+// «Abrir consultório de psicologia: a lista» (modelos/guias): se mudarem lá, mudam aqui. Cada passo diz onde tem ajuda,
+// numa ligação: sete são grátis, e o último, o site, é o serviço
+const GUIA_DE_ABRIR = '/guias/abrir-consultorio-de-psicologia';
+const PASSOS = [
+  ['Abrir atividade nas Finanças', 'Grátis e online, antes da primeira consulta paga.', GUIA_DE_ABRIR, 'Na lista grátis'],
+  ['A Segurança Social', 'Se é a primeira vez, não pagas nos primeiros 12 meses.', GUIA_DE_ABRIR, 'Na lista grátis'],
+  ['O registo na ERS', 'Obrigatório antes de começares: 1000&nbsp;€ ou 200&nbsp;€, conforme o teu caso.', GUIA_DE_ABRIR, 'Na lista grátis'],
+  ['O Livro de Reclamações', 'O eletrónico é grátis. Com consultório, também o de papel.', GUIA_DE_ABRIR, 'Na lista grátis'],
+  ['O seguro', 'O coletivo da Ordem, e quando lhe juntar um teu.', GUIA_DE_ABRIR, 'Na lista grátis'],
+  ['Os documentos para os pacientes', 'O consentimento informado e o contrato terapêutico, com o teu nome.', '/consentimento-informado', 'No modelo grátis'],
+  ['O preço da consulta', 'Quanto te fica, depois da Segurança Social e do IRS.', '/quanto-cobrar', 'Na calculadora grátis'],
+  ['Fazer com que te encontrem', 'O teu site em 3&nbsp;dias úteis, com tudo o que a Ordem pede, e a ajuda com o Google Maps.', '#experimenta', 'Vê o teu site'],
+];
+const porOrdem = `  <!-- ========== Abrir consultório, por ordem: os oito passos do guia, com a ajuda de cada um (o último, a pinho, é o
+       serviço). Quatro por linha no computador, dois a partir de 700 px, e em lista no telemóvel ========== -->
+  <section class="seccao seccao--linho pre__seccao" id="por-ordem" data-seccao="Por ordem" aria-labelledby="t-por-ordem">
+    <div class="contentor">
+      <h2 id="t-por-ordem">Abrir consultório, por ordem.</h2>
+      <p class="ordem__intro">Oito passos, do primeiro papel ao primeiro paciente. Para os sete primeiros, tens aqui ajuda grátis. O último fazemos nós, contigo.</p>
+      <ol class="ordem">
+${PASSOS.map(
+  ([titulo, texto, ligacao, onde], i) => `        <li${i === PASSOS.length - 1 ? ' class="ordem__nosso"' : ''}>
+          <h3>${titulo}</h3>
+          <p>${texto}</p>
+          <a class="ordem__onde" href="${ligacao}">${onde}</a>
+        </li>`,
+).join('\n')}
+      </ol>
     </div>
   </section>
 `;
@@ -200,16 +238,17 @@ const quem = `  <!-- ========== Quem está por trás: antes de abrir não há cl
     <div class="contentor pre__quem">
       <div class="pre__quem-lado">
         <h2 id="t-quem">Uma pessoa, não uma plataforma.</h2>
-        <p class="pre__gratis">Enquanto não abrimos, já podes usar o que fizemos para psicólogos, de graça e sem te inscreveres:</p>
+        <p class="pre__gratis">Para começares já, de graça e sem te inscreveres:</p>
         <ul class="pre__gratis-lista">
+          <li><a href="/guias/abrir-consultorio-de-psicologia">A lista do que tratar para abrir consultório</a></li>
           <li><a href="/quanto-cobrar">A calculadora de quanto cobrar por consulta</a></li>
           <li><a href="/consentimento-informado">O consentimento informado, pronto a imprimir</a></li>
-          <li><a href="/guias">Os guias para abrir consultório</a></li>
+          <li><a href="/guias">Os outros guias</a></li>
         </ul>
       </div>
       <div class="pre__carta">
-        <p>Olá! Quem abre consultório costuma ter duas saídas para ter um site: semanas a lutar com um construtor de sites, ou centenas de euros a uma agência. E, no fim, muitas vezes, um site que não mostra a cédula, esquece o registo na ERS e continua a dizer «aceito novos pacientes» quando a agenda já encheu.</p>
-        <p>O Consultório Aberto é a terceira saída. Respondes a umas perguntas, eu revejo o teu site à mão, linha a linha, contra as regras da Ordem, e só o publico quando o aprovares. A partir daí, mudas tu as vagas no telemóvel, num toque.</p>
+        <p>Olá! Quem abre consultório tem muito para tratar ao mesmo tempo: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, o preço da consulta, os papéis para os pacientes. E ainda o site, que costuma custar semanas a lutar com um construtor de sites ou centenas de euros a uma agência, e muitas vezes fica sem a cédula e sem o registo na ERS.</p>
+        <p>No Consultório Aberto, a lista do que tratar e a calculadora do preço são grátis. O site e os papéis saem de umas perguntas: eu revejo tudo à mão, linha a linha, contra as regras da Ordem, e só publico o site quando o aprovares. A partir daí, mudas tu as vagas no telemóvel, num toque.</p>
         <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na fila, escreve-me.</p>
         <p class="pre__assinatura">{{responsavel}}</p>
         <a class="botao botao--secundario botao--pequeno" href="{{mensagemLink}}">Enviar mensagem</a>
@@ -225,6 +264,10 @@ const perguntas = `  <!-- ========== As perguntas de quem ainda está a decidir 
         <h2 id="t-perguntas">Perguntas frequentes</h2>
       </div>
       <div class="perguntas">
+        <details>
+          <summary>Estou a abrir consultório. Por onde começo?</summary>
+          <p>Pela <a href="/guias/abrir-consultorio-de-psicologia">lista do que tratar</a>, por ordem: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, o seguro, os documentos para os pacientes, o preço da consulta e o site. É grátis. O site e os papéis ficam para o fim, quando já souberes o preço da consulta.</p>
+        </details>
         <details>
           <summary>Quando abrem?</summary>
           <p>No início de 2027. Quem está na lista sabe primeiro: o email do lançamento sai pela ordem da fila, e quem convida colegas passa à frente.</p>
@@ -281,6 +324,7 @@ const rodape = chamadaERodape.replace(COMO_FUNCIONA, '').replace(BARRA, '<div cl
 const pagina = `${cabeca}
 
 ${abertura}
+${porOrdem}
 ${experimenta}
 
 ${inclui}

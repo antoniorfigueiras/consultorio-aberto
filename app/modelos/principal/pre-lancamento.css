@@ -676,6 +676,148 @@
   color: var(--areia);
 }
 
+/* Para quem ainda está no início: a lista grátis do que tratar, por baixo dos passos (14/12/2026) */
+.pre__guia {
+  max-width: 33em;
+  margin: -6px 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(250, 247, 242, 0.74);
+}
+
+.pre__guia a {
+  color: var(--areia);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(250, 247, 242, 0.45);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pre__guia a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Abrir consultório, por ordem (14/12/2026): os oito passos do guia, contados pelo CSS, cada um com a
+   ligação para a ajuda. Em lista no telemóvel (o número à esquerda), dois a partir de 700 px e quatro a partir de
+   1000 px. O último, o do site, a pinho, porque é o serviço ---------- */
+.ordem__intro {
+  max-width: 36em;
+  margin: -16px 0 32px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--grafite);
+}
+
+.ordem {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.ordem li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  align-content: start;
+  min-width: 0;
+  padding: 16px 18px 16px 16px;
+  border-radius: 20px;
+  background: var(--branco);
+  counter-increment: passo;
+}
+
+.ordem li::before {
+  grid-row: span 3;
+  content: counter(passo);
+  font-family: var(--letra-titulos);
+  font-size: 32px;
+  line-height: 0.9;
+  color: var(--acento);
+}
+
+.ordem h3 {
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ordem p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+.ordem__onde {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--luz);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ordem__onde:hover {
+  text-decoration-color: currentColor;
+}
+
+.ordem li.ordem__nosso {
+  background: var(--tinta);
+  color: var(--areia);
+}
+
+.ordem__nosso::before {
+  color: var(--luz);
+}
+
+.ordem__nosso p {
+  color: rgba(250, 247, 242, 0.8);
+}
+
+.ordem__nosso .ordem__onde {
+  color: var(--areia);
+}
+
+@media (min-width: 700px) {
+  .ordem {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* O número por cima do título, e a ligação sempre no fundo do cartão */
+  .ordem li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    row-gap: 8px;
+    padding: 20px 20px 18px;
+    border-radius: 22px;
+  }
+
+  .ordem li::before {
+    grid-row: auto;
+    margin-bottom: 4px;
+    font-size: 40px;
+  }
+
+  .ordem__onde {
+    align-self: end;
+  }
+}
+
+@media (min-width: 1000px) {
+  .ordem {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* O que tens no primeiro dia, no computador: o site pronto em grande, à esquerda; as regras e as vagas ao lado; os
    papéis ao comprido, por baixo. Os tamanhos dizem o que importa mais. */
 @media (min-width: 1040px) {

@@ -37,11 +37,19 @@ executar(async () => {
     const partilha = await obter('/partilha-psicologos.png');
     verificar(
       'um link partilhado mostra a imagem larga da página (1200 × 630)',
-      html.includes('/partilha-psicologos.png">') && html.includes('Sites para psicólogos, prontos em até 3 dias úteis') && !html.includes('nutricionistas') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
+      html.includes('/partilha-psicologos.png">') && html.includes('<meta property="og:title" content="Consultório Aberto · Vais abrir consultório? Começa com tudo em ordem.">') && !html.includes('nutricionistas') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
     );
     verificar(
       'a página do pré-lançamento: para psicólogos, com o bilhete da lista no primeiro ecrã e o CSS dela',
-      html.includes('Sites para <em class="sublinhado">psicólogos') && html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
+      html.includes('Vais abrir <em class="sublinhado">consultório') && html.includes('<p class="pre__sub">Para psicólogos:') && html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
+    );
+    verificar(
+      'a promessa, por ordem: os oito passos do guia, cada um com a ligação para a ajuda, e o último é o serviço',
+      html.includes('<section class="seccao seccao--linho pre__seccao" id="por-ordem"') &&
+        (html.match(/<a class="ordem__onde" href="/g) ?? []).length === 8 &&
+        html.includes('<a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>') &&
+        html.includes('<li class="ordem__nosso">') &&
+        html.includes('<a class="ordem__onde" href="#experimenta">Vê o teu site</a>'),
     );
     verificar('e curta: sem o «Como funciona», a rede e a comparação, que voltam no lançamento', !html.includes('id="como-funciona"') && !html.includes('id="rede"') && !html.includes('id="comparar"'));
     // O Experimenta, só para psicólogos como a página: a Sala (a família da psicologia) é a primeira proposta
