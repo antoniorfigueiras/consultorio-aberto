@@ -38,7 +38,7 @@ Os psicólogos são cerca de 26.000. Com as outras três (cerca de 20 a 23 mil),
   - quem é empregado ou prestador de serviços de uma clínica (sem faturar aos utentes) entra no registo da clínica, que tem de indicar todos os profissionais (pergunta 10);
   - **os cuidados ao domicílio** contam como unidade móvel, e registam-se (pergunta 8);
   - **só online** é uma unidade de telemedicina, e regista-se (perguntas 7 e 8).
-- **O que custa o registo:** para quem trabalha por conta própria, sem outros profissionais, em espaço próprio e a tempo parcial (menos de 28 horas por semana, em acumulação com outro trabalho), a taxa de registo baixa para 200 € e a contribuição anual para 25 € (perguntas 13 e 15).
+- **O que custa o registo:** 1000 € de registo e 500 € por ano, no mínimo. Para quem trabalha por conta própria, em espaço próprio e a tempo parcial, a taxa de registo baixa para 200 € (sem outros profissionais de saúde) e a contribuição anual para 25 € (sem colaboradores). A tempo parcial quer dizer menos de 28 horas por semana e, ao mesmo tempo, prestar cuidados de saúde noutras instituições ou receber uma pensão de reforma ou equivalente: quem só tem o consultório paga o valor inteiro, mesmo com poucas horas (perguntas 13 e 15).
 - **A licença de funcionamento da fisioterapia e da terapia da fala:**
   - os requisitos estão na Portaria 88/2024/1, de 11 de março de 2024, alterada pelas Portarias 164/2025/1 e 326/2025/1, que revogou a antiga Portaria 1212/2010 ([Diário da República](https://files.diariodarepublica.pt/gratuitos/1s/2024/03/05000.pdf), [ERS](https://www.ers.pt/media/xz1dnbpt/im-mfr-2025.pdf));
   - as unidades de fisioterapia e de terapia da fala licenciam-se pelo procedimento simplificado (mera comunicação prévia) do Decreto-Lei 127/2014;

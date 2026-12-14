@@ -1193,7 +1193,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 />
                 {mensagemDo('ers', 'r-ers')}
                 <p className="campo__ajuda" id="r-ers-ajuda">
-                  Também para quem dá só consultas online ou ao domicílio. A tempo parcial (menos de 28 horas por semana), custa 200 € e depois 25 € por ano.
+                  Também para quem dá só consultas online ou ao domicílio. Custa 1000 € e depois 500 € por ano; se trabalhas sozinho, em espaço próprio, menos de 28 horas por semana e também prestas cuidados de saúde noutra instituição ou tens reforma, 200 € e depois 25 € por ano.
                 </p>
               </div>
               {listas.licenca && (

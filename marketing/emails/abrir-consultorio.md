@@ -63,7 +63,7 @@ Olá!
 
 Hoje, duas obrigações de quem dá consultas, as duas antes de começares.
 
-**O registo na ERS.** Os gabinetes de psicologia registam-se na Entidade Reguladora da Saúde, online. Também quem só dá consultas online, e quem arrenda uma sala e passa as faturas em seu nome. Custa 1000 € de registo e 500 € por ano; a tempo parcial (menos de 28 horas por semana, em acumulação com outro trabalho), sozinho e em espaço próprio, 200 € e 25 €.
+**O registo na ERS.** Os gabinetes de psicologia registam-se na Entidade Reguladora da Saúde, online. Também quem só dá consultas online, e quem arrenda uma sala e passa as faturas em seu nome. Custa 1000 € de registo e 500 € por ano. Baixa para 200 € e 25 € se trabalhas sozinho, em espaço próprio, menos de 28 horas por semana e também prestas cuidados de saúde noutra instituição ou tens reforma.
 
 **O Livro de Reclamações.** Regista-te na plataforma eletrónica (livroreclamacoes.pt), que é grátis, e põe a ligação no teu site, à vista. Com consultório físico, precisas também do livro em papel.
 
