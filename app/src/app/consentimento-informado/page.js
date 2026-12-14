@@ -38,7 +38,7 @@ export function generateMetadata() {
       // A imagem de partilha da página principal, como na calculadora (antes de abrir, a dos psicólogos)
       images: [
         soPsicologos
-          ? { url: `${enderecoDaApp()}/partilha-psicologos.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para psicólogos, prontos em 3 dias úteis' }
+          ? { url: `${enderecoDaApp()}/partilha-psicologos.png`, width: 1200, height: 630, alt: 'Consultório Aberto: vais abrir consultório? Começa com tudo em ordem. Para psicólogos, abrimos em breve.' }
           : { url: `${enderecoDaApp()}/partilha.png`, width: 1200, height: 630, alt: 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis' },
       ],
     },
