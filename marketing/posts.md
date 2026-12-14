@@ -524,19 +524,19 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 ## 24. Útil: "O registo na ERS custa 1000 €. Ou 200 €."
 
-**Imagens:** [posts/24-registo-na-ers/](posts/24-registo-na-ers/), 7 slides (por gerar). No arranque discreto. As regras e os valores são os das perguntas frequentes da ERS sobre o registo (as taxas nas perguntas 13 e 15, a certidão na 2, quem se regista nas 5 a 8 e na 11, a coima na 12) e do Regulamento n.º 1058/2016 (o número na publicidade, `pesquisa/06-revisao-juridica.md`). A página da ERS é de dezembro de 2023, com os valores da Portaria n.º 150/2015: antes de publicar, confirma que não mudaram.
+**Imagens:** [posts/24-registo-na-ers/](posts/24-registo-na-ers/), 7 slides. No arranque discreto. Os valores em grande, na cor da psicologia, como os factos da publicação 18. As regras e os valores são os das perguntas frequentes da ERS sobre o registo (as taxas nas perguntas 13 e 15, a certidão na 2, quem se regista nas 5 a 8 e na 11, a coima na 12) e do Regulamento n.º 1058/2016 (o número na publicidade, `pesquisa/06-revisao-juridica.md`). A página da ERS é de dezembro de 2023, com os valores da Portaria n.º 150/2015: antes de publicar, confirma que não mudaram.
 
-1. **Capa:** O registo na *ERS* custa 1000 €. Ou 200 €. O que ninguém te diz antes de abrir consultório. Guarda para quando abrires.
-2. Quem tem de se *registar*? Todos os gabinetes de psicologia, antes da primeira consulta. Também quem só dá consultas online e quem vai a casa dos pacientes. Numa sala arrendada, se passas as faturas em teu nome, em regra precisas de registo teu.
-3. *1000 €* de registo, pagos na inscrição. E 500 € por ano, a partir de 12 meses depois. É o mínimo, para quem trabalha sozinho: com mais profissionais, sobe.
-4. Quando baixa para *200 €* (e 25 € por ano)? Se trabalhas sozinho, em espaço teu e menos de 28 horas por semana, e ao mesmo tempo trabalhas na saúde noutra instituição ou tens reforma.
-5. Sem registo, a coima vai de *1000 €* a 3740,98 €, para quem trabalha em nome individual.
-6. Depois do registo: a certidão *afixada* no consultório, à vista dos pacientes. E o número de registo no site, nos cartões e em tudo o que divulga as consultas, junto com a cédula.
-7. Qual é o *teu* caso? A lista grátis do que tratar para abrir consultório, por ordem, está na ligação da bio. Valores do site da ERS: confirma o teu caso antes de decidires. Envia a um colega que vai abrir consultório.
+1. **Capa:** O registo na *ERS* custa 1000 €. Ou 200 €. O que ninguém te diz antes de abrir consultório. (O autocolante "Guarda para quando abrires".)
+2. Quem tem de se *registar*? Todos os gabinetes de psicologia, antes da primeira consulta. Também: quem só dá consultas online. Quem vai a casa dos pacientes. Em regra, quem arrenda uma sala e passa as faturas em seu nome.
+3. 1000 € de *registo*, pagos na inscrição. E 500 € por ano, a partir de 12 meses depois. É o mínimo, para quem trabalha sozinho: com mais profissionais, sobe. Fonte: ERS, com os valores da Portaria n.º 150/2015.
+4. Quando baixa para *200 €*? E 25 € por ano. Só se for tudo verdade: trabalhas sozinho, em espaço teu. Menos de 28 horas por semana. E prestas cuidados de saúde noutra instituição, ou tens reforma. (Com uma cruz:) Só com o consultório, mesmo com poucas horas: 1000 €.
+5. 1000 € de coima, no mínimo, sem *registo*. E até 3740,98 €, para quem trabalha em nome individual. Fonte: ERS, perguntas frequentes sobre o registo.
+6. Depois do registo: a certidão *afixada*. No consultório, à vista dos pacientes. E o número de registo, junto com a cédula: no site. Nos cartões de visita. Em tudo o que divulga as consultas.
+7. Qual é o *teu* caso? A lista grátis do que tratar para abrir consultório, por ordem. E envia a um colega que vai abrir. A lista: ligação na bio. Valores do site da ERS: confirma o teu caso antes de decidires.
 
 **Legenda:**
 
-> O registo na ERS é obrigatório antes da primeira consulta, e custa 1000 € (mais 500 € por ano). Mas há um caso em que baixa para 200 € (e 25 € por ano). Vê se é o teu.
+> O registo na ERS é obrigatório antes da primeira consulta, e custa 1000 € (mais 500 € por ano). Mas há um caso em que baixa para 200 € (e 25 € por ano), e trabalhar poucas horas não chega. Vê se é o teu.
 >
 > Fizemos uma lista grátis com tudo o que tens de tratar para abrir consultório, por ordem: as Finanças, a Segurança Social, a ERS, o Livro de Reclamações, o seguro e o resto. Está na ligação da bio.
 >

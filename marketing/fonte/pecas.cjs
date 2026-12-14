@@ -1209,6 +1209,49 @@ const PUBLICACOES = [
         }),
     ],
   },
+
+  // ---------- Útil: o que custa abrir consultório (as perguntas frequentes da ERS sobre o registo, de 05/12/2023) ----------
+  {
+    pasta: '24-registo-na-ers',
+    slides: [
+      () =>
+        capa({
+          etiqueta: 'Abrir consultório', titulo: 'O registo na *ERS* custa 1000 €. Ou 200 €.', sub: 'O que ninguém te diz antes de abrir consultório.', tamanho: 124,
+          antes: autocolante('Guarda para quando abrires', { direita: 80, y: 40, rodar: 5 }),
+        }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Quem tem de se *registar*?',
+          texto: 'Todos os gabinetes de psicologia, antes da primeira consulta. Também:',
+          visual: lista(['Quem só dá consultas online', 'Quem vai a casa dos pacientes', 'Em regra, quem arrenda uma sala e passa as faturas em seu nome'], { topo: 56 }),
+        }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, valor: '1000 €', titulo: 'de *registo*, pagos na inscrição.', texto: 'E 500 € por ano, a partir de 12 meses depois. É\u00a0o mínimo, para quem trabalha sozinho: com mais profissionais, sobe.', fonte: 'ERS, com os valores da Portaria n.º 150/2015' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Quando baixa para *200 €*?',
+          texto: 'E 25 € por ano. Só se for tudo verdade:',
+          visual: lista(['Trabalhas sozinho, em espaço teu', 'Menos de 28 horas por semana', 'E prestas cuidados de saúde noutra instituição, ou tens reforma', '!Só com o consultório, mesmo com poucas horas: 1000 €'], { topo: 56 }),
+        }),
+      (n, t) => facto({ numero: n, total: t, profissao: 'psicologia', rotulo: false, fundo: 'pinho', valor: '1000 €', titulo: 'de coima, no\u00a0mínimo, sem *registo*.', texto: 'E até 3740,98 €, para quem trabalha em nome individual.', fonte: 'ERS, perguntas frequentes sobre o registo' }),
+      (n, t) =>
+        conteudo({
+          numero: n, total: t, centrar: true,
+          titulo: 'Depois do registo: a\u00a0certidão *afixada*.',
+          texto: 'No consultório, à vista dos pacientes. E o número de registo, junto com a cédula:',
+          visual: lista(['No site', 'Nos cartões de visita', 'Em tudo o que divulga as consultas'], { topo: 56 }),
+        }),
+      (n, t) =>
+        final({
+          numero: n, total: t,
+          titulo: 'Qual é o *teu* caso?',
+          texto: 'A lista grátis do que tratar para abrir consultório, por ordem. E envia a um colega que vai abrir.',
+          pedido: 'A lista: ligação na bio',
+          nota: 'Valores do site da ERS: confirma o teu caso antes de decidires.',
+        }),
+    ],
+  },
 ];
 
 // ---------- As stories ----------
