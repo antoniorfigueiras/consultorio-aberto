@@ -2,7 +2,7 @@
 // só o toque em «Entrar» o gasta (os programas que abrem os links para os verificar não o gastam); um aparelho novo
 // avisa o profissional (notificação e email); e «Terminar sessão nos outros aparelhos» fecha as outras sessões.
 const {
-  BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperarPor, executar, fazerPedido, json, obter, servicoDeEmail, servicoDeNotificacoes, texto, verificar,
+  BASE, abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperarPor, executar, fazerPedido, json, obter, saudou, servicoDeEmail, servicoDeNotificacoes, texto, verificar,
 } = require('./ajudas.cjs');
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
@@ -42,7 +42,7 @@ executar(async () => {
     verificar('um link do painel com mais de 7 dias já não entra', (await obter(caminho(link))).headers.get('location') === '/meu/?erro=link');
     link = await criarLink();
     const sessaoUm = await entrarPeloLink(link, { aparelho: primeira.aparelho });
-    verificar('um link novo entra (e termina a sessão antiga)', Boolean(sessaoUm.sessao) && !(await texto('/meu/', primeira.sessao)).includes('Olá, Ana') && (await texto('/meu/', sessaoUm.sessao)).includes('Olá, Ana'));
+    verificar('um link novo entra (e termina a sessão antiga)', Boolean(sessaoUm.sessao) && !saudou(await texto('/meu/', primeira.sessao), 'Ana') && saudou(await texto('/meu/', sessaoUm.sessao), 'Ana'));
     verificar('o mesmo aparelho não conta como novo', correio.recebidos.length === 0 && base.bd.prepare('SELECT COUNT(*) AS n FROM aparelhos WHERE cliente_id = ?').get(ana.id).n === 1);
 
     // ---------- Um aparelho novo ----------
@@ -65,8 +65,8 @@ executar(async () => {
     verificar('a app mostra os aparelhos, e qual é este', html.includes('Segurança') && html.includes('iPhone · Safari') && html.includes('Android · Chrome') && html.includes('Este aparelho') && html.includes('Terminar sessão nos outros aparelhos'));
     r = await obter('/api/meu/sessoes', { method: 'POST', headers: { cookie: comAparelho(doAndroid) } });
     const novaSessao = r.headers.getSetCookie().find((linha) => linha.startsWith('ca_cliente='))?.split(';')[0] ?? '';
-    verificar('«Terminar sessão nos outros aparelhos» dá uma sessão nova a este', r.status === 200 && Boolean(novaSessao) && (await texto('/meu/', novaSessao)).includes('Olá, Ana'));
-    verificar('e o outro aparelho deixa de entrar', !(await texto('/meu/', sessaoUm.sessao)).includes('Olá, Ana'));
+    verificar('«Terminar sessão nos outros aparelhos» dá uma sessão nova a este', r.status === 200 && Boolean(novaSessao) && saudou(await texto('/meu/', novaSessao), 'Ana'));
+    verificar('e o outro aparelho deixa de entrar', !saudou(await texto('/meu/', sessaoUm.sessao), 'Ana'));
     verificar('a lista fica só com este aparelho', base.bd.prepare('SELECT COUNT(*) AS n FROM aparelhos WHERE cliente_id = ?').get(ana.id).n === 1);
     verificar('sem sessão, não se termina nada', (await obter('/api/meu/sessoes', { method: 'POST' })).status === 401);
   } finally {

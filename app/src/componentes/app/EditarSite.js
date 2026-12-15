@@ -38,6 +38,8 @@ export default function EditarSite({
   equipa = [],
   precos,
   publicado,
+  // Na gaveta da app (componentes/app/SiteMeu.js): guardou, e a gaveta fecha
+  aoGuardar,
 }) {
   const [textosDasAreas, setTextosDasAreas] = useState(textosIniciais);
   const [dados, setDados] = useState(iniciais);
@@ -100,6 +102,7 @@ export default function EditarSite({
       setVersao((atual) => atual + 1);
       setMensagem({ tipo: 'ok', texto: textoGuardado, ligacao: linkSite });
       if (resultado.aspeto) window.dispatchEvent(new CustomEvent(EVENTO_ASPETO_GUARDADO, { detail: resultado.aspeto }));
+      aoGuardar?.(resultado);
     } else {
       setErros(resultado.erros ?? {});
       setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });

@@ -11,15 +11,35 @@ const VAGAS = { sim: 'Aceita novos pacientes', poucas: 'Poucas vagas', nao: 'Sem
 const outrasLinguas = (dados) => (dados.linguas ?? []).filter((nome) => nome !== 'Português').map((nome) => (nome === 'Língua Gestual Portuguesa' ? nome : nome.toLowerCase()));
 
 // A cara do cartão: a fotografia do site (a versão WebP pequena, pública depois de publicado) ou, sem ela, o monograma
-// do site, nas cores dele (o mesmo do favicon). Numa clínica não há retrato: o monograma.
-function Rosto({ cliente }) {
+// do site, nas cores dele (o mesmo do favicon). Numa clínica não há retrato: o monograma. Também para a app, que mostra
+// o cartão antes de publicado (publicado: false, com a fotografia original, que só o próprio vê): { src, monograma } ou null.
+export function rostoDe(cliente, { publicado = true } = {}) {
   const { dados } = cliente;
-  if (dados.fotografia && dados.tipo !== 'clinica') {
-    return <img className="colega__rosto" src={`/api/fotografias/${nomeWebp(dados.fotografia, 480)}`} alt="" width="72" height="72" loading="lazy" decoding="async" />;
-  }
+  if (dados.fotografia && dados.tipo !== 'clinica') return { src: `/api/fotografias/${publicado ? nomeWebp(dados.fotografia, 480) : dados.fotografia}`, monograma: false };
   const monograma = identidadeDoSite(clienteComIdentidade(cliente).dados)?.favicon;
-  if (!monograma) return null;
-  return <img className="colega__rosto colega__rosto--monograma" src={`data:image/svg+xml,${encodeURIComponent(monograma)}`} alt="" width="72" height="72" />;
+  return monograma ? { src: `data:image/svg+xml,${encodeURIComponent(monograma)}`, monograma: true } : null;
+}
+
+function Rosto({ cliente }) {
+  const rosto = rostoDe(cliente);
+  if (!rosto) return null;
+  if (rosto.monograma) return <img className="colega__rosto colega__rosto--monograma" src={rosto.src} alt="" width="72" height="72" />;
+  return <img className="colega__rosto" src={rosto.src} alt="" width="72" height="72" loading="lazy" decoding="async" />;
+}
+
+// Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS vão em
+// cada cartão (Regulamento da ERS n.º 1058/2016). Numa clínica, as cédulas são da equipa (estão no site dela): o cartão
+// diz quantos são e o registo na ERS.
+export function identificacaoDe(dados) {
+  const ordem = profissoes()[dados.profissao]?.ordem;
+  const quantos = dados.equipa?.length ?? 0;
+  const nomes = dados.tipo === 'clinica' ? nomesDaEquipa(dados) : null;
+  return [
+    nomes ? `Clínica com ${quantos} ${quantos === 1 ? nomes.masculino : nomes.plural}` : `Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`,
+    dados.ers && `Registo na ERS n.º ${dados.ers}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 // Um profissional numa lista para pacientes: em "Colegas com vagas" (/rede) e nos diretórios (/psicologos, /nutricionistas, ...).
@@ -32,19 +52,7 @@ export default function CartaoColega({ cliente, de, Titulo = 'h2', comum = [] })
   const consulta = [dados.duracao && `${daProfissao(dados.profissao).sessoes} de ${dados.duracao}`, dados.preco].filter(Boolean).join(' · ');
   const linguas = outrasLinguas(dados);
   const [proximo] = vagas === 'nao' ? [] : horasLivresDe(dados);
-  // Uma lista de profissionais de saúde também é publicidade em saúde: a cédula, quem a emite e o registo na ERS
-  // vão em cada cartão (Regulamento da ERS n.º 1058/2016)
-  const ordem = profissoes()[dados.profissao]?.ordem;
-  // Numa clínica, as cédulas são da equipa (estão no site dela): o cartão diz quantos são e o registo na ERS
-  const clinica = dados.tipo === 'clinica';
-  const quantos = dados.equipa?.length ?? 0;
-  const nomes = clinica ? nomesDaEquipa(dados) : null;
-  const identificacao = [
-    clinica ? `Clínica com ${quantos} ${quantos === 1 ? nomes.masculino : nomes.plural}` : `Cédula profissional n.º ${dados.cedula}${ordem ? `, ${ordem}` : ''}`,
-    dados.ers && `Registo na ERS n.º ${dados.ers}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const identificacao = identificacaoDe(dados);
 
   return (
     <li className="colega">

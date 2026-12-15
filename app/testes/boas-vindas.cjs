@@ -3,8 +3,7 @@
 // pronta, a mensagem para o WhatsApp no painel, e na app o cartão «Põe a app pronta» (componentes/app/AppPronta.js).
 const path = require('node:path');
 const {
-  APP, PORTA, abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperar, esperarPor, executar, fazerPedido, json, obter, publicar, servicoDeEmail,
-  servicoDeNotificacoes, texto, verificar,
+  APP, PORTA, abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperar, esperarPor, executar, fazerPedido, json, obter, publicar, saudou, servicoDeEmail, servicoDeNotificacoes, texto, verificar,
 } = require('./ajudas.cjs');
 const { abrirNavegador } = require(path.join(APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
@@ -46,7 +45,7 @@ executar(async () => {
     verificar('o email sai, com a mensagem e o link clicável', email.texto.includes('O teu site está no ar:') && email.texto.includes(boasVindas.link) && email.texto.includes(`href="${boasVindas.link}"`) && email.texto.includes(">Entrar na app</a>"));
     await esperarPor(() => push.recebidas('/ana').length >= 1, 8000);
     verificar('e a notificação na app', push.recebidas('/ana').at(-1)?.titulo === 'O teu site está no ar');
-    const naApp = async (sessao) => (await texto('/meu/', sessao)).includes('Olá, Ana');
+    const naApp = async (sessao) => saudou(await texto('/meu/', sessao), 'Ana');
     verificar('a sessão que a Ana tinha continua aberta', await naApp(antes.sessao));
     // No mesmo telemóvel (sem o aviso de aparelho novo)
     const novo = await entrarPeloLink(boasVindas.link, { aparelho: antes.aparelho });
@@ -82,10 +81,10 @@ executar(async () => {
     await esperar(1200);
     const cartao = () => nav.avaliar(`document.querySelector('.app-pronta')?.innerText ?? ''`);
     let noCartao = await cartao();
-    const noSite = await nav.avaliar(`document.querySelector('.site-cartao')?.innerText ?? ''`);
+    const noSite = await nav.avaliar(`document.querySelector('.m-no-site')?.innerText ?? ''`);
     verificar(
-      'com o site no ar, o início diz «O teu site está no ar», e os passos ficam numa linha, por abrir',
-      noSite.includes('O teu site está no ar') && noCartao.includes('Põe a app pronta') && noCartao.includes('Faltam 3 passos') && !noCartao.includes('Instalar no ecrã principal'),
+      'com o site no ar, o início diz «No teu site» com as vagas, e os passos ficam numa linha, por abrir',
+      noSite.includes('No teu site') && noSite.includes('Aceito novos pacientes') && noCartao.includes('Põe a app pronta') && noCartao.includes('Faltam 3 passos') && !noCartao.includes('Instalar no ecrã principal'),
       `${noSite} | ${noCartao}`,
     );
     await nav.avaliar(`document.querySelector('.app-pronta summary').click()`);

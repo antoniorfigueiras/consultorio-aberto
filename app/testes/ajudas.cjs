@@ -42,6 +42,9 @@ function verificar(nome, ok, detalhe = '') {
   console.log(`${ok ? 'OK   ' : 'FALHA'} ${nome}${detalhe ? ` (${detalhe})` : ''}`);
 }
 
+// A app cumprimenta conforme a hora («Bom dia, Ana», «Boa tarde, Ana», «Boa noite, Ana»)
+const saudou = (html, nome) => ['Bom dia', 'Boa tarde', 'Boa noite'].some((saudacao) => html.includes(`${saudacao}, ${nome}`));
+
 // As pastas temporárias de cada teste, apagadas no fim (MANTER_DADOS_TESTES=1 deixa-as ficar, para ver o que lá está)
 const pastasCriadas = [];
 
@@ -375,6 +378,7 @@ module.exports = {
   json,
   obter,
   publicar,
+  saudou,
   semComentarios,
   servicoDeEmail,
   servicoDeNotificacoes,

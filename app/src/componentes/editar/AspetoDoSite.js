@@ -64,7 +64,7 @@ export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
 const EVENTO_ABERTURA_ESCOLHIDA = 'abertura-escolhida';
 const EVENTO_USAR_ABERTURA = 'usar-abertura';
 
-export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false, cidade = '', ocupadas = [], profissoes = [] }) {
+export default function AspetoDoSite({ inicial = null, anteriores: anterioresIniciais = [], nome, semente, api, formulario, imagens = {}, app = false, clinica = false, publicado = false, cidade = '', ocupadas = [], profissoes = [], aoGuardar }) {
   const [guardada, setGuardada] = useState(inicial);
   // Sem aspeto guardado, a abertura que as fotografias permitem: o retrato primeiro; numa clínica, a sala e depois a equipa
   const inicioPorOmissao = clinica ? (imagens.sala ? 'sala' : imagens.retrato ? 'retrato' : 'tipografico') : imagens.retrato ? 'retrato' : imagens.sala ? 'sala' : 'tipografico';
@@ -147,14 +147,14 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
 
   // Guardado pelo formulário dos outros campos (com o aspeto escolhido)
   useEffect(() => {
-    const aoGuardar = (evento) => {
+    const quandoGuardado = (evento) => {
       setGuardada(evento.detail.identidade);
       setEscolha(evento.detail.identidade);
       setAnteriores(evento.detail.anteriores ?? []);
       setMensagem(null);
     };
-    window.addEventListener(EVENTO_ASPETO_GUARDADO, aoGuardar);
-    return () => window.removeEventListener(EVENTO_ASPETO_GUARDADO, aoGuardar);
+    window.addEventListener(EVENTO_ASPETO_GUARDADO, quandoGuardado);
+    return () => window.removeEventListener(EVENTO_ASPETO_GUARDADO, quandoGuardado);
   }, []);
 
   const mudar = (campos) => {
@@ -177,6 +177,8 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
         setEscolha(resultado.identidade);
         setAnteriores(resultado.anteriores ?? []);
         setMensagem({ tipo: 'ok', texto: publicado ? 'Guardado. O site já tem o aspeto novo.' : 'Guardado.' });
+        // Na gaveta da app (componentes/app/SiteMeu.js): a gaveta fecha
+        aoGuardar?.(resultado);
       } else {
         setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
       }

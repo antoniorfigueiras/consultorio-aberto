@@ -3,7 +3,7 @@
 // localhost: as chaves não aceitam um IP como domínio.
 const path = require('node:path');
 const {
-  APP, PORTA, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, obter, servicoDeEmail, texto, verificar,
+  APP, PORTA, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, esperar, esperarPor, executar, fazerPedido, obter, saudou, servicoDeEmail, texto, verificar,
 } = require('./ajudas.cjs');
 const { abrirNavegador } = require(path.join(APP, '..', 'marketing', 'fonte', 'navegador.cjs'));
 
@@ -60,7 +60,7 @@ executar(async () => {
     let entrou = false;
     for (let i = 0; i < 40 && !entrou; i++) {
       await esperar(200);
-      entrou = await nav.avaliar(`document.body.innerText.includes('Olá, Ana')`).catch(() => false);
+      entrou = await nav.avaliar(`['Bom dia', 'Boa tarde', 'Boa noite'].some((s) => document.body.innerText.includes(s + ', Ana'))`).catch(() => false);
     }
     verificar('com o Face ID, entra na app (sem link nem código)', entrou);
     verificar('e a chave fica marcada como usada', Boolean(base.bd.prepare('SELECT usada_em FROM passkeys WHERE cliente_id = ?').get(ana.id).usada_em));
@@ -74,7 +74,7 @@ executar(async () => {
     await esperar(800);
     await nav.avaliar(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Entrar com Face ID')).click()`);
     await esperar(2500);
-    verificar('apagada, a chave já não abre a app', !(await nav.avaliar(`document.body.innerText.includes('Olá, Ana')`)) && (await nav.avaliar(`document.body.innerText.includes('Esta chave não abre nenhuma app')`)));
+    verificar('apagada, a chave já não abre a app', !(await nav.avaliar(`['Bom dia', 'Boa tarde', 'Boa noite'].some((s) => document.body.innerText.includes(s + ', Ana'))`)) && (await nav.avaliar(`document.body.innerText.includes('Esta chave não abre nenhuma app')`)));
 
     // ---------- O código de 6 algarismos por email ----------
     const pedirCodigo = (ip) => obter('/api/meu/link', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ email: 'bruno@codigo.test' }) });
@@ -90,7 +90,7 @@ executar(async () => {
     verificar('um código errado não entra', r.status === 400 && !r.headers.getSetCookie().some((linha) => linha.startsWith('ca_cliente=')));
     r = await tentar(`${codigo.slice(0, 3)} ${codigo.slice(3)}`);
     const sessaoDoBruno = r.headers.getSetCookie().find((linha) => linha.startsWith('ca_cliente='))?.split(';')[0] ?? '';
-    verificar('o código certo (com o espaço) entra', r.status === 200 && (await texto('/meu/', sessaoDoBruno)).includes('Olá, Bruno'));
+    verificar('o código certo (com o espaço) entra', r.status === 200 && saudou(await texto('/meu/', sessaoDoBruno), 'Bruno'));
     verificar('e só serve uma vez', (await tentar(codigo)).status === 400);
 
     await pedirCodigo('203.0.113.2');

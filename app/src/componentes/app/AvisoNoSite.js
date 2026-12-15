@@ -1,133 +1,224 @@
 'use client';
 
-import { useState } from 'react';
-import { MAXIMO_AVISO, agoraEmLisboa, avisoVisivel, diaPorExtenso, somarDias } from '@/lib/agenda/disponibilidade';
-import { pedirMeu } from './pedirMeu';
-
-const diaEMes = (dia) => diaPorExtenso(dia, { day: 'numeric', month: 'long' });
+import { useEffect, useId, useRef, useState } from 'react';
+import { MAXIMO_AVISO, avisoVisivel } from '@/lib/agenda/disponibilidade';
+import Gaveta from './Gaveta';
+import { useAvisar } from './Recados';
+import { MOLA, abanar, animar, vibrar } from './animar';
+import { diaEMes, somarDias } from './agendaDaApp';
 
 // Textos prontos: ficam com as datas escolhidas, e podem ser mudados à vontade. Numa clínica, no plural, como no site.
-const MODELOS_CLINICA = [
-  { nome: 'Férias', texto: (ate) => `Estamos de férias até ${diaEMes(ate)}. Respondemos às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
-  { nome: 'Ausência', texto: (ate) => `Estamos ausentes até ${diaEMes(ate)}. Voltamos a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
-];
-const MODELOS = [
-  { nome: 'Férias', texto: (ate) => `Estou de férias até ${diaEMes(ate)}. Respondo às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
-  { nome: 'Ausência', texto: (ate) => `Estou ausente até ${diaEMes(ate)}. Volto a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
-];
+const MODELOS = {
+  individual: [
+    { id: 'ferias', nome: 'Férias', texto: (ate) => `Estou de férias até ${diaEMes(ate)}. Respondo às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
+    { id: 'ausencia', nome: 'Ausência', texto: (ate) => `Estou ausente até ${diaEMes(ate)}. Volto a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
+  ],
+  clinica: [
+    { id: 'ferias', nome: 'Férias', texto: (ate) => `Estamos de férias até ${diaEMes(ate)}. Respondemos às mensagens a partir de ${diaEMes(somarDias(ate, 1))}.` },
+    { id: 'ausencia', nome: 'Ausência', texto: (ate) => `Estamos ausentes até ${diaEMes(ate)}. Voltamos a dar consultas a partir de ${diaEMes(somarDias(ate, 1))}.` },
+  ],
+};
 
-// Um aviso no topo do site, com datas: aparece e desaparece sozinho. Na app, é uma linha que abre ao tocar (usa-se
-// poucas vezes por ano); com um aviso guardado, começa aberta, para se ver o que o site mostra.
-export default function AvisoNoSite({ inicial, publicado, clinica = false }) {
-  const hoje = agoraEmLisboa().dia;
-  const [aviso, setAviso] = useState(inicial);
-  const [aberto, setAberto] = useState(Boolean(inicial));
-  const [rascunho, setRascunho] = useState(inicial ?? { texto: '', de: hoje, ate: '' });
-  const [mensagem, setMensagem] = useState(null);
+// Quando aparece, por baixo da faixa
+function Quando({ aviso, hoje, publicado }) {
+  if (!publicado) {
+    return (
+      <p>
+        <b>
+          De {diaEMes(aviso.de)} a {diaEMes(aviso.ate)}
+        </b>
+        , quando o site estiver no ar.
+      </p>
+    );
+  }
+  if (avisoVisivel(aviso)) {
+    return (
+      <p>
+        <b>No site agora</b>, até {diaEMes(aviso.ate)}.
+      </p>
+    );
+  }
+  if (aviso.de > hoje) {
+    return (
+      <p>
+        <b>Aparece a {diaEMes(aviso.de)}</b>, até {diaEMes(aviso.ate)}.
+      </p>
+    );
+  }
+  return (
+    <p>
+      <b>Já acabou.</b>
+    </p>
+  );
+}
+
+/**
+ * «Vais estar fora?», no fim do «Hoje»: um aviso no cimo do site, com datas, que aparece e desaparece sozinho (as férias,
+ * uma ausência). Sem aviso, um cartão com «Pôr um aviso»; com ele, a faixa como o site a mostra. Muda-se numa gaveta.
+ * aviso e aberto vêm de cima (componentes/app/MeuConsultorio.js): a faixa no site, na aba «O site», abre a mesma gaveta.
+ * aoMudar(aviso ou null) guarda e devolve { ok, erro }.
+ */
+export default function AvisoNoSite({ aviso, aoMudar, aberto, aoAbrir, publicado, clinica, hoje }) {
+  const avisar = useAvisar();
+  const id = useId();
+  const formulario = useRef(null);
+  const cartaz = useRef(null);
+  const area = useRef(null);
+  const vazio = { texto: '', de: hoje, ate: '' };
+  const [rascunho, setRascunho] = useState(aviso ?? vazio);
+  const [modelo, setModelo] = useState(null);
+  const [erro, setErro] = useState(null);
   const [ocupado, setOcupado] = useState(false);
 
-  async function guardar(mudanca, textoOk) {
-    setOcupado(true);
-    setMensagem(null);
-    const resultado = await pedirMeu({ aviso: mudanca });
-    setOcupado(false);
-    if (!resultado.ok) {
-      setMensagem({ tipo: 'erro', texto: resultado.erro ?? 'Não foi possível guardar.' });
-      return;
+  // Cada vez que a gaveta abre, começa do aviso guardado
+  const [abertoAntes, setAbertoAntes] = useState(aberto);
+  if (aberto !== abertoAntes) {
+    setAbertoAntes(aberto);
+    if (aberto) {
+      setRascunho(aviso ?? vazio);
+      setModelo(null);
+      setErro(null);
     }
-    setAviso(resultado.aviso);
-    if (!resultado.aviso) setRascunho({ texto: '', de: hoje, ate: '' });
-    setMensagem({ tipo: 'ok', texto: textoOk });
   }
 
-  function usarModelo(modelo) {
+  // O cartaz entra com uma mola quando o aviso muda (ao abrir a app, já lá está)
+  const chave = aviso ? `${aviso.de}|${aviso.ate}|${aviso.texto}` : '';
+  const chaveAntes = useRef(chave);
+  useEffect(() => {
+    if (chaveAntes.current === chave) return;
+    chaveAntes.current = chave;
+    if (chave) animar(cartaz.current, [{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: MOLA });
+  }, [chave]);
+
+  const mudar = (mudanca) => setRascunho((atual) => ({ ...atual, ...mudanca }));
+
+  // Os modelos precisam do último dia: «Estou de férias até…», e do dia a seguir, para as respostas
+  function usarModelo(escolha) {
     if (!rascunho.ate) {
-      setMensagem({ tipo: 'erro', texto: 'Escolhe primeiro o último dia.' });
+      setErro('Escolhe primeiro o último dia.');
+      abanar(document.getElementById(`${id}-ate`));
       return;
     }
-    setMensagem(null);
-    setRascunho({ ...rascunho, texto: modelo.texto(rascunho.ate) });
+    setErro(null);
+    setModelo(escolha.id);
+    mudar({ texto: escolha.texto(rascunho.ate) });
+    animar(area.current, [{ backgroundColor: '#FDF0E2' }, { backgroundColor: '#FFFFFF' }], { duration: 900 });
+    vibrar(6);
+  }
+
+  async function guardar(novo) {
+    setOcupado(true);
+    setErro(null);
+    const resultado = await aoMudar(novo);
+    setOcupado(false);
+    if (!resultado.ok) {
+      setErro(resultado.erro ?? 'Não foi possível guardar.');
+      abanar(formulario.current);
+      return;
+    }
+    aoAbrir(false);
+    vibrar(novo ? 14 : 10);
+    if (!novo) avisar('Aviso tirado do site.');
+    else if (publicado) avisar('Guardado. O aviso aparece no site nos dias que escolheste.');
+    else avisar(`Guardado. Vai aparecer quando ${clinica ? 'o site' : 'o teu site'} for publicado.`);
   }
 
   const enviar = (evento) => {
     evento.preventDefault();
-    guardar(rascunho, publicado ? 'Guardado. O aviso aparece no site nos dias que escolheste.' : `Guardado. Vai aparecer quando ${clinica ? 'o site' : 'o teu site'} for publicado.`);
+    guardar({ texto: rascunho.texto, de: rascunho.de, ate: rascunho.ate });
   };
 
   return (
-    <details className="grupo grupo--dobravel" open={aberto} onToggle={(evento) => setAberto(evento.currentTarget.open)}>
-      <summary>
-        <span className="dobravel__titulo">
-          <h2 id="t-aviso">Aviso no site</h2>
-          <span>Para as férias ou uma ausência</span>
-        </span>
-      </summary>
-      <p className="campo__ajuda">Aparece no topo do site nos dias que escolheres, e desaparece sozinho.</p>
-
-      {aviso && (
-        <div className="aviso-atual">
-          <p>{aviso.texto}</p>
-          <p>
-            {avisoVisivel(aviso) ? 'No site agora' : aviso.de > hoje ? `Aparece a ${diaEMes(aviso.de)}` : 'Já acabou'}, até {diaEMes(aviso.ate)}.
-          </p>
-        </div>
-      )}
-
-      <form className="grupo__campos" onSubmit={enviar} noValidate>
-        <div className="formulario-linha">
-          <div className="campo">
-            <label htmlFor="aviso-de">Primeiro dia</label>
-            <input id="aviso-de" type="date" min={hoje} value={rascunho.de} onChange={(evento) => setRascunho({ ...rascunho, de: evento.target.value })} />
-          </div>
-          <div className="campo">
-            <label htmlFor="aviso-ate">Último dia</label>
-            <input
-              id="aviso-ate"
-              type="date"
-              min={rascunho.de || hoje}
-              value={rascunho.ate}
-              onChange={(evento) => setRascunho({ ...rascunho, ate: evento.target.value })}
-            />
-          </div>
-        </div>
-        <div className="campo">
-          <label htmlFor="aviso-texto">Texto do aviso</label>
-          <p className="campo__ajuda" id="aviso-texto-ajuda">
-            Até {MAXIMO_AVISO} caracteres. Podes começar por um destes:
-          </p>
-          <div className="fichas">
-            {(clinica ? MODELOS_CLINICA : MODELOS).map((modelo) => (
-              <button key={modelo.nome} type="button" className="ficha ficha--pequena" onClick={() => usarModelo(modelo)}>
-                {modelo.nome}
-              </button>
-            ))}
-          </div>
-          <textarea
-            id="aviso-texto"
-            rows={3}
-            maxLength={MAXIMO_AVISO}
-            aria-describedby="aviso-texto-ajuda"
-            value={rascunho.texto}
-            onChange={(evento) => setRascunho({ ...rascunho, texto: evento.target.value })}
-          />
-        </div>
-        <div className="acoes">
-          <button className="botao botao--tinta" type="submit" disabled={ocupado}>
-            {aviso ? 'Guardar o aviso' : 'Pôr o aviso no site'}
-          </button>
-          {aviso && (
-            <button className="botao botao--contorno" type="button" disabled={ocupado} onClick={() => guardar(null, 'Aviso tirado do site.')}>
-              Tirar o aviso
+    <section className="m-fora" aria-labelledby="t-fora">
+      <h2 className="m-titulo-seccao" id="t-fora">
+        Vais estar fora?
+      </h2>
+      {aviso ? (
+        <div className="m-fora__cartaz" ref={cartaz}>
+          <p className="m-fora__legenda">{clinica ? 'Assim, no cimo do site' : 'Assim, no cimo do teu site'}</p>
+          <p className="m-fora__faixa">{aviso.texto}</p>
+          <div className="m-fora__pe">
+            <Quando aviso={aviso} hoje={hoje} publicado={publicado} />
+            <button type="button" className="m-texto-botao" onClick={() => aoAbrir(true)}>
+              Mudar
             </button>
-          )}
+          </div>
         </div>
-      </form>
-
-      {mensagem && (
-        <p className={`aviso aviso--${mensagem.tipo}`} role="status">
-          {mensagem.texto}
-        </p>
+      ) : (
+        <div className="m-fora__vazio">
+          <p>Um aviso no cimo do site, nos dias que escolheres. Desaparece sozinho.</p>
+          <button type="button" className="botao botao--tinta botao--pequeno" onClick={() => aoAbrir(true)}>
+            Pôr um aviso
+          </button>
+        </div>
       )}
-    </details>
+
+      <Gaveta
+        aberta={aberto}
+        aoFechar={() => aoAbrir(false)}
+        titulo="Aviso no site"
+        texto="Para as férias ou uma ausência. Aparece no cimo do site nos dias que escolheres, e desaparece sozinho. Nesses dias, as horas livres saem do site."
+        acoes={
+          <>
+            <button type="submit" form={`${id}-form`} className="botao botao--tinta" disabled={ocupado}>
+              {aviso ? 'Guardar o aviso' : 'Pôr o aviso no site'}
+            </button>
+            {aviso && (
+              <button type="button" className="botao botao--contorno" disabled={ocupado} onClick={() => guardar(null)}>
+                Tirar o aviso
+              </button>
+            )}
+          </>
+        }
+      >
+        <form id={`${id}-form`} className="m-formulario" ref={formulario} onSubmit={enviar} noValidate>
+          <div className="m-dois-campos">
+            <div className="campo">
+              <label htmlFor={`${id}-de`}>Primeiro dia</label>
+              <input id={`${id}-de`} type="date" min={hoje} value={rascunho.de} onChange={(evento) => mudar({ de: evento.target.value })} />
+            </div>
+            <div className="campo">
+              <label htmlFor={`${id}-ate`}>Último dia</label>
+              <input id={`${id}-ate`} type="date" min={rascunho.de || hoje} value={rascunho.ate} onChange={(evento) => mudar({ ate: evento.target.value })} />
+            </div>
+          </div>
+          <div className="campo">
+            <span className="m-rotulo" id={`${id}-modelos`}>
+              Começar por um modelo
+            </span>
+            <div className="m-chips" role="group" aria-labelledby={`${id}-modelos`}>
+              {MODELOS[clinica ? 'clinica' : 'individual'].map((escolha) => (
+                <button key={escolha.id} type="button" className="m-chip" aria-pressed={modelo === escolha.id} onClick={() => usarModelo(escolha)}>
+                  {escolha.nome}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="campo">
+            <label htmlFor={`${id}-texto`}>Texto do aviso</label>
+            <textarea
+              id={`${id}-texto`}
+              ref={area}
+              rows={3}
+              maxLength={MAXIMO_AVISO}
+              aria-describedby={`${id}-conta`}
+              value={rascunho.texto}
+              onChange={(evento) => {
+                setModelo(null);
+                mudar({ texto: evento.target.value });
+              }}
+            />
+            <p className="m-contador" id={`${id}-conta`}>
+              {rascunho.texto.length}/{MAXIMO_AVISO}
+            </p>
+          </div>
+          {erro && (
+            <p className="m-erro" role="alert">
+              {erro}
+            </p>
+          )}
+        </form>
+      </Gaveta>
+    </section>
   );
 }

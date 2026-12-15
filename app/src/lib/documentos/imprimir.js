@@ -230,4 +230,4 @@ export async function paginaParaImprimir(peca, cliente, { origem, voltar, membro
 }
 
 // Para a app e para o painel: as peças que se podem abrir
-export const listaDePecas = () => Object.entries(PECAS).map(([peca, { titulo }]) => ({ peca, titulo }));
+export const listaDePecas = () => Object.entries(PECAS).map(([peca, { titulo, tipo }]) => ({ peca, titulo, tipo }));

@@ -1,6 +1,6 @@
 // O link de acesso por email: quem perdeu o acesso à app pede um link novo no ecrã de entrada, e recebe-o no email
 // que nos deu. A resposta é sempre a mesma, o link vale meia hora e uma vez, e não termina as outras sessões.
-const { abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperar, esperarPor, executar, fazerPedido, obter, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
+const { abrirBaseDeDados, arrancarApp, entrarNoPainel, entrarPeloLink, esperar, esperarPor, executar, fazerPedido, obter, saudou, servicoDeEmail, texto, verificar } = require('./ajudas.cjs');
 
 const linkDoEmail = (mensagem) => mensagem?.texto.match(/https?:\/\/[^\s"<]+\/meu\/entrar\?t=[A-Za-z0-9_-]+/)?.[0];
 const caminho = (link) => new URL(link).pathname + new URL(link).search;
@@ -46,9 +46,9 @@ executar(async () => {
     const entrada = await entrarPeloLink(link, { aparelho: entradaDoPainel.aparelho });
     verificar('o link do email abre a app', entrada.estado === 303 && entrada.local === '/meu/');
     const sessaoDoEmail = entrada.sessao;
-    verificar('com a sessão da Ana', (await texto('/meu/', sessaoDoEmail)).includes('Olá, Ana'));
+    verificar('com a sessão da Ana', saudou(await texto('/meu/', sessaoDoEmail), 'Ana'));
     verificar('depois de entrar, já não serve', (await abrir()) === '/meu/?erro=link');
-    verificar('a sessão aberta com o link do painel continua', (await texto('/meu/', sessaoDoPainel)).includes('Olá, Ana'));
+    verificar('a sessão aberta com o link do painel continua', saudou(await texto('/meu/', sessaoDoPainel), 'Ana'));
     verificar('e o link do painel, já usado, também não serve outra vez', (await obter(caminho(linkDoPainel))).headers.get('location') === '/meu/?erro=link');
 
     // ---------- Quem nunca teve link do painel ----------
@@ -56,7 +56,7 @@ executar(async () => {
     await chegaram(2);
     const linkDoBruno = linkDoEmail(correio.recebidos.find((mensagem) => mensagem.para.includes('bruno@exemplo.test')));
     const sessaoDoBruno = (await entrarPeloLink(linkDoBruno)).sessao;
-    verificar('quem nunca recebeu link do painel também entra', (await texto('/meu/', sessaoDoBruno)).includes('Olá, Bruno'));
+    verificar('quem nunca recebeu link do painel também entra', saudou(await texto('/meu/', sessaoDoBruno), 'Bruno'));
 
     // ---------- Fora do prazo ----------
     base.bd.prepare('UPDATE links_email SET expira = ? WHERE cliente_id = ?').run(Date.now() - 1000, bruno.id);

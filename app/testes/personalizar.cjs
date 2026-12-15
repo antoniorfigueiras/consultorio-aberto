@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const {
-  APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fotografia, guardarNoPainel, json, obter, publicar, texto, verificar,
+  APP, abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fotografia, guardarNoPainel, json, obter, publicar, saudou, texto, verificar,
 } = require('./ajudas.cjs');
 
 const RESPOSTAS = {
@@ -221,8 +221,8 @@ executar(async () => {
     html = await texto('/meu/', await entrarComoCliente(admin, clinica.id));
     verificar(
       'a app da clínica cumprimenta pelo nome inteiro e as vagas vão no plural',
-      html.includes('Olá, <!-- -->Clínica Mente Serena') || html.includes('Olá, Clínica Mente Serena'),
-      html.match(/Olá, [^<]*(<!-- -->)?[^<]*/)?.[0],
+      saudou(html, 'Clínica Mente Serena'),
+      html.match(/(Bom dia|Boa tarde|Boa noite), [^<]*/)?.[0],
     );
     verificar('com "Aceitamos novos pacientes" e o site da clínica', html.includes('Aceitamos novos pacientes') && !html.includes('Aceito novos pacientes') && html.includes('Editar o site'));
     verificar('a imagem para partilhar não leva uma cédula vazia', !html.includes('Cédula n.º  ·') && !html.includes('Cédula n.º · '));
