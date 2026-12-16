@@ -24,7 +24,7 @@ Por ordem de peso:
 | 8 | Nenhuma prova verdadeira | A página toda | Ainda não há clientes, por isso não há opiniões (e a Ordem não as deixa nos sites dos psicólogos). Mas há provas que já existem e não aparecem: os exemplos inteiros, a calculadora, os guias |
 | 9 | Pílulas numeradas e formas orgânicas de fundo | A abertura («1 Respondes…», «2 Revemos…», «3 Aprovas…») e as manchas verdes | Pequeno, mas soma-se ao resto |
 
-O que **não** é problema e deve ficar: a tipografia (não é a Inter), o verde-pinho da marca, o Experimenta (é o que a página tem de mais característico), o cartão da fila em forma de bilhete, e os desenhos dentro dos cartões de «O que tens».
+O que **não** é problema e deve ficar: a tipografia (não é a Inter), o verde-pinho da marca, o Experimenta (é o que a página tem de mais característico), o cartão da fila em forma de bilhete (mudado a 16/12/2026: secção 9), e os desenhos dentro dos cartões de «O que tens».
 
 ## 3. O que as fontes dizem
 
@@ -138,3 +138,16 @@ O que se experimentou no próprio logótipo:
 - **O acento do símbolo**: passou de um traço com as duas pontas iguais a um acento agudo a sério, em cunha, fino junto ao anel e redondo na ponta, a apontar ao centro do anel com a inclinação de antes. Foi a única mudança.
 
 Onde está: `pesquisa/marca/gerador/marca-v2.cjs` (a geometria, `G.acento`), os ficheiros da marca, os ícones e favicons da app (`app/scripts/icones.cjs`), o símbolo desenhado à mão no fundo do cabeçalho (`cabecalho.css`), nas aberturas antes de abrir e no `/comecar`, e as peças do marketing. Na mascote (`pesquisa/marca/mascote`), o acento é o braço: passou a ter a mesma forma de cunha em todas as poses (na pose «olá» coincide com o acento do símbolo), e o quadro foi desenhado outra vez.
+
+## 9. A segunda limpeza (16 de dezembro de 2026)
+
+O António achou que a porta da app e o bilhete da lista tinham cara de IA, e tinha razão. Na secção 1 dizia-se que o bilhete devia ficar: foi um erro. Prometia «o teu lugar na fila» e não mostrava lugar nenhum, e o picotado é um enfeite que se vê em muitas páginas geradas.
+
+- **O bilhete da lista** passou a um cartão liso: o preço de lançamento em grande, o email e o botão. Também na página das clínicas, com «Avisamos quando abrirmos».
+- **A porta da app** perdeu o arco, as almofadas, os brilhos, a luz no chão e a placa pendurada. Ficou a ideia: uma moldura direita, uma folha de uma cor e a fotografia do consultório lá dentro. A lista de espera e o aviso das férias dizem-se no texto ao lado. Os ícones «Hoje» e «O site» da barra acompanham.
+- **As horas pedidas na app** eram bilhetes rodados com um carimbo: são cartões direitos, com as mesmas perguntas.
+- **O símbolo gigante em fundo** saiu das aberturas, da chamada final e da app. O símbolo fica no cabeçalho e no rodapé.
+- **O sublinhado à mão, as etiquetas com ponto e em maiúsculas, os tracinhos alperce e as pastilhas numeradas** saíram. Os títulos das páginas antes de abrir ficaram sem itálico.
+- **Os papéis inclinados com riscos cinzentos** deram lugar a uma folha direita, com o começo do consentimento.
+
+Por fazer: as peças do marketing e as imagens de partilha ainda têm o símbolo gigante e a palavra em itálico alperce (`marketing/identidade.md`).

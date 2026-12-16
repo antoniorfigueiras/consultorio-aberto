@@ -92,6 +92,23 @@ export default async function PaginaCliente({ params }) {
               <EstatisticasSite resumo={resumoEstatisticas(cliente.id, { textos: cliente.dados.textos ?? [] })} titulo="O site nos últimos 30 dias" />
             </div>
           )}
+          {/* Quem já tem site: o que passar para o novo, antes de o enviar para aprovação */}
+          {cliente.dados.siteAtual && cliente.estado === 'por_rever' && (
+            <div data-painel="pedido">
+              <section className="grupo" aria-labelledby="t-site-atual">
+                <h2 id="t-site-atual">Já tem site</h2>
+                <p>
+                  <a href={`https://${cliente.dados.siteAtual}`} target="_blank" rel="noopener noreferrer">
+                    {cliente.dados.siteAtual}
+                  </a>
+                </p>
+                <p>
+                  Passa os textos e as fotografias para o site novo e deixa de fora testemunhos e promessas. Se o domínio for do cliente, escreve-o em «Outros» e liga-o só
+                  depois da aprovação: até lá, o site antigo fica no ar.
+                </p>
+              </section>
+            </div>
+          )}
           {/* A aprovação do site pelo cliente, antes de pagar e de publicar (lib/pagamentos/aprovacao.js) */}
           {cliente.estado === 'por_rever' && (
             <div data-painel="pedido">

@@ -102,6 +102,18 @@ As respostas a esta pergunta valem mais do que a própria venda: dizem-te o que 
 
 ---
 
+## Nos grupos do Facebook: a pergunta (antes do Natal)
+
+É a primeira coisa a publicar, até 19 de dezembro, em dois grupos, pela página do projeto. Não leva ligação nenhuma: quer respostas, não visitas.
+
+> Pergunta para quem tem consultório ou dá consultas por conta própria: fora as consultas, o que vos tira mais tempo?
+>
+> Estou a fazer sites para psicólogos e quero perceber o que pesa mesmo, antes de decidir o que fazer a seguir. Pode ser qualquer coisa: a agenda, as faltas, as faturas, aparecer no Google, o site que ficou por acabar.
+
+A quem responder, uma pergunta de volta no próprio comentário («e como fazes hoje?»). As respostas vão para a tabela de `pesquisa/18-conversas.md`, sem nomes.
+
+---
+
 ## Nos grupos do Facebook: as ferramentas grátis
 
 Como a página «Consultório Aberto» (ver «Semana 2» em `primeiros-100.md`): um grupo por dia, as regras do grupo lidas antes e, se proibirem divulgação, um pedido ao administrador primeiro. Em cada grupo, a ligação com o nome dele no `?de=`, para veres no painel o que cada um trouxe.
@@ -139,6 +151,24 @@ Há duas versões de cada texto: alterna, para o mesmo texto nunca aparecer em d
 > Alguém aqui também demorou uma eternidade a montar o primeiro consentimento informado? Pusemos um modelo online que se preenche com os teus dados e sai pronto a imprimir. Tem a parte das consultas online e a dos menores com pais separados, que costumam faltar.
 >
 > Grátis, sem registo: consultorioaberto.pt/consentimento-informado?de=grupo-[nome-do-grupo]
+
+### O teste «O teu site está em ordem?»
+
+Para quem já tem consultório e site.
+
+**Versão A**
+
+> Para quem já tem site: juntámos em dez perguntas o que um site de psicologia deve ter à vista. A cédula, o registo na ERS, o NIF, o Livro de Reclamações, a privacidade, e também coisas práticas, como o contacto a um toque.
+>
+> No fim dá uma lista do que falta e de como se resolve, para tratarem vocês ou enviarem a quem vos fez o site. Não pede email nem guarda nada. consultorioaberto.pt/site-em-ordem?de=grupo-[nome-do-grupo]
+
+**Versão B**
+
+> Uma que é fácil de esquecer: com site, é preciso ter lá a ligação para o Livro de Reclamações Eletrónico, em destaque. O vosso tem?
+>
+> Fizemos um teste de dois minutos com isto e mais nove coisas, com a fonte de cada regra. consultorioaberto.pt/site-em-ordem?de=grupo-[nome-do-grupo]
+>
+> Se alguma regra vos parecer mal explicada, digam, que eu corrijo.
 
 ### O guia «Abrir consultório»
 

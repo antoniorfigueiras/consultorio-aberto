@@ -52,6 +52,8 @@ Desde 3/11/2026, o lançamento é para quatro profissões (`11-quatro-profissoes
 
 ## O primeiro ano, em três cenários
 
+> **Atenção (16/12/2026):** estes cenários contavam com quatro profissões e nunca foram testados com ninguém. O lançamento passou a ser só para psicólogos e, até hoje, não houve nenhuma conversa. Não servem de previsão: o «realista» (36) só volta a contar depois de o piloto mostrar quantos pagam. Sem conversas nem parcerias, só com publicações, o mais provável é ficar perto do pessimista (9) ou abaixo.
+
 O primeiro ano conta-se a partir do lançamento: de 20 de abril de 2027 a abril de 2028. A entrada já inclui o 1.º ano, por isso, neste ano, só entram entradas; as anuidades começam no 2.º. Os cenários contam as quatro profissões juntas: os preços são iguais para todas.
 
 ### O que se assume em cada cenário

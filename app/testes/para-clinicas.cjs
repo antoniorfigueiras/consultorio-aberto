@@ -21,7 +21,7 @@ executar(async () => {
     );
     verificar(
       'com a lista no primeiro ecrã, como a página principal, e o cabeçalho escuro',
-      html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && html.includes('<header class="topo topo--escuro">'),
+      html.includes('<section class="pre" id="lista"') && html.includes('class="inscricao"') && html.includes('/recursos/principal/pre-lancamento.css') && html.includes('<header class="topo topo--escuro">'),
     );
     verificar('as secções entram no menu do cabeçalho', ['A lista', 'O que muda numa clínica', 'Preço', 'Perguntas'].every((seccao) => html.includes(`data-seccao="${seccao}"`)));
     verificar(

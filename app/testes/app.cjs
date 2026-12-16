@@ -92,7 +92,7 @@ executar(async () => {
     await abrir('/meu/');
     await tocar('.m-vagas [data-vagas="poucas"]');
     await esperar(150);
-    verificar('tocar em «Poucas vagas» muda logo a porta e a ficha do site', (await avaliar(`document.querySelector('.m-cena').dataset.vagas`)) === 'poucas' && (await avaliar(`document.querySelector('.m-no-site').textContent`)).includes('Poucas vagas'));
+    verificar('tocar em «Poucas vagas» muda logo a porta e o que ela diz do site', (await avaliar(`document.querySelector('.m-cena').dataset.vagas`)) === 'poucas' && (await avaliar(`document.querySelector('.m-porta-texto').textContent`)).includes('O site diz «Poucas vagas»'));
     await esperarPor(() => dados().vagas === 'poucas', 4000);
     verificar('e guarda sozinho, sem botão', dados().vagas === 'poucas', dados().vagas);
     await esperarPor(async () => (await recado()).includes('Guardado'), 3000);

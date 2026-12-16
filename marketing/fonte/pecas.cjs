@@ -1549,8 +1549,9 @@ const imagemDePartilha = (frase, nota = 'Psicologia · Nutrição · Fisioterapi
 const PARTILHA = imagemDePartilha('Sites para profissionais de saúde, prontos em *3 dias úteis*.');
 const PARTILHA_CLINICAS = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.');
 // A da página do pré-lançamento, só para psicólogos (pesquisa/17): diz «Abrimos em breve», porque só se usa antes de abrir.
-// Desde 14/12/2026, com a promessa de abrir consultório, a mesma da abertura da página
-const PARTILHA_PSICOLOGOS = imagemDePartilha('Vais abrir *consultório*? Começa com tudo em ordem.', 'Para psicólogos · Abrimos em breve · consultorioaberto.pt');
+// Desde 16/12/2026, com a promessa nova da abertura da página. Se mudar, muda-se também a descrição da
+// imagem (o «alt») em pre-lancamento.html, lib/sites/modelo.js, /quanto-cobrar, /consentimento-informado e /site-em-ordem
+const PARTILHA_PSICOLOGOS = imagemDePartilha('Tu dás as consultas. Do site *tratamos* nós.', 'Para psicólogos · Abrimos em breve · consultorioaberto.pt');
 // A da página das clínicas antes de abrir, só de psicologia (app/modelos/principal/clinicas-pre-lancamento.html)
 const PARTILHA_CLINICAS_PSICOLOGIA = imagemDePartilha('Um site para a *clínica inteira*, pronto em 3 dias úteis.', 'Clínicas de psicologia · Abrimos em breve');
 

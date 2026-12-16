@@ -1,63 +1,14 @@
 /* A página principal antes de abrir (pre-lancamento.html; pesquisa/17): carrega depois de estilos.css e só tem o que é
-   dela. A abertura em verde-pinho, com o bilhete do lugar na fila (a lista) no primeiro ecrã, para se distinguir da
+   dela. A abertura em verde-pinho, com o próprio site (o Experimenta) no primeiro ecrã, para se distinguir da
    página do produto, que volta no dia do lançamento; e secções mais curtas. */
 
 /* ---------- A abertura ---------- */
-/* isolation: o traço alperce do sublinhado (z-index -1) fica por cima do fundo da secção, e não por baixo */
 .pre {
   position: relative;
   isolation: isolate;
-  padding: 28px 0 0;
+  padding: 28px 0 64px;
   background: var(--tinta);
   color: var(--areia);
-}
-
-/* O símbolo da marca (o anel e o traço), grande e quase transparente, num canto da abertura */
-.pre__fundo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.pre__simbolo {
-  position: absolute;
-  top: -70px;
-  right: -110px;
-  width: 340px;
-  color: var(--tinta-clara);
-}
-
-/* No computador, o anel emoldura o bilhete pelo lado direito */
-@media (min-width: 980px) {
-  .pre__simbolo {
-    top: 50%;
-    right: -170px;
-    width: 660px;
-    transform: translateY(-50%);
-  }
-}
-
-/* O bilhete pousado na fronteira: a parte de baixo entra na secção seguinte, como um bilhete em cima da mesa */
-.bilhete {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -96px;
-}
-
-.pre + .seccao {
-  padding-top: calc(88px + 96px);
-}
-
-@media (min-width: 980px) {
-  .bilhete {
-    margin-bottom: -120px;
-  }
-
-  .pre + .seccao {
-    padding-top: calc(128px + 120px);
-  }
 }
 
 .pre__grelha {
@@ -68,7 +19,7 @@
 
 @media (min-width: 980px) {
   .pre {
-    padding: 72px 0 0;
+    padding: 72px 0 88px;
   }
 
   .pre__grelha {
@@ -91,6 +42,7 @@
 }
 
 .pre__sub {
+  text-wrap: pretty;
   max-width: 30em;
   margin-bottom: 12px;
   font-size: clamp(17px, 1.5vw, 20px);
@@ -98,148 +50,66 @@
   color: rgba(250, 247, 242, 0.86);
 }
 
-/* Os três passos, por baixo do título: o último é a garantia (vês antes de pagar) */
-.pre__passos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 4px 0 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.pre__passos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px 5px 5px;
-  border: 1px solid rgba(250, 247, 242, 0.18);
-  border-radius: 999px;
-  background: rgba(250, 247, 242, 0.08);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--areia);
-}
-
-.pre__passos span {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--luz);
-  color: var(--tinta);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* No telemóvel, as pastilhas ficavam uma por linha e empurravam o bilhete para fora do primeiro ecrã: passam a uma
-   pequena linha do tempo, com os números ligados por um traço fino */
-@media (max-width: 699.98px) {
-  .pre__passos {
-    display: grid;
-    gap: 10px;
-    margin: 2px 0 16px;
-  }
-
-  .pre__passos li {
-    position: relative;
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: 15px;
-  }
-
-  .pre__passos li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 24px;
-    left: 10px;
-    width: 2px;
-    height: 8px;
-    border-radius: 2px;
-    background: rgba(242, 166, 90, 0.55);
-  }
-}
-
 .pre__outras {
   font-size: 15px;
   color: rgba(250, 247, 242, 0.72);
 }
 
-/* ---------- O bilhete: o lugar na fila, com o formulário da lista ---------- */
-.bilhete {
-  padding: 24px 22px 20px;
-  border-radius: 24px;
+/* ---------- A inscrição na lista: o preço de lançamento, o email e o botão, num cartão liso (16/12/2026). Antes era um
+   bilhete, com o picotado e as meias-luas, que não dizia lugar nenhum ---------- */
+.inscricao {
+  padding: 26px 22px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
   background: var(--branco);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
   color: var(--tinta);
 }
 
 @media (min-width: 980px) {
-  .bilhete {
-    padding: 32px 32px 26px;
+  .inscricao {
+    padding: 34px 34px 28px;
   }
 }
 
-.bilhete__titulo {
-  margin-bottom: 6px;
+.inscricao__preco {
+  margin-bottom: 10px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--grafite);
+}
+
+.inscricao__preco strong {
+  margin-right: 6px;
+  font-family: var(--letra-titulos);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.inscricao__titulo {
+  margin-bottom: 8px;
   font-family: var(--letra-titulos);
   font-size: 30px;
   line-height: 1.1;
 }
 
-.bilhete__texto {
-  font-size: 15px;
+.inscricao__texto {
+  text-wrap: pretty;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--grafite);
 }
 
-.bilhete__contagem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--salva);
-  font-size: 14px;
+.inscricao__contagem {
+  margin-top: 10px;
+  font-size: 15px;
   font-weight: 600;
 }
 
-.bilhete__contagem b {
-  font-variant-numeric: tabular-nums;
-}
-
-/* O corte picotado de um bilhete: duas meias-luas da cor da abertura nas pontas e uma linha tracejada entre elas */
-.bilhete__corte {
-  position: relative;
-  height: 24px;
-  margin: 14px -22px 10px;
-  background:
-    radial-gradient(circle at 0 50%, var(--tinta) 11px, transparent 11.5px) left / 24px 24px no-repeat,
-    radial-gradient(circle at 100% 50%, var(--tinta) 11px, transparent 11.5px) right / 24px 24px no-repeat;
-}
-
-@media (min-width: 980px) {
-  .bilhete__corte {
-    margin-inline: -32px;
-  }
-}
-
-.bilhete__corte::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  left: 20px;
-  border-top: 2px dashed var(--borda);
-}
-
-.bilhete .lista__formulario {
-  margin: 0;
+.inscricao .lista__formulario {
+  margin: 22px 0 0;
   padding: 0;
   border: 0;
   background: none;
@@ -247,15 +117,15 @@
 }
 
 /* As clínicas inscrevem-se na página delas (/clinicas), com a lista: aqui, a caixa sai e o formulário fica mais curto */
-.bilhete .lista__clinica {
+.inscricao .lista__clinica {
   display: none;
 }
 
-.bilhete .lista__formulario .botao {
+.inscricao .lista__formulario .botao {
   width: 100%;
 }
 
-.bilhete__nota {
+.inscricao__nota {
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.5;
@@ -480,28 +350,34 @@
 }
 
 /* Os papéis (os da página completa, mais pequenos) */
-.ui-papeis-caixa .ui-papeis {
+/* Uma folha a sério, com o começo do documento: cortada em baixo, como quem a espreita */
+.ui-papel-caixa {
+  overflow: hidden;
+}
+
+.ui-papel {
+  display: grid;
+  gap: 8px;
   height: 100%;
+  margin: 16px 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-bottom: 0;
+  background: var(--branco);
+}
+
+.ui-papel p {
   margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--grafite);
 }
 
-.ui-papeis-caixa .ui-papeis__folha {
-  height: 132px;
-  padding: 14px;
-}
-
-.ui-papeis-caixa .ui-papeis__folha:first-child {
-  top: 16px;
-  left: 30%;
-}
-
-.ui-papeis-caixa .ui-papeis__folha:last-child {
-  top: 48px;
-  left: 6%;
-}
-
-.ui-papeis-caixa .ui-papeis__folha strong {
-  font-size: 15px;
+.ui-papel .ui-papel__titulo {
+  font-family: var(--letra-titulos);
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--tinta);
 }
 
 /* O preço: no telemóvel, o texto, o cartão e depois o piloto e as clínicas; a partir de 900 px, o texto e o piloto à
@@ -602,7 +478,7 @@
   margin-top: 16px;
 }
 
-/* A barra fixa do telemóvel: escondida enquanto o bilhete da lista está no ecrã (o script no fim da página) */
+/* A barra fixa do telemóvel: escondida enquanto o formulário da lista está no ecrã (o script no fim da página) */
 .barra-movel {
   transition: transform 0.25s ease, visibility 0s;
 }
@@ -620,7 +496,7 @@
   }
 }
 
-/* ---------- A página das clínicas antes de abrir (clinicas-pre-lancamento.html), com a abertura e o bilhete desta:
+/* ---------- A página das clínicas antes de abrir (clinicas-pre-lancamento.html), com a abertura e a inscrição desta:
    «O que muda numa clínica» com a clínica de exemplo ao lado (no computador, a acompanhar os pontos) ---------- */
 .clinicas-pre__muda {
   display: grid;
@@ -633,6 +509,7 @@
 }
 
 .clinicas-pre__cabeca h2 {
+  text-wrap: balance;
   margin-bottom: 0;
 }
 
@@ -938,4 +815,272 @@
 /* As perguntas na mesma faixa de «Quem está por trás», sem outra cor de fundo pelo meio */
 .pre__seccao--seguida {
   padding-top: 0;
+}
+
+/* ---------- Para quem já tem site (16/12/2026): o texto e, ao lado, uma folha com o que vem e o que fica para trás. Uma
+   coluna no telemóvel, duas a partir de 900 px ---------- */
+.mudanca {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.mudanca__texto h2 {
+  margin-bottom: 18px;
+}
+
+.mudanca__texto p {
+  max-width: 32em;
+  margin-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--grafite);
+}
+
+.mudanca__texto .botao {
+  margin-top: 8px;
+}
+
+.mudanca__folha {
+  padding: 26px 22px;
+  border-radius: 22px;
+  background: var(--branco);
+}
+
+.mudanca__folha h3 {
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.mudanca__folha ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mudanca__folha ul + h3 {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--borda);
+}
+
+.mudanca__folha li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.mudanca__folha svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--verde);
+}
+
+.mudanca__fica li,
+.mudanca__fica svg {
+  color: var(--grafite);
+}
+
+@media (min-width: 900px) {
+  .mudanca {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 64px;
+  }
+
+  .mudanca__folha {
+    padding: 36px 36px 38px;
+  }
+}
+
+/* ---------- A abertura com o Experimenta (16/12/2026): o nome e o site no primeiro ecrã, em verde-pinho, e a lista na
+   secção a seguir. A grelha é a da secção Experimenta (estilos.css); aqui, as cores para o fundo escuro ---------- */
+.pre--experimenta {
+  padding-bottom: 64px;
+}
+
+/* O site em ecrã inteiro tem de ficar por cima do cabeçalho: com o isolation da .pre, ficava por baixo */
+.pre--experimenta.experimenta--inteiro {
+  isolation: auto;
+}
+
+.pre--experimenta h1 {
+  font-size: clamp(42px, 5.6vw, 76px);
+}
+
+.pre--experimenta .pre__sub {
+  margin-bottom: 0;
+}
+
+/* As linhas equilibradas: sem uma palavra sozinha na última, e o título a partir entre as duas frases */
+.pre--experimenta h1,
+.pre--experimenta .pre__sub,
+.pre--experimenta .experimenta__nota,
+.lugar h2 {
+  text-wrap: balance;
+}
+
+.pre--experimenta .experimenta__nome label {
+  margin-bottom: 12px;
+  color: var(--areia);
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pre--experimenta legend {
+  color: rgba(250, 247, 242, 0.82);
+}
+
+.pre--experimenta .experimenta__nome input {
+  border-color: transparent;
+}
+
+.pre--experimenta .experimenta__proposta::after {
+  border-color: transparent;
+}
+
+.pre--experimenta .experimenta__cartao:hover .experimenta__proposta::after {
+  border-color: rgba(242, 166, 90, 0.6);
+}
+
+.pre--experimenta .experimenta__proposta[aria-pressed='true']::after {
+  border-color: var(--luz);
+  box-shadow: inset 0 0 0 1.5px var(--luz);
+}
+
+.pre--experimenta .experimenta__surpresa,
+.pre__continuar {
+  border: 1.5px solid rgba(250, 247, 242, 0.32);
+  background: transparent;
+  color: var(--areia);
+}
+
+.pre--experimenta .experimenta__surpresa:hover,
+.pre__continuar:hover {
+  border-color: var(--areia);
+}
+
+.pre--experimenta .experimenta__nota {
+  color: rgba(250, 247, 242, 0.74);
+}
+
+.pre__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* No site em ecrã inteiro (telemóvel): o botão da lista e, por baixo, o «Continuar» numa ligação */
+.experimenta__continuar {
+  display: block;
+  padding: 12px 0 2px;
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 699.98px) {
+  .pre--experimenta {
+    padding-bottom: 48px;
+  }
+
+  .pre--experimenta .selo {
+    margin-bottom: 14px;
+  }
+
+  .pre--experimenta h1 {
+    margin-bottom: 14px;
+  }
+
+  /* As propostas logo por baixo do nome: a legenda fica só para os leitores de ecrã */
+  .pre--experimenta legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (min-width: 980px) {
+  .pre--experimenta {
+    padding: 56px 0 88px;
+  }
+
+}
+
+/* ---------- A lista, depois de se ver o site. No telemóvel, o formulário vem logo a seguir ao título, para o campo do email
+   ficar à vista em «Guardar o meu lugar»; no computador, o texto fica todo à esquerda ---------- */
+.lugar__grelha {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.lugar h2 {
+  margin-bottom: 18px;
+}
+
+.lugar__texto p,
+.lugar__mais p {
+  max-width: 33em;
+  margin-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--grafite);
+}
+
+.lugar__texto p:last-child,
+.lugar__mais p:last-child {
+  margin-bottom: 0;
+}
+
+.lugar__mais strong,
+.lugar__guia a {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.lugar__guia a {
+  text-decoration-color: var(--luz);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pre--experimenta + noscript + .seccao,
+.pre--experimenta + .seccao {
+  padding-top: 72px;
+}
+
+@media (min-width: 980px) {
+  .lugar__grelha {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 16px 80px;
+  }
+
+  .lugar__texto {
+    align-self: end;
+  }
+
+  .lugar .inscricao {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .lugar__mais {
+    align-self: start;
+  }
+
+  .pre--experimenta + noscript + .seccao,
+  .pre--experimenta + .seccao {
+    padding-top: 112px;
+  }
 }

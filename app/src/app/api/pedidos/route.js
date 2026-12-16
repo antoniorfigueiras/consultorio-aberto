@@ -131,7 +131,7 @@ export async function POST(pedido) {
   after(() =>
     notificarAdmin({
       titulo: 'Pedido novo',
-      texto: `${cliente.dados.nome} · ${cliente.dados.titulo}${cliente.dados.dominioPorNos ? ` · pediu ${cliente.dados.dominioPorNos.dominio}` : ''}`,
+      texto: `${cliente.dados.nome} · ${cliente.dados.titulo}${cliente.dados.dominioPorNos ? ` · pediu ${cliente.dados.dominioPorNos.dominio}` : ''}${cliente.dados.siteAtual ? ' · já tem site' : ''}`,
       url: `/painel/${cliente.id}`,
       tag: `pedido-${cliente.id}`,
     }),

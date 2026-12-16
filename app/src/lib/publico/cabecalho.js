@@ -10,6 +10,7 @@ const escapar = (texto) => String(texto).replace(/&/g, '&amp;').replace(/</g, '&
 const FERRAMENTAS = [
   { chave: 'calculadora', ligacao: '/quanto-cobrar', nome: 'Quanto cobrar', descricao: 'A calculadora do preço da consulta' },
   { chave: 'consentimento', ligacao: '/consentimento-informado', nome: 'Consentimento informado', descricao: 'Pronto a imprimir, com os teus dados' },
+  { chave: 'teste', ligacao: '/site-em-ordem', nome: 'O teu site está em ordem?', descricao: 'Dez perguntas para quem já tem site' },
   { chave: 'guias', ligacao: '/guias', nome: 'Guias', descricao: 'Para quem abre consultório' },
 ];
 
@@ -25,6 +26,7 @@ const LIGACOES_DO_PRE = [
   ['#experimenta', 'Experimenta'],
   ['#inclui', 'O que inclui'],
   ['#desenhos', 'Os desenhos'],
+  ['#ja-tens-site', 'Já tens site?'],
   ['#preco', 'Preço'],
 ];
 
@@ -35,7 +37,7 @@ const SETA_PARA_TRAS = seta('M16 10H5M9 5l-5 5 5 5');
 
 /**
  * O HTML do cabeçalho.
- * pagina: inicio (a página principal), pre (a página principal antes de abrir), calculadora, consentimento, guias (a lista e cada guia), clinicas
+ * pagina: inicio (a página principal), pre (a página principal antes de abrir), calculadora, consentimento, teste, guias (a lista e cada guia), clinicas
  * (a página das clínicas depois de abrir) ou texto (os textos legais, as mensagens da lista e as clínicas antes de abrir). antesDeAbrir: no pré-lançamento, os botões levam à lista em vez do /comecar.
  * topo: { ligacao, texto } do botão do cabeçalho no computador; chamada: { ligacao, texto } do botão do menu.
  */
@@ -61,7 +63,7 @@ export function cabecalhoDoSite({ pagina, antesDeAbrir, topo, chamada }) {
   const escuro = pagina !== 'inicio' && pagina !== 'clinicas';
   return `<header class="topo${inicio ? ' topo--inicio' : ''}${escuro ? ' topo--escuro' : ''}">
   <div class="topo__linha">
-    <a class="topo__logo" href="${pagina === 'pre' ? '#lista' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
+    <a class="topo__logo" href="${pagina === 'pre' ? '#experimenta' : inicio ? '#inicio' : '/'}"><img src="/recursos/partilhado/marca/logotipo-${escuro ? 'escuro' : 'claro'}.svg" alt="Consultório Aberto" width="223" height="32"></a>${ligacoes}
     <a class="topo__botao" href="${escapar(botaoDoTopo.ligacao)}">${escapar(botaoDoTopo.texto)}</a>
     <details class="topo__menu">
       <summary class="topo__menu-botao"><span class="topo__menu-icone" aria-hidden="true"><i></i><i></i><b></b></span><span class="topo__menu-abrir">Menu</span><span class="topo__menu-fechar">Fechar</span></summary>

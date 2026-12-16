@@ -433,7 +433,7 @@ executar(async () => {
     app = await arrancarApp({ pasta: app.pasta, env: { CONSULTORIO_PRE_LANCAMENTO: 'sim', CONSULTORIO_SEM_DOIS_PASSOS: 'sim' } });
     const [nomeDaSessao, valorDaSessao] = (await entrarNoPainel()).split('=');
     await pedir('Network.setCookie', { name: nomeDaSessao, value: valorDaSessao, domain: '127.0.0.1', path: '/' });
-    await verificarPaginas(['/', '/quanto-cobrar', '/lancamento/obrigado', '/comecar', '/painel/'], ' (pré-lançamento)');
+    await verificarPaginas(['/', '/quanto-cobrar', '/site-em-ordem', '/site-em-ordem?cedula=nao&ers=sim&identificacao=sim&livro=nao&privacidade=sim&testemunhos=sim&contacto=sim&preco=nao&atual=sim&dominio=nao-sei', '/lancamento/obrigado', '/comecar', '/painel/'], ' (pré-lançamento)');
   } finally {
     // Fechar pelo protocolo fecha também os processos filhos (matar só o processo deixava-os abertos, a segurar o perfil)
     try {

@@ -461,7 +461,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
       principalBotao: 'Vê o teu site em 3 minutos',
       secundarioLigacao: '/exemplo',
       secundarioBotao: 'Ver um site de exemplo',
-      chamadaTituloHtml: 'Abre o teu consultório <em>esta semana</em>.',
+      chamadaTituloHtml: 'Abre o teu consultório esta semana.',
       chamadaTexto: 'Grátis para experimentar. Vês o site pronto antes de pagar.',
       chamadaLigacao: '/comecar',
       chamadaBotao: 'Vê o teu site em 3 minutos',
@@ -483,7 +483,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     // Antes de abrir, o /comecar dá para experimentar (o último passo inscreve na lista)
     secundarioLigacao: '/comecar',
     secundarioBotao: 'Experimenta: vê o teu site a nascer',
-    chamadaTituloHtml: 'Sê dos primeiros a <em>abrir o consultório</em>.',
+    chamadaTituloHtml: 'Do site tratamos nós.',
     chamadaTexto: 'Inscreve-te na lista e avisamos-te no dia em que abrirmos.',
     chamadaLigacao: '#lista',
     chamadaBotao: 'Avisa-me no lançamento',
@@ -493,7 +493,7 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
     <div class="contentor lista">
       <div class="lista__texto">
         <p class="sobretitulo">Abrimos em breve</p>
-        <h2 id="t-lista">Queres saber <em>primeiro</em>?</h2>
+        <h2 id="t-lista">Queres saber primeiro?</h2>
         <p>Deixa o teu email e avisamos-te no dia em que abrirmos. É só esse email: nada de newsletters.</p>
         <p>O email do lançamento sai pela ordem da lista. Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente.</p>
         <p>Entretanto, experimenta: <a href="/comecar">responde às perguntas e vê o teu site a nascer</a>. Ou vê <a href="/exemplo">o site de exemplo</a>.</p>
@@ -504,12 +504,12 @@ export function valoresDaPaginaPrincipal(de, colega = '') {
   };
 }
 
-// No bilhete da página do pré-lançamento (pre-lancamento.html): quantos psicólogos confirmados já estão na lista, só a
+// Na inscrição da página do pré-lançamento (pre-lancamento.html): quantos psicólogos confirmados já estão na lista, só a
 // partir de MINIMO_NA_CONTAGEM (um número pequeno afastava em vez de convencer). A campanha é para psicólogos (pesquisa/17).
 export const MINIMO_NA_CONTAGEM = 20;
 export function contagemDaListaHtml() {
   const psicologos = confirmadosDaLista().filter((inscrito) => inscrito.profissao === 'psicologia').length;
-  return psicologos >= MINIMO_NA_CONTAGEM ? `<p class="bilhete__contagem"><b>${psicologos}</b> psicólogos já estão na fila</p>` : '';
+  return psicologos >= MINIMO_NA_CONTAGEM ? `<p class="inscricao__contagem">${psicologos} psicólogos já estão na lista</p>` : '';
 }
 
 /**

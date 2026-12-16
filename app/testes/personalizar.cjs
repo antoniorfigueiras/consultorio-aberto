@@ -224,7 +224,7 @@ executar(async () => {
       saudou(html, 'Clínica Mente Serena'),
       html.match(/(Bom dia|Boa tarde|Boa noite), [^<]*/)?.[0],
     );
-    verificar('com "Aceitamos novos pacientes" e o site da clínica', html.includes('Aceitamos novos pacientes') && !html.includes('Aceito novos pacientes') && html.includes('Editar o site'));
+    verificar('com «A clínica aceita novos pacientes» e o site da clínica', html.includes('A clínica aceita novos pacientes.') && !html.includes('Aceitas novos pacientes') && html.includes('Editar o site'));
     verificar('a imagem para partilhar não leva uma cédula vazia', !html.includes('Cédula n.º  ·') && !html.includes('Cédula n.º · '));
 
     // ---------- O preço de uma clínica: até 5 profissionais; cada um a mais soma 30 € ----------

@@ -30,6 +30,7 @@ export default function sitemap() {
     ...doDiretorio,
     { url: `${base}/quanto-cobrar`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/consentimento-informado`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${base}/site-em-ordem`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/guias`, changeFrequency: 'monthly', priority: 0.6 },
     ...listaDeGuias().map((guia) => ({ url: `${base}/guias/${guia.slug}`, lastModified: guia.atualizado, changeFrequency: 'yearly', priority: 0.6 })),
     { url: `${base}/termos`, changeFrequency: 'yearly', priority: 0.2 },

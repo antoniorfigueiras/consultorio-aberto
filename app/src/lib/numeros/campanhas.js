@@ -7,6 +7,7 @@ export const PAGINAS_PRINCIPAIS = {
   calculadora: 'Calculadora',
   comecar: 'Começaram o site',
   consentimento: 'Consentimento grátis',
+  teste: 'Teste do site',
   guias: 'Guias',
   clinicas: 'Para clínicas',
 };

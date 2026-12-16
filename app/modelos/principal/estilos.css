@@ -45,11 +45,14 @@ h2 em {
 }
 
 /* ---------- Botões ---------- */
+/* Sem a borda e com a letra da página: num <button>, o browser punha as dele (Arial e um contorno cinzento) */
 .botao {
   gap: 10px;
   min-height: 54px;
   padding: 0 26px;
+  border: 0;
   border-radius: 999px;
+  font-family: inherit;
   font-size: 16px;
   letter-spacing: -0.005em;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
@@ -154,23 +157,11 @@ main.seccao {
 }
 
 .sobretitulo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--grafite);
-}
-
-.sobretitulo::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--luz);
 }
 
 .sobretitulo--claro {
@@ -222,46 +213,11 @@ main.seccao {
 /* O selo por cima do título: como os sobretítulos das secções (o ponto alperce e as versaletes), sem caixa, com o
    ponto a pulsar devagar */
 .selo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  display: block;
   margin-bottom: 26px;
   color: var(--grafite);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.selo__ponto {
-  position: relative;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--luz);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .selo__ponto::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--luz);
-    animation: selo-pulsar 2.4s ease-out infinite;
-  }
-
-  @keyframes selo-pulsar {
-    from {
-      opacity: 0.6;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: scale(3);
-    }
-  }
 }
 
 .heroi h1 {
@@ -269,23 +225,6 @@ main.seccao {
   font-size: clamp(50px, 7.6vw, 104px);
   line-height: 0.94;
   letter-spacing: -0.03em;
-}
-
-/* "aberto" em itálico, sublinhado com um traço alperce */
-.sublinhado {
-  position: relative;
-  white-space: nowrap;
-}
-
-/* O traço fica atrás das letras, junto à linha de base, para não tocar na linha de baixo */
-.sublinhado svg {
-  position: absolute;
-  z-index: -1;
-  left: -2%;
-  bottom: 0.15em;
-  width: 104%;
-  height: 0.14em;
-  color: var(--luz);
 }
 
 .heroi__sub {
@@ -2144,6 +2083,8 @@ main.seccao {
 
 .preco__etiqueta {
   display: inline-block;
+  justify-self: start;
+  align-self: flex-start;
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--salva);
@@ -2306,15 +2247,6 @@ main.seccao {
   background: var(--tinta);
   color: var(--areia);
   text-align: center;
-}
-
-/* O anel do símbolo, grande e quase transparente, ao fundo */
-.chamada__simbolo {
-  position: absolute;
-  top: -18%;
-  right: -10%;
-  width: min(560px, 80vw);
-  color: rgba(250, 247, 242, 0.05);
 }
 
 .chamada__conteudo {
@@ -3734,20 +3666,8 @@ html.experimenta-a-escrever .barra-movel {
 }
 
 .ponto {
-  padding: 26px 26px 28px;
-  border: 1px solid var(--borda);
-  border-radius: 22px;
-  background: var(--branco);
-}
-
-.ponto::before {
-  content: '';
-  display: block;
-  width: 28px;
-  height: 4px;
-  margin-bottom: 18px;
-  border-radius: 2px;
-  background: var(--luz);
+  padding: 20px 0 12px;
+  border-top: 1px solid var(--borda);
 }
 
 .ponto h3 {

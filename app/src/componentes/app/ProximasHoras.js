@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { horasDoProfissional } from '@/lib/agenda/agenda';
 import { SAIR, SUAVE, abanar, acabou, animar, movimentoReduzido, vibrar } from './animar';
 import { CURTOS, diaDaSemanaDe, diaPorExtenso, fecharDia as fecharDiaNaAgenda, marcarHora, numeroDoDia, plural, somarDias } from './agendaDaApp';
-import { bilheteDe, quandoPorExtenso } from './PedidasMeu';
+import { pedidaDe, quandoPorExtenso } from './PedidasMeu';
 
 const ROTULOS = { livre: 'Livre', pedida: 'Pedida', ocupada: 'Marcada' };
 const FORMAS = { contacto: 'pelo contacto (WhatsApp ou telefone)', link: 'na agenda online' };
@@ -60,7 +60,7 @@ function Contas({ livres, pedidas, ocupadas, semanas }) {
 /**
  * As próximas horas, no «Hoje»: as contas da semana, os dias (com um ponto por hora) e as horas do dia escolhido. Marcaste
  * por telefone? Toca na hora, e sai do site (vira-se, e fica riscada); «Fechar este dia» tira o dia inteiro (as horas
- * caem). Uma hora pedida leva ao bilhete dela. O ecrã muda logo, e guarda-se por trás; se não se guardar, volta atrás.
+ * caem). Uma hora pedida leva ao pedido dela. O ecrã muda logo, e guarda-se por trás; se não se guardar, volta atrás.
  * agenda: useAgenda(). aviso: o aviso no site (os dias dele não aparecem no site). irPara(aba): abre outra aba.
  */
 export default function ProximasHoras({ agenda: estado, clinica, semVagas, aviso, hoje, irPara }) {
@@ -135,12 +135,12 @@ export default function ProximasHoras({ agenda: estado, clinica, semVagas, aviso
   const foraPeloAviso = comAviso(dia);
 
   function tocarHora(h, botao) {
-    // Uma hora pedida responde-se no bilhete dela, lá em cima
+    // Uma hora pedida responde-se no cartão dela, lá em cima
     if (h.estado === 'pedida') {
-      const bilhete = bilheteDe(ativo, h.chave);
-      if (!bilhete) return;
-      bilhete.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'center' });
-      setTimeout(() => abanar(bilhete, 7), 350);
+      const pedida = pedidaDe(ativo, h.chave);
+      if (!pedida) return;
+      pedida.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => abanar(pedida, 7), 350);
       return;
     }
     const chave = `${ativo}~${h.chave}`;
@@ -277,7 +277,7 @@ export default function ProximasHoras({ agenda: estado, clinica, semVagas, aviso
                   type="button"
                   className={`m-hora m-hora--${h.estado}${online ? ' m-hora--online' : ''}`}
                   aria-label={`${h.hora}, ${ROTULOS[h.estado].toLowerCase()}${online ? ', online' : ''}: ${
-                    h.estado === 'pedida' ? 'responde no bilhete, lá em cima' : h.estado === 'ocupada' ? 'toca para a pôr livre' : 'toca para a marcar'
+                    h.estado === 'pedida' ? 'responde ao pedido, lá em cima' : h.estado === 'ocupada' ? 'toca para a pôr livre' : 'toca para a marcar'
                   }`}
                   onClick={(evento) => tocarHora(h, evento.currentTarget)}
                 >

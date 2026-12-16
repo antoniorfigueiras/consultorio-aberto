@@ -32,8 +32,8 @@ const NOMES_ANTIGOS = { vagas: 'hoje' };
 const ICONES = {
   hoje: (
     <>
-      <path d="M26 88V40a24 24 0 0 1 48 0v48M12 88h76" />
-      <path className="m-barra__detalhe" d="M62 58v8" />
+      <path d="M28 88V14h44v74M12 88h76" />
+      <path className="m-barra__detalhe" d="M60 50v8" />
     </>
   ),
   horario: (
@@ -45,7 +45,7 @@ const ICONES = {
   site: (
     <>
       <rect x="22" y="10" width="56" height="80" rx="12" />
-      <path d="M38 68V50a12 12 0 0 1 24 0v18z" />
+      <path d="M39 66V30h22v36z" />
       <path className="m-barra__detalhe" d="M42 79h16" />
     </>
   ),

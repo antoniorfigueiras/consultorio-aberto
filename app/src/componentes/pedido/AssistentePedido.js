@@ -943,6 +943,31 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
     </details>
   );
 
+  // Para quem já tem site: passamos os textos, as fotografias e o domínio para o novo, sem custo a mais (painel, «O pedido»)
+  const escolhaDoSiteAtual = (
+    <details className="dominio-opcional">
+      <summary>
+        {clinica ? 'Já têm site?' : 'Já tens site?'} <span className="campo__opcional">{respostas.siteAtual ? `(${respostas.siteAtual})` : '(opcional)'}</span>
+      </summary>
+      <p className="passo__ajuda">
+        Passamos os textos e as fotografias para o site novo, sem custo a mais. Se o domínio for {clinica ? 'vosso' : 'teu'}, fica o mesmo. O site antigo continua no ar até{' '}
+        {clinica ? 'aprovarem' : 'aprovares'} o novo.
+      </p>
+      <label htmlFor="r-site-atual">O endereço do site</label>
+      <input
+        id="r-site-atual"
+        type="text"
+        inputMode="url"
+        autoCapitalize="none"
+        spellCheck={false}
+        maxLength={200}
+        placeholder="Por exemplo, joanasilva.pt"
+        value={respostas.siteAtual ?? ''}
+        onChange={(evento) => mudar('siteAtual', evento.target.value)}
+      />
+    </details>
+  );
+
   const verEmGrande = (
     <button type="button" className="botao botao--contorno so-telemovel" onClick={() => setPreviaAberta(true)}>
       Ver o meu site em grande
@@ -1812,6 +1837,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 ).
               </label>
             </div>
+            {escolhaDoSiteAtual}
             {escolhaDoDominio}
             <details className="resumo-dobravel">
               <summary>Rever as respostas</summary>
@@ -1844,6 +1870,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             )}
             {verEmGrande}
             {listaDoResumo}
+            {escolhaDoSiteAtual}
             {escolhaDoDominio}
             <div className="caixa-verificacao">
               <input id="r-consentimento" type="checkbox" checked={consentimento} onChange={(evento) => setConsentimento(evento.target.checked)} />

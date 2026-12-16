@@ -7,13 +7,12 @@ import { SAIR, abanar, acabou, animar, movimentoReduzido, vibrar } from './anima
 import { DIAS, devolverHora, diaDaSemanaDe, diaEMes, diaPorExtenso, marcarHora } from './agendaDaApp';
 
 const ONDE = { consultorio: 'no consultório', online: 'online' };
-const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
 /** "Terça, 16 de dezembro, às 15:00", nos recados */
 export const quandoPorExtenso = ({ dia, hora }) => `${diaPorExtenso(dia)}, às ${hora}`;
 
-/** O bilhete de uma hora pedida no ecrã (para o encontrar a partir das próximas horas) */
-export const bilheteDe = (quem, chave) => document.querySelector(`[data-pedida="${CSS.escape(`${quem}~${chave}`)}"]`);
+/** O cartão de uma hora pedida no ecrã (para o encontrar a partir das próximas horas) */
+export const pedidaDe = (quem, chave) => document.querySelector(`[data-pedida="${CSS.escape(`${quem}~${chave}`)}"]`);
 
 /** As horas pedidas no site, de toda a equipa (numa clínica, quem usa a app responde por todos), por ordem */
 export function horasPedidas({ forma, agenda, pessoas }) {
@@ -45,64 +44,45 @@ function mensagemDeConfirmacao(h, { agenda, clinica, morada, linkSite }) {
 }
 
 /**
- * Uma hora pedida no site, como um bilhete: «Sim, tirar do site» põe-lhe o carimbo «Marcado» e ele sai para o lado;
- * «Não, volta ao site» tira-o para cima. responder(h, sim, sair) guarda e chama sair() quando é para sair do ecrã.
+ * Uma hora pedida no site, num cartão: «Sim, tirar do site» ou «Não, volta ao site». responder(h, sim, sair) guarda e chama
+ * sair() quando é para o cartão sair do ecrã.
  */
-function Bilhete({ h, clinica, responder }) {
-  const sombra = useRef(null);
-  const folha = useRef(null);
-  const [aResponder, setAResponder] = useState(null);
+function Pedida({ h, clinica, responder }) {
+  const cartao = useRef(null);
+  const [aResponder, setAResponder] = useState(false);
 
   async function tocar(sim) {
     if (aResponder) return;
-    setAResponder(sim ? 'sim' : 'nao');
+    setAResponder(true);
     vibrar(sim ? 18 : 8);
-    if (sim) animar(folha.current, [{ transform: 'rotate(-1deg)' }, { transform: 'rotate(-1deg) translateY(3px) scale(.985)', offset: 0.5 }, { transform: 'rotate(-1deg)' }], { duration: 260, delay: 240 });
     const ok = await responder(h, sim, () =>
-      acabou(
-        animar(
-          sombra.current,
-          sim
-            ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(60px) rotate(6deg)' }]
-            : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-30px) scale(.96)' }],
-          { duration: sim ? 460 : 380, easing: SAIR, fill: 'forwards' },
-        ),
-      ),
+      acabou(animar(cartao.current, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 260, easing: SAIR, fill: 'forwards' })),
     );
-    // Não se guardou (o recado diz porquê): o carimbo sai, e pode-se tentar outra vez
-    if (!ok) setAResponder(null);
+    // Não se guardou (o recado diz porquê): pode-se tentar outra vez
+    if (!ok) setAResponder(false);
   }
 
   return (
-    <div className={`m-bilhete-sombra${aResponder === 'sim' ? ' m-bilhete-sombra--carimbado' : ''}`} ref={sombra} data-pedida={`${h.quem}~${h.chave}`}>
-      <article className="m-bilhete" ref={folha} aria-label={`Hora pedida: ${quandoPorExtenso(h)}`}>
-        <div className="m-bilhete__cima">
-          <p className="m-bilhete__rotulo">Pediram uma hora no site</p>
-          <p className="m-bilhete__hora">
-            {DIAS[diaDaSemanaDe(h.dia)]}, {h.hora}
-          </p>
-          <p className="m-bilhete__onde">
-            {diaEMes(h.dia)} · {ONDE[h.onde] ?? ONDE.consultorio}
-            {clinica ? `, com ${h.nome}` : ''}
-          </p>
-        </div>
-        <div className="m-bilhete__baixo">
-          <p className="m-bilhete__pergunta">A mensagem chega pelo WhatsApp. Ficou marcado?</p>
-          <div className="m-bilhete__acoes">
-            <button type="button" className="botao botao--tinta" disabled={Boolean(aResponder)} onClick={() => tocar(true)}>
-              Sim, tirar do site
-            </button>
-            <button type="button" className="botao botao--contorno" disabled={Boolean(aResponder)} onClick={() => tocar(false)}>
-              Não, volta ao site
-            </button>
-          </div>
-          <p className="m-bilhete__nota">Enquanto não responderes, a hora fica fora do site.</p>
-        </div>
-        <span className="m-carimbo" aria-hidden="true">
-          Marcado
-        </span>
-      </article>
-    </div>
+    <article className="m-pedida" ref={cartao} data-pedida={`${h.quem}~${h.chave}`} aria-label={`Hora pedida: ${quandoPorExtenso(h)}`}>
+      <p className="m-pedida__rotulo">Pediram uma hora no site</p>
+      <p className="m-pedida__hora">
+        {DIAS[diaDaSemanaDe(h.dia)]}, {h.hora}
+      </p>
+      <p className="m-pedida__onde">
+        {diaEMes(h.dia)}, {ONDE[h.onde] ?? ONDE.consultorio}
+        {clinica ? `, com ${h.nome}` : ''}
+      </p>
+      <p className="m-pedida__pergunta">A mensagem chega pelo WhatsApp. Ficou marcado?</p>
+      <div className="m-pedida__acoes">
+        <button type="button" className="botao botao--tinta" disabled={aResponder} onClick={() => tocar(true)}>
+          Sim, tirar do site
+        </button>
+        <button type="button" className="botao botao--contorno" disabled={aResponder} onClick={() => tocar(false)}>
+          Não, volta ao site
+        </button>
+      </div>
+      <p className="m-pedida__nota">Enquanto não responderes, a hora fica fora do site.</p>
+    </article>
   );
 }
 
@@ -157,11 +137,10 @@ export default function PedidasMeu({ agenda: estado, clinica, linkSite }) {
 
   const confirmar = (h) => setConfirmacao({ chave: `${h.quem}~${h.chave}`, texto: mensagemDeConfirmacao(h, { agenda, clinica, morada, linkSite }) });
 
-  // Guarda a resposta; sair: a animação de saída do bilhete (sem ela, a resposta aplica-se logo). Devolve se guardou.
+  // Guarda a resposta; sair: a animação de saída do cartão (sem ela, a resposta aplica-se logo). Devolve se guardou.
   async function responder(h, sim, sair) {
     const mudanca = (atual) => ({ agenda: sim ? marcarHora(atual, h.quem, h.chave, true) : devolverHora(atual, h.quem, h.chave) });
-    // O carimbo tem tempo de bater antes de o bilhete sair
-    const [resultado] = await Promise.all([guardar(mudanca, null, { adiar: true }), esperar(sim && sair && !movimentoReduzido() ? 900 : 0)]);
+    const resultado = await guardar(mudanca, null, { adiar: true });
     if (!resultado) return false;
     if (sair) await sair();
     aplicar();
@@ -187,10 +166,10 @@ export default function PedidasMeu({ agenda: estado, clinica, linkSite }) {
     else if (resposta === 'sim' && h.estado === 'ocupada') confirmar(comNome);
     else if (resposta === 'nao' && h.estado === 'pedida') responder(comNome, false);
     else if (h.estado === 'pedida') {
-      // Tocou na notificação (sem responder): o bilhete fica à vista
-      const bilhete = bilheteDe(quem, chave);
-      bilhete?.scrollIntoView({ block: 'center' });
-      abanar(bilhete, 7);
+      // Tocou na notificação (sem responder): o cartão fica à vista
+      const pedida = pedidaDe(quem, chave);
+      pedida?.scrollIntoView({ block: 'center' });
+      abanar(pedida, 7);
     }
     // Só uma vez, ao abrir
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -200,7 +179,7 @@ export default function PedidasMeu({ agenda: estado, clinica, linkSite }) {
   return (
     <div className="m-pedidas">
       {pedidas.map((h) => (
-        <Bilhete key={`${h.quem}~${h.chave}`} h={h} clinica={clinica} responder={responder} />
+        <Pedida key={`${h.quem}~${h.chave}`} h={h} clinica={clinica} responder={responder} />
       ))}
       {confirmacao && <Confirmacao key={confirmacao.chave} texto={confirmacao.texto} aoFechar={() => setConfirmacao(null)} />}
     </div>

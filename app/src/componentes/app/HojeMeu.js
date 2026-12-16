@@ -8,20 +8,20 @@ import AvisoNoSite from './AvisoNoSite';
 import PedidasMeu from './PedidasMeu';
 import ProximasHoras from './ProximasHoras';
 
-// As vagas na porta: o título (com a palavra em itálico), a frase de baixo e o nome curto do botão. As frases dizem o
-// que o site mostra; antes de publicado, o que vai mostrar. Numa clínica, a clínica (como no site).
+// As vagas na porta: o título, a frase de baixo e o nome curto do botão. As frases dizem o que o site mostra; antes de
+// publicado, o que vai mostrar. Numa clínica, a clínica (como no site).
 const PORTA = {
   individual: {
-    sim: { antes: 'Consultório', palavra: 'aberto', frase: 'Aceitas novos pacientes.', botao: 'Aberto' },
-    poucas: { antes: 'Quase', palavra: 'cheio', frase: 'Ainda cabem alguns.', botao: 'Poucas vagas' },
-    nao: { antes: 'Consultório', palavra: 'cheio', frase: 'Para já, não aceitas mais.', botao: 'Fechado' },
-    oculto: { antes: 'Sem', palavra: 'vagas', depois: 'no site', frase: 'O site não diz nada sobre vagas, e a app deixa de te perguntar por elas.' },
+    sim: { titulo: 'Consultório aberto', frase: 'Aceitas novos pacientes.', botao: 'Aberto' },
+    poucas: { titulo: 'Quase cheio', frase: 'Ainda cabem alguns.', botao: 'Poucas vagas' },
+    nao: { titulo: 'Consultório cheio', frase: 'Para já, não aceitas mais.', botao: 'Fechado' },
+    oculto: { titulo: 'Sem vagas no site', frase: 'O site não diz nada sobre vagas, e a app deixa de te perguntar por elas.' },
   },
   clinica: {
-    sim: { antes: 'Clínica', palavra: 'aberta', frase: 'A clínica aceita novos pacientes.', botao: 'Aberta' },
-    poucas: { antes: 'Quase', palavra: 'cheia', frase: 'Ainda cabem alguns.', botao: 'Poucas vagas' },
-    nao: { antes: 'Clínica', palavra: 'cheia', frase: 'Para já, a clínica não aceita mais.', botao: 'Fechada' },
-    oculto: { antes: 'Sem', palavra: 'vagas', depois: 'no site', frase: 'O site não diz nada sobre vagas, e a app deixa de perguntar por elas.' },
+    sim: { titulo: 'Clínica aberta', frase: 'A clínica aceita novos pacientes.', botao: 'Aberta' },
+    poucas: { titulo: 'Quase cheia', frase: 'Ainda cabem alguns.', botao: 'Poucas vagas' },
+    nao: { titulo: 'Clínica cheia', frase: 'Para já, a clínica não aceita mais.', botao: 'Fechada' },
+    oculto: { titulo: 'Sem vagas no site', frase: 'O site não diz nada sobre vagas, e a app deixa de perguntar por elas.' },
   },
 };
 
@@ -31,23 +31,6 @@ function noSite(vagas, { publicado, rede }) {
   const listaDeEspera = rede === 'sim' ? 'a lista de espera e colegas com vagas' : 'a lista de espera';
   if (!publicado) return { sim: 'Quando o site estiver no ar, vai dizer o mesmo.', poucas: 'Quando o site estiver no ar, vai dizer «Poucas vagas».', nao: `Quando o site estiver no ar, vai oferecer ${listaDeEspera}.` }[vagas];
   return { sim: 'O site diz o mesmo.', poucas: 'O site diz «Poucas vagas».', nao: `O site oferece ${listaDeEspera}.` }[vagas];
-}
-
-// A ficha das vagas, como o site a mostra (as cores das fichas do site)
-export const FICHAS = {
-  sim: { individual: 'Aceito novos pacientes', clinica: 'Aceitamos novos pacientes', ponto: '#3F8F45', fundo: '#E3F0E3', texto: '#2F5D31' },
-  poucas: { individual: 'Poucas vagas', clinica: 'Poucas vagas', ponto: '#D9822B', fundo: '#FCE9D2', texto: '#7A4A12' },
-  nao: { individual: 'Sem vagas de momento', clinica: 'Sem vagas de momento', ponto: '#8A8F9C', fundo: '#ECEAE6', texto: '#4A4E59' },
-  oculto: { individual: 'Não mostra as vagas', clinica: 'Não mostra as vagas', ponto: 'transparent', fundo: '#ECEAE6', texto: '#4A4E59' },
-};
-
-export function Ficha({ vagas, clinica, classe = '' }) {
-  const ficha = FICHAS[vagas] ?? FICHAS.sim;
-  return (
-    <span className={`m-ficha ${classe}`} style={{ '--ponto': ficha.ponto, '--fundo': ficha.fundo, '--cor-texto': ficha.texto }}>
-      {ficha[clinica ? 'clinica' : 'individual']}
-    </span>
-  );
 }
 
 // O texto de cada botão das vagas. Nos ecrãs muito estreitos só se vê a primeira palavra («Poucas»); quem lê o ecrã
@@ -67,13 +50,14 @@ const CICLO = ['sim', 'poucas', 'nao'];
 // As cores dos pontos dos botões das vagas, por cima do pinho
 const PONTOS = { sim: '#6CC072', poucas: '#F2A65A', nao: '#A9AEB8' };
 
-// O símbolo da marca (o anel com o ponto), em pequeno no cimo e em grande, quase da cor do fundo, a sair do canto
+// O símbolo da marca (o anel com o ponto), no cimo
 const ANEL = 'M64.06 41.93A27 27 0 1 1 37.47 33.8';
 const PONTO = 'M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z';
 
 /**
- * A porta do consultório: aberta com vagas, entreaberta com poucas, fechada sem vagas (com a placa da lista de espera) e,
- * nos dias do aviso no site, com a placa «De férias» ou «Ausente». Tocar na porta passa às vagas seguintes.
+ * A porta do consultório: aberta com vagas, entreaberta com poucas e fechada sem vagas. Plana, com a fotografia do espaço lá
+ * dentro (16/12/2026: antes tinha arco, brilhos, luz no chão e uma placa pendurada). O resto diz-se no texto, incluindo o
+ * aviso no site, nos dias dele. Tocar na porta passa às vagas seguintes.
  */
 function CenaDaPorta({ saudacao, hoje, nome, clinica, vagas, aoMudarVagas, publicado, rede, aviso, fotoDaPorta }) {
   const textos = PORTA[clinica ? 'clinica' : 'individual'];
@@ -81,7 +65,6 @@ function CenaDaPorta({ saudacao, hoje, nome, clinica, vagas, aoMudarVagas, publi
   const [entrada, setEntrada] = useState(true);
   const antes = useRef(vagas);
   const fora = avisoVisivel(aviso) ? aviso : null;
-  const placa = fora ? (/f[ée]rias/i.test(fora.texto) ? 'De férias' : 'Ausente') : vagas === 'nao' ? 'Lista de espera' : '';
 
   // Ao abrir a app, a porta abre-se (ou fica fechada, sem vagas) devagar
   useEffect(() => {
@@ -111,11 +94,7 @@ function CenaDaPorta({ saudacao, hoje, nome, clinica, vagas, aoMudarVagas, publi
   }
 
   return (
-    <header className="m-cena" data-vagas={vagas} data-entrada={entrada ? '' : undefined} data-placa={placa || undefined}>
-      <svg className="m-cena__anel" viewBox="11 8.21 68.74 84.79" aria-hidden="true" focusable="false">
-        <path d={ANEL} fill="none" stroke="#1B4239" strokeWidth="12" strokeLinecap="round" />
-        <path d={PONTO} fill="#1B4239" />
-      </svg>
+    <header className="m-cena" data-vagas={vagas} data-entrada={entrada ? '' : undefined}>
       <div className="m-cena__topo">
         <svg className="m-simbolo" viewBox="11 8.21 68.74 84.79" aria-hidden="true" focusable="false">
           <path d={ANEL} fill="none" stroke="#FAF7F2" strokeWidth="12" strokeLinecap="round" />
@@ -127,7 +106,6 @@ function CenaDaPorta({ saudacao, hoje, nome, clinica, vagas, aoMudarVagas, publi
 
       <div className="m-cena__linha">
         <div className="m-porta-palco">
-          <i className="m-porta__rasto" aria-hidden="true" />
           <button
             type="button"
             className="m-porta"
@@ -137,30 +115,18 @@ function CenaDaPorta({ saudacao, hoje, nome, clinica, vagas, aoMudarVagas, publi
               seguinte();
             }}
           >
-            <span className={`m-porta__vao${fotoDaPorta ? ' m-porta__vao--foto' : ''}`} style={fotoDaPorta ? { '--foto-porta': `url("${fotoDaPorta.url}")`, '--foco-porta': fotoDaPorta.foco } : undefined}>
-              <i className="m-porta__luz" />
-            </span>
-            <i className="m-porta__moldura" />
+            <span className={`m-porta__vao${fotoDaPorta ? ' m-porta__vao--foto' : ''}`} style={fotoDaPorta ? { '--foto-porta': `url("${fotoDaPorta.url}")`, '--foco-porta': fotoDaPorta.foco } : undefined} />
             <span className="m-porta__folha">
-              <i className="m-porta__almofada" />
-              <i className="m-porta__almofada m-porta__almofada--baixo" />
               <i className="m-porta__puxador" />
             </span>
-            {placa && (
-              <span key={placa} className="m-porta__placa">
-                {placa}
-              </span>
-            )}
           </button>
         </div>
         {/* O aviso para quem lê o ecrã fica à volta: o texto de dentro troca (e anima) a cada mudança */}
         <div className="m-porta-texto" aria-live="polite">
           <div key={troca} className={troca ? 'm-porta-texto__muda' : undefined}>
-            <p className="m-porta-titulo">
-              {porta.antes} <em>{porta.palavra}</em>
-              {porta.depois ? ` ${porta.depois}` : ''}
-            </p>
+            <p className="m-porta-titulo">{porta.titulo}</p>
             <p className="m-porta-sub">{[porta.frase, noSite(vagas, { publicado, rede })].filter(Boolean).join(' ')}</p>
+            {fora && publicado && <p className="m-porta-sub">{/f[ée]rias/i.test(fora.texto) ? 'O aviso das férias está no site.' : 'O teu aviso está no site.'}</p>}
           </div>
         </div>
       </div>
@@ -251,11 +217,6 @@ export default function HojeMeu({
       />
 
       <div className="m-folha">
-        <p className="m-no-site">
-          <span>{publicado ? (clinica ? 'No site' : 'No teu site') : 'No site, quando estiver no ar'}</span>
-          <Ficha key={vagas} vagas={vagas} clinica={clinica} classe="m-ficha--muda" />
-        </p>
-
         {topo}
 
         {porConfirmar && vagas !== 'oculto' && (

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consultório Aberto · Abrir consultório de psicologia, com tudo em ordem</title>
-<meta name="description" content="Vais abrir consultório de psicologia? O teu site pronto em 3 dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem. Abrimos em breve: entra na lista.">
+<title>Consultório Aberto · Sites para psicólogos, feitos por nós</title>
+<meta name="description" content="Para psicólogos, a começar ou já com consultório: fazemos o teu site em 3 dias úteis, com o que a Ordem e a ERS pedem. Já tens site? Passamo-lo para cá. Abrimos em breve: entra na lista.">
 <!-- O endereço oficial da página: as ligações de campanha (?de=instagram, ?convite=…) mostram a mesma, e é esta que conta no Google -->
 <link rel="canonical" href="{{url}}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Consultório Aberto · Vais abrir consultório? Começa com tudo em ordem.">
-<meta property="og:description" content="Para psicólogos: o site pronto em 3 dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem. Vês o site pronto antes de pagar. Abrimos em breve.">
+<meta property="og:title" content="Consultório Aberto · Tu dás as consultas. Do site tratamos nós.">
+<meta property="og:description" content="Para psicólogos, a começar ou já com consultório: o site pronto em 3 dias úteis, com o que a Ordem e a ERS pedem. Vês o site pronto antes de pagar. Abrimos em breve.">
 <meta property="og:url" content="{{url}}">
 <meta property="og:image" content="{{url}}/partilha-psicologos.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Consultório Aberto: vais abrir consultório? Começa com tudo em ordem. Para psicólogos, abrimos em breve.">
+<meta property="og:image:alt" content="Consultório Aberto: tu dás as consultas. Do site tratamos nós. Para psicólogos, abrimos em breve.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pt_PT">
 <meta name="theme-color" content="#FAF7F2">
@@ -40,93 +40,19 @@
   <!-- Só para quem chega pelo link de convite de um cliente (lib/convites.js) -->
   {{{conviteHtml}}}
 
-  <!-- ========== A abertura do pré-lançamento (pesquisa/17): para psicólogos, com a lista no primeiro ecrã. O bilhete
-       com o lugar na fila é a forma de entrar; as outras profissões continuam no formulário, para se medir a procura.
-       Desde 14/12/2026, a promessa é a de abrir consultório: quem ainda está no início tem logo a lista grátis do que
-       tratar, e o bilhete diz o que se ganha em entrar na lista (o preço de lançamento) ========== -->
-  <section class="pre" id="lista" data-seccao="A lista" aria-labelledby="t-inicio">
-    <div class="pre__fundo" aria-hidden="true"><svg class="pre__simbolo" viewBox="11 8.21 68.74 84.79"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M77.41 19.32Q72.61 24.42 66.89 28.46A2.1 2.1 0 0 1 63.5 26.26Q64.87 19.39 67.58 12.93A6.1 6.1 0 1 1 77.41 19.32Z" fill="currentColor"/></svg></div>
-    <div class="contentor pre__grelha">
-      <div class="pre__texto">
-        <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Abrimos em breve</p>
-        <h1 id="t-inicio">Vais abrir <em class="sublinhado">consultório<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17c40-9 102-14 212-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em>? Começa com tudo em&nbsp;ordem.</h1>
-        <p class="pre__sub">Para psicólogos: o teu site pronto em 3&nbsp;dias úteis, os papéis para os pacientes e a ajuda com o Google Maps, feitos para as regras da Ordem.</p>
-        <p class="pre__como">Respondes a umas perguntas em 3 minutos. Revemos tudo à mão. <strong>Só pagas depois de veres o site e o aprovares.</strong></p>
-        <p class="pre__guia">Ainda estás a tratar das Finanças e da ERS? <a href="/guias/abrir-consultorio-de-psicologia">Vê a lista do que tratar, por ordem</a>. É grátis.</p>
-      </div>
-      <div class="bilhete">
-        <div class="bilhete__topo">
-          <p class="bilhete__titulo">O teu lugar na fila</p>
-          <p class="bilhete__texto">Deixa o teu email e avisamos-te no dia em que abrirmos, pela ordem da fila. Quem está na lista paga {{precoLancamento}}&nbsp;€ em vez de {{preco}}&nbsp;€, se pedir o site nos {{diasPrecoLancamento}} dias a seguir à abertura.</p>
-          {{{contagemDaListaHtml}}}
-        </div>
-        <div class="bilhete__corte" aria-hidden="true"></div>
-        {{{formularioDaListaHtml}}}
-        <p class="bilhete__nota">Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente. Só te enviamos os emails do lançamento.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Abrir consultório, por ordem: os oito passos do guia, com a ajuda de cada um (o último, a pinho, é o
-       serviço). Quatro por linha no computador, dois a partir de 700 px, e em lista no telemóvel ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="por-ordem" data-seccao="Por ordem" aria-labelledby="t-por-ordem">
-    <div class="contentor">
-      <h2 id="t-por-ordem">Abrir consultório, por ordem.</h2>
-      <p class="ordem__intro">Oito passos, do primeiro papel ao primeiro paciente. Para os sete primeiros, tens aqui ajuda grátis. O último fazemos nós, contigo.</p>
-      <ol class="ordem">
-        <li>
-          <h3>Abrir atividade nas Finanças</h3>
-          <p>Grátis e online, antes da primeira consulta paga.</p>
-          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
-        </li>
-        <li>
-          <h3>A Segurança Social</h3>
-          <p>Se é a primeira vez, não pagas nos primeiros 12 meses.</p>
-          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
-        </li>
-        <li>
-          <h3>O registo na ERS</h3>
-          <p>Obrigatório antes de começares: 1000&nbsp;€ ou 200&nbsp;€, conforme o teu caso.</p>
-          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
-        </li>
-        <li>
-          <h3>O Livro de Reclamações</h3>
-          <p>O eletrónico é grátis. Com consultório, também o de papel.</p>
-          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
-        </li>
-        <li>
-          <h3>O seguro</h3>
-          <p>O coletivo da Ordem, e quando lhe juntar um teu.</p>
-          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
-        </li>
-        <li>
-          <h3>Os documentos para os pacientes</h3>
-          <p>O consentimento informado e o contrato terapêutico, com o teu nome.</p>
-          <a class="ordem__onde" href="/consentimento-informado">No modelo grátis</a>
-        </li>
-        <li>
-          <h3>O preço da consulta</h3>
-          <p>Quanto te fica, depois da Segurança Social e do IRS.</p>
-          <a class="ordem__onde" href="/quanto-cobrar">Na calculadora grátis</a>
-        </li>
-        <li class="ordem__nosso">
-          <h3>Fazer com que te encontrem</h3>
-          <p>O teu site em 3&nbsp;dias úteis, com tudo o que a Ordem pede, e a ajuda com o Google Maps.</p>
-          <a class="ordem__onde" href="#experimenta">Vê o teu site</a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ========== Experimenta: o site a sério, com o nome de quem visita (lib/experimenta.js e experimenta.js) ========== -->
-  <section class="seccao experimenta" id="experimenta" data-seccao="Experimenta" aria-labelledby="t-experimenta" data-experimenta>
+  <!-- ========== A abertura do pré-lançamento (pesquisa/17). Desde 16/12/2026, o primeiro ecrã é o próprio produto: escreve-se
+       o nome e vê-se o site (o Experimenta: lib/publico/experimenta.js e experimenta.js), e só depois se pede o email, na secção
+       a seguir. Antes, o primeiro ecrã do telemóvel só tinha texto e o formulário, e as propostas estavam dois ecrãs abaixo.
+       A promessa é a de tratarmos do site, para quem abre e para quem já tem consultório ========== -->
+  <section class="pre pre--experimenta experimenta" id="experimenta" data-seccao="Experimenta" aria-labelledby="t-inicio" data-experimenta>
     <form class="contentor experimenta__grelha" novalidate>
       <div class="experimenta__cabeca">
-        <h2 id="t-experimenta">Escreve o teu nome e vê o teu site.</h2>
-        <p class="experimenta__texto">O teu nome vira site em três propostas feitas para ti, cada uma noutro desenho. Escolhe uma e vê-a a sério, como os teus pacientes a vão ver no telemóvel.</p>
+        <p class="selo">Abrimos em breve</p>
+        <h1 id="t-inicio">Tu dás as consultas. Do&nbsp;site tratamos&nbsp;nós.</h1>
+        <p class="pre__sub">Para psicólogos, a começar ou já com consultório: o teu site pronto em 3&nbsp;dias úteis.</p>
       </div>
       <div class="experimenta__nome">
-        <label for="e-nome">O teu nome</label>
+        <label for="e-nome">Escreve o teu nome e vê o teu site</label>
         <input id="e-nome" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Por exemplo, Joana Silva">
       </div>
       <div class="experimenta__opcoes">
@@ -148,17 +74,43 @@
         </div>
         <!-- Só no site em ecrã inteiro, no telemóvel (experimenta.js) -->
         <div class="experimenta__fim">
-          <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="botao botao--primario" href="#lista" data-guardar>Guardar o meu lugar<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="experimenta__continuar" href="/comecar" data-continuar>Continuar o meu site</a>
         </div>
       </div>
       <div class="experimenta__acao">
-        <a class="botao botao--primario" href="/comecar" data-continuar>Continuar o meu site<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="experimenta__nota">Mais uns 2 minutos de perguntas e vês o resto. É grátis e sem compromisso.</p>
+        <div class="pre__botoes">
+          <a class="botao botao--alperce" href="#lista" data-guardar>Guardar o meu lugar<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="botao pre__continuar" href="/comecar" data-continuar>Continuar o meu site</a>
+        </div>
+        <p class="experimenta__nota">Continuar são mais uns 2 minutos de perguntas. É grátis e sem compromisso.</p>
       </div>
     </form>
   </section>
-  <!-- Sem JavaScript, o site não se mostra: a secção sai -->
-  <noscript><style>.experimenta { display: none; }</style></noscript>
+  <!-- Sem JavaScript, o site não se mostra: fica a promessa, e a lista logo a seguir -->
+  <noscript><style>.experimenta__nome, .experimenta__opcoes, .experimenta__telemovel, .experimenta__acao { display: none; }</style></noscript>
+
+  <!-- ========== A lista: o preço de lançamento e o email, depois de se ver o site. O preço é o que se ganha em entrar.
+       Ao lado, como funciona, e para onde vai quem já tem site e quem ainda está no início ========== -->
+  <section class="seccao lugar" id="lista" data-seccao="A lista" aria-labelledby="t-lista">
+    <div class="contentor lugar__grelha">
+      <div class="lugar__texto">
+        <h2 id="t-lista">Gostaste? Guarda o teu lugar.</h2>
+        <p>O site a sério leva os teus textos e as tuas fotografias, o que a Ordem e a ERS pedem, e a ajuda com o Google Maps.</p>
+      </div>
+      <div class="inscricao">
+        <p class="inscricao__preco"><strong>{{precoLancamento}}&nbsp;€</strong> em vez de {{preco}}&nbsp;€</p>
+        <p class="inscricao__texto">É o preço de entrada para quem está na lista e pede o site nos {{diasPrecoLancamento}} dias a seguir à abertura. Avisamos-te por email nesse dia.</p>
+        {{{contagemDaListaHtml}}}
+        {{{formularioDaListaHtml}}}
+        <p class="inscricao__nota">Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente. Só te enviamos os emails do lançamento.</p>
+      </div>
+      <div class="lugar__mais">
+        <p>Respondes a umas perguntas em 3 minutos. Revemos tudo à mão. <strong>Só pagas depois de veres o site e o aprovares.</strong></p>
+        <p class="lugar__guia">Já tens site? <a href="/site-em-ordem">Vê se está em ordem</a>, em 2 minutos. Ainda vais abrir consultório? <a href="/guias/abrir-consultorio-de-psicologia">Vê o que tratar, por ordem</a>.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ========== O que tens no primeiro dia: quatro coisas só, com a primeira em destaque (a página completa volta no
        lançamento) ========== -->
@@ -198,10 +150,12 @@
           <p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p>
         </li>
         <li class="pre__inclui-largo">
-          <div class="pre__visual ui-papeis-caixa" aria-hidden="true">
-            <div class="ui-papeis">
-              <div class="ui-papeis__folha"><strong>Contrato terapêutico</strong><i></i><i></i><i></i></div>
-              <div class="ui-papeis__folha"><strong>Consentimento informado</strong><i></i><i></i><i></i><i></i></div>
+          <div class="pre__visual ui-papel-caixa" aria-hidden="true">
+            <div class="ui-papel">
+              <p class="ui-papel__quem">Inês Exemplo, cédula n.º 00000</p>
+              <p class="ui-papel__titulo">Consentimento informado</p>
+              <p>Este documento explica como funcionam as consultas, o que fica em segredo e os seus direitos. Leia-o com calma e pergunte o que quiser antes de assinar.</p>
+              <p>A consulta dura 50 minutos. Pode parar o acompanhamento quando quiser.</p>
             </div>
           </div>
           <h3>Os papéis do consultório</h3>
@@ -221,7 +175,7 @@
        scripts/exemplos.cjs) ========== -->
   <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
     <div class="contentor">
-      <h2 class="desenhos__titulo" id="t-desenhos">Seis psicólogos, <em>seis sites</em>.</h2>
+      <h2 class="desenhos__titulo" id="t-desenhos">Seis psicólogos, seis sites.</h2>
       <p class="desenhos__intro">Nenhum é igual ao outro, e o teu também não vai ser: ganha as tuas cores, o teu monograma e as tuas fotografias. Ou nenhuma, que há sites sem retrato. Escolhes entre três propostas feitas para ti e mudas na tua app quando quiseres.</p>
       <ul class="desenhos desenhos--soltos" data-carrossel>
         <li>
@@ -283,6 +237,83 @@
     </div>
   </section>
 
+  <!-- ========== Para quem já tem site: o que passa para o novo e o que fica para trás, e o teste grátis ========== -->
+  <section class="seccao seccao--linho pre__seccao" id="ja-tens-site" data-seccao="Já tens site?" aria-labelledby="t-ja-tens-site">
+    <div class="contentor mudanca">
+      <div class="mudanca__texto">
+        <h2 id="t-ja-tens-site">Já tens site? Passamo-lo para&nbsp;cá.</h2>
+        <p>Dizes-nos o endereço e fazemos a mudança por ti, sem pagares mais por isso. O site antigo fica no ar até aprovares o novo.</p>
+        <p>Não sabes se vale a pena? Responde a dez perguntas sobre o site que tens e vê o que lhe falta. Se não faltar nada, fica com ele.</p>
+        <a class="botao botao--secundario" href="/site-em-ordem">O meu site está em ordem?</a>
+      </div>
+      <div class="mudanca__folha">
+        <h3>Vem contigo</h3>
+        <ul>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Os teus textos, revistos contra as regras da Ordem</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>As tuas fotografias</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>O teu domínio, se estiver em teu nome</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A ligação para onde já te marcam consulta</li>
+        </ul>
+        <h3>Fica para trás</h3>
+        <ul class="mudanca__fica">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Testemunhos e promessas, que o código manda evitar</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Os artigos do blogue e a loja, se tiveres</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Abrir consultório, por ordem: os oito passos do guia, com a ajuda de cada um (o último, a pinho, é o
+       serviço). Desde 16/12/2026, depois dos desenhos: no topo, parecia que a página era só para quem abre. Quatro por linha no computador, dois a partir de 700 px, e em lista no telemóvel ========== -->
+  <section class="seccao pre__seccao" id="por-ordem" data-seccao="Por ordem" aria-labelledby="t-por-ordem">
+    <div class="contentor">
+      <h2 id="t-por-ordem">Vais abrir consultório? Por esta ordem.</h2>
+      <p class="ordem__intro">Oito passos, do primeiro papel ao primeiro paciente. Para os sete primeiros, tens aqui ajuda grátis. O último fazemos nós, contigo.</p>
+      <ol class="ordem">
+        <li>
+          <h3>Abrir atividade nas Finanças</h3>
+          <p>Grátis e online, antes da primeira consulta paga.</p>
+          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
+        </li>
+        <li>
+          <h3>A Segurança Social</h3>
+          <p>Se é a primeira vez, não pagas nos primeiros 12 meses.</p>
+          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
+        </li>
+        <li>
+          <h3>O registo na ERS</h3>
+          <p>Obrigatório antes de começares: 1000&nbsp;€ ou 200&nbsp;€, conforme o teu caso.</p>
+          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
+        </li>
+        <li>
+          <h3>O Livro de Reclamações</h3>
+          <p>O eletrónico é grátis. Com consultório, também o de papel.</p>
+          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
+        </li>
+        <li>
+          <h3>O seguro</h3>
+          <p>O coletivo da Ordem, e quando lhe juntar um teu.</p>
+          <a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>
+        </li>
+        <li>
+          <h3>Os documentos para os pacientes</h3>
+          <p>O consentimento informado e o contrato terapêutico, com o teu nome.</p>
+          <a class="ordem__onde" href="/consentimento-informado">No modelo grátis</a>
+        </li>
+        <li>
+          <h3>O preço da consulta</h3>
+          <p>Quanto te fica, depois da Segurança Social e do IRS.</p>
+          <a class="ordem__onde" href="/quanto-cobrar">Na calculadora grátis</a>
+        </li>
+        <li class="ordem__nosso">
+          <h3>Fazer com que te encontrem</h3>
+          <p>O teu site em 3&nbsp;dias úteis, com tudo o que a Ordem pede, e a ajuda com o Google Maps.</p>
+          <a class="ordem__onde" href="#experimenta">Vê o teu site</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- ========== O preço: um cartão só, o de lançamento, e o piloto ========== -->
   <section class="seccao seccao--linho pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
     <div class="contentor pre__preco">
@@ -314,13 +345,14 @@
           <li><a href="/guias/abrir-consultorio-de-psicologia">A lista do que tratar para abrir consultório</a></li>
           <li><a href="/quanto-cobrar">A calculadora de quanto cobrar por consulta</a></li>
           <li><a href="/consentimento-informado">O consentimento informado, pronto a imprimir</a></li>
+          <li><a href="/site-em-ordem">O teste a um site que já tens, com o que lhe falta</a></li>
           <li><a href="/guias">Os outros guias</a></li>
         </ul>
       </div>
       <div class="pre__carta">
-        <p>Olá! Quem abre consultório tem muito para tratar ao mesmo tempo: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, o preço da consulta, os papéis para os pacientes. E ainda o site, que costuma custar semanas a lutar com um construtor de sites ou centenas de euros a uma agência, e muitas vezes fica sem a cédula e sem o registo na ERS.</p>
+        <p>Olá! Quem dá consultas por conta própria tem muito para tratar além das consultas: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, os papéis para os pacientes. E ainda o site, que costuma custar semanas a lutar com um construtor de sites ou centenas de euros a uma agência, e muitas vezes fica sem a cédula e sem o registo na ERS.</p>
         <p>No Consultório Aberto, a lista do que tratar e a calculadora do preço são grátis. O site e os papéis saem de umas perguntas: eu revejo tudo à mão, linha a linha, contra as regras da Ordem, e só publico o site quando o aprovares. A partir daí, mudas tu as vagas no telemóvel, num toque.</p>
-        <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na fila, escreve-me.</p>
+        <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na lista, escreve-me.</p>
         <p class="pre__assinatura">{{responsavel}}</p>
         <a class="botao botao--secundario botao--pequeno" href="{{mensagemLink}}">Enviar mensagem</a>
       </div>
@@ -337,6 +369,11 @@
         <details>
           <summary>Estou a abrir consultório. Por onde começo?</summary>
           <p>Pela <a href="/guias/abrir-consultorio-de-psicologia">lista do que tratar</a>, por ordem: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, o seguro, os documentos para os pacientes, o preço da consulta e o site. É grátis. O site e os papéis ficam para o fim, quando já souberes o preço da consulta.</p>
+        </details>
+        <details>
+          <summary>Já tenho site. Posso mudar para&nbsp;cá?</summary>
+          <p>Sim, sem pagares mais por isso. Dizes-nos o endereço no fim das perguntas e passamos os textos e as fotografias para o site novo. Se o domínio for teu (por exemplo, joanasilva.pt), o endereço fica o mesmo. O site antigo continua no ar até aprovares o novo.</p>
+          <p>Não passamos os artigos de um blogue nem uma loja: o site novo não os tem. Se marcas por outra plataforma, pomos a ligação.</p>
         </details>
         <details>
           <summary>Quando abrem?</summary>
@@ -359,10 +396,6 @@
           <p>Na Doctoralia, o teu perfil aparece ao lado do de outros colegas, com o aspeto e as regras da plataforma. O site é só sobre ti, com o teu endereço: é para lá que mandas quem te encontra no Instagram, no Google ou por recomendação. Podes ter os dois.</p>
         </details>
         <details>
-          <summary>Já tenho site. Posso mudar para&nbsp;cá?</summary>
-          <p>Sim. Se já tens um domínio (por exemplo, joanasilva.pt), dizes-nos qual é e ligamo-lo ao site novo: o endereço fica o mesmo. O resto sai das tuas respostas às perguntas, e depois mudas o que quiseres na app.</p>
-        </details>
-        <details>
           <summary>E se um dia quiser sair?</summary>
           <p>Podes cancelar quando quiseres. O domínio está em teu nome desde o primeiro dia e, se saíres, enviamos-te os teus textos, as fotografias e os dados, para os usares onde quiseres.</p>
         </details>
@@ -376,7 +409,6 @@
 
   <!-- ========== Chamada final ========== -->
   <section class="chamada" aria-labelledby="t-chamada">
-    <svg class="chamada__simbolo" viewBox="11 8.21 68.74 84.79" aria-hidden="true"><path d="M64.06 41.93A27 27 0 1 1 37.47 33.8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>
     <div class="contentor chamada__conteudo">
       <h2 id="t-chamada">{{{chamadaTituloHtml}}}</h2>
       <p>{{chamadaTexto}}</p>
@@ -396,6 +428,7 @@
       <a href="#preco">Preço</a>
       <a href="/quanto-cobrar">Quanto cobrar</a>
       <a href="/consentimento-informado">Consentimento informado grátis</a>
+      <a href="/site-em-ordem">O teu site está em ordem?</a>
       <a href="/guias">Guias</a>
       <a href="/exemplo">Site de exemplo</a>
       <a href="/clinicas">Para clínicas</a>
@@ -422,13 +455,13 @@
 {{{scriptDesenhos}}}
 {{{scriptOrigem}}}
 <script>
-// A barra fixa do telemóvel só aparece quando o bilhete da lista sai do ecrã: por cima dele, tapava o formulário.
-// Sem JavaScript fica escondida (o formulário está no primeiro ecrã, e a chamada no fim).
+// A barra fixa do telemóvel só aparece depois de se passar o formulário da lista: antes, tapava as propostas e pedia o email
+// cedo de mais; por cima dele, tapava-o. Sem JavaScript fica escondida (a lista vem logo a seguir à abertura).
 (() => {
   const barra = document.querySelector('.barra-movel');
-  const bilhete = document.querySelector('.bilhete');
-  if (!barra || !bilhete || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting)).observe(bilhete);
+  const lista = document.querySelector('.inscricao');
+  if (!barra || !lista || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting || entrada.boundingClientRect.top > 0)).observe(lista);
 })();
 </script>
 </body>

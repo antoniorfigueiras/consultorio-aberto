@@ -274,7 +274,7 @@ export function paginaPrincipal(pagina, extra = {}) {
     paraQuem: preLancamento() ? 'psicólogos' : 'profissionais de saúde',
     partilhaImagem: preLancamento() ? 'partilha-psicologos.png' : 'partilha.png',
     partilhaAlt: preLancamento()
-      ? 'Consultório Aberto: vais abrir consultório? Começa com tudo em ordem. Para psicólogos, abrimos em breve.'
+      ? 'Consultório Aberto: tu dás as consultas. Do site tratamos nós. Para psicólogos, abrimos em breve.'
       : 'Consultório Aberto: sites para profissionais de saúde, prontos em 3 dias úteis',
     ...extra,
     // O cabeçalho comum: na página principal, os botões são os dela (a lista antes de abrir, o /comecar depois)

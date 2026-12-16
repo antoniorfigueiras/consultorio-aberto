@@ -36,7 +36,7 @@ export function paginaDasClinicas({ origem, de }) {
     topoBotao: antesDeAbrir ? 'Avisa-me' : 'Pedir o site',
     principalLigacao: pedido.ligacao,
     principalBotao: pedido.botao,
-    chamadaTituloHtml: antesDeAbrir ? 'A clínica, <em>aberta</em> desde o primeiro dia.' : 'A vossa clínica, <em>aberta</em> esta semana.',
+    chamadaTituloHtml: antesDeAbrir ? 'A clínica, aberta desde o primeiro dia.' : 'A vossa clínica, aberta esta semana.',
     chamadaTexto: antesDeAbrir
       ? 'Deixem o email e avisamos no dia em que abrirmos. Veem o site pronto antes de pagar.'
       : 'Respondem a umas perguntas e, em até 3 dias úteis, recebem o site para aprovar. Veem-no pronto antes de pagar.',
@@ -45,7 +45,7 @@ export function paginaDasClinicas({ origem, de }) {
     <div class="contentor lista">
       <div class="lista__texto">
         <p class="sobretitulo">Abrimos em breve</p>
-        <h2 id="t-lista">Querem saber <em>primeiro</em>?</h2>
+        <h2 id="t-lista">Querem saber primeiro?</h2>
         <p>Deixem o email da clínica e avisamos no dia em que abrirmos. É só esse email: nada de newsletters.</p>
         <p>Entretanto, vejam <a href="/exemplos/nutricao">a clínica de exemplo</a>, ou experimentem o questionário: <a href="/comecar?para=clinica">vejam o site da clínica a nascer</a>.</p>
       </div>

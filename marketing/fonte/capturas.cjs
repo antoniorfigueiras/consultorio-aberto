@@ -397,7 +397,7 @@ async function capturarProduto(pasta) {
     const [, primeiraHora] = (await a.texto(`/${slug}/`)).match(/data-quando="([^"]+)" data-quem="eu"/) ?? [];
     await a.obter('/api/estatisticas', { method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: slug, tipo: 'horario', quando: primeiraHora, quem: 'eu' }) });
     await abrirApp();
-    guardar('app-agenda-pedida', await ecraDaApp('.m-bilhete-sombra', 18));
+    guardar('app-agenda-pedida', await ecraDaApp('.m-pedida', 18));
     await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
     await navegador.avaliar(`(() => { window.scrollTo(0, document.getElementById('horarios').getBoundingClientRect().top + scrollY - 60); return true; })()`);
     await esperar(300);

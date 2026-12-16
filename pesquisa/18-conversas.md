@@ -5,7 +5,7 @@
 **As regras:**
 - **por mensagem escrita, sem reuniões nem chamadas**;
 - **sempre a partir das contas do projeto:** o Instagram @consultorioaberto, o LinkedIn e a página de Facebook do projeto. Nunca a tua conta pessoal, nunca os teus contactos, e nada do emprego;
-- **só psicólogos que não conheças:** a começar, ou com consultório há pouco tempo;
+- **só psicólogos que não conheças:** a começar ou já com consultório (desde 16/12/2026, também quem já tem site: a página passou a falar a uns e a outros);
 - **não se vende nada nesta conversa:** o objetivo é ouvir, e aprende-se mais assim;
 - **não guardes nomes nem contactos fora do Instagram:** na tabela vão só a situação, a cidade e as respostas. Quem quiser o link fica na conversa do próprio Instagram, e é aí que lho mandas.
 
@@ -19,7 +19,7 @@
 
 **1. A primeira mensagem** (troca o que está entre parênteses retos):
 
-> Olá, [nome]! Sou o [o teu nome], do Consultório Aberto. Estou a preparar sites para psicólogos que estão a abrir consultório: com a cédula, o registo na ERS e as vagas sempre certas, e prontos em poucos dias. Antes de abrir, quero ouvir quem está a começar. Posso fazer-te 5 perguntas rápidas, aqui por mensagem? Não te vou vender nada nesta conversa.
+> Olá, [nome]! Sou o [o teu nome], do Consultório Aberto. Estou a preparar sites para psicólogos, feitos por nós: com a cédula, o registo na ERS e as vagas sempre certas, e prontos em poucos dias. Antes de abrir, quero ouvir quem dá consultas por conta própria. Posso fazer-te 5 perguntas rápidas, aqui por mensagem? Não te vou vender nada nesta conversa.
 
 **2. As perguntas,** todas numa mensagem, para a pessoa responder quando puder:
 

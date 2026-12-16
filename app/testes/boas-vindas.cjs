@@ -81,10 +81,10 @@ executar(async () => {
     await esperar(1200);
     const cartao = () => nav.avaliar(`document.querySelector('.app-pronta')?.innerText ?? ''`);
     let noCartao = await cartao();
-    const noSite = await nav.avaliar(`document.querySelector('.m-no-site')?.innerText ?? ''`);
+    const noSite = await nav.avaliar(`document.querySelector('.m-porta-texto')?.innerText ?? ''`);
     verificar(
-      'com o site no ar, o início diz «No teu site» com as vagas, e os passos ficam numa linha, por abrir',
-      noSite.includes('No teu site') && noSite.includes('Aceito novos pacientes') && noCartao.includes('Põe a app pronta') && noCartao.includes('Faltam 3 passos') && !noCartao.includes('Instalar no ecrã principal'),
+      'com o site no ar, o início diz que o site mostra as vagas, e os passos ficam numa linha, por abrir',
+      noSite.includes('Aceitas novos pacientes. O site diz o mesmo.') && noCartao.includes('Põe a app pronta') && noCartao.includes('Faltam 3 passos') && !noCartao.includes('Instalar no ecrã principal'),
       `${noSite} | ${noCartao}`,
     );
     await nav.avaliar(`document.querySelector('.app-pronta summary').click()`);

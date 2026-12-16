@@ -413,6 +413,24 @@
     } catch {}
   };
   for (const ligacao of continuares) ligacao.addEventListener('click', guardarParaOComecar);
+
+  // «Guardar o meu lugar» leva à lista. Com o site em ecrã inteiro, fecha-o primeiro (e o «voltar» do histórico, que repõe
+  // a posição da página, tem de acabar antes de se descer até lá).
+  for (const ligacao of seccao.querySelectorAll('[data-guardar]')) {
+    ligacao.addEventListener('click', (evento) => {
+      if (!aberto()) return;
+      evento.preventDefault();
+      const descer = () => document.querySelector(ligacao.getAttribute('href'))?.scrollIntoView({ behavior: movimento() });
+      if (comPasso) {
+        window.addEventListener('popstate', () => setTimeout(descer, 80), { once: true });
+        window.history.back();
+      } else {
+        fecharInteiro();
+        descer();
+      }
+    });
+  }
+
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
     continuar.click();

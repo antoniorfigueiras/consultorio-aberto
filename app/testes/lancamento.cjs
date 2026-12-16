@@ -37,15 +37,15 @@ executar(async () => {
     const partilha = await obter('/partilha-psicologos.png');
     verificar(
       'um link partilhado mostra a imagem larga da página (1200 × 630)',
-      html.includes('/partilha-psicologos.png">') && html.includes('<meta property="og:title" content="Consultório Aberto · Vais abrir consultório? Começa com tudo em ordem.">') && !html.includes('nutricionistas') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
+      html.includes('/partilha-psicologos.png">') && html.includes('<meta property="og:title" content="Consultório Aberto · Tu dás as consultas. Do site tratamos nós.">') && !html.includes('nutricionistas') && html.includes('<meta property="og:image:width" content="1200">') && html.includes('summary_large_image') && partilha.status === 200 && (partilha.headers.get('content-type') ?? '').includes('image/png'),
     );
     verificar(
-      'a página do pré-lançamento: para psicólogos, com o bilhete da lista no primeiro ecrã e o CSS dela',
-      html.includes('Vais abrir <em class="sublinhado">consultório') && html.includes('<p class="pre__sub">Para psicólogos:') && html.includes('<section class="pre" id="lista"') && html.includes('class="bilhete"') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
+      'a página do pré-lançamento: para psicólogos, com o nome e o site no primeiro ecrã, a lista logo a seguir e o CSS dela',
+      html.includes('Tu dás as consultas. Do&nbsp;site tratamos&nbsp;nós.') && html.includes('<p class="pre__sub">Para psicólogos,') && html.includes('<section class="pre pre--experimenta experimenta" id="experimenta"') && html.indexOf('id="e-nome"') < html.indexOf('id="lista"') && html.indexOf('id="lista"') < html.indexOf('class="inscricao"') && html.indexOf('class="inscricao"') < html.indexOf('id="inclui"') && html.includes('href="#lista" data-guardar>Guardar o meu lugar') && html.includes('/recursos/principal/pre-lancamento.css') && (await obter('/recursos/principal/pre-lancamento.css')).status === 200,
     );
     verificar(
-      'a promessa, por ordem: os oito passos do guia, cada um com a ligação para a ajuda, e o último é o serviço',
-      html.includes('<section class="seccao seccao--linho pre__seccao" id="por-ordem"') &&
+      'para quem vai abrir: os oito passos do guia, cada um com a ligação para a ajuda, e o último é o serviço',
+      html.includes('<section class="seccao pre__seccao" id="por-ordem"') &&
         (html.match(/<a class="ordem__onde" href="/g) ?? []).length === 8 &&
         html.includes('<a class="ordem__onde" href="/guias/abrir-consultorio-de-psicologia">Na lista grátis</a>') &&
         html.includes('<li class="ordem__nosso">') &&
@@ -56,7 +56,7 @@ executar(async () => {
     const familiasDe = (cartoes) => [...cartoes.matchAll(/data-identidade="([^"]+)"/g)].map(([, json]) => JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, '&')).familia);
     const daJoana = familiasDe(await (await obter('/api/experimenta?nome=Joana%20Silva')).text());
     verificar('no Experimenta, a primeira proposta é a Sala, a da psicologia (na página e com outro nome)', familiasDe(html)[0] === 'sala' && daJoana[0] === 'sala' && new Set(daJoana).size === 3, JSON.stringify(daJoana));
-    verificar('sem psicólogos suficientes na lista, o bilhete não mostra a contagem', !html.includes('bilhete__contagem'));
+    verificar('sem psicólogos suficientes na lista, a inscrição não mostra a contagem', !html.includes('inscricao__contagem'));
     verificar('o cabeçalho leva às secções desta página', html.includes('<a href="#experimenta">Experimenta</a>') && html.includes('<a href="#desenhos">Os desenhos</a>') && !html.includes('<a href="#rede">'));
 
     // ---------- Antes de abrir: dá para experimentar o /comecar, mas não para fazer pedidos ----------
@@ -154,7 +154,7 @@ executar(async () => {
     const csv = await r.text();
     verificar('a lista descarrega-se em CSV, com a coluna da clínica', r.status === 200 && r.headers.get('content-type').includes('text/csv') && csv.includes('"ana@exemplo.test","Psicologia","","instagram"'));
     verificar('só com sessão', (await obter('/painel/lancamento/lista.csv')).status === 401);
-    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td>'));
+    verificar('as origens contam os inscritos confirmados', (await texto('/painel/origens', admin)).includes('<th scope="row">Instagram</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td>'));
 
     // ---------- Ainda em pré-lançamento: o teste sai, o envio espera ----------
     r = await obter('/api/lancamento/envio', { method: 'POST', ...json(MENSAGEM, admin) });
@@ -221,7 +221,7 @@ executar(async () => {
     base = abrirBaseDeDados(app);
     let html = await texto('/');
     verificar('depois do lançamento, a página principal deixa a lista', !html.includes('id="lista"') && html.includes('esta semana'));
-    verificar('e volta a página completa, com o «Como funciona», a rede e a comparação', html.includes('id="como-funciona"') && html.includes('id="rede"') && html.includes('id="comparar"') && !html.includes('class="bilhete"'));
+    verificar('e volta a página completa, com o «Como funciona», a rede e a comparação', html.includes('id="como-funciona"') && html.includes('id="rede"') && html.includes('id="comparar"') && !html.includes('class="inscricao"'));
     verificar(
       'e os botões voltam ao /comecar (o diretório, ainda sem ninguém, fica fora do rodapé)',
       html.includes('href="/comecar">Experimentar grátis</a>') && !html.includes('Encontrar um psicólogo'),

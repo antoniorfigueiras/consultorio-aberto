@@ -20,6 +20,7 @@ export const ENDERECOS_RESERVADOS = new Set([
   'quanto-cobrar',
   'recursos',
   'rede',
+  'site-em-ordem',
   'sites',
   'termos',
   // As que estão pensadas: as outras profissões e páginas comuns

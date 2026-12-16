@@ -77,12 +77,19 @@ export const RESPOSTAS_INICIAIS = {
   identidade: null,
   // O domínio tratado por nós (opcional, no último passo): lib/presenca/dominio.js e lib/presenca/dominiosPedidos.js
   dominioPedido: '',
+  // O site que já têm (opcional, no último passo): passamos os textos, as fotografias e o domínio para o novo
+  siteAtual: '',
   // Só nas clínicas: a equipa ({ nome, titulo, cedula, profissao }) e o registo da empresa
   equipa: [],
   entidade: '',
   // A licença de funcionamento: das clínicas e, na fisioterapia e na terapia da fala, também de quem tem espaço próprio
   licenca: '',
 };
+
+// «https://www.joanasilva.pt/» passa a «joanasilva.pt»: só para abrir o site antigo, no painel
+export const arrumarSiteAtual = (valor) => String(valor ?? '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+export const erroDoSiteAtual = (valor) =>
+  valor.length <= 200 && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"'<>]*)?$/i.test(valor) ? '' : 'Escreve o endereço do teu site, por exemplo joanasilva.pt.';
 
 const algarismos = (valor) => String(valor ?? '').replace(/\D/g, '');
 const texto = (valor) => String(valor ?? '').trim().replace(/\s+/g, ' ');
@@ -206,6 +213,7 @@ export function erroDoPasso(passo, r) {
     case 'propostas':
       return !r.identidade || identidadeDasRespostas(r.identidade) ? '' : 'Escolhe uma das propostas.';
     case 'enviar':
+      if (arrumarSiteAtual(r.siteAtual) && erroDoSiteAtual(arrumarSiteAtual(r.siteAtual))) return erroDoSiteAtual(arrumarSiteAtual(r.siteAtual));
       return r.dominioPedido ? erroDoDominio(arrumarDominio(r.dominioPedido)) : '';
     case 'titulo':
       return erroDoCampo('titulo', r);
@@ -341,9 +349,11 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   // O domínio pedido, por registar (lib/presenca/dominiosPedidos.js); na pré-visualização não conta
   const dominioPedido = arrumarDominio(r.dominioPedido);
   const dominioPorNos = !rascunho && dominioPedido && !erroDoDominio(dominioPedido) ? { dominio: dominioPedido, estado: 'pedido', pedidoEm: new Date().toISOString(), registadoEm: '' } : null;
+  const siteAtual = rascunho ? '' : arrumarSiteAtual(r.siteAtual);
 
   return {
     ...(identidade ? { identidade } : {}),
+    ...(siteAtual ? { siteAtual } : {}),
     ...(dominioPorNos ? { dominioPorNos } : {}),
     profissao,
     tipo: clinica ? 'clinica' : 'individual',
