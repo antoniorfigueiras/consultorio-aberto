@@ -6,7 +6,7 @@ const numero = (valor) => new Intl.NumberFormat('pt-PT').format(valor);
 
 /**
  * Colunas de uma só série (por dia ou por semana): ao passar o rato, ao tocar ou com o teclado, a linha de cima diz o
- * valor de cada coluna, e os números estão também numa tabela. Na app (as visitas do site) e no Início do painel.
+ * valor de cada coluna, e os números estão também numa tabela. No painel: o Início e as visitas do site de cada cliente.
  * itens: [{ chave, nome (na tabela), valor (em destaque na leitura, por exemplo "3 visitas"), texto (o resto, por
  * exemplo "a 29 de setembro"), total, emCurso (a semana de agora, que ainda vai a meio: mais clara) }]
  * eixo: [o primeiro, o último]; tabela: { resumo, colunas: [dia, valor] }

@@ -7,6 +7,7 @@ import MenuPainel from '@/componentes/painel/MenuPainel';
 import { lerDeTodos, listarClientes, notasPorCliente, pagamentosPorCliente } from '@/lib/base/bd';
 import { dataPorExtenso, profissoes } from '@/lib/sites/modelo';
 import { FILTROS_DE_CLIENTES } from '@/lib/numeros/painel';
+import { ultimosContactos } from '@/lib/numeros/estatisticas';
 import { estadoDoPagamento } from '@/lib/pagamentos/pagamentos';
 import { eAdmin } from '@/lib/acesso/sessao';
 import { NOMES_DAS_ETAPAS, etapaDoPedido } from '@/lib/pagamentos/etapas';
@@ -54,7 +55,8 @@ export default async function Clientes({ searchParams }) {
   const emAtraso = [...estados.values()].filter((estado) => estado?.estado === 'atraso').length;
   const google = lerDeTodos('google');
   const fundadores = lerDeTodos('fundador');
-  const contexto = (cliente) => ({ pagamento: estados.get(cliente.id), google: google.get(cliente.id) });
+  const contactos = ultimosContactos();
+  const contexto = (cliente) => ({ pagamento: estados.get(cliente.id), google: google.get(cliente.id), contactos: contactos.get(cliente.id) });
   const avisoPagamentos = [aRenovar && `${contar(aRenovar, 'renovação', 'renovações')} nos próximos 30 dias`, emAtraso && `${contar(emAtraso, 'pagamento', 'pagamentos')} em atraso`]
     .filter(Boolean)
     .join(' e ');

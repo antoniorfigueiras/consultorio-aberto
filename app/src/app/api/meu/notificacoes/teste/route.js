@@ -7,7 +7,7 @@ export async function POST() {
   if (!cliente) return naoAutorizado();
   const enviadas = await notificarCliente(cliente.id, {
     titulo: 'Notificações ativas',
-    texto: 'À segunda-feira chega aqui o resumo da semana do teu site.',
+    texto: 'É assim que te avisamos quando o teu site precisar de ti.',
     url: '/meu/',
     tag: 'teste',
   });

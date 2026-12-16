@@ -72,7 +72,8 @@ executar(async () => {
     verificar('o nome antigo, #vagas, abre o «Hoje»', (await abaAberta()) === 'aba-hoje');
     await abrir('/meu/#t-seguranca');
     await esperar(300);
-    const seguranca = await avaliar(`Math.round(document.getElementById('t-seguranca')?.getBoundingClientRect().top ?? -1)`);
+    // (O «|| 0»: mesmo no topo, o arredondamento dá -0, que o browser não devolve como número)
+    const seguranca = await avaliar(`Math.round(document.getElementById('t-seguranca')?.getBoundingClientRect().top ?? -1) || 0`);
     verificar('uma secção (#t-seguranca, das notificações) abre a parte onde está, com ela à vista', (await abaAberta()) === 'aba-mais' && seguranca >= 0 && seguranca < ALTURA / 2, String(seguranca));
     await avaliar(`location.hash = 'horario'`);
     await esperar(300);

@@ -127,6 +127,26 @@ executar(async () => {
     verificar('a lista de clientes está em /painel/clientes, com os filtros', marcada(html, 'Clientes') && html.includes('Todos (4)') && html.includes('Por rever (1)'));
     html = await pagina(`/painel/${ana.id}`, admin);
     verificar('a página de um cliente volta à lista', /<a(?=[^>]*class="voltar")(?=[^>]*href="\/painel\/clientes")/.test(html) && marcada(html, 'Clientes'));
+
+    // ---------- Os sites sem contactos há 60 dias ----------
+    const contar = base.bd.prepare('INSERT INTO estatisticas (cliente_id, dia, tipo, total) VALUES (?, ?, ?, 1)');
+    const semContactos = async () => {
+      const lista = await pagina('/painel/clientes?ver=sem_contactos', admin);
+      return ['Ana Inicio', 'Bruno Inicio', 'Carla Rever'].filter((nome) => lista.includes(nome)).join(', ');
+    };
+    verificar('um site novo ainda não conta como "sem contactos"', (await semContactos()) === '' && !(await pagina('/painel/', admin)).includes('sem contactos há'));
+    contar.run(ana.id, diaLisboa(-70), 'visita');
+    contar.run(ana.id, diaLisboa(-1), 'visita');
+    contar.run(bruno.id, diaLisboa(-70), 'visita');
+    contar.run(bruno.id, diaLisboa(-59), 'whatsapp');
+    verificar('com visitas há mais de 60 dias e nenhum contacto, aparece; com um contacto há 59, não', (await semContactos()) === 'Ana Inicio', await semContactos());
+    verificar('o Início avisa e liga à lista', (await pagina('/painel/', admin)).includes('href="/painel/clientes?ver=sem_contactos">1 site sem contactos há 60 dias'));
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.vagas', 'nao') WHERE id = ?").run(ana.id);
+    verificar('quem está sem vagas não conta', (await semContactos()) === '');
+    base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.vagas', 'sim') WHERE id = ?").run(ana.id);
+    contar.run(ana.id, diaLisboa(0), 'telefone');
+    verificar('com um contacto, sai da lista', (await semContactos()) === '');
+
     html = await pagina('/painel/definicoes', admin);
     // (O telemóvel e as notificações só aparecem no browser, depois de se saber o que o aparelho permite)
     verificar('as definições têm publicar todos e as cópias de segurança', ['Sites publicados', 'Cópias de segurança'].every((parte) => html.includes(parte)));

@@ -79,7 +79,7 @@ export default function GoogleMapsMeu({ inicial, dados, emailGoogle, linkAjuda }
       )}
       {estado === 'feito' && (
         <>
-          <p className="campo__ajuda">O teu consultório está no Google Maps. As visitas que chegam de lá ao teu site aparecem nas estatísticas como «Google Maps».</p>
+          <p className="campo__ajuda">O teu consultório está no Google Maps, com a ligação para o teu site.</p>
           {inicial.ligacao && (
             <div className="acoes">
               <a className="botao botao--contorno botao--pequeno" href={inicial.ligacao} target="_blank" rel="noopener">

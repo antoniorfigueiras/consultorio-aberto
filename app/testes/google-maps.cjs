@@ -93,7 +93,7 @@ executar(async () => {
     await visita('203.0.113.3', 'www.google.com/');
     const origens = Object.fromEntries(base.bd.prepare("SELECT tipo, total FROM estatisticas WHERE tipo LIKE 'de:%'").all().map((linha) => [linha.tipo, Number(linha.total)]));
     verificar('as visitas do Maps contam à parte das do Google', origens['de:maps'] === 2 && origens['de:google'] === 1, JSON.stringify(origens));
-    verificar('e aparecem na app como «Google Maps»', /<span class="partes__nome">Google Maps<\/span><span class="partes__valor">2<\/span>/.test(await texto('/meu/', sessao)));
+    verificar('e aparecem no painel, na página do cliente, como «Google Maps»', /<span class="partes__nome">Google Maps<\/span><span class="partes__valor">2<\/span>/.test(await texto(`/painel/${ana.id}`, admin)));
     base.fechar();
   } finally {
     await app.parar();

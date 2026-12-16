@@ -1,5 +1,5 @@
 // Línguas, marcação online, guardar contacto, aviso no site, horários livres, textos, estatísticas,
-// notificações da app do cliente e o resumo da semana
+// notificações da app do cliente e o lembrete da semana
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -9,7 +9,7 @@ const {
 
 executar(async () => {
   const push = await servicoDeNotificacoes();
-  // As tarefas periódicas (o resumo da semana) ficam paradas até ao fim: testam-se ao arrancar outra vez
+  // As tarefas periódicas (o lembrete da semana) ficam paradas até ao fim: testam-se ao arrancar outra vez
   let app = await arrancarApp({ env: { URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '3600' } });
   const lerFicheiro = (...partes) => fs.readFileSync(path.join(...partes), 'utf8');
   const existe = (...partes) => fs.existsSync(path.join(...partes));
@@ -200,11 +200,12 @@ executar(async () => {
     verificar('robôs, tipos inventados e sites por publicar não contam', !totais.inventado && base.bd.prepare('SELECT COUNT(*) AS n FROM estatisticas WHERE cliente_id = ?').get(rita.id).n === 0);
     verificar('nada sobre quem visitou fica na base de dados', !JSON.stringify(base.bd.prepare('SELECT * FROM estatisticas').all()).includes('198.51.100'));
     pagina = await texto('/meu/', sessao);
-    verificar('a app mostra as estatísticas', pagina.includes('O teu site') && /numero__valor">5</.test(pagina) && /numero__valor">3</.test(pagina));
-    verificar('com as origens, os contactos e os textos', ['Google', 'Diretório do Consultório Aberto', 'Pedidos de horário', 'Ansiedade em época de exames'].every((parte) => pagina.includes(parte)));
-    verificar('e quem foi ver colegas', pagina.includes('1 pessoa foi ver colegas com vagas'));
-    verificar('a app tem as secções novas', ['Como te marcam consulta', 'Vais estar fora?', 'Os meus textos', 'Visitas por dia'].every((parte) => pagina.includes(parte)));
-    verificar('o painel mostra as estatísticas do cliente', (await texto(`/painel/${joana.id}`, admin)).includes('O site nos últimos 30 dias'));
+    verificar('a app não mostra as visitas nem os contactos', pagina.includes('O teu site') && !/numero__valor|Visitas por dia|"visitas"|variacaoVisitas/.test(pagina));
+    const noPainel = await texto(`/painel/${joana.id}`, admin);
+    verificar('o painel mostra-os, em cada cliente', noPainel.includes('O site nos últimos 30 dias') && /numero__valor">5</.test(noPainel) && /numero__valor">3</.test(noPainel));
+    verificar('com as origens, os contactos e os textos', ['Google', 'Diretório do Consultório Aberto', 'Pedidos de horário', 'Ansiedade em época de exames'].every((parte) => noPainel.includes(parte)));
+    verificar('e quem foi ver colegas', noPainel.includes('1 pessoa foi ver colegas com vagas'));
+    verificar('a app tem as secções novas', ['Como te marcam consulta', 'Vais estar fora?', 'Os meus textos'].every((parte) => pagina.includes(parte)));
 
     // ---------- Diretório: línguas e próximo horário (os filtros só aparecem com 6 ou mais: juntam-se mais quatro) ----------
     for (const nome of ['Ana Quatro', 'Bia Cinco', 'Carlos Seis', 'Dora Sete']) {
@@ -242,18 +243,18 @@ executar(async () => {
     await app.parar();
   }
 
-  // ---------- Resumo da semana: a app arranca outra vez, com o relógio das tarefas a dar a primeira volta logo ----------
-  // À segunda-feira antes das 9h (hora de Lisboa), o resumo ainda não sai
+  // ---------- Lembrete da semana: a app arranca outra vez, com o relógio das tarefas a dar a primeira volta logo ----------
+  // À segunda-feira antes das 9h (hora de Lisboa), o lembrete ainda não sai
   const segundaCedo = new Date(`${diaLisboa(0)}T12:00:00Z`).getUTCDay() === 1 && horaLisboa() < '09:00';
   app = await arrancarApp({ pasta: app.pasta, env: { URL_PUBLICO: BASE, CONSULTORIO_TAREFAS_INICIO: '1' } });
   try {
-    const chegou = await esperarPor(() => push.recebidas('/joana').some((n) => n.titulo === 'A tua semana no site'), 10000);
-    const resumo = push.recebidas('/joana').find((n) => n.titulo === 'A tua semana no site');
+    const chegou = await esperarPor(() => push.recebidas('/joana').some((n) => n.titulo === 'Um minuto para o teu site'), 10000);
+    const resumo = push.recebidas('/joana').find((n) => n.titulo === 'Um minuto para o teu site');
     if (segundaCedo) {
-      verificar('à segunda-feira antes das 9h, o resumo ainda não sai', !chegou);
+      verificar('à segunda-feira antes das 9h, o lembrete ainda não sai', !chegou);
     } else {
-      verificar('o resumo da semana chega', chegou);
-      verificar('com as visitas, os contactos e o lembrete das vagas', resumo?.texto?.startsWith('5 visitas e 3 contactos nos últimos 7 dias.') && resumo.texto.includes('As tuas vagas continuam certas?'), resumo?.texto);
+      verificar('o lembrete da semana chega', chegou);
+      verificar('com o lembrete das vagas, sem as visitas nem os contactos', resumo?.texto?.startsWith('As tuas vagas continuam certas?') && !/visita|contacto/.test(resumo.texto), resumo?.texto);
       const base2 = abrirBaseDeDados(app);
       verificar('e só sai uma vez por semana', base2.bd.prepare("SELECT COUNT(*) AS n FROM tarefas WHERE nome LIKE 'resumo-%'").get().n === 1);
       base2.fechar();

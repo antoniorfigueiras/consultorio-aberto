@@ -12,7 +12,6 @@ import { codigoDeConvite, convitesDoCliente, valorDoConvite } from '@/lib/public
 import { formaDeMarcar, minutosDaDuracao, pessoasDaAgenda } from '@/lib/agenda/agenda';
 import { agoraEmLisboa } from '@/lib/agenda/disponibilidade';
 import { emailConfigurado } from '@/lib/base/email';
-import { resumoEstatisticas } from '@/lib/numeros/estatisticas';
 import { fundadorDoCliente, precosDoCliente } from '@/lib/pagamentos/fundadores';
 import { dadosParaOGoogle, emailParaOGoogle, googleDoCliente, temConsultorio } from '@/lib/presenca/google';
 import { listaDePecas } from '@/lib/documentos/imprimir';
@@ -174,7 +173,6 @@ export default async function Meu({ searchParams }) {
         cores: { '--m-papel-fundo': desenho.cores.fundo, '--m-papel-texto': desenho.cores.texto, '--m-papel-acento': desenho.cores.acentoTexto },
       }}
       documentos={listaDePecas().filter((peca) => peca.tipo === 'documento')}
-      estatisticas={publicado ? resumoEstatisticas(cliente.id, { textos: dados.textos ?? [] }) : null}
       // A agenda (lib/agenda/agenda.js): como se marca consulta, o link da agenda online e o horário de cada pessoa
       agenda={{ forma: formaDeMarcar(dados), link: dados.marcacaoOnline ?? '', agenda: dados.agenda ?? null, pessoas: pessoasDaAgenda(dados), duracao: minutosDaDuracao(dados.duracao), morada: dados.morada ?? '' }}
       // Sem morada, só online; sem consultas online, só no consultório

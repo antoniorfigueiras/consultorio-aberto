@@ -19,7 +19,7 @@ As semanas são as da campanha de 9/11/2026 (`plano.md`): de 4 de janeiro a 28 d
 | 7 (15 a 21 de fevereiro) | 22 (o que vais encontrar), 23 (dúvidas) |
 | 8 (22 a 28 de fevereiro) | 6 (contagem decrescente), só se os critérios marcarem a data. No dia do lançamento: 24 (já abrimos), 25 (vê o teu site a nascer), 26 (os desenhos: refazer, porque diz «quatro»), 27 (tens uma clínica?) |
 
-Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16, 17 e 21) ficam para quando houver um dia livre.
+Nos dias sem story nova, partilha a publicação do dia nas stories (com o botão de partilhar do próprio Instagram) ou responde às perguntas que recebeste. As que saíram do calendário (7, 13, 16 e 17) ficam para quando houver um dia livre.
 
 **As outras profissões** (até 9/11/2026, todas as semanas havia uma story de fisioterapeutas e de terapeutas da fala): voltam ao calendário quando essas profissões tiverem marketing próprio.
 
@@ -27,7 +27,7 @@ Nos dias sem story nova, partilha a publicação do dia nas stories (com o botã
 
 **Destaques do perfil:**
 
-- **"O que inclui":** 28, 4, 5, 8, 11, 12, 14, 17, 20, 21 e 26.
+- **"O que inclui":** 28, 4, 5, 8, 11, 12, 14, 17, 20 e 26.
 - **"Profissões":** 32, 33, 34 e 36.
 - **"Sabias que?":** os quizzes 37 a 40, com as respostas.
 - **"Lista":** 6, 19 e 22.
@@ -152,11 +152,6 @@ Duas stories seguidas.
 ## 20. Cartões e cartaz
 
 - **Imagem:** `20-cartoes-e-cartaz.png`: "Cartões e um cartaz com código QR." No desenho e nas cores do site de cada um, prontos a imprimir.
-- **Autocolante de ligação:** "Entra na lista".
-
-## 21. O resumo de segunda-feira
-
-- **Imagem:** `21-resumo-de-segunda.png`: "À segunda-feira, o resumo." (A app, com as visitas e os contactos.)
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 22. O que vais encontrar (semana 7)
@@ -289,7 +284,7 @@ Duas stories seguidas.
 ## 47. A tua agenda (semana 6)
 
 - **Imagem:** `47-a-tua-agenda.png`: "Como está a tua agenda esta semana?" Três agendas, com os ícones da marca: cheia, equilibrada e com vagas.
-- **Autocolante:** sondagem, com as três. A quem responder "Com vagas", a story 19 (passa à frente) ou a 21 (o resumo de segunda) no dia seguinte.
+- **Autocolante:** sondagem, com as três. A quem responder "Com vagas", a story 19 (passa à frente) no dia seguinte.
 
 ## 48. Ficou marcado? (semana 3)
 

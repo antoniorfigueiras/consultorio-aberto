@@ -133,7 +133,7 @@ export default function AppPronta({ chavePublica, instalar, instalarApp }) {
           ? 'No iPhone, as notificações só funcionam na app instalada: abre-a pelo ícone e liga-as lá.'
           : aparelho.permissao === 'denied'
             ? 'Bloqueaste as notificações neste aparelho. Para as ligares, muda nas definições do browser.'
-            : 'À segunda-feira, o resumo da semana do site, e um aviso quando for preciso.',
+            : 'Um aviso quando o site precisar de ti, como as vagas por confirmar.',
       acao: !(aparelho.iphone && !aparelho.instalada) && aparelho.permissao !== 'denied' && (
         <button type="button" className="botao botao--tinta botao--pequeno" disabled={ocupado} onClick={ligarNotificacoes}>
           Ligar

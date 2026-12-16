@@ -9,7 +9,6 @@ import EditarSite from './EditarSite';
 import Gaveta from './Gaveta';
 import JanelaDoSite from './JanelaDoSite';
 import { copiar, useAvisar } from './Recados';
-import VisitasMeu from './VisitasMeu';
 import { vibrar } from './animar';
 
 export const SETA = (
@@ -68,7 +67,7 @@ function EditarParte({ parte, editor, clinica, publicado, linkSite, aoGuardar })
 
 /**
  * «O site», na app (pesquisa/app/prototipo.html): o site como está, com um lápis em cada parte (componentes/app/
- * JanelaDoSite.js), que abre a parte numa gaveta; as visitas; as partes numa lista (para quem prefere); os textos; a
+ * JanelaDoSite.js), que abre a parte numa gaveta; as partes numa lista (para quem prefere); os textos; a
  * rede (só para quem já a tinha ligada: abre mais tarde para todos) e o domínio. Guardar uma parte volta a carregar o
  * site e os resumos (router.refresh), e a parte pisca na janela.
  */
@@ -79,7 +78,6 @@ export default function SiteMeu({
   endereco,
   linkSite,
   linkAjudaDoSite,
-  estatisticas,
   partes,
   editor,
   textos,
@@ -170,8 +168,6 @@ export default function SiteMeu({
         aoEscolher={escolher}
         aoAspeto={() => setEscolherAspeto(true)}
       />
-
-      {estatisticas && <VisitasMeu resumo={estatisticas} clinica={clinica} />}
 
       <section className="m-bloco" aria-labelledby="t-editar">
         <h2 className="m-bloco__titulo" id="t-editar">

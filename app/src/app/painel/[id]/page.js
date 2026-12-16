@@ -10,7 +10,7 @@ import CancelarCliente from '@/componentes/painel/CancelarCliente';
 import DominioCliente from '@/componentes/painel/DominioCliente';
 import ConvitesCliente from '@/componentes/painel/ConvitesCliente';
 import EditorCliente from '@/componentes/painel/EditorCliente';
-import EstatisticasSite from '@/componentes/app/EstatisticasSite';
+import EstatisticasSite from '@/componentes/painel/EstatisticasSite';
 import FundadorCliente from '@/componentes/painel/FundadorCliente';
 import MenuPainel from '@/componentes/painel/MenuPainel';
 import GoogleMapsCliente from '@/componentes/painel/GoogleMapsCliente';

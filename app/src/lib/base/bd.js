@@ -653,6 +653,14 @@ export function estatisticasDesde(clienteId, dia) {
     .map((linha) => ({ dia: linha.dia, tipo: linha.tipo, total: Number(linha.total) }));
 }
 
+// Para cada site com estatísticas: { desde (o primeiro dia contado), ultimo (o do último contacto, ou null) }
+export function contactosPorCliente(tipos) {
+  const linhas = bd()
+    .prepare(`SELECT cliente_id, MIN(dia) AS desde, MAX(CASE WHEN tipo IN (${tipos.map(() => '?').join(', ')}) THEN dia END) AS ultimo FROM estatisticas GROUP BY cliente_id`)
+    .all(...tipos);
+  return new Map(linhas.map((linha) => [Number(linha.cliente_id), { desde: linha.desde, ultimo: linha.ultimo }]));
+}
+
 export function apagarEstatisticasAntes(dia) {
   bd().prepare('DELETE FROM estatisticas WHERE dia < ?').run(dia);
   bd().prepare('DELETE FROM visitas_principal WHERE dia < ?').run(dia);

@@ -3,6 +3,7 @@ import { PAGINAS_PRINCIPAIS, nomeDaOrigem } from './campanhas';
 import { agoraEmLisboa, somarDias } from '../agenda/disponibilidade';
 import { precosDoCliente } from '../pagamentos/fundadores';
 import { estadoGoogle, temConsultorio } from '../presenca/google';
+import { DIAS_SEM_CONTACTOS, semContactos } from './estatisticas';
 import { CAMINHO_DA_LISTA, ETAPAS_DA_LISTA, FIM_DA_META, clientesEsperados, contaParaALista, faturacaoEsperada, listaEsperada } from './meta';
 import { diaEmLisboa, mesDe, somarMeses } from './metas';
 import { resumoDasOrigens } from './origens';
@@ -14,7 +15,8 @@ import { estadoDoPagamento, paraCentimos } from '../pagamentos/pagamentos';
 
 // Os filtros da lista de clientes, que o Início também conta. "A cobrar": publicados sem pagamentos, a renovar nos
 // próximos 30 dias ou em atraso. "Sem Google Maps": publicados com consultório cujo perfil ainda não está pronto.
-// contexto: { pagamento (estadoDoPagamento), google (o passo do Google Maps) }
+// "Sem contactos há 60 dias": para falares com a pessoa e melhorares o site antes da renovação.
+// contexto: { pagamento (estadoDoPagamento), google (o passo do Google Maps), contactos (ultimosContactos) }
 export const FILTROS_DE_CLIENTES = [
   { valor: '', nome: 'Todos', passa: () => true },
   // Os pedidos novos e os que voltaram com alterações; os que estão com o cliente e os aprovados têm o seu filtro
@@ -28,6 +30,7 @@ export const FILTROS_DE_CLIENTES = [
     nome: 'Sem Google Maps',
     passa: (cliente, { google }) => cliente.estado === 'publicado' && temConsultorio(cliente) && estadoGoogle(google).estado !== 'feito',
   },
+  { valor: 'sem_contactos', nome: `Sem contactos há ${DIAS_SEM_CONTACTOS} dias`, passa: (cliente, { contactos }) => semContactos(cliente, contactos) },
 ];
 
 const dias = (de, ate) => Math.round((Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86_400_000);

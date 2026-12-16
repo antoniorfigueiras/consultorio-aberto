@@ -330,7 +330,7 @@ async function capturarProduto(pasta) {
     }
 
     // A app (redesenhada a 19/11/2026: a barra das partes fica fixa ao fundo do ecrã): o início (o cartão do site e as
-    // vagas), as visitas (em «O site») e as vagas, antes e depois do toque em "Sem vagas".
+    // vagas) e as vagas, antes e depois do toque em "Sem vagas".
     // Cada captura é o ecrã do telemóvel depois de deslizar até à zona, com a barra em baixo, como na app. Um recorte da
     // página (como nas outras capturas) desenhava a barra fixa a meio da imagem.
     const ecraDaApp = async (seletor, acima = 14) => {
@@ -351,10 +351,6 @@ async function capturarProduto(pasta) {
     // No cartão do site, o endereço público em vez do da app de testes
     await navegador.avaliar(`(() => { const endereco = document.querySelector('.site-cartao__endereco'); if (endereco) endereco.textContent = 'consultorioaberto.pt/ines-exemplo'; return true; })()`);
     guardar('app', await navegador.capturar());
-    await navegador.abrir(`${a.BASE}/meu/#site`, TELEMOVEL);
-    await esperar(300);
-    // «O site» começa pelas visitas, que é o que a peça mostra
-    guardar('app-visitas', await navegador.capturar());
     await navegador.abrir(`${a.BASE}/meu/#vagas`, TELEMOVEL);
     await esperar(300);
     // As vagas no cimo do ecrã, 18 px abaixo do topo

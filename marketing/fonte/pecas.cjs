@@ -98,8 +98,13 @@ function geometriaDoTelemovel(largura, alturaCss = 844) {
   return { largura, moldura, ecra, escala, barra, conteudo, altura: conteudo + barra + 2 * moldura, raio, raioEcra: raio - moldura };
 }
 
-const barraDeEstado = (g, cor) =>
-  `<div class="telemovel__barra" style="height:${g.barra}px;background:${cor};font-size:${Math.round(16 * g.escala)}px;padding:0 ${Math.round(30 * g.escala)}px 0 ${Math.round(46 * g.escala)}px"><span>9:41</span>${iconesDaBarra(g.escala)}</div>`;
+// No «Hoje» da app, a barra do telemóvel é da cor da porta (a tinta), com as horas e os ícones em claro
+const BARRA_DO_HOJE = '#14352D';
+const barraDeEstado = (g, cor) => {
+  const letra = cor === BARRA_DO_HOJE ? '#FAF7F2' : '';
+  const icones = letra ? iconesDaBarra(g.escala).replaceAll('#111', letra) : iconesDaBarra(g.escala);
+  return `<div class="telemovel__barra" style="height:${g.barra}px;background:${cor};${letra ? `color:${letra};` : ''}font-size:${Math.round(16 * g.escala)}px;padding:0 ${Math.round(30 * g.escala)}px 0 ${Math.round(46 * g.escala)}px"><span>9:41</span>${icones}</div>`;
+};
 const ilha = (g) => `<i class="telemovel__ilha" style="top:${Math.round(11 * g.escala)}px;width:${Math.round(120 * g.escala)}px;height:${Math.round(34 * g.escala)}px"></i>`;
 
 // Um telemóvel com uma captura (de cima para baixo, com alturaCss px do CSS à vista)
@@ -624,8 +629,8 @@ const PUBLICACOES = [
         conteudo({
           numero: n, total: t,
           titulo: 'A tua *app*.',
-          texto: 'As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. E, à segunda-feira, o resumo de quem te encontrou.',
-          visual: telemovelEmBaixo('app', { y: 720 }),
+          texto: 'As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. Guardas, e o site muda logo.',
+          visual: telemovelEmBaixo('app', { y: 720, barra: BARRA_DO_HOJE }),
         }),
       (n, t) =>
         conteudo({
@@ -1360,15 +1365,6 @@ const STORIES = [
       fundo: 'linho', etiqueta: 'O que inclui', titulo: 'Cartões e um cartaz com *código QR*.', tamanho: 104,
       texto: 'No desenho e nas cores do teu site, prontos a imprimir, com o código que o abre.',
       visual: cartoesNaStory(),
-    }),
-  },
-  {
-    ficheiro: '21-resumo-de-segunda',
-    html: story({
-      fundo: 'papel', etiqueta: 'O que inclui', titulo: 'À segunda-feira, o *resumo*.', tamanho: 116,
-      texto: 'Quantas pessoas viram o teu site e quantas te contactaram, na semana.',
-      // As visitas estão na aba «O site» da app (capturas.cjs, app-visitas)
-      visual: telemovelNaStory('app-visitas', { y: 920, altura: 600, largura: 480 }),
     }),
   },
   {

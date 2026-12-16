@@ -15,7 +15,6 @@ import {
 } from './bd';
 import { urlPublico } from './caminhos';
 import { agoraEmLisboa, horariosFuturos, somarDias } from '../agenda/disponibilidade';
-import { resumoEstatisticas } from '../numeros/estatisticas';
 import { apagarFotografias } from '../imagens/fotografias';
 import { enviarLote } from '../publico/lancamento';
 import { enviarCurso, limparCurso } from '../publico/cursoEmail';
@@ -23,7 +22,7 @@ import { notificarAdmin, notificarCliente } from './notificacoes';
 import { estadoDoPagamento } from '../pagamentos/pagamentos';
 import { republicarSePublicado } from '../sites/publicar';
 
-// Tarefas periódicas da app: o resumo semanal nas notificações dos clientes, os avisos de renovação para ti
+// Tarefas periódicas da app: o lembrete semanal nas notificações dos clientes, os avisos de renovação para ti
 // e a limpeza das estatísticas antigas e dos pedidos sem resposta.
 // Correm dentro do servidor, de hora a hora. A tabela "tarefas" garante que cada uma só se faz uma vez.
 
@@ -37,15 +36,11 @@ const segundaFeira = (dia) => somarDias(dia, -((new Date(`${dia}T12:00:00Z`).get
 
 const contar = (numero, um, varios) => `${numero} ${numero === 1 ? um : varios}`;
 
-// A notificação da semana de um cliente, ou null se não houver nada a dizer
+// O lembrete da semana de um cliente, ou null se não houver nada a pedir. Sem as visitas nem os contactos: esses números
+// estão no painel, e o cliente recebe-os quando os pedir.
 export function mensagemDaSemana(cliente, agora = agoraEmLisboa()) {
   const { dados } = cliente;
   const partes = [];
-
-  if (cliente.estado === 'publicado') {
-    const { visitas, contactos } = resumoEstatisticas(cliente.id, { dias: 7 });
-    if (visitas) partes.push(`${contar(visitas, 'visita', 'visitas')} e ${contar(contactos, 'contacto', 'contactos')} nos últimos 7 dias.`);
-  }
 
   const vagasDesde = dados.vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   if (dados.vagas !== 'oculto' && Date.now() - Date.parse(vagasDesde) > DIAS_PARA_CONFIRMAR_VAGAS * 86_400_000) {
@@ -57,10 +52,10 @@ export function mensagemDaSemana(cliente, agora = agoraEmLisboa()) {
   }
 
   if (!partes.length) return null;
-  return { titulo: 'A tua semana no site', texto: partes.join(' '), url: '/meu/', tag: 'resumo-semanal' };
+  return { titulo: 'Um minuto para o teu site', texto: partes.join(' '), url: '/meu/', tag: 'resumo-semanal' };
 }
 
-// Envia o resumo a cada cliente com as notificações ativas. Devolve quantas chegaram.
+// Envia o lembrete a cada cliente com as notificações ativas. Devolve quantas chegaram.
 export async function enviarResumosDaSemana() {
   let enviadas = 0;
   for (const id of clientesComNotificacoes()) {

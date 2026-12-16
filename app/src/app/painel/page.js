@@ -17,6 +17,7 @@ import { agoraEmLisboa, comMaiuscula, diaPorExtenso, somarDias } from '@/lib/age
 import { dataDoLancamento, preLancamento } from '@/lib/publico/lancamento';
 import { ANO_DA_META, LANCAMENTO_PREVISTO, LIMITE_DO_IVA, LIMITE_DO_IVA_IMEDIATO, META, euros } from '@/lib/numeros/meta';
 import { mesDe, metasDoMes, nomeDoMes } from '@/lib/numeros/metas';
+import { DIAS_SEM_CONTACTOS, ultimosContactos } from '@/lib/numeros/estatisticas';
 import { FILTROS_DE_CLIENTES, numerosDaFaturacao, numerosDaLista } from '@/lib/numeros/painel';
 import { estadoDoPagamento } from '@/lib/pagamentos/pagamentos';
 import { eAdmin } from '@/lib/acesso/sessao';
@@ -59,13 +60,15 @@ async function paraFazer() {
   const clientes = listarClientes();
   const pagamentos = pagamentosPorCliente();
   const google = lerDeTodos('google');
-  const contexto = (cliente) => ({ pagamento: estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? []), google: google.get(cliente.id) });
+  const contactos = ultimosContactos();
+  const contexto = (cliente) => ({ pagamento: estadoDoPagamento(cliente, pagamentos.get(cliente.id) ?? []), google: google.get(cliente.id), contactos: contactos.get(cliente.id) });
   const quantos = (valor) => clientes.filter((cliente) => FILTROS_DE_CLIENTES.find((filtro) => filtro.valor === valor).passa(cliente, contexto(cliente))).length;
   const itens = [
     { total: quantos('por_rever'), texto: ['pedido por rever', 'pedidos por rever'], ligacao: '/painel/clientes?ver=por_rever' },
     { total: quantos('aprovados'), texto: ['site aprovado por publicar', 'sites aprovados por publicar'], ligacao: '/painel/clientes?ver=aprovados' },
     { total: quantos('a_cobrar'), texto: ['cliente a cobrar', 'clientes a cobrar'], ligacao: '/painel/clientes?ver=a_cobrar' },
     { total: quantos('google'), texto: ['perfil do Google Maps por fazer', 'perfis do Google Maps por fazer'], ligacao: '/painel/clientes?ver=google' },
+    { total: quantos('sem_contactos'), texto: [`site sem contactos há ${DIAS_SEM_CONTACTOS} dias`, `sites sem contactos há ${DIAS_SEM_CONTACTOS} dias`], ligacao: '/painel/clientes?ver=sem_contactos' },
   ]
     .filter((item) => item.total > 0)
     .map((item) => ({ texto: contar(item.total, ...item.texto), ligacao: item.ligacao }));

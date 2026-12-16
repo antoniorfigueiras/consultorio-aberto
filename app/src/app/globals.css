@@ -5615,19 +5615,6 @@ h2 + .seguranca__titulo {
   margin: 14px 16px 16px;
 }
 
-/* As estatísticas, na app: os dois números à vista, e o resto a abrir */
-.estatisticas--compactas .numeros {
-  margin: 14px 0 6px;
-}
-
-.estatisticas--compactas .numero__valor {
-  font-size: 34px;
-}
-
-.estatisticas__mais {
-  margin: 8px 0 0;
-}
-
 /* ==========================================================================================================
    A app «O meu consultório», nova (14/12/2026, componentes/app/MeuConsultorio.js; o desenho está em
    pesquisa/app/prototipo.html). Cinco partes numa barra em baixo: Hoje (a porta com as vagas, as horas pedidas, as
@@ -8020,99 +8007,6 @@ html.m-com-gaveta {
   display: flex;
   justify-content: center;
   padding: 14px 0 18px;
-}
-
-/* As visitas */
-.m-numeros {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  margin-top: 14px;
-  border-radius: 24px;
-  background: var(--branco);
-  box-shadow: inset 0 0 0 1px var(--borda);
-}
-
-.m-numero {
-  padding: 15px 18px 14px;
-}
-
-.m-numero + .m-numero {
-  box-shadow: inset 1px 0 0 var(--borda);
-}
-
-.m-numero small {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--grafite);
-}
-
-.m-numero .numero__valor {
-  display: block;
-  margin-top: 2px;
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.m-numero__variacao {
-  display: block;
-  margin-top: 4px;
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: var(--grafite);
-}
-
-.m-numero__variacao em {
-  font-style: normal;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.m-sobe {
-  color: #2F6B3A;
-}
-
-.m-desce {
-  color: #9A3412;
-}
-
-.m-visitas .grafico,
-.m-visitas .partes {
-  margin-top: 12px;
-  padding: 16px 16px 12px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--branco);
-  box-shadow: inset 0 0 0 1px var(--borda);
-}
-
-/* «Ver os números de cada dia»: a seta da app, como em «Acertar as horas à mão», em vez do triângulo do browser */
-.m-visitas .grafico__tabela > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  list-style: none;
-}
-
-.m-visitas .grafico__tabela > summary::-webkit-details-marker {
-  display: none;
-}
-
-.m-visitas .grafico__tabela > summary::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.3s var(--m-suave);
-}
-
-.m-visitas .grafico__tabela[open] > summary::after {
-  transform: translateY(2px) rotate(-135deg);
 }
 
 .m-fim {

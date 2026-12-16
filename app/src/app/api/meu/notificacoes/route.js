@@ -2,7 +2,7 @@ import { apagarSubscricaoCliente, guardarSubscricaoCliente } from '@/lib/base/bd
 import { subscricaoValida } from '@/lib/base/notificacoes';
 import { clienteDaSessao, naoAutorizado } from '@/lib/acesso/sessao';
 
-// O cliente ativa as notificações da app "O meu consultório" neste aparelho (o resumo da semana e os lembretes)
+// O cliente ativa as notificações da app "O meu consultório" neste aparelho (as horas pedidas, o lembrete da semana e os avisos)
 export async function POST(pedido) {
   const cliente = await clienteDaSessao();
   if (!cliente) return naoAutorizado();

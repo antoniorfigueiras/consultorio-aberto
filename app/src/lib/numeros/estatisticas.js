@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { contarEstatistica, contarVisitaPrincipal, estatisticasDesde, obterClientePorSlug } from '../base/bd';
+import { contactosPorCliente, contarEstatistica, contarVisitaPrincipal, estatisticasDesde, obterClientePorSlug } from '../base/bd';
 import { PAGINAS_PRINCIPAIS, limparOrigem } from './campanhas';
 import { urlPublico } from '../base/caminhos';
 import { agoraEmLisboa, somarDias } from '../agenda/disponibilidade';
@@ -8,7 +8,9 @@ import { profissaoDoDiretorio } from '../pedido/profissao';
 // Estatísticas dos sites: quantas visitas, quantos toques nos contactos e de onde vêm as visitas.
 // Só se guardam os totais de cada dia. Nada identifica quem visita: nem cookies, nem o IP.
 
-// Os toques que contam como contacto, com o nome que aparece na app
+// Os números são para o painel: o cliente não os vê na app, e recebe-os quando os pedir (decidido a 16/12/2026).
+
+// Os toques que contam como contacto, com o nome que aparece no painel
 export const CONTACTOS = {
   whatsapp: 'Mensagens',
   telefone: 'Chamadas',
@@ -113,6 +115,20 @@ export function registarVisitaPrincipal({ ip, pagina, de }) {
   if (repetido(`${pessoa} principal ${pagina}`, JANELA_VISITA, Date.now())) return false;
   contarVisitaPrincipal(agoraEmLisboa().dia, pagina, origem);
   return true;
+}
+
+// Passados estes dias sem ninguém tocar num contacto, o painel avisa-te: há tempo de melhorar o site antes da renovação
+export const DIAS_SEM_CONTACTOS = 60;
+
+export const ultimosContactos = () => contactosPorCliente(Object.keys(CONTACTOS));
+
+/**
+ * Um site publicado há pelo menos 60 dias, a aceitar pacientes, sem contactos nesse tempo. contactos: o do cliente em
+ * ultimosContactos. Sem visitas nenhumas, conta desde o pedido (o publicadoEm muda sempre que o site se publica outra vez).
+ */
+export function semContactos(cliente, contactos, hoje = agoraEmLisboa().dia) {
+  if (cliente.estado !== 'publicado' || cliente.dados.vagas === 'nao') return false;
+  return (contactos?.ultimo ?? contactos?.desde ?? cliente.criadoEm.slice(0, 10)) <= somarDias(hoje, -DIAS_SEM_CONTACTOS);
 }
 
 const variacao = (agora, antes) => (antes ? Math.round(((agora - antes) / antes) * 100) : null);

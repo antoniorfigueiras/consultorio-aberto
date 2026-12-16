@@ -27,9 +27,9 @@ function Variacao({ valor, dias }) {
 /**
  * Visitas e contactos do site nos últimos dias (lib/numeros/estatisticas.js, resumoEstatisticas).
  * Cada coluna do gráfico mostra o dia e as visitas ao passar o rato, ao tocar ou com o teclado.
- * compacto: na app, os dois números ficam à vista, e o gráfico e as origens abrem ao tocar.
+ * Só no painel: o cliente não vê estes números na app, e recebe-os quando os pedir.
  */
-export default function EstatisticasSite({ resumo, titulo = 'O teu site', compacto = false }) {
+export default function EstatisticasSite({ resumo, titulo = 'O site' }) {
   const { dias, porDia } = resumo;
   const detalhe = (
     <>
@@ -42,18 +42,18 @@ export default function EstatisticasSite({ resumo, titulo = 'O teu site', compac
       />
 
       <Partes titulo="De onde vêm as visitas" itens={resumo.origens} />
-      <Partes titulo="Como te contactaram" itens={resumo.contactosPorTipo} />
+      <Partes titulo="Como o contactaram" itens={resumo.contactosPorTipo} />
       <Partes titulo="Textos mais lidos" itens={resumo.leituras.map((leitura) => ({ nome: leitura.titulo, total: leitura.total }))} />
       {resumo.colegas > 0 && (
         <p className="campo__ajuda">
-          {resumo.colegas === 1 ? '1 pessoa foi' : `${numero(resumo.colegas)} pessoas foram`} ver colegas com vagas a partir do teu site.
+          {resumo.colegas === 1 ? '1 pessoa foi' : `${numero(resumo.colegas)} pessoas foram`} ver colegas com vagas a partir deste site.
         </p>
       )}
     </>
   );
 
   return (
-    <section className={`grupo estatisticas${compacto ? ' estatisticas--compactas' : ''}`} aria-labelledby="t-estatisticas">
+    <section className="grupo estatisticas" aria-labelledby="t-estatisticas">
       <h2 id="t-estatisticas">{titulo}</h2>
       <p className="campo__ajuda">
         Nos últimos {dias} dias. Contamos as visitas e os toques nos contactos, sem cookies e sem saber quem visita.
@@ -73,12 +73,7 @@ export default function EstatisticasSite({ resumo, titulo = 'O teu site', compac
       </div>
 
       {resumo.visitas === 0 ? (
-        <p className="campo__ajuda">Ainda não há visitas contadas. Partilha o teu site: as visitas aparecem aqui no próprio dia.</p>
-      ) : compacto ? (
-        <details className="resumo-dobravel estatisticas__mais">
-          <summary>Ver o gráfico e de onde vêm as visitas</summary>
-          {detalhe}
-        </details>
+        <p className="campo__ajuda">Ainda não há visitas contadas. Aparecem aqui no próprio dia.</p>
       ) : (
         detalhe
       )}

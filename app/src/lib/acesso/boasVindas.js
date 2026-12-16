@@ -15,7 +15,7 @@ export function passosDaApp({ link, app }) {
     `1. Abre este link no telemóvel e toca em «Entrar» (serve uma vez e vale 7 dias):\n${link}`,
     '2. Ativa a entrada com a impressão digital ou o rosto, que a app te propõe logo no topo. Da próxima vez, entras sem link.',
     '3. Instala a app no ecrã principal. No Android, toca em «Instalar» na própria app. No iPhone, no Safari, toca em Partilhar e depois em «Adicionar ao ecrã principal».',
-    '4. Abre a app pelo ícone e liga as notificações: à segunda-feira chega o resumo da semana do site, e avisamos-te quando for preciso.',
+    '4. Abre a app pelo ícone e liga as notificações: avisamos-te quando o site precisar de ti.',
     `Noutro aparelho, ou se o link passar do prazo, abre ${app} e pede um código por email.`,
   ];
 }

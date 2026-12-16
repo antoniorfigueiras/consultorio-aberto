@@ -96,7 +96,6 @@ function App({
   anuncio,
   papel,
   documentos = [],
-  estatisticas,
   agenda: agendaInicial,
   opcoesOnde,
   aviso: avisoInicial,
@@ -442,7 +441,6 @@ function App({
           endereco={endereco}
           linkSite={linkSite}
           linkAjudaDoSite={linkAjudaDoSite}
-          estatisticas={estatisticas}
           partes={partes}
           editor={editor}
           textos={textos}
