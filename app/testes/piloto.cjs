@@ -150,7 +150,7 @@ executar(async () => {
     verificar('a 4 pergunta pelo preço normal e pelos 149 € por ano', opiniao.texto.includes('4. Pagavas o preço normal, 199 € e 119 € por ano? E se fossem 149 € por ano? O que faltava para dizeres que sim?'));
     verificar(
       'e a 6 pelo plano mensal',
-      opiniao.texto.includes('6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?'),
+      opiniao.texto.includes('6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes e o domínio?'),
     );
     verificar('sem dizer que é grátis', semGratis(opiniao.texto));
     html = await texto('/painel/lancamento', admin);

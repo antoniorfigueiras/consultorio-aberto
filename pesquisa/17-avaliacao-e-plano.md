@@ -92,7 +92,7 @@ Sem domínio não há página, mas há conversa. **Por mensagem escrita, sem reu
 - **O preço:** o de fundador, 99 € de entrada (com o 1.º ano) e 79 € por ano, **pago depois de aprovar o site** (a página de aprovação já existe). Se não aprovar, não paga e não fica com o site.
 - **As perguntas** (as cinco de `marketing/plano.md`, com duas mudanças):
   - a 4 passa a «Pagavas o preço normal, 199 € e 119 € por ano? O que faltava?»;
-  - junta-se uma 6, «Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal?»
+  - junta-se uma 6, «Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes e o domínio?»
 - **O que muda no código:**
   - os textos do piloto deixam de dizer "grátis": o convite, os emails, o parágrafo dos termos e a página;
   - os convites do piloto marcam logo a pessoa como fundador;
@@ -127,12 +127,12 @@ Sem domínio não há página, mas há conversa. **Por mensagem escrita, sem reu
 A avaliação propõe um plano de 15 a 25 €/mês com a gestão do perfil Google, textos e relatórios. A gestão do perfil e os textos feitos à mão comem horas, que é a fraqueza seguinte. A proposta é um plano só com coisas automáticas, por **9 a 15 €/mês**:
 - as marcações completas, com lembretes e sinais (o extra pago previsto em `14`);
 - o domínio incluído;
-- um relatório mensal por email (as visitas, os contactos e de onde vieram);
+- (sem relatório mensal: desde 16/12/2026, as visitas e os contactos só se enviam a quem os pedir);
 - 4 publicações por mês para o Instagram (juntado a 16/11/2026, de uma avaliação de fora): o mesmo calendário para todos, cada publicação com a identidade do site de cada um (as cores, o monograma, o nome), os textos da biblioteca na versão menos usada na cidade e revistos pelo verificador do código, e aprovadas por cada um antes de publicar. Feitas pelo gerador das peças (`marketing/fonte`), nunca à mão.
 
 Só se constrói se o piloto e as conversas o pedirem: pelo menos 3 em 15 a dizer que sim.
 
-**Um limite que já estava decidido:** as marcações completas guardam dados de pacientes e, por isso, só podem entrar o mais cedo no outono de 2027 (`14-agenda-e-marcacoes.md`), depois da proteção (advogado, seguro, sociedade) e da segurança técnica. Se o plano mensal for validado antes disso, começa só com o domínio, o relatório mensal e a agenda sem dados (as horas livres e o Google Calendar só com as horas ocupadas), e as marcações juntam-se no outono.
+**Um limite que já estava decidido:** as marcações completas guardam dados de pacientes e, por isso, só podem entrar o mais cedo no outono de 2027 (`14-agenda-e-marcacoes.md`), depois da proteção (advogado, seguro, sociedade) e da segurança técnica. Se o plano mensal for validado antes disso, começa só com o domínio e a agenda sem dados (as horas livres e o Google Calendar só com as horas ocupadas), e as marcações juntam-se no outono.
 
 ## Depender menos do dono
 

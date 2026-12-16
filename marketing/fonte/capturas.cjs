@@ -150,14 +150,7 @@ async function prepararDados(app) {
       if (publicado.status !== 200) throw new Error(`Não consegui publicar ${nome}.`);
     }
 
-    // Visitas e contactos modestos nos últimos 60 dias, para a app não mostrar zeros
     const ines = clientePorNome(base, 'Inês Exemplo');
-    const inserir = base.bd.prepare('INSERT INTO estatisticas (cliente_id, dia, tipo, total) VALUES (?, ?, ?, ?)');
-    for (let n = 0; n < 60; n++) {
-      inserir.run(ines.id, a.diaLisboa(-n), 'visita', 3 + ((n * 5) % 7) + (n < 30 ? 1 : 0));
-      if (n % 5 === 0) inserir.run(ines.id, a.diaLisboa(-n), 'whatsapp', 1);
-      if (n % 9 === 0) inserir.run(ines.id, a.diaLisboa(-n), 'telefone', 1);
-    }
 
     // Os horários livres, como no exemplo, e a sessão da Inês na app
     const cliente = await a.entrarComoCliente(admin, ines.id);
@@ -181,7 +174,7 @@ const posicaoDe = (navegador, seletor) =>
   })()`);
 
 /**
- * Tira todas as capturas para a pasta. Devolve as posições que os vídeos precisam (o botão "Sem vagas" na app, etc.),
+ * Tira todas as capturas para a pasta. Devolve as posições que os vídeos precisam (o botão «Fechado» na app, etc.),
  * que também ficam em posicoes.json.
  */
 async function capturarProduto(pasta) {
@@ -207,6 +200,15 @@ async function capturarProduto(pasta) {
     // sempre no ecrã, saem em capturas à parte e escondem-se na página.
     const paginaInteira = async (nome, url, alturaMaxima) => {
       await navegador.abrir(a.BASE + url, { ...TELEMOVEL, escala: 2 });
+      // A barra de marcar só entra quando o botão da abertura sai do ecrã (modelos/site/site.js): aqui põe-se à vista, e
+      // fica em aPartirDe quanto se desliza até ela entrar, para o vídeo fazer o mesmo
+      const aPartirDe = await navegador.avaliar(`(() => {
+        const barra = document.querySelector('.barra-movel--escondida');
+        if (!barra) return 0;
+        barra.style.transition = 'none';
+        barra.classList.remove('barra-movel--escondida');
+        return Math.round(document.querySelector("#inicio [data-contacto]").getBoundingClientRect().bottom + scrollY);
+      })()`);
       const fixos = await navegador.avaliar(`(() => {
         const fixos = [...document.querySelectorAll('body *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && e.getBoundingClientRect().height > 0);
         return fixos.map((e, i) => { e.dataset.fixo = i; const r = e.getBoundingClientRect(); return { y: r.top, altura: r.height }; });
@@ -214,7 +216,7 @@ async function capturarProduto(pasta) {
       for (const fixo of fixos) {
         const lugar = fixo.y < 200 ? 'cabecalho' : 'barra';
         guardar(`${nome}-${lugar}`, await navegador.capturar({ y: fixo.y, largura: 390, altura: fixo.altura }));
-        posicoes[`${nome}-${lugar}`] = fixo;
+        posicoes[`${nome}-${lugar}`] = lugar === 'barra' ? { ...fixo, aPartirDe } : fixo;
       }
       await navegador.avaliar(`document.querySelectorAll('[data-fixo]').forEach((e) => (e.style.visibility = 'hidden')), true`);
       const altura = Math.min(alturaMaxima, await navegador.avaliar('document.documentElement.scrollHeight'));
@@ -329,41 +331,44 @@ async function capturarProduto(pasta) {
       posicoes[`experimenta-${n}-nome`] = await posicaoDe(navegador, '.topo__nome');
     }
 
-    // A app (redesenhada a 19/11/2026: a barra das partes fica fixa ao fundo do ecrã): o início (o cartão do site e as
-    // vagas) e as vagas, antes e depois do toque em "Sem vagas".
-    // Cada captura é o ecrã do telemóvel depois de deslizar até à zona, com a barra em baixo, como na app. Um recorte da
-    // página (como nas outras capturas) desenhava a barra fixa a meio da imagem.
+    // A app (a de 14/12/2026, com as cinco partes na barra de baixo): o «Hoje», com a porta do consultório aberta e
+    // depois fechada, com o toque em «Fechado».
+    // Cada captura é o ecrã do telemóvel, com a barra em baixo, como na app. Um recorte da página (como nas outras
+    // capturas) desenhava a barra fixa a meio da imagem. ecraDaApp desliza antes até uma zona.
     const ecraDaApp = async (seletor, acima = 14) => {
       await navegador.avaliar(`(() => {
         const zona = document.querySelector(${JSON.stringify(seletor)});
+        if (!zona) throw new Error('A app não tem ' + ${JSON.stringify(seletor)});
         const topo = zona.getBoundingClientRect().top + scrollY;
         // Espaço por baixo, para a zona conseguir subir até ao cimo do ecrã
-        document.querySelector('main').style.minHeight = (topo + 1400) + 'px';
+        document.body.style.minHeight = (topo + 1400) + 'px';
         window.scrollTo(0, Math.round(topo - ${acima}));
         return true;
       })()`);
-      await esperar(250);
+      await esperar(300);
       return navegador.capturar();
     };
-    // O cartão «Põe a app pronta» (de quem acabou de ter o site no ar) fica fechado, como a quem já pôs a app pronta.
-    await navegador.avaliar(`localStorage.setItem('consultorio-aberto:app-pronta-fechada', 'sim'), true`);
-    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
-    // No cartão do site, o endereço público em vez do da app de testes
-    await navegador.avaliar(`(() => { const endereco = document.querySelector('.site-cartao__endereco'); if (endereco) endereco.textContent = 'consultorioaberto.pt/ines-exemplo'; return true; })()`);
-    guardar('app', await navegador.capturar());
-    await navegador.abrir(`${a.BASE}/meu/#vagas`, TELEMOVEL);
-    await esperar(300);
-    // As vagas no cimo do ecrã, 18 px abaixo do topo
-    guardar('app-vagas', await ecraDaApp('section[aria-labelledby="t-vagas"]', 18));
+    // Abre uma parte da app e espera pelas animações da entrada. A página abre de novo mesmo quando só muda o #.
+    const abrirApp = async (parte = '') => {
+      await navegador.abrir('about:blank', TELEMOVEL);
+      await navegador.abrir(`${a.BASE}/meu/${parte}`, TELEMOVEL);
+      await esperar(1500);
+      // Sem o dia de hoje, para as peças servirem em qualquer altura
+      await navegador.avaliar(`(() => { const dia = document.querySelector('.m-cena__data'); if (dia) dia.style.visibility = 'hidden'; return true; })()`);
+    };
+    // Os cartões de quem acabou de ter o site no ar («Põe a app pronta» e a entrada com o rosto) ficam fechados
+    await navegador.avaliar(`['app-pronta-fechada', 'face-id-depois'].forEach((nome) => localStorage.setItem('consultorio-aberto:' + nome, 'sim')), true`);
+    await abrirApp();
+    const hojeAberto = await navegador.capturar();
+    guardar('app', hojeAberto);
+    guardar('app-vagas', hojeAberto);
     // Onde toca o dedo do vídeo (story 4), no ecrã
-    posicoes.toqueSemVagas = await navegador.avaliar(`(() => { const r = document.querySelector('.opcao-vagas--nao').getBoundingClientRect(); return { x: r.left + r.width * 0.42, y: r.top + r.height * 0.5 }; })()`);
-    await navegador.avaliar(`document.querySelector('.opcao-vagas--nao').click(), true`);
-    for (let i = 0; i < 50 && !(await navegador.avaliar(`/Guardado/.test(document.body.innerText)`)); i++) await esperar(100);
-    await esperar(400);
-    // O «Guardado» aparece por cima da barra e sai sozinho: na captura, fica só a escolha nova (o vídeo passa de uma
-    // captura para a outra, com as vagas no mesmo sítio)
-    await navegador.avaliar(`document.querySelector('.meu__mensagem')?.remove(), true`);
-    await esperar(150);
+    posicoes.toqueSemVagas = await navegador.avaliar(`(() => { const r = document.querySelector('.m-vagas [data-vagas="nao"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+    await navegador.avaliar(`document.querySelector('.m-vagas [data-vagas="nao"]').click(), true`);
+    // A porta fecha-se e o site atualiza-se. O recado que aparece por cima da barra não entra na captura: o vídeo passa de
+    // uma captura para a outra, com tudo o resto no mesmo sítio
+    await esperar(2500);
+    await navegador.avaliar(`(() => { document.querySelector('.m-recado').style.visibility = 'hidden'; return true; })()`);
     guardar('app-sem-vagas', await navegador.capturar());
 
     // O site já sem vagas (a app publica-o sozinha) e a página dos colegas com vagas
@@ -385,16 +390,14 @@ async function capturarProduto(pasta) {
     // horas no site. Com as vagas abertas outra vez; o aviso de férias vem depois (fecharia os dias dele).
     const horarioDaSemana = { 2: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 4: [{ de: '14:00', ate: '19:00', onde: 'consultorio' }], 5: [{ de: '09:00', ate: '13:00', onde: 'online' }] };
     await a.obter('/api/meu', { method: 'PATCH', ...a.json({ vagas: 'sim', formaDeMarcar: 'horas', agenda: { semanas: 2, profissionais: { eu: { duracao: 50, intervalo: 10, horario: horarioDaSemana } } } }, cliente) });
-    // Quem marca por horas livres tem a agenda no início da app, por baixo das vagas
-    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
-    guardar('app-agenda', await ecraDaApp('section[aria-labelledby="t-agenda"]', 28));
-    guardar('app-agenda-horario', await ecraDaApp('.agenda-dias', 230));
-    guardar('app-agenda-horas', await ecraDaApp('.agenda-legenda', 130));
+    // O horário, pintado na grelha do «Horário»
+    await abrirApp('#horario');
+    guardar('app-agenda-horario', await ecraDaApp('.m-pinceis', 12));
     // Um paciente toca na primeira hora livre do site: fica pedida, e a app pergunta «Ficou marcado?»
     const [, primeiraHora] = (await a.texto(`/${slug}/`)).match(/data-quando="([^"]+)" data-quem="eu"/) ?? [];
     await a.obter('/api/estatisticas', { method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ site: slug, tipo: 'horario', quando: primeiraHora, quem: 'eu' }) });
-    await navegador.abrir(`${a.BASE}/meu/`, TELEMOVEL);
-    guardar('app-agenda-pedida', await ecraDaApp('.agenda-pedida', 140));
+    await abrirApp();
+    guardar('app-agenda-pedida', await ecraDaApp('.m-bilhete-sombra', 18));
     await navegador.abrir(`${a.BASE}/${slug}/`, TELEMOVEL);
     await navegador.avaliar(`(() => { window.scrollTo(0, document.getElementById('horarios').getBoundingClientRect().top + scrollY - 60); return true; })()`);
     await esperar(300);

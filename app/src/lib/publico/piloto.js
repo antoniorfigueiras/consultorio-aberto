@@ -116,7 +116,7 @@ export function emailDaOpiniao(cliente, origem = '') {
         '3. Mostravas este site a um paciente? Porquê?',
         `4. Pagavas o preço normal, ${normal.entrada} € e ${normal.anuidade} € por ano?${cliente.dados.tipo === 'clinica' ? '' : ` E se fossem ${ANUIDADE_A_EXPERIMENTAR} € por ano?`} O que faltava para dizeres que sim?`,
         '5. Na app, o que usaste e o que ficou por perceber?',
-        '6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes, o domínio e um relatório mensal das visitas?',
+        '6. Pagavas 9 a 15 € por mês por um plano com as marcações com lembretes e o domínio?',
       ].join('\n'),
       'Se preferires, combinamos 15 minutos ao telefone.',
       'Obrigado!\nConsultório Aberto',

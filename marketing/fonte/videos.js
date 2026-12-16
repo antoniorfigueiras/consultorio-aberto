@@ -65,18 +65,21 @@ function pagina(ctx, area, imagem, topo = 0) {
   ctx.drawImage(imagem, 0, inicio, imagem.width, altura, area.x, area.y, area.largura, altura * escala);
 }
 
-// O site deslizado, com o cabeçalho (que fica em cima) e a barra de baixo (que fica em baixo) por cima
+// O site deslizado, com o cabeçalho (que fica em cima) e a barra de baixo, que entra depois de o botão da abertura sair do
+// ecrã (aPartirDe, em px do CSS), como no site
 function site(ctx, area, nome, topo) {
   pagina(ctx, area, imagens[nome], topo);
   const escala = area.largura / imagens[nome].width;
   const cabecalho = imagens[`${nome}-cabecalho`];
   const barra = imagens[`${nome}-barra`];
   if (cabecalho) ctx.drawImage(cabecalho, area.x, area.y, area.largura, cabecalho.height * escala);
-  if (barra) ctx.drawImage(barra, area.x, area.y + area.altura - barra.height * escala, area.largura, barra.height * escala);
+  const { aPartirDe = 0 } = PLANO.posicoes[`${nome}-barra`] ?? {};
+  const aVista = aPartirDe ? suave(entre(topo, aPartirDe, aPartirDe + 60)) : 1;
+  if (barra && aVista > 0) ctx.drawImage(barra, area.x, area.y + area.altura - barra.height * escala * aVista, area.largura, barra.height * escala);
 }
 
 // O telemóvel: o conteúdo recortado no ecrã, a barra de estado e a moldura por cima
-function telemovel(ctx, nome, { cor, desenhar }) {
+function telemovel(ctx, nome, { cor, barra = `barra-${nome}`, desenhar }) {
   const g = PLANO.telemoveis[nome];
   const x = g.x + g.moldura;
   const y = g.y + g.moldura;
@@ -91,7 +94,7 @@ function telemovel(ctx, nome, { cor, desenhar }) {
   ctx.clip();
   desenhar({ x, y: y + g.barra, largura: g.ecra, altura: g.conteudo });
   ctx.restore();
-  ctx.drawImage(imagens[`barra-${nome}`], x, y);
+  ctx.drawImage(imagens[barra], x, y);
   ctx.drawImage(imagens[`moldura-${nome}`], g.x - PLANO.margem, g.y - PLANO.margem);
 }
 
@@ -218,6 +221,7 @@ const REEL = {
 
 // ---------- Story 4: as vagas num toque (10 segundos) ----------
 
+// O dedo, em claro: o «Hoje» da app é escuro
 function toque(ctx, area, t) {
   const { x, y } = PLANO.posicoes.toqueSemVagas;
   const escala = area.largura / 390;
@@ -226,7 +230,7 @@ function toque(ctx, area, t) {
   const visivel = entre(t, 1.1, 1.3) * (1 - entre(t, 1.9, 2.2));
   if (visivel > 0) {
     const raio = 34 * (1 - 0.14 * entre(t, 1.5, 1.62));
-    ctx.fillStyle = `rgba(20, 53, 45, ${0.26 * visivel})`;
+    ctx.fillStyle = `rgba(250, 247, 242, ${0.34 * visivel})`;
     ctx.strokeStyle = `rgba(255, 255, 255, ${0.95 * visivel})`;
     ctx.lineWidth = 4;
     ctx.beginPath();
@@ -236,7 +240,7 @@ function toque(ctx, area, t) {
   }
   const onda = entre(t, 1.6, 2.25);
   if (onda > 0 && onda < 1) {
-    ctx.strokeStyle = `rgba(20, 53, 45, ${0.4 * (1 - onda)})`;
+    ctx.strokeStyle = `rgba(250, 247, 242, ${0.55 * (1 - onda)})`;
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.arc(cx, cy, 34 + 80 * suave(onda), 0, Math.PI * 2);
@@ -253,6 +257,7 @@ function vagas(ctx, t) {
   const topo = alvo * suave(entre(t, 5, 7.6));
   const semVagas = suave(entre(t, 1.66, 1.82));
   telemovel(ctx, 'vagas', {
+    barra: paraOSite < 0.5 ? 'barra-vagas-clara' : 'barra-vagas',
     cor: paraOSite < 0.5 ? corDoTopo(imagens['app-vagas']) : corDoTopo(imagens['site-sem-vagas-inteiro-cabecalho']),
     desenhar: (area) => {
       trocar(
@@ -270,7 +275,7 @@ function vagas(ctx, t) {
 
 const VAGAS = {
   duracao: 10,
-  imagens: ['vagas-titulo-app', 'vagas-titulo-site', 'moldura-vagas', 'barra-vagas'],
+  imagens: ['vagas-titulo-app', 'vagas-titulo-site', 'moldura-vagas', 'barra-vagas', 'barra-vagas-clara'],
   capturas: ['app-vagas', 'app-sem-vagas', 'site-sem-vagas-inteiro', 'site-sem-vagas-inteiro-cabecalho', 'site-sem-vagas-inteiro-barra'],
   desenhar: vagas,
 };

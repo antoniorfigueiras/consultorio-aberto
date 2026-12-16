@@ -100,8 +100,8 @@ function geometriaDoTelemovel(largura, alturaCss = 844) {
 
 // No «Hoje» da app, a barra do telemóvel é da cor da porta (a tinta), com as horas e os ícones em claro
 const BARRA_DO_HOJE = '#14352D';
-const barraDeEstado = (g, cor) => {
-  const letra = cor === BARRA_DO_HOJE ? '#FAF7F2' : '';
+const barraDeEstado = (g, cor, clara = cor === BARRA_DO_HOJE) => {
+  const letra = clara ? '#FAF7F2' : '';
   const icones = letra ? iconesDaBarra(g.escala).replaceAll('#111', letra) : iconesDaBarra(g.escala);
   return `<div class="telemovel__barra" style="height:${g.barra}px;background:${cor};${letra ? `color:${letra};` : ''}font-size:${Math.round(16 * g.escala)}px;padding:0 ${Math.round(30 * g.escala)}px 0 ${Math.round(46 * g.escala)}px"><span>9:41</span>${icones}</div>`;
 };
@@ -465,7 +465,7 @@ const PUBLICACOES = [
           numero: n, total: t,
           titulo: 'As vagas, *sempre certas*.',
           texto: 'Mudas no telemóvel, num toque, e o site atualiza-se sozinho. Sem vagas, o site oferece a lista de espera.',
-          visual: telemovel({ captura: 'app-sem-vagas', largura: 400, x: 96, y: 700, z: 2 }) + telemovel({ captura: 'site-sem-vagas', largura: 400, x: 584, y: 790 }),
+          visual: telemovel({ captura: 'app-sem-vagas', largura: 400, x: 96, y: 700, z: 2, barra: BARRA_DO_HOJE }) + telemovel({ captura: 'site-sem-vagas', largura: 400, x: 584, y: 790 }),
         }),
       (n, t) =>
         conteudo({
@@ -1648,6 +1648,9 @@ function camadasDosVideos() {
     };
     camadas[`barra-${nome}`] = { largura: g.ecra, altura: g.barra, transparente: true, html: `<div class="peca peca--transparente">${barraDeEstado(g, 'transparent')}</div>` };
   }
+  // Com as horas e os ícones em claro, para o «Hoje» da app (story 4)
+  const daApp = geometriaDoTelemovel(TELEMOVEIS.vagas.largura, TELEMOVEIS.vagas.alturaCss);
+  camadas['barra-vagas-clara'] = { largura: daApp.ecra, altura: daApp.barra, transparente: true, html: `<div class="peca peca--transparente">${barraDeEstado(daApp, 'transparent', true)}</div>` };
   return camadas;
 }
 

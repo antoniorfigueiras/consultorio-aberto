@@ -64,7 +64,7 @@ Duas stories seguidas.
 
 ## 4. As vagas num toque (vídeo)
 
-- **Vídeo:** `4-vagas-num-toque.mp4` (10 segundos, sem som). Na app, um toque em "Sem vagas"; depois, o site já sem vagas, a deslizar até à lista de espera.
+- **Vídeo:** `4-vagas-num-toque.mp4` (10 segundos, sem som). Na app, um toque em "Fechado" e a porta do consultório fecha-se; depois, o site já sem vagas, a deslizar até à lista de espera.
 - **Autocolante de ligação:** "Entra na lista".
 
 ## 5. O site de exemplo (vídeo)
