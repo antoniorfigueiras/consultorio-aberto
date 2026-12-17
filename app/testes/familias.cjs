@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { abrirBaseDeDados, arrancarApp, entrarNoPainel, executar, fazerPedido, fotografia, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
-const SECCOES = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'online', 'sobre', 'textos', 'perguntas', 'contactos'];
+const SECCOES = ['inicio', 'horarios', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'online', 'sobre', 'perguntas', 'contactos'];
 
 executar(async () => {
   const app = await arrancarApp();
@@ -47,7 +47,7 @@ executar(async () => {
       /<p class="capa__nome" style="--m-movel:[\d.]+;--m-larga:[\d.]+;--n-larga:\d+">Inês Exemplo<\/p>/.test(html) &&
         html.includes('<p class="capa__selo capa__selo--sim">Aceito novos pacientes</p>') &&
         // O número e o nome da secção uma vez só, por cima das chamadas (9/11/2026: repetia-se em cada uma)
-        html.includes('<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">03 · </span>Como posso ajudar</p><ul aria-label="Em destaque"><li><a href="#ajuda"><span class="capa__chamada">Ansiedade</span></a></li>') &&
+        html.includes('<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">02 · </span>Como posso ajudar</p><ul aria-label="Em destaque"><li><a href="#ajuda"><span class="capa__chamada">Ansiedade</span></a></li>') &&
         (html.match(/Como posso ajudar<\/p>/g) ?? []).length === 1,
     );
     // Na página inicial, o nome já está no primeiro ecrã: no cabeçalho fica só para os leitores de ecrã
@@ -58,7 +58,7 @@ executar(async () => {
     // ---------- A Rita, fisioterapeuta, em Atelier, a clínica de nutrição em Mosaico, a Teresa em Essencial, a Marta,
     // psicóloga de crianças, em Caderno, e a Inês na Sala (só da psicologia) ----------
     const paginas = { editorial: html };
-    const comuns = ['inicio', 'horarios', 'para-quem', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'sobre', 'textos', 'perguntas', 'contactos'];
+    const comuns = ['inicio', 'horarios', 'ajuda', 'consultas', 'caminho', 'como-trabalho', 'primeira-consulta', 'sobre', 'perguntas', 'contactos'];
     // A clínica e a Teresa têm um logótipo (inventado, desde 9/11/2026): no cabeçalho, no lugar do monograma e do nome
     const comLogotipo = { nutricao: 'nutricao-logotipo.png', teresa: 'terapia-da-fala-logotipo.png' };
     for (const [nome, familia, letra, seccoes] of [
@@ -218,16 +218,15 @@ executar(async () => {
         html.includes('<ul class="rotulos" aria-label="Em resumo">'),
     );
     verificar(
-      'marta: o horário da escola (um dia por coluna), os vistos, as cartolinas, o percurso, as notas e as folhas arrancadas',
+      'marta: o horário da escola (um dia por coluna), os vistos, as cartolinas, o percurso e as notas',
       (doCaderno('horarios').match(/class="horario__dia separador--\d"/g) ?? []).length === 4 &&
-        (doCaderno('para-quem').match(/class="caixa"/g) ?? []).length === 3 &&
+        doCaderno('ajuda').includes('<p class="intro">Acompanho ') &&
         (doCaderno('ajuda').match(/class="visto"/g) ?? []).length === 6 &&
         (doCaderno('consultas').match(/<li class="cartolina">/g) ?? []).length === 3 &&
         (doCaderno('caminho').match(/<li class="paragem/g) ?? []).length === 3 &&
         doCaderno('caminho').includes('<span class="junto">3810-000</span>') &&
         (doCaderno('caminho').match(/<figure class="colada">/g) ?? []).length === 2 &&
-        (doCaderno('perguntas').match(/<details class="nota">/g) ?? []).length >= 8 &&
-        doCaderno('textos').includes('<li class="arrancada">'),
+        (doCaderno('perguntas').match(/<details class="nota">/g) ?? []).length >= 4,
     );
     verificar(
       'marta: o quadro de cortiça, com as tiras do telefone (só a primeira se lê e se alcança), duas arrancadas, e os post-its',
@@ -286,9 +285,11 @@ executar(async () => {
         daSala('primeira-consulta').includes('<div class="janela" aria-hidden="true">') &&
         daSala('online').includes('<div class="portatil__ecra">') &&
         daSala('sobre').includes('<figure class="pendurado">') &&
-        (daSala('sobre').match(/<li><span>/g) ?? []).length === 3 &&
+        daSala('sobre').includes('Experiência e formação') &&
+        daSala('sobre').includes('Consultas desde 2018') &&
+        (daSala('sobre').match(/<li><span>/g) ?? []).length === 4 &&
         (daSala('quando-nao').match(/<li><span>/g) ?? []).length === 3 &&
-        (daSala('perguntas').match(/<details class="carta">/g) ?? []).length >= 8 &&
+        (daSala('perguntas').match(/<details class="carta">/g) ?? []).length >= 4 &&
         (daSala('contactos').match(/<span class="campainha__botao" aria-hidden="true"><\/span>/g) ?? []).length === 3,
     );
     verificar(
@@ -373,9 +374,8 @@ executar(async () => {
     html = await texto('/exemplos/ines/privacidade');
     verificar('o aviso de privacidade, no mesmo desenho e com a identificação legal', html.includes('data-familia="editorial"') && html.includes('Que dados recolho') && html.includes('<dt>Cédula profissional</dt><dd>N.º 00000'));
     verificar('nas páginas interiores, o menu leva à página inicial', html.includes('href="/exemplos/ines#consultas"'));
-    html = await texto('/exemplos/ines/textos/ansiedade-quando-pedir-ajuda.html');
-    verificar('a página de um texto, com o autor no fim', html.includes('Ansiedade: quando vale a pena pedir ajuda') && html.includes('class="autor"'));
-    verificar('o artigo de exemplo já não promete resultados', !html.includes('bons resultados') && !html.includes('torna o caminho mais curto'));
+    // Os exemplos mostram só o que o serviço entrega (16/12/2026): sem artigos nem prazos de resposta que ninguém prometeu
+    verificar('os exemplos não têm artigos nem prometem um prazo de resposta', Object.values(paginas).every((pagina) => !pagina.includes('id="textos"') && !/próprio dia/.test(pagina)));
     verificar('um exemplo que não existe dá 404', (await obter('/exemplos/nao-existe')).status === 404);
 
     // ---------- Um site a sério, publicado com o novo desenho ----------

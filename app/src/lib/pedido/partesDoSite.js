@@ -24,7 +24,7 @@ export const PARTES_DO_SITE = [
     titulo: 'Os textos',
     descricao: 'A frase de abertura, para quem é, as áreas, como trabalhas e o que contas sobre ti.',
     guardar: true,
-    campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'sobre', 'formacao', 'naoAcompanho'],
+    campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'sobre', 'desde', 'formacao', 'naoAcompanho'],
   },
   { id: 'perguntas', titulo: 'Perguntas frequentes', descricao: 'As tuas e as de sempre da profissão: escreve, tira e muda a ordem.', guardar: true, perguntas: true },
 ];

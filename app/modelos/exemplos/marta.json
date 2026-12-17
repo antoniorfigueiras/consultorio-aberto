@@ -67,25 +67,17 @@
       { "pergunta": "Os irmãos podem vir?", "resposta": "Podem. Na sala de espera há livros e jogos. Se os pais estiverem numa parte da consulta, combinamos antes quem fica com os irmãos." }
     ],
     "primeiraConsulta": "A primeira consulta é só com os pais. Conversamos sobre o que os preocupa, a história da criança e o dia a dia em casa e na escola. No fim, combinamos os próximos passos.",
+    "desde": "2014",
+    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
       "Sou psicóloga clínica e trabalho com crianças, adolescentes e as suas famílias.",
       "Acompanho cada criança ao seu ritmo, em articulação com os pais, a escola e outros profissionais de saúde."
     ],
-    "notaContacto": "Respondo às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 20, 3810-000 Aveiro",
     "mapa": "",
     "telefone": "+351 900 000 004",
     "whatsapp": "+351 900 000 004",
     "email": "marta@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "exemplo1",
-        "slug": "birras-quando-pedir-ajuda",
-        "titulo": "Birras: quando vale a pena pedir ajuda",
-        "corpo": "As birras fazem parte do crescimento, sobretudo entre os 2 e os 5 anos. São a forma de a criança mostrar o que ainda não consegue dizer por palavras: o cansaço, a frustração, a vontade de fazer sozinha.\n\n## Quando vale a pena falar com um psicólogo\n\n- As birras são muito frequentes ou muito longas, e não diminuem com a idade.\n- A criança magoa-se a si própria ou aos outros.\n- O dia a dia da família, da escola ou do infantário começa a girar à volta delas.\n- Os pais sentem que já tentaram tudo e estão esgotados.\n\n## O que pode ajudar em casa\n\nRotinas previsíveis, avisar antes das mudanças e dar nome ao que a criança sente ajudam muitas vezes. Durante a birra, mais do que explicar, importa ficar por perto e manter a calma.\n\nSe tiver dúvidas, uma conversa com um psicólogo ajuda a perceber o que se passa e o que fazer a seguir.",
-        "criadoEm": "2026-10-28T10:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

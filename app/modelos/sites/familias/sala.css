@@ -1088,6 +1088,10 @@ section:nth-of-type(odd) {
   gap: 34px;
 }
 
+.sobre h2 + p {
+  margin-top: 18px;
+}
+
 .pendurado {
   position: relative;
   width: min(78%, 280px);

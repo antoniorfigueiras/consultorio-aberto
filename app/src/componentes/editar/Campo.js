@@ -3,10 +3,11 @@
 import { useRef, useState } from 'react';
 import { CAMPOS } from '@/lib/pedido/campos';
 
-// Os tipos que só servem para validar (o NIF e o domínio) não existem no HTML: no browser são texto, com o teclado certo.
+// Os tipos que só servem para validar (o NIF, o ano e o domínio) não existem no HTML: no browser são texto, com o teclado certo.
 // Como type="nif", o campo ficava sem o estilo dos outros (o CSS escolhe-os pelo type).
 const ATRIBUTOS_DO_TIPO = {
   nif: { type: 'text', inputMode: 'numeric' },
+  ano: { type: 'text', inputMode: 'numeric' },
   dominio: { type: 'text', inputMode: 'url', autoCapitalize: 'none', spellCheck: false },
 };
 
@@ -132,7 +133,7 @@ export default function Campo({ nome, valorInicial = '', erro, versoes = [], pal
   );
 }
 
-/** Os textos de sempre que o formulário diz para tirar do site: { primeiraConsulta: true, notaContacto: false } (ou nada) */
+/** Os textos de sempre que o formulário diz para tirar do site: { primeiraConsulta: true } (ou nada) */
 export function textosOcultosDoFormulario(formulario) {
   const ocultaveis = formulario.getAll('textosOcultaveis');
   if (!ocultaveis.length) return undefined;

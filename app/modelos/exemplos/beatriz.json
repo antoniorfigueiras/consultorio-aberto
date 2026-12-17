@@ -114,26 +114,17 @@
       }
     ],
     "primeiraConsulta": "Na primeira consulta, ouço o que o traz ou a traz cá e faço algumas perguntas. No fim, explico como podemos trabalhar e quanto tempo costuma levar.",
+    "desde": "2017",
+    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
       "Sou psicóloga clínica e trabalho com adultos e com casais, em português e em inglês.",
       "Estudei e trabalhei três anos em Inglaterra antes de abrir consultório em Coimbra."
     ],
-    "notaContacto": "Respondo às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 8, 3000-000 Coimbra",
     "mapa": "",
     "telefone": "+351 900 000 000",
     "whatsapp": "+351 900 000 000",
     "email": "beatriz@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "beatriz1",
-        "slug": "quando-procurar-consulta-de-casal",
-        "titulo": "Quando procurar uma consulta de casal",
-        "corpo": "Muitos casais chegam à consulta quando já estão exaustos. Não é preciso esperar tanto.\n\n## Sinais de que pode ajudar\n\n- As mesmas discussões repetem-se sem solução\n- Falam cada vez menos do que importa\n- Há uma decisão grande pela frente e não se entendem\n\n## O que acontece na consulta\n\nCada um conta a sua versão, com o mesmo tempo. O meu papel é ajudar a que se ouçam, não decidir quem tem razão.",
-        "criadoEm": "2026-10-20T09:00:00.000Z",
-        "atualizadoEm": "2026-10-20T09:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

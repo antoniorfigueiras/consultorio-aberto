@@ -100,7 +100,7 @@ export const CAMPOS = {
     verificar: true,
     ajuda: 'A tua abordagem, em palavras simples. Separa os parágrafos com uma linha em branco. Escreve «especialista» ou «psicoterapia» só se tiveres o título de especialidade atribuído pela tua Ordem.',
   },
-  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Em branco, o site mostra o texto de sempre (o que está em cinzento).' },
+  primeiraConsulta: { rotulo: 'Como é a primeira consulta', max: 500, multilinha: true, verificar: true, ajuda: 'Em branco, fica o texto de sempre (o que está em cinzento), nas perguntas frequentes. Contada por ti, ganha uma secção só dela.' },
   sobre: { rotulo: 'Sobre ti', obrigatorio: true, paragrafos: true, verificar: true, ajuda: 'Quem és e como são as consultas. Separa os parágrafos com uma linha em branco.' },
   // A secção "Quando não sou a pessoa certa" (lib/sites/familias/*.js), uma linha cada
   naoAcompanho: {
@@ -112,6 +112,8 @@ export const CAMPOS = {
     ajuda: 'Uma situação por linha, e o que a pessoa pode fazer. Por exemplo, Crianças com menos de 12 anos: indico colegas que as acompanham. Ajuda quem procura a chegar ao sítio certo.',
   },
   // Aparece ao lado do "Sobre", uma linha cada (lib/sites/familias/*.js)
+  // O ano em que começou a dar consultas: aparece com a formação, e assim não fica desatualizado (lib/sites/contexto.js)
+  desde: { rotulo: 'Dás consultas desde que ano', max: 4, tipo: 'ano', ajuda: 'Por exemplo, 2018. Aparece junto à formação.' },
   formacao: {
     rotulo: 'Formação',
     lista: true,
@@ -151,7 +153,7 @@ export const CAMPOS = {
   },
   cidade: { rotulo: 'Cidade', max: 60, ajuda: 'Serve para sugerir colegas da mesma zona e para o diretório.' },
   dominio: { rotulo: 'Domínio do site', max: 120, tipo: 'dominio', ajuda: 'Por exemplo, joanasilva.pt. Deixa em branco enquanto não houver.' },
-  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160, verificar: true, ajuda: 'Em branco, o site mostra o texto de sempre (o que está em cinzento).' },
+  notaContacto: { rotulo: 'Nota junto aos contactos', max: 160, verificar: true, ajuda: 'Só aparece se a escreveres. Por exemplo, em quanto tempo respondes às mensagens. Escreve só o que consegues cumprir.' },
   prazoContactos: { rotulo: 'Prazo para apagar contactos sem consulta', max: 40, ajuda: 'Aparece no aviso de privacidade. Por exemplo, 6 meses.' },
   precoLancamento: {
     rotulo: 'Preço de lançamento',
@@ -181,7 +183,7 @@ export const GRUPOS_PEDIDO = [
     servicos: true,
   },
   // perguntas: o grupo onde os editores põem as perguntas frequentes próprias (componentes/editar/EditarPerguntas.js)
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'naoAcompanho'], perguntas: true },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'desde', 'formacao', 'naoAcompanho'], perguntas: true },
 ];
 
 export const GRUPOS_EDITOR = [
@@ -199,16 +201,16 @@ export const GRUPOS_CLIENTE = [
     campos: ['consultasOnde', 'online', 'comoOnline', 'linguas', 'cidade', 'morada', 'moradaProfissional', 'mapa', 'comoChegar', 'horario', 'marcacaoOnline', 'pedidoGuiado', 'desmarcacao'],
     servicos: true,
   },
-  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'formacao', 'naoAcompanho', 'notaContacto'], perguntas: true },
+  { titulo: 'O teu trabalho', campos: ['frase', 'apresentacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'desde', 'formacao', 'naoAcompanho', 'notaContacto'], perguntas: true },
 ];
 
 export const NOMES_CLIENTE = GRUPOS_CLIENTE.flatMap((grupo) => grupo.campos);
 
 // Os textos que o site mostra mesmo em branco (com o texto de sempre) e que se podem tirar do site, no editor
-// (dados.textosOcultos): a secção da primeira consulta e a nota junto aos contactos
-export const TEXTOS_OCULTAVEIS = ['primeiraConsulta', 'notaContacto'];
+// (dados.textosOcultos): o da primeira consulta
+export const TEXTOS_OCULTAVEIS = ['primeiraConsulta'];
 
-/** Junta aos textos tirados o que o editor envia ({ primeiraConsulta: true, notaContacto: false }); devolve a lista nova */
+/** Junta aos textos tirados o que o editor envia ({ primeiraConsulta: true }); devolve a lista nova */
 export function textosOcultosDepois(atuais = [], mudanca = {}) {
   const lista = new Set((Array.isArray(atuais) ? atuais : []).filter((nome) => TEXTOS_OCULTAVEIS.includes(nome)));
   if (mudanca && typeof mudanca === 'object' && !Array.isArray(mudanca)) {
@@ -228,7 +230,6 @@ export const PREDEFINICOES = {
   pedidoGuiado: 'sim',
   desmarcacao: 'Avise com pelo menos 24 horas de antecedência, por mensagem ou por telefone.',
   primeiraConsulta: 'Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.',
-  notaContacto: 'Respondo às mensagens no próprio dia útil.',
   prazoContactos: '6 meses',
 };
 
@@ -239,6 +240,14 @@ export const paraTexto = (nome, valor) => {
   if (CAMPOS[nome]?.paragrafos) return (valor ?? []).join('\n\n');
   return valor ?? '';
 };
+
+/** O erro do ano em que começou a dar consultas (opcional), ou '' se estiver bem */
+export function erroDoAno(valor) {
+  const ano = String(valor ?? '').trim();
+  if (!ano) return '';
+  const esteAno = new Date().getFullYear();
+  return /^\d{4}$/.test(ano) && Number(ano) >= 1950 && Number(ano) <= esteAno ? '' : `Escreve o ano com quatro algarismos, até ${esteAno}.`;
+}
 
 // Lê os campos de um formulário do browser: as caixas de escolha trazem todas as marcadas
 export const valoresDoFormulario = (formulario, nomes) =>
@@ -326,6 +335,7 @@ function normalizarCampos(entrada, nomes) {
     else if (campo.tipo === 'tel' && valor.replace(/\D/g, '').length < 9) erros[nome] = 'Escreve pelo menos 9 algarismos.';
     else if (campo.tipo === 'url' && !/^https:\/\/\S+$/.test(valor)) erros[nome] = 'O link tem de começar por https://.';
     else if (campo.tipo === 'dominio' && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(valor)) erros[nome] = 'Escreve só o domínio, sem https:// nem barras.';
+    else if (campo.tipo === 'ano' && erroDoAno(valor)) erros[nome] = erroDoAno(valor);
     else if (campo.tipo === 'nif' && !nifValido(valor)) erros[nome] = 'O NIF não parece válido: confirma os 9 algarismos.';
   }
 

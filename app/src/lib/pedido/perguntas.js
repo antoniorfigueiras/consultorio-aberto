@@ -2,6 +2,7 @@
 // das perguntas da profissão (profissoes.json), em lib/sites/contexto.js. Corre no browser e no servidor: não pode
 // importar módulos do Node.
 import { verificarTexto } from '../textos/verificador';
+import { daProfissao } from './profissao';
 
 export const MAXIMO_PERGUNTAS = 8;
 
@@ -63,6 +64,9 @@ export const chaveDaPergunta = (texto) =>
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+
+/** As chaves das perguntas da profissão que um site novo não mostra (lib/pedido/profissao.js): para dados.perguntasOcultas */
+export const perguntasTiradas = (profissao) => daProfissao(profissao).perguntasTiradas.map((pergunta) => `profissao:${chaveDaPergunta(pergunta)}`);
 
 export const PERGUNTA_DE_DESMARCAR = 'E se precisar de desmarcar?';
 

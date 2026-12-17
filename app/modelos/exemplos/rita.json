@@ -64,25 +64,17 @@
       { "pergunta": "Acompanha desportistas de competição?", "resposta": "Sim. Acompanho desde quem corre ao fim de semana até atletas federados e, quando faz sentido, falo com o treinador para o plano de treino e o de recuperação andarem juntos." }
     ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que o traz cá, faço uma avaliação e explico o que encontrei. No fim, combinamos juntos o plano. Traga roupa confortável e os exames que tiver.",
+    "desde": "2015",
+    "perguntasOcultas": ["profissao:quantas sessoes vou precisar", "profissao:tambem ha exercicios para fazer em casa"],
     "sobre": [
       "Sou fisioterapeuta e trabalho com adultos e desportistas, sobretudo com dor nas costas, lesões e recuperação depois de cirurgias.",
       "Gosto de explicar o que se passa e de dar exercícios simples para fazer em casa, para que cada sessão conte também entre as sessões."
     ],
-    "notaContacto": "Respondo às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 5, 1150-000 Lisboa",
     "mapa": "",
     "telefone": "+351 900 000 001",
     "whatsapp": "+351 900 000 001",
     "email": "rita@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "exemplo1",
-        "slug": "dor-nas-costas-no-trabalho",
-        "titulo": "Dor nas costas no trabalho: três hábitos simples",
-        "corpo": "Passar muitas horas sentado é uma das razões mais comuns para a dor nas costas e no pescoço. Não há uma postura perfeita: o que ajuda é mudar de posição com frequência.\n\n## Três hábitos simples\n\n- Levante-se a cada 30 a 45 minutos, nem que seja para ir buscar água.\n- Ponha o ecrã à altura dos olhos e os pés bem assentes no chão.\n- Faça pequenas pausas para mexer os ombros e o pescoço.\n\nSe a dor durar mais do que algumas semanas, piorar ou vier com formigueiros, vale a pena fazer uma avaliação.",
-        "criadoEm": "2026-10-20T10:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

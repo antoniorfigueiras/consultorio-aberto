@@ -4,7 +4,7 @@
 // índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
 
@@ -98,7 +98,7 @@ function renderizar(ctx) {
   const selo = ctx.vagas.texto ? html`<p class="capa__selo capa__selo--${ctx.vagas.estado}">${ctx.vagas.texto}</p>` : '';
   // O sumário: as primeiras áreas, cada uma a levar à secção delas, com o número e o nome dela uma vez só, por cima
   // (o mesmo número das secções numeradas)
-  const numeroDaAjuda = String(1 + (ctx.horarios.length ? 1 : 0) + (ctx.paraQuem.length ? 1 : 0)).padStart(2, '0');
+  const numeroDaAjuda = String(1 + (ctx.horarios.length ? 1 : 0)).padStart(2, '0');
   const sumario = ctx.areas.length
     ? html`<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">${numeroDaAjuda} · </span>${voz.ajuda}</p><ul aria-label="Em destaque">${ctx.areas
         .slice(0, 3)
@@ -156,22 +156,12 @@ function renderizar(ctx) {
     );
   }
 
-  // ---------- Para quem, numa frase grande ----------
-  if (ctx.paraQuem.length) {
-    partes.push(
-      seccao(
-        'para-quem',
-        html`<div class="contentor">${cabeca(numero(), 'para-quem', 'Para quem')}<p class="destaque">${ctx.clinica ? 'Acompanhamos' : 'Acompanho'} <em>${listaEmTexto(ctx.paraQuem)}</em>.</p></div>`,
-      ),
-    );
-  }
-
   // ---------- As áreas, como um índice ----------
   if (ctx.areas.length) {
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${cabeca(numero(), 'ajuda', voz.ajuda)}<ol class="indice">${ctx.areas.map(
+        html`<div class="contentor">${cabeca(numero(), 'ajuda', voz.ajuda)}${ctx.paraQuem.length ? html`<p class="seccao__intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ol class="indice">${ctx.areas.map(
           (area, i) =>
             html`<li><span class="indice__nome">${area}</span><span class="indice__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${
               ctx.textosDasAreas[area] ? html`<span class="indice__texto">${ctx.textosDasAreas[area]}</span>` : ''
@@ -211,7 +201,7 @@ function renderizar(ctx) {
         <div><dt>Onde</dt><dd>${ctx.consultasOnde}</dd></div>
         ${ctx.horario.length ? html`<div><dt>Horário</dt><dd>${ctx.horario.map((linha) => html`${linha}<br>`)}</dd></div>` : ''}
         ${ctx.linguas.outras.length ? html`<div><dt>Línguas</dt><dd>${ctx.linguas.texto}</dd></div>` : ''}
-        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, n.º ${ctx.dados.cedula}</dd></div>`}
+        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, <span class="junto">n.º ${ctx.dados.cedula}</span></dd></div>`}
       </dl></div>`,
     ),
   );
@@ -258,7 +248,7 @@ function renderizar(ctx) {
       seccao(
         'sobre',
         html`<div class="contentor">${cabeca(numero(), 'sobre', voz.sobre)}<div class="artigo${ctx.formacao.length ? ' artigo--com-lado' : ''}"><div class="artigo__corpo">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
-          ctx.formacao.length ? html`<aside class="artigo__lado"><h3>Formação</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
+          ctx.formacao.length ? html`<aside class="artigo__lado"><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
         }</div></div>`,
       ),
     );

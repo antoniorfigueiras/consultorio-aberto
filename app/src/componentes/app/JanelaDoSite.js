@@ -9,8 +9,7 @@ import { movimentoReduzido } from './animar';
 const ALVOS = [
   { seletor: '#inicio', nome: 'A abertura', acao: { parte: 'textos' } },
   { seletor: '#horarios', nome: 'As horas livres', acao: { horas: true } },
-  { seletor: '#para-quem', nome: 'Para quem', acao: { parte: 'textos' } },
-  { seletor: '#ajuda', nome: 'Como posso ajudar', acao: { parte: 'textos' } },
+  { seletor: '#ajuda', nome: 'As áreas e para quem', acao: { parte: 'textos' } },
   { seletor: '#equipa', nome: 'A equipa', acao: { parte: 'equipa' } },
   { seletor: '#consultas', nome: 'Consultas e preços', acao: { parte: 'consultas' } },
   { seletor: '#primeira-consulta', nome: 'A primeira consulta', acao: { parte: 'consultas' } },

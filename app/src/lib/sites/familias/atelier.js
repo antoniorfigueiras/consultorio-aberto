@@ -8,7 +8,7 @@ import { forma, onda, sublinhado } from '../identidade/padroes.js';
 import { gerador } from '../identidade/aleatorio.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
 import {
-  atalhoDaHora, atributosDaHora, carasDaEquipa, colunasComTexto, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, perguntasHtml, proximasHoras, semPartir,
+  atalhoDaHora, atributosDaHora, carasDaEquipa, colunasComTexto, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, menuHtml, perguntasHtml, proximasHoras, semPartir,
   textoCorrido,
 } from './comuns.js';
 
@@ -136,27 +136,19 @@ function renderizar(ctx) {
     );
   }
 
-  // ---------- Para quem e as áreas: a frase, e os seixos ----------
-  if (ctx.paraQuem.length) {
-    partes.push(
-      seccao(
-        'para-quem',
-        html`<div class="contentor estreito">${titulo('para-quem', 'Para quem', semente)}<p class="frase-grande">${ctx.clinica ? 'Acompanhamos' : 'Acompanho'} ${listaEmTexto(ctx.paraQuem)}.</p></div>`,
-      ),
-    );
-  }
+  // ---------- As áreas (e para quem): os seixos ----------
   if (ctx.areas.length) {
     partes.push(
       seccao(
         'ajuda',
         Object.keys(ctx.textosDasAreas).length
-          ? html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}<ul class="seixos seixos--com-texto" style="--colunas:${colunasComTexto(ctx.areas.length)}">${ctx.areas.map(
+          ? html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}${ctx.paraQuem.length ? html`<p class="intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ul class="seixos seixos--com-texto" style="--colunas:${colunasComTexto(ctx.areas.length)}">${ctx.areas.map(
               (area) =>
                 html`<li style="${formaDeSeixoComTexto(semente, area)}"><span class="seixo__nome">${area}</span>${
                   ctx.textosDasAreas[area] ? html`<span class="seixo__texto">${ctx.textosDasAreas[area]}</span>` : ''
                 }</li>`,
             )}</ul></div>`
-          : html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}<ul class="seixos">${ctx.areas.map((area) => html`<li style="${formaDeSeixo(semente, area)}">${area}</li>`)}</ul></div>`,
+          : html`<div class="contentor">${titulo('ajuda', voz.ajuda, semente)}${ctx.paraQuem.length ? html`<p class="intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ul class="seixos">${ctx.areas.map((area) => html`<li style="${formaDeSeixo(semente, area)}">${area}</li>`)}</ul></div>`,
       ),
     );
   }
@@ -191,7 +183,7 @@ function renderizar(ctx) {
         <div><dt>Onde</dt><dd>${ctx.consultasOnde}</dd></div>
         ${ctx.horario.length ? html`<div><dt>Horário</dt><dd>${ctx.horario.map((linha) => html`${linha}<br>`)}</dd></div>` : ''}
         ${ctx.linguas.outras.length ? html`<div><dt>Línguas</dt><dd>${ctx.linguas.texto}</dd></div>` : ''}
-        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, n.º ${ctx.dados.cedula}</dd></div>`}
+        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, <span class="junto">n.º ${ctx.dados.cedula}</span></dd></div>`}
       </dl></div>`,
     ),
   );
@@ -239,7 +231,7 @@ function renderizar(ctx) {
       seccao(
         'sobre',
         html`<div class="contentor">${titulo('sobre', voz.sobre, semente)}<div class="sobre${ctx.formacao.length ? ' sobre--com-formacao' : ''}"><div class="sobre__texto">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
-          ctx.formacao.length ? html`<aside class="sobre__formacao"><h3>Formação</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
+          ctx.formacao.length ? html`<aside class="sobre__formacao"><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
         }</div></div>`,
       ),
     );

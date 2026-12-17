@@ -187,14 +187,15 @@ export default function SiteMeu({
         </div>
       </section>
 
-      <section className="m-bloco" aria-labelledby="t-textos">
-        <h2 className="m-bloco__titulo" id="t-textos">
-          {clinica ? 'Os textos' : 'Os meus textos'}
-        </h2>
-        <p className="m-bloco__texto">
-          {clinica ? 'Cada texto ganha uma página no site e ajuda a clínica a aparecer no Google.' : 'Cada texto ganha uma página no teu site e ajuda-te a aparecer no Google.'}
-        </p>
-        {textos.length > 0 ? (
+      {/* Os artigos: só para quem já tem algum (pesquisa/20-textos-e-seccoes-dos-sites.md). Quem pedir começa em /meu/textos/novo. */}
+      {textos.length > 0 && (
+        <section className="m-bloco" aria-labelledby="t-textos">
+          <h2 className="m-bloco__titulo" id="t-textos">
+            {clinica ? 'Os textos' : 'Os meus textos'}
+          </h2>
+          <p className="m-bloco__texto">
+            {clinica ? 'Cada texto ganha uma página no site e ajuda a clínica a aparecer no Google.' : 'Cada texto ganha uma página no teu site e ajuda-te a aparecer no Google.'}
+          </p>
           <div className="m-lista">
             {textos.map((texto) => (
               <a key={texto.id} className="m-linha" href={`/meu/textos/${texto.id}`}>
@@ -206,15 +207,13 @@ export default function SiteMeu({
               </a>
             ))}
           </div>
-        ) : (
-          <p className="m-nota">Ainda não há textos. Uma ideia para começar: responde a uma pergunta que te fazem muitas vezes nas primeiras consultas.</p>
-        )}
-        {textos.length < maximoTextos && (
-          <a className="botao botao--contorno m-largo" href="/meu/textos/novo">
-            {textos.length ? 'Escrever um texto' : 'Escrever o primeiro texto'}
-          </a>
-        )}
-      </section>
+          {textos.length < maximoTextos && (
+            <a className="botao botao--contorno m-largo" href="/meu/textos/novo">
+              Escrever um texto
+            </a>
+          )}
+        </section>
+      )}
 
       {mostrarRede && (
         <section className="m-bloco" aria-labelledby="t-rede">

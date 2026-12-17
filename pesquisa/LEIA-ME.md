@@ -54,6 +54,8 @@ Começa pelos psicólogos. Depois vêm os nutricionistas, os fisioterapeutas e o
 | `maquetes-familias/` | As maquetes das três famílias novas (9/11/2026): Cartaz, Linha e Caderno, cada uma com o seu esqueleto e o seu movimento, em HTML que abre no browser. Com as capturas a 390 e 1280 px (e `todas-390-ecra.png`, com as sete famílias lado a lado) e as notas de cada uma, com o que falta decidir |
 | `17-avaliacao-e-plano.md` | A avaliação externa do negócio (9/11/2026), revista ponto a ponto, e o plano que saiu dela: as conversas com psicólogos em novembro, a página no ar em dezembro, o piloto pago em janeiro, o congelamento, o plano mensal por validar, o plano de ausência e os critérios para continuar, mudar ou parar |
 | `18-conversas.md` | As conversas com psicólogos de novembro de 2026, por mensagem e pelas contas do projeto: onde os encontrar, as mensagens prontas, a publicação para os grupos, a tabela das respostas (sem nomes) e o que se tira dela |
+| `19-design-da-pagina.md` | O desenho da página principal: o que lhe dava ar de IA e o que mudou |
+| `20-textos-e-seccoes-dos-sites.md` | Os textos e as secções dos sites (16/12/2026): quanto é igual entre dois clientes, que secções ficam, encolhem ou saem (os artigos), e a análise de «Fala-nos 5 minutos, nós escrevemos o teu site», com as perguntas, as contas, a lei e o teste no piloto |
 | `marca/` | Identidade visual, ficheiros prontos a usar e guia da marca. Em `marca/mascote/`, o Ó (a mascote) e o chat de apoio, para depois do lançamento |
 
 O código da aplicação fica na pasta `../app`.

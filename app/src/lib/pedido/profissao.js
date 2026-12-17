@@ -14,6 +14,9 @@ export const PROFISSAO_PREDEFINIDA = 'psicologia';
 //   Não há especificação oficial: aceitam-se 6 a 9 algarismos, para não recusar uma cédula verdadeira.
 export const PROFISSOES = {
   psicologia: {
+    // As perguntas de modelos/site/profissoes.json que um site novo não mostra: são iguais em todos, e a pessoa pode pô-las
+    // no editor (lib/pedido/perguntas.js, perguntasTiradas)
+    perguntasTiradas: ['Como sei se preciso de um psicólogo?', 'O que conto nas consultas fica entre nós?', 'Quantas consultas vou precisar?', 'E se não me sentir à vontade?'],
     nome: 'Psicologia',
     profissional: { feminino: 'psicóloga', masculino: 'psicólogo', plural: 'psicólogos' },
     diretorio: 'psicologos',
@@ -60,6 +63,7 @@ export const PROFISSOES = {
     licenca: false,
   },
   nutricao: {
+    perguntasTiradas: ['Preciso de ter uma doença para marcar?', 'Quantas consultas vou precisar?'],
     nome: 'Nutrição',
     profissional: { feminino: 'nutricionista', masculino: 'nutricionista', plural: 'nutricionistas' },
     diretorio: 'nutricionistas',
@@ -102,6 +106,7 @@ export const PROFISSOES = {
     licenca: false,
   },
   fisioterapia: {
+    perguntasTiradas: ['Quantas sessões vou precisar?', 'Também há exercícios para fazer em casa?'],
     nome: 'Fisioterapia',
     profissional: { feminino: 'fisioterapeuta', masculino: 'fisioterapeuta', plural: 'fisioterapeutas' },
     diretorio: 'fisioterapeutas',
@@ -149,6 +154,7 @@ export const PROFISSOES = {
     notaDoEspaco: 'O código da Ordem também pede um preçário à vista no consultório, além dos preços no site.',
   },
   'terapia-da-fala': {
+    perguntasTiradas: ['Com quem trabalha um terapeuta da fala?', 'Quantas sessões vou precisar?'],
     nome: 'Terapia da fala',
     profissional: { feminino: 'terapeuta da fala', masculino: 'terapeuta da fala', plural: 'terapeutas da fala' },
     diretorio: 'terapeutas-da-fala',

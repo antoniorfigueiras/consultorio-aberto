@@ -31,6 +31,11 @@ executar(async () => {
         profissao.duracoes.includes(profissao.duracao) && Boolean(profissao.servico) && Boolean(profissao.profissional?.plural),
     );
     verificar(
+      `${profissao.nome}: as perguntas que um site novo não mostra existem no JSON, e ficam as do encaminhamento e da fatura`,
+      profissao.perguntasTiradas.length >= 2 && profissao.perguntasTiradas.every((tirada) => dados.perguntas.some(({ pergunta }) => pergunta === tirada)) && !profissao.perguntasTiradas.some((tirada) => /fatura|encaminhamento|prescrição/i.test(tirada)),
+      profissao.perguntasTiradas.join(' | '),
+    );
+    verificar(
       `${profissao.nome}: a ordem (ou a ACSS), as regras, a conservação dos registos e o Google`,
       Boolean(dados.ordem) && ['ordem', 'acss'].includes(dados.regulador) && /^https:\/\//.test(dados.codigo ?? '') && (dados.regulador === 'acss' ? Boolean(dados.codigoNome) : Boolean(dados.estatuto)) &&
         /5 anos/.test(dados.conservacao ?? '') && Boolean(dados.categoriaGoogle),
@@ -63,7 +68,7 @@ executar(async () => {
       'a pré-visualização de uma nutricionista: a frase da biblioteca da nutrição (no tom sereno, sem gosto), a cédula da Ordem dos Nutricionistas e as regras',
       JSON.parse(fs.readFileSync(path.join(APP, 'modelos', 'textos', 'nutricao.json'), 'utf8')).aberturas.individual.sereno.some((frase) => html.includes(frase.replace('{onde}', 'online'))) && html.includes('1092N') && html.includes('Ordem dos Nutricionistas') && html.includes('Lei n.º 51/2010') && html.includes('ordemdosnutricionistas.pt'),
     );
-    verificar('e as perguntas frequentes da nutrição', html.includes('Preciso de ter uma doença para marcar?') && !html.includes('Como sei se preciso de um psicólogo?'));
+    verificar('e as perguntas frequentes da nutrição', html.includes('As consultas online funcionam?') && !html.includes('Como sei se preciso de um psicólogo?'));
     html = await previa({ profissao: 'terapia-da-fala', nome: 'Rui Fala', cedula: 'C-046349170', onde: 'online' });
     verificar(
       'a de um terapeuta da fala: a cédula da ACSS e o Decreto-Lei 320/99, sem "Código Deontológico"',

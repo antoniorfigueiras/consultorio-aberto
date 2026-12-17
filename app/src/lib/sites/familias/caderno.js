@@ -2,7 +2,7 @@
 // 9/11/2026: pesquisa/maquetes-familias/caderno.html e caderno.md). Os separadores de índice são o menu; a primeira página
 // tem o nome escrito à mão no cabeçalho da folha e uma colagem (a fotografia com fita-cola, a seta com a anotação, o
 // post-it das vagas com as próximas horas e o do aviso); o botão de marcar é uma etiqueta de cartão; as horas livres
-// ficam num horário da escola; as áreas e o «Para quem» levam vistos à mão; os serviços são fichas de cartolina com
+// ficam num horário da escola; as áreas levam vistos à mão; os serviços são fichas de cartolina com
 // clip; o caminho até à consulta é um percurso tracejado; as perguntas são notas dobradas; os contactos são um anúncio
 // com tiras para arrancar, num quadro de cortiça. Títulos em Fredoka, texto em Figtree e a Caveat só nas anotações
 // curtas. As cores dos papéis são fixas (identidade/paleta.js, PAPEIS_DO_CADERNO); a caneta é o acento de cada site.
@@ -11,7 +11,7 @@ import { ONDE } from '../../agenda/disponibilidade';
 import { emCidade } from '../../textos/cidades.js';
 import { recortes } from '../identidade/padroes.js';
 import { atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atalhoDaHora, atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, proximasHoras, semPartir } from './comuns.js';
+import { atalhoDaHora, atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, proximasHoras, semPartir } from './comuns.js';
 
 // Os desenhos à mão, usados várias vezes (a página leva-os uma vez e cada sítio usa-os com <use>)
 const DESENHOS = cru(
@@ -29,13 +29,8 @@ const DESENHOS = cru(
 );
 const desenho = (nome, classe = '') => cru(`<svg class="desenho${classe ? ` ${classe}` : ''}" aria-hidden="true" focusable="false"><use href="#d-${nome}"/></svg>`);
 
-// O visto à mão (com pathLength, para se desenhar ao descer) e a caixa da ficha de inscrição, em duas versões
+// O visto à mão (com pathLength, para se desenhar ao descer)
 const VISTO = cru('<svg class="visto" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg>');
-const CAIXAS = [
-  'M5 6.2c6.7-.9 14-1 21.6-.4.6 6.8.4 13.6.2 20.6-7.2.6-14.4.5-21.5.1-.6-6.9-.7-13.6-.3-20.3z',
-  'M5.2 5.8c6.9-.6 14-.7 21.3-.2.7 7 .5 13.9.3 20.8-7.1.4-14.3.5-21.6 0-.4-6.9-.4-13.8 0-20.6z',
-];
-const caixa = (i) => cru(`<span class="caixa"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="caixa__quadrado" d="${CAIXAS[i % 2]}"/></svg>${VISTO}</span>`);
 
 // A seta à mão da colagem, com a anotação ao lado, e a do tracejado entre as paragens do percurso (de pé no telemóvel,
 // deitado no computador)
@@ -93,7 +88,7 @@ function comMarcador(texto, palavras) {
 function separadores(ctx) {
   return [
     ctx.horarios.length && ['#horarios', 'Horas', 1, false],
-    ctx.paraQuem.length && ['#para-quem', 'Para quem', 2, true],
+    ctx.areas.length && ['#ajuda', 'Áreas', 2, true],
     ['#consultas', ctx.voz.sessoes, 3, false],
     (ctx.imagens.galeria.length || ctx.comoChegar.length) && ['#caminho', ctx.voz.espaco, 5, true],
     ctx.sobre.length && ['#sobre', ctx.voz.sobre, 4, true],
@@ -233,20 +228,18 @@ function renderizar(ctx) {
     );
   }
 
-  // Para quem: a ficha de inscrição com as caixas assinaladas; as áreas: cada uma com o visto na margem, como num caderno
-  // corrigido (com o texto da área por baixo do nome, quando o tem)
-  folha.push(
-    lado([
-      ctx.paraQuem.length && seccao('para-quem', html`${titulo('para-quem', 'Para quem')}<ul class="caixas">${ctx.paraQuem.map((publico, i) => html`<li>${caixa(i)}<span>${publico}</span></li>`)}</ul>`),
-      ctx.areas.length &&
-        seccao(
-          'ajuda',
-          html`${titulo('ajuda', voz.ajuda)}<ul class="corrigidas">${ctx.areas.map(
-            (area) => html`<li>${VISTO}<h3>${area}</h3>${ctx.textosDasAreas[area] ? html`<p class="corrigidas__texto">${ctx.textosDasAreas[area]}</p>` : ''}</li>`,
-          )}</ul>`,
-        ),
-    ]),
-  );
+  // As áreas (e para quem): cada uma com o visto na margem, como num caderno corrigido (com o texto da área por baixo do
+  // nome, quando o tem)
+  if (ctx.areas.length) {
+    folha.push(
+      seccao(
+        'ajuda',
+        html`${titulo('ajuda', voz.ajuda)}${ctx.paraQuem.length ? html`<p class="intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ul class="corrigidas">${ctx.areas.map(
+          (area) => html`<li>${VISTO}<h3>${area}</h3>${ctx.textosDasAreas[area] ? html`<p class="corrigidas__texto">${ctx.textosDasAreas[area]}</p>` : ''}</li>`,
+        )}</ul>`,
+      ),
+    );
+  }
 
   // A equipa: uma ficha por pessoa, com a fotografia colada (ou as iniciais num post-it)
   if (ctx.equipa.length) {
@@ -296,7 +289,7 @@ function renderizar(ctx) {
     const paragens = [];
     if (ctx.contactos.morada) paragens.push({ desenho: 'pino', titulo: comCodigoPostal(ctx.contactos.morada), texto: ctx.comoChegar[0], mapa: ctx.contactos.mapa });
     for (const texto of ctx.comoChegar.slice(ctx.contactos.morada ? 1 : 0)) paragens.push({ desenho: DESENHOS_DAS_PARAGENS[paragens.length], texto });
-    if (ctx.passosOnline.length && paragens.length) paragens.push({ desenho: 'ecra', ou: true, titulo: 'De casa, por videochamada', texto: `Também há ${voz.sessoes.toLowerCase()} online.`, online: true });
+    if (ctx.online && paragens.length) paragens.push({ desenho: 'ecra', ou: true, titulo: 'De casa, por videochamada', texto: `Também há ${voz.sessoes.toLowerCase()} online.`, online: ctx.passosOnline.length > 0 });
     folha.push(
       seccao(
         'caminho',
@@ -350,7 +343,7 @@ function renderizar(ctx) {
         seccao(
           'sobre',
           html`${titulo('sobre', voz.sobre)}<div class="texto">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
-            ctx.formacao.length ? html`<div class="pautada"><span class="fita" aria-hidden="true"></span><h3>Formação</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></div>` : ''
+            ctx.formacao.length ? html`<div class="pautada"><span class="fita" aria-hidden="true"></span><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></div>` : ''
           }`,
         ),
       ctx.quandoNao.length && seccao('quando-nao', html`${titulo('quando-nao', voz.quandoNao)}<ul class="desvios">${ctx.quandoNao.map((linha) => html`<li>${desenho('seta-curta')}<span>${linha}</span></li>`)}</ul>`),

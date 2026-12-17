@@ -11,7 +11,7 @@
 import { atributos, cru, html } from '../html.js';
 import { ONDE } from '../../agenda/disponibilidade';
 import { atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, listaEmTexto, menuHtml, semPartir, servicoDaPrimeira } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, menuHtml, semPartir, servicoDaPrimeira } from './comuns.js';
 
 // Os ícones de traço, usados várias vezes (a página leva-os uma vez e cada sítio usa-os com <use>)
 const ICONES = cru(
@@ -211,11 +211,6 @@ function renderizar(ctx) {
     );
   }
 
-  // ---------- Para quem: uma frase, sem objetos (o bengaleiro da maquete saiu, para ficar mais sóbria) ----------
-  if (ctx.paraQuem.length) {
-    partes.push(parte('para-quem', html`<div class="contentor ao-lado"><h2 id="t-para-quem">Para quem</h2><p class="frase-grande">${ctx.clinica ? 'Acompanhamos' : 'Acompanho'} ${listaEmTexto(ctx.paraQuem)}.</p></div>`));
-  }
-
   // ---------- Como posso ajudar: a estante, com uma lombada por área e o nome inteiro (até oito), e as áreas por baixo ----------
   if (ctx.areas.length) {
     partes.push(
@@ -223,6 +218,7 @@ function renderizar(ctx) {
         'ajuda',
         html`<div class="contentor">
   <h2 id="t-ajuda">${voz.ajuda}</h2>
+  ${ctx.paraQuem.length ? html`<p class="intro">${paraQuemEmTexto(ctx)}</p>` : ''}
   <div class="estante-e-areas">
     <div class="estante" aria-hidden="true"><div class="estante__livros">${ctx.areas.slice(0, 8).map((area) => html`<span class="livro"><span>${area}</span></span>`)}${PLANTA}</div><span class="estante__prateleira"></span></div>
     <ul class="areas">${ctx.areas.map((area) => html`<li><h3>${area}</h3>${ctx.textosDasAreas[area] ? html`<p class="areas__texto">${ctx.textosDasAreas[area]}</p>` : ''}</li>`)}</ul>
@@ -275,10 +271,10 @@ function renderizar(ctx) {
   // ---------- O consultório: o caminho da rua à cadeira, de porta em porta, e as fotografias do espaço emolduradas ----------
   // A rua é a morada (com o primeiro parágrafo de «Como chegar»), cada parágrafo seguinte é uma porta, e no fim fica a
   // sala de consulta; com consultas online, «Ou de casa». O motor não sabe o que diz cada parágrafo (a entrada, o
-  // elevador, o estacionamento), por isso só a rua, a cadeira e a casa têm nome. Sem morada nem «Como chegar», só as
-  // fotografias.
+  // elevador, o estacionamento), por isso só a rua, a cadeira e a casa têm nome. Sem «Como chegar», só as fotografias:
+  // a morada já está nos contactos.
   const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
-  const temSitio = Boolean(ctx.contactos.morada) || ctx.comoChegar.length > 0;
+  const temSitio = ctx.comoChegar.length > 0;
   if (temSitio || galeria.length) {
     const paragens = [];
     if (temSitio) {
@@ -292,7 +288,7 @@ function renderizar(ctx) {
         texto: duracao ? `As ${voz.sessoes.toLowerCase()} duram ${duracao}.` : '',
         ligacao: ctx.primeiraConsulta ? ['#primeira-consulta', 'Como é a primeira'] : null,
       });
-      if (ctx.passosOnline.length) paragens.push({ desenho: 'ecra', rotulo: 'Ou de casa', titulo: 'Por videochamada', texto: `Também há ${voz.sessoes.toLowerCase()} online.`, ligacao: ['#online', 'Como são'], online: true });
+      if (ctx.online) paragens.push({ desenho: 'ecra', rotulo: 'Ou de casa', titulo: 'Por videochamada', texto: `Também há ${voz.sessoes.toLowerCase()} online.`, ligacao: ctx.passosOnline.length ? ['#online', 'Como são'] : null, online: true });
     }
     partes.push(
       parte(
@@ -366,8 +362,8 @@ function renderizar(ctx) {
           retrato
             ? html`<figure class="pendurado"><span class="pendurado__prego" aria-hidden="true"></span>${ARAME}<div class="moldura">${imagemHtml(retrato, { tamanhos: '(min-width: 960px) 300px, 70vw', largura: 600, altura: 750 })}</div></figure>`
             : ''
-        }<div><h2 id="t-sobre">${voz.sobre}</h2>${ctx.sobre.map((p, i) => html`<p${i ? '' : ' class="intro"'}>${p}</p>`)}${
-          ctx.formacao.length ? html`<h3 class="diplomas__titulo">Formação</h3><ul class="diplomas">${ctx.formacao.map((linha) => html`<li><span>${semPartir(linha)}</span></li>`)}</ul>` : ''
+        }<div><h2 id="t-sobre">${voz.sobre}</h2>${ctx.sobre.map((p) => html`<p>${p}</p>`)}${
+          ctx.formacao.length ? html`<h3 class="diplomas__titulo">${voz.formacao}</h3><ul class="diplomas">${ctx.formacao.map((linha) => html`<li><span>${semPartir(linha)}</span></li>`)}</ul>` : ''
         }</div></div>`,
       ),
     );

@@ -104,26 +104,17 @@
       }
     ],
     "primeiraConsulta": "Na primeira consulta, conta-me o que a traz ou o traz cá, pela ordem que quiser. No fim, digo-lhe como costumo trabalhar e combinamos se faz sentido continuar.",
+    "desde": "2012",
+    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
       "Sou psicóloga clínica e trabalho com adultos, sobretudo em momentos de perda e de mudança.",
       "Gosto de trabalhar devagar: há coisas que precisam de tempo para se dizerem."
     ],
-    "notaContacto": "Respondo às mensagens até ao fim do dia útil seguinte.",
     "morada": "Rua do Exemplo, 24, 1350-000 Lisboa",
     "mapa": "",
     "telefone": "+351 900 000 000",
     "whatsapp": "+351 900 000 000",
     "email": "sofia@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "sofia1",
-        "slug": "o-luto-nao-tem-prazo",
-        "titulo": "O luto não tem prazo",
-        "corpo": "Depois de uma perda, é comum ouvir que «já devia estar melhor». O luto não segue um calendário: há dias leves e dias em que tudo volta, e isso não quer dizer que esteja a correr mal.\n\n## O que costuma ajudar\n\n- Falar de quem se perdeu, pelo nome\n- Manter algumas rotinas, mesmo pequenas\n- Aceitar ajuda prática de quem está perto\n\n## Quando vale a pena pedir ajuda\n\nSe passado algum tempo o dia a dia continua muito difícil, ou se sente que ficou sozinho com isto, uma consulta pode ser um bom sítio para começar a falar.",
-        "criadoEm": "2026-10-20T09:00:00.000Z",
-        "atualizadoEm": "2026-10-20T09:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

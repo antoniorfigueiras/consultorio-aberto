@@ -47,7 +47,7 @@ executar(async () => {
       const atual = base.bd.prepare('SELECT slug, dados FROM clientes WHERE id = ?').get(joana.id);
       const dados = JSON.parse(atual.dados);
       const corpo = { slug: atual.slug };
-      for (const [campo, valor] of Object.entries(dados)) corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' ? valor.join('\n\n') : valor;
+      for (const [campo, valor] of Object.entries(dados)) corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' && !['perguntasOcultas', 'ordemDasPerguntas'].includes(campo) ? valor.join('\n\n') : valor;
       return obter(`/api/clientes/${joana.id}`, { method: 'PUT', ...json({ ...corpo, ...mudancas }, admin) });
     };
     await guardarJoana({ dominio: 'joana.test', rede: 'sim' });

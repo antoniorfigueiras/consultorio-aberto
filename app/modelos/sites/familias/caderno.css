@@ -824,54 +824,12 @@ main {
   font-size: 15px;
 }
 
-.caixas {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  gap: 14px 20px;
-  margin-top: 18px;
-}
-
-.caixas li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 600 19px/1.2 var(--letra-titulos);
-}
-
-.caixa {
-  position: relative;
-  flex: none;
-  width: 30px;
-  height: 30px;
-}
-
-.caixa svg {
-  position: absolute;
-  inset: 0;
-  width: 30px;
-  height: 30px;
-  overflow: visible;
-}
-
-.caixa__quadrado {
-  fill: var(--superficie);
-  stroke: var(--texto-suave);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-
 .visto path {
   fill: none;
   stroke: currentColor;
   stroke-width: 3.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.caixa .visto {
-  inset: -3px -6px auto auto;
-  width: 34px;
-  height: 34px;
 }
 
 .corrigidas {
@@ -1878,11 +1836,6 @@ main {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 0 56px;
     align-items: start;
-  }
-
-  .caixas {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
   }
 
   .corrigidas .visto {

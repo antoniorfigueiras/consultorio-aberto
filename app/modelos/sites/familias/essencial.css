@@ -558,23 +558,6 @@ h3 {
   font-weight: 600;
 }
 
-/* Para quem: etiquetas */
-.publicos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
-}
-
-.publicos li {
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--acento-claro);
-  color: var(--sobre-acento-claro);
-  font-weight: 600;
-}
-
 /* As áreas: cartões com um visto. As colunas vêm do número de áreas (essencial.js), para a grelha fechar */
 .cartoes-areas {
   display: grid;

@@ -66,7 +66,7 @@ async function guardarNoPainel(admin, base, nome, mudancas) {
   const cliente = clientePorNome(base, nome);
   const corpo = { slug: cliente.slug, diretorio: 'sim' };
   for (const [campo, valor] of Object.entries({ ...cliente.dados, ...mudancas })) {
-    corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' ? valor.join('\n\n') : valor;
+    corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' && !['perguntasOcultas', 'ordemDasPerguntas'].includes(campo) ? valor.join('\n\n') : valor;
   }
   const resposta = await a.obter(`/api/clientes/${cliente.id}`, { method: 'PUT', ...a.json(corpo, admin) });
   if (resposta.status !== 200) throw new Error(`O painel não guardou ${nome}: ${await resposta.text()}`);
@@ -132,7 +132,7 @@ async function prepararDados(app) {
   try {
     // Os textos do site de exemplo
     const textos = {};
-    for (const campo of ['frase', 'apresentacao', 'consultasOnde', 'linguas', 'horario', 'duracao', 'preco', 'desmarcacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'notaContacto']) {
+    for (const campo of ['frase', 'apresentacao', 'consultasOnde', 'linguas', 'horario', 'duracao', 'preco', 'desmarcacao', 'paraQuem', 'areas', 'comoTrabalho', 'primeiraConsulta', 'sobre', 'desde', 'formacao', 'perguntasOcultas']) {
       textos[campo] = EXEMPLO[campo];
     }
     // Como no site de exemplo: a mesma identidade (a Editorial, com o retrato), com as fotografias do consultório (as de

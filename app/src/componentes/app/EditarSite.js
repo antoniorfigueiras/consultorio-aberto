@@ -18,7 +18,7 @@ import { reduzirFotografia } from '@/lib/imagens/reduzirFotografia';
 // perguntas: as perguntas frequentes próprias (lib/pedido/perguntas.js). inicio: a abertura guardada (para o aviso do retrato).
 // textosDasAreas: o texto de cada área (dados.textosDasAreas); textos: as versões da biblioteca para este site
 // (lib/textos/textosDoSite.js, textosParaOEditor)
-// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, notaContacto, desmarcacao, perguntas } (as da profissão)
+// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, desmarcacao, perguntas } (as de sempre)
 export default function EditarSite({
   parte,
   deSempre = {},

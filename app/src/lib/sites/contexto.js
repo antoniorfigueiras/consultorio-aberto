@@ -14,6 +14,7 @@ import {
   nomeDaLingua,
   numeroInternacional,
   pedidoDeMarcacaoHtml,
+  perguntasDeSempre,
   cedulasDaEquipa,
   ordemDoMembro,
   porExtenso,
@@ -23,6 +24,7 @@ import {
   scriptHtml,
   seloDaEquipa,
   simboloDecorativo,
+  soOnline,
   tipoDoJsonLd,
 } from './modelo';
 import { perguntasDoSite } from '../pedido/perguntas';
@@ -33,7 +35,8 @@ import { escapar } from './html.js';
 import { identidadeDoSite } from './identidade/index.js';
 import { iniciaisDe } from './identidade/monograma.js';
 
-// Os passos das consultas online, que se repetem em todos os sites até haver o caminho até à consulta de cada um
+// Os passos de quem só dá consultas online e não escreveu como são. Quem também dá consultas no consultório tem-nas numa
+// pergunta frequente (lib/sites/modelo.js, perguntasDeSempre).
 const passosOnline = (voz) => [
   { titulo: 'Marque por mensagem', texto: 'Combinamos o dia e a hora.' },
   { titulo: 'Receba o link', texto: `Antes da ${voz.sessao}, ${voz.envio} o link da videochamada.` },
@@ -64,6 +67,9 @@ export function contextoDoSite(cliente, ligacoes) {
     online: `${sessoes} online`,
     introOnline: `As ${sessoes.toLowerCase()} online são feitas por videochamada, no computador ou no telemóvel.`,
   };
+  const formacao = Array.isArray(dados.formacao) ? dados.formacao : [];
+  const desde = clinica ? '' : String(dados.desde ?? '').trim();
+  palavras.formacao = !desde ? 'Formação' : formacao.length ? 'Experiência e formação' : 'Experiência';
   const voz = clinica
     ? {
         ...palavras,
@@ -200,8 +206,8 @@ export function contextoDoSite(cliente, ligacoes) {
     criadoEm: texto.criadoEm,
     atualizadoEm: texto.atualizadoEm,
   }));
-  // As próprias e as da profissão, menos as tiradas, pela ordem escolhida no editor (lib/pedido/perguntas.js)
-  const perguntas = perguntasDoSite(dados, profissao.perguntas ?? [], dados.desmarcacao).map(({ pergunta, resposta }) => ({ pergunta, resposta }));
+  // As próprias e as de sempre, menos as tiradas, pela ordem escolhida no editor (lib/pedido/perguntas.js)
+  const perguntas = perguntasDoSite(dados, perguntasDeSempre(cliente.dados), dados.desmarcacao).map(({ pergunta, resposta }) => ({ pergunta, resposta }));
   // Os textos de sempre que a pessoa tirou do site (lib/pedido/campos.js, TEXTOS_OCULTAVEIS)
   const tirados = Array.isArray(dados.textosOcultos) ? dados.textosOcultos : [];
 
@@ -290,11 +296,7 @@ export function contextoDoSite(cliente, ligacoes) {
       tituloContactos: semVagas ? 'Lista de espera' : `Marque a sua primeira ${sessao}`,
       notaContactos: semVagas
         ? voz.semVagas
-        : tirados.includes('notaContacto')
-          ? ''
-          : clinica && !cliente.dados.notaContacto
-            ? 'Respondemos às mensagens no próprio dia útil.'
-            : dados.notaContacto,
+        : (dados.notaContacto ?? ''),
     },
     aviso,
     horarios,
@@ -310,15 +312,18 @@ export function contextoDoSite(cliente, ligacoes) {
     consultasOnde: dados.consultasOnde,
     horario: dados.horario ?? [],
     comoTrabalho: dados.comoTrabalho ?? [],
-    primeiraConsulta: tirados.includes('primeiraConsulta') ? '' : dados.primeiraConsulta,
+    // Só a que a pessoa contou: o texto de sempre vai nas perguntas frequentes
+    primeiraConsulta: tirados.includes('primeiraConsulta') ? '' : (cliente.dados.primeiraConsulta ?? ''),
     sobre: dados.sobre ?? [],
-    formacao: Array.isArray(dados.formacao) ? dados.formacao : [],
+    // Desde quando dá consultas e a formação, num cartão só (voz.formacao é o título dele)
+    formacao: [desde && `${sessoes} desde ${desde}`, ...formacao].filter(Boolean),
     // O caminho até à consulta, escrito pela pessoa: como chegar ao consultório (com ou sem fotografias) e, nas consultas
     // online, o texto dela em vez dos 3 passos iguais em todos os sites
     comoChegar: Array.isArray(dados.comoChegar) ? dados.comoChegar : [],
     comoOnline: online && Array.isArray(dados.comoOnline) ? dados.comoOnline : [],
     online,
-    passosOnline: online ? passosOnline(voz) : [],
+    // A secção das consultas online: só com o texto da pessoa, ou para quem só as dá online
+    passosOnline: online && (soOnline(dados) || dados.comoOnline?.length) ? passosOnline(voz) : [],
     quandoNao: Array.isArray(dados.naoAcompanho) ? dados.naoAcompanho : [],
     textos,
     perguntas,

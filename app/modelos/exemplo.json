@@ -65,26 +65,18 @@
     "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
     "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."
   ],
-  "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos juntos os próximos passos.",
+  "primeiraConsulta": "Na primeira consulta, peço-lhe que me conte o que o traz ou a traz cá e como têm sido as últimas semanas. No fim, explico como costumo trabalhar e combinamos de quanto em quanto tempo nos vemos.",
+  "desde": "2018",
+  "formacao": ["Mestrado em Psicologia Clínica", "Formação em terapia cognitivo-comportamental", "Membro efetivo da Ordem dos Psicólogos Portugueses"],
+  "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
   "sobre": [
     "Sou psicóloga clínica e trabalho com adultos em momentos de ansiedade, stress e mudança.",
     "As consultas são um espaço seguro e sem julgamentos. Trabalhamos ao seu ritmo, com objetivos que definimos juntos."
   ],
-  "notaContacto": "Respondo às mensagens no próprio dia útil.",
   "morada": "Rua do Exemplo, 10, 4700-000 Braga",
   "mapa": "",
   "telefone": "+351 900 000 000",
   "whatsapp": "+351 900 000 000",
   "email": "ines@example.com",
-  "prazoContactos": "6 meses",
-  "textos": [
-    {
-      "id": "exemplo1",
-      "slug": "ansiedade-quando-pedir-ajuda",
-      "titulo": "Ansiedade: quando vale a pena pedir ajuda",
-      "corpo": "Todos sentimos ansiedade. Antes de um exame, de uma entrevista ou de uma conversa difícil, ela ajuda-nos a preparar e a dar o nosso melhor. O problema começa quando aparece sem motivo claro, dura semanas ou começa a decidir por nós o que fazemos e o que evitamos.\n\n## Sinais a que vale a pena dar atenção\n\n- Preocupações que não param, mesmo quando tenta pensar noutra coisa\n- Dificuldade em adormecer ou acordar várias vezes durante a noite\n- Coração acelerado, aperto no peito ou falta de ar sem causa física\n- Evitar sítios, pessoas ou tarefas por medo do que possa sentir\n\n## O que acontece numa consulta\n\nNa primeira consulta conversamos sobre o que está a sentir, há quanto tempo e em que situações. Não precisa de chegar com tudo organizado: arrumamos as ideias juntos.\n\nA terapia cognitivo-comportamental tem bons resultados na ansiedade. Aprende a reconhecer os pensamentos que a alimentam e a responder-lhes de outra forma, com exercícios práticos para o dia a dia.\n\nSe se reconhece nestes sinais, não precisa de esperar que piorem. Pedir ajuda cedo torna o caminho mais curto.",
-      "criadoEm": "2026-10-20T09:00:00.000Z",
-      "atualizadoEm": "2026-10-20T09:00:00.000Z"
-    }
-  ]
+  "prazoContactos": "6 meses"
 }

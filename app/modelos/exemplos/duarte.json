@@ -111,26 +111,17 @@
       }
     ],
     "primeiraConsulta": "Na primeira consulta, conversamos sobre o que o trouxe cá e sobre o que gostava que fosse diferente. No fim, proponho-lhe um plano e decidimos juntos.",
+    "desde": "2020",
+    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
       "Sou psicólogo clínico e trabalho sobretudo com jovens adultos, numa fase em que há muitas decisões para tomar ao mesmo tempo.",
       "Nas consultas, falo de forma direta e sem palavras difíceis."
     ],
-    "notaContacto": "Respondo às mensagens no próprio dia, de terça a sábado.",
     "morada": "Avenida do Exemplo, 310, 4100-000 Porto",
     "mapa": "",
     "telefone": "+351 900 000 000",
     "whatsapp": "+351 900 000 000",
     "email": "duarte@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "duarte1",
-        "slug": "adiar-nao-e-preguica",
-        "titulo": "Adiar não é preguiça",
-        "corpo": "Quase toda a gente adia tarefas de vez em quando. Quando passa a ser regra, raramente é falta de vontade: costuma haver medo de falhar, perfeccionismo ou simplesmente cansaço.\n\n## Três coisas para experimentar\n\n- Começar por dez minutos, com um relógio à vista\n- Partir a tarefa em passos tão pequenos que pareçam ridículos\n- Decidir de véspera a que horas e onde vai começar\n\n## Quando pedir ajuda\n\nSe adiar já está a custar notas, trabalho ou noites de sono, vale a pena conversar sobre o que está por trás.",
-        "criadoEm": "2026-10-20T09:00:00.000Z",
-        "atualizadoEm": "2026-10-20T09:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

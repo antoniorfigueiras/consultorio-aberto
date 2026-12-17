@@ -518,14 +518,6 @@ body {
   font-weight: 600;
 }
 
-/* Para quem: uma frase grande */
-.frase-grande {
-  font-family: var(--letra-titulos);
-  font-size: clamp(26px, 3.4vw, 40px);
-  line-height: 1.25;
-  text-wrap: pretty;
-}
-
 /* As áreas: seixos, cada um com a sua forma */
 .seixos {
   display: flex;

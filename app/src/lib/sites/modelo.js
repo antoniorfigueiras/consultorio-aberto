@@ -23,6 +23,36 @@ export function comPredefinicoes(dadosCliente) {
   return dados;
 }
 
+/**
+ * As perguntas de sempre de um site: as da profissão (profissoes.json) e, no início, os textos de sempre que já não têm
+ * secção própria, por serem iguais em todos os sites: a primeira consulta (sem um texto da pessoa e se não a tirou do
+ * site) e as consultas online (de quem também dá consultas no consultório e não escreveu como são). O site
+ * (contexto.js) e os editores (app/meu/site/dadosDoEditor.js) usam a mesma lista.
+ */
+export function perguntasDeSempre(dados = {}) {
+  const profissao = profissoes()[dados.profissao || PREDEFINICOES.profissao];
+  const daProfissaoDoSite = (profissao?.perguntas ?? []).map(({ pergunta, resposta, respostaClinica }) => ({ pergunta, resposta, ...(respostaClinica ? { respostaClinica } : {}) }));
+  const { sessao, sessoes } = daProfissao(dados.profissao);
+  const primeira = !String(dados.primeiraConsulta ?? '').trim() && !(dados.textosOcultos ?? []).includes('primeiraConsulta') && profissao?.primeiraConsulta;
+  const online = !soOnline(dados) && dados.online !== 'nao' && !(dados.comoOnline ?? []).length && !daProfissaoDoSite.some(({ pergunta }) => /online/i.test(pergunta));
+  return [
+    ...(primeira ? [{ pergunta: `Como é a primeira ${sessao}?`, resposta: primeira }] : []),
+    ...(online
+      ? [
+          {
+            pergunta: `Como são as ${sessoes.toLowerCase()} online?`,
+            resposta: `Por videochamada, no computador ou no telemóvel. Combinamos o dia e a hora por mensagem e, antes da ${sessao}, envio-lhe o link.`,
+            respostaClinica: `Por videochamada, no computador ou no telemóvel. Combinamos o dia e a hora por mensagem e, antes da ${sessao}, enviamos-lhe o link.`,
+          },
+        ]
+      : []),
+    ...daProfissaoDoSite,
+  ];
+}
+
+/** Só dá consultas online: sem morada nem cidade do consultório */
+export const soOnline = (dados = {}) => dados.online !== 'nao' && !String(dados.morada ?? '').trim() && !String(dados.cidade ?? '').trim();
+
 export const escapar = (valor) =>
   String(valor).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

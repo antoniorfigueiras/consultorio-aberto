@@ -110,25 +110,16 @@
       { "pergunta": "E se não me sentir à vontade?", "resposta": "É normal precisar de algum tempo. Se alguma coisa o incomodar, diga-nos: falar sobre isso também faz parte. E se sentir que outro psicólogo, da equipa ou de fora dela, se ajusta mais ao que procura, ajudamos a fazer a mudança." }
     ],
     "primeiraConsulta": "Na primeira consulta conversamos sobre o que o traz cá e sobre o que espera do acompanhamento. No fim, combinamos os próximos passos e com quem da equipa vai continuar.",
+    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
       "Somos uma clínica de psicologia em Lisboa, com três psicólogos, cada um com as suas áreas.",
       "As consultas são um espaço seguro e sem julgamentos. Quando um pedido cabe mais nas áreas de outro colega, dizemos-lhe e fazemos a passagem com cuidado."
     ],
-    "notaContacto": "Respondemos às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 40, 1000-000 Lisboa",
     "mapa": "",
     "telefone": "+351 900 000 005",
     "whatsapp": "+351 900 000 005",
     "email": "psicologia@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "exemplo1",
-        "slug": "como-escolher-um-psicologo",
-        "titulo": "Como escolher um psicólogo: quatro perguntas antes de marcar",
-        "corpo": "Escolher um psicólogo pode parecer difícil, sobretudo quando é a primeira vez. Não há uma resposta igual para todos, mas há algumas perguntas que ajudam a decidir.\n\n## Antes de marcar\n\n- Tem cédula profissional da Ordem dos Psicólogos Portugueses? O número deve estar no site, ou ser-lhe dado quando pergunta.\n- Trabalha com o tema que o preocupa e com pessoas da sua idade?\n- Quanto tempo dura cada consulta, quanto custa e com que frequência costuma ser?\n- As consultas são presenciais, online ou as duas?\n\n## Na primeira consulta\n\nRepare se se sente ouvido e se as explicações fazem sentido para si. A relação com o psicólogo conta muito, e é normal precisar de uma ou duas consultas para perceber se está no sítio certo.\n\nSe sentir que não está, diga-o. O psicólogo pode ajudá-lo a encontrar um colega que trabalhe mais com o que procura.",
-        "criadoEm": "2026-10-27T10:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

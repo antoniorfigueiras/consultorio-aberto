@@ -38,8 +38,8 @@ const TIPOS = [
 ];
 
 // Secção do site que a pré-visualização mostra em cada passo (os outros mostram o início)
-const PASSOS_COM_PREVIA_PEQUENA = ['cedula', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas'];
-const SECCAO_DO_PASSO = { equipa: 'equipa', onde: 'consultas', paraQuem: 'para-quem', areas: 'ajuda', consulta: 'consultas', contactos: 'contactos' };
+const PASSOS_COM_PREVIA_PEQUENA = ['cedula', 'percurso', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas'];
+const SECCAO_DO_PASSO = { percurso: 'sobre', equipa: 'equipa', onde: 'consultas', paraQuem: 'ajuda', areas: 'ajuda', consulta: 'consultas', contactos: 'contactos' };
 
 // As intensidades do gosto, e quantas vezes se pediu outra cor e outro padrão em cada uma das três propostas
 const INTENSIDADES = [
@@ -54,7 +54,7 @@ const LARGURA_VIRTUAL = { telemovel: 390, computador: 1280 };
 
 // Os passos em partes, para a barra de progresso dizer em que parte se vai
 const PARTES = [
-  { nome: 'Quem és', nomeClinica: 'A clínica', passos: ['profissao', 'nome', 'titulo', 'cedula', 'equipa', 'registo'] },
+  { nome: 'Quem és', nomeClinica: 'A clínica', passos: ['profissao', 'nome', 'titulo', 'cedula', 'percurso', 'equipa', 'registo'] },
   { nome: 'As consultas', passos: ['onde', 'paraQuem', 'areas', 'consulta'] },
   { nome: 'Contactos e vagas', passos: ['contactos', 'vagas'] },
   { nome: 'O aspeto', passos: ['gosto', 'fotografia', 'propostas'] },
@@ -63,7 +63,7 @@ const PARTES = [
 
 // Quanto demora cada passo, em segundos: os de escolher são rápidos, os de escrever e de fotografias nem tanto. Os
 // passos de quem trabalha sozinho cabem nos 3 minutos que a página principal promete.
-const SEGUNDOS_DO_PASSO = { profissao: 5, equipa: 45, gosto: 15, fotografia: 25, propostas: 20 };
+const SEGUNDOS_DO_PASSO = { profissao: 5, percurso: 15, equipa: 45, gosto: 15, fotografia: 25, propostas: 20 };
 
 function tempoEmFalta(passosEmFalta) {
   if (!passosEmFalta.length) return 'Último passo';
@@ -888,6 +888,15 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             valor: [respostas.cedula, respostas.ers && `ERS ${respostas.ers}`, respostas.nif && `NIF ${respostas.nif}`].filter(Boolean).join(' · '),
           },
         ]),
+    ...(clinica
+      ? []
+      : [
+          {
+            passo: 'percurso',
+            rotulo: 'Percurso',
+            valor: [respostas.desde && `Desde ${respostas.desde}`, ...String(respostas.formacao ?? '').split('\n').map((linha) => linha.trim())].filter(Boolean).join(' · ') || 'Juntas depois',
+          },
+        ]),
     { passo: 'onde', rotulo: 'Onde', valor: [onde?.nome, respostas.onde !== 'online' && respostas.cidade].filter(Boolean).join(', ') },
     { passo: 'paraQuem', rotulo: 'Com quem trabalhas', valor: respostas.paraQuem.join(', ') },
     { passo: 'areas', rotulo: 'Áreas', valor: respostas.areas.join(', ') },
@@ -1261,6 +1270,53 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
           </>
         )}
 
+        {passo === 'percurso' && (
+          <>
+            <h1 ref={titulo} tabIndex={-1}>
+              Qual é o teu percurso?
+            </h1>
+            <p className="passo__ajuda">Ajuda as pessoas a escolher. Também podes juntar depois.</p>
+            <div className="campos-extra">
+              <div className="acrescentar">
+                <label htmlFor="r-desde">
+                  Em que ano começaste a dar {listas.sessoes.toLowerCase()}? <span className="campo__opcional">(opcional)</span>
+                </label>
+                <input
+                  id="r-desde"
+                  data-principal
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  maxLength={4}
+                  placeholder="Por exemplo, 2018"
+                  value={respostas.desde ?? ''}
+                  onChange={(evento) => mudar('desde', soAlgarismos(evento.target.value, 4))}
+                  {...campo('desde', 'r-desde')}
+                />
+                {mensagemDo('desde', 'r-desde')}
+              </div>
+              <div className="acrescentar">
+                <label htmlFor="r-formacao">
+                  Formação <span className="campo__opcional">(opcional, uma por linha)</span>
+                </label>
+                <textarea
+                  id="r-formacao"
+                  rows={3}
+                  maxLength={500}
+                  placeholder={`Por exemplo, Mestrado em ${listas.nome}`}
+                  value={respostas.formacao ?? ''}
+                  onChange={(evento) => mudar('formacao', evento.target.value)}
+                  {...campo('formacao', 'r-formacao', 'r-formacao-ajuda')}
+                />
+                {mensagemDo('formacao', 'r-formacao')}
+                <p className="campo__ajuda" id="r-formacao-ajuda">
+                  Escreve «especialista» só se tiveres esse título, atribuído pela Ordem.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+
         {passo === 'equipa' && (
           <>
             <h1 ref={titulo} tabIndex={-1}>
@@ -1419,7 +1475,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <h1 ref={titulo} tabIndex={-1}>
               {clinica ? 'Como queres que o site da clínica seja?' : 'Como queres que o teu site seja?'}
             </h1>
-            <p className="passo__ajuda">Três toques, sem respostas certas. Daqui saem as três propostas que te mostramos daqui a pouco.</p>
+            <p className="passo__ajuda">Três toques, sem respostas certas. Daqui saem as tuas três propostas.</p>
             <h2 className="passo__subtitulo">Ao abrir o site, as pessoas sentem-se…</h2>
             <Fichas rotulo="Como se sentem as pessoas" opcoes={SENTIR} escolhidas={[respostas.gosto?.sentir]} aoEscolher={(valor) => mudarGosto('sentir', valor)} />
             <h2 className="passo__subtitulo">Que cores?</h2>
@@ -1614,11 +1670,11 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <h1 ref={titulo} tabIndex={-1}>
               {clinica ? 'Neste momento aceitam novos pacientes?' : 'Neste momento aceitas novos pacientes?'}
             </h1>
-            <p className="passo__ajuda">O teu site mostra isto. Depois mudas num toque, na tua app, sempre que quiseres.</p>
+            <p className="passo__ajuda">O teu site mostra isto. Depois mudas num toque, na app.</p>
             <Fichas rotulo="Aceitas novos pacientes" opcoes={VAGAS} escolhidas={[respostas.vagas]} aoEscolher={(valor) => mudar('vagas', valor)} />
             <h2 className="passo__subtitulo">Queres fazer parte da rede de colegas?</h2>
             <p className="passo__ajuda">
-              Sem vagas, o teu site indica colegas com vagas, e ninguém fica sem resposta. Com vagas, apareces nos sites de colegas cheios. Sem perfis nem
+              Sem vagas, o teu site indica colegas com vagas. Com vagas, apareces nos sites de colegas cheios. Sem perfis nem
               avaliações, e ninguém paga por isso.
             </p>
             <Fichas rotulo="Rede de colegas" opcoes={REDE} escolhidas={[respostas.rede]} aoEscolher={(valor) => mudar('rede', valor)} />
@@ -1751,7 +1807,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
             <h1 ref={titulo} tabIndex={-1}>
               {primeiroNome ? `Três propostas, feitas para ti, ${primeiroNome}` : 'Três propostas, feitas para ti'}
             </h1>
-            <p className="passo__ajuda">Cada uma já é o teu site, noutro desenho. Escolhe a de que gostas mais e vê-a em grande; em cada uma podes pedir outra cor.</p>
+            <p className="passo__ajuda">Cada uma já é o teu site, noutro desenho. Escolhe a de que gostas mais. Em cada uma podes pedir outra cor.</p>
             <ul className="propostas">
               {propostas.map((proposta, i) => {
                 const apresentacao = APRESENTACAO[proposta.familia];
@@ -1798,7 +1854,7 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
                 Ver em grande
               </button>
             </div>
-            <p className="passo__ajuda passo__ajuda--nota">É um rascunho feito agora. Em até 3 dias úteis, revemos tudo à mão e enviamos-te o site final, num link só {clinica ? 'vosso' : 'teu'}.</p>
+            <p className="passo__ajuda passo__ajuda--nota">É um rascunho feito agora. Depois de enviares, revemos tudo à mão.</p>
           </>
         )}
 

@@ -223,8 +223,10 @@ function abrirBaseDeDados(app) {
 async function guardarNoPainel(admin, base, nome, mudancas = {}) {
   const atual = base.cliente(nome);
   const corpo = { slug: atual.slug };
+  // As chaves das perguntas vão em lista, como o editor as envia (componentes/editar/EditarPerguntas.js)
+  const emLista = ['perguntasOcultas', 'ordemDasPerguntas'];
   for (const [campo, valor] of Object.entries(atual.dados)) {
-    corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' ? valor.join('\n\n') : valor;
+    corpo[campo] = Array.isArray(valor) && typeof valor[0] !== 'object' && !emLista.includes(campo) ? valor.join('\n\n') : valor;
   }
   const resposta = await obter(`/api/clientes/${atual.id}`, { method: 'PUT', ...json({ ...corpo, ...mudancas }, admin) });
   return { status: resposta.status, corpo: await resposta.json() };

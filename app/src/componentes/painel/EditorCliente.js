@@ -22,7 +22,7 @@ const dataCurta = (iso) =>
 
 // precos: { profissionaisIncluidos, anuidadeExtra } das clínicas (config.json), para a ajuda da equipa
 // textos: as versões da biblioteca para este site (lib/textos/textosDoSite.js): { frase: [...], areas: { área: { tom: texto } }, tom }
-// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, notaContacto, desmarcacao, perguntas } (as da profissão)
+// deSempre: o que o site mostra quando está em branco: { primeiraConsulta, desmarcacao, perguntas } (as de sempre)
 export default function EditorCliente({ cliente: inicial, profissoes, precos, textos = { frase: [], areas: {}, tom: 'sereno' }, deSempre = {} }) {
   const [cliente, setCliente] = useState(inicial);
   const [erros, setErros] = useState({});

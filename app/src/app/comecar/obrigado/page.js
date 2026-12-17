@@ -25,7 +25,7 @@ export default async function Obrigado({ searchParams }) {
             ? `Obrigado por entrares no piloto! Vamos rever tudo e, em até 3 dias úteis, enviamos-te o site para aprovares. Só pagas depois de o aprovares, a preço de fundador: ${preco.entrada} € de entrada, já com o primeiro ano, e ${preco.anuidade} € por ano.`
             : 'Vamos rever tudo e, em até 3 dias úteis, enviamos-te o site para aprovares.'}
         </p>
-        <p className="intro">Nessa altura podes juntar o teu percurso, a tua abordagem e o horário.</p>
+        <p className="intro">Nessa altura podes juntar a tua abordagem e o horário.</p>
         <div className="acoes">
           <a className="botao botao--tinta" href="/">
             Voltar ao início

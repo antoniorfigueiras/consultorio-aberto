@@ -625,19 +625,6 @@
   }
 }
 
-/* Para quem: numa frase grande */
-.destaque {
-  max-width: 26ch;
-  font-family: var(--letra-titulos);
-  font-size: clamp(28px, 3.8vw, 46px);
-  line-height: 1.18;
-  text-wrap: balance;
-}
-
-.destaque em {
-  color: var(--acento-texto);
-}
-
 /* As áreas: como o índice de uma revista */
 .indice {
   columns: 2;

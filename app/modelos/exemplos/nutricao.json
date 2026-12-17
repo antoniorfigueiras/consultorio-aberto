@@ -100,25 +100,16 @@
       { "pergunta": "Acompanham quem faz uma alimentação vegetariana?", "resposta": "Sim. O Pedro Exemplo acompanha quem é vegetariano ou quer comer menos carne, para que a alimentação fique equilibrada e caiba na rotina de cada um." }
     ],
     "primeiraConsulta": "Na primeira consulta conversamos sobre a sua alimentação e a sua saúde, fazemos a avaliação da composição corporal e combinamos os objetivos. Se tiver análises recentes, traga-as.",
+    "perguntasOcultas": ["profissao:preciso de ter uma doenca para marcar", "profissao:quantas consultas vou precisar"],
     "sobre": [
       "Somos uma clínica de nutrição no Porto, com três nutricionistas, cada um com as suas áreas.",
       "Gostamos de planos simples, que caibam na rotina de cada pessoa e da família, e de explicar o porquê de cada mudança."
     ],
-    "notaContacto": "Respondemos às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 30, 4000-000 Porto",
     "mapa": "",
     "telefone": "+351 900 000 002",
     "whatsapp": "+351 900 000 002",
     "email": "nutricao@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "exemplo1",
-        "slug": "pequeno-almoco-ideias-para-a-semana",
-        "titulo": "Pequeno-almoço: cinco ideias simples para a semana",
-        "corpo": "O pequeno-almoço não tem de ser elaborado. O que ajuda é ter uma base que se repete e algumas variações, para não decidir tudo de manhã.\n\n## Cinco ideias\n\n- Iogurte natural com fruta e uma mão-cheia de frutos secos.\n- Pão de mistura com queijo fresco e tomate.\n- Papas de aveia com canela e maçã.\n- Ovos mexidos com pão e uma peça de fruta.\n- Uma tosta com húmus e pepino.\n\nCada pessoa tem necessidades diferentes. Se tiver uma doença, estiver grávida ou treinar muito, vale a pena falar com um nutricionista.",
-        "criadoEm": "2026-10-21T10:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

@@ -202,7 +202,8 @@ O desenho e o código do site são do Consultório Aberto e não vão nesta past
 
 // Os campos que são conteúdo do cliente; o resto (a identidade do desenho, as escolhas do serviço) fica connosco
 const CONTEUDO = [
-  'tipo', 'profissao', 'nome', 'entidade', 'nif', 'titulo', 'cedula', 'ers', 'licenca', 'sobre', 'abordagem', 'formacao',
+  'tipo', 'profissao', 'nome', 'entidade', 'nif', 'titulo', 'cedula', 'ers', 'licenca', 'frase', 'apresentacao', 'sobre', 'comoTrabalho', 'desde', 'formacao',
+  'primeiraConsulta', 'naoAcompanho', 'comoChegar', 'comoOnline', 'textosDasAreas', 'notaContacto',
   'paraQuem', 'areas', 'linguas', 'consultasOnde', 'online', 'cidade', 'morada', 'moradaProfissional', 'horario', 'duracao',
   'preco', 'desmarcacao', 'servicos', 'perguntas', 'equipa', 'telefone', 'whatsapp', 'email', 'marcacaoOnline', 'dominio',
 ];
@@ -218,11 +219,17 @@ function textosEmMarkdown(dados) {
   const seccao = (titulo, conteudo) => {
     if (comValor(conteudo)) linhas.push(`## ${titulo}`, '', Array.isArray(conteudo) ? conteudo.map((item) => `- ${item}`).join('\n') : String(conteudo), '');
   };
+  seccao('Abertura', [dados.frase, dados.apresentacao].filter(Boolean));
   seccao('Sobre', dados.sobre);
-  seccao('Abordagem', dados.abordagem);
+  seccao('Como trabalho', dados.comoTrabalho);
+  seccao('A dar consultas desde', dados.desde);
   seccao('Formação', dados.formacao);
   seccao('Com quem trabalho', dados.paraQuem);
-  seccao('Áreas', dados.areas);
+  seccao('Áreas', (dados.areas ?? []).map((area) => [area, dados.textosDasAreas?.[area]].filter(Boolean).join(': ')));
+  seccao('A primeira consulta', dados.primeiraConsulta);
+  seccao('Consultas online', dados.comoOnline);
+  seccao('Como chegar', dados.comoChegar);
+  seccao('Quem não acompanho', dados.naoAcompanho);
   seccao('Línguas', dados.linguas);
   seccao(
     'Consultas',

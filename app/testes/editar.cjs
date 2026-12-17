@@ -153,7 +153,7 @@ executar(async () => {
     const faq = seccao('perguntas');
     verificar(
       'as perguntas próprias vêm antes das da profissão, e a da profissão que foi reescrita não se repete',
-      faq.indexOf('Atendes ao sábado?') > -1 && faq.indexOf('Atendes ao sábado?') < faq.indexOf('Como sei se preciso de um psicólogo?') && faq.split('Há fatura?').length === 2 && faq.includes('passo sempre fatura'),
+      faq.indexOf('Atendes ao sábado?') > -1 && faq.indexOf('Atendes ao sábado?') < faq.indexOf('Preciso de encaminhamento do médico?') && faq.split('Há fatura?').length === 2 && faq.includes('passo sempre fatura'),
     );
     verificar('as perguntas contam no aviso', await esperarPor(() => avisos().at(-1)?.texto?.includes('as perguntas frequentes')), avisos().at(-1)?.texto);
     r = await obter('/api/meu/site', comoMarta({ ...corpo, perguntas: JSON.stringify([{ pergunta: 'Funciona?', resposta: 'Sim, a terapia vai curar a ansiedade.' }]) }));
@@ -165,6 +165,9 @@ executar(async () => {
     verificar('como chegar tem no máximo 3 parágrafos', r.status === 400 && (await r.json()).erros?.comoChegar === 'No máximo 3 parágrafos.');
     r = await obter('/api/meu/site', comoMarta(corpo));
     verificar('guardar sem as perguntas no pedido não as apaga', r.status === 200 && base.cliente('Marta Edita').dados.perguntas?.length === 2);
+
+    // Um site novo começa só com as perguntas de quem vai marcar; as outras esperam no editor
+    verificar('as outras perguntas da profissão começam tiradas', !seccao('perguntas').includes('Como sei se preciso de um psicólogo?') && seccao('perguntas').includes('Preciso de encaminhamento do médico?'));
 
     // ---------- As perguntas da profissão: tirar e mudar de ordem; os textos de sempre: tirar do site ----------
     const chave = (texto) => `profissao:${texto.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
@@ -187,16 +190,29 @@ executar(async () => {
     faqNova = seccao('perguntas');
     verificar('voltar a pôr tudo como era', r.status === 200 && faqNova.includes(SEI) && faqNova.indexOf(primeiraPropria.pergunta) < faqNova.indexOf(QUANTAS));
     verificar('uma ordem que não se lê é recusada', (await obter('/api/meu/site', comoMarta({ ordemDasPerguntas: 'isto não é uma lista' }))).status === 400);
-    // A primeira consulta e a nota dos contactos: o texto de sempre em cinzento, e «Mostrar no site»
+    // A primeira consulta: o texto de sempre em cinzento e nas perguntas frequentes; contada pela pessoa, ganha uma secção
     const parteConsultas = await (await obter('/meu/site/consultas', { headers: { cookie: sessaoMarta } })).text();
     verificar('o texto de sempre da primeira consulta aparece em cinzento, com «Mostrar no site»', parteConsultas.includes('placeholder="Na primeira consulta conversamos') && parteConsultas.includes('Mostrar no site'));
-    verificar('o site mostra a primeira consulta, com o texto de sempre', site().includes('id="primeira-consulta"'));
-    r = await obter('/api/meu/site', comoMarta({ textosOcultos: { primeiraConsulta: true, notaContacto: true } }));
-    verificar('tirar a primeira consulta e a nota dos contactos do site', r.status === 200 && !site().includes('id="primeira-consulta"') && !site().includes('Respondo às mensagens no próprio dia útil'));
-    r = await obter('/api/meu/site', comoMarta({ textosOcultos: { notaContacto: false } }));
-    verificar('e pô-las de volta, uma de cada vez', r.status === 200 && !site().includes('id="primeira-consulta"') && site().includes('Respondo às mensagens no próprio dia útil') && JSON.stringify(base.cliente('Marta Edita').dados.textosOcultos) === '["primeiraConsulta"]');
+    const PRIMEIRA = 'Como é a primeira consulta?';
+    verificar('o texto de sempre da primeira consulta vai nas perguntas frequentes, e não numa secção', seccao('perguntas').includes(PRIMEIRA) && !site().includes('id="primeira-consulta"'));
+    r = await obter('/api/meu/site', comoMarta({ textosOcultos: { primeiraConsulta: true } }));
+    verificar('tirar a primeira consulta do site', r.status === 200 && !site().includes(PRIMEIRA) && JSON.stringify(base.cliente('Marta Edita').dados.textosOcultos) === '["primeiraConsulta"]');
     await obter('/api/meu/site', comoMarta({ textosOcultos: { primeiraConsulta: false } }));
-    verificar('a primeira consulta volta', site().includes('id="primeira-consulta"'));
+    verificar('a primeira consulta volta', seccao('perguntas').includes(PRIMEIRA));
+    await obter('/api/meu/site', comoMarta({ primeiraConsulta: 'Na primeira consulta, ouço a sua história sem pressa.' }));
+    verificar('contada pela pessoa, ganha a secção e sai das perguntas', seccao('primeira-consulta').includes('ouço a sua história sem pressa') && !site().includes(PRIMEIRA));
+    await obter('/api/meu/site', comoMarta({ primeiraConsulta: '' }));
+
+    // A nota dos contactos só aparece escrita: ninguém promete um prazo de resposta em nome do psicólogo
+    verificar('sem nota escrita, o site não promete um prazo de resposta', !/próprio dia útil/.test(site()));
+    await obter('/api/meu/site', comoMarta({ notaContacto: 'Respondo até ao dia seguinte.' }));
+    verificar('e com nota, mostra-a', seccao('contactos').includes('Respondo até ao dia seguinte.'));
+    await obter('/api/meu/site', comoMarta({ notaContacto: '' }));
+
+    // Desde quando dá consultas
+    r = await obter('/api/meu/site', comoMarta({ desde: '2018' }));
+    verificar('o ano em que começou aparece com a formação', r.status === 200 && seccao('sobre').includes('Consultas desde 2018') && seccao('sobre').includes('Experiência'));
+    verificar('um ano que ainda não chegou é recusado', (await obter('/api/meu/site', comoMarta({ desde: '2999' }))).status === 400);
 
     // A Rita (por rever) vê a própria fotografia na app; sem sessão, ou com a sessão de outra pessoa, não
     const fotoRita = base.cliente('Rita Por Rever').dados.fotografia;

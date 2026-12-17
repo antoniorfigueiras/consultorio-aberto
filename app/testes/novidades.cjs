@@ -121,7 +121,7 @@ executar(async () => {
     verificar('página do texto publicada, com subtítulo e lista', paginaTexto.includes('<h1 id="t-artigo">Ansiedade nos exames</h1>') && paginaTexto.includes('<h2>O que fazer</h2>') && paginaTexto.includes('<ul><li>Dormir bem</li><li>Fazer pausas</li></ul>'));
     verificar('as linhas seguidas juntam-se no mesmo parágrafo', paginaTexto.includes('<p>O primeiro parágrafo explica o que é. Continua na mesma linha.</p>'));
     verificar('a página do texto usa os ficheiros da pasta de cima', paginaTexto.includes('href="../base.css"') && paginaTexto.includes('href="../#textos"'));
-    verificar('a página do texto conta as leituras', paginaTexto.includes('"texto":"ansiedade-nos-exames"'));
+    verificar('a página do texto conta as leituras, com o autor no fim', paginaTexto.includes('"texto":"ansiedade-nos-exames"') && paginaTexto.includes('class="autor"'));
     html = site(joana);
     verificar('a página inicial mostra o texto e o menu leva lá', html.includes('href="textos/ansiedade-nos-exames.html"') && html.includes('<a href="#textos">Textos</a>'));
     verificar(
@@ -153,8 +153,6 @@ executar(async () => {
     verificar('um texto que não existe dá 404 na app', (await obter('/meu/textos/zzz', { headers: { cookie: sessao } })).status === 404);
     r = await obter(`/pre-visualizar/${joana.id}/textos/ansiedade-nos-exames.html`, { headers: { cookie: admin } });
     verificar('a pré-visualização do painel mostra o texto', r.status === 200 && (await r.text()).includes('Ansiedade em época de exames'));
-    r = await obter('/exemplo/textos/ansiedade-quando-pedir-ajuda.html');
-    verificar('o exemplo tem um texto', r.status === 200 && (await r.text()).includes('Ansiedade: quando vale a pena pedir ajuda'));
     html = await texto('/exemplo');
     verificar('o exemplo tem horários livres nos próximos dias e inglês', (html.match(/data-quando="/g) ?? []).length === 4 && html.includes('lang="en"'));
 

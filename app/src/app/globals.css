@@ -2030,6 +2030,14 @@ a {
   background: linear-gradient(to top, var(--areia) 74%, rgba(250, 247, 242, 0));
 }
 
+/* Num passo opcional, os três botões não cabem numa linha do telemóvel: «Fica para depois» vai para baixo dos outros */
+@media (max-width: 480px) {
+  .navegacao .botao--texto {
+    order: 3;
+    width: 100%;
+  }
+}
+
 .navegacao__seguinte {
   min-width: 150px;
   margin-left: auto;

@@ -19,6 +19,10 @@ const PLANO = {
   nome: [{ escrever: '#r-nome', texto: 'Marta Silva' }],
   titulo: [{ tocar: '[aria-label="Como te apresentas"] .ficha', indice: 0 }],
   cedula: [{ escrever: '#r-cedula', texto: '12345' }],
+  percurso: [
+    { escrever: '#r-desde', texto: '2018' },
+    { escrever: '#r-formacao', texto: 'Mestrado em Psicologia Clínica' },
+  ],
   onde: [{ tocar: '[aria-label="Onde dás consultas"] .ficha', indice: 2 }, { escrever: '#r-cidade', texto: 'Braga' }],
   paraQuem: [
     { tocar: '[aria-label="Com quem trabalhas"] .ficha', indice: 0 },

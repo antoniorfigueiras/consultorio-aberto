@@ -1,6 +1,7 @@
 // Perguntas do assistente de pedido (/comecar) e como as respostas se transformam nos dados do site.
 // Corre no browser e no servidor: não pode importar módulos do Node.
-import { nifValido } from './campos';
+import { erroDoAno, nifValido, normalizar } from './campos';
+import { perguntasTiradas } from './perguntas';
 import { PROFISSAO_PREDEFINIDA, PROFISSOES, cedulaValida, comMaiuscula, daProfissao, profissaoValida } from './profissao';
 import { arrumarDominio, erroDoDominio } from '../presenca/dominio';
 import { identidadeDoAspetoAntigo } from '../sites/identidade/migracao.js';
@@ -38,9 +39,11 @@ export const REDE = [
 // primeiro é a profissão (lib/pedido/profissao.js), que decide as listas, a cédula e os textos dos passos seguintes.
 // O aspeto escolhe-se em três passos: o gosto, as fotografias (de onde saem as cores) e as três propostas
 // (lib/sites/identidade/propostas.js). O "sobre" escreve-se depois, na app.
-export const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'gosto', 'fotografia', 'propostas', 'enviar'];
+export const PASSOS = ['profissao', 'nome', 'titulo', 'cedula', 'percurso', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'gosto', 'fotografia', 'propostas', 'enviar'];
 export const PASSOS_CLINICA = ['profissao', 'nome', 'titulo', 'equipa', 'registo', 'onde', 'paraQuem', 'areas', 'consulta', 'contactos', 'vagas', 'gosto', 'fotografia', 'propostas', 'enviar'];
-export const PASSOS_OPCIONAIS = ['fotografia'];
+// O percurso (desde quando dá consultas e a formação) é o que mais distingue um site do outro: sem ele, o «Sobre» fica só
+// com o título e a cidade (pesquisa/20-textos-e-seccoes-dos-sites.md). Quem está a começar passa à frente.
+export const PASSOS_OPCIONAIS = ['percurso', 'fotografia'];
 export const passosDe = (r) => (r?.tipo === 'clinica' ? PASSOS_CLINICA : PASSOS);
 
 // Uma clínica pode ter até 30 profissionais no site (o preço conta os que passam de 5: lib/pagamentos/fundadores.js)
@@ -70,6 +73,9 @@ export const RESPOSTAS_INICIAIS = {
   vagas: '',
   rede: '',
   sobre: '',
+  // O percurso (opcional, só de quem trabalha sozinho): o ano em que começou a dar consultas e a formação, uma por linha
+  desde: '',
+  formacao: '',
   // O gosto (as perguntas de lib/sites/identidade/propostas.js), a semente sorteada ao abrir o /comecar e a proposta
   // escolhida (uma identidade: família, cores e semente). Sem escolha, fica a primeira proposta.
   gosto: { sentir: '', cores: '', intensidade: '' },
@@ -158,6 +164,13 @@ export function erroDoCampo(campo, r) {
     }
     case 'ers':
       return texto(r.ers).length > 20 ? 'O registo na ERS pode ter até 20 caracteres.' : '';
+    case 'desde':
+      return erroDoAno(r.desde);
+    // A formação, uma por linha, com as regras do campo da app (lib/pedido/campos.js) e o verificador
+    case 'formacao': {
+      const { erros } = normalizar({ formacao: r.formacao }, ['formacao'], { profissao: profissaoValida(r.profissao) ? r.profissao : PROFISSAO_PREDEFINIDA });
+      return erros.formacao ?? '';
+    }
     case 'entidade':
       return texto(r.entidade).length > 120 ? 'A denominação pode ter até 120 caracteres.' : '';
     case 'moradaProfissional':
@@ -172,6 +185,7 @@ export const CAMPOS_DO_PASSO = {
   nome: ['nome'],
   titulo: ['titulo'],
   cedula: ['cedula', 'ers', 'licenca', 'nif'],
+  percurso: ['desde', 'formacao'],
   registo: ['entidade', 'nif', 'ers', 'licenca'],
   onde: ['cidade', 'morada', 'moradaProfissional'],
   consulta: ['duracao', 'preco'],
@@ -219,6 +233,8 @@ export function erroDoPasso(passo, r) {
       return erroDoCampo('titulo', r);
     case 'cedula':
       return CAMPOS_DO_PASSO.cedula.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
+    case 'percurso':
+      return CAMPOS_DO_PASSO.percurso.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
     case 'onde':
       if (!ONDE.some((opcao) => opcao.valor === r.onde)) return 'Escolhe uma opção.';
       return CAMPOS_DO_PASSO.onde.map((campo) => erroDoCampo(campo, r)).find(Boolean) ?? '';
@@ -339,6 +355,7 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
   const sobre = sobreEscrito.length ? sobreEscrito : [sobreDeExemplo];
 
   const preco = String(r.preco ?? '').trim().replace('.', ',');
+  const formacao = erroDoCampo('formacao', r) ? [] : normalizar({ formacao: r.formacao }, ['formacao']).dados.formacao;
 
   // A proposta escolhida; sem ela (respostas de antes das propostas, ou um pedido feito pela API), o aspeto mais parecido
   // com o estilo e a cor antigos, se os houver, ou a primeira proposta (como o /comecar mostraria). A abertura com o
@@ -388,6 +405,10 @@ export function dadosDoAssistente(r, { rascunho = false } = {}) {
     comoTrabalho: [],
     primeiraConsulta: '',
     sobre,
+    ...(!clinica && texto(r.desde) && !erroDoAno(r.desde) ? { desde: texto(r.desde) } : {}),
+    ...(!clinica && formacao.length ? { formacao } : {}),
+    // Começa com poucas perguntas de sempre, as de quem vai marcar; as outras ficam no editor, para as pôr quem quiser
+    perguntasOcultas: perguntasTiradas(profissao),
     notaContacto: '',
     telefone: texto(r.telefone) || (rascunho ? '+351 900 000 000' : ''),
     whatsapp: r.mesmoWhatsapp === false ? texto(r.whatsapp) : '',

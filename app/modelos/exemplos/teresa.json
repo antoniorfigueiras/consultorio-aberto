@@ -68,25 +68,17 @@
       { "pergunta": "O relatório da avaliação serve para a escola?", "resposta": "Sim. O relatório escrito pode ser entregue à escola ou ao médico. Com a autorização da família, posso também falar com a educadora ou com o professor." }
     ],
     "primeiraConsulta": "Na primeira sessão conversamos sobre o que motivou o pedido e começa a avaliação. Se tiver relatórios da escola ou de outros profissionais, traga-os.",
+    "desde": "2016",
+    "perguntasOcultas": ["profissao:com quem trabalha um terapeuta da fala", "profissao:quantas sessoes vou precisar"],
     "sobre": [
       "Sou terapeuta da fala e trabalho com crianças, adolescentes e adultos, sobretudo na linguagem, na fala, na gaguez e na leitura e escrita.",
       "Trabalho em articulação com as famílias, as escolas e outros profissionais de saúde."
     ],
-    "notaContacto": "Respondo às mensagens no próprio dia útil.",
     "morada": "Rua do Exemplo, 45, 3000-000 Coimbra",
     "mapa": "",
     "telefone": "+351 900 000 003",
     "whatsapp": "+351 900 000 003",
     "email": "teresa@example.com",
-    "prazoContactos": "6 meses",
-    "textos": [
-      {
-        "id": "exemplo1",
-        "slug": "quando-procurar-um-terapeuta-da-fala",
-        "titulo": "Quando procurar um terapeuta da fala",
-        "corpo": "Cada criança tem o seu ritmo, e é normal haver diferenças entre crianças da mesma idade. Há, ainda assim, alguns sinais a que vale a pena dar atenção.\n\n## Alguns sinais\n\n- Aos 2 anos, diz menos de 50 palavras ou ainda não junta duas palavras.\n- Aos 3 anos, as pessoas de fora da família têm dificuldade em perceber o que diz.\n- Repete sons ou sílabas com esforço, ou evita falar.\n- Na escola, tem mais dificuldade do que os colegas a ler ou a escrever.\n\nNos adultos, a rouquidão que dura mais de duas semanas, a dificuldade em engolir ou as mudanças na fala depois de um AVC também justificam uma avaliação.\n\nSe tiver dúvidas, uma avaliação ajuda a perceber se é preciso acompanhamento.",
-        "criadoEm": "2026-10-22T10:00:00.000Z"
-      }
-    ]
+    "prazoContactos": "6 meses"
   }
 }

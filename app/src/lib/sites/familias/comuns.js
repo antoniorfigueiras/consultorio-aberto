@@ -61,6 +61,8 @@ export function inicioPossivel(ctx) {
 
 // "Adultos a partir dos 18 anos" passa a "adultos a partir dos 18 anos"; siglas como "PHDA" ficam como estão
 const minuscula = (texto) => (texto.length > 1 && texto[1] === texto[1].toLowerCase() ? texto[0].toLowerCase() + texto.slice(1) : texto);
+/** Para quem são as consultas, numa frase por baixo do título das áreas: «Acompanho adolescentes e adultos.» */
+export const paraQuemEmTexto = (ctx) => (ctx.paraQuem.length ? `${ctx.clinica ? 'Acompanhamos' : 'Acompanho'} ${listaEmTexto(ctx.paraQuem)}.` : '');
 export const listaEmTexto = (itens) => new Intl.ListFormat('pt-PT', { type: 'conjunction' }).format(itens.map(minuscula));
 
 /** As colunas que fecham uma grelha de n cartões sem um sozinho na última linha (6: 3 e 3; 8: 4 e 4; 7: 4 e 3) */
