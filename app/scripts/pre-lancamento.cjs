@@ -38,15 +38,15 @@ for (const [padrao, etiqueta] of ETIQUETAS) {
 // O Experimenta desta página está na abertura (abaixo), e não no index.html: lá, continua a ser uma secção à parte
 // «Os desenhos» só com psicologia (até ao lançamento, tudo só para psicólogos), e cada um com uma pessoa, uma cidade e
 // fotografias diferentes (pesquisa/19, 11/11/2026: com a mesma fotografia da Inês em cinco dos seis, pareciam peles do
-// mesmo site). Dois não têm retrato e um não tem fotografia nenhuma: também se vê que o site funciona assim. Os controlos
+// mesmo site). Um abre só com o consultório e outro não tem fotografia nenhuma: também se vê que o site funciona assim. Os controlos
 // do carrossel vêm de index.html.
 const SEIS = [
-  ['sofia', 'Sala', 'A Sofia, em Lisboa', 'Só o consultório, sem retrato'],
+  ['sofia', 'Tarde', 'A Sofia, em Lisboa', 'Só o consultório, sem retrato'],
+  ['duarte', 'Lado', 'O Duarte, no Porto', 'Para jovens adultos e estudantes'],
   ['ines', 'Editorial', 'A Inês, em Braga', 'Com retrato e consultas online'],
-  ['duarte', 'Atelier', 'O Duarte, no Porto', 'Para jovens adultos e estudantes'],
+  ['beatriz', 'Índice', 'A Beatriz, em Coimbra', 'Consultas em português e em inglês'],
   ['marta', 'Caderno', 'A Marta, em Aveiro', 'Psicóloga de crianças'],
   ['carolina', 'Mosaico', 'A Carolina, só online', 'Sem fotografias: só o monograma'],
-  ['beatriz', 'Essencial', 'A Beatriz, em Coimbra', 'Consultas em português e em inglês'],
 ];
 const controloDosDesenhos = entre('      <!-- As setas e os pontos', '      </div>\n');
 const controloDoInclui = entre('      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js)', '      </div>\n');
@@ -54,8 +54,8 @@ const desenhos = `  <!-- ========== Os desenhos: só com psicologia, um consult�
        scripts/exemplos.cjs) ========== -->
   <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
     <div class="contentor">
-      <h2 class="desenhos__titulo" id="t-desenhos">Seis psicólogos, seis sites.</h2>
-      <p class="desenhos__intro">Nenhum é igual ao outro, e o teu também não vai ser: ganha as tuas cores, o teu monograma e as tuas fotografias. Ou nenhuma, que há sites sem retrato. Escolhes entre três propostas feitas para ti e mudas na tua app quando quiseres.</p>
+      <h2 class="desenhos__titulo" id="t-desenhos">Seis sites de exemplo.</h2>
+      <p class="desenhos__intro">Cada um é de um consultório diferente: um só online, um com crianças, um sem retrato. O teu leva as tuas cores, o teu monograma e, se quiseres, as tuas fotografias. Escolhes entre três propostas e mudas na tua app quando quiseres.</p>
       <ul class="desenhos desenhos--soltos" data-carrossel>
 ${SEIS.map(
   ([exemplo, nome, quem, nota]) => `        <li>
@@ -76,7 +76,7 @@ if (!chamadaERodape.startsWith('  <!-- ========== Chamada final')) throw new Err
 
 const SETA = '<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Os desenhos de «O que tens no primeiro dia»: o que se vê de cada coisa, em pequeno (como os da página completa, em
-// index.html: as vagas e os papéis são os de lá). O site pronto é a imagem do exemplo da Sofia, na Sala, a mesma de «Os
+// index.html: as vagas e os papéis são os de lá). O site pronto é a imagem do exemplo da Sofia, na Tarde, a mesma de «Os
 // desenhos» (só se descarrega uma vez).
 const CERTO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const VISUAL = {
@@ -300,7 +300,7 @@ const quem = `  <!-- ========== Quem está por trás: antes de abrir não há cl
   <section class="seccao pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
     <div class="contentor pre__quem">
       <div class="pre__quem-lado">
-        <h2 id="t-quem">Uma pessoa, não uma plataforma.</h2>
+        <h2 id="t-quem">Quem vai fazer o teu site.</h2>
         <p class="pre__gratis">Para começares já, de graça e sem te inscreveres:</p>
         <ul class="pre__gratis-lista">
           <li><a href="/guias/abrir-consultorio-de-psicologia">A lista do que tratar para abrir consultório</a></li>

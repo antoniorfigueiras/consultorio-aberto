@@ -243,7 +243,7 @@ export function pedidoDeMarcacaoHtml({ dados, clinica, equipa, online, whatsapp,
     ]),
     clinica && equipa.length > 1 ? perguntaDoPedido('com', 'Com quem?', [...equipa.map((membro) => [membro.nome, `com ${membro.nome}`]), ['Tanto faz', '']]) : '',
     perguntaDoPedido('para', 'Para quem é?', [...new Map((dados.paraQuem ?? []).filter((grupo) => PARA_QUEM_DO_PEDIDO[grupo]).map((grupo) => [PARA_QUEM_DO_PEDIDO[grupo][0], PARA_QUEM_DO_PEDIDO[grupo]])).values()]),
-    presencial && online ? perguntaDoPedido('onde', 'Onde?', [['No consultório', 'no consultório'], ['Online', 'online']]) : '',
+    presencial && online ? perguntaDoPedido('onde', 'Onde?', [clinica ? ['Na clínica', 'na clínica'] : ['No consultório', 'no consultório'], ['Online', 'online']]) : '',
     perguntaDoPedido('horas', 'Que horas lhe dão mais jeito?', HORAS_DO_PEDIDO),
   ].join('');
   return `<dialog class="pedido" id="pedido" aria-labelledby="t-pedido">

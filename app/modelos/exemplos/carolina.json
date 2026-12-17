@@ -76,8 +76,8 @@
       "Sono": "Dormir mal semanas seguidas muda os dias. Vemos os hábitos e as preocupações que não deixam desligar."
     },
     "comoTrabalho": [
-      "As consultas são por videochamada, sempre no mesmo dia e à mesma hora, para criar rotina.",
-      "Entre consultas, pode enviar-me uma mensagem para remarcar. O resto fica para a consulta."
+      "Marcamos um dia e uma hora fixos, à hora do país onde vive. Se viajar muito, acertamos semana a semana.",
+      "Durante a consulta, peço-lhe uma coisa: que feche as outras janelas do computador. Eu faço o mesmo."
     ],
     "comoOnline": [
       "O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
@@ -85,9 +85,9 @@
       "Se a ligação falhar, ligo-lhe por telefone e continuamos."
     ],
     "naoAcompanho": [
-      "Situações de crise ou de urgência: nesses casos, ligue 112 ou procure o serviço de urgência mais próximo",
-      "Crianças com menos de 16 anos",
-      "Quando é preciso acompanhamento presencial, ajudo a encontrar quem o faça"
+      "Situações de crise ou de urgência: ligue 112 ou o número de emergência do país onde está",
+      "Crianças e adolescentes até aos 16 anos",
+      "Quem prefere consultas presenciais: ajudo a procurar alguém perto de si"
     ],
     "perguntas": [
       {
@@ -99,12 +99,12 @@
         "resposta": "Para muitas pessoas e muitas situações, sim. Na primeira consulta vemos se é o seu caso; se não for, ajudo a encontrar acompanhamento presencial."
       }
     ],
-    "primeiraConsulta": "A primeira consulta dura 30 minutos. Serve para me contar o que procura e para eu explicar como trabalho.",
+    "primeiraConsulta": "São 30 minutos, sem pagar. Conta-me o que procura e onde vive, experimentamos a ligação e digo-lhe como trabalho. Se quiser pensar uns dias antes de marcar a seguinte, esteja à vontade.",
     "desde": "2016",
     "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
-      "Sou psicóloga clínica e trabalho só online desde 2021.",
-      "Vivi cinco anos fora de Portugal: sei o que é procurar ajuda numa língua que não é a nossa."
+      "Vivi cinco anos em Bruxelas. Voltei em 2021 e passei a dar consultas só online, quase sempre a portugueses que vivem lá fora.",
+      "Falamos muito dos aniversários por videochamada, dos pais a envelhecer longe e da dúvida entre voltar e ficar."
     ],
     "morada": "",
     "mapa": "",

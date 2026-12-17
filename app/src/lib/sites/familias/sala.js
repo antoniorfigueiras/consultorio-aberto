@@ -11,7 +11,7 @@
 import { atributos, cru, html } from '../html.js';
 import { ONDE } from '../../agenda/disponibilidade';
 import { atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, menuHtml, semPartir, servicoDaPrimeira } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, diaCurto, escolhaDeQuem, imagemHtml, inicioPossivel, ligacaoDasHoras, paraQuemEmTexto, menuHtml, semPartir, servicoDaPrimeira } from './comuns.js';
 
 // Os ícones de traço, usados várias vezes (a página leva-os uma vez e cada sítio usa-os com <use>)
 const ICONES = cru(
@@ -189,7 +189,7 @@ function renderizar(ctx) {
   <div>
     <h2 id="t-horarios">Horários livres</h2>
     <p class="intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
-    ${algumaOnline && algumaNoConsultorio ? html`<p class="legenda">As horas com «online» são por videochamada; as outras, no consultório.</p>` : ''}
+    ${algumaOnline && algumaNoConsultorio ? html`<p class="legenda">As horas com «online» são por videochamada; as outras, ${ctx.clinica ? 'na clínica' : 'no consultório'}.</p>` : ''}
     ${escolhaDeQuem(ctx)}
   </div>
   <div class="placa-horario">
@@ -238,7 +238,7 @@ function renderizar(ctx) {
             membro.imagem ? imagemHtml(membro.imagem, { tamanhos: '(min-width: 960px) 200px, 40vw', largura: 400, altura: 500 }) : html`<span class="moldura__iniciais" aria-hidden="true">${membro.iniciais}</span>`
           }</div><div><h3>${membro.nome}</h3><p class="retratos__titulo">${membro.titulo}</p><p class="retratos__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
             membro.sobre ? html`<p>${membro.sobre}</p>` : ''
-          }${membro.areas?.length ? html`<p class="retratos__areas">${membro.areas.join(' · ')}</p>` : ''}</div></li>`,
+          }${membro.areas?.length ? html`<p class="retratos__areas">${membro.areas.join(' · ')}</p>` : ''}${ligacaoDasHoras(ctx, membro)}</div></li>`,
         )}</ul></div>`,
       ),
     );

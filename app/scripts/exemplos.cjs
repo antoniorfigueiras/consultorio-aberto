@@ -1,4 +1,4 @@
-// As imagens dos seis exemplos na página principal (a secção "Os desenhos", em modelos/principal/index.html): o
+// As imagens dos exemplos na página principal (a secção "Os desenhos", em modelos/principal/index.html): o
 // primeiro ecrã de cada /exemplos/<nome> num telemóvel, mais o retrato da Inês para o topo da página (ines-retrato), em
 // WebP, em modelos/principal/exemplos/ (servidas em /recursos/principal/exemplos/). Corre de novo quando uma família ou
 // um exemplo mudar:

@@ -59,23 +59,9 @@ function enderecoParaPartir(endereco) {
   return `${escapar(dominio)}/<wbr>${caminho.length <= 24 ? `<span class="sem-partir">${escapar(caminho)}</span>` : escapar(caminho)}`;
 }
 
-// A decoração de cada família nos cartões e no cartaz, como no site (lib/sites/pecas.js, desenhoParaPapel): na
-// Editorial, o monograma gigante em contorno nos cartões (no cartaz, só o filete duplo de uma capa); no Atelier, a forma orgânica e a onda; no Mosaico, os azulejos; a
-// Essencial fica limpa, com o monograma no quadrado
-function decoracoes({ familia, monograma, padroes }) {
-  const contorno = `<div class="contorno">${monograma}</div>`;
-  return {
-    editorial: { frente: contorno, verso: contorno, cartaz: '' },
-    atelier: { frente: padroes.forma, verso: padroes.onda, cartaz: padroes.forma + padroes.onda },
-    mosaico: { frente: padroes.coluna, verso: '', cartaz: padroes.faixa },
-    essencial: { frente: '', verso: '', cartaz: '' },
-    // O Caderno, por agora, limpo como a Essencial, com o monograma no post-it (as peças com o desenho de cada família
-    // seguem os primeiros ecrãs novos mais tarde: pesquisa/maquetes-familias/caderno.md, "No motor")
-    caderno: { frente: '', verso: '', cartaz: '' },
-    // A Sala também, com o monograma na placa de latão (pesquisa/maquetes-familias/sala.md, "No motor")
-    sala: { frente: '', verso: '', cartaz: '' },
-  }[familia];
-}
+// A decoração dos cartões e do cartaz (lib/sites/pecas.js, desenhoParaPapel): só o Mosaico a tem, os azulejos. As outras
+// famílias distinguem-se pela letra, pelas cores e pelo arranjo (modelos/imprimir/imprimir.css), como nos sites.
+const decoracoes = ({ familia, padroes }) => (familia === 'mosaico' ? { frente: padroes.coluna, verso: '', cartaz: padroes.faixa } : { frente: '', verso: '', cartaz: '' });
 
 // Os documentos (não os cartões nem o cartaz) editam-se com a barra, e na app guardam-se (lib/documentos/documentos.js)
 export const pecaEditavel = (peca) => pecaExiste(peca) && PECAS[peca].tipo === 'documento';

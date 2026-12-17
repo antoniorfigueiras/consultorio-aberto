@@ -6,7 +6,7 @@ import { textosDaBiblioteca, tomDoSite } from '@/lib/textos/textosDoSite';
 import { clienteDeExemploNovo } from '@/lib/sites/exemplos';
 
 // No Experimenta, as fotografias de cada desenho: as do exemplo que o mostra na página principal (modelos/exemplos)
-const EXEMPLO_DO_DESENHO = { sala: 'sofia', atelier: 'duarte', caderno: 'marta', mosaico: 'carolina', essencial: 'beatriz' };
+const EXEMPLO_DO_DESENHO = { tarde: 'sofia', sala: 'sofia', lado: 'duarte', indice: 'beatriz', atelier: 'duarte', caderno: 'marta', mosaico: 'carolina', essencial: 'beatriz' };
 
 // Gera o site com as respostas do assistente, enquanto o psicólogo as vai dando. Não guarda nada, por isso também
 // funciona antes de abrir, para experimentar (os pedidos, esses, só depois).
@@ -69,6 +69,7 @@ export async function POST(pedido) {
     return new Response('Não foi possível gerar a pré-visualização', { status: 400 });
   }
 
-  // Dentro do quadro de pré-visualização, as ligações não levam a lado nenhum
-  return respostaHtml(html.replace('<head>', '<head>\n<base target="_blank">'));
+  // Dentro do quadro de pré-visualização, as ligações não levam a lado nenhum. Sem o script do site, a barra de marcar não
+  // se esconde com o botão da abertura à vista: sai aqui, para não se verem dois botões iguais seguidos
+  return respostaHtml(html.replace('<head>', '<head>\n<base target="_blank">').replace('</head>', '<style>.barra-movel:not([data-sempre]){display:none}</style>\n</head>'));
 }

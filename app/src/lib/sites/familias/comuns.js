@@ -35,7 +35,7 @@ export const carasDaEquipa = (ctx, maximo = 4) => (ctx.clinica ? ctx.equipa.filt
 export const servicoDaPrimeira = (ctx) => ctx.servicos.find((servico) => /primeir/i.test(servico.nome ?? '')) ?? ctx.servicos[0] ?? null;
 
 /**
- * As próximas horas livres no primeiro ecrã (Essencial, Atelier e Mosaico): atalhos para as horas da secção dos horários.
+ * As próximas horas livres no primeiro ecrã (Essencial, Atelier, Mosaico e Lado): atalhos para as horas da secção dos horários.
  * Levam data-atalho (e não data-quando nem data-contacto, que contam as horas e os toques só uma vez, na secção): o
  * site.js tira as que passam e, ao tocar numa, pede a mesma hora da secção. Sem o script, levam à secção.
  */
@@ -44,6 +44,23 @@ export const atalhoDaHora = (horario) => atributos({ href: '#horarios', 'data-at
 /** O dia curto, para os sítios pequenos: «Terça, 10 nov.» */
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
 export const diaCurto = (horario) => `${horario.dia.split(/[-,]/)[0]}, ${Number(horario.quando.slice(8, 10))} ${MESES[Number(horario.quando.slice(5, 7)) - 1]}`;
+
+/** Onde é uma hora livre, curto, para os sítios pequenos (numa clínica, primeiro com quem): «Ana · Online» */
+export const ondeCurto = (horario) => {
+  const partes = horario.onde.split(' · ');
+  return partes.length > 1 ? `${partes[0].split(' ')[0]} · ${partes.at(-1)}` : partes[0];
+};
+
+/**
+ * Os dados práticos das consultas (Lado, Tarde e Índice): onde são, o horário, as línguas e a cédula ou, numa clínica, o
+ * registo na ERS
+ */
+export const fichaPratica = (ctx) => html`<dl class="dados-praticos">
+        <div><dt>Onde</dt><dd>${ctx.consultasOnde}</dd></div>
+        ${ctx.horario.length ? html`<div><dt>Horário</dt><dd>${ctx.horario.map((linha) => html`${linha}<br>`)}</dd></div>` : ''}
+        ${ctx.linguas.outras.length ? html`<div><dt>Línguas</dt><dd>${ctx.linguas.texto}</dd></div>` : ''}
+        ${ctx.clinica ? (ctx.dados.ers ? html`<div><dt>Registo na ERS</dt><dd>N.º ${ctx.dados.ers}</dd></div>` : '') : html`<div><dt>Cédula profissional</dt><dd>${ctx.profissao.ordem}, <span class="junto">n.º ${ctx.dados.cedula}</span></dd></div>`}
+      </dl>`;
 
 /**
  * A abertura que se pode desenhar com o que há: a escolhida (identidade.variantes.inicio), ou a mais parecida.
@@ -96,6 +113,15 @@ export const escolhaDeQuem = (ctx) =>
     ? html`<div class="com-quem" data-com-quem hidden><p class="com-quem__titulo" id="t-com-quem">Com quem?</p><div class="com-quem__opcoes" role="group" aria-labelledby="t-com-quem"><button type="button" aria-pressed="true" data-quem-escolha="">O mais cedo possível</button>${ctx.escolhasDeQuem.map(
         (pessoa) => html`<button type="button" aria-pressed="false" data-quem-escolha="${pessoa.id}">${pessoa.nome}</button>`,
       )}</div></div>`
+    : '';
+
+/**
+ * Na equipa de uma clínica, em cada pessoa com horas livres: leva à secção dos horários, já com as horas dela (o site.js
+ * escolhe-a no «Com quem?»). Sem scripts, leva à secção. O nome vai para os leitores de ecrã. O estilo está em base.css.
+ */
+export const ligacaoDasHoras = (ctx, membro) =>
+  ctx.horarios.some((horario) => horario.quem === membro.id)
+    ? html`<p class="ver-horas"><a href="#horarios" data-ver-horas="${membro.id}">Ver horas livres<span class="so-leitor"> de ${membro.nome}</span></a></p>`
     : '';
 
 /** Os atributos de cada hora livre: quando é, de quem, o resumo para o pedido e, se só aparece ao escolher a pessoa, escondida */

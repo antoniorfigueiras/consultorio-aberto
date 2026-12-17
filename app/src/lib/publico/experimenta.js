@@ -36,8 +36,10 @@ export function propostasDaExperiencia(nomeEscrito = '', ronda = 0, escolhida = 
   const nome = String(nomeEscrito).replace(/\s+/g, ' ').trim().slice(0, 80) || NOME_DO_EXEMPLO;
   const volta = Math.min(MAXIMO_DE_RONDAS, Math.max(0, Math.floor(Number(ronda) || 0)));
   // Com as fotografias do consultório do site de exemplo, a abertura é a sala (como a pré-visualização da secção).
-  // Antes de abrir, só para psicólogos (pesquisa/17): a Sala, a família da psicologia, vem primeiro, como no /comecar
-  const propostas = propostasPara({ semente: sementeDo(nome), gosto: {}, inicio: 'sala', ronda: volta, profissoes: preLancamento() ? ['psicologia'] : [] });
+  // Antes de abrir, só para psicólogos (pesquisa/17): as famílias da psicologia entram, como no /comecar
+  // O exemplo com que a secção abre fica nos tons frios, que se destacam do verde da página; um nome escrito, com os seus
+  const gosto = nome === NOME_DO_EXEMPLO ? { cores: 'frias' } : {};
+  const propostas = propostasPara({ semente: sementeDo(nome), gosto, inicio: 'sala', ronda: volta, profissoes: preLancamento() ? ['psicologia'] : [] });
   return propostas
     .map((identidade, i) => {
       const { cores, monogramaGrande } = desenhoDasPecas({ dados: { nome, tipo: 'individual', identidade } });

@@ -11,7 +11,8 @@ import { familiaServe, profissoesDe } from './propostas.js';
 
 // As famílias que já existem, com os glifos do monograma de cada uma e as variantes que se podem escolher. As exclusivas
 // de uma profissão (identidade/propostas.js, EXCLUSIVAS) dizem também para que família para todos passa o site que deixe
-// de ser dessa profissão (emVez): a Sala vai para o Atelier, o mais parecido (a areia, o calor, a serifa).
+// de ser dessa profissão (emVez), o mais parecido: a Sala vai para o Atelier (a areia, o calor, a serifa), a Tarde para
+// o Editorial, e a Lado e a Índice para a Essencial.
 export const FAMILIAS = {
   editorial: { glifos: { normal: 'newsreader', italico: 'newsreader-italico' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
   atelier: { glifos: { normal: 'fraunces-suave' }, variantes: { inicio: ['retrato', 'tipografico', 'sala'] } },
@@ -19,6 +20,10 @@ export const FAMILIAS = {
   essencial: { glifos: { normal: 'figtree' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] } },
   caderno: { glifos: { normal: 'fredoka' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] } },
   sala: { glifos: { normal: 'spectral' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] }, emVez: 'atelier' },
+  // As três sóbrias da psicologia (17/12/2026). A Tarde abre com a sala, e não com o retrato
+  lado: { glifos: { normal: 'familjen' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] }, emVez: 'essencial' },
+  tarde: { glifos: { normal: 'brygada' }, variantes: { inicio: ['sala', 'retrato', 'tipografico'] }, emVez: 'editorial' },
+  indice: { glifos: { normal: 'franklin' }, variantes: { inicio: ['retrato', 'sala', 'tipografico'] }, emVez: 'essencial' },
 };
 
 /**
@@ -90,17 +95,20 @@ export function identidadeDoSite(dados) {
     essencial: { letras: 'var(--sobre-acento)', fundo: 'var(--acento)' },
     caderno: { letras: 'var(--acento-texto)', fundo: 'var(--post-it)' },
     sala: { letras: 'var(--texto)', fundo: 'var(--latao)', filete: 'var(--latao-escuro)' },
+    lado: { letras: 'var(--sobre-bloco-3)', fundo: 'var(--bloco-3)' },
+    indice: { letras: 'var(--sobre-bloco-3)', fundo: 'var(--bloco-3)' },
   }[estilo] ?? { letras: 'currentColor', fundo: 'var(--acento-claro)' };
-  const monograma = monogramaSvg({ iniciais, estilo, glifos, cores: comVariaveis, semente: identidade.semente }).svg;
+  const monograma = monogramaSvg({ iniciais, estilo, glifos, cores: comVariaveis }).svg;
 
   // O favicon: o monograma sobre o acento (no Mosaico, os próprios azulejos; na Essencial, o próprio quadrado; no
   // Caderno, o próprio post-it; na Sala, a própria placa de latão), com as cores escritas
   let favicon;
-  if (estilo === 'mosaico') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 }, semente: identidade.semente }).svg;
+  if (estilo === 'mosaico') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco1, letras2: cores.sobreBloco2, fundo: cores.bloco1, fundo2: cores.bloco2 } }).svg;
   else if (estilo === 'essencial') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreAcento, fundo: cores.acento } }).svg;
   else if (estilo === 'caderno') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.acentoTexto, fundo: cores.postIt } }).svg;
   else if (estilo === 'sala') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.texto, fundo: cores.latao, filete: cores.lataoEscuro } }).svg;
-  else favicon = faviconSobreAcento(monogramaSvg({ iniciais, estilo: 'editorial', glifos, cores: { letras: cores.sobreAcento }, semente: identidade.semente }), cores.acento);
+  else if (estilo === 'lado' || estilo === 'indice') favicon = monogramaSvg({ iniciais, estilo, glifos, cores: { letras: cores.sobreBloco3, fundo: cores.bloco3 } }).svg;
+  else favicon = faviconSobreAcento(monogramaSvg({ iniciais, estilo: 'editorial', glifos, cores: { letras: cores.sobreAcento } }), cores.acento);
 
   return { ...identidade, cores, css: cssDaPaleta(cores), iniciais, monograma, favicon };
 }

@@ -8,11 +8,11 @@
     "ers": "E000000",
     "nif": "000000000",
     "identidade": {
-      "familia": "essencial",
+      "familia": "indice",
       "semente": "beatriz-exemplo",
-      "matiz": 250,
-      "croma": 0.11,
-      "estrategia": "analoga",
+      "matiz": 226,
+      "croma": 0.07,
+      "estrategia": "complementar",
       "intensidade": "suave",
       "variantes": {
         "inicio": "retrato"
@@ -87,21 +87,21 @@
       "Adaptação a Portugal": "Support in English for those settling in Portugal: a new language, a new routine, far from family."
     },
     "comoTrabalho": [
-      "Nas consultas individuais, definimos juntos o que quer trabalhar e revemos o caminho de dois em dois meses.",
-      "Nas consultas de casal, os dois têm o mesmo tempo para falar. Não há lados."
+      "Nas consultas de casal, cada um tem tempo para falar sem ser interrompido. Interrompo eu, se for preciso, mas não digo quem tem razão.",
+      "Nas individuais, fazemos uma lista curta do que quer trabalhar e voltamos a ela de dois em dois meses."
     ],
     "comoChegar": [
       "O consultório fica no 2.º andar, sem elevador. Se as escadas forem um problema, diga-me: há uma sala no rés do chão.",
       "Fica a cinco minutos a pé da estação de Coimbra-A. Há um parque de estacionamento a 200 metros."
     ],
     "comoOnline": [
-      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
-      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+      "Só as consultas individuais podem ser online. As de casal são sempre no consultório.",
+      "O link da videochamada segue por email no dia anterior, em português ou em inglês. Peço-lhe que esteja num sítio com porta fechada."
     ],
     "naoAcompanho": [
-      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
-      "Mediação familiar para tribunal",
-      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+      "Crianças e adolescentes: em Coimbra, indico-lhe duas colegas",
+      "Mediação familiar e partilha de bens: isso é com um mediador",
+      "Casais em que há violência: nesse caso, a consulta é individual, e ajudo a encontrar apoio"
     ],
     "perguntas": [
       {
@@ -113,12 +113,17 @@
         "resposta": "Sim. As consultas de casal são com os dois presentes. Se um não puder, remarcamos."
       }
     ],
-    "primeiraConsulta": "Na primeira consulta, ouço o que o traz ou a traz cá e faço algumas perguntas. No fim, explico como podemos trabalhar e quanto tempo costuma levar.",
+    "primeiraConsulta": "Faço bastantes perguntas: há quanto tempo dura, o que já experimentou, com quem já falou sobre isso. Se vierem os dois, ouço um de cada vez. Depois digo-lhe com franqueza se acho que posso ajudar.",
     "desde": "2017",
-    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
+    "perguntasOcultas": [
+      "profissao:como sei se preciso de um psicologo",
+      "profissao:o que conto nas consultas fica entre nos",
+      "profissao:quantas consultas vou precisar",
+      "profissao:e se nao me sentir a vontade"
+    ],
     "sobre": [
-      "Sou psicóloga clínica e trabalho com adultos e com casais, em português e em inglês.",
-      "Estudei e trabalhei três anos em Inglaterra antes de abrir consultório em Coimbra."
+      "Estudei e trabalhei três anos em Inglaterra. Voltei em 2017 e abri consultório na Baixa de Coimbra.",
+      "Metade das consultas são de casal. Nas outras, recebo muita gente que está em Portugal há pouco tempo e prefere falar em inglês."
     ],
     "morada": "Rua do Exemplo, 8, 3000-000 Coimbra",
     "mapa": "",

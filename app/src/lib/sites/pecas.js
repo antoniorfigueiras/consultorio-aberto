@@ -6,13 +6,13 @@ import { clienteComIdentidade, ler } from './modelo';
 import { glifosDaFamilia, identidadeDoSite } from './identidade/index.js';
 import { monogramaSvg } from './identidade/monograma.js';
 import { cssDaPaleta } from './identidade/paleta.js';
-import { azulejos, filetes, forma, onda, sublinhado } from './identidade/padroes.js';
+import { azulejos } from './identidade/padroes.js';
 
 // Onde o browser vai buscar as letras (a rota /recursos/sites/ serve as do novo desenho)
 export const RAIZ_DAS_LETRAS = '/recursos/sites/letras/';
 
 // O peso dos títulos em cada família, como no site
-const PESO_DOS_TITULOS = { editorial: 400, atelier: 400, mosaico: 700, essencial: 700, caderno: 600, sala: 400 };
+const PESO_DOS_TITULOS = { editorial: 400, atelier: 400, mosaico: 700, essencial: 700, caderno: 600, sala: 400, lado: 500, tarde: 500, indice: 500 };
 
 /** As letras de uma família, tiradas do @font-face do CSS dela: [{ familia, ficheiro, peso, estilo, intervalo }] */
 function letrasDaFamilia(familia) {
@@ -34,18 +34,11 @@ function letrasDaFamilia(familia) {
 // O primeiro nome de uma pilha de letras do CSS ('Newsreader', Georgia, serif → Newsreader)
 const primeiraLetra = (css, variavel) => new RegExp(`${variavel}:\\s*'([^']+)'`).exec(css)?.[1] ?? 'system-ui';
 
-/** As classes p1, p2 e p3 dos padrões (identidade/padroes.js) passam a cores escritas; os traços ficam com contorno */
-export function comCores(svg, cores, { traco } = {}) {
+/** As classes p1, p2 e p3 dos azulejos (identidade/padroes.js) passam a cores escritas */
+export function comCores(svg, cores) {
   const deClasse = { p1: cores.padrao1, p2: cores.padrao2, p3: cores.padrao3 };
-  return svg
-    .replace(/ class="padrao[^"]*"/, '')
-    .replace(/class="(p[123]) traco"/g, (_, classe) => `fill="none" stroke="${traco ?? deClasse[classe]}" stroke-width="3" vector-effect="non-scaling-stroke"`)
-    .replace(/class="(p[123])"/g, (_, classe) => `fill="${deClasse[classe]}"`);
+  return svg.replace(/ class="padrao[^"]*"/, '').replace(/class="(p[123])"/g, (_, classe) => `fill="${deClasse[classe]}"`);
 }
-
-// O monograma em contorno (o gigante da Editorial): as letras sem preenchimento, com um traço fino
-const emContorno = (svg, cor) =>
-  svg.replace(/<g fill="[^"]*">/, `<g fill="none" stroke="${cor}" stroke-width="2.5">`).replace(/<path /g, '<path vector-effect="non-scaling-stroke" ');
 
 // O que as duas peças partilham: a identidade (a da migração, se o cliente ainda não tiver uma), os glifos e as letras
 function base(cliente) {
@@ -56,13 +49,13 @@ function base(cliente) {
 }
 
 /**
- * Para a imagem das vagas (lib/imagens/imagemDasVagas.js, no canvas): { familia, cores, monograma, monogramaGrande, contorno,
- * forma, sublinhado, azulejos, letras, titulos, texto }, com os SVG nas cores escritas.
+ * Para a imagem das vagas (lib/imagens/imagemDasVagas.js, no canvas): { familia, cores, monograma, monogramaGrande, azulejos,
+ * letras, titulos, texto }, com os SVG nas cores escritas.
  */
 export function desenhoDasPecas(cliente) {
   const { identidade, glifos, letras, titulos, texto } = base(cliente);
   const { familia, cores, iniciais, semente } = identidade;
-  const monograma = (cor) => monogramaSvg({ iniciais, estilo: familia, glifos, cores: cor, semente }).svg;
+  const monograma = (cor) => monogramaSvg({ iniciais, estilo: familia, glifos, cores: cor }).svg;
 
   // O monograma como no cabeçalho do site (faz de logótipo) e, sem fotografia, o grande que a ocupa
   const DO_CABECALHO = {
@@ -72,6 +65,9 @@ export function desenhoDasPecas(cliente) {
     essencial: { letras: cores.sobreAcento, fundo: cores.acento },
     caderno: { letras: cores.acentoTexto, fundo: cores.postIt },
     sala: { letras: cores.texto, fundo: cores.latao, filete: cores.lataoEscuro },
+    lado: { letras: cores.sobreBloco3, fundo: cores.bloco3 },
+    tarde: { letras: cores.texto },
+    indice: { letras: cores.sobreBloco3, fundo: cores.bloco3 },
   };
   const GRANDE = { ...DO_CABECALHO, atelier: { letras: cores.sobreAcentoClaro, fundo: cores.acentoClaro } };
 
@@ -80,10 +76,6 @@ export function desenhoDasPecas(cliente) {
     cores,
     monograma: monograma(DO_CABECALHO[familia]),
     monogramaGrande: monograma(GRANDE[familia]),
-    // Na cor do texto do acento (com os acentos claros, o próprio acento quase não se via no papel)
-    contorno: familia === 'editorial' ? emContorno(monograma({ letras: cores.acentoTexto }), cores.acentoTexto) : '',
-    forma: familia === 'atelier' ? comCores(forma(semente), cores) : '',
-    sublinhado: familia === 'atelier' ? comCores(sublinhado(semente), cores, { traco: cores.acento }) : '',
     azulejos: familia === 'mosaico' ? comCores(azulejos(semente, { colunas: 9, linhas: 2 }), cores) : '',
     letras: letras.map((letra) => ({ ...letra, url: `${RAIZ_DAS_LETRAS}${letra.ficheiro}` })),
     titulos,
@@ -107,12 +99,9 @@ export function desenhoParaPapel(cliente) {
     css: `${faces}${cssDaPaleta(cores)}:root{--letra-titulos:'${titulos}',Georgia,serif;--letra-texto:'${texto}',system-ui,sans-serif;--peso-titulos:${PESO_DOS_TITULOS[familia]}}`,
     monograma: identidade.monograma,
     padroes: {
-      forma: forma(semente),
-      onda: onda(semente, { largura: 1000, altura: 60 }),
       // Os azulejos numa coluna (a faixa do cartão) e numa faixa (o cartaz)
       coluna: azulejos(semente, { colunas: 2, linhas: 7 }),
       faixa: azulejos(semente, { colunas: 14, linhas: 1 }),
-      filetes: filetes(semente, { largura: 100, altura: 100 }),
     },
   };
 }

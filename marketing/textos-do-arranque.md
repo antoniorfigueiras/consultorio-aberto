@@ -1,6 +1,6 @@
-# Textos para o arranque (dezembro)
+# Textos para o arranque (dezembro e janeiro)
 
-Um email, duas mensagens para o Instagram e as legendas dos três primeiros posts (1, 2 e 6), escritos para soarem a uma pessoa e não a uma marca. As legendas substituem as de `posts.md`, se preferires estas.
+Um email, duas mensagens para o Instagram e as legendas dos três primeiros posts (1, 2 e 6), escritos para soarem a uma pessoa e não a uma marca. As legendas substituem as de `posts.md`, se preferires estas. Para janeiro, as cinco perguntas a enviar aos psicólogos do piloto.
 
 **O que os torna humanos são os pormenores que só tu sabes.** Onde está `[entre parênteses retos]`, põe uma coisa concreta: o tema de um post da pessoa, uma frase que ela disse, o dia da conversa. Uma mensagem com um pormenor verdadeiro vale mais do que três parágrafos bem escritos. Se não tiveres o pormenor, corta a frase em vez de a deixar vaga.
 
@@ -88,7 +88,7 @@ As respostas a esta pergunta valem mais do que a própria venda: dizem-te o que 
 
 > O que está incluído, sem asteriscos:
 >
-> - o site, num de seis desenhos, com as tuas cores e as tuas fotografias
+> - o site, num de nove desenhos, com as tuas cores e as tuas fotografias
 > - uma app para mudares as vagas, o horário e o aviso de férias no telemóvel
 > - o consentimento informado, o contrato terapêutico e o aviso de privacidade, já com os teus dados
 > - cartões de visita e um cartaz com QR, no desenho do teu site
@@ -192,6 +192,76 @@ Fica por perto nas primeiras horas: um comentário respondido depressa faz o pos
   > É do Consultório Aberto: estamos a fazer sites para psicólogos e as ferramentas são grátis para toda a gente. Não há truque nenhum: não pedimos email nem guardamos o que se escreve.
 - **A quem quer saber do site:**
   > Ainda não abrimos. A página tem um exemplo e uma lista para quem quer ser avisado: consultorioaberto.pt/?de=grupo-[nome-do-grupo]
+
+---
+
+## Ao piloto: as cinco perguntas (janeiro)
+
+Por email, do `ola@consultorioaberto.pt`, a cada um dos cinco, no dia em que o pedido dele chegar. O `/comecar` já pergunta o ano em que começou e a formação, por isso aqui não se repetem.
+
+**Assunto:** Cinco perguntas para os textos do teu site
+
+> Olá [nome],
+>
+> Já recebi as tuas respostas, obrigado. Dão para montar o site, mas falta a parte que só tu sabes contar.
+>
+> São cinco perguntas. Podes gravar um áudio no telemóvel e enviá-lo em resposta a este email, ou escrever, se preferires. Um minuto por pergunta chega. Não te preocupes em falar bem: as frases arrumo-as eu.
+>
+> 1. Onde trabalhaste até agora, e com que pessoas? (escola, hospital, clínica, consultório)
+> 2. Que situações te chegam mais?
+> 3. Como é uma primeira consulta contigo, do princípio ao fim?
+> 4. Como explicas a tua maneira de trabalhar a um amigo que não é da área?
+> 5. O que te perguntam quase sempre antes de marcar? E que pedidos encaminhas para colegas?
+>
+> Só te peço que fales em geral, sem contares o caso de ninguém, mesmo sem dizeres o nome. Se alguma pergunta não te disser nada, salta-a.
+>
+> Com isto escrevo os textos, com as tuas palavras, e vês tudo no site antes de ir para o ar. O áudio só o ouço eu, só serve para isto, e apago-o quando aprovares o site.
+>
+> Se me responderes até [dia], o site já vai com estes textos. Se não der, não faz mal: envio-to na mesma e juntamo-los depois.
+>
+> Um abraço,
+> António
+> Consultório Aberto
+
+**O [dia]:** dois dias úteis depois do pedido. O site tem de seguir em até 3 dias úteis, com ou sem as respostas.
+
+### Se não responder
+
+Uma vez só, quando enviares o site.
+
+> Olá [nome],
+>
+> O teu site está pronto para veres: [ligação]
+>
+> Os textos ainda são os de base. Quando tiveres cinco minutos, responde às perguntas do outro email, por áudio ou por escrito, e eu troco-os pelos teus. Se só te apetecer responder a uma, responde à terceira: como é uma primeira consulta contigo.
+>
+> António
+
+### Apagar os áudios
+
+Quando a pessoa aprovar o site, apaga o áudio, o email onde veio (também do lixo) e as cópias no computador ou no telemóvel. Se não aprovar, no máximo 60 dias depois de o receberes. É o que o aviso de privacidade promete, e nada disto se apaga sozinho. O aviso diz também que o áudio não passa por programas de transcrição.
+
+### Se falar do caso de um paciente
+
+Apaga o áudio e o email, também do lixo, antes de responderes.
+
+> Olá [nome], obrigado pelo áudio. Numa parte falas de uma pessoa em concreto, por isso apaguei-o sem usar nada. Podes repetir essa resposta em geral, sem o caso? Desculpa o trabalho a dobrar.
+
+### Onde entra cada resposta, no painel
+
+| Pergunta | Campo |
+|---|---|
+| 1. Onde trabalhou | Sobre ti, Formação |
+| 2. As situações | Frase de abertura, Apresentação curta, o texto de cada área |
+| 3. A primeira consulta | Como é a primeira consulta (até 500 letras) |
+| 4. A maneira de trabalhar | Como trabalhas |
+| 5. Antes de marcar, e quem encaminha | Perguntas frequentes, Quando não és a pessoa certa |
+
+Usa as palavras da pessoa e não acrescentes nada que ela não tenha dito. O que ela disser também passa pelo verificador: «especialista» e «psicoterapia» só com o título da Ordem.
+
+### O que apontar em cada um
+
+Respondeu, e a quantas perguntas? Por áudio ou por escrito? Quantos minutos demoraste, do primeiro áudio aos textos prontos? Quantas mudanças pediu? É isto que diz se a ideia fica no serviço (`pesquisa/20-textos-e-seccoes-dos-sites.md`).
 
 ---
 

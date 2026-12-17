@@ -69,6 +69,8 @@ Todos os sites saem com **«Respondo às mensagens no próprio dia útil.»** É
 
 ### As cinco perguntas
 
+A mensagem pronta a enviar está em `marketing/textos-do-arranque.md`. Lá, a primeira já não pergunta os anos nem a formação, que o `/comecar` passou a pedir.
+
 1. Há quantos anos dás consultas, e o que fizeste antes? → Sobre mim, Formação
 2. Com que situações é que as pessoas mais te procuram? (sem falares de ninguém em concreto) → a abertura, as áreas
 3. O que acontece numa primeira consulta contigo? → A primeira consulta
@@ -98,7 +100,7 @@ Antes de impostos e custos. Dá cerca de 80 € por hora a 149 €, e 54 € a 9
 
 ### A lei e os cuidados
 
-- **A voz é um dado pessoal, mas não é biométrico se não servir para identificar a pessoa.** As orientações europeias ligam o dado biométrico à identificação pela voz (CEPD, Diretrizes 02/2021, pontos 81 e 82). Chega dizer para que serve, quem ouve e quando se apaga. Falta pôr isto no aviso de privacidade.
+- **A voz é um dado pessoal, mas não é biométrico se não servir para identificar a pessoa.** As orientações europeias ligam o dado biométrico à identificação pela voz (CEPD, Diretrizes 02/2021, pontos 81 e 82). Chega dizer para que serve, quem ouve e quando se apaga. Está no aviso de privacidade desde 17/12/2026.
 - **Nunca pacientes.** O pedido diz «sem falares de ninguém em concreto». Se vier um caso, apaga-se o áudio e pede-se outro.
 - **Os áudios ouvem-se, não se confiam a um programa.** No teste de referência para o português europeu, o Whisper erra em média 19% das palavras.
 - **Se for a IA a fazer o rascunho,** o fornecedor passa a tratar dados pessoais e tem de estar no aviso. A 16/11 decidiste que a IA não escreve os textos: mantém-se, até dizeres o contrário.

@@ -1,7 +1,6 @@
-/* Família Mosaico (src/lib/sites/familias/mosaico.js): azulejo contemporâneo. Títulos em Bricolage Grotesque, texto em
-   Instrument Sans, blocos de cor, uma grelha quadrada e azulejos gerados (Truchet). As cores vêm da paleta de cada site
-   (variáveis em <style id="identidade">): o acento, um segundo bloco claro e um escuro. Cada bloco leva o texto que a
-   paleta garante por cima dele (--sobre-bloco-1/2/3); nunca texto por cima dos azulejos. */
+/* Família Mosaico (src/lib/sites/familias/mosaico.js): azulejo contemporâneo, uma cor forte sobre muito branco. Títulos em
+   Bricolage Grotesque, texto em Instrument Sans, e quadros juntos por uma linha fina, como as juntas dos azulejos. As
+   cores vêm da paleta de cada site (variáveis em <style id="identidade">). */
 
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -42,38 +41,17 @@ body {
   font-size: 18px;
 }
 
-/* As três cores dos azulejos com texto: cada uma com a cor que a paleta garante por cima dela */
-.azulejo--1 {
-  background: var(--bloco-1);
-  color: var(--sobre-bloco-1);
-}
-
-.azulejo--2 {
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
-}
-
-.azulejo--3 {
-  background: var(--bloco-3);
-  color: var(--sobre-bloco-3);
-}
-
 /* Os padrões de azulejos: quadrados, sem esticar */
 .padrao--azulejos {
   display: block;
 }
 
-/* As caixas têm o fundo da página; numa secção desse mesmo fundo, passam ao da superfície, para se verem */
-.seccao[data-tom='claro'] :is(.cartao-texto, .perguntas details) {
-  background: var(--superficie);
-}
-
-/* ---------- O cabeçalho: uma linha firme, com o monograma e o botão quadrado ---------- */
+/* ---------- O cabeçalho: uma linha, com o monograma e o botão ---------- */
 .topo {
   position: sticky;
   top: 0;
   z-index: 15;
-  border-bottom: 3px solid var(--texto);
+  border-bottom: 1px solid var(--texto);
   background: var(--fundo);
 }
 
@@ -129,8 +107,7 @@ body {
 }
 
 .topo__nav a:hover {
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
+  text-decoration: underline;
 }
 
 .topo__marcar {
@@ -152,388 +129,240 @@ body {
   }
 }
 
-/* ---------- A abertura: uma grelha de azulejos (mosaico.js), duas colunas no telemóvel e quatro no computador. No
-   telemóvel, o azulejo de marcar vem logo a seguir à frase, no primeiro ecrã ---------- */
+/* ---------- A abertura: a frase e a fotografia; por baixo, a fila com o bloco de marcar e os dados ---------- */
 .abertura {
-  padding-block: clamp(16px, 3vw, 44px) clamp(40px, 5vw, 72px);
+  padding-block: clamp(26px, 4vw, 56px) clamp(44px, 5vw, 72px);
 }
 
-.ladrilhos {
+.abertura__grelha {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: 'nome nome' 'frase frase' 'marcar marcar' 'foto vagas' 'hora hora' 'primeira onde';
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
 }
 
-/* Sem a próxima hora (ou quando já passaram todas), a linha dela sai */
-.ladrilhos:not(:has(.ladrilho--hora:not([hidden]) li)) {
-  grid-template-areas: 'nome nome' 'frase frase' 'marcar marcar' 'foto vagas' 'primeira onde';
-}
-
-.ladrilho--nome {
-  grid-area: nome;
-}
-
-.ladrilho--frase {
-  grid-area: frase;
-}
-
-.ladrilho--foto {
-  grid-area: foto;
-}
-
-.ladrilho--vagas {
-  grid-area: vagas;
-}
-
-.ladrilho--hora {
-  grid-area: hora;
-}
-
-.ladrilho--primeira {
-  grid-area: primeira;
-}
-
-.ladrilho--onde {
-  grid-area: onde;
-}
-
-.ladrilho--marcar {
-  grid-area: marcar;
-}
-
-/* Cada azulejo: um bloco de cor da paleta, com o texto que ela garante por cima */
-.ladrilho {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(16px, 2vw, 26px);
-  overflow: hidden;
-  border-radius: var(--raio);
+.abertura__quem {
+  margin-bottom: 16px;
+  color: var(--texto-suave);
   font-size: 16px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.ladrilho__rotulo {
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ladrilho__rotulo::before {
-  content: '';
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 8px;
-  background: currentColor;
-}
-
-.ladrilho__medio {
-  font-family: var(--letra-titulos);
-  font-size: clamp(21px, 2.2vw, 28px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.ladrilho__grande {
+.abertura__nome {
   display: block;
-  font-family: var(--letra-titulos);
-  font-size: clamp(44px, 5vw, 64px);
+  color: var(--texto);
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-/* O nome, no acento */
-.ladrilho--nome {
-  justify-content: flex-end;
-  background: var(--bloco-1);
-  color: var(--sobre-bloco-1);
-}
-
-.ladrilho__nome {
-  font-family: var(--letra-titulos);
-  font-size: clamp(28px, 3.4vw, 44px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-/* A frase, no segundo bloco (claro) */
-.ladrilho--frase {
-  justify-content: center;
-  padding: clamp(22px, 3.6vw, 44px);
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
 }
 
 .abertura__titulo {
   font-family: var(--letra-titulos);
-  font-size: clamp(32px, 4.4vw, 60px);
+  font-size: clamp(min(40px, (100vw - 40px) / 7.8), 5.4vw, 74px);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .abertura__entrada {
-  max-width: 46ch;
-  margin-top: 16px;
-  font-size: clamp(17px, 1.5vw, 19px);
+  max-width: 42ch;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.5;
 }
 
 .abertura .linguas {
   margin-top: 8px;
-  color: inherit;
 }
 
-/* A fotografia, quadrada; sem ela (ou numa clínica), os azulejos gerados com o azulejo redondo por cima */
-.ladrilho--foto {
-  aspect-ratio: 1;
-  padding: 0;
-  background: var(--superficie-forte);
-}
-
-/* A fotografia não mede o azulejo (no computador, ele tem a altura das linhas ao lado) */
-.ladrilho--foto > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ladrilho--padrao {
-  display: grid;
-  place-items: center;
-}
-
-.ladrilho__azulejos {
-  position: absolute;
-  inset: 0;
-}
-
-.ladrilho__azulejos .padrao {
-  width: 100%;
-  height: 100%;
-}
-
-.redondo {
-  position: relative;
-  width: 72%;
+/* A fotografia, quadrada; sem ela, os azulejos gerados */
+.foto {
   aspect-ratio: 1;
   overflow: hidden;
-  border: clamp(5px, 1vw, 12px) solid var(--fundo);
-  border-radius: 50%;
   background: var(--superficie-forte);
 }
 
-.redondo img {
+.foto img,
+.foto .padrao {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Numa clínica, a equipa: até quatro azulejos redondos, dois a dois (com três, o último ao centro) */
-.redondos {
-  position: relative;
+/* Numa clínica, a equipa num quadrado de quatro: com três pessoas, um azulejo gerado fecha-o */
+.foto--equipa {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4%;
-  width: 84%;
-}
-
-.redondos .redondo {
-  width: 100%;
-  border-width: clamp(3px, 0.7vw, 8px);
-}
-
-.redondos--3 .redondo:last-child {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: 48%;
-}
-
-.redondo__monograma {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  padding: 20%;
-  background: var(--bloco-1);
-  color: var(--sobre-bloco-1);
-}
-
-.redondo__monograma svg {
-  width: 100%;
-  height: auto;
-}
-
-/* As vagas (ou a cédula), no fundo da página com uma linha: o ponto tem o contraste garantido aí */
-.ladrilho--vagas {
-  justify-content: space-between;
-  border: 2px solid var(--texto);
+  gap: 1px;
   background: var(--fundo);
-  color: var(--texto);
 }
 
-/* O ponto por cima do texto, e a letra a crescer com o ecrã: em meio azulejo de um ecrã de 280 px, «Aceitamos» tem de caber */
-.ladrilho--vagas .vagas {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  font-family: var(--letra-titulos);
-  font-size: clamp(16px, calc((100vw - 120px) / 10), 28px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.foto--equipa > * {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.ladrilho--vagas .vagas__ponto {
-  flex: none;
-  width: 14px;
-  height: 14px;
+.foto--equipa.foto--1 {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* A próxima hora livre em grande, no acento (só a primeira que ainda não passou) */
-.ladrilho--hora {
+/* A fila: cada quadro encostado ao seguinte, com uma linha fina entre eles */
+.fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.marcar {
+  grid-column: 1 / -1;
+  padding: 22px 20px 20px;
   background: var(--bloco-1);
   color: var(--sobre-bloco-1);
 }
 
-.ladrilho--hora li + li {
+.marcar__titulo {
+  font-family: var(--letra-titulos);
+  font-size: clamp(23px, 2vw, 27px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.marcar .botoes {
+  align-items: center;
+  margin-top: 16px;
+}
+
+.marcar .botao--claro {
+  background: var(--sobre-bloco-1);
+  color: var(--bloco-1);
+}
+
+.marcar .botao--simples-claro {
+  color: var(--sobre-bloco-1);
+}
+
+.dado,
+.quadro {
+  min-width: 0;
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--texto-suave);
+}
+
+.dado {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.dado__rotulo {
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.dado__valor,
+.dado .vagas {
+  display: block;
+  font-family: var(--letra-titulos);
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.dado .vagas__ponto {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: 0.12em;
+}
+
+.dado--hora li + li {
   display: none;
 }
 
-.ladrilho--hora li a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
+.dado--hora li a {
+  display: grid;
+  gap: 4px;
   color: inherit;
   text-decoration: none;
 }
 
-.ladrilho--hora li a:hover .ladrilho__grande {
+.dado--hora li a:hover .dado__valor {
   text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
 }
 
-.ladrilho--hora li span {
-  font-weight: 600;
-}
-
-.ladrilho--hora .ver-horarios {
-  margin-top: 12px;
+.dado--hora:not(:has(li)) {
+  display: none;
 }
 
 .ver-horarios {
-  align-self: flex-start;
-  color: inherit;
-  font-weight: 700;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* A primeira consulta (a duração e o preço), no segundo bloco */
-.ladrilho--primeira {
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
-}
-
-.ladrilho--primeira .ladrilho__grande {
   margin-top: auto;
-  font-size: clamp(36px, 4vw, 52px);
+  padding-top: 6px;
+  color: var(--acento-texto);
+  font-weight: 600;
 }
 
-/* Onde, no fundo da página com uma linha */
-.ladrilho--onde {
-  border: 2px solid var(--texto);
-  background: var(--fundo);
-  color: var(--texto);
-}
-
-.ladrilho--onde .ladrilho__medio {
-  margin-top: auto;
-}
-
-/* O azulejo escuro de marcar, com os botões e um quadrado de azulejos gerados ao lado (sem texto por cima) */
-.ladrilho--marcar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  background: var(--bloco-3);
-  color: var(--sobre-bloco-3);
-}
-
-.ladrilho__marcar .botoes {
-  margin-top: 14px;
-}
-
-.ladrilho__faixa {
-  width: clamp(72px, 9vw, 120px);
-  align-self: stretch;
-}
-
-.ladrilho__faixa .padrao {
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 420px) {
-  .ladrilho__faixa {
-    display: none;
+@media (max-width: 860px) {
+  .foto {
+    aspect-ratio: 5 / 4;
   }
 
-  .ladrilho--marcar {
-    grid-template-columns: minmax(0, 1fr);
+  .foto--equipa {
+    aspect-ratio: 1;
   }
 
-  .ladrilho--marcar .botao {
-    flex: 1 1 auto;
+  /* Sem fotografia, só uma faixa de azulejos: duas filas, inteiras */
+  .foto--azulejos {
+    aspect-ratio: 2;
+  }
+
+  .foto--azulejos .padrao {
+    height: auto;
+  }
+
+  .fila {
+    padding-right: 1px;
+  }
+
+  .marcar {
+    margin-right: -1px;
+  }
+
+  /* Com três quadros (já não há horas), o último ocupa a linha toda */
+  .fila:not(:has(.dado--hora:not([hidden]) li)) .dado--onde {
+    grid-column: 1 / -1;
   }
 }
 
-/* No computador: quatro colunas; a fotografia grande à direita, e as vagas, a hora, a consulta e onde numa fila */
 @media (min-width: 861px) {
-  .ladrilhos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas: 'nome nome foto foto' 'frase frase foto foto' 'marcar marcar foto foto' 'vagas hora primeira onde';
-    gap: 12px;
+  .abertura__grelha {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px);
+    align-items: center;
   }
 
-  .ladrilhos:not(:has(.ladrilho--hora:not([hidden]) li)) {
-    grid-template-areas: 'nome nome foto foto' 'frase frase foto foto' 'marcar marcar foto foto' 'vagas primeira primeira onde';
+  .fila {
+    grid-column: 1 / -1;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1.9fr);
   }
 
-  .ladrilho--foto {
-    aspect-ratio: auto;
-    min-height: 100%;
+  .marcar {
+    grid-column: auto;
+    padding: 24px;
   }
 
-  .ladrilho--vagas,
-  .ladrilho--hora,
-  .ladrilho--primeira,
-  .ladrilho--onde {
-    min-height: 200px;
-  }
-
-  .ladrilho--hora li a {
-    flex-direction: column;
-    align-items: flex-start;
+  .dado {
+    padding: 20px;
   }
 }
 
-/* ---------- As secções: o ritmo dos fundos e os títulos com um quadrado de cor ---------- */
+/* ---------- As secções ---------- */
 .seccao {
-  padding-block: clamp(60px, 8vw, 104px);
+  padding-block: clamp(56px, 7vw, 100px);
 }
 
 .seccao[data-tom='papel'] {
@@ -541,193 +370,139 @@ body {
 }
 
 .titulo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(26px, 3.5vw, 40px);
+  margin-bottom: clamp(22px, 3vw, 36px);
   font-family: var(--letra-titulos);
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(34px, 4.2vw, 54px);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-.titulo__quadrado {
-  flex: none;
-  width: 0.62em;
-  height: 0.62em;
-  border-radius: 3px;
-  background: var(--bloco-1);
 }
 
 .intro {
   max-width: 60ch;
-  margin: -10px 0 26px;
+  margin-bottom: 24px;
   color: var(--texto-suave);
 }
 
-/* Os horários livres: azulejos com o dia e a hora */
-.grelha-horas {
+/* Um quadro por coisa, encostados, com uma linha fina entre eles (as horas, as áreas, os preços, os textos) */
+.quadros {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: 0 1px 1px 0;
 }
 
-.azulejo {
-  border-radius: var(--raio);
+.quadros .quadro {
+  background: var(--fundo);
 }
 
-.grelha-horas .azulejo {
+.seccao[data-tom='claro'] .quadros .quadro {
+  background: var(--superficie);
+}
+
+.quadros--horas {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+}
+
+.quadros--horas li {
   display: grid;
-  gap: 2px;
-  aspect-ratio: 1;
+}
+
+.quadros--horas .quadro {
+  display: grid;
   align-content: space-between;
+  gap: 14px;
   padding: 18px;
+  color: var(--texto);
   text-decoration: none;
-  transition: transform 0.15s ease;
 }
 
-.grelha-horas .azulejo:hover {
-  transform: translateY(-3px);
+.quadros--horas .quadro:hover {
+  position: relative;
+  border-color: var(--acento-texto);
+  background: var(--acento-claro);
+  color: var(--sobre-acento-claro);
 }
 
-.azulejo__pequeno {
-  font-size: 15px;
-  font-weight: 600;
+.quadro__pequeno {
+  font-size: 16px;
+  line-height: 1.35;
 }
 
-.azulejo__grande {
+.quadro__grande {
   font-family: var(--letra-titulos);
-  font-size: clamp(36px, 4vw, 48px);
+  font-size: clamp(34px, 3.4vw, 44px);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-@media (max-width: 520px) {
-  .grelha-horas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* As áreas: uma grelha de azulejos, cada um com um quarto de círculo no canto */
 /* As colunas vêm do número de áreas (mosaico.js), para a grelha fechar sem uma área sozinha na última linha */
-.grelha-areas {
-  display: grid;
+.quadros--areas {
   grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.grelha-areas .azulejo {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 160px;
-  padding: 22px;
-  overflow: hidden;
-}
-
-@media (max-width: 860px) {
-  .grelha-areas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .grelha-areas .azulejo {
-    min-height: 130px;
-    padding: 18px;
-  }
-
-  .azulejo__texto {
-    font-size: 18px;
-  }
-}
-
-/* Nos telemóveis mais estreitos, uma área por linha: duas não cabem lado a lado */
-@media (max-width: 359px) {
-  .grelha-areas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .grelha-areas .azulejo {
-    min-height: 96px;
-  }
-}
-
-.azulejo__canto {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 56px;
-  height: 56px;
-  border-bottom-left-radius: 100%;
-  background: currentColor;
-  opacity: 0.22;
-}
-
-.azulejo__texto {
-  position: relative;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-/* Com o texto de cada área: o nome e o texto por baixo, no fundo do azulejo; no telemóvel, um por linha */
-.grelha-areas--com-texto .azulejo {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-end;
+.quadros--areas .quadro {
+  display: grid;
+  align-content: start;
   gap: 8px;
-  padding-top: 26px;
+  padding: 22px;
 }
 
-/* O nome afasta-se do canto (o quarto de círculo, 56 px), e o texto começa já por baixo dele */
-.grelha-areas--com-texto .azulejo__texto {
-  padding-right: 52px;
+.quadro__nome {
+  font-family: var(--letra-titulos);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-.azulejo__descricao {
-  position: relative;
-  font-size: 15px;
+.quadro__texto {
+  color: var(--texto-suave);
+  font-size: 16px;
   line-height: 1.5;
 }
 
+.quadros--com-texto .quadro {
+  padding-bottom: 30px;
+}
+
+@media (max-width: 860px) {
+  .quadros--areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
-  .grelha-areas--com-texto {
+  .quadros--horas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quadros--areas {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .grelha-areas--com-texto .azulejo {
-    min-height: 0;
+  .quadros--areas .quadro {
+    padding: 18px;
   }
 }
 
-/* A equipa: cada pessoa num azulejo redondo */
+/* A equipa: cada pessoa numa fotografia quadrada */
 .grelha-equipa {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-  gap: clamp(24px, 3vw, 40px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: clamp(28px, 3vw, 40px);
 }
 
-.cartao-pessoa__redondo {
+.cartao-pessoa__foto {
   display: grid;
   place-items: center;
-  width: min(100%, 240px);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  background: var(--bloco-2);
+  color: var(--sobre-bloco-2);
 }
 
-.cartao-pessoa__redondo img {
+.cartao-pessoa__foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -740,16 +515,12 @@ body {
 }
 
 .cartao-pessoa h3 {
-  margin-top: 18px;
+  margin-top: 16px;
   font-family: var(--letra-titulos);
   font-size: 25px;
   font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.015em;
-}
-
-.cartao-pessoa__titulo {
-  color: var(--acento-texto);
-  font-weight: 700;
 }
 
 .cartao-pessoa__cedula,
@@ -763,7 +534,7 @@ body {
   margin-top: 10px;
 }
 
-/* No telemóvel, o azulejo redondo pequeno ao lado do nome, para a equipa não ocupar três ecrãs */
+/* No telemóvel, a fotografia pequena ao lado do nome, para a equipa não ocupar três ecrãs */
 @media (max-width: 600px) {
   .cartao-pessoa {
     display: grid;
@@ -776,7 +547,7 @@ body {
     grid-column: 2;
   }
 
-  .cartao-pessoa__redondo {
+  .cartao-pessoa__foto {
     grid-column: 1;
     grid-row: 1 / span 6;
   }
@@ -790,94 +561,67 @@ body {
   }
 }
 
-/* As consultas: azulejos com o preço em grande, e a ficha numa grelha com linhas grossas */
-/* Cada azulejo ocupa quatro linhas da grelha (subgrid): os nomes, os preços e as durações ficam alinhados */
-.grelha-precos {
-  display: grid;
+/* As consultas: o preço em grande. Cada quadro ocupa quatro linhas da grelha (subgrid), para ficarem alinhados */
+.quadros--precos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 10px;
-  margin: 0 0 clamp(30px, 4vw, 48px);
-  padding: 0;
-  list-style: none;
+  margin-bottom: clamp(30px, 4vw, 48px);
 }
 
-.preco-azulejo {
+.preco {
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
   align-content: start;
   row-gap: 0;
-  padding: 26px;
-  border-radius: var(--raio);
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
+  padding: 22px;
 }
 
-.preco-azulejo--primeiro {
-  background: var(--bloco-1);
-  color: var(--sobre-bloco-1);
-}
-
-.preco-azulejo h3 {
-  font-size: 19px;
-  font-weight: 700;
+.preco h3 {
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.3;
 }
 
-.preco-azulejo__valor {
-  padding-top: 26px;
+.preco__valor {
+  padding-top: 22px;
   font-family: var(--letra-titulos);
-  font-size: clamp(40px, 4.4vw, 54px);
+  font-size: clamp(38px, 4vw, 50px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
-.preco-azulejo__duracao {
-  margin-top: 6px;
-  font-weight: 600;
+.preco__duracao {
+  margin-top: 8px;
 }
 
-.preco-azulejo__nota {
-  margin-top: 10px;
-  font-size: 15px;
+.preco__nota {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 16px;
 }
 
 .grelha-ficha {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 18px 28px;
-}
-
-.grelha-ficha > div {
-  padding-top: 14px;
-  border-top: 3px solid var(--texto);
+  gap: 20px 28px;
 }
 
 .grelha-ficha dt {
   color: var(--texto-suave);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
 }
 
-.grelha-ficha dd {
-  margin-top: 6px;
-}
-
-/* O espaço: as fotografias numa grelha quadrada; com menos de quatro, os azulejos completam o quadrado */
+/* O espaço: as fotografias direitas e encostadas; com três, a primeira em grande */
 .grelha-fotos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 4px;
 }
 
-.grelha-fotos figure,
-.grelha-fotos__azulejos {
+.grelha-fotos figure {
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--raio);
 }
 
 .grelha-fotos img {
@@ -886,22 +630,35 @@ body {
   object-fit: cover;
 }
 
-.grelha-fotos__azulejos .padrao {
-  width: 100%;
-  height: 100%;
+.grelha-fotos--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grelha-fotos--1 figure {
+  aspect-ratio: 3 / 2;
+}
+
+.grelha-fotos--3 figure:first-child {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 900px) {
-  .grelha-fotos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .grelha-fotos--3 {
+    grid-template-columns: 2fr 1fr;
   }
 
-  :is(.grelha-fotos--1, .grelha-fotos--2) > * {
-    grid-column: span 2;
+  .grelha-fotos--3 figure:first-child {
+    grid-row: span 2;
+    grid-column: auto;
+    aspect-ratio: auto;
+  }
+
+  .grelha-fotos--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* Como trabalho: o título de um lado, o texto do outro */
+/* O título de um lado e o texto do outro */
 .duas-colunas {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -909,11 +666,20 @@ body {
   align-items: start;
 }
 
+.duas-colunas .titulo {
+  margin-bottom: 0;
+}
+
 .duas-colunas__texto {
   display: grid;
   gap: 16px;
   font-size: 19px;
-  line-height: 1.65;
+  line-height: 1.6;
+}
+
+.texto-grande {
+  font-size: clamp(21px, 2.1vw, 26px);
+  line-height: 1.45;
 }
 
 @media (max-width: 860px) {
@@ -922,86 +688,43 @@ body {
   }
 }
 
-/* A primeira consulta: num bloco do segundo tom */
-.bloco-cor {
-  padding: clamp(28px, 5vw, 64px);
-  border-radius: var(--raio);
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
+/* As listas simples: uma linha fina entre cada coisa */
+.linhas li,
+.sobre-grelha__formacao li,
+.passos li {
+  padding-block: 12px;
+  border-top: 1px solid var(--linha);
 }
 
-.bloco-cor p {
-  max-width: 52ch;
-  font-size: clamp(20px, 2.2vw, 25px);
-  line-height: 1.5;
-}
-
-/* As consultas online: passos com o número num azulejo */
-.grelha-passos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: clamp(20px, 3vw, 36px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.grelha-passos__numero {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 16px;
-  border-radius: var(--raio);
-  font-family: var(--letra-titulos);
-  font-size: 26px;
+.passos h3 {
+  font-size: 18px;
   font-weight: 700;
 }
 
-.grelha-passos h3 {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.grelha-passos p {
-  margin-top: 8px;
+.passos p {
   color: var(--texto-suave);
 }
 
-/* Sobre: o texto, e a formação num azulejo ao lado */
+/* Sobre: o texto, e a formação ao lado */
 .sobre-grelha {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: clamp(26px, 4vw, 56px);
+  gap: clamp(26px, 5vw, 72px);
   align-items: start;
 }
 
 .sobre-grelha__texto {
   display: grid;
   gap: 16px;
-  max-width: 62ch;
+  max-width: 60ch;
   font-size: 19px;
-  line-height: 1.7;
-}
-
-.sobre-grelha__formacao {
-  padding: 28px;
-  border-radius: var(--raio);
-  background: var(--bloco-2);
-  color: var(--sobre-bloco-2);
+  line-height: 1.65;
 }
 
 .sobre-grelha__formacao h3 {
   margin-bottom: 12px;
-  font-family: var(--letra-titulos);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
-}
-
-.sobre-grelha__formacao ul {
-  display: grid;
-  gap: 10px;
-  padding-left: 20px;
 }
 
 @media (max-width: 860px) {
@@ -1010,70 +733,31 @@ body {
   }
 }
 
-/* Quando não sou a pessoa certa: uma lista com quadrados */
-.lista-quadrados {
-  display: grid;
-  gap: 12px;
-  max-width: 70ch;
-  padding: 0;
-  list-style: none;
-}
-
-.lista-quadrados li {
-  position: relative;
-  padding-left: 30px;
-}
-
-.lista-quadrados li::before {
-  content: '';
-  position: absolute;
-  top: 0.45em;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--bloco-1);
-}
-
-/* Os textos: cartões com uma barra de cor por cima */
-.grelha-textos {
-  display: grid;
+/* Os textos */
+.quadros--textos {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.quadros--textos li {
+  display: grid;
 }
 
 .cartao-texto {
   display: grid;
   align-content: start;
   gap: 10px;
-  height: 100%;
-  padding: 26px;
-  border-top: 10px solid var(--bloco-1);
-  border-radius: var(--raio);
-  background: var(--fundo);
+  padding: 24px;
   color: var(--texto);
   text-decoration: none;
-  transition: transform 0.15s ease;
 }
 
-.cartao-texto--2 {
-  border-top-color: var(--bloco-2);
-}
-
-.cartao-texto--3 {
-  border-top-color: var(--bloco-3);
-}
-
-.cartao-texto:hover {
-  transform: translateY(-3px);
+.cartao-texto:hover h3 {
+  text-decoration: underline;
 }
 
 .cartao-texto__data {
   color: var(--texto-suave);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .cartao-texto h3 {
@@ -1104,27 +788,18 @@ body {
   display: grid;
   gap: 8px;
   margin-top: 24px;
-  padding-left: 20px;
 }
 
 .textos-lista a {
   color: var(--acento-texto);
 }
 
-/* As perguntas: caixas quadradas, com uma linha grossa à esquerda */
-.perguntas details {
-  margin-bottom: 10px;
-  padding: 0 22px;
-  border-left: 6px solid var(--bloco-1);
-  border-radius: var(--raio);
-  background: var(--fundo);
+.perguntas details:first-child {
+  border-top: 1px solid var(--linha);
 }
 
 .perguntas summary {
-  font-family: var(--letra-titulos);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 19px;
 }
 
 /* ---------- Os contactos: um bloco escuro, com uma faixa de azulejos por cima ---------- */
@@ -1161,14 +836,15 @@ body {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .contactos__nota {
   margin-top: 14px;
-  opacity: 0.9;
 }
 
 .contactos .botoes {
+  align-items: center;
   margin-top: 28px;
 }
 
@@ -1180,15 +856,11 @@ body {
 
 .contactos__lista > div {
   padding-top: 14px;
-  border-top: 3px solid var(--sobre-bloco-3);
+  border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .contactos__lista dt {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.85;
+  font-size: 15px;
 }
 
 .contactos__lista dd {
@@ -1216,42 +888,13 @@ body {
 
 /* ---------- Movimento: só com "reduzir movimento" desligado, e só em CSS ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Os azulejos assentam um a um, como numa parede */
-  .ladrilho {
-    animation: mosaico-entrar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .ladrilho:nth-child(2) {
-    animation-delay: 0.05s;
-  }
-
-  .ladrilho:nth-child(3) {
-    animation-delay: 0.1s;
-  }
-
-  .ladrilho:nth-child(4) {
-    animation-delay: 0.15s;
-  }
-
-  .ladrilho:nth-child(n + 5) {
-    animation-delay: 0.2s;
-  }
-
-  .redondo {
-    animation: mosaico-rodar 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  .foto {
+    animation: mosaico-entrar 0.5s ease-out both;
   }
 
   @keyframes mosaico-entrar {
     from {
       opacity: 0;
-      transform: scale(0.96);
-    }
-  }
-
-  @keyframes mosaico-rodar {
-    from {
-      opacity: 0;
-      transform: scale(0.8) rotate(-12deg);
     }
   }
 }

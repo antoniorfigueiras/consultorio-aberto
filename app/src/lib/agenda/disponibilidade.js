@@ -8,6 +8,8 @@ const DIA = /^\d{4}-\d{2}-\d{2}$/;
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const ONDE = { consultorio: 'No consultório', online: 'Online' };
+/** Onde é uma hora, como o site a mostra: numa clínica, «Na clínica» em vez de «No consultório» */
+export const ondeDaHora = (onde, clinica = false) => (clinica && onde === 'consultorio' ? 'Na clínica' : ONDE[onde]);
 export const MAXIMO_HORARIOS = 20;
 export const MAXIMO_AVISO = 160;
 const DIAS_PARA_HORARIOS = 90;
@@ -62,9 +64,9 @@ export function normalizarHorarios(entrada, agora = agoraEmLisboa()) {
 }
 
 // A mensagem de WhatsApp com que o paciente pede o horário
-// com: numa clínica, o nome de quem dá a consulta; sessao: «consulta» ou «sessão», como a profissão diz
-export const mensagemHorario = ({ dia, hora, onde, com = '', sessao = 'consulta' }) =>
-  `Olá, vi no seu site o horário livre de ${diaPorExtenso(dia)}, às ${hora}${com ? `, com ${com}` : ''} (${onde === 'online' ? `${sessao} online` : 'no consultório'}). Gostava de o marcar.`;
+// clinica e com: numa clínica, «na clínica» e o nome de quem dá a consulta; sessao: «consulta» ou «sessão», como a profissão diz
+export const mensagemHorario = ({ dia, hora, onde, com = '', sessao = 'consulta', clinica = false }) =>
+  `Olá, vi no seu site o horário livre de ${diaPorExtenso(dia)}, às ${hora}${com ? `, com ${com}` : ''} (${onde === 'online' ? `${sessao} online` : ondeDaHora(onde, clinica).toLowerCase()}). Gostava de o marcar.`;
 
 // ---------- Aviso no site ----------
 

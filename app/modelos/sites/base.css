@@ -19,6 +19,16 @@
   white-space: nowrap;
 }
 
+/* Só para quem usa um leitor de ecrã (um título que o desenho dispensa) */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* As palavras com hífen da frase de abertura (familias/comuns.js, semPartir): inteiras numa linha */
 .junto {
   white-space: nowrap;
@@ -209,6 +219,25 @@ a[href^='mailto:'] {
   color: var(--sobre-bloco-3);
 }
 
+/* O segundo contacto, mais leve: uma ligação com a altura de um botão (o dedo acerta-lhe na mesma) */
+.botao--simples,
+.botao--simples-claro {
+  padding-inline: 10px;
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.botao--simples-claro {
+  color: var(--sobre-bloco-3);
+}
+
+.botao--simples:hover,
+.botao--simples-claro:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- Vagas, línguas e o aviso com datas ---------- */
 .vagas {
   display: inline-flex;
@@ -222,17 +251,14 @@ a[href^='mailto:'] {
   height: 10px;
   border-radius: 50%;
   background: var(--vagas-sim);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vagas-sim) 22%, transparent);
 }
 
 .vagas--poucas .vagas__ponto {
   background: var(--vagas-poucas);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vagas-poucas) 22%, transparent);
 }
 
 .vagas--nao .vagas__ponto {
   background: var(--vagas-nao);
-  box-shadow: none;
 }
 
 .linguas {
@@ -671,6 +697,19 @@ a[href^='mailto:'] {
   border-color: var(--acento);
   background: var(--acento);
   color: var(--sobre-acento);
+}
+
+/* Na equipa, as horas livres de cada pessoa (comuns.js, ligacaoDasHoras): uma ligação com altura para o dedo */
+.ver-horas {
+  margin-top: 4px;
+}
+
+.ver-horas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--acento-texto);
+  font-weight: 600;
 }
 
 /* ---------- O site de exemplo (lib/exemplo.js): a faixa que diz que é um exemplo ---------- */

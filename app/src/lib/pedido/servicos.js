@@ -17,11 +17,12 @@ export function servicoPrincipal(dados = {}) {
   const clinica = dados.tipo === 'clinica';
   const online = dados.online !== 'nao';
   const { servico } = daProfissao(dados.profissao);
+  const presencial = clinica ? 'Na clínica' : 'No consultório';
   return {
     nome: clinica ? servico : servico.split(' ')[0],
     duracao: dados.duracao ?? '',
     preco: dados.preco ?? '',
-    modo: online ? (dados.morada || dados.cidade ? 'No consultório e online' : 'Online') : 'No consultório',
+    modo: online ? (dados.morada || dados.cidade ? `${presencial} e online` : 'Online') : presencial,
   };
 }
 

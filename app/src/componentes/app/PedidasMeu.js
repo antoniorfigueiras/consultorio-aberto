@@ -6,7 +6,7 @@ import { copiar, useAvisar } from './Recados';
 import { SAIR, abanar, acabou, animar, movimentoReduzido, vibrar } from './animar';
 import { DIAS, devolverHora, diaDaSemanaDe, diaEMes, diaPorExtenso, marcarHora } from './agendaDaApp';
 
-const ONDE = { consultorio: 'no consultório', online: 'online' };
+const ondeE = (onde, clinica) => (onde === 'online' ? 'online' : clinica ? 'na clínica' : 'no consultório');
 
 /** "Terça, 16 de dezembro, às 15:00", nos recados */
 export const quandoPorExtenso = ({ dia, hora }) => `${diaPorExtenso(dia)}, às ${hora}`;
@@ -34,7 +34,7 @@ export function horasPedidas({ forma, agenda, pessoas }) {
 function mensagemDeConfirmacao(h, { agenda, clinica, morada, linkSite }) {
   const prof = agenda.profissionais[h.quem];
   const com = clinica ? `, com ${h.nome}` : '';
-  const onde = h.onde === 'online' ? 'online (o link segue no dia)' : `no consultório${morada ? ` (${morada})` : ''}`;
+  const onde = h.onde === 'online' ? 'online (o link segue no dia)' : `${ondeE(h.onde, clinica)}${morada ? ` (${morada})` : ''}`;
   const dia = diaPorExtenso(h.dia);
   const texto = `Olá! Fica marcada a consulta de ${dia.charAt(0).toLowerCase()}${dia.slice(1)}, às ${h.hora}${com}, ${onde}.`;
   if (!linkSite) return texto;
@@ -69,7 +69,7 @@ function Pedida({ h, clinica, responder }) {
         {DIAS[diaDaSemanaDe(h.dia)]}, {h.hora}
       </p>
       <p className="m-pedida__onde">
-        {diaEMes(h.dia)}, {ONDE[h.onde] ?? ONDE.consultorio}
+        {diaEMes(h.dia)}, {ondeE(h.onde, clinica)}
         {clinica ? `, com ${h.nome}` : ''}
       </p>
       <p className="m-pedida__pergunta">A mensagem chega pelo WhatsApp. Ficou marcado?</p>

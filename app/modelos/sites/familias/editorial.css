@@ -53,21 +53,15 @@
   --raio-botao: 2px;
 }
 
-/* Versaletes: as etiquetas, as rubricas e os números das secções */
-.capa__edicao,
+/* As etiquetas: pequenas, na letra do texto */
 .capa__destino,
 .ficha li,
-.topo__nav a,
-.agenda__onde,
 .ficha-consultas dt,
 .membro__titulo,
 .texto-cartao__data,
-.artigo__lado h3,
 .contactos__lista dt {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 /* ---------- O cabeçalho: como o cabeçalho de uma revista ---------- */
@@ -126,6 +120,7 @@
 }
 
 .topo__nav a {
+  font-size: 16px;
   color: var(--texto);
   text-decoration: none;
 }
@@ -188,10 +183,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2px 16px;
-  margin-top: 10px;
+  margin-top: 12px;
   padding-block: 9px;
-  border-top: 2px solid var(--texto);
+  border-top: 1px solid var(--texto);
   border-bottom: 1px solid var(--texto);
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 /* No telemóvel: a fotografia e, ao lado, as chamadas; por baixo, a chamada principal e o resto */
@@ -211,19 +208,14 @@
 .capa__titulo {
   grid-area: titulo;
   font-family: var(--letra-titulos);
-  font-size: clamp(36px, 5.4vw, 78px);
+  font-size: clamp(min(36px, (100vw - 40px) / 8.2), 5.4vw, 78px);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.capa__titulo em {
-  color: var(--acento-texto);
-}
-
 .capa__fotografia {
-  position: relative;
   grid-area: foto;
 }
 
@@ -235,33 +227,27 @@
   object-fit: cover;
 }
 
-/* Sem fotografia, a capa é tipográfica: o monograma grande, em contorno, num quadro */
-.capa__monograma {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 4;
-  padding: 12%;
-  border: 1px solid var(--linha);
-  background: var(--superficie);
-  color: var(--acento);
+/* As vagas: a legenda da fotografia */
+.capa__grelha .vagas {
+  align-items: baseline;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.capa__monograma svg {
-  width: 100%;
-  height: auto;
+/* Sem fotografia, a capa é só letra */
+.capa--tipografico .capa__grelha {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: 'titulo' 'vagas' 'texto' 'sumario' !important;
 }
 
-.capa__monograma g {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
+.capa--tipografico .capa__grelha > .vagas {
+  grid-area: vagas;
+  margin-top: 0;
 }
 
-.capa__monograma path {
-  vector-effect: non-scaling-stroke;
-}
-
-/* Numa clínica, a equipa: até três retratos lado a lado, cada um com o nome (o do meio um pouco mais acima) */
+/* Numa clínica, a equipa: até três retratos lado a lado, cada um com o nome */
 .capa__equipa {
   display: grid;
   grid-template-columns: repeat(var(--caras), minmax(0, 1fr));
@@ -269,47 +255,13 @@
   align-items: end;
 }
 
-.capa__equipa--3 .capa__cara:nth-child(2) {
-  margin-bottom: 22px;
-}
-
 .capa__cara figcaption {
   margin-top: 8px;
   padding-top: 6px;
   border-top: 1px solid var(--linha);
   color: var(--texto-suave);
-  font-family: var(--letra-titulos);
   font-size: 15px;
-  font-style: italic;
-  line-height: 1.25;
-}
-
-/* As vagas num selo redondo, com fundo sólido, no canto da capa */
-.capa__selo {
-  position: absolute;
-  top: -10px;
-  right: -8px;
-  display: grid;
-  place-items: center;
-  width: 94px;
-  aspect-ratio: 1;
-  padding: 10px;
-  border-radius: 50%;
-  background: var(--acento);
-  box-shadow: 0 0 0 4px var(--fundo);
-  color: var(--sobre-acento);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(-8deg);
-}
-
-.capa__selo--nao {
-  background: var(--superficie-forte);
-  color: var(--texto);
+  line-height: 1.3;
 }
 
 /* As chamadas secundárias: as primeiras áreas, cada uma a levar à secção delas, com a rubrica por cima */
@@ -335,18 +287,17 @@
   text-decoration: none;
 }
 
-.capa__chamada {
+.capa__sumario a {
   font-family: var(--letra-titulos);
-  font-size: 21px;
-  font-style: italic;
-  line-height: 1.1;
+  font-size: 22px;
+  line-height: 1.12;
 }
 
 .capa__destino {
-  color: var(--acento-texto);
+  color: var(--texto-suave);
 }
 
-.capa__sumario a:hover .capa__chamada {
+.capa__sumario a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
@@ -358,7 +309,6 @@
 
 .capa__entrada {
   max-width: 40ch;
-  color: var(--texto-suave);
   font-size: clamp(18px, 1.6vw, 21px);
   line-height: 1.5;
 }
@@ -374,6 +324,7 @@
 }
 
 .capa .botoes {
+  align-items: center;
   margin-top: 22px;
 }
 
@@ -382,7 +333,7 @@
   display: flex;
   flex-wrap: wrap;
   margin-top: clamp(32px, 5vw, 56px);
-  border-top: 1.5px solid var(--texto);
+  border-top: 1px solid var(--texto);
   border-bottom: 1px solid var(--linha);
 }
 
@@ -414,16 +365,6 @@
   }
 }
 
-/* Numa clínica, o selo fica numa faixa à direita das caras, para não tapar nenhuma */
-.capa__fotografia:has(.capa__equipa):has(.capa__selo) {
-  padding-right: 78px;
-}
-
-.capa:has(.capa__equipa) .capa__selo {
-  top: 6px;
-  right: -6px;
-}
-
 @media (max-width: 760px) {
   .capa__nome .capa__quebra-movel {
     display: inline;
@@ -440,17 +381,6 @@
 
   .capa__nome .capa__quebra-larga {
     display: inline;
-  }
-
-  /* Numa clínica, o selo fica por baixo das caras, no espaço livre da coluna */
-  .capa__fotografia:has(.capa__equipa):has(.capa__selo) {
-    padding-right: 0;
-  }
-
-  .capa:has(.capa__equipa) .capa__selo {
-    top: calc(100% + 28px);
-    right: auto;
-    left: 8px;
   }
 
   /* Em regras separadas: um browser sem :has() deixava cair a regra toda */
@@ -480,22 +410,28 @@
     aspect-ratio: 2 / 3;
   }
 
-  .capa__monograma {
-    aspect-ratio: 4 / 5;
-  }
-
-  .capa__selo {
-    top: -18px;
-    right: -18px;
-    width: 116px;
-    font-size: 12px;
-  }
-
   .capa__sumario {
     align-content: start;
     gap: 2px;
     padding-top: 14px;
-    border-top: 1.5px solid var(--texto);
+    border-top: 1px solid var(--texto);
+  }
+
+  /* Só letra: a frase à largura toda e, por baixo, as chamadas à esquerda e o texto à direita */
+  .capa--tipografico .capa__grelha {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: 'titulo titulo' 'sumario texto' 'vagas texto' !important;
+  }
+
+  .capa--tipografico .capa__titulo {
+    max-width: 15em;
+    font-size: clamp(56px, 7.6vw, 104px);
+    line-height: 0.98;
+  }
+
+  .capa--tipografico .capa__sumario ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .capa__sumario ul {
@@ -513,9 +449,13 @@
   }
 }
 
-/* ---------- As secções: números, filetes e o ritmo dos fundos ---------- */
+/* ---------- As secções: um filete fino e o título muito grande ---------- */
 .seccao {
-  padding-block: clamp(64px, 9vw, 118px);
+  padding-block: 0 clamp(72px, 10vw, 136px);
+}
+
+.capa {
+  padding-bottom: clamp(56px, 8vw, 104px);
 }
 
 .seccao[data-tom='papel'] {
@@ -527,43 +467,42 @@
 }
 
 .seccao__cabeca {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  margin-bottom: clamp(32px, 4vw, 52px);
-  padding-top: 16px;
-  border-top: 1.5px solid var(--texto);
-}
-
-.seccao__numero {
-  color: var(--acento-texto);
-  font-family: var(--letra-titulos);
-  font-size: 22px;
-  font-style: italic;
-  line-height: 1.6;
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+  padding-top: clamp(16px, 2vw, 26px);
+  border-top: 1px solid var(--texto);
 }
 
 .seccao__cabeca h2 {
   font-family: var(--letra-titulos);
-  font-size: clamp(34px, 4.6vw, 58px);
+  font-size: clamp(42px, 6.6vw, 88px);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
   text-wrap: balance;
-}
-
-/* Nos telemóveis mais estreitos, "O consultório" e "Perguntas frequentes" ainda cabem na linha */
-@media (max-width: 340px) {
-  .seccao__cabeca h2 {
-    font-size: 29px;
-  }
 }
 
 .seccao__intro {
   max-width: 60ch;
-  margin: -12px 0 28px;
+  margin-bottom: 28px;
   color: var(--texto-suave);
   font-size: 18px;
+}
+
+/* O texto recolhido à direita, por baixo do título */
+@media (min-width: 900px) {
+  .miolo {
+    margin-left: calc((100% + clamp(32px, 5vw, 72px)) * 5 / 12);
+  }
+}
+
+.texto-corrido,
+.caminho-texto {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.texto-corrido p + p {
+  margin-top: 1em;
 }
 
 /* Os horários livres: como a agenda de uma revista */
@@ -576,7 +515,7 @@
   grid-template-columns: minmax(0, 1fr) auto auto 24px;
   align-items: baseline;
   gap: 8px 26px;
-  padding: 18px 6px;
+  padding-block: 18px;
   border-bottom: 1px solid var(--linha);
   color: var(--texto);
   text-decoration: none;
@@ -593,15 +532,15 @@
 }
 
 .agenda__hora {
-  color: var(--acento-texto);
   font-family: var(--letra-titulos);
   font-size: 28px;
-  font-style: italic;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .agenda__onde {
+  min-width: 8em;
   color: var(--texto-suave);
+  font-size: 16px;
 }
 
 .agenda__linha svg {
@@ -610,65 +549,62 @@
   color: var(--acento-texto);
 }
 
+/* No telemóvel: o dia e onde à esquerda, a hora à direita */
 @media (max-width: 640px) {
   .agenda__linha {
     grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 20px;
+  }
+
+  .agenda__dia {
+    font-size: 20px;
   }
 
   .agenda__onde {
-    grid-column: 1;
+    grid-area: 2 / 1;
+  }
+
+  .agenda__hora {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
   }
 
   .agenda__linha svg {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+    display: none;
   }
 }
 
-/* As áreas: como o índice de uma revista */
+/* As áreas: duas colunas, com o texto por baixo de cada nome */
 .indice {
-  columns: 2;
+  display: grid;
   column-gap: clamp(32px, 5vw, 72px);
 }
 
 .indice li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--linha);
-  break-inside: avoid;
+  padding-block: 18px;
+  border-top: 1px solid var(--linha);
 }
 
 .indice__nome {
+  display: block;
   font-family: var(--letra-titulos);
-  font-size: clamp(22px, 2.4vw, 28px);
-  line-height: 1.2;
-}
-
-.indice__numero {
-  color: var(--texto-suave);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* O texto de cada área, por baixo do nome, como o resumo de um artigo */
-.indice li:has(.indice__texto) {
-  flex-wrap: wrap;
-  row-gap: 6px;
+  font-size: clamp(25px, 2.6vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .indice__texto {
-  flex-basis: 100%;
+  display: block;
+  max-width: 48ch;
+  margin-top: 6px;
   color: var(--texto-suave);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 721px) {
   .indice {
-    columns: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -705,14 +641,14 @@
 
 .membro__titulo {
   margin-top: 6px;
-  color: var(--acento-texto);
+  color: var(--texto);
 }
 
 .membro__cedula,
 .membro__areas {
   margin-top: 6px;
   color: var(--texto-suave);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .membro__sobre {
@@ -740,8 +676,8 @@
 }
 
 .precario__pontos {
-  border-bottom: 2px dotted var(--texto-suave);
-  transform: translateY(-6px);
+  border-bottom: 1px dotted var(--texto-suave);
+  transform: translateY(-5px);
 }
 
 .precario__valor {
@@ -776,110 +712,78 @@
   margin-top: 6px;
 }
 
-/* O consultório: uma reportagem com as fotografias legendadas */
+/* No telemóvel, o preço por baixo do nome, sem os pontinhos */
+@media (max-width: 560px) {
+  .precario li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .precario__pontos {
+    display: none;
+  }
+}
+
+/* O consultório: a primeira fotografia à largura do ecrã e as outras por baixo */
+.fotografia-grande {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.fotografia-grande img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+@media (min-width: 761px) {
+  .fotografia-grande img {
+    aspect-ratio: 2 / 1;
+    max-height: 820px;
+  }
+}
+
+
 .reportagem {
   display: grid;
   gap: clamp(14px, 2vw, 24px);
-}
-
-.reportagem--2 {
-  grid-template-columns: 7fr 5fr;
-}
-
-.reportagem--3 {
-  grid-template-columns: 7fr 5fr;
-  grid-template-rows: auto auto;
-}
-
-.reportagem--3 figure:first-child {
-  grid-row: span 2;
-}
-
-.reportagem--4 {
-  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(14px, 2vw, 24px);
 }
 
 .reportagem img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.reportagem--3 figure:first-child img {
-  aspect-ratio: auto;
-  min-height: 100%;
-}
-
-.reportagem figure {
-  display: grid;
-  grid-template-rows: 1fr auto;
-}
-
-.reportagem figcaption {
-  margin-top: 8px;
-  color: var(--texto-suave);
-  font-family: var(--letra-titulos);
-  font-style: italic;
-}
-
-@media (max-width: 720px) {
+@media (min-width: 721px) {
   .reportagem--2,
-  .reportagem--3,
   .reportagem--4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .reportagem--3 figure:first-child {
-    grid-row: auto;
+  .reportagem--3,
+  .reportagem--5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Como trabalho: em duas colunas, como um artigo */
-.colunas {
-  columns: 2 300px;
-  column-gap: clamp(32px, 5vw, 64px);
-  font-size: 18px;
-}
-
-.colunas p {
-  margin-bottom: 1em;
-  break-inside: avoid;
-}
-
-/* A primeira consulta: uma nota em grande */
+/* A primeira consulta: o mesmo texto, na letra dos títulos e grande */
 .nota-grande {
-  max-width: 36ch;
-  padding-left: 24px;
-  border-left: 3px solid var(--acento);
+  max-width: 34ch;
   font-family: var(--letra-titulos);
-  font-size: clamp(22px, 2.6vw, 30px);
-  line-height: 1.38;
+  font-size: clamp(25px, 3.4vw, 42px);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
 }
 
-/* As consultas online: três passos */
-.passos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 32px;
-}
-
+/* As consultas online: um passo por linha */
 .passos li {
-  padding-top: 14px;
+  padding-block: 16px;
   border-top: 1px solid var(--linha);
 }
 
-.passos__numero {
-  display: block;
-  color: var(--acento-texto);
-  font-family: var(--letra-titulos);
-  font-size: 64px;
-  font-style: italic;
-  line-height: 1;
-}
-
 .passos h3 {
-  margin-top: 12px;
   font-family: var(--letra-titulos);
   font-size: 24px;
   font-weight: 400;
@@ -910,7 +814,6 @@
 .artigo__corpo > p:first-child::first-letter {
   float: left;
   margin: 8px 12px 0 0;
-  color: var(--acento-texto);
   font-family: var(--letra-titulos);
   font-size: 4.4em;
   line-height: 0.8;
@@ -918,12 +821,12 @@
 
 .artigo__lado {
   padding-top: 14px;
-  border-top: 1.5px solid var(--texto);
+  border-top: 1px solid var(--texto);
 }
 
 .artigo__lado h3 {
-  margin-bottom: 12px;
-  color: var(--acento-texto);
+  margin-bottom: 8px;
+  font-size: 18px;
 }
 
 .artigo__lado li {
@@ -935,6 +838,10 @@
   .artigo--com-lado {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.lista-simples {
+  border-top: 1px solid var(--linha);
 }
 
 .lista-simples li {
@@ -953,7 +860,7 @@
   display: grid;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1.5px solid var(--texto);
+  border-top: 1px solid var(--linha);
   color: var(--texto);
   text-decoration: none;
 }
@@ -1045,12 +952,13 @@
 }
 
 .contactos .botoes {
+  align-items: center;
   margin-top: 30px;
 }
 
 .contactos__lista div {
   padding: 14px 0;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 
 .contactos__lista dd {
@@ -1063,42 +971,6 @@
   color: inherit;
 }
 
-/* O monograma gigante, em contorno, como a assinatura da contracapa */
-.contactos {
-  position: relative;
-  overflow: hidden;
-}
-
-.contactos .contentor {
-  position: relative;
-}
-
-.contactos__monograma {
-  position: absolute;
-  top: 50%;
-  right: -6%;
-  width: min(760px, 70%);
-  color: var(--sobre-bloco-3);
-  opacity: 0.09;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.contactos__monograma svg {
-  width: 100%;
-  height: auto;
-}
-
-.contactos__monograma g {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-}
-
-.contactos__monograma path {
-  vector-effect: non-scaling-stroke;
-}
-
 @media (max-width: 900px) {
   .contactos__grelha {
     grid-template-columns: minmax(0, 1fr);
@@ -1107,7 +979,7 @@
 
 /* O rodapé: no Editorial, papel claro e um filete forte por cima */
 .rodape {
-  border-top: 1.5px solid var(--texto);
+  border-top: 1px solid var(--texto);
   background: var(--fundo);
 }
 
@@ -1121,14 +993,13 @@
 .artigo-pagina__corpo > p:first-child::first-letter {
   float: left;
   margin: 8px 12px 0 0;
-  color: var(--acento-texto);
   font-family: var(--letra-titulos);
   font-size: 4.4em;
   line-height: 0.8;
 }
 
-/* ---------- O movimento "revelar": ao abrir, o nome e o título sobem, a fotografia descobre-se de cima para baixo e o
-   selo cai no canto (só se a pessoa não pedir menos movimento; sem JavaScript) ---------- */
+/* ---------- O movimento "revelar": ao abrir, o nome e o título sobem e a fotografia descobre-se de
+   cima para baixo (só se a pessoa não pedir menos movimento; sem JavaScript) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .capa__nome,
   .capa__titulo {
@@ -1141,21 +1012,8 @@
 
   .capa__retrato img,
   .capa__cara img,
-  .capa__sala img,
-  .capa__monograma {
+  .capa__sala img {
     animation: editorial-descobrir 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
-  }
-
-  /* O selo cai no canto, como um autocolante, depois da fotografia */
-  .capa__selo {
-    animation: editorial-selo 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.8s both;
-  }
-}
-
-@keyframes editorial-selo {
-  from {
-    opacity: 0;
-    transform: rotate(-20deg) scale(1.3);
   }
 }
 

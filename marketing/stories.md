@@ -252,8 +252,9 @@ Duas stories seguidas.
 
 ## 41. Qual é o teu desenho? (semana 1)
 
-- **Imagem:** `41-qual-e-o-teu-desenho.png`: "Qual é o teu desenho?" Quatro dos seis desenhos dos nossos sites, cada um com o primeiro ecrã de um site de exemplo e o nome por baixo: Sala (a Sofia, de Lisboa), Editorial (a Inês, de Braga), Atelier (o Duarte, do Porto) e Caderno (a Marta, de Aveiro).
-- **Autocolante:** sondagem, com "Sala", "Editorial", "Atelier" e "Caderno".
+- **Imagem:** `41-qual-e-o-teu-desenho.png`: "Qual é o teu desenho?" Quatro dos nove desenhos dos nossos sites, cada um com o primeiro ecrã de um site de exemplo e o nome por baixo: Tarde (a Sofia, de Lisboa), Editorial (a Inês, de Braga), Lado (o Duarte, do Porto) e Caderno (a Marta, de Aveiro).
+- **Autocolante:** sondagem, com "Tarde", "Editorial", "Lado" e "Caderno".
+- **Por gerar:** os desenhos mudaram a 17/12/2026. A imagem que está na pasta ainda mostra os antigos: gera-se outra vez antes de publicar.
 - Até 20/11/2026 era "Qual é a tua cor?", com as cores das quatro profissões: até ao lançamento, as peças são só para psicólogos.
 
 ## 42. Recibos verdes (semana 5)

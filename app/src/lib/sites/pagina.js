@@ -61,6 +61,7 @@ export const rodapeHtml = (ctx) => html`<footer class="rodape">
   </div>
 </footer>`;
 
+// A barra do telemóvel; uma família pode ter a sua (familia.barra), com data-sempre se não sai do ecrã (site.js)
 const barraMovel = (ctx) => html`<div class="barra-movel">${botao('botao--acento', ctx.botoes.principal)}</div>`;
 
 // O favicon vai dentro da página (data: URI), para não haver mais um ficheiro a pedir
@@ -109,7 +110,7 @@ ${avisoHtml(ctx)}
 ${principal}
 </main>
 ${rodapeHtml(ctx)}
-${barraMovel(ctx)}
+${(familia.barra ?? barraMovel)(ctx, opcoes)}
 ${ctx.pedidoHtml}
 ${ctx.script(opcoes.scriptTexto ?? '')}
 </body>

@@ -1,7 +1,6 @@
 // A imagem das vagas para o Instagram e o WhatsApp (componentes/app/ImagemParaPartilhar.js), desenhada no telemóvel com o
-// desenho do site: a família, as cores, o monograma, os padrões e as letras (lib/sites/pecas.js). Cada família tem a
-// sua composição, como no site: a Editorial é uma página de revista, o Atelier tem o retrato num arco, o Mosaico os
-// blocos de cor e os azulejos, e a Essencial é limpa, com o monograma num quadrado. Só no browser (canvas).
+// desenho do site: a família, as cores, o monograma e as letras (lib/sites/pecas.js). Como no site, cada família arruma
+// a fotografia, a mensagem e o nome à sua maneira, sem enfeites (desde 17/12/2026; pesquisa/08). Só no browser (canvas).
 
 // livre: o espaço que fica livre em baixo (nas stories, a caixa de resposta do Instagram tapa os últimos 250 px); topo:
 // o de cima (nas stories, o nome da conta)
@@ -12,14 +11,12 @@ export const FORMATOS = {
 
 const MARGEM = 80;
 
-// A mensagem, com a parte em destaque (o itálico da Editorial, o sublinhado do Atelier, a cor nas outras)
+// A mensagem (destaque: a parte principal, que não leva a pontuação colada)
 const MENSAGENS = {
   sim: (clinica) => [{ texto: clinica ? 'Temos vagas para ' : 'Tenho vagas para ' }, { texto: 'novos pacientes', destaque: true }, { texto: '.' }],
   poucas: (clinica) => [{ texto: clinica ? 'Temos as ' : 'Tenho as ' }, { texto: 'últimas vagas', destaque: true }, { texto: ' para novos pacientes.' }],
   nao: () => [{ texto: 'Agenda cheia. ' }, { texto: 'A lista de espera está aberta', destaque: true }, { texto: '.' }],
 };
-const ESTADOS = { sim: 'Com vagas para novos pacientes', poucas: 'Poucas vagas', nao: 'Sem vagas de momento' };
-const COR_DO_ESTADO = { sim: 'vagasSim', poucas: 'vagasPoucas', nao: 'vagasNao' };
 
 // ---------- Letras e imagens ----------
 
@@ -162,16 +159,11 @@ function escreverLinhas(c, linhasDeTexto, x, y, alturaDaLinha, { fontes, cor, co
   return destaques;
 }
 
-// Letras maiúsculas espaçadas (os sobretítulos), letra a letra (nem todos os browsers têm letterSpacing no canvas)
-function espacado(c, texto, x, y, espaco) {
-  let cx = x;
-  for (const letra of texto) {
-    c.fillText(letra, cx, y);
-    cx += c.measureText(letra).width + espaco;
-  }
-  return cx - x - espaco;
+// Uma cor entre duas (o texto mais suave em cima de um bloco escuro)
+function misturar(hex, outra, parte) {
+  const canal = (cor, i) => parseInt(cor.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2].map((i) => Math.round(canal(hex, i) * (1 - parte) + canal(outra, i) * parte).toString(16).padStart(2, '0')).join('')}`;
 }
-const larguraEspacada = (c, texto, espaco) => [...texto].reduce((soma, letra) => soma + c.measureText(letra).width + espaco, 0) - espaco;
 
 // ---------- A composição ----------
 
@@ -203,14 +195,21 @@ function disporComEspaco(formato, blocos, minimo = 380) {
   );
 }
 
+// As áreas numa frase: «Ansiedade, luto e relações» (só com vírgulas, se alguma já tiver um «e»: «Luto, stress e burnout»)
+function emFrase(areas) {
+  const lista = areas.map((area, i) => (i && area[1] === area[1]?.toLowerCase() ? area[0].toLowerCase() + area.slice(1) : area)).join(', ');
+  return areas.some((area) => / e /.test(area)) ? lista : lista.replace(/, ([^,]*)$/, ' e $1');
+}
+
 // O que todas as composições escrevem
 function textosDaImagem(dados) {
-  const onde = dados.cidade ? (dados.online ? `${dados.cidade} e online` : dados.cidade) : dados.online ? 'Online' : '';
+  const onde = dados.cidade ? (dados.online ? `${dados.cidade} e online` : dados.cidade) : dados.online ? 'online' : '';
+  const areas = (dados.areas ?? []).filter((area) => area.length <= 28).slice(0, 3);
   return {
-    rotulo: [dados.titulo, onde].filter(Boolean).join(' · '),
+    rotulo: [dados.titulo, onde].filter(Boolean).join(', '),
     mensagem: (MENSAGENS[dados.vagas] ?? MENSAGENS.sim)(dados.clinica),
-    estado: ESTADOS[dados.vagas] ?? ESTADOS.sim,
-    areas: (dados.areas ?? []).filter((area) => area.length <= 28).slice(0, 3),
+    listaDeAreas: areas,
+    areas: emFrase(areas),
   };
 }
 
@@ -224,23 +223,6 @@ function escreverLegal(c, linhasLegais, y, letra, cor) {
   c.font = fonte(letra, 34);
   c.fillStyle = cor;
   linhasLegais.forEach((linha, i) => c.fillText(linha, MARGEM, y + 34 + i * 44));
-}
-
-// As áreas em pílulas, numa linha (as que couberem)
-function pilulas(c, areas, x, y, largura, { letra, altura = 60, fundo, cor, raios = () => altura / 2 }) {
-  c.font = fonte(letra, 27, { peso: 600 });
-  let cx = x;
-  areas.forEach((area, i) => {
-    const w = c.measureText(area).width + 48;
-    if (cx + w > x + largura) return;
-    c.fillStyle = fundo;
-    c.beginPath();
-    c.roundRect(cx, y, w, altura, raios(i));
-    c.fill();
-    c.fillStyle = cor;
-    c.fillText(area, cx + 24, y + altura / 2 + 10);
-    cx += w + 14;
-  });
 }
 
 // Um botão com o endereço do site
@@ -258,324 +240,235 @@ function botao(c, texto, x, y, { letra, fundo, cor, altura = 88, raio = 44, larg
 
 // ---------- As famílias ----------
 
-async function editorial(c, f, dados, t, foto) {
+// O que muda na composição comum de cada família: o peso e o tamanho da mensagem, a forma da fotografia e os cantos. A
+// Editorial começa pela mensagem, como um título de revista; no Atelier, a fotografia vai num arco; no Mosaico, de lado a
+// lado, com a faixa dos azulejos. A Lado, a Tarde e a Índice têm a composição delas, mais abaixo.
+const ESTILOS = {
+  editorial: { peso: 400, tamanho: 108, entrelinha: 1, raio: 2, primeiro: 'mensagem', filete: true },
+  atelier: { peso: 400, tamanho: 92, entrelinha: 1.06, raio: 44, arco: true },
+  mosaico: { peso: 700, tamanho: 88, entrelinha: 1.02, raio: 6, cheia: true },
+  essencial: { peso: 700, tamanho: 84, entrelinha: 1.06, raio: 6 },
+  caderno: { peso: 600, tamanho: 84, entrelinha: 1.08, raio: 8 },
+  sala: { peso: 400, tamanho: 92, entrelinha: 1.06, raio: 2 },
+};
+
+const letrasDaMensagem = (titulos, tamanho, peso) => ({ normal: fonte(titulos, tamanho, { peso }), destaque: fonte(titulos, tamanho, { peso }) });
+
+// O nome e, por baixo, o título e a cidade. Devolve onde acaba
+function escreverNome(c, dados, t, x, y, largura, { peso, cor, corSuave, tamanho = 44 }) {
+  const { titulos, texto } = dados.desenho;
+  const doNome = caber(c, dados.nome, titulos, tamanho, largura, { peso });
+  c.fillStyle = cor;
+  c.font = fonte(titulos, doNome, { peso });
+  c.fillText(dados.nome, x, y + tamanho * 0.86);
+  const doRotulo = caber(c, t.rotulo, texto, 29, largura);
+  c.fillStyle = corSuave;
+  c.font = fonte(texto, doRotulo);
+  c.fillText(t.rotulo, x, y + tamanho + 34);
+}
+
+// As áreas, numa linha de texto
+function escreverAreas(c, areas, y, letra, cor) {
+  c.fillStyle = cor;
+  c.font = fonte(letra, caber(c, areas, letra, 34, 1080 - MARGEM * 2));
+  c.fillText(areas, MARGEM, y + 34);
+}
+
+async function comum(c, f, dados, t, foto) {
   const { desenho } = dados;
-  const { cores, titulos, texto } = desenho;
+  const { cores, titulos, texto, familia } = desenho;
+  const estilo = ESTILOS[familia] ?? ESTILOS.essencial;
   const util = f.largura - MARGEM * 2;
-  const tamanho = 94 * f.escala;
-  const fontes = { normal: fonte(titulos, tamanho), destaque: fonte(titulos, tamanho, { italico: true }) };
+  const tamanho = estilo.tamanho * f.escala;
+  const fontes = letrasDaMensagem(titulos, tamanho, estilo.peso);
   const mensagem = quebrar(c, t.mensagem, util, fontes);
   const linhasLegais = legal(c, dados, texto);
+  const daMensagem = { id: 'mensagem', antes: estilo.primeiro ? 44 : 52, altura: mensagem.length * tamanho * estilo.entrelinha };
+  const visual = { id: 'visual', antes: 44, altura: 'resto' };
   const lugar = disporComEspaco(f, [
-    { id: 'cabecalho', altura: 70 },
-    { id: 'visual', antes: 40, altura: 'resto' },
-    { id: 'mensagem', antes: 56, altura: mensagem.length * tamanho * 1.04 },
-    { id: 'assinatura', antes: 30, altura: 112 },
+    { id: 'cabecalho', altura: 88 },
+    ...(estilo.primeiro ? [daMensagem, visual] : [visual, daMensagem]),
+    ...(t.areas ? [{ id: 'areas', antes: 28, altura: 40, opcional: true }] : []),
+    { id: 'rodape', antes: 34, altura: 88 },
     { id: 'legal', antes: 26, altura: linhasLegais.length * 44 },
   ]);
 
   c.fillStyle = cores.fundo;
   c.fillRect(0, 0, f.largura, f.altura);
 
-  // O cabeçalho: um filete, o sobretítulo em versaletes e o monograma
+  // O cabeçalho: o monograma (faz de logótipo), o nome e o título; na Editorial, por cima de um filete
   const { y: yc } = lugar.cabecalho;
-  c.fillStyle = cores.texto;
-  c.fillRect(MARGEM, yc, util, 2);
-  const alturaMonograma = 46;
-  const larguraMonograma = alturaMonograma * proporcao(desenho.monograma);
-  await desenharSvg(c, desenho.monograma, f.largura - MARGEM - larguraMonograma, yc + 18, larguraMonograma, alturaMonograma);
-  const rotulo = t.rotulo.toUpperCase();
-  let tamanhoRotulo = 24;
-  c.font = fonte(texto, tamanhoRotulo, { peso: 600 });
-  while (tamanhoRotulo > 16 && larguraEspacada(c, rotulo, 3) > util - larguraMonograma - 30) c.font = fonte(texto, (tamanhoRotulo -= 1), { peso: 600 });
-  c.fillStyle = cores.acentoTexto;
-  espacado(c, rotulo, MARGEM, yc + 50, 3);
+  const alturaMonograma = 80;
+  const larguraMonograma = Math.min(200, alturaMonograma * proporcao(desenho.monograma));
+  await desenharSvg(c, desenho.monograma, MARGEM, yc + 2, larguraMonograma, larguraMonograma / proporcao(desenho.monograma));
+  const x = MARGEM + larguraMonograma + 24;
+  escreverNome(c, dados, t, x, yc, f.largura - MARGEM - x, { peso: estilo.peso, cor: cores.texto, corSuave: cores.textoSuave });
+  if (estilo.filete) {
+    c.fillStyle = cores.texto;
+    c.fillRect(MARGEM, yc + 108, util, 2);
+  }
 
-  // A imagem: o retrato à esquerda, com o monograma gigante em contorno por trás; à direita, as áreas como um índice
+  // A fotografia; sem ela, o monograma grande no mesmo sítio (no Mosaico, os azulejos)
   const { y: yv, h: hv } = lugar.visual;
-  const coluna = foto ? util * 0.62 : util * 0.58;
-  const ladoDireito = MARGEM + coluna + 40;
-  const larguraDireita = f.largura - MARGEM - ladoDireito;
-  const razao = proporcao(desenho.contorno);
+  const quadro = estilo.cheia ? { x: 0, w: f.largura } : estilo.arco ? { w: Math.min(util, hv * 0.9), x: (f.largura - Math.min(util, hv * 0.9)) / 2 } : { x: MARGEM, w: util };
+  const azulejos = estilo.cheia && desenho.azulejos ? f.largura / proporcao(desenho.azulejos) / 2 : 0;
+  c.save();
+  c.beginPath();
+  c.roundRect(quadro.x, yv, quadro.w, hv, estilo.arco ? [quadro.w / 2, quadro.w / 2, 0, 0] : estilo.cheia || familia === 'editorial' ? 0 : 6);
+  c.clip();
+  if (foto) cobrir(c, foto, quadro.x, yv, quadro.w, hv);
+  else {
+    c.fillStyle = estilo.cheia ? cores.bloco1 : estilo.arco ? cores.acentoClaro : cores.superficie;
+    c.fillRect(quadro.x, yv, quadro.w, hv);
+    const alturaGrande = Math.min(hv * 0.4, (quadro.w * 0.6) / proporcao(desenho.monogramaGrande));
+    const larguraGrande = alturaGrande * proporcao(desenho.monogramaGrande);
+    await desenharSvg(c, desenho.monogramaGrande, quadro.x + (quadro.w - larguraGrande) / 2, yv + (hv - azulejos) * (estilo.arco ? 0.56 : 0.5) - alturaGrande / 2, larguraGrande, alturaGrande);
+  }
+  if (azulejos) await desenharSvg(c, desenho.azulejos, 0, yv + hv - azulejos, f.largura * 2, azulejos * 2);
+  c.restore();
+
+  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.86, tamanho * estilo.entrelinha, { fontes, cor: cores.texto });
+  if (lugar.areas) escreverAreas(c, t.areas, lugar.areas.y, texto, cores.textoSuave);
+  botao(c, `Marcar em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.acento, cor: cores.sobreAcento, raio: estilo.raio });
+  escreverLegal(c, linhasLegais, lugar.legal.y, texto, cores.textoSuave);
+}
+
+// A Lado: a fotografia de lado a lado em cima e, por baixo, o bloco escuro da ficha com o nome e a mensagem
+async function lado(c, f, dados, t, foto) {
+  const { desenho } = dados;
+  const { cores, titulos, texto } = desenho;
+  const util = f.largura - MARGEM * 2;
+  const tamanho = (foto ? 88 : 120) * f.escala;
+  const fontes = letrasDaMensagem(titulos, tamanho, 500);
+  const mensagem = quebrar(c, t.mensagem, util, fontes);
+  const linhasLegais = legal(c, dados, texto);
+  const lugar = disporComEspaco({ ...f, topo: foto ? 0 : f.topo }, [
+    { id: 'visual', altura: 'resto' },
+    { id: 'nome', antes: 52, altura: 84 },
+    { id: 'mensagem', antes: 40, altura: mensagem.length * tamanho * 1.03 },
+    ...(t.areas ? [{ id: 'areas', antes: 26, altura: 40, opcional: true }] : []),
+    { id: 'rodape', antes: 38, altura: 88 },
+    { id: 'legal', antes: 28, altura: linhasLegais.length * 44 },
+  ]);
+  c.fillStyle = cores.bloco3;
+  c.fillRect(0, 0, f.largura, f.altura);
   if (foto) {
-    const alturaContorno = Math.min(hv * 0.62, (util * 0.62) / razao);
-    await desenharSvg(c, desenho.contorno, f.largura - MARGEM - alturaContorno * razao + 30, yv + hv - alturaContorno, alturaContorno * razao, alturaContorno);
     c.save();
     c.beginPath();
-    c.rect(MARGEM, yv, coluna, hv);
+    c.rect(0, 0, f.largura, lugar.visual.h);
     c.clip();
-    cobrir(c, foto, MARGEM, yv, coluna, hv);
+    // Numa faixa larga, o recorte sobe um pouco: a cara ficava sem a testa
+    const [fx, fy] = foto.foco ?? [50, 30];
+    cobrir(c, Object.assign(foto, { foco: dados.espaco ? [fx, fy] : [fx, fy * 0.55] }), 0, 0, f.largura, lugar.visual.h);
     c.restore();
-  } else {
-    // Sem retrato, o monograma ocupa a largura toda, assente no fundo (as áreas ficam por cima, à direita)
-    const ocupadoPelasAreas = t.areas.length ? 52 + t.areas.length * 60 : 0;
-    const alturaContorno = Math.min(hv - ocupadoPelasAreas - 16, util / razao);
-    await desenharSvg(c, desenho.contorno, MARGEM, yv + hv - alturaContorno, alturaContorno * razao, alturaContorno);
   }
-  if (t.areas.length && larguraDireita > 160) {
-    c.fillStyle = cores.acentoTexto;
-    c.font = fonte(texto, 20, { peso: 600 });
-    espacado(c, 'ÁREAS', ladoDireito, yv + 22, 3);
-    let ya = yv + 52;
-    for (const area of t.areas) {
-      const tamanhoArea = caber(c, area, titulos, 34, larguraDireita, {}, 24);
-      if (ya + tamanhoArea * 2 > yv + hv * (foto ? 0.42 : 0.95)) break;
-      c.fillStyle = cores.linha;
-      c.fillRect(ladoDireito, ya, larguraDireita, 1.5);
-      c.fillStyle = cores.texto;
-      c.font = fonte(titulos, tamanhoArea);
-      c.fillText(area, ladoDireito, ya + tamanhoArea + 14);
-      ya += tamanhoArea + 34;
+  const suave = misturar(cores.sobreBloco3, cores.bloco3, 0.18);
+  escreverNome(c, dados, t, MARGEM, lugar.nome.y, util, { peso: 600, cor: cores.sobreBloco3, corSuave: suave, tamanho: 48 });
+  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.84, tamanho * 1.03, { fontes, cor: cores.sobreBloco3 });
+  if (lugar.areas) escreverAreas(c, t.areas, lugar.areas.y, texto, suave);
+  botao(c, `Marcar em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.sobreBloco3, cor: cores.bloco3, raio: 4 });
+  escreverLegal(c, linhasLegais, lugar.legal.y, texto, suave);
+}
+
+// A Tarde: o texto na parede e, em baixo, a sala a aparecer dela, até ao fim da imagem (nas stories, é a fotografia que
+// fica por trás da caixa de resposta). Um retrato não leva o esbatido, que lhe apagava o cabelo
+async function tarde(c, f, dados, t, foto) {
+  const { desenho } = dados;
+  const { cores, titulos, texto } = desenho;
+  const util = f.largura - MARGEM * 2;
+  const tamanho = (foto ? 104 : 132) * f.escala;
+  const fontes = letrasDaMensagem(titulos, tamanho, 500);
+  const mensagem = quebrar(c, t.mensagem, util, fontes);
+  const linhasLegais = legal(c, dados, texto);
+  const lugar = dispor({ ...f, livre: foto ? 0 : f.livre }, [
+    { id: 'nome', altura: 84 },
+    { id: 'mensagem', antes: 56, altura: mensagem.length * tamanho },
+    ...(t.areas ? [{ id: 'areas', antes: 30, altura: 40 }] : []),
+    { id: 'rodape', antes: 38, altura: 88 },
+    { id: 'legal', antes: 26, altura: linhasLegais.length * 44 },
+    { id: 'visual', antes: 10, altura: 'resto' },
+  ]);
+  c.fillStyle = cores.fundo;
+  c.fillRect(0, 0, f.largura, f.altura);
+  if (foto) {
+    const antes = dados.espaco ? 0 : 34;
+    const y = lugar.visual.y + antes;
+    const h = f.altura - y;
+    c.save();
+    c.beginPath();
+    c.rect(0, y, f.largura, h);
+    c.clip();
+    cobrir(c, foto, 0, y, f.largura, h);
+    c.restore();
+    if (dados.espaco) {
+      const parede = c.createLinearGradient(0, y, 0, y + h * 0.5);
+      parede.addColorStop(0, cores.fundo);
+      parede.addColorStop(1, `${cores.fundo}00`);
+      c.fillStyle = parede;
+      c.fillRect(0, y - 1, f.largura, h * 0.5 + 1);
     }
   }
-
-  // A mensagem, com o destaque em itálico na cor do acento
-  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.86, tamanho * 1.04, { fontes, cor: cores.texto, corDestaque: cores.acentoTexto });
-
-  // A assinatura: um filete, o nome e o endereço do site
-  const { y: ya } = lugar.assinatura;
-  c.fillStyle = cores.linha;
-  c.fillRect(MARGEM, ya, util, 1.5);
-  const tamanhoNome = caber(c, dados.nome, titulos, 46, util);
-  c.fillStyle = cores.texto;
-  c.font = fonte(titulos, tamanhoNome);
-  c.fillText(dados.nome, MARGEM, ya + 58);
-  c.font = fonte(texto, 30, { peso: 600 });
-  c.fillStyle = cores.acentoTexto;
-  c.fillText(`→  ${dados.endereco}`, MARGEM, ya + 104);
-
+  escreverNome(c, dados, t, MARGEM, lugar.nome.y, util, { peso: 600, cor: cores.texto, corSuave: cores.textoSuave });
+  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.84, tamanho, { fontes, cor: cores.texto });
+  if (lugar.areas) escreverAreas(c, t.areas, lugar.areas.y, texto, cores.texto);
+  botao(c, `Marcar em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.acento, cor: cores.sobreAcento, raio: 0 });
   escreverLegal(c, linhasLegais, lugar.legal.y, texto, cores.textoSuave);
 }
 
-async function atelier(c, f, dados, t, foto) {
+// A Índice: o bloco escuro com a fotografia no canto e a mensagem e, no tom de água, as áreas em linhas
+async function indice(c, f, dados, t, foto) {
   const { desenho } = dados;
   const { cores, titulos, texto } = desenho;
   const util = f.largura - MARGEM * 2;
-  const tamanho = 88 * f.escala;
-  const fontes = { normal: fonte(titulos, tamanho), destaque: fonte(titulos, tamanho) };
+  const tamanho = 98 * f.escala;
+  const fontes = letrasDaMensagem(titulos, tamanho, 500);
   const mensagem = quebrar(c, t.mensagem, util, fontes);
   const linhasLegais = legal(c, dados, texto);
-  const lugar = disporComEspaco(f, [
-    { id: 'cabecalho', altura: 88 },
-    { id: 'visual', antes: 40, altura: 'resto' },
-    { id: 'mensagem', antes: 48, altura: mensagem.length * tamanho * 1.08 },
-    ...(t.areas.length ? [{ id: 'areas', antes: 30, altura: 60, opcional: true }] : []),
+  const areas = t.listaDeAreas;
+  const lugar = disporComEspaco({ ...f, topo: 0 }, [
+    { id: 'visual', altura: 'resto' },
+    { id: 'mensagem', antes: 56, altura: mensagem.length * tamanho * 1.05 },
+    { id: 'fimDoBloco', antes: 48, altura: 0 },
+    ...(areas.length ? [{ id: 'areas', antes: 14, altura: areas.length * 78, opcional: true }] : []),
     { id: 'rodape', antes: 40, altura: 88 },
-    { id: 'legal', antes: 24, altura: linhasLegais.length * 44 },
+    { id: 'legal', antes: 26, altura: linhasLegais.length * 44 },
   ]);
-
-  c.fillStyle = cores.fundo;
-  c.fillRect(0, 0, f.largura, f.altura);
-
-  // O cabeçalho: o monograma na forma orgânica, o nome e o sobretítulo
-  const { y: yc } = lugar.cabecalho;
-  const alturaMonograma = 84;
-  const larguraMonograma = alturaMonograma * proporcao(desenho.monograma);
-  await desenharSvg(c, desenho.monograma, MARGEM - 14, yc + 2, larguraMonograma, alturaMonograma);
-  const x = MARGEM - 14 + larguraMonograma + 18;
-  const tamanhoNome = caber(c, dados.nome, titulos, 44, f.largura - MARGEM - x);
-  c.fillStyle = cores.texto;
-  c.font = fonte(titulos, tamanhoNome);
-  c.fillText(dados.nome, x, yc + 40);
-  const tamanhoRotulo = caber(c, t.rotulo, texto, 26, f.largura - MARGEM - x);
-  c.fillStyle = cores.textoSuave;
-  c.font = fonte(texto, tamanhoRotulo);
-  c.fillText(t.rotulo, x, yc + 78);
-
-  // A imagem: o retrato num arco, sobre uma forma orgânica gerada (sem retrato, o monograma dentro do arco)
-  const { y: yv, h: hv } = lugar.visual;
-  const largura = Math.min(util * 0.84, hv * 0.8);
-  const xa = (f.largura - largura) / 2;
-  await desenharSvg(c, desenho.forma, xa + largura * 0.38, yv + hv * 0.1, largura * 0.9, hv * 0.86);
-  c.save();
-  c.beginPath();
-  c.roundRect(xa, yv, largura, hv, [largura / 2, largura / 2, 28, 28]);
-  c.clip();
-  if (foto) cobrir(c, foto, xa, yv, largura, hv);
-  else {
-    c.fillStyle = cores.acentoClaro;
-    c.fillRect(xa, yv, largura, hv);
-    const alturaGrande = Math.min(hv * 0.32, (largura * 0.7) / proporcao(desenho.monogramaGrande));
-    const larguraGrande = alturaGrande * proporcao(desenho.monogramaGrande);
-    await desenharSvg(c, desenho.monogramaGrande, xa + (largura - larguraGrande) / 2, yv + hv * 0.56 - alturaGrande / 2, larguraGrande, alturaGrande);
-  }
-  c.restore();
-
-  // A mensagem, com o destaque sublinhado como que à mão
-  const destaques = escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.86, tamanho * 1.08, { fontes, cor: cores.texto });
-  for (const { x: xd, largura: ld, y: yd } of destaques) await desenharSvg(c, desenho.sublinhado, xd - 4, yd + 8, ld + 8, 26);
-
-  // As áreas em seixos (cada um com os cantos um pouco diferentes)
-  if (lugar.areas) {
-    const RAIOS = [[30, 22, 30, 18], [22, 30, 18, 30], [30, 18, 26, 30]];
-    pilulas(c, t.areas, MARGEM, lugar.areas.y, util, { letra: texto, fundo: cores.acentoClaro, cor: cores.sobreAcentoClaro, raios: (i) => RAIOS[i % 3] });
-  }
-
-  botao(c, `Marque em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.acento, cor: cores.sobreAcento });
-  escreverLegal(c, linhasLegais, lugar.legal.y, texto, cores.textoSuave);
-}
-
-async function mosaico(c, f, dados, t, foto) {
-  const { desenho } = dados;
-  const { cores, titulos, texto } = desenho;
-  const util = f.largura - MARGEM * 2;
-  const tamanho = 86 * f.escala;
-  const fontes = { normal: fonte(titulos, tamanho, { peso: 700 }), destaque: fonte(titulos, tamanho, { peso: 700 }) };
-  const mensagem = quebrar(c, t.mensagem, util, fontes);
-  const linhasLegais = legal(c, dados, texto);
-  const lugar = disporComEspaco(f, [
-    { id: 'cabecalho', altura: 40 },
-    { id: 'visual', antes: 30, altura: 'resto' },
-    { id: 'mensagem', antes: 52, altura: mensagem.length * tamanho * 1.02 },
-    ...(t.areas.length ? [{ id: 'areas', antes: 28, altura: 60, opcional: true }] : []),
-    { id: 'rodape', antes: 36, altura: 150 },
-    { id: 'legal', antes: 22, altura: linhasLegais.length * 44 },
-  ]);
-
-  c.fillStyle = cores.fundo;
-  c.fillRect(0, 0, f.largura, f.altura);
-
-  // O bloco de cor de cima, até ao fundo da imagem, com uma faixa de azulejos gerados
-  const { y: yv, h: hv } = lugar.visual;
-  const fimDoBloco = yv + hv;
-  c.fillStyle = cores.bloco1;
-  c.fillRect(0, 0, f.largura, fimDoBloco);
-  const alturaDaFaixa = (f.largura / proporcao(desenho.azulejos));
-  await desenharSvg(c, desenho.azulejos, 0, fimDoBloco - alturaDaFaixa, f.largura, alturaDaFaixa);
-
-  // O sobretítulo, com o quadrado como separador
-  const rotulo = t.rotulo.toUpperCase().replace(' · ', '  ■  ');
-  let tamanhoRotulo = 24;
-  c.font = fonte(texto, tamanhoRotulo, { peso: 600 });
-  while (tamanhoRotulo > 16 && larguraEspacada(c, rotulo, 2.5) > util) c.font = fonte(texto, (tamanhoRotulo -= 1), { peso: 600 });
-  c.fillStyle = cores.sobreBloco1;
-  espacado(c, rotulo, MARGEM, lugar.cabecalho.y + 28, 2.5);
-
-  // O retrato num azulejo redondo, com uma moldura da cor do fundo (sem retrato, o monograma nos azulejos dele)
-  const diametro = Math.min(hv - 10, util * 0.82);
-  const cx = f.largura / 2;
-  const cy = fimDoBloco - diametro / 2 - 5;
-  c.fillStyle = cores.fundo;
-  c.beginPath();
-  c.arc(cx, cy, diametro / 2 + 14, 0, Math.PI * 2);
-  c.fill();
-  c.save();
-  c.beginPath();
-  c.arc(cx, cy, diametro / 2, 0, Math.PI * 2);
-  c.clip();
-  if (foto) cobrir(c, foto, cx - diametro / 2, cy - diametro / 2, diametro, diametro);
-  else {
-    c.fillStyle = cores.bloco3;
-    c.fillRect(cx - diametro / 2, cy - diametro / 2, diametro, diametro);
-    const larguraGrande = diametro * 0.6;
-    const alturaGrande = larguraGrande / proporcao(desenho.monogramaGrande);
-    await desenharSvg(c, desenho.monogramaGrande, cx - larguraGrande / 2, cy - alturaGrande / 2, larguraGrande, alturaGrande);
-  }
-  c.restore();
-
-  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.84, tamanho * 1.02, { fontes, cor: cores.texto, corDestaque: cores.acentoTexto });
-
-  // As áreas em azulejos pequenos
-  if (lugar.areas) pilulas(c, t.areas, MARGEM, lugar.areas.y, util, { letra: texto, fundo: cores.bloco3, cor: cores.sobreBloco3, raios: () => 6 });
-
-  // O nome e o endereço num bloco da segunda cor
-  const { y: yr, h: hr } = lugar.rodape;
-  c.fillStyle = cores.bloco2;
-  c.beginPath();
-  c.roundRect(MARGEM, yr, util, hr, 8);
-  c.fill();
-  const tamanhoNome = caber(c, dados.nome, titulos, 40, util - 72, { peso: 700 });
-  c.fillStyle = cores.sobreBloco2;
-  c.font = fonte(titulos, tamanhoNome, { peso: 700 });
-  c.fillText(dados.nome, MARGEM + 36, yr + 64);
-  const tamanhoEndereco = caber(c, `→  ${dados.endereco}`, texto, 30, util - 72, { peso: 600 });
-  c.font = fonte(texto, tamanhoEndereco, { peso: 600 });
-  c.fillText(`→  ${dados.endereco}`, MARGEM + 36, yr + 116);
-
-  escreverLegal(c, linhasLegais, lugar.legal.y, texto, cores.textoSuave);
-}
-
-async function essencial(c, f, dados, t, foto) {
-  const { desenho } = dados;
-  const { cores, titulos, texto } = desenho;
-  const util = f.largura - MARGEM * 2;
-  const tamanho = 82 * f.escala;
-  const fontes = { normal: fonte(titulos, tamanho, { peso: 800 }), destaque: fonte(titulos, tamanho, { peso: 800 }) };
-  const mensagem = quebrar(c, t.mensagem, util, fontes);
-  const linhasLegais = legal(c, dados, texto);
-  const lugar = disporComEspaco(f, [
-    { id: 'cabecalho', altura: 84 },
-    { id: 'visual', antes: 40, altura: 'resto' },
-    { id: 'estado', antes: 36, altura: 64 },
-    { id: 'mensagem', antes: 28, altura: mensagem.length * tamanho * 1.06 },
-    ...(t.areas.length ? [{ id: 'areas', antes: 16, altura: 40, opcional: true }] : []),
-    { id: 'rodape', antes: 36, altura: 88 },
-    { id: 'legal', antes: 24, altura: linhasLegais.length * 44 },
-  ]);
-
-  c.fillStyle = cores.fundo;
-  c.fillRect(0, 0, f.largura, f.altura);
-
-  // O cabeçalho: o monograma no quadrado do acento, o nome e o título
-  const { y: yc } = lugar.cabecalho;
-  await desenharSvg(c, desenho.monograma, MARGEM, yc + 2, 80, 80);
-  const x = MARGEM + 100;
-  const tamanhoNome = caber(c, dados.nome, titulos, 38, f.largura - MARGEM - x, { peso: 700 });
-  c.fillStyle = cores.texto;
-  c.font = fonte(titulos, tamanhoNome, { peso: 700 });
-  c.fillText(dados.nome, x, yc + 38);
-  const tamanhoRotulo = caber(c, t.rotulo, texto, 26, f.largura - MARGEM - x);
-  c.fillStyle = cores.textoSuave;
-  c.font = fonte(texto, tamanhoRotulo);
-  c.fillText(t.rotulo, x, yc + 76);
-
-  // A imagem num cartão de cantos redondos (sem retrato, o monograma grande)
-  const { y: yv, h: hv } = lugar.visual;
-  c.save();
-  c.beginPath();
-  c.roundRect(MARGEM, yv, util, hv, 36);
-  c.clip();
-  if (foto) cobrir(c, foto, MARGEM, yv, util, hv);
-  else {
-    c.fillStyle = cores.superficie;
-    c.fillRect(MARGEM, yv, util, hv);
-    const lado = Math.min(hv, util) * 0.46;
-    await desenharSvg(c, desenho.monogramaGrande, f.largura / 2 - lado / 2, yv + hv / 2 - lado / 2, lado, lado);
-  }
-  c.restore();
-
-  // O estado das vagas, como no site: um ponto da cor e o texto
-  const { y: ye, h: he } = lugar.estado;
-  c.font = fonte(texto, 28, { peso: 600 });
-  const larguraEstado = c.measureText(t.estado).width + 96;
   c.fillStyle = cores.superficie;
-  c.beginPath();
-  c.roundRect(MARGEM, ye, larguraEstado, he, he / 2);
-  c.fill();
-  c.fillStyle = cores[COR_DO_ESTADO[dados.vagas] ?? 'vagasSim'];
-  c.beginPath();
-  c.arc(MARGEM + 38, ye + he / 2, 10, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = cores.texto;
-  c.fillText(t.estado, MARGEM + 64, ye + he / 2 + 10);
-
-  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.86, tamanho * 1.06, { fontes, cor: cores.texto, corDestaque: cores.acentoTexto });
-
-  if (lugar.areas) {
-    c.fillStyle = cores.textoSuave;
-    c.font = fonte(texto, caber(c, t.areas.join(' · '), texto, 30, util));
-    c.fillText(t.areas.join(' · '), MARGEM, lugar.areas.y + 30);
+  c.fillRect(0, 0, f.largura, f.altura);
+  c.fillStyle = cores.bloco3;
+  c.fillRect(0, 0, f.largura, lugar.fimDoBloco.y);
+  const h = lugar.visual.h;
+  const larguraDaFoto = foto ? Math.round(f.largura * 0.5) : 0;
+  if (foto) {
+    c.save();
+    c.beginPath();
+    c.rect(f.largura - larguraDaFoto, 0, larguraDaFoto, h);
+    c.clip();
+    cobrir(c, foto, f.largura - larguraDaFoto, 0, larguraDaFoto, h);
+    c.restore();
   }
-
-  botao(c, `Marcar em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.acento, cor: cores.sobreAcento, raio: 18 });
+  const suave = misturar(cores.sobreBloco3, cores.bloco3, 0.16);
+  escreverNome(c, dados, t, MARGEM, h - 84, f.largura - larguraDaFoto - MARGEM - (foto ? 36 : MARGEM), { peso: 600, cor: cores.sobreBloco3, corSuave: suave, tamanho: 46 });
+  escreverLinhas(c, mensagem, MARGEM, lugar.mensagem.y + tamanho * 0.82, tamanho * 1.05, { fontes, cor: cores.sobreBloco3 });
+  if (lugar.areas) {
+    areas.forEach((area, i) => {
+      const y = lugar.areas.y + i * 78;
+      c.fillStyle = cores.texto;
+      c.font = fonte(texto, 36, { peso: 600 });
+      c.fillText(area, MARGEM, y + 52);
+      c.fillStyle = cores.linha;
+      c.fillRect(MARGEM, y + 76, util, 2);
+    });
+  }
+  botao(c, `Marcar em ${dados.endereco}`, MARGEM, lugar.rodape.y, { letra: texto, fundo: cores.acento, cor: cores.sobreAcento, raio: 3 });
   escreverLegal(c, linhasLegais, lugar.legal.y, texto, cores.textoSuave);
 }
 
-const COMPOSICOES = { editorial, atelier, mosaico, essencial };
+const COMPOSICOES = { lado, tarde, indice };
 
 /**
  * A imagem das vagas, em PNG. dados: { nome, titulo, cidade, online, areas, fotografia (o endereço da imagem, ou ''), foco,
- * vagas, clinica, endereco, identificacao, desenho (lib/sites/pecas.js, desenhoDasPecas) }.
+ * espaco (se a fotografia é do espaço, e não de uma pessoa), vagas, clinica, endereco, identificacao, desenho (lib/sites/pecas.js, desenhoDasPecas) }.
  */
 export async function desenharImagemDasVagas(formato, dados) {
   const f = FORMATOS[formato];
@@ -586,6 +479,6 @@ export async function desenharImagemDasVagas(formato, dados) {
   tela.height = f.altura;
   const c = tela.getContext('2d');
   c.textBaseline = 'alphabetic';
-  await (COMPOSICOES[dados.desenho.familia] ?? essencial)(c, f, dados, textosDaImagem(dados), foto);
+  await (COMPOSICOES[dados.desenho.familia] ?? comum)(c, f, dados, textosDaImagem(dados), foto);
   return new Promise((resolver) => tela.toBlob(resolver, 'image/png'));
 }

@@ -48,8 +48,8 @@ const RESTO_DA_EXPERIENCIA = {
   sobre: 'Acompanho adultos em momentos de ansiedade, stress e mudança, em Braga e online, por videochamada.',
 };
 
-// Os sites de exemplo que as peças mostram além do da Inês (app/modelos/exemplos/<nome>.json): a Sofia (Sala, Lisboa), o
-// Duarte (Atelier, Porto), a Marta (Caderno, Aveiro) e a Beatriz (Essencial, Coimbra)
+// Os sites de exemplo que as peças mostram além do da Inês (app/modelos/exemplos/<nome>.json): a Sofia (Tarde, Lisboa), o
+// Duarte (Lado, Porto), a Marta (Caderno, Aveiro) e a Beatriz (Índice, Coimbra)
 const EXEMPLOS_DA_PAGINA = ['sofia', 'duarte', 'marta', 'beatriz'];
 
 // As quatro famílias da story 26, pela ordem do vídeo (videos.js e pecas.cjs), cada uma com a sua cor

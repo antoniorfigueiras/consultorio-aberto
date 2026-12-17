@@ -1766,6 +1766,21 @@ section:nth-of-type(odd) {
 }
 
 /* O movimento */
+/* Nos portáteis pequenos, a porta cede espaço à frase */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .entrada__grelha {
+    gap: 32px;
+  }
+
+  .entrada__cena {
+    --porta-l: 290px;
+  }
+
+  .entrada h1 {
+    font-size: 40px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* À chegada */
   @keyframes sala-abrir {

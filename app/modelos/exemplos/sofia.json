@@ -8,10 +8,10 @@
     "ers": "E000000",
     "nif": "000000000",
     "identidade": {
-      "familia": "sala",
+      "familia": "tarde",
       "semente": "sofia-exemplo",
-      "matiz": 38,
-      "croma": 0.085,
+      "matiz": 56,
+      "croma": 0.05,
       "estrategia": "analoga",
       "intensidade": "suave",
       "variantes": {
@@ -19,9 +19,9 @@
       }
     },
     "galeria": [
-      "sofia-exemplo-1.jpg",
       "sofia-exemplo-2.jpg",
-      "sofia-exemplo-3.jpg"
+      "sofia-exemplo-3.jpg",
+      "sofia-exemplo-1.jpg"
     ],
     "frase": "Um espaço para pensar com calma, em Lisboa.",
     "apresentacao": "Acompanho adultos no luto, nas mudanças de vida e nas relações. Consultas no consultório, em Campo de Ourique.",
@@ -81,17 +81,17 @@
       "Relações familiares": "Olhar para os lugares que cada um ocupa na família e para o que se repete de geração em geração."
     },
     "comoTrabalho": [
-      "As consultas são uma conversa, sem guião. Começamos pelo que traz nesse dia e vamos ligando os fios.",
-      "De tempos a tempos, paramos para ver juntos o que mudou e o que ainda falta."
+      "Não levo perguntas preparadas. Começamos pelo que traz nesse dia, mesmo que lhe pareça pouco importante.",
+      "De três em três meses, mais ou menos, paramos para ver o que mudou e se faz sentido continuar."
     ],
     "comoChegar": [
       "O consultório fica num rés do chão, com entrada direta da rua. Toque à campainha e espere na sala da entrada.",
       "O elétrico 28 e o autocarro 709 param a dois minutos. Há estacionamento pago nas ruas à volta."
     ],
     "naoAcompanho": [
-      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Crianças e adolescentes: tenho colegas em Lisboa a quem posso encaminhar",
       "Relatórios para tribunal",
-      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+      "Consumo de álcool ou de drogas: há equipas preparadas para isso, e digo-lhe onde"
     ],
     "perguntas": [
       {
@@ -103,12 +103,17 @@
         "resposta": "Pode. A primeira consulta serve para isso mesmo, e no fim decide se quer continuar."
       }
     ],
-    "primeiraConsulta": "Na primeira consulta, conta-me o que a traz ou o traz cá, pela ordem que quiser. No fim, digo-lhe como costumo trabalhar e combinamos se faz sentido continuar.",
+    "primeiraConsulta": "Pode começar por onde quiser, e não precisa de trazer a história arrumada. Há quem chore e há quem fale de tudo menos do que o trouxe cá. As duas coisas são normais. Antes de sair, digo-lhe como trabalho, e decide com calma se quer voltar.",
     "desde": "2012",
-    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
+    "perguntasOcultas": [
+      "profissao:como sei se preciso de um psicologo",
+      "profissao:o que conto nas consultas fica entre nos",
+      "profissao:quantas consultas vou precisar",
+      "profissao:e se nao me sentir a vontade"
+    ],
     "sobre": [
-      "Sou psicóloga clínica e trabalho com adultos, sobretudo em momentos de perda e de mudança.",
-      "Gosto de trabalhar devagar: há coisas que precisam de tempo para se dizerem."
+      "Comecei a dar consultas em 2012, num hospital, com pessoas em luto. Quatro anos depois, abri este consultório em Campo de Ourique.",
+      "Estudei um ano em Lyon e também dou consultas em francês. Falo pouco no início: prefiro ouvir primeiro."
     ],
     "morada": "Rua do Exemplo, 24, 1350-000 Lisboa",
     "mapa": "",

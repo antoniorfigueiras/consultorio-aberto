@@ -83,9 +83,10 @@ export default async function Meu({ searchParams }) {
   const quemEscreve = clinica ? `Olá! Escrevo em nome de ${nome}.` : `Olá, sou ${nome}.`;
   const vagasDesde = vagasAtualizadoEm || cliente.publicadoEm || cliente.criadoEm;
   const online = dados.online !== 'nao';
-  // A fotografia da imagem das vagas: o retrato ou, sem ele, a primeira do espaço; numa clínica (sem retrato), a primeira
+  // A fotografia da imagem das vagas: a do espaço, se é com ela que o site abre; senão, o retrato ou, sem ele, a primeira do espaço; numa clínica (sem retrato), a primeira
   // do espaço ou, sem nenhuma, a de alguém da equipa
-  const fotografiaDaImagem = clinica
+  const abreComASala = dados.identidade?.variantes?.inicio === 'sala' && dados.galeria?.[0];
+  const fotografiaDaImagem = clinica || abreComASala
     ? dados.galeria?.[0] || (dados.equipa ?? []).find((membro) => membro.fotografia)?.fotografia || ''
     : fotografia || dados.galeria?.[0] || '';
   const origem = await origemDoPedido();
@@ -147,6 +148,7 @@ export default async function Meu({ searchParams }) {
               fotografia: fotografiaDaImagem ? `/api/fotografias/${fotografiaDaImagem}` : '',
               // O ponto mais importante dela (a cara), para o recorte (lib/imagens/fotografias.js)
               foco: infoDaFotografia(fotografiaDaImagem)?.foco ?? null,
+              espaco: Boolean(fotografiaDaImagem) && fotografiaDaImagem === dados.galeria?.[0],
               identificacao,
               clinica,
               endereco: enderecoCurto(enderecoCompleto(cliente, origem)),

@@ -4730,6 +4730,27 @@ h2 + .seguranca__titulo {
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Proposta Familjen';
+  src: url('/recursos/sites/letras/familjen-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Brygada';
+  src: url('/recursos/sites/letras/brygada-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proposta Franklin';
+  src: url('/recursos/sites/letras/franklin-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 .guia-fotografias {
   display: grid;
   gap: 12px;

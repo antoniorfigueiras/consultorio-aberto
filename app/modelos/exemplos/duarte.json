@@ -8,18 +8,17 @@
     "ers": "E000000",
     "nif": "000000000",
     "identidade": {
-      "familia": "atelier",
+      "familia": "lado",
       "semente": "duarte-exemplo",
-      "matiz": 150,
+      "matiz": 266,
       "croma": 0.07,
-      "estrategia": "complementar",
+      "estrategia": "analoga",
       "intensidade": "suave",
       "variantes": {
         "inicio": "retrato"
       }
     },
     "galeria": [
-      "duarte-exemplo-1.jpg",
       "duarte-exemplo-2.jpg"
     ],
     "fotografia": "duarte-exemplo-retrato.jpg",
@@ -84,21 +83,21 @@
       "Procrastinação": "Adiar raramente é preguiça. Vemos o que está por trás e experimentamos formas de começar."
     },
     "comoTrabalho": [
-      "Trabalho com terapia cognitivo-comportamental e com exercícios para fazer entre consultas, quando fazem sentido.",
-      "Combinamos objetivos no início e voltamos a eles de tempos a tempos, para ver o que mudou."
+      "Escolhemos uma ou duas coisas para trabalhar, em vez de irmos a tudo ao mesmo tempo. Tomo nota e, um mês depois, vemos como estão.",
+      "Entre consultas, pode levar um exercício curto, daqueles que cabem numa viagem de metro. Vêm quase todos da terapia cognitivo-comportamental."
     ],
     "comoChegar": [
       "O consultório fica no 3.º andar, com elevador. Na entrada, toque no 3.º Esquerdo.",
       "A estação de metro da Casa da Música fica a sete minutos a pé."
     ],
     "comoOnline": [
-      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
-      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+      "O preço online é igual ao do consultório, também para estudantes. Recebe o link por email e entra pelo telemóvel ou pelo computador.",
+      "Se divide casa, ponha auscultadores e avise quem lá vive de que precisa de 50 minutos sem interrupções."
     ],
     "naoAcompanho": [
-      "Crianças e adolescentes com menos de 16 anos",
-      "Avaliações psicológicas para concursos ou para a carta de condução",
-      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+      "Menores de 16 anos",
+      "Avaliações psicológicas para concursos públicos",
+      "Dependência do jogo: indico-lhe uma consulta só para isso"
     ],
     "perguntas": [
       {
@@ -110,12 +109,17 @@
         "resposta": "Basta mostrar o cartão de estudante do ensino superior na primeira consulta. O preço mantém-se enquanto estiver a estudar."
       }
     ],
-    "primeiraConsulta": "Na primeira consulta, conversamos sobre o que o trouxe cá e sobre o que gostava que fosse diferente. No fim, proponho-lhe um plano e decidimos juntos.",
+    "primeiraConsulta": "É uma conversa de 50 minutos, sem formulários. Quero saber porque decidiu marcar agora, e não há seis meses, e o que já tentou. Sai daqui com um plano para as primeiras quatro consultas, que podemos mudar pelo caminho.",
     "desde": "2020",
-    "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
+    "perguntasOcultas": [
+      "profissao:como sei se preciso de um psicologo",
+      "profissao:o que conto nas consultas fica entre nos",
+      "profissao:quantas consultas vou precisar",
+      "profissao:e se nao me sentir a vontade"
+    ],
     "sobre": [
-      "Sou psicólogo clínico e trabalho sobretudo com jovens adultos, numa fase em que há muitas decisões para tomar ao mesmo tempo.",
-      "Nas consultas, falo de forma direta e sem palavras difíceis."
+      "Quase todas as pessoas que me procuram têm entre 18 e 30 anos: estão a acabar o curso, a mudar de emprego ou a sair de casa dos pais.",
+      "Antes do consultório, trabalhei no gabinete de apoio ao estudante de uma faculdade do Porto. Falo de forma direta, e pode interromper sempre que eu usar uma palavra difícil."
     ],
     "morada": "Avenida do Exemplo, 310, 4100-000 Porto",
     "mapa": "",

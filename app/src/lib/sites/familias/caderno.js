@@ -1,17 +1,15 @@
-// Família Caderno: o caderno quadriculado em cima da mesa e o quadro de cortiça da sala de espera (maquete aprovada a
-// 9/11/2026: pesquisa/maquetes-familias/caderno.html e caderno.md). Os separadores de índice são o menu; a primeira página
-// tem o nome escrito à mão no cabeçalho da folha e uma colagem (a fotografia com fita-cola, a seta com a anotação, o
-// post-it das vagas com as próximas horas e o do aviso); o botão de marcar é uma etiqueta de cartão; as horas livres
-// ficam num horário da escola; as áreas levam vistos à mão; os serviços são fichas de cartolina com
-// clip; o caminho até à consulta é um percurso tracejado; as perguntas são notas dobradas; os contactos são um anúncio
-// com tiras para arrancar, num quadro de cortiça. Títulos em Fredoka, texto em Figtree e a Caveat só nas anotações
-// curtas. As cores dos papéis são fixas (identidade/paleta.js, PAPEIS_DO_CADERNO); a caneta é o acento de cada site.
+// Família Caderno: o caderno quadriculado, para quem trabalha com crianças e famílias (maquete de 9/11/2026:
+// pesquisa/maquetes-familias/caderno.html e caderno.md). Os separadores de índice são o menu; a primeira página tem o nome
+// escrito no cabeçalho da folha, a fotografia presa com fita-cola e o post-it das vagas com as próximas horas; as horas
+// livres ficam num horário da escola; as áreas levam vistos; os serviços são fichas de cartolina; o caminho até à consulta
+// é um percurso tracejado; os contactos são um anúncio com tiras para arrancar. Títulos em Fredoka, texto em Figtree e a
+// Caveat só no nome. As cores dos papéis são fixas (identidade/paleta.js, PAPEIS_DO_CADERNO); a caneta é o acento de cada
+// site. A 17/12/2026 ficou mais arrumado: tudo direito, e sem setas, anotações nas margens, clips nem etiquetas.
 import { atributos, cru, html } from '../html.js';
 import { ONDE } from '../../agenda/disponibilidade';
-import { emCidade } from '../../textos/cidades.js';
 import { recortes } from '../identidade/padroes.js';
-import { atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atalhoDaHora, atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, proximasHoras, semPartir } from './comuns.js';
+import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
+import { atalhoDaHora, atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, ligacaoDasHoras, paraQuemEmTexto, proximasHoras, semPartir } from './comuns.js';
 
 // Os desenhos à mão, usados várias vezes (a página leva-os uma vez e cada sítio usa-os com <use>)
 const DESENHOS = cru(
@@ -24,7 +22,6 @@ const DESENHOS = cru(
     '<symbol id="d-telefone" viewBox="0 0 24 24"><path d="M6.7 3.6l2.5-.3 1.6 4-2 1.7c1 2.2 2.6 3.8 4.8 4.8l1.6-2 4 1.6-.3 2.5c-.2 1.3-1.3 2.2-2.6 2.1C9.7 17.6 4.6 12.5 4.5 6.2c0-1.3.9-2.4 2.2-2.6z"/></symbol>' +
     '<symbol id="d-mensagem" viewBox="0 0 24 24"><path d="M4.4 5.4c5-.4 10.1-.4 15.2 0 .4 3.6.4 7.2 0 10.7-3.4.2-6.8.2-10.2.1l-4.6 3.6.3-3.7c-.6-3.6-.8-7.1-.7-10.7z"/></symbol>' +
     '<symbol id="d-seta-curta" viewBox="0 0 40 20"><path d="M3 11.2c10-1.9 20.4-2.2 31-.9"/><path d="M27.6 4.4l7 6-6.6 5.8"/></symbol>' +
-    '<symbol id="d-clip" viewBox="0 0 26 62"><path d="M9 22v24a4 4 0 0 0 8 0V10.5a6 6 0 0 0-12 0V50a8 8 0 0 0 16 0V18"/></symbol>' +
     '</svg>',
 );
 const desenho = (nome, classe = '') => cru(`<svg class="desenho${classe ? ` ${classe}` : ''}" aria-hidden="true" focusable="false"><use href="#d-${nome}"/></svg>`);
@@ -32,9 +29,7 @@ const desenho = (nome, classe = '') => cru(`<svg class="desenho${classe ? ` ${cl
 // O visto à mão (com pathLength, para se desenhar ao descer)
 const VISTO = cru('<svg class="visto" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M5.5 15.5c2.6 1.6 4.6 4.1 6.3 7.6 3.3-8.2 8.4-15 15.2-20.6"/></svg>');
 
-// A seta à mão da colagem, com a anotação ao lado, e a do tracejado entre as paragens do percurso (de pé no telemóvel,
-// deitado no computador)
-const SETA_DA_COLAGEM = cru('<svg class="seta" viewBox="0 0 120 88" aria-hidden="true" focusable="false"><path class="desenho" pathLength="1" d="M104 4c-1 24-15 44-38 55-14 7-31 10-50 10"/><path class="desenho" pathLength="1" d="M29 57L15 69l15 9"/></svg>');
+// O tracejado entre as paragens do percurso (de pé no telemóvel, deitado no computador)
 const TRACOS = [
   ['M13 2c8 16-8 30 0 48s-8 32 0 48', 'M2 13c16-10 30 10 48 0s32 10 48 0'],
   ['M13 2c-8 16 8 30 0 48s8 32 0 48', 'M2 13c16 10 30-10 48 0s32-10 48 0'],
@@ -56,32 +51,6 @@ const diaDoPostIt = (horario) => `${horario.dia.split(/[-,]/)[0]}, ${Number(hora
 const eOnline = (horario) => horario.onde === ONDE.online || horario.onde.endsWith(` · ${ONDE.online}`);
 // Numa clínica, o primeiro nome de quem dá a hora (horario.onde: "Ana Primeira · No consultório")
 const quemDaHora = (ctx, horario) => (ctx.clinica && horario.onde.includes(' · ') ? primeiroNome(horario.onde.split(' · ')[0]) : '');
-
-/**
- * O marcador fluorescente por trás das áreas que o texto nomeia («…na ansiedade, nas dificuldades de aprendizagem…»):
- * só palavras inteiras, até quatro, pela ordem do texto. Sem nenhuma, o texto fica como está.
- */
-function comMarcador(texto, palavras) {
-  const baixo = texto.toLowerCase();
-  const achados = [];
-  for (const palavra of palavras) {
-    const alvo = String(palavra).toLowerCase().trim();
-    const i = alvo.length > 3 ? baixo.indexOf(alvo) : -1;
-    if (i < 0) continue;
-    const fim = i + alvo.length;
-    const inteira = (i === 0 || !/\p{L}/u.test(baixo[i - 1])) && (fim >= baixo.length || !/\p{L}/u.test(baixo[fim]));
-    if (inteira && !achados.some(([a, b]) => i < b && fim > a)) achados.push([i, fim]);
-  }
-  const escolhidos = achados.sort((a, b) => a[0] - b[0]).slice(0, 4);
-  const partes = [];
-  let ate = 0;
-  for (const [a, b] of escolhidos) {
-    partes.push(html`${texto.slice(ate, a)}<span class="marcado">${texto.slice(a, b)}</span>`);
-    ate = b;
-  }
-  partes.push(html`${texto.slice(ate)}`);
-  return partes;
-}
 
 // ---------- Os separadores de índice: o menu (uma fila no telemóvel; a borda direita do caderno, no computador) ----------
 // Cada um com a sua cor (os separadores fixos da família). Os "largos" só aparecem no computador, onde há espaço.
@@ -111,17 +80,13 @@ function cabecalho(ctx, opcoes = {}) {
 </header>`;
 }
 
-// O botão principal: uma etiqueta de cartão, com o furo e o fio (o fio e a ponta são desenhados no CSS)
-const etiqueta = ({ texto, link, contacto }) =>
-  html`<a class="botao botao--acento etiqueta" href="${link}"${atributos({ 'data-contacto': contacto })}><span class="etiqueta__furo" aria-hidden="true"></span>${texto}</a>`;
 // O outro contacto, a tinta, com o desenho do que faz
 const DESENHO_DO_CONTACTO = { telefone: 'telefone', whatsapp: 'mensagem', marcacao: 'seta-curta', lista: 'mensagem', rede: 'seta-curta' };
 const ligacaoAMao = ({ texto, link, contacto }) =>
   html`<a class="a-tinta" href="${link}"${atributos({ 'data-contacto': contacto })}>${desenho(DESENHO_DO_CONTACTO[contacto] ?? 'seta-curta')}${texto}</a>`;
 
-// O título de uma secção, com a anotação na margem (só no computador, onde a margem é larga)
-const titulo = (id, texto, naMargem = '') =>
-  html`${naMargem ? html`<p class="na-margem mao" aria-hidden="true">${naMargem}</p>` : ''}<h2 id="t-${id}">${texto}</h2>`;
+// O título de uma secção
+const titulo = (id, texto) => html`<h2 id="t-${id}">${texto}</h2>`;
 
 // Duas secções lado a lado no computador (no telemóvel, uma por baixo da outra); com uma só, fica sozinha
 const lado = (partes) => {
@@ -137,33 +102,27 @@ function renderizar(ctx) {
   // ---------- A abertura: a primeira página do caderno (no computador, o caderno aberto, com a espiral ao meio) ----------
   // A ordem do HTML é a do telemóvel (e a do teclado): o cabeçalho da folha, a colagem, a frase, a etiqueta de marcar e o
   // texto. No computador, a colagem passa para a página da direita.
-  const lugar = ctx.cidade ? emCidade(ctx.cidade) : ctx.online ? 'online' : '';
   let colada;
-  let rotulo;
   if (inicio === 'retrato' && ctx.clinica) {
-    // Numa clínica, as caras da equipa, cada uma numa fotografia com fita-cola e o primeiro nome escrito por baixo
+    // Numa clínica, as caras da equipa, com o primeiro nome por baixo
     const caras = carasDaEquipa(ctx, 3);
     colada = html`<div class="colagem__caras colagem__caras--${caras.length}">${caras.map(
-      (membro, i) => html`<figure class="colada colada--cara"><span class="fita" aria-hidden="true"></span>${imagemHtml(membro.imagem, { tamanhos: '(min-width: 960px) 150px, 30vw', prioridade: i === 0, largura: 300, altura: 375 })}<figcaption class="mao" aria-hidden="true">${primeiroNome(membro.nome)}</figcaption></figure>`,
+      (membro, i) => html`<figure class="colada colada--cara">${imagemHtml(membro.imagem, { tamanhos: '(min-width: 960px) 150px, 30vw', prioridade: i === 0, largura: 300, altura: 375 })}<figcaption aria-hidden="true">${primeiroNome(membro.nome)}</figcaption></figure>`,
     )}</div>`;
-    rotulo = 'a equipa';
   } else if (inicio === 'retrato' || inicio === 'sala') {
     const fotografia = inicio === 'retrato' ? ctx.imagens.retrato : { ...ctx.imagens.galeria[0], alt: '' };
-    colada = html`<figure class="colada"><span class="fita fita--esq" aria-hidden="true"></span><span class="fita fita--dir" aria-hidden="true"></span>${imagemHtml(fotografia, { tamanhos: '(min-width: 960px) 260px, 54vw', prioridade: true, largura: 520, altura: 650 })}</figure>`;
-    rotulo = inicio === 'retrato' ? primeiroNome(ctx.nome) : ctx.clinica ? 'a clínica' : 'a sala';
+    colada = html`<figure class="colada"><span class="fita" aria-hidden="true"></span>${imagemHtml(fotografia, { tamanhos: '(min-width: 960px) 460px, 46vw', prioridade: true, largura: 920, altura: 920 })}</figure>`;
   } else {
     // Sem fotografia: o monograma num cartão colado sobre recortes de papel gerados (nunca imagens geradas por IA)
-    colada = html`<figure class="colada colada--monograma"><span class="fita fita--esq" aria-hidden="true"></span><span class="fita fita--dir" aria-hidden="true"></span><span class="colada__recortes" aria-hidden="true">${cru(recortes(`${semente}|colagem`))}<span class="colada__monograma">${cru(ctx.identidade.monograma)}</span></span></figure>`;
-    rotulo = ctx.clinica ? 'a clínica' : primeiroNome(ctx.nome);
+    colada = html`<figure class="colada colada--monograma"><span class="fita" aria-hidden="true"></span><span class="colada__recortes" aria-hidden="true">${cru(recortes(`${semente}|colagem`))}<span class="colada__monograma">${cru(ctx.identidade.monograma)}</span></span></figure>`;
   }
-  const anotacao = [rotulo, lugar].filter(Boolean).join(', ');
 
-  // O post-it das vagas: o estado escrito à mão e as próximas três horas livres (atalhos para as da secção)
+  // O post-it das vagas: o estado e as próximas três horas livres (atalhos para as da secção)
   const horas = proximasHoras(ctx, 3);
   const postItVagas =
     ctx.vagas.texto || horas.length
       ? html`<div class="post-it post-it--vagas">${
-          ctx.vagas.texto ? html`<p class="post-it__vagas mao"><span class="ponto ponto--${ctx.vagas.estado}" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''
+          ctx.vagas.texto ? html`<p class="post-it__vagas"><span class="ponto ponto--${ctx.vagas.estado}" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''
         }${
           horas.length
             ? html`<div class="post-it__proximas" data-com-horarios><p class="post-it__rotulo">Próximas horas livres</p><ol class="post-it__horas">${horas.map((horario) => {
@@ -175,29 +134,28 @@ function renderizar(ctx) {
       : '';
   // O post-it do aviso (férias, ausências), cor-de-rosa: aparece e some com as datas, como o aviso do topo
   const postItAviso = ctx.aviso
-    ? html`<aside class="post-it post-it--rosa" aria-label="Aviso"${atributosDoAviso(ctx.aviso)}><p class="post-it__titulo mao" aria-hidden="true">aviso</p><p>${ctx.aviso.texto}</p></aside>`
+    ? html`<aside class="post-it post-it--rosa" aria-label="Aviso"${atributosDoAviso(ctx.aviso)}><p class="post-it__titulo" aria-hidden="true">Aviso</p><p>${ctx.aviso.texto}</p></aside>`
     : '';
 
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
   const partes = [
     DESENHOS,
     html`<section class="rosto rosto--${inicio}" id="inicio" aria-labelledby="t-inicio">
-  <p class="folha-nome"><span class="folha-nome__rotulo">Nome</span> <span class="folha-nome__nome mao">${ctx.nome}</span> <span class="folha-nome__titulo mao">· ${minuscula(ctx.titulo)}</span></p>
+  <p class="folha-nome"><span class="folha-nome__rotulo">Nome</span> <span class="folha-nome__nome mao">${ctx.nome}</span> <span class="folha-nome__titulo mao">${minuscula(ctx.titulo)}</span></p>
   <div class="colagem">
     ${colada}
-    <p class="anotacao mao" aria-hidden="true"><span class="anotacao__texto">${anotacao}</span>${SETA_DA_COLAGEM}</p>
     ${postItVagas}
     ${postItAviso}
   </div>
   <h1 id="t-inicio">${semPartir(ctx.frase)}</h1>
-  <div class="acoes acoes--rosto">${etiqueta(ctx.botoes.principal)}${ligacaoAMao(ctx.botoes.secundario)}</div>
-  <div class="rosto__texto"><p>${comMarcador(ctx.apresentacao, ctx.areas)}</p>${linguas}</div>
+  <div class="acoes acoes--rosto">${botao('botao--acento', ctx.botoes.principal)}${ligacaoAMao(ctx.botoes.secundario)}</div>
+  <div class="rosto__texto"><p>${ctx.apresentacao}</p>${linguas}</div>
   <ul class="rotulos" aria-label="Em resumo">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul>
   <span class="argolas" aria-hidden="true"></span>
 </section>`,
   ];
 
-  // ---------- A folha: as secções, numa folha quadriculada com uma margem larga para as anotações ----------
+  // ---------- A folha: as secções, numa folha quadriculada ----------
   const folha = [];
 
   // Os horários livres: um horário da escola, com uma coluna por dia (o cabeçalho na cor de um separador) e as horas
@@ -214,7 +172,7 @@ function renderizar(ctx) {
     folha.push(
       seccao(
         'horarios',
-        html`${titulo('horarios', 'Horários livres', 'próximos dias')}<p class="intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
+        html`${titulo('horarios', 'Horários livres')}<p class="intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
       ${escolhaDeQuem(ctx)}
       <ul class="horario">${dias.map(
         ({ dia, horario, horas: doDia }, i) => html`<li class="horario__dia separador--${(i % 5) + 1}"><p class="horario__cabeca"><span aria-hidden="true">${DIAS[new Date(`${dia}T12:00:00Z`).getUTCDay()]}</span><b aria-hidden="true">${Number(dia.slice(8, 10))}</b><span class="so-leitor">${horario.dia}</span></p><ul class="horario__vagas">${doDia.map((hora) => {
@@ -222,7 +180,7 @@ function renderizar(ctx) {
           return html`<li${atributosDaHora(hora)}><a href="${hora.link}" data-contacto="horario">${hora.hora}${pormenor.map((parte) => html`<small aria-hidden="true">${parte}</small>`)}<span class="so-leitor">, ${hora.onde}</span></a></li>`;
         })}</ul></li>`,
       )}</ul>
-      ${algumaOnline && algumaNoConsultorio ? html`<p class="legenda">As horas com «online» são por videochamada; as outras, no consultório.</p>` : ''}`,
+      ${algumaOnline && algumaNoConsultorio ? html`<p class="legenda">As horas com «online» são por videochamada; as outras, ${ctx.clinica ? 'na clínica' : 'no consultório'}.</p>` : ''}`,
         { extra: { 'data-com-horarios': true } },
       ),
     );
@@ -241,7 +199,7 @@ function renderizar(ctx) {
     );
   }
 
-  // A equipa: uma ficha por pessoa, com a fotografia colada (ou as iniciais num post-it)
+  // A equipa: uma ficha por pessoa, com a fotografia colada (ou as iniciais)
   if (ctx.equipa.length) {
     folha.push(
       seccao(
@@ -249,22 +207,22 @@ function renderizar(ctx) {
         html`${titulo('equipa', 'A equipa')}<ul class="fichas-equipa">${ctx.equipa.map(
           (membro) => html`<li class="ficha-pessoa">${
             membro.imagem
-              ? html`<figure class="colada colada--pessoa"><span class="fita" aria-hidden="true"></span>${imagemHtml(membro.imagem, { tamanhos: '120px', largura: 240, altura: 300 })}</figure>`
+              ? html`<figure class="colada colada--pessoa">${imagemHtml(membro.imagem, { tamanhos: '120px', largura: 240, altura: 300 })}</figure>`
               : html`<span class="ficha-pessoa__iniciais" aria-hidden="true">${membro.iniciais}</span>`
           }<div class="ficha-pessoa__texto"><h3>${membro.nome}</h3><p class="ficha-pessoa__titulo">${membro.titulo}</p><p class="ficha-pessoa__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
             membro.sobre ? html`<p>${membro.sobre}</p>` : ''
-          }${membro.areas?.length ? html`<p class="ficha-pessoa__areas">${membro.areas.join(' · ')}</p>` : ''}</div></li>`,
+          }${membro.areas?.length ? html`<p class="ficha-pessoa__areas">${membro.areas.join(' · ')}</p>` : ''}${ligacaoDasHoras(ctx, membro)}</div></li>`,
         )}</ul>`,
       ),
     );
   }
 
-  // As consultas: fichas de cartolina presas com um clip (o nome, a duração com um relógio e o preço) e os dados práticos
+  // As consultas: fichas de cartolina (o nome, a duração com um relógio e o preço) e os dados práticos
   folha.push(
     seccao(
       'consultas',
-      html`${titulo('consultas', voz.sessoes, 'preços')}<ul class="cartolinas">${ctx.servicos.map(
-        (servico) => html`<li class="cartolina">${desenho('clip', 'cartolina__clip')}<h3>${servico.nome}</h3><p class="cartolina__dados">${
+      html`${titulo('consultas', voz.sessoes)}<ul class="cartolinas">${ctx.servicos.map(
+        (servico) => html`<li class="cartolina"><h3>${servico.nome}</h3><p class="cartolina__dados">${
           servico.duracao ? html`<span class="cartolina__duracao">${desenho('relogio')}${servico.duracao}</span>` : html`<span></span>`
         }${servico.preco ? html`<span class="cartolina__preco">${servico.preco}</span>` : ''}</p>${
           servico.modo || servico.nota ? html`<p class="cartolina__nota">${[servico.modo, servico.nota].filter(Boolean).join('. ')}</p>` : ''
@@ -293,11 +251,11 @@ function renderizar(ctx) {
     folha.push(
       seccao(
         'caminho',
-        html`${titulo('caminho', voz.espaco, ctx.cidade || 'o caminho')}${
+        html`${titulo('caminho', voz.espaco)}${
           paragens.length
             ? html`<ol class="percurso percurso--${paragens.length}">${paragens.map(
                 (paragem, i) => html`<li class="paragem${paragem.ou ? ' paragem--ou' : ''}"><span class="paragem__marca" aria-hidden="true">${desenho(paragem.desenho)}${i < paragens.length - 1 ? traco(i) : ''}</span><div class="paragem__texto">${
-                  paragem.ou ? html`<span class="ou mao" aria-hidden="true">ou</span>` : ''
+                  paragem.ou ? html`<span class="ou" aria-hidden="true">ou</span>` : ''
                 }${paragem.titulo ? html`<h3>${paragem.titulo}</h3>` : ''}${paragem.texto ? html`<p>${semPartir(paragem.texto)}</p>` : ''}${
                   paragem.mapa ? html`<p><a href="${paragem.mapa}" rel="noopener">Ver no mapa</a></p>` : ''
                 }${paragem.online ? html`<p><a href="#online">Como são as ${voz.sessoes.toLowerCase()} online</a></p>` : ''}</div></li>`,
@@ -306,7 +264,7 @@ function renderizar(ctx) {
         }${
           galeria.length
             ? html`<ul class="coladas coladas--${galeria.length}">${galeria.map(
-                (foto) => html`<li><figure class="colada"><span class="fita fita--esq" aria-hidden="true"></span><span class="fita fita--dir" aria-hidden="true"></span>${imagemHtml(foto, { tamanhos: '(min-width: 960px) 300px, 80vw', largura: 600, altura: 450 })}</figure></li>`,
+                (foto) => html`<li><figure class="colada">${imagemHtml(foto, { tamanhos: '(min-width: 960px) 300px, 80vw', largura: 600, altura: 450 })}</figure></li>`,
               )}</ul>`
             : ''
         }`,
@@ -320,7 +278,7 @@ function renderizar(ctx) {
   // A primeira consulta e as consultas online, lado a lado no computador
   folha.push(
     lado([
-      ctx.primeiraConsulta && seccao('primeira-consulta', html`${titulo('primeira-consulta', voz.primeira, '1.ª vez')}<div class="texto"><p>${ctx.primeiraConsulta}</p></div>`),
+      ctx.primeiraConsulta && seccao('primeira-consulta', html`${titulo('primeira-consulta', voz.primeira)}<div class="texto"><p>${ctx.primeiraConsulta}</p></div>`),
       ctx.passosOnline.length &&
         seccao(
           'online',
@@ -328,7 +286,7 @@ function renderizar(ctx) {
             ctx.comoOnline.length
               ? html`<div class="texto">${ctx.comoOnline.map((p) => html`<p>${p}</p>`)}</div>`
               : html`<p class="intro">${voz.introOnline}</p><ol class="passos-a-mao">${ctx.passosOnline.map(
-                  (passo, i) => html`<li><span class="passos-a-mao__numero mao" aria-hidden="true">${i + 1}.</span><div><h3>${passo.titulo}</h3><p>${passo.texto}</p></div></li>`,
+                  (passo, i) => html`<li><span class="passos-a-mao__numero" aria-hidden="true">${i + 1}.</span><div><h3>${passo.titulo}</h3><p>${passo.texto}</p></div></li>`,
                 )}</ol>`
           }</div>`,
           { classe: 'com-desenho' },
@@ -336,14 +294,14 @@ function renderizar(ctx) {
     ]),
   );
 
-  // Sobre: o texto e a formação numa ficha pautada, presa com fita-cola; e quando não é a pessoa certa, ao lado
+  // Sobre: o texto e a formação numa ficha pautada; e quando não é a pessoa certa, ao lado
   folha.push(
     lado([
       ctx.sobre.length &&
         seccao(
           'sobre',
           html`${titulo('sobre', voz.sobre)}<div class="texto">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
-            ctx.formacao.length ? html`<div class="pautada"><span class="fita" aria-hidden="true"></span><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></div>` : ''
+            ctx.formacao.length ? html`<div class="pautada"><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></div>` : ''
           }`,
         ),
       ctx.quandoNao.length && seccao('quando-nao', html`${titulo('quando-nao', voz.quandoNao)}<ul class="desvios">${ctx.quandoNao.map((linha) => html`<li>${desenho('seta-curta')}<span>${linha}</span></li>`)}</ul>`),
@@ -362,18 +320,18 @@ function renderizar(ctx) {
     );
   }
 
-  // As perguntas: notas dobradas, com o canto que se desfaz quando a nota abre (sem JavaScript)
+  // As perguntas, cada uma a abrir e a fechar (sem JavaScript)
   if (ctx.perguntas.length) {
     folha.push(
       seccao(
         'perguntas',
-        html`${titulo('perguntas', 'Perguntas frequentes', 'dúvidas?')}<div class="notas">${ctx.perguntas.map(({ pergunta, resposta }) => html`<details class="nota"><summary>${pergunta}</summary><p>${resposta}</p></details>`)}</div>`,
+        html`${titulo('perguntas', 'Perguntas frequentes')}<div class="notas">${ctx.perguntas.map(({ pergunta, resposta }) => html`<details class="nota"><summary>${pergunta}</summary><p>${resposta}</p></details>`)}</div>`,
       ),
     );
   }
   partes.push(html`<div class="folha">${folha}</div>`);
 
-  // ---------- Os contactos: o quadro de cortiça, com o anúncio de tiras para arrancar ----------
+  // ---------- Os contactos: o anúncio com tiras para arrancar ----------
   // As tiras levam o telefone (numa clínica, o da clínica); sem telefone, o WhatsApp; sem nenhum, não há tiras e o anúncio
   // fica com o email. Só a primeira tira se lê e se alcança com o teclado: as outras são iguais.
   const whatsapp = [ctx.botoes.principal, ...ctx.botoes.contactos].find((opcao) => opcao.contacto === 'whatsapp');
@@ -401,10 +359,10 @@ function renderizar(ctx) {
     html`<section class="quadro" id="contactos" aria-labelledby="t-contactos"><div class="quadro__conteudo">
       <div class="anuncio${paraAsTiras ? '' : ' anuncio--sem-tiras'}">
         <div class="anuncio__papel">
-          <span class="alfinete" aria-hidden="true"></span>
           <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
           ${ctx.botoes.notaContactos ? html`<p class="anuncio__nota">${ctx.botoes.notaContactos}</p>` : ''}
-          <div class="acoes">${etiqueta(primeiroContacto)}${outrosContactos.map(ligacaoAMao)}</div>
+          ${ctx.aviso ? html`<p class="anuncio__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
+          <div class="acoes">${botao('botao--acento', primeiroContacto)}${outrosContactos.map(ligacaoAMao)}</div>
           ${ctx.urgencias ? urgenciasHtml() : ''}
           <dl class="anuncio__dados">
             ${ctx.contactos.telefone ? html`<div><dt>Telefone</dt><dd><a href="${ctx.contactos.telLink}" data-contacto="telefone">${ctx.contactos.telefone}</a></dd></div>` : ''}
@@ -413,21 +371,6 @@ function renderizar(ctx) {
           </dl>
         </div>
         ${tiras}
-      </div>
-      <div class="quadro__lado">
-        <div class="cartao-pautado">
-          <span class="alfinete" aria-hidden="true"></span>
-          ${ctx.horario.length ? html`<h3>Horário</h3><p>${ctx.horario.map((linha, i) => html`${i ? html`<br>` : ''}${linha}`)}</p>` : ''}
-          <h3>Onde</h3><p>${ctx.consultasOnde}</p>
-        </div>
-        ${
-          ctx.vagas.texto || ctx.horarios.length
-            ? html`<div class="post-it post-it--quadro">${ctx.vagas.texto ? html`<p class="post-it__vagas mao"><span class="ponto ponto--${ctx.vagas.estado}" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : ''}${
-                ctx.horarios.length ? html`<a class="post-it__mais mao" href="#horarios" data-com-horarios>ver as horas livres ${desenho('seta-curta')}</a>` : ''
-              }</div>`
-            : ''
-        }
-        ${ctx.aviso ? html`<aside class="post-it post-it--rosa post-it--quadro" aria-label="Aviso"${atributosDoAviso(ctx.aviso)}><p class="post-it__titulo mao" aria-hidden="true">aviso</p><p>${ctx.aviso.texto}</p></aside>` : ''}
       </div>
     </div></section>`,
   );

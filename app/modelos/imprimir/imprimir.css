@@ -493,7 +493,7 @@ body.peca {
   print-color-adjust: exact;
 }
 
-/* Os padrões gerados (identidade/padroes.js) e o monograma em contorno, como no site */
+/* Os azulejos do Mosaico (identidade/padroes.js), como no site */
 .padrao .p1 {
   fill: var(--padrao-1);
 }
@@ -504,22 +504,6 @@ body.peca {
 
 .padrao .p3 {
   fill: var(--padrao-3);
-}
-
-.contorno svg {
-  display: block;
-  width: auto;
-  height: 100%;
-}
-
-.contorno g {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.1;
-}
-
-.contorno path {
-  vector-effect: non-scaling-stroke;
 }
 
 /* ---------- Cartões de visita: 85 × 55 mm ---------- */
@@ -657,44 +641,40 @@ body.peca {
   line-height: 1.25;
 }
 
-/* Editorial: o monograma gigante em contorno, a sair do cartão, como na capa e na contracapa do site */
-.desenho--editorial .cartao .contorno {
-  position: absolute;
-  top: -7mm;
-  right: -7mm;
-  height: 34mm;
-  color: var(--acento);
-  opacity: 0.55;
+/* Editorial: um filete por cima do nome */
+.desenho--editorial .cartao__quem {
+  padding-top: 2.5mm;
+  border-top: 0.3mm solid var(--texto);
 }
 
-.desenho--editorial .cartao--verso .contorno {
-  top: -8mm;
-  right: -10mm;
-  height: 52mm;
+/* Lado: a frente no bloco escuro da ficha, e o verso claro */
+.desenho--lado .cartao--frente {
+  background: var(--bloco-3);
   color: var(--sobre-bloco-3);
-  opacity: 0.16;
 }
 
-/* Atelier: a forma orgânica atrás do canto, e a onda da cor do papel por cima do verso */
-.desenho--atelier .cartao .padrao--forma {
-  position: absolute;
-  top: -14mm;
-  right: -16mm;
-  width: 50mm;
-  height: 44mm;
+.desenho--lado .cartao--frente :is(.cartao__monograma, .cartao__titulo, .cartao__cedula) {
+  color: inherit;
 }
 
-.desenho--atelier .cartao .padrao--onda {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4.5mm;
-  transform: scaleY(-1);
+.desenho--lado .cartao--verso {
+  background: var(--fundo);
+  color: var(--texto);
 }
 
-.desenho--atelier .cartao .padrao--onda .p1 {
-  fill: var(--fundo);
+/* Índice: a frente no bloco escuro do topo, e o verso no tom de água */
+.desenho--indice .cartao--verso {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.desenho--indice .cartao--frente {
+  background: var(--bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+.desenho--indice .cartao--frente :is(.cartao__monograma, .cartao__titulo, .cartao__cedula) {
+  color: inherit;
 }
 
 /* Mosaico: uma coluna de azulejos à direita da frente */
@@ -733,6 +713,18 @@ body.peca {
 
 .desenho--essencial .cartao-grafica--verso {
   background: var(--acento-claro);
+}
+
+:is(.desenho--lado, .desenho--indice) .cartao-grafica:not(.cartao-grafica--verso) {
+  background: var(--bloco-3);
+}
+
+.desenho--lado .cartao-grafica--verso {
+  background: var(--fundo);
+}
+
+.desenho--indice .cartao-grafica--verso {
+  background: var(--superficie);
 }
 
 .cartao-grafica .cartao {
@@ -883,35 +875,23 @@ body.peca {
   text-wrap: pretty;
 }
 
-/* Editorial: o filete duplo de uma capa de revista, em cima */
-.desenho--editorial .cartaz.folha {
-  border-top: 1.2mm solid var(--texto);
-  box-shadow: inset 0 1.4mm 0 var(--fundo), inset 0 1.8mm 0 var(--texto);
-}
-
-/* Atelier: a forma orgânica no canto, a onda em baixo e o painel de cantos redondos */
-.desenho--atelier .cartaz .padrao--forma {
-  position: absolute;
-  top: -28mm;
-  right: -34mm;
-  width: 120mm;
-  height: 104mm;
-}
-
-.desenho--atelier .cartaz .padrao--onda {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+/* Editorial: um filete por baixo do título, como por cima das secções do site */
+.desenho--editorial .cartaz__titulo {
   width: 100%;
-  height: 12mm;
-}
-
-.desenho--atelier .cartaz .padrao--onda .p1 {
-  fill: var(--superficie);
+  padding-bottom: 5mm;
+  border-bottom: 0.4mm solid var(--texto);
 }
 
 .desenho--atelier .cartaz__painel {
-  border-radius: 8mm;
+  border-radius: 70mm 70mm 0 0;
+  padding-top: 18mm;
+}
+
+/* Nas três sóbrias da psicologia, o painel vai de margem a margem */
+.desenho--tarde .cartaz__painel,
+.desenho--lado .cartaz__painel,
+.desenho--indice .cartaz__painel {
+  max-width: none;
 }
 
 /* Mosaico: uma faixa de azulejos em cima, a toda a largura */
@@ -937,7 +917,7 @@ body.peca {
 }
 
 .desenho--essencial .cartaz__painel {
-  border-radius: 6mm;
+  border-radius: 2mm;
   background: var(--acento-claro);
   color: var(--sobre-acento-claro);
 }

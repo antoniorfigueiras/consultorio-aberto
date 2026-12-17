@@ -30,6 +30,11 @@
     hora.querySelector('a').click();
   });
 
+  // Quem já não tem horas (passaram) deixa de ter a ligação para elas, na equipa
+  for (const ligacao of document.querySelectorAll('[data-ver-horas]')) {
+    if (![...document.querySelectorAll('[data-quando]')].some((hora) => hora.dataset.quem === ligacao.dataset.verHoras)) ligacao.parentElement.remove();
+  }
+
   // Numa clínica, «Com quem?» (familias/comuns.js, escolhaDeQuem): «O mais cedo possível» mostra as primeiras 8 horas de
   // todos, e cada pessoa as suas (até 8). Quem já não tem horas (passaram) sai da escolha; com uma pessoa só, não há escolha.
   const comQuem = document.querySelector('[data-com-quem]');
@@ -52,6 +57,11 @@
       comQuem.addEventListener('click', (evento) => {
         const botao = evento.target.closest('[data-quem-escolha]');
         if (botao) mostrar(botao.dataset.quemEscolha);
+      });
+      // «Ver horas livres», na equipa (familias/comuns.js, ligacaoDasHoras): a ligação desce aos horários, e aqui escolhe-se a pessoa
+      document.addEventListener('click', (evento) => {
+        const ligacao = evento.target.closest('a[data-ver-horas]');
+        if (ligacao) mostrar(ligacao.dataset.verHoras);
       });
     }
     mostrar('');
@@ -79,12 +89,14 @@
     const escrever = pedido.querySelector('.pedido__escrever');
     const original = { titulo: titulo.textContent, intro: intro.textContent };
     let hora = null;
-    const abrirComHora = (escolhida) => {
+    let servico = '';
+    const abrirComHora = (escolhida, nomeDoServico = '') => {
       hora = escolhida;
+      servico = nomeDoServico;
       for (const pergunta of formulario.querySelectorAll('.pedido__pergunta')) {
         pergunta.hidden = Boolean(hora) && !['primeira', 'para'].includes(pergunta.querySelector('input')?.name);
       }
-      titulo.textContent = hora ? 'Pedir esta hora' : original.titulo;
+      titulo.textContent = hora ? 'Pedir esta hora' : servico || original.titulo;
       intro.textContent = hora ? `${hora.dataset.resumo}. Mais uns toques e o WhatsApp abre com a mensagem pronta a enviar.` : original.intro;
       pedido.showModal();
     };
@@ -105,7 +117,8 @@
       evento.preventDefault();
       // A abertura das perguntas ainda não é um contacto: as estatísticas contam-no ao abrir o WhatsApp
       evento.stopImmediatePropagation();
-      abrirComHora(escolhida);
+      // Um botão de uma consulta (a família Índice) leva o nome dela para a caixa e para a mensagem
+      abrirComHora(escolhida, ligacao.dataset.servico);
     });
     pedido.querySelector('[data-fechar]').addEventListener('click', () => pedido.close());
     // Um toque fora da caixa fecha-a
@@ -130,7 +143,7 @@
       }
       const consulta = frase('primeira') || formulario.dataset.uma || 'uma consulta';
       const detalhes = ['com', 'para', 'onde'].map(frase).filter(Boolean);
-      const mensagem = `${formulario.dataset.ola} ${consulta}${detalhes.length ? `, ${detalhes.join(', ')}` : ''}.${frase('horas') ? ` ${frase('horas')}` : ''}`;
+      const mensagem = `${formulario.dataset.ola} ${consulta}${servico ? ` (${servico})` : ''}${detalhes.length ? `, ${detalhes.join(', ')}` : ''}.${frase('horas') ? ` ${frase('horas')}` : ''}`;
       enviar({ tipo: 'whatsapp' });
       pedido.close();
       location.href = `https://wa.me/${formulario.dataset.whatsapp}?text=${encodeURIComponent(mensagem)}`;
@@ -139,7 +152,7 @@
 
   // No telemóvel, a barra de marcar (pagina.js, barraMovel) só entra quando o botão principal da abertura sai do ecrã:
   // os dois juntos repetiam-se. Sem este script, a barra fica sempre, como antes.
-  const barra = document.querySelector('.barra-movel');
+  const barra = document.querySelector('.barra-movel:not([data-sempre])');
   const doTopo = document.querySelector('#inicio [data-contacto]');
   if (barra && doTopo && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entrada]) => barra.classList.toggle('barra-movel--escondida', entrada.isIntersecting)).observe(doTopo);

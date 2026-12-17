@@ -130,6 +130,8 @@ executar(async () => {
       dados.primeiraConsulta,
       ...(dados.comoTrabalho ?? []),
       ...(dados.sobre ?? []),
+      ...(dados.naoAcompanho ?? []),
+      ...(dados.comoOnline ?? []),
       ...(dados.servicos ?? []).flatMap((servico) => [servico.nome, servico.nota]),
       ...(dados.equipa ?? []).map((membro) => membro.sobre),
       ...(dados.textos ?? []).flatMap((texto) => [texto.titulo, texto.corpo]),
@@ -140,4 +142,17 @@ executar(async () => {
     });
     verificar(`o exemplo ${nome} passa no verificador`, problemas.length === 0, problemas.join(', '));
   }
+
+  // ---------- Os seis exemplos da página principal soam a seis pessoas (17/12/2026): antes, os «Sobre mim» começavam todos
+  // da mesma maneira e quatro repetiam a mesma frase ----------
+  const seis = ['sofia', 'ines', 'duarte', 'marta', 'beatriz', 'carolina'].map((nome) => [nome, lerJson('exemplos', `${nome}.json`).dados]);
+  const vistas = new Map();
+  for (const [nome, dados] of seis) {
+    const frases = [...dados.sobre, ...dados.comoTrabalho, dados.primeiraConsulta, ...dados.naoAcompanho, ...(dados.comoOnline ?? [])].flatMap((texto) => texto.split(/(?<=[.?!])\s+/));
+    for (const frase of new Set(frases.map((f) => f.toLowerCase().replace(/[.?!]$/, '')))) vistas.set(frase, [...(vistas.get(frase) ?? []), nome]);
+  }
+  const repetidas = [...vistas].filter(([, nomes]) => nomes.length > 1);
+  verificar('nenhuma frase se repete entre os seis exemplos', repetidas.length === 0, repetidas.map(([frase, nomes]) => `${frase} (${nomes.join(', ')})`).join(' | '));
+  const inicios = (campo) => new Set(seis.map(([, dados]) => [dados[campo]].flat()[0].split(' ').slice(0, 3).join(' ').toLowerCase())).size;
+  verificar('e cada um começa o «Sobre», o «Como trabalho» e a primeira consulta à sua maneira', ['sobre', 'comoTrabalho', 'primeiraConsulta'].every((campo) => inicios(campo) === 6));
 });

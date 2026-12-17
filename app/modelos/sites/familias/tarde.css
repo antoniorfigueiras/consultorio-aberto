@@ -1,0 +1,887 @@
+/* Família Tarde (src/lib/sites/familias/tarde.js): a página tem a cor da parede da sala, e a fotografia do consultório
+   aparece a partir dela, sem moldura. Uma só letra (Brygada 1918), grande e calma. As secções alternam entre a parede e
+   o tom de luz; a primeira consulta e os contactos são escuros. As cores vêm da paleta de cada site (variáveis em
+   <style id="identidade">). */
+
+@font-face {
+  font-family: 'Brygada 1918';
+  src: url('../letras/brygada-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Brygada 1918';
+  src: url('../letras/brygada-v1-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --letra-titulos: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+  --letra-texto: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+  --largura: 1120px;
+  --raio-botao: 0;
+}
+
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--letra-titulos);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.contentor,
+.contentor.estreito {
+  width: min(100% - 48px, var(--largura));
+}
+
+.contentor.estreito {
+  max-width: 780px;
+}
+
+.botao {
+  font-size: 18px;
+}
+
+/* ---------- O cabeçalho: o nome e, no telemóvel, a cidade; por cima da abertura, sem fundo ---------- */
+.topo {
+  position: relative;
+  z-index: 3;
+  padding-top: 22px;
+}
+
+.topo__linha {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.topo__marca {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo__nome {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.topo__logotipo {
+  width: auto;
+  max-width: 200px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.topo__logotipo[data-tom='claro'] {
+  border-radius: 0;
+}
+
+.topo__nav {
+  display: none;
+}
+
+.topo__nav a {
+  color: var(--texto);
+  font-size: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topo__nav a:hover {
+  text-decoration: underline;
+}
+
+/* O aviso das férias, no tom de luz e com espaço até ao menu */
+.aviso-site {
+  margin-top: 20px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+/* ---------- A abertura: o texto na parede, e a sala a aparecer dela ---------- */
+.abertura {
+  position: relative;
+}
+
+.abertura__texto {
+  position: relative;
+  z-index: 2;
+  padding-top: 40px;
+}
+
+.abertura__quem {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+/* O mínimo acompanha os ecrãs estreitos, para uma palavra comprida («Acompanhamento») caber numa linha */
+.abertura h1 {
+  font-size: clamp(min(44px, (100vw - 48px) / 8.5), 5.3vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.abertura__entrada {
+  max-width: 27em;
+  margin-top: 20px;
+}
+
+.abertura .linguas {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.abertura .botoes {
+  align-items: center;
+  margin-top: 26px;
+}
+
+.abertura__agora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  margin-top: 14px;
+}
+
+.vagas {
+  align-items: baseline;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.ver-horarios {
+  color: var(--texto);
+}
+
+.abertura__foto {
+  overflow: hidden;
+  height: 430px;
+}
+
+.abertura__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Só a sala sai da parede; um retrato ficava sem o cimo da cabeça */
+.abertura__foto--sala {
+  -webkit-mask: linear-gradient(to bottom, transparent, black 34%);
+  mask: linear-gradient(to bottom, transparent, black 34%);
+}
+
+.abertura__foto--sala img {
+  object-position: 50% 88%;
+}
+
+.abertura__foto--retrato {
+  margin-top: 32px;
+}
+
+.abertura__foto--retrato img,
+.abertura__caras img {
+  object-position: 50% 16%;
+}
+
+.abertura__caras {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 260px;
+  margin-top: 32px;
+}
+
+.abertura--tipografico {
+  padding-bottom: 64px;
+}
+
+/* ---------- As secções ---------- */
+.seccao,
+.bloco,
+.contactos {
+  padding-block: 72px;
+}
+
+.bloco .seccao {
+  padding: 0;
+}
+
+.luz {
+  background: var(--superficie);
+}
+
+.seccao h2,
+.contactos h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.seccao h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.intro {
+  max-width: 32em;
+  margin-top: 18px;
+}
+
+.texto,
+.caminho-texto {
+  max-width: 34em;
+  margin-top: 22px;
+}
+
+.texto p + p,
+.caminho-texto p + p {
+  margin-top: 16px;
+}
+
+.duas {
+  display: grid;
+  gap: 56px;
+}
+
+/* ---------- As áreas: os nomes em grande, que se abrem ---------- */
+.areas {
+  margin-top: 20px;
+}
+
+.areas__nome {
+  display: block;
+  padding-block: 9px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.areas summary {
+  position: relative;
+  padding-right: 1.2em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.areas summary::-webkit-details-marker {
+  display: none;
+}
+
+.areas summary::after {
+  content: '+';
+  position: absolute;
+  top: 9px;
+  right: 0;
+}
+
+.areas details[open] summary::after {
+  content: '–';
+}
+
+.areas summary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.areas__texto {
+  max-width: 32em;
+  padding-bottom: 18px;
+}
+
+/* ---------- A primeira consulta: a luz apagada ---------- */
+.noite {
+  padding-block: 0;
+  background: color-mix(in srgb, var(--texto) 88%, var(--acento));
+  color: var(--superficie);
+}
+
+.noite figure {
+  overflow: hidden;
+  height: 340px;
+}
+
+.noite img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.primeira__texto {
+  padding: 64px 24px;
+}
+
+.primeira__texto p {
+  max-width: 27em;
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+/* ---------- Os horários e os preços ---------- */
+.com-quem {
+  margin-top: 22px;
+}
+
+.com-quem__opcoes button,
+.pedido__opcao span {
+  border-color: color-mix(in srgb, var(--texto) 45%, transparent);
+  border-radius: 0;
+  background: transparent;
+  font-size: 17px;
+}
+
+.horas {
+  margin-top: 26px;
+}
+
+.horas a {
+  display: block;
+  padding-block: 9px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.horas__quando {
+  display: block;
+  font-size: clamp(22px, 2.4vw, 29px);
+  line-height: 1.25;
+}
+
+.horas__quando b {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.horas__onde {
+  color: var(--texto-suave);
+  font-size: 17px;
+}
+
+.horas a:hover .horas__quando {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.precos {
+  display: grid;
+  gap: 30px 40px;
+  margin-top: 28px;
+}
+
+.precos strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 44px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.dados-praticos {
+  display: grid;
+  gap: 18px 40px;
+  margin-top: 56px;
+}
+
+.dados-praticos dt {
+  color: var(--texto-suave);
+  font-size: 17px;
+}
+
+.dados-praticos dd {
+  line-height: 1.45;
+}
+
+/* ---------- A equipa ---------- */
+.equipa {
+  display: grid;
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.membro img,
+.membro__iniciais {
+  width: 100%;
+  margin-bottom: 16px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.membro__iniciais {
+  display: grid;
+  place-items: center;
+  background: var(--superficie-forte);
+  font-size: 56px;
+}
+
+.membro__cedula {
+  color: var(--texto-suave);
+  font-size: 17px;
+}
+
+.membro__sobre {
+  margin-block: 8px;
+}
+
+/* ---------- O consultório ---------- */
+.sala {
+  display: grid;
+  gap: 32px;
+}
+
+.sala figure {
+  aspect-ratio: 1;
+}
+
+.sala img,
+.fotografias img,
+.retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sala img {
+  object-position: 50% 100%;
+}
+
+.fotografias {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.fotografias figure {
+  aspect-ratio: 4 / 3;
+}
+
+.caminho-texto {
+  margin-bottom: 0;
+}
+
+/* ---------- As consultas online, sobre mim e as listas ---------- */
+.passos {
+  display: grid;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.retrato {
+  aspect-ratio: 4 / 5;
+}
+
+.retrato img {
+  object-position: 50% 16%;
+}
+
+.formacao {
+  margin-top: 34px;
+}
+
+/* No telemóvel, por baixo do texto (no computador, ao lado) */
+.formacao--ao-lado {
+  margin-top: -14px;
+}
+
+.linhas {
+  max-width: 34em;
+  margin-top: 20px;
+}
+
+.linhas li + li {
+  margin-top: 10px;
+}
+
+.formacao .linhas {
+  margin-top: 8px;
+}
+
+.formacao .linhas li + li {
+  margin-top: 4px;
+}
+
+.artigos {
+  margin-top: 12px;
+}
+
+.artigos a {
+  display: block;
+  padding-block: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artigos a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.artigos__data {
+  color: var(--texto-suave);
+  font-size: 17px;
+}
+
+.textos-lista li {
+  margin-top: 8px;
+}
+
+/* ---------- As perguntas: o sinal à esquerda, sem linhas ---------- */
+.perguntas {
+  margin-top: 20px;
+}
+
+.perguntas details {
+  border: 0;
+}
+
+.perguntas summary {
+  justify-content: flex-start;
+  gap: 0;
+  padding-block: 11px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.perguntas summary::before {
+  content: '+';
+  flex: none;
+  width: 28px;
+  font-weight: 400;
+}
+
+.perguntas details[open] summary::before {
+  content: '–';
+}
+
+.perguntas summary::after {
+  content: none;
+}
+
+.perguntas details p {
+  max-width: 34em;
+  padding: 0 0 14px 28px;
+  color: inherit;
+}
+
+/* ---------- Os contactos e o rodapé: o mesmo escuro ---------- */
+.contactos,
+.rodape {
+  background: var(--bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+/* O creme da parede era pouco claro para texto: aqui escreve-se com o tom de luz */
+.contactos,
+.rodape,
+.contactos .botao--simples-claro {
+  color: var(--superficie);
+}
+
+.contactos .botao--claro {
+  background: var(--superficie);
+}
+
+.contactos__nota {
+  margin-top: 14px;
+}
+
+.contactos__aviso {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.contactos .botoes {
+  align-items: center;
+  margin-top: 26px;
+}
+
+.contactos__lista {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.contactos__lista dt {
+  opacity: 0.86;
+  font-size: 17px;
+}
+
+.contactos__lista dd {
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.contactos__lista a {
+  color: inherit;
+}
+
+.contactos :focus-visible,
+.rodape :focus-visible {
+  outline-color: currentColor;
+}
+
+.urgencias {
+  margin-top: 32px;
+  padding-top: 0;
+  border: 0;
+  font-size: 18px;
+}
+
+.rodape {
+  padding-top: 8px;
+  font-size: 17px;
+}
+
+.rodape__identificacao {
+  padding-top: 32px;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-bottom-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.rodape__ficha dt {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.86;
+}
+
+.rodape__ficha dd {
+  font-size: 16px;
+}
+
+.rodape__links a,
+.rodape__identificacao a,
+.assinatura {
+  color: inherit;
+}
+
+.assinatura {
+  font-size: 16px;
+}
+
+/* O símbolo da assinatura tem um traço escuro: num rodapé escuro, fica branco */
+.assinatura svg {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- A barra do telemóvel: à largura do ecrã ---------- */
+.barra-movel {
+  padding: 0 0 env(safe-area-inset-bottom);
+  border: 0;
+  background: var(--acento);
+  backdrop-filter: none;
+}
+
+.barra-movel .botao {
+  min-height: 56px;
+}
+
+/* ---------- As páginas interiores e a caixa do pedido ---------- */
+.seccao--legal h1,
+.artigo-pagina h1 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.seccao--legal h2,
+.artigo-pagina__corpo h2,
+.pedido__topo h2 {
+  font-weight: 500;
+}
+
+.pedido {
+  border-radius: 0;
+  background: var(--superficie);
+}
+
+.pedido__fechar {
+  background: transparent;
+}
+
+@media (min-width: 620px) {
+  .dados-praticos,
+  .contactos__lista,
+  .precos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equipa {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .membro {
+    max-width: 360px;
+  }
+
+  .fotografias--2,
+  .fotografias--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .topo {
+    padding-top: 32px;
+  }
+
+  .topo__nav {
+    display: flex;
+    gap: 26px;
+  }
+
+  .topo__lugar {
+    display: none;
+  }
+
+  .abertura:not(.abertura--tipografico) {
+    display: flex;
+    align-items: center;
+    min-height: min(96vh, 860px);
+    margin-top: -66px;
+  }
+
+  .abertura__texto {
+    padding-block: 110px 60px;
+  }
+
+  .abertura__texto > div {
+    max-width: 36rem;
+  }
+
+  .abertura--tipografico .abertura__texto {
+    padding-block: 96px 40px;
+  }
+
+  .abertura--tipografico .abertura__texto > div {
+    max-width: 60rem;
+  }
+
+  .abertura__foto {
+    position: absolute;
+    inset: 0 0 0 46%;
+    height: auto;
+    margin: 0;
+  }
+
+  .abertura__foto--sala {
+    -webkit-mask: linear-gradient(to right, transparent, black 46%), linear-gradient(to bottom, transparent 8%, black 44%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(to right, transparent, black 46%), linear-gradient(to bottom, transparent 8%, black 44%);
+    mask-composite: intersect;
+  }
+
+  .abertura__foto--sala img {
+    object-position: 60% 92%;
+  }
+
+  /* O retrato e a equipa começam por baixo do menu e acabam no fim da abertura, sem passar para trás do texto */
+  .abertura__foto--retrato,
+  .abertura__caras {
+    inset: 92px 0 0 56%;
+  }
+
+  .abertura--retrato .abertura__texto > div {
+    max-width: min(36rem, 47vw);
+  }
+
+  .abertura--retrato h1 {
+    font-size: clamp(44px, 5vw, 72px);
+  }
+
+  .aviso-site {
+    margin-block: 24px 10px;
+  }
+
+  .seccao,
+  .bloco,
+  .contactos {
+    padding-block: 112px;
+  }
+
+  .noite {
+    padding-block: 0;
+  }
+
+  .recuo {
+    margin-left: 33.33%;
+  }
+
+  .noite--com-fotografia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .noite figure {
+    height: 680px;
+  }
+
+  .primeira__texto {
+    align-self: center;
+    padding: 112px clamp(48px, 6vw, 96px);
+  }
+
+  /* Sem fotografia, o texto fica na mesma coluna das outras secções */
+  .noite:not(.noite--com-fotografia) .primeira__texto {
+    width: min(100% - 48px, var(--largura));
+    margin-inline: auto;
+    padding-inline: 0;
+    padding-left: calc(min(100vw - 48px, var(--largura)) * 0.3333);
+  }
+
+  .duas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 88px;
+  }
+
+  .formacao--ao-lado {
+    margin-top: 4px;
+  }
+
+  .dados-praticos {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: 80px;
+  }
+
+  .sala {
+    grid-template-columns: 5fr 6fr;
+    gap: 80px;
+    align-items: center;
+  }
+}
+
+/* Entre 900 e 1080 px, o menu não cabe ao lado do nome */
+@media (min-width: 900px) and (max-width: 1080px) {
+  .topo__nav {
+    gap: 18px;
+  }
+
+  .topo__nav a {
+    font-size: 16px;
+  }
+}

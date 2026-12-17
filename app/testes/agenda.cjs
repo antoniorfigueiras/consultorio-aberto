@@ -146,7 +146,7 @@ executar(async () => {
     r = await meu({ formaDeMarcar: 'horas', agenda: { semanas: 1, profissionais: { [ids[0]]: porPessoa('10:00'), [ids[1]]: porPessoa('11:00'), m0naoexiste: porPessoa('12:00') } } }, sessaoClinica);
     s = site(clinica);
     verificar('cada pessoa tem o seu horário, e quem não é da equipa sai', r.status === 200 && Object.keys(r.corpo.agenda.profissionais).length === 2 && s.includes(`data-quando="${dia}T10:00"`) && s.includes(`data-quando="${dia}T11:00"`) && !s.includes(`data-quando="${dia}T12:00"`));
-    verificar('cada hora diz com quem é, também na mensagem', s.includes('Marta Lopes · No consultório') && s.includes('Rui Costa · No consultório') && /com%20Marta%20Lopes/.test(s));
+    verificar('cada hora diz com quem é, também na mensagem', s.includes('Marta Lopes · Na clínica') && s.includes('Rui Costa · Na clínica') && !/no consultório/i.test(s) && /com%20Marta%20Lopes/.test(s));
 
     // ---------- «Com quem?»: até 8 horas de cada pessoa ----------
     // A Marta com o dia inteiro (10 horas por dia, em 2 semanas), o Rui com uma hora por semana, ao fim da tarde
@@ -173,11 +173,18 @@ executar(async () => {
     await nav.avaliar(`document.querySelector('[data-quem-escolha="${ids[1]}"]').click()`);
     visiveis = await vistas();
     verificar('ao escolher o Rui, só as horas dele', visiveis.length === 2 && visiveis.every((quem) => quem === ids[1]) && (await nav.avaliar(`document.querySelector('[data-quem-escolha="${ids[1]}"]').getAttribute('aria-pressed')`)) === 'true');
+    // Na equipa, «Ver horas livres» de cada pessoa: desce aos horários, já com as horas dela
+    await nav.avaliar(`document.querySelector('a[data-ver-horas="${ids[0]}"]').click()`);
+    visiveis = await vistas();
+    verificar('na equipa, «Ver horas livres» da Marta mostra as dela, nos horários', visiveis.length === 8 && visiveis.every((quem) => quem === ids[0]) && (await nav.avaliar(`location.hash + document.querySelector('[data-quem-escolha="${ids[0]}"]').getAttribute('aria-pressed')`)) === '#horariostrue');
+    await nav.avaliar(`document.querySelector('a[data-ver-horas="${ids[1]}"]').click()`);
+    visiveis = await vistas();
+    verificar('e as do Rui, as dele', visiveis.length === 2 && visiveis.every((quem) => quem === ids[1]));
     await nav.avaliar(`[...document.querySelectorAll('[data-quando]')].find((hora) => !hora.hidden).querySelector('a').click()`);
     const caixa = await nav.avaliar(`(() => { const p = document.getElementById('pedido'); return { aberta: p.open, titulo: p.querySelector('#t-pedido').textContent, intro: p.querySelector('.pedido__intro').textContent, perguntas: [...p.querySelectorAll('.pedido__pergunta')].filter((f) => !f.hidden).map((f) => f.querySelector('input').name) }; })()`);
     verificar(
       'tocar numa hora abre o pedido em 3 toques, com a hora e só as perguntas que faltam',
-      caixa.aberta && caixa.titulo === 'Pedir esta hora' && caixa.intro.includes(', às 18:00, com Rui Costa, no consultório.') && caixa.perguntas.join() === 'primeira',
+      caixa.aberta && caixa.titulo === 'Pedir esta hora' && caixa.intro.includes(', às 18:00, com Rui Costa, na clínica.') && caixa.perguntas.join() === 'primeira',
       JSON.stringify(caixa),
     );
     verificar('a hora ainda não fica pedida só por abrir as perguntas', !Object.keys(base.cliente('Clínica do Largo').dados.agenda.profissionais[ids[1]].pedidas ?? {}).length);
@@ -189,7 +196,7 @@ executar(async () => {
       destino = entries[currentIndex]?.url ?? '';
     }
     const mensagem = decodeURIComponent(new URL(destino || 'https://x/?text=').searchParams.get('text') ?? '');
-    verificar('o WhatsApp abre com a hora, com quem e as respostas', mensagem.includes('às 18:00, com Rui Costa (no consultório). Gostava de o marcar. Seria uma primeira consulta.'), destino);
+    verificar('o WhatsApp abre com a hora, com quem e as respostas', mensagem.includes('às 18:00, com Rui Costa (na clínica). Gostava de o marcar. Seria uma primeira consulta.'), destino);
     let pedida = false;
     for (let i = 0; i < 20 && !pedida; i++) {
       await new Promise((resolver) => setTimeout(resolver, 200));

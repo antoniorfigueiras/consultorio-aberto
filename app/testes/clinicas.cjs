@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { abrirBaseDeDados, arrancarApp, entrarComoCliente, entrarNoPainel, executar, fazerPedido, fotografia, guardarNoPainel, obter, publicar, texto, verificar } = require('./ajudas.cjs');
 
-const FAMILIAS = { editorial: 'capa__equipa', atelier: 'arcos', mosaico: 'redondos', essencial: 'perfil__caras', caderno: 'colagem__caras', sala: 'porta__caras' };
+const FAMILIAS = { editorial: 'capa__equipa', atelier: 'arcos', mosaico: 'foto foto--equipa', essencial: 'perfil__caras', caderno: 'colagem__caras', sala: 'porta__caras', lado: 'ficha__fotografia ficha__caras', tarde: 'abertura__foto abertura__caras', indice: 'topo__fotografia topo__caras' };
 
 executar(async () => {
   let app = await arrancarApp();
@@ -68,16 +68,29 @@ executar(async () => {
     }
     clinica = base.cliente('Clínica Caras');
     const site = (slug) => fs.readFileSync(path.join(app.publicar, slug, 'index.html'), 'utf8');
-    const abertura = (slug) => site(slug).slice(site(slug).indexOf('id="inicio"'), site(slug).indexOf('</section>', site(slug).indexOf('id="inicio"')));
+    // Do princípio da página (na Lado e na Índice, as caras estão no cabeçalho) ao fim da abertura
+    const abertura = (slug) => site(slug).slice(site(slug).indexOf('<body'), site(slug).indexOf('</section>', site(slug).indexOf('id="inicio"')));
     for (const [familia, classe] of Object.entries(FAMILIAS)) {
       r = await guardarNoPainel(admin, base, 'Clínica Caras', { identidade: { ...base.cliente('Clínica Caras').dados.identidade, familia, variantes: { inicio: 'retrato' } } });
       await publicar(admin, clinica.id);
       const topo = abertura(clinica.slug);
       verificar(
         `${familia}: a abertura com as duas caras da equipa`,
-        r.status === 200 && topo.includes(`class="${classe} ${classe}--2"`) && topo.includes('alt="Fotografia de Ana Primeira"') && topo.includes('alt="Fotografia de Bruno Segundo"'),
+        r.status === 200 && new RegExp(`class="${classe}(?: [a-z_-]+--2)?"`).test(topo) && (topo.match(/alt="Fotografia de /g) ?? []).length === 2 && topo.includes('alt="Fotografia de Ana Primeira"') && topo.includes('alt="Fotografia de Bruno Segundo"'),
       );
     }
+    // ---------- O exemplo da clínica: as horas dizem com quem são, e cada pessoa tem a ligação para as dela ----------
+    for (const exemplo of ['clinica-psicologia', 'nutricao']) {
+      const pagina = await texto(`/exemplos/${exemplo}`);
+      const pessoas = [...new Set([...pagina.matchAll(/<li[^>]* data-quem="([^"]+)"/g)].map((par) => par[1]))];
+      verificar(
+        `exemplo ${exemplo}: «Com quem?» com a equipa toda, «Ver horas livres» em cada um e «Na clínica»`,
+        pessoas.length === 3 && pagina.includes('data-com-quem hidden') && pessoas.every((id) => pagina.includes(`data-quem-escolha="${id}"`) && pagina.includes(`href="#horarios" data-ver-horas="${id}"`)) && !/no consultório/i.test(pagina),
+        JSON.stringify(pessoas),
+      );
+    }
+    verificar('sem horas livres no site, a equipa não tem a ligação para elas', !site(clinica.slug).includes('class="ver-horas"'));
+
     r = await guardarNoPainel(admin, base, 'Rita Sozinha', { identidade: { ...base.cliente('Rita Sozinha').dados.identidade, familia: 'editorial', variantes: { inicio: 'retrato' } } });
     await publicar(admin, sozinha.id);
     verificar('num consultório, a abertura continua com o retrato', abertura(sozinha.slug).includes('class="capa__retrato"') && !abertura(sozinha.slug).includes('capa__equipa'));
@@ -87,7 +100,7 @@ executar(async () => {
     const semCaras = base.cliente('Clínica Caras');
     base.bd.prepare('UPDATE clientes SET dados = ? WHERE id = ?').run(JSON.stringify({ ...semCaras.dados, equipa: semCaras.dados.equipa.map((membro) => ({ ...membro, fotografia: '' })) }), semCaras.id);
     await publicar(admin, clinica.id);
-    verificar('sem caras na equipa, a abertura fica com a sala', /<section class="[^"]*--sala" id="inicio"/.test(site(clinica.slug)));
+    verificar('sem caras na equipa, a abertura fica com a sala', /<(section|header) class="[^"]*--sala"/.test(abertura(clinica.slug)) && !abertura(clinica.slug).includes('alt="Fotografia de '));
     verificar('o cartão de contacto da clínica não leva retrato', !fs.readFileSync(path.join(app.publicar, clinica.slug, 'contacto.vcf'), 'utf8').includes('PHOTO'));
 
     // ---------- A migração: a fotografia que uma clínica tinha como retrato passa para as do espaço ----------

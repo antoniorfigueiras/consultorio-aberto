@@ -52,10 +52,10 @@ executar(async () => {
         html.includes('<a class="ordem__onde" href="#experimenta">Vê o teu site</a>'),
     );
     verificar('e curta: sem o «Como funciona», a rede e a comparação, que voltam no lançamento', !html.includes('id="como-funciona"') && !html.includes('id="rede"') && !html.includes('id="comparar"'));
-    // O Experimenta, só para psicólogos como a página: a Sala (a família da psicologia) é a primeira proposta
+    // O Experimenta, só para psicólogos como a página: as duas primeiras propostas são famílias da psicologia
     const familiasDe = (cartoes) => [...cartoes.matchAll(/data-identidade="([^"]+)"/g)].map(([, json]) => JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, '&')).familia);
     const daJoana = familiasDe(await (await obter('/api/experimenta?nome=Joana%20Silva')).text());
-    verificar('no Experimenta, a primeira proposta é a Sala, a da psicologia (na página e com outro nome)', familiasDe(html)[0] === 'sala' && daJoana[0] === 'sala' && new Set(daJoana).size === 3, JSON.stringify(daJoana));
+    verificar('no Experimenta, as duas primeiras propostas são da psicologia, e a terceira para todos (na página e com outro nome)', [familiasDe(html), daJoana].every((tres) => tres.slice(0, 3).map((familia) => ['lado', 'tarde', 'indice', 'sala'].includes(familia)).join() === 'true,true,false'), JSON.stringify(daJoana));
     verificar('sem psicólogos suficientes na lista, a inscrição não mostra a contagem', !html.includes('inscricao__contagem'));
     verificar('o cabeçalho leva às secções desta página', html.includes('<a href="#experimenta">Experimenta</a>') && html.includes('<a href="#desenhos">Os desenhos</a>') && !html.includes('<a href="#rede">'));
 

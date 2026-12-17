@@ -73,6 +73,10 @@ executar(async () => {
       (html.match(new RegExp(`\\(${CONFIG.fornecedorEmail.replace(/[()]/g, '\\$&')}, na União Europeia\\)`, 'g')) ?? []).length === 3,
     );
     verificar('diz quanto tempo ficam os pedidos que não avançam', html.includes('apagamo-lo ao fim de um ano sem novidades'));
+    verificar(
+      'os áudios com as respostas para os textos: para que servem, quem os ouve e quando se apagam',
+      ['ouve-o quem escreve os textos', 'não passa por programas de transcrição', 'não fales do caso de nenhum paciente', 'quando aprovares o site e, se não o aprovares, no máximo 60 dias'].every((parte) => html.includes(parte)),
+    );
     verificar('com quem são partilhados e as transferências', html.includes(FORNECEDOR) && html.includes('Eupago, em Portugal') && html.includes('Quadro de Privacidade de Dados UE-EUA'));
     verificar(
       'e explica os cookies da entrada e o que fica guardado no browser',

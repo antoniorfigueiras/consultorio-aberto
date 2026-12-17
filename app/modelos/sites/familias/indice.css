@@ -1,0 +1,867 @@
+/* Família Índice (src/lib/sites/familias/indice.js): primeiro escolhe-se a consulta. Um bloco escuro com o nome, a frase
+   e o retrato no canto; a lista das consultas, cada uma com o seu pedido; e, depois, tabelas com o título à esquerda.
+   Uma só letra (Libre Franklin). As cores vêm da paleta de cada site (variáveis em <style id="identidade">). */
+
+@font-face {
+  font-family: 'Libre Franklin';
+  src: url('../letras/franklin-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Libre Franklin';
+  src: url('../letras/franklin-v1-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --letra-titulos: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --letra-texto: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --largura: 1200px;
+  --raio-botao: 3px;
+  /* A margem até à coluna do conteúdo, para o topo (que vai de lado a lado) alinhar com o resto */
+  --margem: max(20px, calc((100vw - var(--largura)) / 2));
+}
+
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* ---------- O topo: quem é, a fotografia no canto e a frase ---------- */
+.topo {
+  display: grid;
+  grid-template-areas: 'quem foto' 'texto texto';
+  grid-template-columns: minmax(0, 1fr) 42%;
+  background: var(--bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+.topo:not(:has(.topo__fotografia)) {
+  grid-template-areas: 'quem' 'texto';
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.topo :focus-visible,
+.contactos :focus-visible,
+.rodape :focus-visible {
+  outline-color: currentColor;
+}
+
+.topo__linha {
+  grid-area: quem;
+  align-self: end;
+  padding: 24px 12px 20px 20px;
+}
+
+.topo__marca {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.topo__nome {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.topo__logotipo {
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  object-fit: contain;
+  object-position: 0 50%;
+}
+
+/* No bloco escuro, quem precisa da placa é o logótipo escuro, e não o claro */
+.topo__logotipo:not([data-tom='claro']) {
+  padding: 6px 12px;
+  border-radius: 3px;
+  background: var(--fundo);
+}
+
+.topo__logotipo[data-tom='claro'] {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.topo__titulo {
+  margin-top: 6px;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.topo__nav {
+  display: none;
+}
+
+.topo__nav a {
+  color: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topo__nav a:hover {
+  text-decoration: underline;
+}
+
+.topo__fotografia {
+  grid-area: foto;
+  overflow: hidden;
+  height: 208px;
+}
+
+.topo__fotografia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 12%;
+}
+
+.topo--sala .topo__fotografia img {
+  object-position: 50% 70%;
+}
+
+.topo__caras {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.topo__caras--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.topo__caras--3 > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.topo__texto {
+  grid-area: texto;
+  padding: 26px 20px 24px;
+}
+
+.topo h1 {
+  max-width: 20em;
+  /* O mínimo acompanha os ecrãs estreitos, para uma palavra comprida («Acompanhamento») caber numa linha */
+  font-size: clamp(min(34px, (100vw - 40px) / 8.5), 4.1vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.topo__entrada {
+  max-width: 33em;
+  margin-top: 16px;
+}
+
+.topo .linguas {
+  margin-top: 8px;
+  color: inherit;
+  font-size: 16px;
+}
+
+.topo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.topo__acoes .botao {
+  min-height: 44px;
+  padding-inline: 0;
+}
+
+.topo .ver-horarios {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* O ponto das vagas tem o contraste do fundo claro: no bloco escuro, fica da cor do texto e o texto diz o estado */
+.topo .vagas {
+  align-items: baseline;
+  line-height: 1.35;
+}
+
+.topo .vagas__ponto {
+  background: currentColor;
+}
+
+.topo--interior .topo__linha {
+  padding-block: 22px;
+}
+
+/* ---------- A escolha da consulta ---------- */
+.seccao {
+  padding-block: 52px;
+}
+
+.seccao[data-tom='papel'] {
+  background: var(--superficie);
+}
+
+.seccao--consultas {
+  padding-block: 0;
+}
+
+.opcao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: baseline;
+  padding-block: 17px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.escolha li + li .opcao {
+  border-top: 1px solid color-mix(in srgb, var(--texto) 22%, transparent);
+}
+
+.opcao__nome,
+.opcao__preco {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.opcao__preco {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.opcao__nota,
+.opcao__pedir {
+  grid-column: 1;
+}
+
+.opcao__nota {
+  color: var(--texto-suave);
+  line-height: 1.45;
+}
+
+.opcao__pedir {
+  color: var(--acento-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.opcao:hover .opcao__pedir {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- As secções: o título à esquerda, o conteúdo à direita ---------- */
+.linha h2 {
+  margin-bottom: 18px;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.linha h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.linha__corpo > * + * {
+  margin-top: 20px;
+}
+
+.linha p {
+  max-width: 38em;
+}
+
+.intro {
+  color: var(--texto-suave);
+}
+
+.texto p + p,
+.caminho-texto p + p {
+  margin-top: 14px;
+}
+
+.caminho-texto {
+  margin-bottom: 0;
+}
+
+.texto--pares {
+  display: grid;
+  gap: 18px;
+}
+
+.texto--pares p + p {
+  margin-top: 0;
+}
+
+.texto-grande {
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.5;
+}
+
+/* As áreas: o nome e o texto, com uma linha fina entre elas */
+.areas li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.areas__nome {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.areas__texto {
+  display: block;
+  margin-top: 2px;
+}
+
+/* A equipa */
+.equipa {
+  display: grid;
+  gap: 28px;
+}
+
+.membro {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.membro__foto {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background: var(--superficie-forte);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.membro__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.membro__cedula {
+  color: var(--texto-suave);
+  font-size: 16px;
+}
+
+.membro__sobre {
+  margin-block: 8px;
+}
+
+/* Os horários: o dia e a hora, onde, e «Pedir» */
+.horas li {
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
+}
+
+.horas a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0 18px;
+  align-items: baseline;
+  padding-block: 14px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.horas__dia {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.horas__hora {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.horas__onde {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--texto-suave);
+}
+
+.horas__pedir {
+  color: var(--acento-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.horas a:hover .horas__pedir {
+  text-decoration-thickness: 2px;
+}
+
+.com-quem__opcoes button,
+.pedido__opcao span {
+  border-radius: 3px;
+}
+
+/* ---------- O consultório: a fotografia de lado a lado ---------- */
+.com-foto-larga {
+  padding-top: 0;
+}
+
+.foto-larga {
+  overflow: hidden;
+  height: 260px;
+  margin-bottom: 52px;
+}
+
+.foto-larga img,
+.fotografias img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-larga img {
+  object-position: 50% 70%;
+}
+
+.fotografias {
+  display: grid;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.fotografias figure {
+  aspect-ratio: 4 / 3;
+}
+
+.dados-praticos > div {
+  padding-block: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
+}
+
+.dados-praticos dt {
+  font-weight: 600;
+}
+
+/* ---------- As consultas online, a formação, as listas e os textos ---------- */
+.passos {
+  display: grid;
+  gap: 20px;
+}
+
+.formacao {
+  margin-top: 28px;
+}
+
+.linhas li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.linhas li + li,
+.formacao .linhas {
+  margin-top: 9px;
+}
+
+.linhas li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 7px;
+  height: 2px;
+  background: currentColor;
+}
+
+.artigos li {
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
+}
+
+.artigos a {
+  display: block;
+  padding-block: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artigos li:first-child a {
+  padding-top: 0;
+}
+
+.artigos a:hover h3 {
+  text-decoration: underline;
+}
+
+.artigos__data {
+  color: var(--texto-suave);
+  font-size: 16px;
+}
+
+.textos-lista li + li {
+  margin-top: 8px;
+}
+
+.perguntas details {
+  border-bottom-color: color-mix(in srgb, var(--texto) 18%, transparent);
+}
+
+.perguntas summary {
+  align-items: center;
+  padding-block: 15px;
+}
+
+.perguntas summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.perguntas details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.perguntas details p {
+  color: inherit;
+}
+
+/* ---------- Os contactos e o rodapé: o bloco escuro do topo ---------- */
+.contactos {
+  padding-block: 56px;
+  background: var(--bloco-3);
+  color: var(--sobre-bloco-3);
+}
+
+.contactos__lista {
+  display: grid;
+  gap: 16px 32px;
+}
+
+.contactos__lista dt {
+  opacity: 0.88;
+}
+
+.contactos__lista dd {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.contactos__lista a {
+  color: inherit;
+}
+
+.contactos__aviso {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.contactos .botoes {
+  align-items: center;
+  margin-top: 26px;
+}
+
+.contactos .urgencias {
+  margin-top: 28px;
+  padding-top: 0;
+  border: 0;
+  font-size: 16px;
+}
+
+.rodape {
+  background: color-mix(in srgb, var(--bloco-3) 78%, black);
+  color: var(--sobre-bloco-3);
+}
+
+.rodape__identificacao {
+  border-bottom-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.rodape__ficha dt {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.86;
+}
+
+.rodape__ficha dd {
+  font-size: 15px;
+}
+
+.rodape__links a,
+.rodape__identificacao a,
+.assinatura {
+  color: inherit;
+}
+
+/* O símbolo da assinatura tem um traço escuro: num rodapé escuro, fica branco */
+.assinatura svg {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- A barra do telemóvel, as páginas interiores e a caixa do pedido ---------- */
+.barra-movel {
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+  background: var(--fundo);
+  backdrop-filter: none;
+}
+
+.seccao--legal h1,
+.artigo-pagina h1 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.seccao--legal h2,
+.artigo-pagina__corpo h2,
+.pedido__topo h2 {
+  font-weight: 600;
+}
+
+.pedido__topo h2 {
+  font-size: 24px;
+}
+
+@media (min-width: 620px) {
+  .contactos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fotografias--2,
+  .fotografias--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .horas a {
+    grid-template-columns: minmax(0, 1.5fr) 5em minmax(0, 1fr) auto;
+  }
+
+  .horas__onde {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .topo {
+    grid-template-areas: 'quem foto' 'texto foto';
+    grid-template-columns: minmax(0, 1fr) 36%;
+    grid-template-rows: auto 1fr;
+  }
+
+  .topo__linha {
+    display: flex;
+    gap: 16px 32px;
+    align-items: baseline;
+    align-self: start;
+    justify-content: space-between;
+    padding: 28px 48px 0 var(--margem);
+  }
+
+  .topo:not(:has(.topo__fotografia)) .topo__linha,
+  .topo:not(:has(.topo__fotografia)) .topo__texto {
+    padding-right: var(--margem);
+  }
+
+  .topo--interior .topo__linha {
+    padding-bottom: 28px;
+  }
+
+  .topo__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    justify-content: flex-end;
+  }
+
+  .topo__texto {
+    align-self: end;
+    padding: 40px 48px 40px var(--margem);
+  }
+
+  .topo__entrada {
+    font-size: 19px;
+  }
+
+  .topo__fotografia {
+    height: clamp(480px, 66vh, 620px);
+  }
+
+  .topo__fotografia img {
+    object-position: 50% 15%;
+  }
+
+  .topo--tipografico .topo__texto {
+    padding-top: 88px;
+  }
+
+  .seccao {
+    padding-block: 80px;
+  }
+
+  .seccao--consultas {
+    padding-block: 0;
+  }
+
+  /* Até três consultas, lado a lado; quatro ou mais, em duas colunas */
+  .escolha--2,
+  .escolha--muitas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .escolha--3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :is(.escolha--2, .escolha--3, .escolha--muitas) .opcao {
+    align-content: start;
+    height: 100%;
+    padding: 26px 28px 28px;
+  }
+
+  .escolha:is(.escolha--2, .escolha--3) li .opcao,
+  .escolha.escolha--muitas li:nth-child(-n + 2) .opcao {
+    border-top: 0;
+  }
+
+  :is(.escolha--2, .escolha--3) li + li .opcao,
+  .escolha--muitas li:nth-child(even) .opcao {
+    border-left: 1px solid color-mix(in srgb, var(--texto) 22%, transparent);
+  }
+
+  :is(.escolha--2, .escolha--3) li:first-child .opcao,
+  .escolha--muitas li:nth-child(odd) .opcao {
+    padding-left: 0;
+  }
+
+  :is(.escolha--2, .escolha--3) .opcao__pedir,
+  .escolha--muitas .opcao__pedir {
+    margin-top: 12px;
+  }
+
+  .escolha--1 .opcao {
+    padding-block: 26px 28px;
+  }
+
+  .linha {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .linha h2 {
+    margin: 0;
+  }
+
+  .areas li {
+    padding-block: 18px;
+  }
+
+  .areas--com-texto li {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .areas li:first-child,
+  .dados-praticos > div:first-child {
+    padding-top: 0;
+  }
+
+  .areas__texto {
+    margin-top: 0;
+  }
+
+  .areas:not(.areas--com-texto) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .areas:not(.areas--com-texto) li:nth-child(2) {
+    padding-top: 0;
+  }
+
+  .texto--pares {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .dados-praticos > div {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .foto-larga {
+    height: 460px;
+    margin-bottom: 80px;
+  }
+
+  .com-foto-larga {
+    padding-top: 0;
+  }
+
+  /* Uma fotografia só a mais fica na coluna do conteúdo */
+  .fotografias--1 {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+  }
+
+  .fotografias--1 figure {
+    grid-column: 2;
+  }
+
+  .contactos {
+    padding-block: 80px;
+  }
+}
+
+/* Abaixo de 1200 px, o menu não cabe ao lado do nome */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .topo__linha {
+    display: block;
+  }
+
+  .topo__nav {
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+}

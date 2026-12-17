@@ -12,6 +12,15 @@ const HORARIOS_DE_EXEMPLO = [
   { hora: '09:00', onde: 'consultorio' },
   { hora: '17:00', onde: 'online' },
 ];
+// Numa clínica, duas horas por dia, uma de cada pessoa da equipa à vez: é o que faz aparecer o «Com quem?»
+const HORARIOS_DE_CLINICA = [
+  { hora: '10:00', onde: 'consultorio' },
+  { hora: '18:30', onde: 'online' },
+  { hora: '09:00', onde: 'consultorio' },
+  { hora: '17:00', onde: 'online' },
+  { hora: '11:00', onde: 'consultorio' },
+  { hora: '19:00', onde: 'consultorio' },
+];
 
 export const nomeDeExemploValido = (nome) => /^[a-z0-9-]{1,40}$/.test(String(nome));
 
@@ -34,7 +43,11 @@ export function clienteDeExemploNovo(nome) {
   }
   // Só onde a pessoa dá consultas: sem online, tudo no consultório; sem morada, tudo online
   const ondePode = (onde) => (exemplo.dados.online === 'nao' ? 'consultorio' : !exemplo.dados.morada ? 'online' : onde);
-  const horariosLivres = exemplo.dados.vagas === 'nao' ? [] : HORARIOS_DE_EXEMPLO.map((horario, i) => ({ dia: diasUteis[i], ...horario, onde: ondePode(horario.onde) }));
+  const equipa = exemplo.dados.tipo === 'clinica' ? (exemplo.dados.equipa ?? []) : [];
+  const horas = equipa.length
+    ? HORARIOS_DE_CLINICA.map((horario, i) => ({ dia: diasUteis[Math.floor(i / 2)], ...horario, quem: equipa[i % equipa.length].id }))
+    : HORARIOS_DE_EXEMPLO.map((horario, i) => ({ dia: diasUteis[i], ...horario }));
+  const horariosLivres = exemplo.dados.vagas === 'nao' ? [] : horas.map((horario) => ({ ...horario, onde: ondePode(horario.onde) }));
   return {
     id: 0,
     slug: `exemplo-${nome}`,

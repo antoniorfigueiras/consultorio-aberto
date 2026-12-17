@@ -46,8 +46,8 @@
       "Parentalidade": "Para mães e pais com dúvidas, cansaço ou a sensação de que nada está a correr como esperavam."
     },
     "comoTrabalho": [
-      "Com as crianças mais pequenas, o trabalho faz-se através do jogo, do desenho e da conversa. Com os adolescentes, sobretudo da conversa, ao ritmo de cada um.",
-      "Os pais fazem parte do acompanhamento: combinamos os objetivos em conjunto e, quando faz sentido, falo também com a escola."
+      "Com os mais pequenos, brincamos e desenhamos, e é assim que vão contando. Com os adolescentes, conversamos. O que me dizem fica entre nós, e explico-lhes logo no início em que situações teria de avisar os pais.",
+      "De seis em seis semanas, reúno com os pais. Se a escola puder ajudar, e se os pais concordarem, falo também com o professor."
     ],
     "comoChegar": [
       "O consultório fica no rés-do-chão, com entrada direta da rua e sem degraus. Há estacionamento na rua e uma paragem de autocarro a dois minutos.",
@@ -58,20 +58,21 @@
       "Antes da primeira, envio por email o link e o que é preciso ter à mão."
     ],
     "naoAcompanho": [
-      "Adultos: indico colegas que trabalham com esta idade",
-      "Avaliações para tribunal ou para processos de regulação das responsabilidades parentais"
+      "Adultos, a não ser como pais de quem acompanho",
+      "Avaliações para tribunal ou para processos de regulação das responsabilidades parentais",
+      "Dificuldades na fala: encaminho para uma terapeuta da fala"
     ],
     "perguntas": [
       { "pergunta": "Os pais estão presentes nas consultas?", "resposta": "Na primeira consulta, sim, e sem a criança. Depois, depende da idade: com os mais pequenos, os pais participam numa parte de cada consulta; com os adolescentes, combinamos em conjunto." },
       { "pergunta": "Como explico à criança que vai ao psicólogo?", "resposta": "Com palavras simples e verdadeiras: que vai conhecer alguém que ajuda as crianças com o que as preocupa, a brincar e a conversar. Na primeira consulta, dou algumas sugestões." },
       { "pergunta": "Os irmãos podem vir?", "resposta": "Podem. Na sala de espera há livros e jogos. Se os pais estiverem numa parte da consulta, combinamos antes quem fica com os irmãos." }
     ],
-    "primeiraConsulta": "A primeira consulta é só com os pais. Conversamos sobre o que os preocupa, a história da criança e o dia a dia em casa e na escola. No fim, combinamos os próximos passos.",
+    "primeiraConsulta": "Esta consulta é só para os pais, sem a criança. Preciso de saber o que vos preocupa, como corre a escola e como são as manhãs e a hora de dormir lá em casa. Combinamos também o que lhe vão dizer antes de ela cá vir.",
     "desde": "2014",
     "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
-      "Sou psicóloga clínica e trabalho com crianças, adolescentes e as suas famílias.",
-      "Acompanho cada criança ao seu ritmo, em articulação com os pais, a escola e outros profissionais de saúde."
+      "Trabalho com crianças desde 2014. Passei os primeiros quatro anos numa escola de Aveiro, e ainda hoje falo muito com professores.",
+      "No consultório há uma mesa baixa, plasticina, jogos e uma caixa de lápis já muito usados. É ali que começa a maior parte das conversas."
     ],
     "morada": "Rua do Exemplo, 20, 3810-000 Aveiro",
     "mapa": "",

@@ -2,7 +2,6 @@
 // por scripts/glifos.cjs), em SVG. Como são caminhos e não texto, ficam iguais no site, no favicon, na imagem de
 // partilha e nos cartões. Nunca Ψ, anéis, texto em círculo nem formas de selo (regras da ERS e da Ordem: nada que
 // pareça um selo oficial). Corre no browser e no servidor: os glifos chegam como objetos.
-import { gerador } from './aleatorio.js';
 
 // Palavras que não contam para as iniciais: as partículas dos nomes e, nas clínicas, as palavras genéricas
 const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'd', 'del', 'van', 'von']);
@@ -29,6 +28,9 @@ export function iniciaisDe(nome, { clinica = false } = {}) {
 
 const numero = (n) => Math.round(n * 10) / 10;
 
+// As famílias com o monograma num quadrado, e os cantos dele
+const CANTOS = { essencial: 22, lado: 8, indice: 0 };
+
 // Uma letra em posição: o caminho do glifo, deslocado e à escala
 const letra = (glifos, caracter, x, y, escala) => {
   const glifo = glifos.letras[caracter] ?? glifos.letras.A;
@@ -43,14 +45,15 @@ const larguraDe = (glifos, caracter, escala) => {
 
 /**
  * O monograma em SVG. estilo: 'editorial' (a segunda letra em itálico, a sobrepor ligeiramente a primeira),
- * 'atelier' (as letras sobre uma forma orgânica gerada pela semente), 'mosaico' (cada letra num azulejo) ou
- * 'essencial' (as letras num quadrado de cantos redondos), 'caderno' (as letras num post-it rodado) ou 'sala' (as
- * letras gravadas numa placa de latão, com o filete).
+ * 'atelier' (as letras dentro de um arco), 'mosaico' (cada letra num azulejo) ou
+ * 'essencial' (as letras num quadrado de cantos redondos), 'caderno' (as letras num post-it) ou 'sala' (as
+ * letras gravadas numa placa de latão, com o filete); 'lado' e 'indice' usam o quadrado da Essencial, com os cantos quase
+ * ou mesmo direitos, e 'tarde' as letras sem mais nada.
  * glifos: { normal, italico? } com os objetos de modelos/sites/glifos/. cores: { letras, fundo, fundo2, filete } em
- * hexadecimal (para o favicon) ou em var(--…) (no site). semente: para a forma do Atelier.
+ * hexadecimal (para o favicon) ou em var(--…) (no site).
  * Devolve { svg, largura, altura } com o SVG sem tamanho fixo (viewBox), escondido dos leitores de ecrã.
  */
-export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {}, semente = 'monograma', titulo = '' }) {
+export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {}, titulo = '' }) {
   const normal = glifos.normal;
   const italico = glifos.italico ?? normal;
   const altura = 100;
@@ -78,8 +81,8 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
     return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${lado}"${acessivel}>${pecas.join('')}</svg>`, largura, altura: lado };
   }
 
-  if (estilo === 'essencial') {
-    // As letras juntas, ao centro de um quadrado de cantos redondos (como o ícone de uma aplicação); duas letras largas
+  if (Object.hasOwn(CANTOS, estilo)) {
+    // As letras juntas, ao centro de um quadrado (os cantos são os de cada família); duas letras largas
     // (WM) encolhem para caberem
     const lado = 100;
     const espaco = 3;
@@ -93,7 +96,7 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
       x += larguraDe(normal, caracter, escalaLetra) + espaco;
       return parte;
     });
-    const fundo = `<rect width="${lado}" height="${lado}" rx="22" fill="${cores.fundo ?? 'var(--acento)'}"/>`;
+    const fundo = `<rect width="${lado}" height="${lado}" rx="${CANTOS[estilo]}" fill="${cores.fundo ?? 'var(--acento)'}"/>`;
     return {
       svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}>${fundo}<g fill="${cores.letras ?? 'var(--sobre-acento)'}">${partes.join('')}</g></svg>`,
       largura: lado,
@@ -101,8 +104,26 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
     };
   }
 
+  if (estilo === 'atelier') {
+    // As letras dentro de um arco, a forma da família (a porta do site); duas letras largas encolhem para caberem
+    const largura = 88;
+    const espaco = 2;
+    let escalaLetra = 36 / normal.alturaMaiusculas;
+    const larguraTotal = (escala) => caracteres.reduce((soma, caracter) => soma + larguraDe(normal, caracter, escala), 0) + espaco * (caracteres.length - 1);
+    if (larguraTotal(escalaLetra) > 66) escalaLetra *= 66 / larguraTotal(escalaLetra);
+    let x = (largura - larguraTotal(escalaLetra)) / 2;
+    const partes = caracteres.map((caracter) => {
+      const [x1, y1] = (normal.letras[caracter] ?? normal.letras.A).caixa;
+      const parte = letra(normal, caracter, x - x1 * escalaLetra, 58 - (normal.alturaMaiusculas * escalaLetra) / 2 - y1 * escalaLetra, escalaLetra).svg;
+      x += larguraDe(normal, caracter, escalaLetra) + espaco;
+      return parte;
+    });
+    const arco = `<path d="M0 ${altura}V${largura / 2}A${largura / 2} ${largura / 2} 0 0 1 ${largura} ${largura / 2}V${altura}Z" fill="${cores.fundo ?? 'var(--acento-claro)'}"/>`;
+    return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}"${acessivel}>${arco}<g fill="${corLetras}">${partes.join('')}</g></svg>`, largura, altura };
+  }
+
   if (estilo === 'caderno') {
-    // As letras escritas a caneta num post-it um pouco rodado, como um bilhete colado no caderno; duas letras largas
+    // As letras escritas a caneta num post-it; duas letras largas
     // encolhem para caberem
     const lado = 100;
     const espaco = 3;
@@ -118,7 +139,7 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
     });
     const papel = `<rect x="9" y="9" width="82" height="82" rx="2" fill="${cores.fundo ?? 'var(--post-it)'}"/>`;
     return {
-      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}><g transform="rotate(-4 50 50)">${papel}<g fill="${cores.letras ?? 'var(--acento-texto)'}">${partes.join('')}</g></g></svg>`,
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}"${acessivel}><g>${papel}<g fill="${cores.letras ?? 'var(--acento-texto)'}">${partes.join('')}</g></g></svg>`,
       largura: lado,
       altura: lado,
     };
@@ -146,56 +167,25 @@ export function monogramaSvg({ iniciais, estilo = 'editorial', glifos, cores = {
     };
   }
 
-  // Editorial e Atelier: as letras numa linha. No Editorial, a segunda vem em itálico e sobrepõe-se um pouco.
-  const fontes = estilo === 'editorial' ? [normal, italico] : [normal, normal];
-  const sobreposicao = estilo === 'editorial' ? 0.12 : -0.04;
+  // Editorial: as letras numa linha; a segunda vem em itálico e sobrepõe-se um pouco
   let x = 0;
   const partes = [];
   caracteres.forEach((caracter, i) => {
-    const fonte = fontes[i];
+    const fonte = [normal, italico][i];
     const escalaLetra = 62 / fonte.alturaMaiusculas;
     const [x1, y1] = (fonte.letras[caracter] ?? fonte.letras.A).caixa;
     const larguraLetra = larguraDe(fonte, caracter, escalaLetra);
-    if (i > 0) x -= larguraLetra * sobreposicao;
+    // Sem itálico (na Tarde), as letras ficam lado a lado, sem se tocarem
+    if (i > 0) x += glifos.italico ? -larguraLetra * 0.12 : 4;
     partes.push(letra(fonte, caracter, x - x1 * escalaLetra, (altura - 62) / 2 - y1 * escalaLetra, escalaLetra).svg);
     x += larguraLetra;
   });
   const largura = Math.max(altura * 0.8, x);
-  const margem = estilo === 'atelier' ? 24 : 6;
+  const margem = 6;
   const caixa = [-margem, -margem * 0.6, largura + margem * 2, altura + margem * 1.2].map(numero);
-
-  let forma = '';
-  if (estilo === 'atelier') {
-    // Uma forma orgânica por trás das letras: uma curva fechada com 7 pontos à volta do centro, cada um a uma distância
-    // tirada da semente (sempre a mesma para a mesma pessoa)
-    const aleatorio = gerador(`${semente}|forma`);
-    const cx = largura / 2;
-    const cy = altura / 2;
-    const rx = largura / 2 + margem * 0.85;
-    const ry = altura / 2 + margem * 0.35;
-    const pontos = Array.from({ length: 7 }, (_, i) => {
-      const angulo = (i / 7) * Math.PI * 2 + aleatorio() * 0.3;
-      const raio = 0.86 + aleatorio() * 0.22;
-      return [cx + Math.cos(angulo) * rx * raio, cy + Math.sin(angulo) * ry * raio];
-    });
-    forma = `<path d="${curvaFechada(pontos)}" fill="${cores.fundo ?? 'var(--acento-claro)'}"/>`;
-  }
   return {
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixa.join(' ')}"${acessivel}>${forma}<g fill="${corLetras}">${partes.join('')}</g></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixa.join(' ')}"${acessivel}><g fill="${corLetras}">${partes.join('')}</g></svg>`,
     largura: caixa[2],
     altura: caixa[3],
   };
-}
-
-/** Uma curva fechada e suave pelos pontos (Catmull-Rom convertida em Béziers cúbicas) */
-export function curvaFechada(pontos) {
-  const n = pontos.length;
-  let d = `M${numero(pontos[0][0])} ${numero(pontos[0][1])}`;
-  for (let i = 0; i < n; i++) {
-    const [p0, p1, p2, p3] = [pontos[(i - 1 + n) % n], pontos[i], pontos[(i + 1) % n], pontos[(i + 2) % n]];
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += `C${numero(c1[0])} ${numero(c1[1])} ${numero(c2[0])} ${numero(c2[1])} ${numero(p2[0])} ${numero(p2[1])}`;
-  }
-  return `${d}Z`;
 }

@@ -56,8 +56,8 @@ function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
  * EVENTO_ASPETO_GUARDADO, { identidade, anteriores }.
  * cidade e ocupadas: as identidades dos outros sites (lib/sites/aspetoDoSite.js, ocupadasParaOBrowser), para avisar quando
  * o aspeto escolhido se confunde com um deles e oferecer "Variar a cor" (sites/identidade/unicidade.js).
- * profissoes: as do site (identidade/propostas.js, profissoesDe): as famílias exclusivas de uma profissão (a Sala, na
- * psicologia) só aparecem a quem é dela, em primeiro, com «Feita para a psicologia».
+ * profissoes: as do site (identidade/propostas.js, profissoesDe): as famílias exclusivas de uma profissão (na
+ * psicologia, a Lado, a Tarde, a Índice e a Sala) só aparecem a quem é dela, em primeiro, com «Feita para a psicologia».
  */
 export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
 // A abertura escolhida (guardada ou não), para o aviso da fotografia (AvisoDaAbertura); e o pedido de outra abertura

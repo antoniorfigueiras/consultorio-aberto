@@ -227,7 +227,8 @@ function story({ fundo = 'linho', etiqueta = '', titulo, texto = '', visual = ''
 // ---------- Imagens dos slides ----------
 
 // Os sites de exemplo que as peças mostram além do da Inês (capturas.cjs, EXEMPLOS_DA_PAGINA), cada um com a cor do topo
-// do site, para a barra de estado do telemóvel: outra pessoa, outra cidade e outro desenho em cada peça (pesquisa/19)
+// do site, para a barra de estado do telemóvel: outra pessoa, outra cidade e outro desenho em cada peça (pesquisa/19). A Sofia, o Duarte e a Beatriz mudaram de desenho a 17/12/2026: ao
+// gerar as peças outra vez, confirmar estas cores com o topo de cada site
 const EXEMPLOS = {
   sofia: { captura: 'exemplo-sofia', barra: '#EBE3D6' },
   duarte: { captura: 'exemplo-duarte', barra: '#FBEEDE' },
@@ -264,13 +265,13 @@ const pilulas = (itens, { soltas = false } = {}) => `<ul class="pilulas${soltas 
 // Uma fotografia dentro de um arco, a forma de uma porta (a da marca), com pílulas por baixo
 const arcoComFoto = ({ foto, foco = 'center', itens = [] }) => `<div class="arco"><div class="arco__foto">${fotografia(foto, foco)}</div>${itens.length ? pilulas(itens) : ''}</div>`;
 
-// Quatro dos seis desenhos, cada um com o primeiro ecrã do site de um exemplo e o nome por baixo (a story 41: a sondagem
+// Quatro dos nove desenhos, cada um com o primeiro ecrã do site de um exemplo e o nome por baixo (a story 41: a sondagem
 // do Instagram tem até 4 opções)
 const quatroDesenhos = () =>
   `<div class="desenhos-fila">${[
-    ['exemplo-sofia', 'Sala'],
+    ['exemplo-sofia', 'Tarde'],
     ['site', 'Editorial'],
-    ['exemplo-duarte', 'Atelier'],
+    ['exemplo-duarte', 'Lado'],
     ['exemplo-marta', 'Caderno'],
   ]
     .map(([captura, nome]) => `<div class="desenhos-fila__item"><div class="desenhos-fila__ecra"><img src="/capturas/${captura}.png" alt=""></div><span>${escapar(nome)}</span></div>`)

@@ -273,6 +273,41 @@ A meta são cerca de 10 famílias (12, no máximo, se houver necessidade clara):
 
 Uma composição nova pedida por um cliente pode passar a ser uma alternativa para todos (o desenho e o código são nossos, decidido a 3/11/2026): cada pedido pago faz crescer o sistema. Os termos passam a descrever o serviço assim quando ele for feito, na fase 2.
 
+## Desenhos mais sóbrios e três famílias novas (17 de dezembro de 2026)
+
+**O problema:** uma avaliação de fora apontou sinais de «site feito por IA» nos desenhos: cartões inclinados, sublinhados à mão, formas soltas, selos, números nas secções, grelhas de caixas coloridas e a fotografia redonda por cima de uma capa.
+
+**As regras, para todas as famílias:**
+- nada inclinado, sem sombras em cartões de conteúdo, sem formas de fundo que não dizem nada;
+- um botão forte no primeiro ecrã, e o segundo contacto como ligação;
+- as vagas e a próxima hora em texto, nunca num autocolante;
+- listas e linhas finas em vez de filas de cartões iguais;
+- sem legendas nem frases inventadas à volta das fotografias.
+
+**O que mudou nas que já havia:**
+
+| Família | Saiu | Ficou |
+|---|---|---|
+| Atelier | a mancha, o sublinhado, as ondas, os seixos, as etiquetas | o arco, maior e limpo, e listas de preços e de áreas |
+| Editorial | o selo, os números, o itálico no fim da frase, o monograma grande | a capa de revista, com as vagas como legenda da fotografia |
+| Mosaico | a abertura em caixas de cores, os quadrados antes dos títulos | um só bloco de cor (o de marcar) e os dados com linhas finas. Os azulejos só sem fotografia e na faixa dos contactos |
+| Essencial | a capa com o retrato por cima, os vistos em círculos | uma ficha com rótulos: cédula, onde, primeira consulta, línguas |
+| Caderno | a seta, as anotações, os clips, a cortiça, as inclinações | o caderno, os separadores, o post-it das vagas e o anúncio com as tiras. **Só se propõe a quem trabalha com crianças** |
+
+**As três novas, só da psicologia** (as maquetes estão em `maquetes-familias/psicologia-sobrias/`). Foi uma exceção, pedida pelo António, à regra de não fazer mais nada até ao lançamento:
+
+| Família | O que a distingue | Letra | Exemplo | Quando se propõe |
+|---|---|---|---|---|
+| Lado | no computador, o retrato, o menu e a próxima hora ficam sempre à esquerda. No telemóvel, a próxima hora fica na barra de baixo | Familjen Grotesk | Duarte | só com retrato |
+| Tarde | a fotografia da sala abre a página, sobre um fundo da cor da parede | Brygada 1918 | Sofia | só com uma fotografia da sala |
+| Índice | os tipos de consulta logo a seguir à frase, com o preço, e cada um pede a sua consulta | Libre Franklin | Beatriz | sempre |
+
+**As propostas do `/comecar`:** na psicologia, duas em cada três são das famílias dela (Lado, Tarde, Índice e Sala) e uma é das famílias para todos. Em casa, começa pela Tarde; em boas mãos, pela Lado; com energia, pela Índice. «Outro padrão» só existe no Mosaico e no Caderno.
+
+**As peças de cada site** (o cartaz, os cartões, a imagem das vagas e a de partilha) seguem a composição da família.
+
+**Por fazer:** gerar outra vez as peças de marketing que mostram os sites de exemplo (a Sofia, o Duarte e a Beatriz mudaram de desenho). As cores do topo de cada um estão em `marketing/fonte/pecas.cjs` e têm de se confirmar nessa altura.
+
 ## Decisões que são tuas
 
 - **Primeira semana:**
@@ -285,7 +320,7 @@ Uma composição nova pedida por um cliente pode passar a ser uma alternativa pa
 
 ## Como ver e testar
 
-- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines (Editorial), `/exemplos/rita` (Atelier), `/exemplos/nutricao` (Mosaico) e `/exemplos/teresa` (Essencial), mais `/privacidade` e `/textos/<texto>.html` de cada um.
+- **No servidor de desenvolvimento:** http://localhost:3001/exemplos/ines (Editorial), `/exemplos/rita` (Atelier), `/exemplos/nutricao` (Mosaico), `/exemplos/teresa` (Essencial), `/exemplos/duarte` (Lado), `/exemplos/sofia` (Tarde) e `/exemplos/beatriz` (Índice), mais `/privacidade` e `/textos/<texto>.html` de cada um.
 - **Testes do desenho novo:** `npm test -- identidade textos familias`. Antes de mexer no aspeto, `npm run test:larguras` e `npm run test:contraste`.
 - **Regras que todas as famílias cumprem**, e os testes vão verificando:
   - os mesmos ids de secção (`inicio horarios para-quem ajuda equipa consultas caminho como-trabalho primeira-consulta online sobre quando-nao textos perguntas contactos`), cada um com o título `t-<id>`;

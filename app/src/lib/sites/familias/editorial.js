@@ -1,19 +1,13 @@
-// Família Editorial: como uma revista de domingo. Papel tingido, títulos grandes em serifa (Newsreader), secções
-// numeradas em versaletes com filetes finos, a abertura como a capa de uma revista (o nome como o título dela, a
-// fotografia alta com as vagas num selo, a frase como a chamada principal e as áreas como chamadas), as áreas como um
-// índice, os serviços como uma lista de preços, o "sobre" como um artigo com capitular, e os contactos num bloco escuro.
+// Família Editorial: como uma revista bem impressa. Um só papel, títulos muito grandes em serifa (Newsreader) sobre um
+// filete fino, e o texto recolhido à direita. A abertura é a capa: o nome como o título dela, a fotografia alta com as
+// vagas na legenda, a frase como a chamada principal e as áreas como chamadas. Os serviços são uma lista de preços, o
+// "sobre" um artigo com capitular, e os contactos um bloco escuro.
+// Até 17/12/2026 tinha um selo inclinado, tudo numerado, etiquetas em maiúsculas e o fim da frase em itálico (pesquisa/08).
 import { atributos, cru, html } from '../html.js';
 import { CALENDARIO, atributosDoAviso, botao, seccao, urgenciasHtml } from '../pagina.js';
-import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, paraQuemEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
+import { atributosDaHora, carasDaEquipa, escolhaDeQuem, imagemHtml, inicioPossivel, ligacaoDasHoras, paraQuemEmTexto, menuHtml, perguntasHtml, semPartir, textoCorrido } from './comuns.js';
 
 const SETA = cru('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
-
-// A frase de abertura com o fim em itálico, a partir da última vírgula: "Psicologia clínica para adultos, *em Braga e online.*"
-function fraseComItalico(frase) {
-  const corte = frase.lastIndexOf(', ');
-  if (corte < 12 || corte > frase.length - 6) return html`${semPartir(frase)}`;
-  return html`${semPartir(frase.slice(0, corte + 1))} <em>${semPartir(frase.slice(corte + 2))}</em>`;
-}
 
 // ---------- O nome da capa, a encher a linha ----------
 // A largura de cada letra da Newsreader, em em, como o browser a desenha no nome da capa (medida a 40 e a 120 px, com o
@@ -75,37 +69,33 @@ function cabecalho(ctx, opcoes = {}) {
 </header>`;
 }
 
-// Cada secção numerada: o número em versaletes, o filete e o título
-const cabeca = (numero, id, titulo) => html`<header class="seccao__cabeca"><span class="seccao__numero" aria-hidden="true">${numero}</span><h2 id="t-${id}">${titulo}</h2></header>`;
+// O título de cada secção, muito grande, por baixo de um filete
+const cabeca = (id, titulo) => html`<header class="seccao__cabeca"><h2 id="t-${id}">${titulo}</h2></header>`;
 
 function renderizar(ctx) {
-  let contagem = 0;
-  const numero = () => String(++contagem).padStart(2, '0');
   const { voz } = ctx;
   const inicio = inicioPossivel(ctx);
 
   // ---------- A capa de revista ----------
   // O nome é o título da revista, a encher a linha; por baixo, a linha da edição (a profissão e onde). A fotografia é a
-  // da capa, alta, com as vagas num selo redondo no canto; a frase é a chamada principal e, ao lado, as chamadas
-  // secundárias (as primeiras áreas), cada uma a levar à sua secção, como um sumário. Os botões vêm a seguir.
+  // da capa, alta, com as vagas na legenda; a frase é a chamada principal e, ao lado, as chamadas secundárias (as primeiras
+  // áreas), cada uma a levar à sua secção, como um sumário. Os botões vêm a seguir.
   const { medidas, quebras } = nomeDaCapa(ctx.nome);
   const nome = html`<p class="capa__nome" style="--m-movel:${medidas.movel};--m-larga:${medidas.larga};--n-larga:${medidas.letras}">${ctx.nome
     .split(/\s+/)
     .map((palavra, i) => html`${i ? html`${quebras.movel.includes(i) ? html`<br class="capa__quebra-movel">` : ''}${quebras.larga.includes(i) ? html`<br class="capa__quebra-larga">` : ''} ` : ''}${palavra}`)}</p>`;
   const onde = ctx.cidade ? `${ctx.cidade}${ctx.online ? ' e online' : ''}` : ctx.online ? 'Online' : '';
   const edicao = html`<p class="capa__edicao"><span>${ctx.titulo}</span>${onde ? html`<span>${onde}</span>` : ''}</p>`;
-  // As vagas num selo redondo, com fundo sólido, no canto da fotografia
-  const selo = ctx.vagas.texto ? html`<p class="capa__selo capa__selo--${ctx.vagas.estado}">${ctx.vagas.texto}</p>` : '';
-  // O sumário: as primeiras áreas, cada uma a levar à secção delas, com o número e o nome dela uma vez só, por cima
-  // (o mesmo número das secções numeradas)
-  const numeroDaAjuda = String(1 + (ctx.horarios.length ? 1 : 0)).padStart(2, '0');
+  const vagas = ctx.vagas.texto ? html`<p class="vagas vagas--${ctx.vagas.estado}"><span class="vagas__ponto" aria-hidden="true"></span>${ctx.vagas.texto}</p>` : '';
+  // O sumário: as primeiras áreas, cada uma a levar à secção delas, com o nome dela uma vez só, por cima
   const sumario = ctx.areas.length
-    ? html`<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">${numeroDaAjuda} · </span>${voz.ajuda}</p><ul aria-label="Em destaque">${ctx.areas
+    ? html`<div class="capa__sumario"><p class="capa__destino">${voz.ajuda}</p><ul aria-label="Em destaque">${ctx.areas
         .slice(0, 3)
-        .map((area) => html`<li><a href="#ajuda"><span class="capa__chamada">${area}</span></a></li>`)}</ul></div>`
+        .map((area) => html`<li><a href="#ajuda">${area}</a></li>`)}</ul></div>`
     : '';
   const linguas = ctx.linguas.frases.length ? html`<p class="linguas">${ctx.linguas.frases.map(({ codigo, frase }) => html`<span lang="${codigo}">${frase}</span> `)}</p>` : '';
-  let fotografia;
+  // Sem fotografia, a capa é só letra: o nome e a frase ocupam a largura toda
+  let fotografia = '';
   if (inicio === 'retrato' && ctx.clinica) {
     // Numa clínica, a equipa: até três retratos, cada um com o nome, como a equipa de uma revista
     const caras = carasDaEquipa(ctx, 3);
@@ -117,23 +107,20 @@ function renderizar(ctx) {
     fotografia = html`<figure class="capa__retrato">${imagemHtml(ctx.imagens.retrato, { tamanhos: '(min-width: 761px) 480px, 56vw', prioridade: true, largura: 800, altura: 1000 })}</figure>`;
   } else if (inicio === 'sala') {
     fotografia = html`<figure class="capa__sala">${imagemHtml({ ...ctx.imagens.galeria[0], alt: '' }, { tamanhos: '(min-width: 761px) 480px, 56vw', prioridade: true, largura: 1200, altura: 800 })}</figure>`;
-  } else {
-    // Sem fotografia, a capa é tipográfica: o monograma grande, em contorno
-    fotografia = html`<div class="capa__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div>`;
   }
   const ficha = html`<ul class="ficha">${ctx.selos.map((selo) => html`<li>${selo}</li>`)}</ul>`;
   const partes = [
     html`<section class="capa capa--${inicio}" id="inicio" aria-labelledby="t-inicio">
   <div class="contentor capa__cabeca">${nome}${edicao}</div>
   <div class="contentor capa__grelha">
-    <h1 id="t-inicio" class="capa__titulo">${fraseComItalico(ctx.frase)}</h1>
-    <div class="capa__fotografia">${fotografia}${selo}</div>
+    <h1 id="t-inicio" class="capa__titulo">${semPartir(ctx.frase)}</h1>
+    ${fotografia ? html`<div class="capa__fotografia">${fotografia}${vagas}</div>` : vagas}
     ${sumario}
     <div class="capa__texto">
       <p class="capa__entrada">${ctx.apresentacao}</p>
       ${linguas}
       ${ctx.horarios.length ? html`<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>` : ''}
-      <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--linha', ctx.botoes.secundario)}</div>
+      <div class="botoes">${botao('botao--acento', ctx.botoes.principal)}${botao('botao--simples', ctx.botoes.secundario)}</div>
     </div>
   </div>
   <div class="contentor">${ficha}</div>
@@ -145,7 +132,7 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'horarios',
-        html`<div class="contentor">${cabeca(numero(), 'horarios', 'Horários livres')}
+        html`<div class="contentor">${cabeca('horarios', 'Horários livres')}
       <p class="seccao__intro">Toque num horário para o pedir por mensagem. ${voz.confirmo}</p>
       ${escolhaDeQuem(ctx)}
       <ol class="agenda">${ctx.horarios.map(
@@ -161,12 +148,9 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'ajuda',
-        html`<div class="contentor">${cabeca(numero(), 'ajuda', voz.ajuda)}${ctx.paraQuem.length ? html`<p class="seccao__intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ol class="indice">${ctx.areas.map(
-          (area, i) =>
-            html`<li><span class="indice__nome">${area}</span><span class="indice__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${
-              ctx.textosDasAreas[area] ? html`<span class="indice__texto">${ctx.textosDasAreas[area]}</span>` : ''
-            }</li>`,
-        )}</ol></div>`,
+        html`<div class="contentor">${cabeca('ajuda', voz.ajuda)}${ctx.paraQuem.length ? html`<p class="seccao__intro">${paraQuemEmTexto(ctx)}</p>` : ''}<ul class="indice">${ctx.areas.map(
+          (area) => html`<li><span class="indice__nome">${area}</span>${ctx.textosDasAreas[area] ? html`<span class="indice__texto">${ctx.textosDasAreas[area]}</span>` : ''}</li>`,
+        )}</ul></div>`,
       ),
     );
   }
@@ -176,12 +160,12 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'equipa',
-        html`<div class="contentor">${cabeca(numero(), 'equipa', 'A equipa')}<ul class="equipa">${ctx.equipa.map(
+        html`<div class="contentor">${cabeca('equipa', 'A equipa')}<ul class="equipa">${ctx.equipa.map(
           (membro) => html`<li class="membro">${
             membro.imagem ? imagemHtml(membro.imagem, { tamanhos: '(min-width: 900px) 300px, 100vw', largura: 600, altura: 750 }) : html`<div class="membro__iniciais" aria-hidden="true">${membro.iniciais}</div>`
           }<h3>${membro.nome}</h3><p class="membro__titulo">${membro.titulo}</p><p class="membro__cedula">Cédula profissional n.º ${membro.cedula}, ${membro.ordem}</p>${
             membro.sobre ? html`<p class="membro__sobre">${membro.sobre}</p>` : ''
-          }${membro.areas?.length ? html`<p class="membro__areas">${membro.areas.join(' · ')}</p>` : ''}</li>`,
+          }${membro.areas?.length ? html`<p class="membro__areas">${membro.areas.join(' · ')}</p>` : ''}${ligacaoDasHoras(ctx, membro)}</li>`,
         )}</ul></div>`,
       ),
     );
@@ -191,9 +175,9 @@ function renderizar(ctx) {
   partes.push(
     seccao(
       'consultas',
-      html`<div class="contentor">${cabeca(numero(), 'consultas', voz.sessoes)}
+      html`<div class="contentor">${cabeca('consultas', voz.sessoes)}
       <ul class="precario">${ctx.servicos.map(
-        (servico) => html`<li><span class="precario__nome">${servico.nome}</span><span class="precario__pontos" aria-hidden="true"></span><span class="precario__valor">${[servico.duracao, servico.preco].filter(Boolean).join(' · ')}</span>${
+        (servico) => html`<li><span class="precario__nome">${servico.nome}</span><span class="precario__pontos" aria-hidden="true"></span><span class="precario__valor">${[servico.duracao, servico.preco?.replace(/ €/g, '\u00a0€')].filter(Boolean).join(' · ')}</span>${
           servico.modo || servico.nota ? html`<span class="precario__nota">${[servico.modo, servico.nota].filter(Boolean).join('. ')}</span>` : ''
         }</li>`,
       )}</ul>
@@ -206,38 +190,43 @@ function renderizar(ctx) {
     ),
   );
 
-  // ---------- O consultório: uma reportagem com fotografias legendadas ----------
+  // ---------- O consultório: a primeira fotografia à largura do ecrã e as outras por baixo ----------
   const galeria = ctx.imagens.galeria.slice(inicio === 'sala' ? 1 : 0);
   if (galeria.length || ctx.comoChegar.length) {
+    const [grande, ...outras] = galeria;
     partes.push(
       seccao(
         'caminho',
-        html`<div class="contentor">${cabeca(numero(), 'caminho', voz.espaco)}${textoCorrido(ctx.comoChegar)}${galeria.length ? html`<div class="reportagem reportagem--${galeria.length}">${galeria.map(
-          (foto, i) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 50vw, 100vw', largura: 1200, altura: 900 })}<figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`,
-        )}</div>` : ''}</div>`,
+        html`<div class="contentor">${cabeca('caminho', voz.espaco)}${ctx.comoChegar.length ? html`<div class="miolo">${textoCorrido(ctx.comoChegar)}</div>` : ''}</div>${
+          grande ? html`<figure class="fotografia-grande">${imagemHtml(grande, { tamanhos: '100vw', largura: 1600, altura: 900 })}</figure>` : ''
+        }${
+          outras.length
+            ? html`<div class="contentor"><div class="reportagem reportagem--${outras.length}">${outras.map((foto) => html`<figure>${imagemHtml(foto, { tamanhos: '(min-width: 900px) 50vw, 100vw', largura: 1200, altura: 900 })}</figure>`)}</div></div>`
+            : ''
+        }`,
       ),
     );
   }
 
   // ---------- Como trabalho, a primeira consulta e as consultas online ----------
   if (ctx.comoTrabalho.length) {
-    partes.push(seccao('como-trabalho', html`<div class="contentor">${cabeca(numero(), 'como-trabalho', voz.comoTrabalho)}<div class="colunas">${ctx.comoTrabalho.map((p) => html`<p>${p}</p>`)}</div></div>`));
+    partes.push(seccao('como-trabalho', html`<div class="contentor">${cabeca('como-trabalho', voz.comoTrabalho)}<div class="miolo texto-corrido">${ctx.comoTrabalho.map((p) => html`<p>${p}</p>`)}</div></div>`));
   }
   // A primeira consulta: com o texto de sempre da profissão, a não ser que a pessoa a tenha tirado do site
   if (ctx.primeiraConsulta)
     partes.push(
       seccao(
         'primeira-consulta',
-        html`<div class="contentor">${cabeca(numero(), 'primeira-consulta', voz.primeira)}<p class="nota-grande">${ctx.primeiraConsulta}</p></div>`,
+        html`<div class="contentor">${cabeca('primeira-consulta', voz.primeira)}<p class="nota-grande">${ctx.primeiraConsulta}</p></div>`,
       ),
     );
   if (ctx.passosOnline.length) {
     partes.push(
       seccao(
         'online',
-        html`<div class="contentor">${cabeca(numero(), 'online', voz.online)}${ctx.comoOnline.length ? '' : html`<p class="seccao__intro">${voz.introOnline}</p>`}${ctx.comoOnline.length ? textoCorrido(ctx.comoOnline) : html`<ol class="passos">${ctx.passosOnline.map(
-          (passo, i) => html`<li><span class="passos__numero" aria-hidden="true">${i + 1}</span><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
-        )}</ol>`}</div>`,
+        html`<div class="contentor">${cabeca('online', voz.online)}<div class="miolo">${ctx.comoOnline.length ? textoCorrido(ctx.comoOnline) : html`<p class="seccao__intro">${voz.introOnline}</p><ol class="passos">${ctx.passosOnline.map(
+          (passo) => html`<li><h3>${passo.titulo}</h3><p>${passo.texto}</p></li>`,
+        )}</ol>`}</div></div>`,
       ),
     );
   }
@@ -247,7 +236,7 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'sobre',
-        html`<div class="contentor">${cabeca(numero(), 'sobre', voz.sobre)}<div class="artigo${ctx.formacao.length ? ' artigo--com-lado' : ''}"><div class="artigo__corpo">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
+        html`<div class="contentor">${cabeca('sobre', voz.sobre)}<div class="artigo${ctx.formacao.length ? ' artigo--com-lado' : ''}"><div class="artigo__corpo">${ctx.sobre.map((p) => html`<p>${p}</p>`)}</div>${
           ctx.formacao.length ? html`<aside class="artigo__lado"><h3>${voz.formacao}</h3><ul>${ctx.formacao.map((linha) => html`<li>${linha}</li>`)}</ul></aside>` : ''
         }</div></div>`,
       ),
@@ -255,7 +244,7 @@ function renderizar(ctx) {
   }
 
   if (ctx.quandoNao.length) {
-    partes.push(seccao('quando-nao', html`<div class="contentor">${cabeca(numero(), 'quando-nao', voz.quandoNao)}<ul class="lista-simples">${ctx.quandoNao.map((linha) => html`<li>${linha}</li>`)}</ul></div>`));
+    partes.push(seccao('quando-nao', html`<div class="contentor">${cabeca('quando-nao', voz.quandoNao)}<ul class="miolo lista-simples">${ctx.quandoNao.map((linha) => html`<li>${linha}</li>`)}</ul></div>`));
   }
 
   // ---------- Textos: como os artigos de uma revista ----------
@@ -263,7 +252,7 @@ function renderizar(ctx) {
     partes.push(
       seccao(
         'textos',
-        html`<div class="contentor">${cabeca(numero(), 'textos', 'Textos')}<ul class="textos">${ctx.textos.slice(0, 3).map(
+        html`<div class="contentor">${cabeca('textos', 'Textos')}<ul class="textos">${ctx.textos.slice(0, 3).map(
           (texto) => html`<li><a class="texto-cartao" href="${texto.link}"><span class="texto-cartao__data">${texto.data}</span><h3>${texto.titulo}</h3><p>${texto.resumo}</p><span class="texto-cartao__ler">Ler ${SETA}</span></a></li>`,
         )}</ul>${
           ctx.textos.length > 3 ? html`<ul class="textos-lista">${ctx.textos.slice(3).map((texto) => html`<li><a href="${texto.link}">${texto.titulo}</a></li>`)}</ul>` : ''
@@ -273,17 +262,17 @@ function renderizar(ctx) {
   }
 
   if (ctx.perguntas.length) {
-    partes.push(seccao('perguntas', html`<div class="contentor estreito">${cabeca(numero(), 'perguntas', 'Perguntas frequentes')}${perguntasHtml(ctx.perguntas)}</div>`));
+    partes.push(seccao('perguntas', html`<div class="contentor">${cabeca('perguntas', 'Perguntas frequentes')}<div class="miolo">${perguntasHtml(ctx.perguntas)}</div></div>`));
   }
 
   // ---------- Contactos, num bloco escuro ----------
   partes.push(
-    html`<section class="contactos" id="contactos" aria-labelledby="t-contactos"><div class="contactos__monograma" aria-hidden="true">${cru(ctx.identidade.monograma)}</div><div class="contentor contactos__grelha">
+    html`<section class="contactos" id="contactos" aria-labelledby="t-contactos"><div class="contentor contactos__grelha">
       <div>
         <h2 id="t-contactos">${ctx.botoes.tituloContactos}</h2>
         ${ctx.botoes.notaContactos ? html`<p class="contactos__nota">${ctx.botoes.notaContactos}</p>` : ''}
         ${ctx.aviso ? html`<p class="contactos__aviso"${atributosDoAviso(ctx.aviso)}>${CALENDARIO}${ctx.aviso.texto}</p>` : ''}
-        <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--claro' : 'botao--linha-clara', opcao))}</div>
+        <div class="botoes">${ctx.botoes.contactos.map((opcao, i) => botao(i === 0 ? 'botao--claro' : 'botao--simples-claro', opcao))}</div>
         ${ctx.urgencias ? urgenciasHtml() : ''}
       </div>
       <dl class="contactos__lista">
@@ -302,7 +291,8 @@ export default {
   preload: ['newsreader-v1.woff2', 'instrument-sans-v1.woff2'],
   letras: ['newsreader-v1.woff2', 'newsreader-v1-ext.woff2', 'newsreader-italico-v1.woff2', 'newsreader-italico-v1-ext.woff2', 'instrument-sans-v1.woff2'],
   licencas: ['LICENCA-newsreader.txt', 'LICENCA-instrument.txt'],
-  ritmo: ['claro', 'papel', 'claro', 'tom'],
+  // Um só papel: as secções separam-se pelo filete
+  ritmo: ['claro'],
   cabecalho,
   renderizar,
 };

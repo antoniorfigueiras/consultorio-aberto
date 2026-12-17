@@ -40,19 +40,17 @@ executar(async () => {
       !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')),
     );
     verificar('as letras da família são pré-carregadas', html.includes('href="/recursos/sites/letras/newsreader-v1.woff2" as="font"'));
-    verificar('o título da capa com o fim em itálico', /<h1 id="t-inicio" class="capa__titulo">Psicologia clínica para adultos, <em>em Braga e online\.<\/em><\/h1>/.test(html));
-    // A capa de revista (9/11/2026): o nome como o título da revista, as vagas num selo e as primeiras áreas como chamadas
+    verificar('o título da capa numa só letra (sem o fim em itálico, desde 17/12/2026)', html.includes('<h1 id="t-inicio" class="capa__titulo">Psicologia clínica para adultos, em Braga e online.</h1>'));
     verificar(
-      'a capa de revista: o nome a encher a linha, o selo das vagas e as áreas como chamadas, com o número da secção',
+      'a capa: o nome a encher a linha, as vagas como uma legenda da fotografia e as três primeiras áreas, sem selo nem números',
       /<p class="capa__nome" style="--m-movel:[\d.]+;--m-larga:[\d.]+;--n-larga:\d+">Inês Exemplo<\/p>/.test(html) &&
-        html.includes('<p class="capa__selo capa__selo--sim">Aceito novos pacientes</p>') &&
-        // O número e o nome da secção uma vez só, por cima das chamadas (9/11/2026: repetia-se em cada uma)
-        html.includes('<div class="capa__sumario"><p class="capa__destino"><span aria-hidden="true">02 · </span>Como posso ajudar</p><ul aria-label="Em destaque"><li><a href="#ajuda"><span class="capa__chamada">Ansiedade</span></a></li>') &&
-        (html.match(/Como posso ajudar<\/p>/g) ?? []).length === 1,
+        /<\/figure><p class="vagas vagas--sim"><span class="vagas__ponto" aria-hidden="true"><\/span>Aceito novos pacientes<\/p>/.test(html) &&
+        html.includes('<div class="capa__sumario"><p class="capa__destino">Como posso ajudar</p><ul aria-label="Em destaque"><li><a href="#ajuda">Ansiedade</a></li>') &&
+        !/capa__selo|>0\d( ·)?</.test(html),
     );
     // Na página inicial, o nome já está no primeiro ecrã: no cabeçalho fica só para os leitores de ecrã
     verificar('o nome do cabeçalho só para os leitores de ecrã, porque a capa já o mostra', html.includes('<span class="topo__nome topo__nome--na-capa">Inês Exemplo</span>'));
-    verificar('os serviços como lista de preços', html.includes('class="precario"') && html.includes('Primeira consulta') && html.includes('60 minutos · 55 €'));
+    verificar('os serviços como lista de preços', html.includes('class="precario"') && html.includes('Primeira consulta') && html.includes('60 minutos · 55\u00a0€'));
     verificar('a formação ao lado do "sobre"', html.includes('class="artigo__lado"') && html.includes('Mestrado em Psicologia Clínica'));
 
     // ---------- A Rita, fisioterapeuta, em Atelier, a clínica de nutrição em Mosaico, a Teresa em Essencial, a Marta,
@@ -101,18 +99,16 @@ executar(async () => {
     // Desde 9/11/2026, a Rita tem retrato e quatro fotografias do espaço (o arco com o monograma, sem fotografias, verifica-se
     // num site do teste, mais abaixo)
     verificar(
-      'rita: o retrato no arco (recortado pelo foco), o sublinhado e as ondas, gerados, e o percurso das quatro fotografias do espaço',
+      'rita: o retrato no arco (recortado pelo foco), limpo, e as quatro fotografias do espaço sem números nem legendas inventadas',
       /<section class="abertura abertura--retrato" id="inicio"/.test(html) &&
         /<figure class="arco"><img src="\/exemplos\/rita\/imagens\/fisioterapia-exemplo-retrato\.jpg" alt="Fotografia de Rita Exemplo"[^>]+style="object-position:\d+% \d+%"[^>]+fetchpriority="high"/.test(html) &&
-        html.includes('class="sublinhado"') &&
-        html.includes('padrao--onda') &&
-        html.includes('padrao--forma') &&
-        html.includes('<ol class="percurso percurso--4">'),
+        html.includes('<div class="espaco espaco--4"><figure><img') &&
+        !/sublinhado|padrao--(onda|forma)|seixo|percurso|Até já/.test(html),
     );
-    // O seixo na base do arco (9/11/2026): as poucas vagas e a próxima hora livre; e o botão principal em forma de seixo
     verificar(
-      'rita: o seixo com as vagas e a próxima hora na base do arco, e o botão de marcar em forma de seixo',
-      /<div class="seixo-vagas" style="border-radius:[^"]+"><p class="vagas vagas--poucas">.*?Próxima hora livre/.test(html) && /<span class="abertura__marcar" style="--forma:[^"]+"><a class="botao botao--acento"/.test(html),
+      'rita: as vagas e a próxima hora em texto, por baixo do arco, e o botão de marcar direito',
+      /<div class="agora"><p class="vagas vagas--poucas">.*?<div class="agora__horas" data-com-horarios><p>Próxima hora livre<\/p><ol><li><a href="#horarios" data-atalho="[^"]+T10:00"/.test(html) &&
+        /<div class="botoes"><a class="botao botao--acento"[^>]*>Marcar sessão<\/a><a class="botao botao--simples"/.test(html),
     );
     verificar(
       'rita: na fisioterapia, "sessão" nos títulos, no menu e nos contactos (e não "consulta")',
@@ -132,16 +128,18 @@ executar(async () => {
         html.includes('Cédula profissional n.º 0000N, Ordem dos Nutricionistas'),
     );
     verificar('nutricao: na identificação legal, a ordem da equipa e a ERS', html.includes('os nutricionistas são membros da Ordem dos Nutricionistas') && html.includes('<dt>Registo na Entidade Reguladora da Saúde</dt><dd>N.º E000000</dd>'));
-    // Desde 9/11/2026, a abertura é uma grelha de azulejos: as caras da equipa (até 9/11/2026, a sala; a sala num azulejo
-    // quadrado verifica-se num site do teste, mais abaixo), a próxima hora em grande e a primeira consulta
+    // A abertura (17/12/2026): a frase sobre fundo claro, as caras da equipa e, por baixo, os dados com linhas finas (a sala
+    // numa fotografia quadrada verifica-se num site do teste, mais abaixo)
     const aberturaDaClinica = html.slice(html.indexOf('id="inicio"'), html.indexOf('id="horarios"'));
     verificar(
-      'nutricao: a abertura em azulejos (as três caras da equipa em azulejos redondos, a próxima hora, a primeira consulta e onde), com azulejos gerados no de marcar e na faixa dos contactos',
-      aberturaDaClinica.includes('<div class="ladrilho ladrilho--foto ladrilho--padrao">') &&
-        (aberturaDaClinica.match(/<figure class="redondo"><img/g) ?? []).length === 3 &&
-        /class="ladrilho ladrilho--hora" data-com-horarios>.*?<a href="#horarios" data-atalho="[^"]+T10:00" data-atalho-quem="eu"><strong class="ladrilho__grande">10:00<\/strong>/.test(html) &&
-        html.includes('<span class="ladrilho__rotulo">Primeira consulta</span><p class="ladrilho__grande">50 €</p><p>60 minutos</p>') &&
-        (html.match(/padrao--azulejos/g) ?? []).length >= 2,
+      'nutricao: a abertura com as três caras da equipa, um só bloco de cor (o de marcar) e os dados em texto, com azulejos gerados só a fechar as caras e na faixa dos contactos',
+      aberturaDaClinica.includes('<div class="foto foto--equipa foto--3"><figure><img') &&
+        (aberturaDaClinica.match(/<figure><img/g) ?? []).length === 3 &&
+        (aberturaDaClinica.match(/<div class="marcar">/g) ?? []).length === 1 &&
+        /<div class="dado dado--hora" data-com-horarios>.*?<a href="#horarios" data-atalho="[^"]+T10:00" data-atalho-quem="mjoana"><strong class="dado__valor">10:00<\/strong>/.test(html) &&
+        html.includes('<span class="dado__rotulo">Primeira consulta</span><p class="dado__valor">50 €</p><p>60 minutos</p>') &&
+        (html.match(/padrao--azulejos/g) ?? []).length === 2 &&
+        !html.includes('ladrilho'),
     );
     verificar('nutricao: na nutrição, "consulta"', html.includes('>A primeira consulta</h2>') && html.includes('>Consultas online</h2>'));
     // O caminho até à consulta escrito pela clínica: como chegar e o texto online em vez dos passos (a frase de sempre
@@ -155,30 +153,26 @@ executar(async () => {
         !seccaoDe('online').includes('class="grelha-passos"') &&
         !seccaoDe('online').includes('As consultas online são feitas por videochamada'),
     );
-    verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha), com o texto de cada uma', /class="grelha-areas grelha-areas--com-texto" style="--colunas:3"/.test(html));
+    verificar('nutricao: as 6 áreas em 3 colunas (a grelha fecha sem uma sozinha), com o texto de cada uma', /class="quadros quadros--areas quadros--com-texto" style="--colunas:3"/.test(html) && (seccaoDe('ajuda').match(/class="quadro__texto"/g) ?? []).length === 6);
 
     html = paginas.essencial;
     verificar(
       'teresa: a cédula da ACSS, a licença e as regras da terapia da fala',
       html.includes('<dt>Cédula profissional</dt><dd>N.º C-000000000, emitida pela ') && html.includes('<dt>Licença de funcionamento</dt><dd>N.º L-000/2025</dd>') && html.includes('Regras da profissão'),
     );
-    // Desde 9/11/2026, o primeiro ecrã é o cartão de perfil (a fotografia do espaço na capa, o retrato por cima da beira
-    // dela, a lista com vistos) com as próximas horas ao lado, em vez do texto ao lado da fotografia e da faixa de confiança.
-    // O monograma num quadrado do acento, com a capa e sem retrato, verifica-se num site do teste, mais abaixo
+    // Desde 17/12/2026, o primeiro ecrã é uma ficha de consultório (o retrato, o nome e os dados com rótulos), com as
+    // próximas horas ao lado, em vez do cartão de perfil com capa. Só com a sala, verifica-se num site do teste, mais abaixo
     const doPerfil = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
     verificar(
-      'teresa: o cartão de perfil, com a fotografia do espaço na capa e o retrato por cima da beira dela, a cédula da ACSS na lista com vistos, as línguas e as próximas horas',
-      html.includes('<div class="perfil__cartao perfil__cartao--com-capa">') &&
-        /<figure class="perfil__capa"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-1\.jpg" alt="O consultório de Teresa Exemplo[^"]*"/.test(html) &&
-        /<figure class="perfil__foto"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-retrato\.jpg" alt="Fotografia de Teresa Exemplo"/.test(html) &&
-        /class="perfil__lista"><li>.*?Cédula profissional <span class="junto">n\.º C-000000000<\/span><span class="perfil__pormenor">ACSS<\/span>/.test(html) &&
-        html.includes('Sessões em português e francês') &&
-        html.includes('class="perfil__horas"'),
+      'teresa: o retrato ao lado do nome, sem nada por cima de nada, a ficha com rótulos (a cédula da ACSS, onde, o preço e as línguas) e as próximas horas',
+      html.includes('<div class="perfil__cartao">') &&
+        /<div class="perfil__quem"><figure class="perfil__foto"><img src="\/exemplos\/teresa\/imagens\/terapia-da-fala-exemplo-retrato\.jpg" alt="Fotografia de Teresa Exemplo"/.test(html) &&
+        html.includes('<dl class="perfil__ficha"><div><dt>Cédula</dt><dd><span class="junto">n.º C-000000000</span><br>ACSS</dd></div><div><dt>Onde</dt>') &&
+        html.includes('<div><dt>Línguas</dt><dd>Português e francês</dd></div>') &&
+        html.includes('class="perfil__horas"') &&
+        !/perfil__(capa|lista)/.test(html),
     );
-    verificar(
-      'teresa: a fotografia da capa não se repete na secção do consultório, que fica com as outras duas',
-      doPerfil('caminho').includes('class="fotografias fotografias--2"') && !doPerfil('caminho').includes('terapia-da-fala-exemplo-1.jpg'),
-    );
+    verificar('teresa: as três fotografias do espaço na secção do consultório', doPerfil('caminho').includes('class="fotografias fotografias--3"') && doPerfil('caminho').includes('terapia-da-fala-exemplo-1.jpg'));
     verificar('teresa: "sessão" e a tabela de preços', html.includes('>Marque a sua primeira sessão</h2>') && html.includes('class="tabela-precos"'));
 
     // ---------- O Caderno (9/11/2026), com a Marta, psicóloga de crianças em Aveiro ----------
@@ -200,22 +194,21 @@ executar(async () => {
       'marta: os separadores de índice são o menu, e o nome do cabeçalho fica para os leitores de ecrã (a folha já o mostra)',
       /<nav class="separadores" aria-label="Principal"><a class="separador separador--1" href="#horarios">Horas<\/a>/.test(html) &&
         html.includes('<span class="topo__nome topo__nome--na-capa">Marta Exemplo</span>') &&
-        html.includes('<p class="folha-nome"><span class="folha-nome__rotulo">Nome</span> <span class="folha-nome__nome mao">Marta Exemplo</span> <span class="folha-nome__titulo mao">· psicóloga clínica</span></p>'),
+        html.includes('<p class="folha-nome"><span class="folha-nome__rotulo">Nome</span> <span class="folha-nome__nome mao">Marta Exemplo</span> <span class="folha-nome__titulo mao">psicóloga clínica</span></p>'),
     );
     verificar(
-      'marta: a colagem (a sala colada com fita-cola, a seta com «a sala, em Aveiro» e o post-it das vagas com as próximas horas)',
+      'marta: a sala colada com uma só fita-cola e o post-it das vagas com as próximas horas, sem setas nem anotações',
       /<section class="rosto rosto--sala" id="inicio"/.test(html) &&
-        /<figure class="colada"><span class="fita fita--esq" aria-hidden="true"><\/span><span class="fita fita--dir" aria-hidden="true"><\/span><img[^>]+alt=""/.test(html) &&
-        html.includes('<span class="anotacao__texto">a sala, em Aveiro</span>') &&
-        /<div class="post-it post-it--vagas"><p class="post-it__vagas mao"><span class="ponto ponto--sim" aria-hidden="true"><\/span>Aceito novos pacientes<\/p><div class="post-it__proximas" data-com-horarios>/.test(html) &&
+        /<figure class="colada"><span class="fita" aria-hidden="true"><\/span><img[^>]+alt=""/.test(html) &&
+        (html.match(/class="fita/g) ?? []).length === 1 &&
+        !/anotacao|clip|marcado"/.test(html.slice(html.indexOf('<main'))) &&
+        /<div class="post-it post-it--vagas"><p class="post-it__vagas"><span class="ponto ponto--sim" aria-hidden="true"><\/span>Aceito novos pacientes<\/p><div class="post-it__proximas" data-com-horarios>/.test(html) &&
         (doCaderno('inicio').match(/data-atalho="/g) ?? []).length === 3 &&
         doCaderno('inicio').includes('<a class="ver-horarios" href="#horarios" data-com-horarios>Ver os horários livres</a>'),
     );
     verificar(
-      'marta: a etiqueta de marcar, o marcador nas áreas da apresentação e os rótulos',
-      /<a class="botao botao--acento etiqueta" href="https:\/\/wa\.me\/351900000004[^"]*" data-contacto="whatsapp"><span class="etiqueta__furo" aria-hidden="true"><\/span>Marcar consulta<\/a>/.test(html) &&
-        (doCaderno('inicio').match(/<span class="marcado">/g) ?? []).length === 4 &&
-        html.includes('<ul class="rotulos" aria-label="Em resumo">'),
+      'marta: o botão de marcar direito e os dados em resumo',
+      /<a class="botao botao--acento" href="https:\/\/wa\.me\/351900000004[^"]*" data-contacto="whatsapp">Marcar consulta<\/a>/.test(doCaderno('inicio')) && !html.includes('etiqueta') && html.includes('<ul class="rotulos" aria-label="Em resumo">'),
     );
     verificar(
       'marta: o horário da escola (um dia por coluna), os vistos, as cartolinas, o percurso e as notas',
@@ -229,13 +222,13 @@ executar(async () => {
         (doCaderno('perguntas').match(/<details class="nota">/g) ?? []).length >= 4,
     );
     verificar(
-      'marta: o quadro de cortiça, com as tiras do telefone (só a primeira se lê e se alcança), duas arrancadas, e os post-its',
+      'marta: o anúncio com as tiras do telefone (só a primeira se lê e se alcança), duas arrancadas, e os dados no mesmo papel',
       (doCaderno('contactos').match(/<a class="tira" href="tel:\+351900000004" data-contacto="telefone"/g) ?? []).length === 6 &&
         doCaderno('contactos').includes('aria-label="Ligar para o +351 900 000 004"><span><i>Marta</i> · 900 000 004</span></a>') &&
         (doCaderno('contactos').match(/aria-hidden="true" tabindex="-1"/g) ?? []).length === 5 &&
         (doCaderno('contactos').match(/class="tira tira--arrancada"/g) ?? []).length === 2 &&
-        doCaderno('contactos').includes('class="cartao-pautado"') &&
-        doCaderno('contactos').includes('class="post-it post-it--quadro"'),
+        doCaderno('contactos').includes('<dl class="anuncio__dados">') &&
+        !/cartao-pautado|post-it--quadro/.test(html),
     );
     verificar(
       'marta: na psicologia, "consulta", e a sala do topo não se repete no caminho',
@@ -311,16 +304,70 @@ executar(async () => {
           primeiro?.[0].startsWith('<a class="botao botao--') &&
           ['whatsapp', 'marcacao', 'lista'].includes(primeiro[1]) &&
           !abertura.includes('data-quando=') &&
-          (pagina.match(/data-quando="/g) ?? []).length === 4,
+          (pagina.match(/data-quando="/g) ?? []).length === (familia === 'mosaico' ? 6 : 4), // a nutricao é uma clínica: duas horas por dia
         primeiro?.[0],
       );
     }
 
+    // ---------- As três sóbrias da psicologia (17/12/2026): a Lado, a Tarde e a Índice ----------
+    const sobrias = {};
+    for (const [nome, familia, letra] of [
+      ['duarte', 'lado', 'familjen-v1.woff2'],
+      ['sofia', 'tarde', 'brygada-v1.woff2'],
+      ['beatriz', 'indice', 'franklin-v1.woff2'],
+    ]) {
+      html = await texto(`/exemplos/${nome}`);
+      sobrias[familia] = html;
+      const seccoes = [...comuns, ...(familia === 'tarde' ? [] : ['online'])];
+      const faltam = seccoes.filter((id) => !html.includes(`id="${id}"`) || !html.includes(`id="t-${id}"`));
+      verificar(`${nome}: desenha-se com a família ${familia}, com a letra pré-carregada`, html.includes(`data-familia="${familia}"`) && html.includes(`href="/recursos/sites/familias/${familia}.css"`) && html.includes(`href="/recursos/sites/letras/${letra}" as="font"`));
+      verificar(`${nome}: todas as secções, cada uma com o título ligado`, faltam.length === 0, faltam.join(', '));
+      const doFundo = html.slice(html.indexOf('id="contactos"'));
+      verificar(
+        `${nome}: a parte legal da psicologia e a caixa de crise junto dos contactos`,
+        html.includes('emitida pela Ordem dos Psicólogos Portugueses (Portugal)</dd>') && html.includes('Código Deontológico</a>') && /class="urgencias">[^<]*ligue 112/.test(doFundo.slice(0, doFundo.indexOf('</section>'))),
+      );
+      verificar(
+        `${nome}: a frase é o único h1, há um botão de marcar forte, as quatro horas contam-se só na secção e nada vem de fora`,
+        (html.match(/<h1[ >]/g) ?? []).length === 1 &&
+          html.includes('<h1 id="t-inicio"') &&
+          /<a class="botao botao--(acento|claro)[^"]*" href="https:\/\/wa\.me[^"]*" data-contacto="whatsapp">Marcar consulta<\/a>/.test(html) &&
+          (html.match(/data-quando="/g) ?? []).length === 4 &&
+          html.includes('<a class="ver-horarios" href="#horarios" data-com-horarios>') &&
+          !/<(script|img|link|source)[^>]+(src|href|srcset)="https?:/i.test(html.replace(/<link rel="canonical"[^>]*>/g, '')),
+      );
+      verificar(`${nome}: sem cartões inclinados, selos, etiquetas nem formas geradas`, !/<svg class="padrao|rotate\(|selo|etiqueta|post-it/.test(html.slice(html.indexOf('<body'), html.indexOf('<dialog'))));
+      verificar(`${nome}: o aviso de privacidade no mesmo desenho`, (await texto(`/exemplos/${nome}/privacidade`)).includes(`data-familia="${familia}"`));
+    }
+    const atalhos = /<div class="proxima" data-com-horarios><p>Próxima hora livre<\/p><ol>(?:<li><a href="#horarios" data-atalho="[^"]+" data-atalho-quem="eu">[^<]+<\/a><\/li>){3}<\/ol><\/div>/g;
+    verificar(
+      'duarte: o retrato na coluna fixa, com o nome, o menu e o botão; a próxima hora ali e na barra do telemóvel, que está sempre à vista',
+      /<header class="topo ficha">\s*<div class="ficha__fotografia"><img src="[^"]+duarte-exemplo-retrato\.jpg" alt="Fotografia de Duarte Exemplo"/.test(sobrias.lado) &&
+        (sobrias.lado.match(atalhos) ?? []).length === 2 &&
+        sobrias.lado.includes('<div class="barra-movel barra-lado" data-sempre>'),
+    );
+    verificar(
+      'sofia: a fotografia da sala abre a página, e o contacto fica na abertura, com as vagas em texto',
+      /<figure class="abertura__foto abertura__foto--sala"><img src="[^"]+sofia-exemplo-2\.jpg"/.test(sobrias.tarde) && /<div class="abertura__agora"><p class="vagas vagas--sim">/.test(sobrias.tarde) && sobrias.tarde.includes('<ul class="precos">'),
+    );
+    const opcoes = [...sobrias.indice.matchAll(/<a class="opcao" href="([^"]+)" data-contacto="whatsapp" data-servico="([^"]+)">/g)];
+    verificar(
+      'beatriz: logo a seguir à frase, uma opção por consulta, com o preço e o seu pedido no WhatsApp',
+      opcoes.length === 3 &&
+        sobrias.indice.indexOf('id="consultas"') < sobrias.indice.indexOf('id="ajuda"') &&
+        new Set(opcoes.map(([, ligacao]) => ligacao)).size === 3 &&
+        opcoes.every(([, ligacao, servico]) => decodeURIComponent(ligacao).toLowerCase().includes(servico.toLowerCase())),
+      opcoes.map(([, ligacao]) => decodeURIComponent(ligacao)).join(' | '),
+    );
+    Object.assign(paginas, sobrias);
+
     // "Não são peles": as famílias partilham menos de 35% das classes do conteúdo (o topo, o rodapé e a parte legal são
-    // comuns de propósito, por isso só conta o que está entre a abertura e os contactos)
+    // comuns de propósito, por isso só conta o que está entre a abertura e os contactos; as peças comuns do base.css e os
+    // nomes das secções também não contam)
+    const doBase = new Set([...fs.readFileSync(path.join(__dirname, '..', 'modelos', 'sites', 'base.css'), 'utf8').matchAll(/\.([a-z][\w-]*)/g)].map((achado) => achado[1]));
     const classesDe = (pagina) => {
       const conteudo = pagina.slice(pagina.indexOf('id="inicio"'), pagina.indexOf('id="contactos"'));
-      return new Set([...conteudo.matchAll(/class="([^"]+)"/g)].flatMap((achado) => achado[1].split(/\s+/)));
+      return new Set([...conteudo.matchAll(/class="([^"]+)"/g)].flatMap((achado) => achado[1].split(/\s+/)).filter((classe) => !doBase.has(classe) && !/^seccao(--|$)/.test(classe)));
     };
     const familias = Object.keys(paginas);
     for (const [i, uma] of familias.entries()) {
@@ -342,6 +389,8 @@ executar(async () => {
     r = await obter('/recursos/sites/letras/caveat-v1.woff2');
     verificar('as letras do Caderno (Fredoka e Caveat) servem-se', r.status === 200 && (await obter('/recursos/sites/letras/fredoka-v1.woff2')).status === 200);
     const daSpectral = await Promise.all(['spectral-300-v1.woff2', 'spectral-400-v1.woff2', 'spectral-italico-v1.woff2'].map((letra) => obter(`/recursos/sites/letras/${letra}`)));
+    const dasSobrias = await Promise.all(['familjen', 'brygada', 'franklin'].flatMap((letra) => [`${letra}-v1.woff2`, `${letra}-v1-ext.woff2`]).map((letra) => obter(`/recursos/sites/letras/${letra}`)));
+    verificar('as letras da Lado, da Tarde e da Índice servem-se', dasSobrias.every((resposta) => resposta.status === 200));
     verificar('as letras da Sala (a Spectral a 300, a 400 e em itálico) servem-se', daSpectral.every((resposta) => resposta.status === 200));
     // As cores do CSS de cada família vêm só das variáveis da paleta (as do Caderno, fixas, também: identidade/paleta.js)
     const pastaDasFamilias = path.join(__dirname, '..', 'modelos', 'sites', 'familias');
@@ -351,20 +400,20 @@ executar(async () => {
       .filter((ficheiro) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch)\(/i.test(fs.readFileSync(path.join(pastaDasFamilias, ficheiro), 'utf8').replace(/\/\*[^]*?\*\//g, '')));
     verificar('nenhuma família escreve cores no CSS: só usa as variáveis da paleta', escritas.length === 0, escritas.join(', '));
 
-    // ---------- Na página principal, "Os desenhos": os seis exemplos, com as imagens de scripts/exemplos.cjs ----------
+    // ---------- Na página principal, "Os desenhos": os nove exemplos, com as imagens de scripts/exemplos.cjs ----------
     html = await texto('/');
-    const exemplosNaPrincipal = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala'];
+    const exemplosNaPrincipal = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 'duarte', 'sofia', 'beatriz'];
     verificar(
-      'a página principal mostra os seis desenhos, cada um a levar ao seu exemplo',
+      'a página principal mostra os nove desenhos, cada um a levar ao seu exemplo',
       html.includes('id="desenhos"') && exemplosNaPrincipal.every((nome) => html.includes(`href="/exemplos/${nome}"`) && html.includes(`src="/recursos/principal/exemplos/${nome}.webp"`)),
     );
     verificar(
-      'e a Sala com «Feito para a psicologia», e os textos dizem seis desenhos',
+      'e as quatro da psicologia com «Feito para a psicologia», e os textos dizem nove desenhos',
       html.includes('<span class="desenho__nome" data-carrossel-nome>Sala</span>') &&
-        html.includes('<span class="desenho__feito">Feito para a psicologia</span>') &&
-        html.includes('Seis desenhos, <em>a tua cor</em>.') &&
-        html.includes('Um de seis desenhos, com as tuas cores') &&
-        !/cinco desenhos/i.test(html),
+        (html.match(/<span class="desenho__feito">Feito para a psicologia<\/span>/g) ?? []).length === 4 &&
+        html.includes('Nove desenhos, <em>a tua cor</em>.') &&
+        html.includes('Um de nove desenhos, com as tuas cores') &&
+        !/(cinco|seis) desenhos/i.test(html),
     );
     const imagens = await Promise.all(exemplosNaPrincipal.map((nome) => obter(`/recursos/principal/exemplos/${nome}.webp`)));
     verificar('e as imagens servem-se', imagens.every((resposta) => resposta.status === 200 && resposta.headers.get('content-type') === 'image/webp'));
@@ -477,11 +526,9 @@ executar(async () => {
         !fs.existsSync(path.join(pasta, 'letras', 'spectral-300-v1.woff2')) &&
         base.cliente('Marta Teste').dados.identidade.familia === 'sala',
     );
-    // Sem fotografias, o arco do Atelier leva o monograma sobre a forma gerada (até 9/11/2026, verificava-se no exemplo da
-    // Rita, que agora tem retrato)
     verificar(
-      'no Atelier, sem fotografias: o monograma no arco, o sublinhado e as ondas, gerados',
-      /<section class="abertura abertura--tipografico" id="inicio"/.test(fora) && fora.includes('class="arco__monograma"') && fora.includes('class="sublinhado"') && fora.includes('padrao--onda') && fora.includes('padrao--forma'),
+      'no Atelier, sem fotografias: o monograma no arco, limpo',
+      /<section class="abertura abertura--tipografico" id="inicio"/.test(fora) && fora.includes('<figure class="arco"><div class="arco__monograma" aria-hidden="true"><svg') && !/sublinhado|padrao--(onda|forma)/.test(fora),
     );
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.profissao', 'psicologia') WHERE id = ?").run(marta.id);
     r = await publicar(admin, marta.id);
@@ -497,17 +544,16 @@ executar(async () => {
     verificar('um pedido com uma fotografia do espaço e sem retrato entra', r.status === 200 && rui?.dados.galeria?.length === 1 && !rui.dados.fotografia, JSON.stringify(r.corpo));
     r = await publicar(admin, rui.id);
     const doRui = () => fs.readFileSync(path.join(app.publicar, rui.slug, 'index.html'), 'utf8');
-    verificar('no Mosaico, a sala num azulejo quadrado, na abertura', r.status === 200 && /<figure class="ladrilho ladrilho--foto">(?:<picture><source[^>]*>)?<img/.test(doRui()));
+    verificar('no Mosaico, a sala numa fotografia quadrada, na abertura', r.status === 200 && /<figure class="foto">(?:<picture><source[^>]*>)?<img/.test(doRui()));
     base.bd
       .prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?")
       .run(JSON.stringify({ familia: 'essencial', semente: 'rui', matiz: 255, croma: 0.1, estrategia: 'analoga', intensidade: 'suave', variantes: { inicio: 'sala' } }), rui.id);
     r = await publicar(admin, rui.id);
     verificar(
-      'na Essencial, a sala na capa do cartão e o monograma num quadrado do acento, por cima da beira dela',
+      'na Essencial, sem retrato: a fotografia da sala abre o cartão, e o monograma fica por baixo dela, ao lado do nome',
       r.status === 200 &&
-        doRui().includes('<div class="perfil__cartao perfil__cartao--com-capa">') &&
-        /<figure class="perfil__capa">(?:<picture><source[^>]*>)?<img/.test(doRui()) &&
-        /<span class="perfil__monograma" aria-hidden="true"><svg[^]*?<rect width="100" height="100" rx="22" fill="var\(--acento\)"\/>/.test(doRui()) &&
+        doRui().includes('<section class="perfil perfil--sala" id="inicio"') &&
+        /<figure class="perfil__espaco">(?:<picture><source[^>]*>)?<img[^]*?<\/figure>\s*<div class="perfil__quem"><span class="perfil__monograma" aria-hidden="true"><svg/.test(doRui()) &&
         !doRui().includes('class="perfil__foto"'),
     );
     // No /comecar: a Sala desenha-se na psicologia; noutra profissão (uma proposta guardada de antes), no Atelier
@@ -539,7 +585,7 @@ executar(async () => {
     verificar('uma identidade com valores inválidos publica-se na mesma, com os valores certos', r.status === 200 && !fs.readFileSync(path.join(pasta, 'index.html'), 'utf8').includes('<b>'));
     base.bd.prepare("UPDATE clientes SET dados = json_set(dados, '$.identidade', json(?)) WHERE id = ?").run(JSON.stringify({ familia: 'inventada' }), marta.id);
     r = await publicar(admin, marta.id);
-    verificar('uma família que não existe publica-se na família que a migração lhe dá', r.status === 200 && /data-familia="(editorial|atelier|mosaico|essencial|caderno|sala)"/.test(fs.readFileSync(path.join(pasta, 'index.html'), 'utf8')));
+    verificar('uma família que não existe publica-se na família que a migração lhe dá', r.status === 200 && /data-familia="(editorial|atelier|mosaico|essencial|caderno|sala|lado|tarde|indice)"/.test(fs.readFileSync(path.join(pasta, 'index.html'), 'utf8')));
   } finally {
     base?.bd.close();
     await app.parar();

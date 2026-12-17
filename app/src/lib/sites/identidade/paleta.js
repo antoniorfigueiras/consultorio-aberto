@@ -77,6 +77,38 @@ const FAMILIAS = {
     blocoEscuro: { tom: 58, croma: 0.035, luz: 0.32 },
     fixas: 'sala',
   },
+  // As três sóbrias da psicologia (17/12/2026): o acento é sempre escuro (nunca um amarelo com letra escura por cima).
+  // A Lado: cinzento claro, notas brancas e um azul-noite (ou o tom da pessoa) no bloco do retrato
+  lado: {
+    fundo: { tom: 'base', croma: [0.003, 0.006, 0.01], luz: 0.966 },
+    superficie: { tom: 'base', croma: 0, luz: 1 },
+    superficieForte: { tom: 'base', croma: [0.008, 0.016, 0.024], luz: 0.915 },
+    texto: { tom: 'base', croma: 0.035, luz: 0.26 },
+    textoSuave: { tom: 'base', croma: 0.03, luz: 0.43 },
+    acento: { suave: 0.085, viva: 0.13, neutra: 0.12, luz: 0.36 },
+    blocoEscuro: { tom: 'base', croma: 0.065, luz: 0.29 },
+  },
+  // A Tarde: a página tem a cor da parede da sala (o tom da fotografia), e o verde-folha (ou o tom oposto) marca a consulta
+  tarde: {
+    fundo: { tom: 'base', croma: [0.02, 0.037, 0.052], luz: 0.75 },
+    superficie: { tom: 'base', croma: [0.01, 0.019, 0.028], luz: 0.895 },
+    superficieForte: { tom: 'base', croma: [0.014, 0.026, 0.036], luz: 0.83 },
+    texto: { tom: 'base', croma: 0.03, luz: 0.22 },
+    textoSuave: { tom: 'base', croma: 0.03, luz: 0.34 },
+    acento: { suave: 0.032, viva: 0.06, neutra: 0.045, luz: 0.31, tom: { analoga: 95, complementar: 180, neutra: 0 } },
+    blocoEscuro: { tom: 'acento', croma: 0.03, luz: 0.3 },
+    linha: 0.6,
+  },
+  // A Índice: branco, um bloco escuro no topo e a lista das consultas num tom de água
+  indice: {
+    fundo: { tom: 'base', croma: 0, luz: 1 },
+    superficie: { tom: 'base', croma: [0.008, 0.013, 0.02], luz: 0.925 },
+    superficieForte: { tom: 'base', croma: [0.012, 0.02, 0.03], luz: 0.885 },
+    texto: { tom: 'base', croma: 0.03, luz: 0.26 },
+    textoSuave: { tom: 'base', croma: 0.03, luz: 0.43 },
+    acento: { suave: 0.12, viva: 0.15, neutra: 0.13, luz: 0.46 },
+    blocoEscuro: { tom: 'base', croma: 0.05, luz: 0.37 },
+  },
 };
 
 /**
@@ -222,10 +254,14 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
   }).hex;
 
   // O acento: o tom da pessoa (ou o oposto), com o croma da família, limitado pelo da fotografia na estratégia análoga
-  const tomAcento = tom(base + TOM_DO_ACENTO[estrategia]);
+  const tomAcento = tom(base + (perfil.acento.tom ?? TOM_DO_ACENTO)[estrategia]);
   const cromaFamilia = estrategia === 'neutra' ? perfil.acento.neutra : viva ? perfil.acento.viva : perfil.acento.suave;
   const cromaAcento = estrategia === 'analoga' ? Math.min(cromaFamilia, Math.max(0.07, Number(croma) * 1.3)) : cromaFamilia;
-  if (acentoClaroPorNatureza(tomAcento)) {
+  if (perfil.acento.luz) {
+    // Nas sóbrias, o acento é escuro em todos os tons, com branco por cima
+    cores.acento = luzComContraste({ C: cromaAcento, h: tomAcento, contra: ['#FFFFFF'], minimo: MINIMOS.corpo, preferida: perfil.acento.luz, min: 0.24, max: 0.5 }).hex;
+    cores.sobreAcento = '#FFFFFF';
+  } else if (acentoClaroPorNatureza(tomAcento)) {
     // Acento claro com texto escuro por cima
     cores.acento = luzComContraste({ C: cromaAcento, h: tomAcento, contra: [cores.texto], minimo: MINIMOS.texto, preferida: 0.84, min: 0.72, max: 0.95 }).hex;
     cores.sobreAcento = cores.texto;
@@ -251,7 +287,7 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
   // Ícones, foco e linhas
   cores.icone = cores.acentoTexto;
   cores.foco = luzComContraste({ C: Math.min(cromaAcento, 0.15), h: tomAcento, contra: [...fundos, ...comCaneta], minimo: MINIMOS.icone, preferida: 0.55, max: 0.7 }).hex;
-  cores.linha = oklchParaHex([0.86, 0.02, tomDe(texto.tom, base)]);
+  cores.linha = oklchParaHex([perfil.linha ?? 0.86, 0.02, tomDe(texto.tom, base)]);
 
   // Os blocos de cor (o Mosaico vive deles; nas outras famílias são o acento, a superfície forte e um escuro)
   cores.bloco1 = cores.acento;
@@ -265,14 +301,16 @@ export function paletaDe({ familia, matiz = 30, croma = 0.1, estrategia = 'analo
     cores.bloco2 = fixas.bloco2 ? papeis[fixas.bloco2] : cores.superficieForte;
   }
   cores.sobreBloco2 = cores.texto;
+  // O bloco escuro, no tom da pessoa (na Tarde, no do acento)
   const escuro = perfil.blocoEscuro;
-  cores.bloco3 = luzComContraste({ C: escuro.croma, h: tomDe(escuro.tom, base), contra: [cores.fundo], minimo: MINIMOS.corpo, preferida: escuro.luz, max: 0.4 }).hex;
+  const tomEscuro = escuro.tom === 'acento' ? tomAcento : tomDe(escuro.tom, base);
+  cores.bloco3 = luzComContraste({ C: escuro.croma, h: tomEscuro, contra: [cores.fundo], minimo: MINIMOS.corpo, preferida: escuro.luz, max: 0.4 }).hex;
   cores.sobreBloco3 = cores.fundo;
 
   // As cores dos padrões (decorativos, escondidos dos leitores de ecrã: sem mínimo de contraste)
   cores.padrao1 = cores.acento;
   cores.padrao2 = perfil.segundoBloco ? cores.bloco2 : oklchParaHex([0.84, 0.05, tomAcento]);
-  cores.padrao3 = perfil.segundoBloco ? cores.bloco3 : oklchParaHex([0.8, 0.06, tomDe(escuro.tom, base)]);
+  cores.padrao3 = perfil.segundoBloco ? cores.bloco3 : oklchParaHex([0.8, 0.06, tomEscuro]);
 
   // As vagas: um ponto ao lado do texto (que diz o estado), com 3,1:1 no fundo (e no post-it das vagas, no Caderno)
   const ponto = (h, C, preferida) => luzComContraste({ C, h, contra: [...fundos, ...comCaneta], minimo: MINIMOS.icone, preferida, max: 0.7 }).hex;

@@ -32,7 +32,7 @@ executar(async () => {
     await publicar(admin, joana.id);
     await publicar(admin, rui.id);
     let html = site(joana);
-    verificar('o site mostra as línguas no selo e no cartão', html.includes('Consultas em português e inglês') && html.includes('<dt>Línguas</dt>'));
+    verificar('o site mostra as línguas na ficha da abertura e nos dados das consultas', (html.match(/<dt>Línguas<\/dt><dd>Português e inglês<\/dd>/g) ?? []).length === 2);
     verificar('o site tem a frase em inglês', html.includes('<span lang="en">Sessions also available in English.</span>'));
     verificar('dados estruturados com as línguas', html.includes('"availableLanguage":["pt","en"]'));
     verificar('com marcação online, o botão principal é «Marcar online»', (html.match(/href="https:\/\/calendly\.com\/joana-silva" data-contacto="marcacao">Marcar online</g) ?? []).length === 4);

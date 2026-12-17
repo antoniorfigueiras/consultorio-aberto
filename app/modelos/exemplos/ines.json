@@ -47,32 +47,32 @@
       "Relações": "Perceber os padrões que se repetem nas relações e experimentar outras formas de comunicar."
     },
     "comoTrabalho": [
-      "Trabalho com terapia cognitivo-comportamental. É uma abordagem prática, com base científica, centrada no que o preocupa hoje.",
-      "Definimos juntos objetivos claros e vamos vendo, consulta a consulta, o que está a mudar."
+      "Uso a terapia cognitivo-comportamental. Na prática, pegamos numa situação da sua semana, vemos o que pensou e o que fez a seguir, e experimentamos outra forma de lidar com ela.",
+      "Às vezes proponho uma tarefa pequena até à consulta seguinte. Se não a fizer, não há problema: falamos do que a dificultou."
     ],
     "comoChegar": [
       "O consultório fica no 1.º andar, com elevador. A entrada é pela porta ao lado da farmácia.",
       "Há estacionamento pago na rua e um parque a cinco minutos a pé. A paragem de autocarro mais perto fica mesmo em frente."
     ],
     "comoOnline": [
-      "As consultas online são por videochamada, numa plataforma segura. O link chega por email na véspera e abre no computador ou no telemóvel, sem instalar nada.",
-      "Escolha um sítio onde possa falar à vontade, sem ser interrompido. Se tiver, use auscultadores."
+      "Muitas pessoas vêm ao consultório numa semana e ligam de casa na seguinte. O preço e a duração são os mesmos.",
+      "Na véspera, envio-lhe por email o link da videochamada. Se vive com mais gente e não tem onde falar sem ser ouvido, diga-me, e procuramos uma hora melhor."
     ],
     "naoAcompanho": [
-      "Crianças e adolescentes: indico colegas que trabalham com estas idades",
+      "Menores de 18 anos: passo-lhe o contacto de colegas de Braga",
       "Avaliações psicológicas para tribunal ou para a carta de condução",
-      "Quando é preciso outro tipo de acompanhamento, ajudo a encontrar quem o faça"
+      "Perturbações alimentares, que pedem uma equipa com médico e nutricionista"
     ],
     "perguntas": [
       { "pergunta": "Posso alternar entre o consultório e o online?", "resposta": "Sim. Pode ter umas consultas no consultório e outras por videochamada, conforme lhe der mais jeito. Basta dizer quando marcar." },
       { "pergunta": "As consultas ao sábado são só online?", "resposta": "Sim. Ao sábado de manhã há consultas por videochamada. Durante a semana, pode escolher entre o consultório e o online." }
     ],
-    "primeiraConsulta": "Na primeira consulta, peço-lhe que me conte o que o traz ou a traz cá e como têm sido as últimas semanas. No fim, explico como costumo trabalhar e combinamos de quanto em quanto tempo nos vemos.",
+    "primeiraConsulta": "Pergunto-lhe o que o traz ou a traz cá e como têm sido as últimas semanas: o sono, o trabalho, as pessoas à volta. Vou tirando notas. Guardo os últimos dez minutos para lhe explicar o que proponho e combinarmos de quanto em quanto tempo nos vemos.",
     "desde": "2018",
     "perguntasOcultas": ["profissao:como sei se preciso de um psicologo", "profissao:o que conto nas consultas fica entre nos", "profissao:quantas consultas vou precisar", "profissao:e se nao me sentir a vontade"],
     "sobre": [
-      "Sou psicóloga clínica e trabalho com adultos em momentos de ansiedade, stress e mudança.",
-      "As consultas são um espaço seguro e sem julgamentos. Trabalhamos ao seu ritmo, com objetivos que definimos juntos."
+      "Trabalhei três anos numa clínica em Guimarães antes de abrir consultório em Braga. Recebo sobretudo pessoas cansadas, que dormem mal ou que passam o dia em alerta.",
+      "Também acompanho estudantes da universidade, muitos deles longe de casa pela primeira vez."
     ],
     "morada": "Rua do Exemplo, 10, 4700-000 Braga",
     "mapa": "",

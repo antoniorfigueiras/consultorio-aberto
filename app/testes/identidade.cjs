@@ -31,7 +31,7 @@ executar(async () => {
             for (const par of paleta.pares) if (par.contraste < par.minimo) falhas.push(`${familia} ${matiz}° ${estrategia}: ${par.frente} em ${par.fundo} ${par.contraste.toFixed(2)}`);
           }
   verificar(`as ${total} paletas cumprem o contraste em todos os pares com texto e ícones`, falhas.length === 0, falhas.slice(0, 5).join('; '));
-  verificar('há as 3 famílias da fase 1, a Essencial, o Caderno e a Sala', ['editorial', 'atelier', 'mosaico', 'essencial', 'caderno', 'sala'].every((familia) => FAMILIAS_COM_PALETA.includes(familia)));
+  verificar('há paleta para as nove famílias', ['editorial', 'atelier', 'mosaico', 'essencial', 'caderno', 'sala', 'lado', 'tarde', 'indice'].every((familia) => FAMILIAS_COM_PALETA.includes(familia)));
 
   const uma = paletaDe({ familia: 'atelier', matiz: 200, croma: 0.12, estrategia: 'complementar', intensidade: 'viva' });
   const outra = paletaDe({ familia: 'atelier', matiz: 200, croma: 0.12, estrategia: 'complementar', intensidade: 'viva' });
@@ -100,19 +100,23 @@ executar(async () => {
   const [primeira] = propostasPara(caso);
   verificar('"Outra cor" muda a cor e mais nada', outraCor(primeira).matiz !== primeira.matiz && outraCor(primeira).familia === primeira.familia && outraCor(primeira).semente === primeira.semente);
 
-  // ---------- O Caderno (9/11/2026): a ordem nas propostas, o peso com crianças, as cores fixas e o monograma ----------
+  // ---------- O Caderno: só se propõe a quem trabalha com crianças (17/12/2026); as cores fixas e o monograma ----------
   const { ordemDasFamilias, comCriancas, FAMILIAS_DAS_PROPOSTAS, APRESENTACAO } = await modulo('propostas');
+  const { EXCLUSIVAS, exclusivasPara, familiaServe, familiasPara, feitaPara, profissoesDe, profissaoDaFamilia, distanciaEntre } = await modulo('propostas');
   verificar(
-    'o Caderno vem logo a seguir ao Atelier no "Em casa", em segundo no "Com energia" e no fim do "Em boas mãos"',
-    ordemDasFamilias('casa').slice(0, 2).join() === 'atelier,caderno' && ordemDasFamilias('energia')[1] === 'caderno' && ordemDasFamilias('maos').at(-1) === 'caderno',
+    'sem crianças, o Caderno não se propõe em nenhum sentir (mas continua a poder escolher-se no «Aspeto do site»)',
+    ['casa', 'energia', 'maos'].every((sentir) => ordemDasFamilias(sentir).length === 4 && !ordemDasFamilias(sentir).includes('caderno')) &&
+      casos.every((caso) => !propostasPara({ ...caso, profissoes: ['psicologia'] }).some((proposta) => proposta.familia === 'caderno')) &&
+      familiasPara(['psicologia']).includes('caderno'),
     ['casa', 'energia', 'maos'].map((sentir) => ordemDasFamilias(sentir).join()).join(' | '),
   );
   verificar(
-    'com crianças no "Para quem", ou na terapia da fala, o Caderno sobe duas posições (e entra nas três primeiras do "Em boas mãos")',
+    'com crianças no "Para quem", ou na terapia da fala, o Caderno é a primeira das famílias para todos, em qualquer sentir',
     comCriancas({ paraQuem: ['Adultos', 'Crianças'] }) &&
       comCriancas({ profissao: 'terapia-da-fala' }) &&
       !comCriancas({ paraQuem: ['Adultos', 'Casais'], profissao: 'psicologia' }) &&
-      ordemDasFamilias('casa', { criancas: true })[0] === 'caderno' &&
+      ['casa', 'energia', 'maos'].every((sentir) => ordemDasFamilias(sentir, { criancas: true })[0] === 'caderno') &&
+      propostasPara({ semente: 'criancas', gosto: { sentir: 'maos' }, criancas: true, profissoes: ['psicologia'] }).some((proposta) => proposta.familia === 'caderno') &&
       propostasPara({ semente: 'criancas', gosto: { sentir: 'maos' }, criancas: true }).some((proposta) => proposta.familia === 'caderno') &&
       !propostasPara({ semente: 'criancas', gosto: { sentir: 'maos' } }).some((proposta) => proposta.familia === 'caderno'),
   );
@@ -132,16 +136,17 @@ executar(async () => {
   );
   const { monogramaSvg } = await modulo('monograma');
   const fredoka = JSON.parse(require('node:fs').readFileSync(path.join(APP, 'modelos', 'sites', 'glifos', 'fredoka.json'), 'utf8'));
-  const noPostIt = monogramaSvg({ iniciais: 'ME', estilo: 'caderno', glifos: { normal: fredoka } }).svg;
+  const noCaderno = monogramaSvg({ iniciais: 'ME', estilo: 'caderno', glifos: { normal: fredoka } }).svg;
   verificar(
-    'o monograma do Caderno: as iniciais na Fredoka, a caneta, num post-it rodado',
-    fredoka.fonte === 'Fredoka SemiBold' && noPostIt.includes('<g transform="rotate(-4 50 50)"><rect x="9" y="9" width="82" height="82" rx="2" fill="var(--post-it)"/><g fill="var(--acento-texto)"><path') && (noPostIt.match(/<path /g) ?? []).length === 2,
+    'o monograma do Caderno: as iniciais na Fredoka, a caneta, num quadrado direito da cor do post-it',
+    fredoka.fonte === 'Fredoka SemiBold' && noCaderno.includes('fill="var(--post-it)"/><g fill="var(--acento-texto)"><path') && !noCaderno.includes('rotate(') && (noCaderno.match(/<path /g) ?? []).length === 2,
   );
-  // ---------- A Sala (9/11/2026): só da psicologia, primeiro nas propostas, as peças fixas e o monograma ----------
-  const { EXCLUSIVAS, exclusivasPara, familiaServe, familiasPara, feitaPara, profissoesDe, profissaoDaFamilia } = await modulo('propostas');
+  // ---------- As exclusivas da psicologia: a Lado, a Tarde e a Índice (17/12/2026) e a Sala (9/11/2026) ----------
   verificar(
-    'a Sala é a família exclusiva da psicologia (e não está nas famílias para todos)',
-    EXCLUSIVAS.psicologia.join() === 'sala' && profissaoDaFamilia('sala') === 'psicologia' && profissaoDaFamilia('caderno') === '' && !ordemDasFamilias('maos').includes('sala') && FAMILIAS_DAS_PROPOSTAS.includes('sala'),
+    'a Lado, a Tarde, a Índice e a Sala são as exclusivas da psicologia (e não estão nas famílias para todos)',
+    EXCLUSIVAS.psicologia.join() === 'lado,tarde,indice,sala' &&
+      profissaoDaFamilia('caderno') === '' &&
+      EXCLUSIVAS.psicologia.every((familia) => profissaoDaFamilia(familia) === 'psicologia' && !ordemDasFamilias('maos').includes(familia) && FAMILIAS_DAS_PROPOSTAS.includes(familia) && FAMILIAS_COM_PALETA.includes(familia)),
   );
   verificar(
     'as profissões de um site: a de quem trabalha sozinho, ou as da equipa de uma clínica (sem profissão, a da clínica; sem nenhuma, a psicologia)',
@@ -151,35 +156,56 @@ executar(async () => {
       profissoesDe({ tipo: 'clinica', profissao: 'psicologia', equipa: [{}, { profissao: 'psicologia' }] }).join() === 'psicologia',
   );
   verificar(
-    'a Sala serve só um site todo de psicologia (numa clínica com várias profissões, não); as famílias para todos servem sempre',
-    familiaServe('sala', ['psicologia']) && !familiaServe('sala', ['nutricao']) && !familiaServe('sala', ['psicologia', 'nutricao']) && familiaServe('atelier', ['nutricao', 'psicologia']) && exclusivasPara(['fisioterapia']).length === 0,
+    'as exclusivas servem só um site todo de psicologia (numa clínica com várias profissões, não); as famílias para todos servem sempre',
+    EXCLUSIVAS.psicologia.every((familia) => familiaServe(familia, ['psicologia']) && !familiaServe(familia, ['nutricao']) && !familiaServe(familia, ['psicologia', 'nutricao'])) && familiaServe('atelier', ['nutricao', 'psicologia']) && exclusivasPara(['fisioterapia']).length === 0,
   );
+  const exclusivas = new Set(EXCLUSIVAS.psicologia);
   const naPsicologia = [];
   const foraDela = [];
   for (const caso of casos) {
     const tres = propostasPara({ ...caso, profissoes: ['psicologia'] });
-    if (caso.ronda === 0 && (tres[0].familia !== 'sala' || tres.slice(1).some((proposta) => proposta.familia === 'sala'))) naPsicologia.push(`${caso.gosto.sentir}: ${tres.map((p) => p.familia).join()}`);
+    if (caso.ronda === 0 && tres.map((proposta) => exclusivas.has(proposta.familia)).join() !== 'true,true,false') naPsicologia.push(`${caso.gosto.sentir}: ${tres.map((p) => p.familia).join()}`);
     if (new Set(tres.map((proposta) => proposta.familia)).size !== 3) naPsicologia.push(`repetidas: ${tres.map((p) => p.familia).join()}`);
-    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (distancia(acento(tres[i]), acento(tres[j])) < (TONS[caso.gosto.cores] ? 0.05 : 0.1)) naPsicologia.push(`parecidas: ${tres[i].familia}-${tres[j].familia}`);
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (distanciaEntre(tres[i], tres[j]) < (TONS[caso.gosto.cores] ? 0.05 : 0.1)) naPsicologia.push(`parecidas: ${tres[i].familia}-${tres[j].familia}`);
     for (const profissoes of [['nutricao'], ['fisioterapia'], ['terapia-da-fala'], ['psicologia', 'nutricao'], []]) {
-      if (propostasPara({ ...caso, profissoes }).some((proposta) => proposta.familia === 'sala')) foraDela.push(`${profissoes.join('+') || 'sem profissão'}, ${caso.gosto.sentir}`);
+      if (propostasPara({ ...caso, profissoes }).some((proposta) => exclusivas.has(proposta.familia))) foraDela.push(`${profissoes.join('+') || 'sem profissão'}, ${caso.gosto.sentir}`);
     }
   }
   verificar(
-    `na psicologia, a Sala é sempre a primeira proposta e as outras duas vêm das famílias para todos, pelo gosto, com acentos bem diferentes (${casos.length} gostos)`,
+    `na psicologia, as três primeiras são duas da profissão e uma para todos, com cores bem diferentes à primeira vista (${casos.length} gostos)`,
     naPsicologia.length === 0,
     naPsicologia.slice(0, 5).join('; '),
   );
-  verificar('nas outras profissões, numa clínica com várias e na página principal (sem profissão), nunca a Sala', foraDela.length === 0, foraDela.slice(0, 5).join('; '));
-  const rondasNaPsicologia = [0, 1, 2].map((ronda) => propostasPara({ semente: 'sala', gosto: { sentir: 'casa' }, ronda, profissoes: ['psicologia'] }).map((proposta) => proposta.familia).join());
+  verificar('nas outras profissões, numa clínica com várias e na página principal (sem profissão), nunca uma exclusiva', foraDela.length === 0, foraDela.slice(0, 5).join('; '));
+  const rondasNaPsicologia = (sentir, fotografias) => [0, 1, 2].map((ronda) => propostasPara({ semente: 'sala', gosto: { sentir }, ...fotografias, ronda, profissoes: ['psicologia'] }).map((proposta) => proposta.familia).join()).join(' | ');
+  const comTudo = { inicio: 'retrato', temSala: true };
   verificar(
-    '"Ver outras três" na psicologia continua pelas famílias para todos, e a Sala volta depois de as mostrar todas',
-    rondasNaPsicologia.join(' | ') === 'sala,atelier,caderno | essencial,editorial,mosaico | sala,atelier,caderno',
-    rondasNaPsicologia.join(' | '),
+    'com o retrato e a sala: em casa, primeiro a Tarde; em boas mãos, a Lado; com energia, a Índice; e "Ver outras três" passa pelas oito antes de repetir',
+    rondasNaPsicologia('casa', comTudo) === 'tarde,sala,atelier | lado,indice,essencial | editorial,mosaico,tarde' &&
+      rondasNaPsicologia('maos', comTudo).startsWith('lado,indice,essencial | tarde,sala,editorial') &&
+      rondasNaPsicologia('energia', comTudo).startsWith('indice,lado,mosaico'),
+    ['casa', 'maos', 'energia'].map((sentir) => rondasNaPsicologia(sentir, comTudo)).join(' || '),
+  );
+  const todasAsRondas = (fotografias) => ['casa', 'maos', 'energia'].map((sentir) => rondasNaPsicologia(sentir, fotografias)).join();
+  verificar(
+    'a Lado só se propõe com retrato, e a Tarde só com uma fotografia da sala (que a abre, mesmo com retrato)',
+    !/lado|tarde/.test(todasAsRondas({})) &&
+      /lado/.test(todasAsRondas({ inicio: 'retrato' })) &&
+      !/tarde/.test(todasAsRondas({ inicio: 'retrato' })) &&
+      /tarde/.test(todasAsRondas({ inicio: 'sala' })) &&
+      !/lado/.test(todasAsRondas({ inicio: 'sala' })) &&
+      propostasPara({ semente: 'sala', gosto: { sentir: 'casa' }, ...comTudo, profissoes: ['psicologia'] }).map((proposta) => proposta.variantes.inicio).join() === 'sala,retrato,retrato',
   );
   verificar(
-    'o cartão diz «Feita para a psicologia», e «O aspeto do site» mostra a Sala em primeiro só na psicologia',
-    feitaPara('sala') === 'Feita para a psicologia' && feitaPara('atelier') === '' && familiasPara(['psicologia'])[0] === 'sala' && familiasPara(['psicologia']).length === 6 && !familiasPara(['nutricao']).includes('sala'),
+    'as três sóbrias, com as palavras delas e sem "Outro padrão" (que também saiu do Editorial e do Atelier)',
+    ['lado', 'tarde', 'indice', 'editorial', 'atelier'].every((familia) => APRESENTACAO[familia].palavras.length === 3 && APRESENTACAO[familia].padrao === false) && APRESENTACAO.mosaico.padrao === true,
+  );
+  verificar(
+    'o cartão diz «Feita para a psicologia», e «O aspeto do site» mostra primeiro as quatro da psicologia, e só nela',
+    EXCLUSIVAS.psicologia.every((familia) => feitaPara(familia) === 'Feita para a psicologia' && !familiasPara(['nutricao']).includes(familia)) &&
+      feitaPara('atelier') === '' &&
+      familiasPara(['psicologia']).slice(0, 4).join() === EXCLUSIVAS.psicologia.join() &&
+      familiasPara(['psicologia']).length === 9,
   );
   verificar('a Sala nas propostas, com as três palavras e sem "Outro padrão"', APRESENTACAO.sala.palavras.join() === 'Serena,Acolhedora,Discreta' && APRESENTACAO.sala.padrao === false);
   const { PECAS_DA_SALA } = await modulo('paleta');

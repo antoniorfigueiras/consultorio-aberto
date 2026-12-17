@@ -2,7 +2,7 @@
 // textos, os botões (com as regras das vagas), os horários, o aviso, as imagens, os serviços, a parte legal, os
 // metadados e o script. As regras e as peças partilhadas vêm de lib/sites/modelo.js.
 import { MAXIMO_NO_SITE, formaDeMarcar, horasLivresDe } from '../agenda/agenda';
-import { ONDE, avisoVisivel, comMaiuscula, diaPorExtenso, mensagemHorario } from '../agenda/disponibilidade';
+import { avisoVisivel, comMaiuscula, diaPorExtenso, mensagemHorario, ondeDaHora } from '../agenda/disponibilidade';
 import { infoDaFotografia, nomeWebp, versoesWebp } from '../imagens/fotografias';
 import {
   LINGUAS,
@@ -164,16 +164,17 @@ export function contextoDoSite(cliente, ligacoes) {
   const horarios = escolhidas.map((horario, i) => {
     const com = clinica ? (nomesDaEquipa[horario.quem] ?? '') : '';
     const dia = comMaiuscula(diaPorExtenso(horario.dia));
+    const onde = ondeDaHora(horario.onde, clinica);
     return {
       quando: `${horario.dia}T${horario.hora}`,
       quem: horario.quem ?? 'eu',
       dia,
       hora: horario.hora,
-      onde: com ? `${com} · ${ONDE[horario.onde]}` : ONDE[horario.onde],
-      // Para o pedido em 3 toques, quando se toca na hora (site.js): «Terça-feira, 4 de março, às 15:00, com Ana, no consultório»
-      resumo: `${dia}, às ${horario.hora}${com ? `, com ${com}` : ''}, ${ONDE[horario.onde].toLowerCase()}`,
+      onde: com ? `${com} · ${onde}` : onde,
+      // Para o pedido em 3 toques, quando se toca na hora (site.js): «Terça-feira, 4 de março, às 15:00, com Ana, na clínica»
+      resumo: `${dia}, às ${horario.hora}${com ? `, com ${com}` : ''}, ${onde.toLowerCase()}`,
       escondida: i >= MAXIMO_NO_SITE,
-      link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com, sessao })),
+      link: linkWhatsapp(whatsapp, mensagemHorario({ ...horario, com, sessao, clinica })),
     };
   });
   // As pessoas com horas, pela ordem da equipa: o «Com quem?» só aparece com duas ou mais
@@ -185,7 +186,15 @@ export function contextoDoSite(cliente, ligacoes) {
   const frasesDasLinguas = outrasLinguas.filter((nome) => LINGUAS[nome]?.frase).map((nome) => ({ codigo: LINGUAS[nome].codigo, frase: LINGUAS[nome].frase }));
 
   // ---------- Serviços: os que houver, ou um só feito da duração e do preço (lib/pedido/servicos.js) ----------
-  const servicos = servicosDe(dados);
+  // marcar: o pedido de cada um (a Índice mostra-o em cada consulta), com o nome do serviço na mensagem; com a lista de
+  // espera ou a agenda online, é o do botão principal
+  const servicos = servicosDe(dados).map((servico) => ({
+    ...servico,
+    marcar:
+      principal.contacto === 'whatsapp'
+        ? { texto: `Marcar esta ${sessao}`, link: linkWhatsapp(whatsapp, `Olá, gostaria de marcar: ${servico.nome}.`), contacto: 'whatsapp' }
+        : principal,
+  }));
 
   // ---------- Selos (o resumo de confiança junto à abertura) ----------
   const selos = [

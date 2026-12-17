@@ -136,7 +136,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 **Imagens:** [posts/6-o-que-vem-incluido/](posts/6-o-que-vem-incluido/), 6 slides.
 
 1. **Capa:** O que vem num site do *Consultório Aberto*.
-2. O site, pronto em *3 dias úteis*. Num de seis desenhos, com as tuas cores e as fotografias do consultório. Um domínio em teu nome (como inesexemplo.pt) é opcional: mais 30 € por ano. (O site no computador.)
+2. O site, pronto em *3 dias úteis*. Num de nove desenhos, com as tuas cores e as fotografias do consultório. Um domínio em teu nome (como inesexemplo.pt) é opcional: mais 30 € por ano. (O site no computador.)
 3. A tua *app*. As vagas, os horários livres, o aviso de férias e os textos, a mudar no telemóvel. Guardas, e o site muda logo. (A app.)
 4. Os papéis do *consultório*. Consentimento informado, contrato terapêutico e aviso de privacidade, já com os teus dados. E cartões de visita e um cartaz com código QR, no desenho do teu site. (Os papéis, já preenchidos.)
 5. Para te *encontrarem*. O perfil no Google Maps, se tiveres consultório, e o teu site, com o teu nome e a tua cidade. (O site da Sofia, de Lisboa, no telemóvel.)

@@ -446,6 +446,22 @@
   align-items: start;
 }
 
+/* No telemóvel, a carta vem logo a seguir ao título («Quem vai fazer o teu site.»), e as ferramentas grátis no fim */
+@media (max-width: 899px) {
+  .pre__quem-lado {
+    display: contents;
+  }
+
+  .pre__gratis,
+  .pre__gratis-lista {
+    order: 1;
+  }
+
+  .pre__gratis {
+    margin-top: 28px;
+  }
+}
+
 @media (min-width: 900px) {
   .pre__quem {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
