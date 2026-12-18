@@ -40,6 +40,8 @@ Este documento é a reavaliação com essa restrição e o plano que sai dela. S
 
 O domínio e o servidor compram-se já. A página vai para o ar **sem anúncio** na semana de 17 a 23 de novembro: as conversas de novembro passam a ter o site a sério para mostrar, e quem gostar inscreve-se logo. O arranque discreto passa para 1 de dezembro, e a decisão do lançamento pode vir no fim de janeiro. O piloto pago e a campanha ficam em janeiro: precisam da atividade e da conta do projeto, e em dezembro batiam no Natal.
 
+**Mudado a 18/12/2026** (decisão do dono): a divulgação, e qualquer conversa com pessoas de fora, só começa na 3.ª semana de janeiro, a 18 de janeiro de 2027. Não há arranque discreto em dezembro: o arranque passa para 18 de janeiro e a campanha para 18 de janeiro a 14 de março de 2027. O ponto de situação 1 passa para a semana 4 (até 14 de fevereiro) e a decisão do lançamento para a semana 8 (8 a 14 de março); o lançamento previsto continua a 20 de abril. As tabelas abaixo e os critérios ficam como registo: as datas atuais estão em `marketing/plano.md`.
+
 | Quando | O quê |
 |---|---|
 | **10 a 16 de novembro** | **Confirmar** que o contrato de trabalho não tem cláusula de exclusividade. **Comprar** o domínio e o servidor (`09-por-no-ar.md`, secção 1). **Criar** o Instagram do projeto e a conta da Brevo; **arranjar** o número do projeto. **Começar** as conversas |

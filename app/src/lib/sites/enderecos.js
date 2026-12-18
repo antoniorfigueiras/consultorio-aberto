@@ -5,6 +5,10 @@ export const ENDERECOS_RESERVADOS = new Set([
   // As páginas e rotas que existem
   'acordo-dados',
   'api',
+  // O site fechado (lib/publico/fechado.js)
+  'bloquear',
+  'desbloquear',
+  'em-breve',
   'clinicas',
   'comecar',
   'consentimento-informado',

@@ -97,7 +97,7 @@ function AntesDeAbrir({ hoje }) {
   const lista = numerosDaLista(hoje);
   const { etapa } = lista;
   const ritmo = lista.ultimos7 / 7;
-  // Antes de o plano começar (o arranque discreto, a 14 de dezembro), ainda não há "à frente" nem "atrás"
+  // Antes de o plano começar (o arranque, a 18 de janeiro), ainda não há "à frente" nem "atrás"
   const comecou = lista.esperadoHoje > 0;
   const doPlano = comecou
     ? faceAoPlano(lista.confirmados - lista.esperadoHoje, numero)
@@ -152,7 +152,7 @@ function AntesDeAbrir({ hoje }) {
           titulo={`A caminho dos ${META.lista} psicólogos confirmados`}
           pontos={lista.pontos}
           unidade={['confirmado', 'confirmados']}
-          vazio="O arranque é a 14 de dezembro: a linha real aparece com o primeiro psicólogo confirmado."
+          vazio="O arranque é a 18 de janeiro: a linha real aparece com o primeiro psicólogo confirmado."
         />
       </section>
 

@@ -112,7 +112,7 @@ A folha `lista.csv` (abre no Google Sheets ou no Excel), uma linha por clínica:
 | `contactado_em`, `canal`, `lembrete_em` | Quando, como e o lembrete |
 | `resposta`, `proximo_passo`, `nao_contactar` | O que responderam, o que fazer a seguir e "sim" se pediram para não escrever |
 
-**O ritmo:** desde a semana 2 do Instagram (6 de março de 2027), 5 a 10 clínicas por semana. Até ao lançamento são umas
+**O ritmo:** desde a semana 2 do Instagram (25 de janeiro de 2027), 5 a 10 clínicas por semana. Até ao lançamento são umas
 50 a 70 clínicas contactadas; se 1 em 10 se interessar, são 5 a 7 no lançamento.
 
 **No lançamento:** as clínicas da lista de lançamento (`/painel/lancamento` conta-as, e o CSV tem a coluna `clinica`)

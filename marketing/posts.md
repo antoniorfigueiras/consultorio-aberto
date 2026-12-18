@@ -6,13 +6,15 @@ Várias capas têm fotografias do Pexels, de uso livre (os créditos estão em [
 
 Ordem sugerida (ver o calendário no [plano](plano.md)):
 
-As datas são as da campanha de 9/11/2026: de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
+Mudado a 18/12/2026: a divulgação só começa na 3.ª semana de janeiro; a campanha passa para 18 de janeiro a 14 de março de 2027.
 
-- **No arranque discreto** (1 a 19 de dezembro), antes de divulgares o perfil: as publicações 1, 2, 6 e 24 (o custo do registo na ERS).
-- **Semanas 1 a 3** (4 a 24 de janeiro): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto, agora pago), na quinta, 7; na 2, a 18 (sabias que?) e a 13 (clínicas); na 3, a 20 (POV) e a 23 (as horas livres sozinhas).
-- **Semanas 4 a 6** (25 de janeiro a 14 de fevereiro): a 7 e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
-- **Semana 7** (15 a 21 de fevereiro): a 8 e uma publicação com o que o piloto mudou.
-- **Semana 8** (22 a 28 de fevereiro): o anúncio da data, se os critérios se cumprirem.
+As datas são as dessa campanha, **só para psicólogos** (desde 9/11/2026). Até 17 de janeiro, não se publica nada.
+
+- **No arranque, a 18 de janeiro** (segunda), antes do conteúdo da semana 1: as publicações 1, 2, 6 e 24 (o custo do registo na ERS), de seguida.
+- **Semanas 1 a 3** (18 de janeiro a 7 de fevereiro): a 3, a 4 e a 5, uma por semana. Na semana 1, também a 14 (o piloto, agora pago), na quinta, 21; na 2, a 18 (sabias que?) e a 13 (clínicas); na 3, a 20 (POV) e a 23 (as horas livres sozinhas).
+- **Semanas 4 a 6** (8 a 28 de fevereiro): a 7 e a 19 (só quem tem consultório); na 5, a 9, a 10 e a 21 (as notas do telemóvel); na 6, a 11, a 12 e a 22 (opinião impopular).
+- **Semana 7** (1 a 7 de março): a 8 e uma publicação com o que o piloto mudou.
+- **Semana 8** (8 a 14 de março): o anúncio da data, se os critérios se cumprirem.
 
 As publicações das outras profissões (15 a 17) ficam guardadas para quando elas tiverem marketing próprio; as gerais falam com os psicólogos.
 
@@ -311,7 +313,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 ## 14. Piloto: "Queres o teu site antes de todos?"
 
-**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (7 de janeiro), com a story 29 no mesmo dia. Escolhe-se no domingo, 10 de janeiro, e os convites saem na segunda, 11 (ver "O piloto", no [plano](plano.md)). Desde 9/11/2026, o piloto é pago, a preço de fundador, e só para psicólogos. Em público, diz-se «a preço de fundador», sem os números: esses vão nas mensagens e no convite.
+**Imagens:** [posts/14-acesso-antecipado/](posts/14-acesso-antecipado/), 5 slides. Na quinta da semana 1 (21 de janeiro), com a story 29 no mesmo dia. Escolhe-se no domingo, 24 de janeiro, e os convites saem na segunda, 25 (ver "O piloto", no [plano](plano.md)). Desde 9/11/2026, o piloto é pago, a preço de fundador, e só para psicólogos. Em público, diz-se «a preço de fundador», sem os números: esses vão nas mensagens e no convite.
 
 1. **Capa:** Queres o teu site *antes de todos*? Procuramos 5 psicólogos para o piloto.
 2. Antes de abrirmos, *5 sites*. Fazemos o site a 5 psicólogos, antes de todos, a preço de fundador. Só pagam depois de o verem pronto e o aprovarem. Em troca, pedimos-vos a vossa opinião sincera.
@@ -325,7 +327,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 >
 > O site fica pronto em até 3 dias úteis. Se não o aprovares, não pagas.
 >
-> Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 10 de janeiro. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
+> Queres entrar? Comenta PILOTO ou envia-nos mensagem até domingo, 24 de janeiro. Escolhemos 5, o mais variados possível (com consultório, só online, a começar), e respondemos a todos.
 >
 > Para psicólogos com cédula da Ordem.
 >
@@ -524,7 +526,7 @@ As publicações das outras profissões (15 a 17) ficam guardadas para quando el
 
 ## 24. Útil: "O registo na ERS custa 1000 €. Ou 200 €."
 
-**Imagens:** [posts/24-registo-na-ers/](posts/24-registo-na-ers/), 7 slides. No arranque discreto. Os valores em grande, na cor da psicologia, como os factos da publicação 18. As regras e os valores são os das perguntas frequentes da ERS sobre o registo (as taxas nas perguntas 13 e 15, a certidão na 2, quem se regista nas 5 a 8 e na 11, a coima na 12) e do Regulamento n.º 1058/2016 (o número na publicidade, `pesquisa/06-revisao-juridica.md`). A página da ERS é de dezembro de 2023, com os valores da Portaria n.º 150/2015: antes de publicar, confirma que não mudaram.
+**Imagens:** [posts/24-registo-na-ers/](posts/24-registo-na-ers/), 7 slides. No arranque, a 18 de janeiro. Os valores em grande, na cor da psicologia, como os factos da publicação 18. As regras e os valores são os das perguntas frequentes da ERS sobre o registo (as taxas nas perguntas 13 e 15, a certidão na 2, quem se regista nas 5 a 8 e na 11, a coima na 12) e do Regulamento n.º 1058/2016 (o número na publicidade, `pesquisa/06-revisao-juridica.md`). A página da ERS é de dezembro de 2023, com os valores da Portaria n.º 150/2015: antes de publicar, confirma que não mudaram.
 
 1. **Capa:** O registo na *ERS* custa 1000 €. Ou 200 €. O que ninguém te diz antes de abrir consultório. (O autocolante "Guarda para quando abrires".)
 2. Quem tem de se *registar*? Todos os gabinetes de psicologia, antes da primeira consulta. Também: quem só dá consultas online. Quem vai a casa dos pacientes. Em regra, quem arrenda uma sala e passa as faturas em seu nome.

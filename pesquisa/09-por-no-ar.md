@@ -5,6 +5,8 @@ prontas, **sem anúncio, de 17 a 23 de novembro de 2026** (antecipado a 10/11/20
 arranque discreto, de 1 a 19 de dezembro, e a campanha vai de 4 de janeiro a 28 de fevereiro de 2027 (o calendário está em
 `marketing/plano.md`).
 
+**Mudado a 18/12/2026:** a divulgação só começa na 3.ª semana de janeiro. Até 17 de janeiro, não se publica nem se fala com ninguém de fora. O arranque passa para 18 de janeiro, com os posts 1, 2, 6 e 24, e a campanha para 18 de janeiro a 14 de março de 2027. As datas de dezembro e de janeiro deste guia ficam como registo: as atuais estão em `marketing/plano.md`.
+
 **Podes fazer já** criar o Instagram com o nome `consultorioaberto` (passo 8), sem publicar nada, para ninguém o levar. O
 domínio (passo 1) regista-se já, na semana de 10 a 16 de novembro, e o resto logo a seguir: o servidor só começa a custar quando o compras.
 

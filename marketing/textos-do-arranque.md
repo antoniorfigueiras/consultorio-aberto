@@ -1,4 +1,4 @@
-# Textos para o arranque (dezembro e janeiro)
+# Textos para o arranque (a partir de 18 de janeiro)
 
 Um email, duas mensagens para o Instagram e as legendas dos três primeiros posts (1, 2 e 6), escritos para soarem a uma pessoa e não a uma marca. As legendas substituem as de `posts.md`, se preferires estas. Para janeiro, as cinco perguntas a enviar aos psicólogos do piloto.
 
@@ -102,9 +102,9 @@ As respostas a esta pergunta valem mais do que a própria venda: dizem-te o que 
 
 ---
 
-## Nos grupos do Facebook: a pergunta (antes do Natal)
+## Nos grupos do Facebook: a pergunta (semana 1)
 
-É a primeira coisa a publicar, até 19 de dezembro, em dois grupos, pela página do projeto. Não leva ligação nenhuma: quer respostas, não visitas.
+É a primeira coisa a publicar nos grupos, na semana 1 (18 a 24 de janeiro), em dois grupos, pela página do projeto. Não leva ligação nenhuma: quer respostas, não visitas.
 
 > Pergunta para quem tem consultório ou dá consultas por conta própria: fora as consultas, o que vos tira mais tempo?
 >
@@ -195,7 +195,7 @@ Fica por perto nas primeiras horas: um comentário respondido depressa faz o pos
 
 ---
 
-## Ao piloto: as cinco perguntas (janeiro)
+## Ao piloto: as cinco perguntas (25 de janeiro a 14 de fevereiro)
 
 Por email, do `ola@consultorioaberto.pt`, a cada um dos cinco, no dia em que o pedido dele chegar. O `/comecar` já pergunta o ano em que começou e a formação, por isso aqui não se repetem.
 

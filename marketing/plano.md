@@ -84,30 +84,33 @@ Cada sítio onde pões a ligação leva o seu `?de=`. No painel, em "De onde vê
 
 ## Calendário de 8 semanas
 
+Mudado a 18/12/2026: a divulgação só começa na 3.ª semana de janeiro; a campanha passa para 18 de janeiro a 14 de março de 2027.
+
 Ritmo: **2 ou 3 publicações por semana** (por exemplo, terça, quinta e sábado, ao fim do dia) e **stories em 4 ou 5 dias por semana**, com pelo menos um autocolante (quiz, sondagem ou emoji) em cada dia. Nem tudo é sobre a app: em cada semana há uma peça de factos ou do dia a dia do consultório (as publicações 18 a 22, os quizzes, as sondagens, o bingo e o "Adiciona o teu"). Ao fim de duas semanas, as estatísticas do Instagram dizem-te as melhores horas: ajusta.
 
 **As datas** (mudadas a 9/11/2026, `pesquisa/17-avaliacao-e-plano.md`):
 - **A página:** fica no ar com a lista, sem anúncio, de 17 a 23 de novembro de 2026 (antecipado a 10/11/2026): as conversas de novembro já levam o link.
-- **O arranque discreto:** de 1 a 19 de dezembro; de 20 de dezembro a 3 de janeiro, a pausa do Natal.
-- **A campanha:** as 8 semanas vão de 4 de janeiro a 28 de fevereiro de 2027, **só para psicólogos**.
-- **O lançamento:** já não está marcado. Decide-se no fim de fevereiro, com os critérios do `17` («Quando lançar», abaixo): em março, para psicólogos, ou a 20 de abril.
+- **Até 17 de janeiro:** não se publica nem se fala com ninguém de fora. A lista fica aberta, sem campanha. Só a preparação: o perfil (por publicar), os textos, a atividade, a conta do projeto e a revisão dos textos legais. Antes, havia um arranque discreto de 1 a 19 de dezembro e a pausa do Natal.
+- **O arranque, a 18 de janeiro:** na segunda, antes do conteúdo da semana 1, os posts 1, 2, 6 e 24, de seguida, para o perfil ter conteúdo, e as primeiras mensagens.
+- **A campanha:** as 8 semanas vão de 18 de janeiro a 14 de março de 2027, **só para psicólogos**.
+- **O lançamento:** já não está marcado. Decide-se na semana 8 (8 a 14 de março), com os critérios do `17` («Quando lançar», abaixo): em março, para psicólogos, ou a 20 de abril.
 - **No Carnaval** (terça, 9 de fevereiro), publica-se na mesma.
-- **Os valores fiscais:** as peças com contas têm os valores de 2026: os posts 2 e 21, e as stories 3b, 9, 18 e 35. O post 2 sai em dezembro, ainda com eles. Antes de 4 de janeiro, depois de pores os valores de 2027 em `app/modelos/fiscal.json` (está na lista do README), corre o gerador outra vez: as capturas da calculadora mudam sozinhas. Os números escritos à mão em `fonte/pecas.cjs` (a nota do post 21, o exemplo da Segurança Social e o gráfico do IRS Jovem do post 2) reveem-se nessa altura.
+- **Os valores fiscais:** as peças com contas têm os valores de 2026: os posts 2 e 21, e as stories 3b, 9, 18 e 35. O post 2 sai no arranque, a 18 de janeiro. Antes de 18 de janeiro, depois de pores os valores de 2027 em `app/modelos/fiscal.json` (está na lista do README), corre o gerador outra vez: as capturas da calculadora mudam sozinhas. Os números escritos à mão em `fonte/pecas.cjs` (a nota do post 21, o exemplo da Segurança Social e o gráfico do IRS Jovem do post 2) reveem-se nessa altura.
 
 **As publicações das outras profissões ficam guardadas** para quando elas tiverem marketing próprio: os posts 15 (nutricionistas), 16 (fisioterapeutas) e 17 (terapeutas da fala), as stories 31 (que profissão?), 32, 33, 34 e 36 (a licença), os quizzes 38, 39 e 40, e os grupos e parcerias delas. As publicações gerais falam com os psicólogos.
 
 | Semana | Datas | Publicações | Stories | O resto |
 |---|---|---|---|---|
-| 0, arranque discreto | 1 a 19 de dezembro | Posts 1, 2 e 6, no mesmo dia: quem chega encontra um perfil com conteúdo | | O perfil, a bio, as ligações e os destaques. A página já no ar, com a lista. Os psicólogos das conversas de novembro recebem o link. A página em 2 grupos de psicólogos do Facebook |
-| Natal | 20 de dezembro a 3 de janeiro | | | Pausa: a lista fica aberta, sem campanha. Até 8 de janeiro: abrir atividade, a conta do projeto e a revisão dos textos legais (`17`) |
-| 1 | 4 a 10 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 7, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é o teu desenho?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 10 (ver "O piloto") |
-| 2 | 11 a 17 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 11, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |
-| 3 | 18 a 24 de janeiro | Posts 5 (Google Maps), 20 (POV) e 23 (as horas livres sozinhas) | Stories 4, 5, 45 (mostra o teu consultório), 12 e 48 (no dia a seguir ao post 23) | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria. Os sites do piloto, um a um |
-| 4 | 25 a 31 de janeiro | Posts 7 (plataformas) e 19 (só quem tem consultório) | Stories 8, 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana e de onde. Os pagamentos e as opiniões do piloto, até ao fim do mês |
-| 5 | 1 a 7 de fevereiro | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Mais grupos de psicólogos, se os primeiros não trouxeram inscritos |
-| 6 | 8 a 14 de fevereiro (Carnaval) | Posts 11 e 12 (consulta online; mito ou verdade) e 22 (opinião impopular) | Stories 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
-| 7 | 15 a 21 de fevereiro | Post 8 (a primeira página) e uma publicação com o que o piloto mudou | Stories 22 e 23 | Preparar o lançamento: a fase 2 do README que faltar |
-| 8 | 22 a 28 de fevereiro | O anúncio da data, se os critérios se cumprirem (o post 1, com a data) | Stories 6 (contagem decrescente) | **A decisão:** lançar em março para psicólogos, manter 20 de abril ou mudar a oferta (`17`, «Os critérios»). No dia do lançamento: uma publicação «Já abrimos», as stories 24 a 27, `preLancamento` a `false` e o email à lista, no painel |
+| Preparação | Até 17 de janeiro | | | Sem publicar nem falar com ninguém de fora: a lista fica aberta, sem campanha. O perfil, a bio, as ligações e os textos, por publicar. Até 8 de janeiro: abrir atividade, a conta do projeto e a revisão dos textos legais (`17`) |
+| 0, o arranque | Segunda, 18 de janeiro | Posts 1, 2, 6 e 24, de seguida, antes do conteúdo da semana 1: quem chega encontra um perfil com conteúdo | | O perfil publicado e os destaques. A página já no ar, com a lista. As primeiras conversas com psicólogos, que recebem o link. A página em 2 grupos de psicólogos do Facebook |
+| 1 | 18 a 24 de janeiro | Post 3 (vídeo: o site a nascer) e, na quinta, 21, o post 14 (o piloto, agora pago) | Stories 28 (vídeo: escreve o teu nome), 41 (qual é o teu desenho?), 29 (com o post 14) e 30 (no sábado) | 10 mensagens de parceria a psicólogos com seguidores e a associações de estudantes de psicologia (ver "Parcerias"). Responder a quem comentar PILOTO e escolher os 5 no domingo, 24 (ver "O piloto") |
+| 2 | 25 a 31 de janeiro | Posts 4 (agenda cheia), 18 (sabias que?) e 13 (clínicas) | Stories 2, 3a e 3b, 37a e 37b (quiz), 44 (bingo) e 35 (a quota da Ordem) | Partilhar a calculadora e o consentimento informado grátis em 2 a 3 grupos de psicólogos do Facebook. Na segunda, 25, os convites do piloto aos 5 escolhidos. Começa o contacto às clínicas de psicologia: 5 a 10 por semana (`clinicas/LEIA-ME.md`) |
+| 3 | 1 a 7 de fevereiro | Posts 5 (Google Maps), 20 (POV) e 23 (as horas livres sozinhas) | Stories 4, 5, 45 (mostra o teu consultório), 12 e 48 (no dia a seguir ao post 23) | Responder às respostas da caixa de perguntas; mais 10 mensagens de parceria. Os sites do piloto, um a um |
+| 4 | 8 a 14 de fevereiro (Carnaval) | Posts 7 (plataformas) e 19 (só quem tem consultório) | Stories 8, 46 (termina a frase), 14 e 15 | **Ponto de situação 1:** quantos inscritos por semana e de onde. Os pagamentos e as opiniões do piloto, até 14 de fevereiro |
+| 5 | 15 a 21 de fevereiro | Posts 9 e 10 (sem jargão; fotografias) e 21 (as notas do telemóvel) | Stories 1, 42 (recibos verdes), 10 e 18 | As primeiras stories das parcerias. Mais grupos de psicólogos, se os primeiros não trouxeram inscritos |
+| 6 | 22 a 28 de fevereiro | Posts 11 e 12 (consulta online; mito ou verdade) e 22 (opinião impopular) | Stories 19 (passa à frente), 43 (consultório ou online?), 47 (a tua agenda), 9, 11 e 20 | **Ponto de situação 2:** ver "Quando lançar" |
+| 7 | 1 a 7 de março | Post 8 (a primeira página) e uma publicação com o que o piloto mudou | Stories 22 e 23 | Preparar o lançamento: a fase 2 do README que faltar |
+| 8 | 8 a 14 de março | O anúncio da data, se os critérios se cumprirem (o post 1, com a data) | Stories 6 (contagem decrescente) | **A decisão:** lançar em março para psicólogos, manter 20 de abril ou mudar a oferta (`17`, «Os critérios»). No dia do lançamento: uma publicação «Já abrimos», as stories 24 a 27, `preLancamento` a `false` e o email à lista, no painel |
 
 ## Mais ideias, para depois
 
@@ -152,11 +155,11 @@ O que já trazia gente sozinho continua: os convites na lista, as ligações de 
 
 | Quando | Canal | O que se faz |
 |---|---|---|
-| Dezembro (arranque discreto) | **Contabilistas de profissionais de saúde** | Uma mensagem a uns 20 gabinetes que anunciam contabilidade para psicólogos. São quem vê primeiro alguém a abrir atividade. Cada um leva a sua ligação. Sem comissões, para começar. |
-| Dezembro | **Espaços que alugam salas a psicólogos à hora** (Lisboa, Porto, Braga) | Cada espaço tem dezenas de psicólogos por conta própria. Um cartaz A4 com QR na sala de espera (`imagens/cartaz-espacos.pdf`; para um espaço, com a ligação dele: `node marketing/fonte/cartaz-espacos.cjs "Nome do espaço"`, que o põe em `imagens/cartazes/`) e a mensagem abaixo. |
-| Dezembro a janeiro | **O guia «Abrir consultório» por email** | Cinco emails, um por dia, para quem se inscrever de propósito (outro consentimento: a lista só recebe os emails do lançamento). Faz-se depois do guia «Abrir consultório de psicologia: a lista», com a Brevo. |
-| Já, sem custo | **TikTok e YouTube Shorts** | Os mesmos vídeos do Instagram, nas contas do projeto. Quem acabou de receber a cédula tem 23 a 27 anos e está lá. |
-| Janeiro (teste) | **Google Ads, 50 a 100 €** | Nas pesquisas «site para psicólogos» e «abrir consultório de psicologia». São poucas pesquisas, mas de quem quer mesmo. Se não trouxer inscritos em 3 semanas, para. |
+| Semana 1 (18 a 24 de janeiro) | **Contabilistas de profissionais de saúde** | Uma mensagem a uns 20 gabinetes que anunciam contabilidade para psicólogos. São quem vê primeiro alguém a abrir atividade. Cada um leva a sua ligação. Sem comissões, para começar. |
+| Semana 2 (25 a 31 de janeiro) | **Espaços que alugam salas a psicólogos à hora** (Lisboa, Porto, Braga) | Cada espaço tem dezenas de psicólogos por conta própria. Um cartaz A4 com QR na sala de espera (`imagens/cartaz-espacos.pdf`; para um espaço, com a ligação dele: `node marketing/fonte/cartaz-espacos.cjs "Nome do espaço"`, que o põe em `imagens/cartazes/`) e a mensagem abaixo. |
+| A partir de 18 de janeiro | **O guia «Abrir consultório» por email** | Cinco emails, um por dia, para quem se inscrever de propósito (outro consentimento: a lista só recebe os emails do lançamento). Faz-se depois do guia «Abrir consultório de psicologia: a lista», com a Brevo. |
+| A partir de 18 de janeiro, sem custo | **TikTok e YouTube Shorts** | Os mesmos vídeos do Instagram, nas contas do projeto. Quem acabou de receber a cédula tem 23 a 27 anos e está lá. |
+| A partir de 18 de janeiro (teste) | **Google Ads, 50 a 100 €** | Nas pesquisas «site para psicólogos» e «abrir consultório de psicologia». São poucas pesquisas, mas de quem quer mesmo. Se não trouxer inscritos em 3 semanas, para. |
 | Depois do lançamento | **LinkedIn** | Os guias e os dados. A página é do projeto, mas tem de ser gerida a partir de um perfil pessoal (que não aparece em público): confirma antes que isso não te expõe no emprego. |
 | Depois do lançamento | **Empresas de formação para psicólogos** (cursos, supervisão) | As newsletters chegam a quem está a começar: uma menção paga ou um artigo como convidado. |
 | Fim de 2027 | **Imprensa** | Com o relatório «O primeiro ano do psicólogo em Portugal», de dados agregados e anónimos. |
@@ -184,9 +187,9 @@ O que já trazia gente sozinho continua: os convites na lista, as ligações de 
 O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novos.
 
 - **Quando:**
-  - **a chamada:** na quinta da semana 1 (7 de janeiro), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, 9, a story 30 ("Ainda vais a tempo");
-  - **a escolha:** no domingo, 10 de janeiro; os convites saem na segunda, 11;
-  - **os sites, os pagamentos e as opiniões:** até ao fim de janeiro, para os dados chegarem ao ponto de situação 1 (semana 4).
+  - **a chamada:** na quinta da semana 1 (21 de janeiro), o post 14 ("Queres o teu site antes de todos?") e a story 29; no sábado, 23, a story 30 ("Ainda vais a tempo");
+  - **a escolha:** no domingo, 24 de janeiro; os convites saem na segunda, 25;
+  - **os sites, os pagamentos e as opiniões:** até 14 de fevereiro, para os dados chegarem ao ponto de situação 1 (semana 4).
 - **Quem pode entrar:** psicólogos com cédula da Ordem (desde 9/11/2026, só psicólogos), por três portas:
   - comentam PILOTO no post 14;
   - respondem às stories 29 e 30 ou enviam mensagem;
@@ -238,11 +241,11 @@ O resto desta secção é o mecanismo de 3/11/2026, com as datas e o preço novo
 
 ## Quando lançar
 
-**Mudado a 9/11/2026** (`pesquisa/17-avaliacao-e-plano.md`, «Os critérios»): o lançamento já não tem data marcada. Decide-se na semana 8 (22 a 28 de fevereiro), com os dados da lista e do piloto.
+**Mudado a 9/11/2026** (`pesquisa/17-avaliacao-e-plano.md`, «Os critérios»): o lançamento já não tem data marcada. Decide-se na semana 8 (8 a 14 de março), com os dados da lista e do piloto.
 
 - **A meta:** 110 psicólogos confirmados. Conta só os confirmados e não contes os de "Outra" (o painel mostra os confirmados de cada profissão).
 - **Porquê:** é uma estimativa, não um dado. Numa lista confirmada, conto que uns 12% passem a clientes na semana do lançamento: com 110 psicólogos confirmados, são ~13 clientes, mais os 5 fundadores do piloto. Cabe no que consegues entregar em até 3 dias úteis cada, se o email sair em vagas (abaixo).
-- **Os pontos de situação:** na semana 4 (fim de janeiro), ~55 confirmados; na semana 6, ~80. Se a semana 4 ficar abaixo de 35, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
+- **Os pontos de situação:** na semana 4 (até 14 de fevereiro), ~55 confirmados; na semana 6 (até 28 de fevereiro), ~80. Se a semana 4 ficar abaixo de 35, muda já a mensagem, o canal ou a oferta, sem esperar pelo fim.
 - **O piloto:** pelo menos 3 em 5 dizem que pagariam o preço normal. Se forem menos, muda o preço ou o que o site inclui antes de lançar.
 - **O prazo:** se ao fim das 8 semanas tiveres menos de uns 50 confirmados, não lances ainda. Isso já é a resposta: muda a mensagem, o canal ou a oferta.
 - **Se os critérios se cumprirem:** lança em março, só para psicólogos, com a data anunciada uma a duas semanas antes (o post 1 com a data e a contagem decrescente nas stories). A abertura às outras profissões no marketing decide-se depois, com os dados.

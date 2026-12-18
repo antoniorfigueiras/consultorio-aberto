@@ -27,16 +27,18 @@ export const LIMITE_DO_IVA_IMEDIATO = 18750;
 // ser em março, para psicólogos, ou a 20 de abril. Até lá, fica 20 de abril, a data mais tarde.
 export const LANCAMENTO_PREVISTO = '2027-04-20';
 
-// Antes de abrir: as metas da lista (psicólogos confirmados) em cada etapa da campanha do Instagram, de 4 de janeiro a
-// 28 de fevereiro de 2027 (marketing/plano.md, «Objetivo» e «Quando lançar»)
+// Antes de abrir: as metas da lista (psicólogos confirmados) em cada etapa da campanha do Instagram, de 18 de janeiro a
+// 14 de março de 2027 (marketing/plano.md, «Objetivo» e «Quando lançar»; até 18/12/2026, de 4 de janeiro a 28 de fevereiro)
 export const ETAPAS_DA_LISTA = [
-  { ate: '2027-01-31', confirmados: 55, nome: 'da semana 4 (até 31 de janeiro)' },
-  { ate: '2027-02-14', confirmados: 80, nome: 'da semana 6 (até 14 de fevereiro)' },
-  { ate: '2027-02-28', confirmados: 110, nome: 'do fim da campanha (até 28 de fevereiro)' },
+  { ate: '2027-02-14', confirmados: 55, nome: 'da semana 4 (até 14 de fevereiro)' },
+  { ate: '2027-02-28', confirmados: 80, nome: 'da semana 6 (até 28 de fevereiro)' },
+  { ate: '2027-03-14', confirmados: 110, nome: 'do fim da campanha (até 14 de março)' },
 ];
 
-// O caminho da lista até aos 110, para o gráfico do Início e as metas de cada mês (pesquisa/17, «O calendário
-// antecipado», de 10/11/2026):
+// O caminho da lista até aos 110, para o gráfico do Início e as metas de cada mês. Desde 18/12/2026, nada de divulgação
+// nem de conversas antes da semana de 18 de janeiro: até lá, o plano não conta com ninguém; a campanha começa a 18 de
+// janeiro, e as três primeiras semanas levam-na a ~41 (três quartos dos 55 da semana 4); e depois vêm as etapas.
+// O caminho de antes (pesquisa/17, «O calendário antecipado», de 10/11/2026), que este substituiu:
 // - a página vai para o ar sem anúncio a 23 de novembro de 2026, e as conversas de novembro levam-na a ~5 (metade dos 10
 //   psicólogos com quem se fala, que recebem o link);
 // - o arranque discreto (1 a 19 de dezembro: os grupos do Facebook e as primeiras publicações) leva-a a ~15. São
@@ -45,11 +47,8 @@ export const ETAPAS_DA_LISTA = [
 // - a campanha começa a 4 de janeiro, e as três primeiras semanas levam-na a ~41 (três quartos dos 55 da semana 4);
 // - e depois vêm as etapas.
 export const CAMINHO_DA_LISTA = [
-  ['2026-11-23', 0],
-  ['2026-11-30', 5],
-  ['2026-12-19', 15],
-  ['2027-01-03', 15],
-  ['2027-01-24', 41],
+  ['2027-01-17', 0],
+  ['2027-02-07', 41],
   ...ETAPAS_DA_LISTA.map((etapa) => [etapa.ate, etapa.confirmados]),
 ];
 

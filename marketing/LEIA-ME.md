@@ -9,8 +9,8 @@ O plano para o pré-lançamento no Instagram (juntar psicólogos na lista de lan
 | [posts.md](posts.md) | A legenda e as hashtags de cada publicação, e o que diz cada slide |
 | [stories.md](stories.md) | O calendário das stories, semana a semana, e o autocolante a pôr em cada uma |
 | [plano.md](plano.md) | O plano de 8 semanas: objetivo, público, mensagem, perfil, calendário, parcerias, como medir e quando lançar |
-| [textos-do-arranque.md](textos-do-arranque.md) | Para dezembro, em tom de pessoa: o email depois de uma conversa, duas mensagens para o Instagram (parceria e a quem respondeu «Ainda não»), as legendas dos posts 1, 2 e 6 e os textos para os grupos do Facebook (as ferramentas grátis e o guia, em duas versões, e as respostas aos comentários) |
-| [primeiros-100.md](primeiros-100.md) | Os primeiros 100 seguidores: o que fazer antes de 14 de dezembro, os 15 minutos de cada dia e as mensagens prontas, todas pelas contas do projeto (parcerias em colaboração, grupos do Facebook como página, núcleos de estudantes) |
+| [textos-do-arranque.md](textos-do-arranque.md) | Para a semana de 18 de janeiro, em tom de pessoa: o email depois de uma conversa, duas mensagens para o Instagram (parceria e a quem respondeu «Ainda não»), as legendas dos posts 1, 2 e 6 e os textos para os grupos do Facebook (as ferramentas grátis e o guia, em duas versões, e as respostas aos comentários) |
+| [primeiros-100.md](primeiros-100.md) | Os primeiros 100 seguidores: o que fazer até 17 de janeiro, os 15 minutos de cada dia e as mensagens prontas, todas pelas contas do projeto (parcerias em colaboração, grupos do Facebook como página, núcleos de estudantes) |
 | [identidade.md](identidade.md) | A identidade gráfica: cores, letras, logótipo, tamanhos e tom de voz, para peças novas |
 | [imagens/](imagens/) | A fotografia de perfil (`perfil-instagram.png`, para o Instagram e o Facebook), a capa da página de Facebook (`capa-facebook.png`) e os logótipos em PNG |
 | [fonte/](fonte/) | O programa que gera as imagens e os vídeos, e as fotografias (com os créditos em [fonte/fotografias/CREDITOS.md](fonte/fotografias/CREDITOS.md)) |
@@ -21,7 +21,7 @@ As capturas de ecrã são da app a sério, com uma psicóloga inventada (Inês E
 
 1. Lê o [plano](plano.md) (10 minutos).
 2. Antes de divulgar, a página tem de estar no ar com a lista de lançamento: é a fase 1 da secção "Antes de ir para produção", no `app/README.md`.
-3. Prepara o perfil e publica as publicações 1, 2 e 6, no mesmo dia. Depois, segue o calendário do plano.
+3. Prepara o perfil até 17 de janeiro, sem publicar. A 18 de janeiro, publica as publicações 1, 2, 6 e 24, no mesmo dia. Depois, segue o calendário do plano.
 
 ## Como publicar
 

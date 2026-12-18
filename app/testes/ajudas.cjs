@@ -114,6 +114,8 @@ async function arrancarApp({ env = {}, pasta = novaPasta() } = {}) {
       CONSULTORIO_DATA_DO_LANCAMENTO: '',
       // E com os diretórios abertos desde o primeiro profissional (o mínimo do config.json, testado no teste rede)
       CONSULTORIO_MINIMO_DIRETORIO: '1',
+      // E com o site aberto (o fechado, de config.json, testa-se no teste fechado)
+      CONSULTORIO_FECHADO: 'nao',
       // O serviço de notificações falso tem um certificado feito para os testes
       NODE_TLS_REJECT_UNAUTHORIZED: '0',
       NODE_NO_WARNINGS: '1',
