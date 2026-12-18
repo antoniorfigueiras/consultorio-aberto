@@ -27,8 +27,11 @@ export function GET(pedido) {
       fundadoresHtml: fundadoresHtml(),
       conviteHtml: conviteHtml(convidou) || colegaHtml(daLista),
       scriptOrigem: `<script>\n${scriptOrigem({ pagina: 'inicio', de, convite, colega })}</script>`,
-      // As filas que deslizam ("Os desenhos" e, no telemóvel, "O que inclui") e a comparação encolhida no telemóvel
-      scriptDesenhos: `<script>\n${ler('principal/carrossel.js')}\n${ler('principal/comparar.js')}</script>`,
+      // As filas que deslizam ("Os desenhos" e, no telemóvel, "O que inclui") e a comparação encolhida no telemóvel; antes
+      // de abrir, a montra dos exemplos e o percurso dos passos (pagina.js)
+      scriptDesenhos: antesDeAbrir
+        ? `<script>\n${ler('principal/pagina.js')}</script>`
+        : `<script>\n${ler('principal/carrossel.js')}\n${ler('principal/comparar.js')}</script>`,
     }),
   );
 }

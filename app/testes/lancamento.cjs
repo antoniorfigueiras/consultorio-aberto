@@ -21,9 +21,10 @@ executar(async () => {
     verificar('com a origem da visita no formulário', html.includes('name="origem" value="instagram"'));
     // Desde 10/11/2026, o pré-lançamento é só para psicólogos (pesquisa/17): a profissão vai escondida
     verificar('só para psicólogos: a profissão vai escondida, e a página não fala das outras', html.includes('<input type="hidden" name="profissao" value="psicologia">') && !html.includes('id="lista-profissao"') && !html.includes('Também para nutricionistas'));
+    // Desde 18/12/2026, o preço está só na lista, a seguir à abertura (antes, também numa secção «Preço» mais abaixo)
     verificar(
-      'antes de abrir, o preço é o de lançamento, com o normal ao lado',
-      html.includes('<p class="preco__etiqueta">Preço de lançamento</p>') && html.includes('<s class="preco__antes" aria-label="Em vez de 199 euros">199&nbsp;€</s>') && html.includes('<strong>149&nbsp;€</strong>') && html.includes('O preço normal é 199&nbsp;€ e 119&nbsp;€ por ano'),
+      'antes de abrir, o preço é o de lançamento, com o normal ao lado, e só na lista',
+      html.includes('<p class="lugar__preco"><strong>149&nbsp;€</strong> <span>de entrada, em vez de 199&nbsp;€') && html.includes('O preço normal é 199&nbsp;€ e 119&nbsp;€ por ano') && !html.includes('id="preco"') && !html.includes('preco__cartao') && !html.includes('href="#preco"'),
     );
     // Antes de abrir, a página principal é a do pré-lançamento (para psicólogos): as clínicas têm a página delas, com a lista
     verificar('e as clínicas têm a página delas, com a lista', html.includes('<a href="/clinicas">Vê o site para clínicas</a>') && (await texto('/clinicas')).includes('action="/api/lancamento"'));
@@ -52,6 +53,20 @@ executar(async () => {
         html.includes('<a class="ordem__onde" href="#experimenta">Vê o teu site</a>'),
     );
     verificar('e curta: sem o «Como funciona», a rede e a comparação, que voltam no lançamento', !html.includes('id="como-funciona"') && !html.includes('id="rede"') && !html.includes('id="comparar"'));
+    // A estrutura de 18/12/2026 (pesquisa/19, secção 10): as secções por esta ordem, a montra dos exemplos com o script
+    // dela, e no fim uma linha em vez do bloco escuro
+    const ordemDasSeccoes = ['id="experimenta"', 'id="lista"', 'id="desenhos"', 'id="inclui"', 'id="ja-tens-site"', 'id="por-ordem"', 'id="quem"', 'id="perguntas"', 'class="fim"'].map((marca) => html.indexOf(marca));
+    verificar('as secções por esta ordem: a abertura, a lista, os exemplos, o primeiro dia, quem já tem site, os passos, quem está por trás, as perguntas e o fim', ordemDasSeccoes.every((onde, i) => onde > 0 && (i === 0 || onde > ordemDasSeccoes[i - 1])) && !html.includes('class="chamada"'), JSON.stringify(ordemDasSeccoes));
+    verificar(
+      'os exemplos numa montra: seis pessoas, cada uma com o seu site, a primeira escolhida, e o script que os troca',
+      (html.match(/<button type="button" class="montra__pessoa" aria-pressed="(true|false)"/g) ?? []).length === 6 &&
+        html.includes('aria-pressed="true" aria-controls="montra-palco" data-montra-exemplo="sofia"') &&
+        (html.match(/data-montra-imagem="/g) ?? []).length === 12 &&
+        html.includes('/recursos/principal/exemplos/sofia-computador.webp') &&
+        html.includes('<a class="montra__abrir" href="/exemplos/sofia" data-montra-ligacao>Abrir o site <span data-montra-quem>da Sofia</span>') &&
+        html.includes('[data-montra]') && html.includes('[data-percurso]') && !html.includes('data-carrossel'),
+    );
+    verificar('o rodapé e o cabeçalho levam ao preço na lista', html.includes('<a href="#lista">Preço</a>'));
     // O Experimenta, só para psicólogos como a página: as duas primeiras propostas são famílias da psicologia
     const familiasDe = (cartoes) => [...cartoes.matchAll(/data-identidade="([^"]+)"/g)].map(([, json]) => JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, '&')).familia);
     const daJoana = familiasDe(await (await obter('/api/experimenta?nome=Joana%20Silva')).text());

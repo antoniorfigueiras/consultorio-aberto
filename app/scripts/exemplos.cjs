@@ -4,6 +4,9 @@
 // um exemplo mudar:
 //   npm test -- pwa            (compila a app para .next-testes)
 //   node scripts/exemplos.cjs
+// Desde 18/12/2026, também o primeiro ecrã num computador dos seis da montra do pré-lançamento (<nome>-computador.webp):
+// lá, o site aparece numa janela do browser, com o telemóvel ao lado, para se ver que é um site e não uma app. Só esses:
+//   node scripts/exemplos.cjs computador
 // Arranca a app de testes (com dados temporários) e o Edge ou o Chrome sem janela, como o teste de contraste.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,6 +20,10 @@ const EXEMPLOS = ['ines', 'rita', 'nutricao', 'teresa', 'marta', 'ines-sala', 's
 const DESTINO = path.join(a.APP, 'modelos', 'principal', 'exemplos');
 // O ecrã de um telemóvel comum, com o dobro dos pixéis (para ecrãs nítidos)
 const TELEMOVEL = { largura: 390, altura: 844, escala: 2, movel: true };
+// Os da montra (scripts/pre-lancamento.cjs, SEIS), num ecrã de computador comum
+const DA_MONTRA = ['sofia', 'duarte', 'ines', 'beatriz', 'marta', 'carolina'];
+const COMPUTADOR = { largura: 1280, altura: 800, escala: 1, movel: false };
+const soComputador = process.argv[2] === 'computador';
 
 // O ponto de foco e as medidas das fotografias dos exemplos ("<nome>.json" ao lado de cada uma), como as dos clientes
 // (lib/imagens/fotografias.js, infoDe, com as mesmas contas): os cortes do site centram-se na cara, e não no meio
@@ -44,13 +51,22 @@ async function focoDasFotografias() {
 
 a.executar(async () => {
   fs.mkdirSync(DESTINO, { recursive: true });
-  await focoDasFotografias();
+  if (!soComputador) await focoDasFotografias();
   const app = await a.arrancarApp();
   let navegador;
   try {
     navegador = await abrirNavegador({ porta: 9341 });
     // Sem movimento: as aberturas animadas saem já no sítio
     await navegador.pedir('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    for (const nome of DA_MONTRA) {
+      await navegador.abrir(`${a.BASE}/exemplos/${nome}`, COMPUTADOR);
+      await navegador.avaliar(`(document.querySelector('.faixa-exemplo')?.remove(), true)`);
+      await esperar(300);
+      const ficheiro = path.join(DESTINO, `${nome}-computador.webp`);
+      await sharp(await navegador.capturar()).webp({ quality: 78 }).toFile(ficheiro);
+      console.log(`  ${path.relative(a.APP, ficheiro)} (${Math.round(fs.statSync(ficheiro).size / 1024)} KB)`);
+    }
+    if (soComputador) return;
     for (const nome of EXEMPLOS) {
       await navegador.abrir(`${a.BASE}/exemplos/${nome}`, TELEMOVEL);
       // Sem a faixa "Este é um site de exemplo": na página principal, a legenda já o diz

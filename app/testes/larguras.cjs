@@ -434,6 +434,46 @@ executar(async () => {
     const [nomeDaSessao, valorDaSessao] = (await entrarNoPainel()).split('=');
     await pedir('Network.setCookie', { name: nomeDaSessao, value: valorDaSessao, domain: '127.0.0.1', path: '/' });
     await verificarPaginas(['/', '/quanto-cobrar', '/site-em-ordem', '/site-em-ordem?cedula=nao&ers=sim&identificacao=sim&livro=nao&privacidade=sim&testemunhos=sim&contacto=sim&preco=nao&atual=sim&dominio=nao-sei', '/lancamento/obrigado', '/comecar', '/painel/'], ' (pré-lançamento)');
+
+    // ---------- O movimento da página principal antes de abrir (pagina.js, 18/12/2026) ----------
+    // A montra dos exemplos: tocar numa pessoa troca o site do telemóvel e a ligação; as setas passam à seguinte
+    for (const largura of [390, 1280]) {
+      await pedir('Emulation.setDeviceMetricsOverride', { width: largura, height: 900, deviceScaleFactor: 1, mobile: largura < 800 });
+      await pedir('Page.navigate', { url: BASE + '/' });
+      for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
+      await esperar(300);
+      const montra = await avaliar(`(async () => {
+        document.querySelector('[data-montra-exemplo="marta"]').click();
+        await new Promise((r) => setTimeout(r, 400));
+        const depoisDoToque = { imagem: document.querySelector('.montra__imagem--ativa').dataset.montraImagem, ligacao: document.querySelector('.montra__abrir').getAttribute('href'), texto: document.querySelector('.montra__abrir').textContent.trim(), escolhidas: document.querySelectorAll('[data-montra-exemplo][aria-pressed="true"]').length };
+        const marta = document.querySelector('[data-montra-exemplo="marta"]');
+        marta.focus();
+        marta.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+        await new Promise((r) => setTimeout(r, 400));
+        return { ...depoisDoToque, depoisDaSeta: document.activeElement.dataset.montraExemplo, imagemDaSeta: document.querySelector('.montra__imagem--ativa').dataset.montraImagem };
+      })()`);
+      verificar(
+        `a ${largura} px, tocar num exemplo da montra mostra o site dessa pessoa, e as setas passam à seguinte`,
+        montra.imagem === 'marta' && montra.ligacao === '/exemplos/marta' && montra.texto === 'Abrir o site da Marta' && montra.escolhidas === 1 && montra.depoisDaSeta === 'carolina' && montra.imagemDaSeta === 'carolina',
+        JSON.stringify(montra),
+      );
+    }
+    // O percurso dos oito passos: a meio da descida, a linha chegou a uns passos e não a todos; com «reduzir movimento»,
+    // está toda pintada desde o início
+    const percurso = await avaliar(`(async () => {
+      const lista = document.querySelector('[data-percurso]');
+      // Sem o deslizar suave da página (scroll-behavior), para medir logo
+      scrollTo({ top: lista.getBoundingClientRect().top + scrollY - innerHeight * 0.62 + lista.offsetHeight * 0.45, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 400));
+      return { viva: lista.classList.contains('ordem--viva'), feitos: document.querySelectorAll('.ordem__passo--feito').length };
+    })()`);
+    verificar('a meio dos oito passos, a linha chegou a uns e não a todos', percurso.viva && percurso.feitos > 1 && percurso.feitos < 8, JSON.stringify(percurso));
+    await pedir('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await pedir('Page.navigate', { url: BASE + '/' });
+    for (let i = 0; i < 50 && (await avaliar('document.readyState')) !== 'complete'; i++) await esperar(100);
+    await esperar(300);
+    verificar('com «reduzir movimento», os oito passos estão todos pintados', await avaliar(`!document.querySelector('.ordem--viva')`));
+    await pedir('Emulation.setEmulatedMedia', { features: [] });
   } finally {
     // Fechar pelo protocolo fecha também os processos filhos (matar só o processo deixava-os abertos, a segurar o perfil)
     try {

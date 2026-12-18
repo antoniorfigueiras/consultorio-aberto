@@ -151,3 +151,41 @@ O António achou que a porta da app e o bilhete da lista tinham cara de IA, e ti
 - **Os papéis inclinados com riscos cinzentos** deram lugar a uma folha direita, com o começo do consentimento.
 
 Por fazer: as peças do marketing e as imagens de partilha ainda têm o símbolo gigante e a palavra em itálico alperce (`marketing/identidade.md`).
+
+## 10. A página principal com outra estrutura (18 de dezembro de 2026)
+
+O António pediu uma página mais profissional, com movimento e menos ar de IA. Escolheu a página principal (a do pré-lançamento) e animações discretas e com sentido. Nas fotografias de 18/12, o que dava o ar de molde era:
+- **a mesma fórmula seis vezes:** o título grande à esquerda, um parágrafo cinzento e um cartão branco arredondado, com sombra, à direita;
+- **filas de cartões iguais:** «O que tens no primeiro dia» em mosaico, e os oito passos em oito cartões;
+- **os fundos a alternar** entre papel e linho em todas as secções;
+- **o preço duas vezes:** na lista e numa secção própria, com uma pastilha, o preço riscado e uma caixa verde;
+- **os seis exemplos em cinco colunas**, com a Carolina sozinha numa segunda fila, e o título «Seis sites de exemplo»;
+- **a chamada final** a repetir a frase da abertura num bloco escuro;
+- **o comprimento:** 11.382 px no telemóvel, uns 13 ecrãs.
+
+O que mudou (`app/scripts/pre-lancamento.cjs`, `app/modelos/principal/pre-lancamento.css` e `app/modelos/principal/pagina.js`, novo):
+- **A ordem:** a abertura com o Experimenta, a lista com o preço, os exemplos, o primeiro dia, quem já tem site, os oito passos, quem está por trás, as perguntas e uma linha no fim. O preço aparece uma vez, na lista, e a secção «Preço» saiu. A ligação «Preço» do cabeçalho e do rodapé leva à lista.
+- **Sem cartões com sombra:**
+  - a lista é uma faixa, com o preço à esquerda e o email à direita, separados por uma linha fina;
+  - quem já tem site são duas colunas de texto;
+  - a carta é uma carta, numa coluna estreita e assinada;
+  - o primeiro dia são quatro linhas, cada uma com o pormenor em pequeno à direita (no telemóvel, só o texto).
+- **Os fundos:** papel em quase tudo, o pinho na abertura e o linho só nos exemplos. Entre secções seguidas, uma linha fina.
+- **Os títulos** têm tamanhos diferentes conforme o peso da secção.
+- **Na abertura,** um botão só, o da lista. «Continuar o meu site» e «Outras três» passaram a ligações. A proposta escolhida tem um anel fino a alperce, em vez da moldura grossa.
+- **Os exemplos, como uma montra:** a lista das seis pessoas e, ao lado, o site de quem se escolhe. O António teve medo de que, com tantos telemóveis, a página parecesse de uma app de telemóvel. Por isso, no computador, o site aparece numa janela do browser, com o endereço, e o telemóvel mais pequeno ao lado. As imagens do computador saem de `node scripts/exemplos.cjs computador`. Pela mesma razão:
+  - o «site pronto» do primeiro dia passou de um telemóvel a uma janela do browser;
+  - os textos dizem «no telemóvel ou no computador», em vez de «no telemóvel», e a pergunta «Preciso de saber de informática?» explica que a app é uma página só tua, sem instalar nada.
+- **O fim:** em vez do bloco escuro, uma linha («Abrimos em breve.») com o botão para a lista.
+
+O movimento, só onde explica alguma coisa:
+- as propostas da abertura entram uma a uma, uma vez;
+- a montra troca o site com uma passagem de 300 ms, também com as setas do teclado;
+- nos oito passos, a linha vai-se pintando ao descer e cada número acende quando ela lá chega;
+- as vagas do primeiro dia vão mudando entre os três estados.
+
+Nada flutua nem aparece de baixo em cada secção. Com «reduzir movimento», a linha está pintada desde o início e nada se mexe.
+
+O comprimento passou para 8.033 px no computador (antes 9.202) e para uns 8.800 px no telemóvel (antes 11.382). O objetivo era ficar abaixo dos 8.000 no telemóvel. Para lá chegar, teria de sair conteúdo, como as perguntas ou parte da carta.
+
+A página do lançamento (`index.html`) fica como estava, até ao lançamento.

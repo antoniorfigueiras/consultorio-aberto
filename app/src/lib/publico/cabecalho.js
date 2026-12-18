@@ -24,10 +24,10 @@ const LIGACOES_DO_INICIO = [
 // As da página principal antes de abrir (pre-lancamento.html), que não tem o «Como funciona» nem a rede
 const LIGACOES_DO_PRE = [
   ['#experimenta', 'Experimenta'],
-  ['#inclui', 'O que inclui'],
+  ['#lista', 'Preço'],
   ['#desenhos', 'Os desenhos'],
+  ['#inclui', 'O que inclui'],
   ['#ja-tens-site', 'Já tens site?'],
-  ['#preco', 'Preço'],
 ];
 
 const seta = (caminho) =>

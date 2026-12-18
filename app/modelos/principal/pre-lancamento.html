@@ -40,10 +40,9 @@
   <!-- Só para quem chega pelo link de convite de um cliente (lib/convites.js) -->
   {{{conviteHtml}}}
 
-  <!-- ========== A abertura do pré-lançamento (pesquisa/17). Desde 16/12/2026, o primeiro ecrã é o próprio produto: escreve-se
-       o nome e vê-se o site (o Experimenta: lib/publico/experimenta.js e experimenta.js), e só depois se pede o email, na secção
-       a seguir. Antes, o primeiro ecrã do telemóvel só tinha texto e o formulário, e as propostas estavam dois ecrãs abaixo.
-       A promessa é a de tratarmos do site, para quem abre e para quem já tem consultório ========== -->
+  <!-- ========== A abertura do pré-lançamento (pesquisa/17). O primeiro ecrã é o próprio produto: escreve-se o nome e
+       vê-se o site (o Experimenta: lib/publico/experimenta.js e experimenta.js). A promessa é a de tratarmos do site, para
+       quem abre e para quem já tem consultório ========== -->
   <section class="pre pre--experimenta experimenta" id="experimenta" data-seccao="Experimenta" aria-labelledby="t-inicio" data-experimenta>
     <form class="contentor experimenta__grelha" novalidate>
       <div class="experimenta__cabeca">
@@ -79,54 +78,96 @@
         </div>
       </div>
       <div class="experimenta__acao">
-        <div class="pre__botoes">
-          <a class="botao botao--alperce" href="#lista" data-guardar>Guardar o meu lugar<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="botao pre__continuar" href="/comecar" data-continuar>Continuar o meu site</a>
-        </div>
-        <p class="experimenta__nota">Continuar são mais uns 2 minutos de perguntas. É grátis e sem compromisso.</p>
+        <a class="botao botao--alperce" href="#lista" data-guardar>Guardar o meu lugar<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="pre__continuar-linha"><a class="pre__continuar" href="/comecar" data-continuar>Continuar o meu site</a> <span>São mais uns 2 minutos de perguntas, grátis e sem compromisso.</span></p>
       </div>
     </form>
   </section>
   <!-- Sem JavaScript, o site não se mostra: fica a promessa, e a lista logo a seguir -->
   <noscript><style>.experimenta__nome, .experimenta__opcoes, .experimenta__telemovel, .experimenta__acao { display: none; }</style></noscript>
 
-  <!-- ========== A lista: o preço de lançamento e o email, depois de se ver o site. O preço é o que se ganha em entrar.
-       Ao lado, como funciona, e para onde vai quem já tem site e quem ainda está no início ========== -->
-  <section class="seccao lugar" id="lista" data-seccao="A lista" aria-labelledby="t-lista">
+  <!-- ========== A lista: o preço de lançamento e o email, depois de se ver o site ========== -->
+  <section class="seccao lugar" id="lista" data-seccao="A lista e o preço" aria-labelledby="t-lista">
     <div class="contentor lugar__grelha">
-      <div class="lugar__texto">
+      <div class="lugar__cabeca">
         <h2 id="t-lista">Gostaste? Guarda o teu lugar.</h2>
-        <p>O site a sério leva os teus textos e as tuas fotografias, o que a Ordem e a ERS pedem, e a ajuda com o Google Maps.</p>
+        <p class="lugar__preco"><strong>{{precoLancamento}}&nbsp;€</strong> <span>de entrada, em vez de {{preco}}&nbsp;€, para quem está na lista</span></p>
       </div>
       <div class="inscricao">
-        <p class="inscricao__preco"><strong>{{precoLancamento}}&nbsp;€</strong> em vez de {{preco}}&nbsp;€</p>
-        <p class="inscricao__texto">É o preço de entrada para quem está na lista e pede o site nos {{diasPrecoLancamento}} dias a seguir à abertura. Avisamos-te por email nesse dia.</p>
         {{{contagemDaListaHtml}}}
         {{{formularioDaListaHtml}}}
         <p class="inscricao__nota">Depois de confirmares, tens uma ligação tua para convidar colegas e passar à frente. Só te enviamos os emails do lançamento.</p>
       </div>
       <div class="lugar__mais">
-        <p>Respondes a umas perguntas em 3 minutos. Revemos tudo à mão. <strong>Só pagas depois de veres o site e o aprovares.</strong></p>
-        <p class="lugar__guia">Já tens site? <a href="/site-em-ordem">Vê se está em ordem</a>, em 2 minutos. Ainda vais abrir consultório? <a href="/guias/abrir-consultorio-de-psicologia">Vê o que tratar, por ordem</a>.</p>
+        <p>Vale para quem pede o site nos {{diasPrecoLancamento}} dias a seguir à abertura, e avisamos-te nesse dia. Inclui o primeiro ano, e só pagas quando aprovares o site. Depois, {{anuidadeLancamento}}&nbsp;€ por ano nas duas primeiras renovações. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
+        <p><strong>Queres ser dos primeiros?</strong> Em janeiro escolhemos 5 psicólogos para fazerem o site antes de todos, a preço de fundador. Marca a caixa do piloto quando confirmares o email: contamos-te tudo.</p>
+        <p class="lugar__clinicas">Tens uma clínica? <a href="/clinicas">Vê o site para clínicas</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== O que tens no primeiro dia: quatro coisas só, com a primeira em destaque (a página completa volta no
-       lançamento) ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="inclui" data-seccao="No primeiro dia" aria-labelledby="t-inclui">
+  <!-- ========== Os exemplos: a lista das pessoas e o site de quem se escolhe, no computador e no telemóvel (pagina.js) ========== -->
+  <section class="seccao seccao--linho montra" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
+    <div class="contentor montra__grelha" data-montra>
+      <div class="montra__cabeca">
+        <h2 id="t-desenhos">Cada consultório, o&nbsp;seu&nbsp;site.</h2>
+        <p class="montra__intro">Pessoas inventadas, sites a sério. O teu leva as tuas cores, o teu monograma e, se quiseres, as tuas fotografias. Escolhes entre três propostas, e podes mudar de desenho quando quiseres.</p>
+      </div>
+      <ul class="montra__lista" aria-label="Sites de exemplo">
+        <li><button type="button" class="montra__pessoa" aria-pressed="true" aria-controls="montra-palco" data-montra-exemplo="sofia" data-montra-de="da Sofia" data-montra-nota="Só o consultório, sem retrato"><span class="montra__nome">A Sofia, em Lisboa</span><span class="montra__nota">Só o consultório, sem retrato</span><span class="montra__familia">Tarde</span></button></li>
+        <li><button type="button" class="montra__pessoa" aria-pressed="false" aria-controls="montra-palco" data-montra-exemplo="duarte" data-montra-de="do Duarte" data-montra-nota="Para jovens adultos e estudantes"><span class="montra__nome">O Duarte, no Porto</span><span class="montra__nota">Para jovens adultos e estudantes</span><span class="montra__familia">Lado</span></button></li>
+        <li><button type="button" class="montra__pessoa" aria-pressed="false" aria-controls="montra-palco" data-montra-exemplo="ines" data-montra-de="da Inês" data-montra-nota="Com retrato e consultas online"><span class="montra__nome">A Inês, em Braga</span><span class="montra__nota">Com retrato e consultas online</span><span class="montra__familia">Editorial</span></button></li>
+        <li><button type="button" class="montra__pessoa" aria-pressed="false" aria-controls="montra-palco" data-montra-exemplo="beatriz" data-montra-de="da Beatriz" data-montra-nota="Consultas em português e em inglês"><span class="montra__nome">A Beatriz, em Coimbra</span><span class="montra__nota">Consultas em português e em inglês</span><span class="montra__familia">Índice</span></button></li>
+        <li><button type="button" class="montra__pessoa" aria-pressed="false" aria-controls="montra-palco" data-montra-exemplo="marta" data-montra-de="da Marta" data-montra-nota="Psicóloga de crianças"><span class="montra__nome">A Marta, em Aveiro</span><span class="montra__nota">Psicóloga de crianças</span><span class="montra__familia">Caderno</span></button></li>
+        <li><button type="button" class="montra__pessoa" aria-pressed="false" aria-controls="montra-palco" data-montra-exemplo="carolina" data-montra-de="da Carolina" data-montra-nota="Sem fotografias: só o monograma"><span class="montra__nome">A Carolina, só online</span><span class="montra__nota">Sem fotografias: só o monograma</span><span class="montra__familia">Mosaico</span></button></li>
+      </ul>
+      <figure class="montra__palco" id="montra-palco">
+        <a class="montra__janela" href="/exemplos/sofia" data-montra-ligacao tabindex="-1" aria-hidden="true">
+          <span class="montra__barra"><span class="montra__endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>consultorioaberto.pt/exemplos/<span data-montra-endereco>sofia</span></span></span></span>
+          <span class="montra__vista">
+            <img class="montra__imagem montra__imagem--ativa" src="/recursos/principal/exemplos/sofia-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="sofia">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/duarte-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="duarte">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/ines-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="ines">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/beatriz-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="beatriz">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/marta-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="marta">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/carolina-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" data-montra-imagem="carolina">
+          </span>
+        </a>
+        <a class="montra__telemovel" href="/exemplos/sofia" data-montra-ligacao tabindex="-1" aria-hidden="true">
+          <span class="montra__barra"><span class="montra__endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>consultorioaberto.pt/exemplos/<span data-montra-endereco>sofia</span></span></span></span>
+          <span class="montra__vista">
+            <img class="montra__imagem montra__imagem--ativa" src="/recursos/principal/exemplos/sofia.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="sofia">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/duarte.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="duarte">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/ines.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="ines">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/beatriz.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="beatriz">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/marta.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="marta">
+            <img class="montra__imagem" src="/recursos/principal/exemplos/carolina.webp" alt="" width="390" height="844" loading="lazy" decoding="async" data-montra-imagem="carolina">
+          </span>
+        </a>
+        <figcaption>
+          <span class="montra__legenda" data-montra-legenda>Só o consultório, sem retrato</span>
+          <a class="montra__abrir" href="/exemplos/sofia" data-montra-ligacao>Abrir o site <span data-montra-quem>da Sofia</span><svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== O que tens no primeiro dia: quatro linhas (a página completa volta no lançamento) ========== -->
+  <section class="seccao pre__seccao inclui" id="inclui" data-seccao="No primeiro dia" aria-labelledby="t-inclui">
     <div class="contentor">
       <h2 id="t-inclui">O que tens no primeiro dia.</h2>
-      <ul class="pre__inclui" data-carrossel>
-        <li class="pre__inclui-destaque">
+      <ul class="inclui__lista">
+        <li>
+          <h3>O teu site, pronto em 3 dias úteis</h3>
+          <p>Respondes a umas perguntas, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares. Se não gostares, não pagas.</p>
           <div class="pre__visual ui-pronto" aria-hidden="true">
-            <span class="ui-pronto__ecra"><img src="/recursos/principal/exemplos/sofia.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="ui-pronto__janela"><span class="ui-pronto__barra"><i></i>consultorioaberto.pt/sofia</span><img src="/recursos/principal/exemplos/sofia-computador.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
             <p class="ui-pronto__aviso"><b>O teu site está pronto.</b><span>Vês tudo antes de pagar.</span><i>Aprovar</i></p>
           </div>
-          <h3>O teu site, pronto em 3 dias úteis</h3>
-          <p>Respondes a umas perguntas no telemóvel, em minutos. Revemos tudo à mão e enviamos-te o site para aprovares. Se não gostares, não pagas.</p>
         </li>
         <li>
+          <h3>As regras da Ordem, já cumpridas</h3>
+          <p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p>
           <div class="pre__visual ui-regras" aria-hidden="true">
             <div class="ui-regras__folha">
               <p class="ui-regras__nome"><strong>Inês Exemplo</strong><span>Psicóloga clínica</span></p>
@@ -136,20 +177,20 @@
               <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aviso de privacidade</p>
             </div>
           </div>
-          <h3>As regras da Ordem, já cumpridas</h3>
-          <p>A cédula, o registo na ERS, o Livro de Reclamações e o aviso de privacidade. Sem testemunhos nem promessas, como o código pede.</p>
         </li>
         <li>
+          <h3>As vagas sempre certas</h3>
+          <p>Mudas num toque, no telemóvel ou no computador, e o site mostra sozinho as tuas horas livres.</p>
           <div class="pre__visual ui-vagas" aria-hidden="true">
             <p class="ui-vagas__opcao ui-vagas__opcao--ativa"><b class="verde"></b>Aceito novos pacientes</p>
             <p class="ui-vagas__opcao"><b class="laranja"></b>Poucas vagas</p>
             <p class="ui-vagas__opcao"><b class="cinza"></b>Sem vagas</p>
             <p class="ui-vagas__guardado">Guardado. O site já mostra isto.</p>
           </div>
-          <h3>As vagas sempre certas</h3>
-          <p>Mudas num toque no telemóvel, e o site mostra sozinho as tuas horas livres.</p>
         </li>
-        <li class="pre__inclui-largo">
+        <li>
+          <h3>Os papéis do consultório</h3>
+          <p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p>
           <div class="pre__visual ui-papel-caixa" aria-hidden="true">
             <div class="ui-papel">
               <p class="ui-papel__quem">Inês Exemplo, cédula n.º 00000</p>
@@ -158,95 +199,21 @@
               <p>A consulta dura 50 minutos. Pode parar o acompanhamento quando quiser.</p>
             </div>
           </div>
-          <h3>Os papéis do consultório</h3>
-          <p>O consentimento informado, o contrato terapêutico, os cartões de visita e o perfil no Google Maps, com o teu nome e a tua cédula.</p>
         </li>
       </ul>
-      <!-- No telemóvel, os cartões deslizam para o lado (carrossel.js); no computador cabem todos e isto fica escondido -->
-      <div class="carrossel__controlo" data-carrossel-controlo hidden>
-        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="carrossel__pontos"></div>
-        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Os desenhos: só com psicologia, um consultório diferente em cada um (as imagens saem de
-       scripts/exemplos.cjs) ========== -->
-  <section class="seccao" id="desenhos" data-seccao="Os desenhos" aria-labelledby="t-desenhos">
-    <div class="contentor">
-      <h2 class="desenhos__titulo" id="t-desenhos">Seis sites de exemplo.</h2>
-      <p class="desenhos__intro">Cada um é de um consultório diferente: um só online, um com crianças, um sem retrato. O teu leva as tuas cores, o teu monograma e, se quiseres, as tuas fotografias. Escolhes entre três propostas e mudas na tua app quando quiseres.</p>
-      <ul class="desenhos desenhos--soltos" data-carrossel>
-        <li>
-          <a class="desenho" href="/exemplos/sofia">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/sofia.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">A Sofia, em Lisboa</span>
-            <span class="desenho__quem">Só o consultório, sem retrato</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Tarde</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="desenho" href="/exemplos/duarte">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/duarte.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">O Duarte, no Porto</span>
-            <span class="desenho__quem">Para jovens adultos e estudantes</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Lado</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="desenho" href="/exemplos/ines">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/ines.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">A Inês, em Braga</span>
-            <span class="desenho__quem">Com retrato e consultas online</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Editorial</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="desenho" href="/exemplos/beatriz">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/beatriz.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">A Beatriz, em Coimbra</span>
-            <span class="desenho__quem">Consultas em português e em inglês</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Índice</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="desenho" href="/exemplos/marta">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/marta.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">A Marta, em Aveiro</span>
-            <span class="desenho__quem">Psicóloga de crianças</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Caderno</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="desenho" href="/exemplos/carolina">
-            <span class="desenho__ecra"><img src="/recursos/principal/exemplos/carolina.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
-            <span class="desenho__pessoa">A Carolina, só online</span>
-            <span class="desenho__quem">Sem fotografias: só o monograma</span>
-            <span class="desenho__familia">Desenho <span data-carrossel-nome>Mosaico</span></span>
-          </a>
-        </li>
-      </ul>
-      <!-- As setas e os pontos (um por desenho): o carrossel.js cria os pontos e mostra isto só quando a fila não cabe -->
-      <div class="carrossel__controlo" data-carrossel-controlo hidden>
-        <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Desenho anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="carrossel__pontos"></div>
-        <button type="button" class="carrossel__seta" data-carrossel-seguinte aria-label="Desenho seguinte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <p class="desenhos__nota">São sites de exemplo, com pessoas inventadas. Abre um e vê-o inteiro, como um paciente o veria.</p>
     </div>
   </section>
 
   <!-- ========== Para quem já tem site: o que passa para o novo e o que fica para trás, e o teste grátis ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="ja-tens-site" data-seccao="Já tens site?" aria-labelledby="t-ja-tens-site">
-    <div class="contentor mudanca">
+  <section class="seccao pre__seccao mudanca" id="ja-tens-site" data-seccao="Já tens site?" aria-labelledby="t-ja-tens-site">
+    <div class="contentor mudanca__grelha">
       <div class="mudanca__texto">
         <h2 id="t-ja-tens-site">Já tens site? Passamo-lo para&nbsp;cá.</h2>
         <p>Dizes-nos o endereço e fazemos a mudança por ti, sem pagares mais por isso. O site antigo fica no ar até aprovares o novo.</p>
         <p>Não sabes se vale a pena? Responde a dez perguntas sobre o site que tens e vê o que lhe falta. Se não faltar nada, fica com ele.</p>
         <a class="botao botao--secundario" href="/site-em-ordem">O meu site está em ordem?</a>
       </div>
-      <div class="mudanca__folha">
+      <div class="mudanca__coluna">
         <h3>Vem contigo</h3>
         <ul>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Os teus textos, revistos contra as regras da Ordem</li>
@@ -254,8 +221,10 @@
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>O teu domínio, se estiver em teu nome</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A ligação para onde já te marcam consulta</li>
         </ul>
+      </div>
+      <div class="mudanca__coluna mudanca__fica">
         <h3>Fica para trás</h3>
-        <ul class="mudanca__fica">
+        <ul>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Testemunhos e promessas, que o código manda evitar</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Os artigos do blogue e a loja, se tiveres</li>
         </ul>
@@ -263,13 +232,14 @@
     </div>
   </section>
 
-  <!-- ========== Abrir consultório, por ordem: os oito passos do guia, com a ajuda de cada um (o último, a pinho, é o
-       serviço). Desde 16/12/2026, depois dos desenhos: no topo, parecia que a página era só para quem abre. Quatro por linha no computador, dois a partir de 700 px, e em lista no telemóvel ========== -->
+  <!-- ========== Abrir consultório, por ordem: os oito passos do guia, com a ajuda de cada um (o último é o serviço) ========== -->
   <section class="seccao pre__seccao" id="por-ordem" data-seccao="Por ordem" aria-labelledby="t-por-ordem">
-    <div class="contentor">
-      <h2 id="t-por-ordem">Vais abrir consultório? Por esta ordem.</h2>
-      <p class="ordem__intro">Oito passos, do primeiro papel ao primeiro paciente. Para os sete primeiros, tens aqui ajuda grátis. O último fazemos nós, contigo.</p>
-      <ol class="ordem">
+    <div class="contentor ordem__grelha">
+      <div class="ordem__cabeca">
+        <h2 id="t-por-ordem">Vais abrir consultório? Por esta&nbsp;ordem.</h2>
+        <p class="ordem__intro">Oito passos, do primeiro papel ao primeiro paciente. Para os sete primeiros, tens aqui ajuda grátis. O último fazemos nós, contigo.</p>
+      </div>
+      <ol class="ordem" data-percurso>
         <li>
           <h3>Abrir atividade nas Finanças</h3>
           <p>Grátis e online, antes da primeira consulta paga.</p>
@@ -314,34 +284,20 @@
     </div>
   </section>
 
-  <!-- ========== O preço: um cartão só, o de lançamento, e o piloto ========== -->
-  <section class="seccao seccao--linho pre__seccao" id="preco" data-seccao="Preço" aria-labelledby="t-preco">
-    <div class="contentor pre__preco">
-      <div class="pre__preco-texto">
-        <h2 id="t-preco">Um preço simples. Vês o site antes de pagar.</h2>
-        <p>A entrada inclui o primeiro ano, e pagas quando aprovares o site. A seguir, uma vez por ano, para o manter no ar.</p>
+  <!-- ========== Quem está por trás ========== -->
+  <section class="seccao pre__seccao quem" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
+    <div class="contentor quem__grelha">
+      <h2 id="t-quem">Quem vai fazer o teu site.</h2>
+      <div class="quem__carta">
+        <p>Olá! Quem dá consultas por conta própria tem muito para tratar além das consultas: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, os papéis para os pacientes. E ainda o site, que costuma custar semanas a lutar com um construtor de sites ou centenas de euros a uma agência, e muitas vezes fica sem a cédula e sem o registo na ERS.</p>
+        <p>No Consultório Aberto, a lista do que tratar e a calculadora do preço são grátis. O site e os papéis saem de umas perguntas: eu revejo tudo à mão, linha a linha, contra as regras da Ordem, e só publico o site quando o aprovares. A partir daí, mudas tu as vagas, num toque.</p>
+        <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na lista, escreve-me.</p>
+        <p class="quem__assinatura">{{responsavel}}<span>Consultório Aberto</span></p>
+        <a class="botao botao--secundario botao--pequeno" href="{{mensagemLink}}">Enviar mensagem</a>
       </div>
-      <div class="pre__preco-extra">
-        <p class="pre__fundador"><strong>Queres ser dos primeiros?</strong> Em janeiro escolhemos 5 psicólogos para fazerem o site antes de todos, a preço de fundador. Inscreve-te e marca a caixa do piloto na confirmação: contamos-te tudo por email.</p>
-        <p class="pre__clinicas">Tens uma clínica? <a href="/clinicas">Vê o site para clínicas</a>.</p>
-      </div>
-      <div class="preco__cartao">
-        <p class="preco__etiqueta">Preço de lançamento</p>
-        <p class="preco__valor"><s class="preco__antes" aria-label="Em vez de {{preco}} euros">{{preco}}&nbsp;€</s><strong>{{precoLancamento}}&nbsp;€</strong><span>de entrada</span></p>
-        <p class="preco__anual">E depois {{anuidadeLancamento}}&nbsp;€ por ano nas duas primeiras renovações, se pedires o site nos {{diasPrecoLancamento}} dias a seguir à abertura. O preço normal é {{preco}}&nbsp;€ e {{anuidade}}&nbsp;€ por ano.</p>
-        <a class="botao botao--primario botao--largo" href="#lista">Entrar na lista<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Quem está por trás: antes de abrir não há clientes nem testemunhos, e a confiança vem de uma pessoa.
-       O nome é o dos termos (responsavel, em config.json) ========== -->
-  <section class="seccao pre__seccao" id="quem" data-seccao="Quem está por trás" aria-labelledby="t-quem">
-    <div class="contentor pre__quem">
-      <div class="pre__quem-lado">
-        <h2 id="t-quem">Quem vai fazer o teu site.</h2>
-        <p class="pre__gratis">Para começares já, de graça e sem te inscreveres:</p>
-        <ul class="pre__gratis-lista">
+      <div class="quem__gratis">
+        <p>Para começares já, de graça e sem te inscreveres:</p>
+        <ul>
           <li><a href="/guias/abrir-consultorio-de-psicologia">A lista do que tratar para abrir consultório</a></li>
           <li><a href="/quanto-cobrar">A calculadora de quanto cobrar por consulta</a></li>
           <li><a href="/consentimento-informado">O consentimento informado, pronto a imprimir</a></li>
@@ -349,18 +305,11 @@
           <li><a href="/guias">Os outros guias</a></li>
         </ul>
       </div>
-      <div class="pre__carta">
-        <p>Olá! Quem dá consultas por conta própria tem muito para tratar além das consultas: as Finanças, a Segurança Social, o registo na ERS, o Livro de Reclamações, os papéis para os pacientes. E ainda o site, que costuma custar semanas a lutar com um construtor de sites ou centenas de euros a uma agência, e muitas vezes fica sem a cédula e sem o registo na ERS.</p>
-        <p>No Consultório Aberto, a lista do que tratar e a calculadora do preço são grátis. O site e os papéis saem de umas perguntas: eu revejo tudo à mão, linha a linha, contra as regras da Ordem, e só publico o site quando o aprovares. A partir daí, mudas tu as vagas no telemóvel, num toque.</p>
-        <p>Sou eu que leio e respondo a cada mensagem. Se quiseres saber mais antes de entrares na lista, escreve-me.</p>
-        <p class="pre__assinatura">{{responsavel}}</p>
-        <a class="botao botao--secundario botao--pequeno" href="{{mensagemLink}}">Enviar mensagem</a>
-      </div>
     </div>
   </section>
 
   <!-- ========== As perguntas de quem ainda está a decidir se entra na lista ========== -->
-  <section class="seccao pre__seccao pre__seccao--seguida" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
+  <section class="seccao pre__seccao" id="perguntas" data-seccao="Perguntas frequentes" aria-labelledby="t-perguntas">
     <div class="contentor perguntas-grelha">
       <div class="perguntas-grelha__lado">
         <h2 id="t-perguntas">Perguntas frequentes</h2>
@@ -385,7 +334,7 @@
         </details>
         <details>
           <summary>Preciso de saber de informática?</summary>
-          <p>Não. Respondes a umas perguntas no telemóvel e revemos tudo à mão antes de te enviarmos o site. Depois, mudas as vagas, os textos e as fotografias na tua app, também no telemóvel.</p>
+          <p>Não. Respondes a umas perguntas e revemos tudo à mão antes de te enviarmos o site. Depois, mudas as vagas, os textos e as fotografias na tua app: uma página só tua, que abres no telemóvel ou no computador, sem instalar nada.</p>
         </details>
         <details>
           <summary>O site cumpre as regras da Ordem dos Psicólogos?</summary>
@@ -407,12 +356,12 @@
     </div>
   </section>
 
-  <!-- ========== Chamada final ========== -->
-  <section class="chamada" aria-labelledby="t-chamada">
-    <div class="contentor chamada__conteudo">
-      <h2 id="t-chamada">{{{chamadaTituloHtml}}}</h2>
-      <p>{{chamadaTexto}}</p>
-      <a class="botao botao--alperce" href="{{chamadaLigacao}}">{{chamadaBotao}}<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <!-- ========== O fim: a lista, outra vez, numa linha ========== -->
+  <section class="fim" aria-labelledby="t-fim">
+    <div class="contentor fim__linha">
+      <h2 id="t-fim">Abrimos em breve.</h2>
+      <p>Deixa o teu email e avisamos-te no dia em que abrirmos.</p>
+      <a class="botao botao--primario" href="#lista">Guardar o meu lugar<svg class="botao__seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 </main>
@@ -425,7 +374,7 @@
     </div>
     <nav class="rodape__coluna" aria-label="Produto">
       <p>Produto</p>
-      <a href="#preco">Preço</a>
+      <a href="#lista">Preço</a>
       <a href="/quanto-cobrar">Quanto cobrar</a>
       <a href="/consentimento-informado">Consentimento informado grátis</a>
       <a href="/site-em-ordem">O teu site está em ordem?</a>
