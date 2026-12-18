@@ -398,12 +398,12 @@ export default function AssistentePedido({ origem = '', convite = null, preLanca
   // Com crianças no "Para quem", ou na terapia da fala, o Caderno entra nas propostas (só aí) (identidade/propostas.js)
   const criancas = comCriancas({ paraQuem: respostas.paraQuem, profissao: respostas.profissao });
   const bases = useMemo(() => {
-    const geradas = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, temSala, ronda, criancas, profissoes: profissoesDoSite.split(',') });
+    const geradas = propostasPara({ semente: respostas.semente || 'semente', gosto: { ...respostas.gosto, corDasFotografias }, inicio, temSala, ronda, criancas, clinica, profissoes: profissoesDoSite.split(',') });
     if (!daPaginaPrincipal) return geradas;
     const mesmaFamilia = geradas.findIndex((proposta) => proposta.familia === daPaginaPrincipal.familia);
     const sai = mesmaFamilia >= 0 ? mesmaFamilia : geradas.length - 1;
     return [{ ...daPaginaPrincipal, variantes: { ...daPaginaPrincipal.variantes, inicio: abertura(daPaginaPrincipal.familia) } }, ...geradas.filter((_, i) => i !== sai)];
-  }, [respostas.semente, respostas.gosto, corDasFotografias, inicio, temSala, ronda, daPaginaPrincipal, criancas, profissoesDoSite]);
+  }, [respostas.semente, respostas.gosto, corDasFotografias, inicio, temSala, ronda, daPaginaPrincipal, criancas, clinica, profissoesDoSite]);
   const propostas = useMemo(
     () => propostasLivres(bases.map((proposta, i) => comVariacoes(proposta, variacoes[i])), cidadeDasPropostas, ocupadas),
     [bases, variacoes, cidadeDasPropostas, ocupadas],

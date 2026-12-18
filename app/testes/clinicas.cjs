@@ -89,6 +89,20 @@ executar(async () => {
         JSON.stringify(pessoas),
       );
     }
+    const doExemplo = await texto('/exemplos/clinica-psicologia');
+    verificar('no exemplo, as caras da equipa no mesmo tom', /<html[^>]* data-equipa="mesmo-tom"/.test(doExemplo));
+    const daClinica = base.cliente('Clínica Caras').dados.identidade;
+    r = await guardarNoPainel(admin, base, 'Clínica Caras', { identidade: { ...daClinica, variantes: { ...daClinica.variantes, equipa: 'mesmo-tom' } } });
+    await publicar(admin, clinica.id);
+    const noMesmoTom = r.status === 200 && site(clinica.slug).includes(' data-equipa="mesmo-tom"');
+    r = await guardarNoPainel(admin, base, 'Clínica Caras', { identidade: daClinica });
+    await publicar(admin, clinica.id);
+    verificar('a clínica põe as caras no mesmo tom e volta ao natural (sem a variante guardada)', noMesmoTom && r.status === 200 && !site(clinica.slug).includes('data-equipa') && !('equipa' in base.cliente('Clínica Caras').dados.identidade.variantes));
+    html = await texto(`/painel/${clinica.id}`, admin);
+    const cartoes = [...html.matchAll(/class="proposta__titulo"><strong>([^<]+)<\/strong>/g)].map((par) => par[1]);
+    verificar('no painel da clínica, só as famílias de uma clínica (e a que o site tem) e a opção da equipa', ['Lado', 'Índice', 'Sala', 'Essencial'].every((nome) => cartoes.includes(nome)) && !cartoes.includes('Caderno') && html.includes('>A preto e branco</button>'), cartoes.join());
+    html = await texto(`/painel/${sozinha.id}`, admin);
+    verificar('no do consultório, as nove e sem a opção da equipa', html.includes('<strong>Caderno</strong>') && html.includes('<strong>Tarde</strong>') && !html.includes('>A preto e branco</button>'));
     verificar('sem horas livres no site, a equipa não tem a ligação para elas', !site(clinica.slug).includes('class="ver-horas"'));
 
     r = await guardarNoPainel(admin, base, 'Rita Sozinha', { identidade: { ...base.cliente('Rita Sozinha').dados.identidade, familia: 'editorial', variantes: { inicio: 'retrato' } } });

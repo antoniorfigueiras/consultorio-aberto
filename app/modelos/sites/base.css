@@ -149,6 +149,12 @@ a[href^='mailto:'] {
   filter: url(#duas-cores);
 }
 
+/* As caras da equipa de uma clínica no mesmo tom (outra opção do aspeto, a variante "equipa"): a preto e branco, para as
+   fotografias tiradas em sítios e com fundos diferentes parecerem do mesmo dia. Na abertura de cada família e na equipa */
+[data-equipa='mesmo-tom'] :is(#equipa, .capa__equipa, .arcos, .foto--equipa, .perfil__caras, .colagem__caras, .porta__caras, .ficha__caras, .abertura__caras, .topo__caras) img {
+  filter: grayscale(1);
+}
+
 /* ---------- O logótipo no cabeçalho ---------- */
 /* Um logótipo branco desaparecia no cabeçalho, que é sempre claro (o fundo): fica numa placa da cor do texto. O tom
    mede-se ao guardar o logótipo (lib/aspeto.js, tomDoLogotipo); um escuro, ou com fundo próprio, fica como está. */

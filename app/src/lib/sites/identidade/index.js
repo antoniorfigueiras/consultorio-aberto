@@ -59,6 +59,8 @@ export function normalizarIdentidade(bruta, dados = null) {
   // As fotografias do espaço em duas cores (uma opção de "O aspeto do site", em todas as famílias): só se guarda quando
   // está escolhida, para as identidades de antes ficarem iguais
   if (bruta.variantes?.fotografias === 'duas-cores') variantes.fotografias = 'duas-cores';
+  // As caras da equipa de uma clínica no mesmo tom (também do aspeto): juntam fotografias com fundos diferentes
+  if (bruta.variantes?.equipa === 'mesmo-tom') variantes.equipa = 'mesmo-tom';
   return {
     versao: 1,
     familia: nome,

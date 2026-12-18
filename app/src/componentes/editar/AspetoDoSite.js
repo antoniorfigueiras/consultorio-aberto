@@ -25,13 +25,18 @@ const FOTOGRAFIAS = [
   { valor: 'natural', nome: 'Ao natural' },
   { valor: 'duas-cores', nome: 'Em duas cores' },
 ];
+const FOTOGRAFIAS_DA_EQUIPA = [
+  { valor: 'natural', nome: 'Ao natural' },
+  { valor: 'mesmo-tom', nome: 'A preto e branco' },
+];
 // A largura a que o site se desenha na pré-visualização (a de um telemóvel), encolhido para caber
 const LARGURA_DA_PREVIA = 390;
 
 // Duas identidades iguais (campo a campo: as guardadas trazem também a versão)
 const CAMPOS = ['familia', 'semente', 'matiz', 'croma', 'estrategia', 'intensidade'];
 const fotografiasDe = (identidade) => identidade?.variantes?.fotografias ?? 'natural';
-const mesma = (a, b) => Boolean(a && b) && CAMPOS.every((campo) => a[campo] === b[campo]) && a.variantes?.inicio === b.variantes?.inicio && fotografiasDe(a) === fotografiasDe(b);
+const equipaDe = (identidade) => identidade?.variantes?.equipa ?? 'natural';
+const mesma = (a, b) => Boolean(a && b) && CAMPOS.every((campo) => a[campo] === b[campo]) && a.variantes?.inicio === b.variantes?.inicio && fotografiasDe(a) === fotografiasDe(b) && equipaDe(a) === equipaDe(b);
 
 function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
   return (
@@ -58,6 +63,7 @@ function Escolhas({ rotulo, opcoes, valor, aoEscolher }) {
  * o aspeto escolhido se confunde com um deles e oferecer "Variar a cor" (sites/identidade/unicidade.js).
  * profissoes: as do site (identidade/propostas.js, profissoesDe): as famílias exclusivas de uma profissão (na
  * psicologia, a Lado, a Tarde, a Índice e a Sala) só aparecem a quem é dela, em primeiro, com «Feita para a psicologia».
+ * Numa clínica, só as famílias que lhe servem (e a que o site já tem).
  */
 export const EVENTO_ASPETO_GUARDADO = 'aspeto-guardado';
 // A abertura escolhida (guardada ou não), para o aviso da fotografia (AvisoDaAbertura); e o pedido de outra abertura
@@ -95,7 +101,7 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
   // diferença se ver antes de escolher (componentes/pedido/MiniaturaDoSite.js). Pedem-se pouco depois da última mudança
   // das cores ou da abertura; mudar só de família não as pede outra vez. Ficam só as dos cartões à vista.
   const [miniaturas, setMiniaturas] = useState({});
-  const familias = familiasPara(profissoes);
+  const familias = familiasPara(profissoes, { clinica, atual: guardada?.familia });
   const semFamilia = JSON.stringify({ ...escolha, familia: null });
   const daMiniatura = (identidade) => JSON.stringify(identidade);
   useEffect(() => {
@@ -288,9 +294,26 @@ export default function AspetoDoSite({ inicial = null, anteriores: anterioresIni
           />
           <p className="campo__ajuda">
             {imagens.sala
-              ? `Em duas cores, as fotografias ${clinica ? 'da clínica' : 'do consultório'} ficam nas cores do site, como um postal. A da abertura, o retrato e as caras ficam sempre ao natural.`
+              ? `Em duas cores, as fotografias ${clinica ? 'da clínica' : 'do consultório'} ficam nas cores do site, como um postal. A fotografia da abertura e ${clinica ? 'as da equipa' : 'o retrato'} não mudam.`
               : `Com fotografias ${clinica ? 'da clínica' : 'do consultório'}, podes pô-las nas cores do site.`}
           </p>
+
+          {clinica && (
+            <>
+              <h3 className="grupo__subtitulo">As fotografias da equipa</h3>
+              <Escolhas
+                rotulo="As fotografias da equipa"
+                opcoes={FOTOGRAFIAS_DA_EQUIPA.map((opcao) => ({ ...opcao, desligada: !imagens.retrato && opcao.valor !== 'natural' }))}
+                valor={equipaDe(escolha)}
+                aoEscolher={(equipa) => mudar({ variantes: { ...escolha.variantes, equipa } })}
+              />
+              <p className="campo__ajuda">
+                {imagens.retrato
+                  ? 'Se as fotografias têm fundos ou luzes muito diferentes, a preto e branco ficam todas iguais.'
+                  : 'Com a fotografia de cada profissional (na equipa), podes pô-las todas no mesmo tom.'}
+              </p>
+            </>
+          )}
 
           {anteriores.length > 0 && (
             <>

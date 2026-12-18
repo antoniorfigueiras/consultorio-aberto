@@ -6,7 +6,7 @@ import { atributos, cru, escapar, html } from './html.js';
 // O tratamento das fotografias do espaço em duas cores (a variante "fotografias" da identidade): um filtro SVG que passa
 // cada fotografia a tons de cinzento e os pinta do texto escuro do site (as sombras) ao acento claro (as luzes), passando
 // pelo acento. Fica na página, escondido; base.css aplica-o às fotografias da secção do consultório. O retrato, as caras
-// da equipa e a fotografia da abertura ficam ao natural.
+// da equipa e a fotografia da abertura ficam ao natural (as caras têm a sua opção: a variante "equipa", em base.css).
 const canalDe = (hex, i) => (parseInt(String(hex).slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3);
 function filtroDuasCores(cores) {
   const paragens = [cores.texto, cores.acento, cores.acentoClaro];
@@ -83,7 +83,7 @@ export function documento(ctx, familia, corpo, opcoes = {}) {
   const descricao = opcoes.descricao ?? ctx.descricao;
 
   return `<!doctype html>
-<html lang="pt-PT" data-familia="${familia.nome}" data-inicio="${escapar(opcoes.inicio ?? identidade.variantes.inicio)}"${identidade.variantes.fotografias === 'duas-cores' ? ' data-fotografias="duas-cores"' : ''}>
+<html lang="pt-PT" data-familia="${familia.nome}" data-inicio="${escapar(opcoes.inicio ?? identidade.variantes.inicio)}"${identidade.variantes.fotografias === 'duas-cores' ? ' data-fotografias="duas-cores"' : ''}${ctx.clinica && identidade.variantes.equipa === 'mesmo-tom' ? ' data-equipa="mesmo-tom"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

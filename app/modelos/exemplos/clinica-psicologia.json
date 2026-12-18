@@ -16,7 +16,7 @@
       "croma": 0.07,
       "estrategia": "analoga",
       "intensidade": "suave",
-      "variantes": { "inicio": "retrato" }
+      "variantes": { "inicio": "retrato", "equipa": "mesmo-tom" }
     },
     "galeria": ["clinica-psicologia-exemplo-1.jpg", "clinica-psicologia-exemplo-2.jpg"],
     "frase": "Psicologia clínica para jovens e adultos, em Lisboa e online.",

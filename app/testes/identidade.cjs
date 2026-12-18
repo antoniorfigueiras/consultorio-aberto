@@ -207,6 +207,29 @@ executar(async () => {
       familiasPara(['psicologia']).slice(0, 4).join() === EXCLUSIVAS.psicologia.join() &&
       familiasPara(['psicologia']).length === 9,
   );
+  // ---------- Numa clínica, só as famílias que lhe servem (17/12/2026) ----------
+  const DAS_CLINICAS = ['lado', 'indice', 'sala', 'essencial'];
+  const naClinica = [];
+  for (const caso of casos) {
+    const daPsicologia = propostasPara({ ...caso, clinica: true, criancas: true, profissoes: ['psicologia'] }).map((proposta) => proposta.familia);
+    const comVarias = propostasPara({ ...caso, clinica: true, criancas: true, profissoes: ['psicologia', 'nutricao'] }).map((proposta) => proposta.familia);
+    if (new Set(daPsicologia).size !== 3 || !daPsicologia.every((familia) => DAS_CLINICAS.includes(familia))) naClinica.push(daPsicologia.join());
+    if (new Set(comVarias).size !== 3 || comVarias.some((familia) => familia === 'caderno' || exclusivas.has(familia))) naClinica.push(`várias: ${comVarias.join()}`);
+  }
+  verificar('numa clínica de psicologia, as três propostas saem da Lado, da Índice, da Sala e da Essencial; com várias profissões, das para todos menos o Caderno', naClinica.length === 0, naClinica.slice(0, 5).join('; '));
+  verificar(
+    'numa clínica, a Lado propõe-se com a fotografia da sala (as da equipa vêm depois), e sem fotografias não',
+    propostasPara({ semente: 'c', gosto: { sentir: 'maos' }, inicio: 'sala', clinica: true, profissoes: ['psicologia'] })[0].familia === 'lado' &&
+      !propostasPara({ semente: 'c', gosto: { sentir: 'maos' }, clinica: true, profissoes: ['psicologia'] }).some((proposta) => proposta.familia === 'lado'),
+  );
+  verificar(
+    '«O aspeto do site» de uma clínica mostra só as dela, e a que o site já tem',
+    familiasPara(['psicologia'], { clinica: true }).join() === DAS_CLINICAS.join() &&
+      familiasPara(['psicologia'], { clinica: true, atual: 'sala' }).join() === DAS_CLINICAS.join() &&
+      familiasPara(['psicologia'], { clinica: true, atual: 'tarde' }).join() === [...DAS_CLINICAS, 'tarde'].join() &&
+      familiasPara(['nutricao'], { clinica: true }).join() === 'essencial,editorial,atelier,mosaico' &&
+      familiasPara(['nutricao'], { clinica: true, atual: 'lado' }).length === 4,
+  );
   verificar('a Sala nas propostas, com as três palavras e sem "Outro padrão"', APRESENTACAO.sala.palavras.join() === 'Serena,Acolhedora,Discreta' && APRESENTACAO.sala.padrao === false);
   const { PECAS_DA_SALA } = await modulo('paleta');
   const daSala = paletaDe({ familia: 'sala', matiz: 250, croma: 0.2, estrategia: 'complementar', intensidade: 'viva' }).cores;

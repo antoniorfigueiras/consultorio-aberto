@@ -70,8 +70,25 @@ export function exclusivasPara(profissoes = []) {
 /** Se uma família serve um site com estas profissões: as para todos servem sempre; uma exclusiva, só a sua profissão */
 export const familiaServe = (familia, profissoes) => !profissaoDaFamilia(familia) || exclusivasPara(profissoes).includes(familia);
 
-/** As famílias de «O aspeto do site» (painel e app): as da profissão primeiro, e depois as para todos */
-export const familiasPara = (profissoes) => [...exclusivasPara(profissoes), ...FAMILIAS_PARA_TODOS];
+// Numa clínica, só as famílias que ficam bem com uma equipa (17/12/2026): as caras, as horas de cada pessoa e os preços à
+// vista, e um ar de clínica. Com várias profissões, ou com uma sem famílias próprias, as exclusivas não servem: são as para
+// todos menos o Caderno, que é de um consultório com crianças. Um site que já tenha outra família fica com ela.
+const DAS_CLINICAS = ['lado', 'indice', 'sala', 'essencial'];
+export function servemAClinica(familias, profissoes) {
+  const temProprias = exclusivasPara(profissoes).some((familia) => DAS_CLINICAS.includes(familia));
+  return familias.filter((familia) => (temProprias ? DAS_CLINICAS.includes(familia) : familia !== 'caderno'));
+}
+
+/**
+ * As famílias de «O aspeto do site» (painel e app): as da profissão primeiro, e depois as para todos. Numa clínica, só as
+ * que lhe servem; atual: a que o site já tem, que fica sempre na lista.
+ */
+export function familiasPara(profissoes, { clinica = false, atual = '' } = {}) {
+  const todas = [...exclusivasPara(profissoes), ...FAMILIAS_PARA_TODOS];
+  if (!clinica) return todas;
+  const daClinica = servemAClinica(todas, profissoes);
+  return todas.includes(atual) && !daClinica.includes(atual) ? [...daClinica, atual] : daClinica;
+}
 
 /** A nota de uma família exclusiva nos cartões («Feita para a psicologia»); '' numa família para todos */
 export function feitaPara(familia) {
@@ -94,13 +111,14 @@ export function ordemDasFamilias(sentir, { criancas = false } = {}) {
 
 /**
  * As exclusivas que se propõem, pela ordem do sentir. A Lado vive do retrato e a Tarde, da fotografia da sala: sem essa
- * fotografia, não se propõem (mas escolhem-se na mesma no «Aspeto do site»).
+ * fotografia, não se propõem (mas escolhem-se na mesma no «Aspeto do site»). Numa clínica, a Lado também abre com a sala: as
+ * fotografias da equipa só se juntam depois do pedido.
  */
-export function exclusivasDasPropostas(profissoes, sentir, { temRetrato = false, temSala = false } = {}) {
+export function exclusivasDasPropostas(profissoes, sentir, { temRetrato = false, temSala = false, clinica = false } = {}) {
   const familias = exclusivasPara(profissoes);
   if (!familias.length) return [];
   const porSentir = ORDEM_DAS_EXCLUSIVAS[profissaoDaFamilia(familias[0])];
-  return (porSentir?.[sentir] ?? porSentir?.maos ?? familias).filter((familia) => (familia !== 'lado' || temRetrato) && (familia !== 'tarde' || temSala));
+  return (porSentir?.[sentir] ?? porSentir?.maos ?? familias).filter((familia) => (familia !== 'lado' || temRetrato || (clinica && temSala)) && (familia !== 'tarde' || temSala));
 }
 
 // Em cada três, duas da profissão e uma para todos, enquanto houver das primeiras
@@ -151,14 +169,16 @@ export function corDoGosto({ cores = '', corDasFotografias = null } = {}, sement
  * As três propostas. gosto: { sentir, cores, intensidade, corDasFotografias }; inicio: 'retrato', 'sala' ou
  * 'tipografico' (o que as fotografias permitem); temSala: se há fotografias do espaço (com um retrato, o inicio não o
  * diz); ronda: quantas vezes se pediu "Ver outras três"; criancas: se trabalha
- * com crianças ou é terapeuta da fala (comCriancas); profissoes: as do site (profissoesDe). Sem profissões (a página
+ * com crianças ou é terapeuta da fala (comCriancas); clinica: só as famílias que servem a uma clínica (servemAClinica);
+ * profissoes: as do site (profissoesDe). Sem profissões (a página
  * principal, que não as sabe), só as famílias para todos.
  * Quando o site é todo de uma profissão com famílias próprias (hoje, a psicologia), em cada três vêm duas delas e uma das
  * famílias para todos, pelo gosto; "Ver outras três" continua pela mesma lista.
  * Devolve três identidades { familia, semente, matiz, croma, estrategia, intensidade, variantes }.
  */
-export function propostasPara({ semente, gosto = {}, inicio = 'tipografico', temSala = inicio === 'sala', ronda = 0, criancas = false, profissoes = [] }) {
-  const ordem = intercaladas(exclusivasDasPropostas(profissoes, gosto.sentir, { temRetrato: inicio === 'retrato', temSala }), ordemDasFamilias(gosto.sentir, { criancas }));
+export function propostasPara({ semente, gosto = {}, inicio = 'tipografico', temSala = inicio === 'sala', ronda = 0, criancas = false, clinica = false, profissoes = [] }) {
+  const servem = (familias) => (clinica ? servemAClinica(familias, profissoes) : familias);
+  const ordem = intercaladas(servem(exclusivasDasPropostas(profissoes, gosto.sentir, { temRetrato: inicio === 'retrato', temSala, clinica })), servem(ordemDasFamilias(gosto.sentir, { criancas })));
   const base = corDoGosto(gosto, semente, ronda);
   const intensidade = gosto.intensidade === 'viva' ? 'viva' : 'suave';
   // Com cores quentes, frias ou da natureza, as três ficam nesses tons, espalhadas pelo intervalo e sem acento do lado
