@@ -22,6 +22,9 @@ executar(async () => {
     let p = await pagina('/');
     verificar('fechado, o início mostra só o «Em breve»', p.estado === 200 && p.html.includes(EM_BREVE), p.html.slice(0, 300));
     verificar('o «Em breve» não vai para o Google', p.html.includes('noindex') && p.r.headers.get('x-robots-tag') === 'noindex');
+    // Como no servidor, atrás do Caddy (x-forwarded-proto https): a 18/12/2026, a reescrita para /em-breve dava erro 500 lá
+    p = await pagina('/quanto-cobrar', { headers: { 'x-forwarded-proto': 'https', 'x-forwarded-host': 'consultorioaberto.pt' } });
+    verificar('atrás do Caddy (em https), o «Em breve» também aparece, sem erro', p.estado === 200 && p.html.includes(EM_BREVE), String(p.estado));
     verificar('o «Em breve» tem o email e a privacidade', p.html.includes('mailto:') && p.html.includes('href="/privacidade"'));
     for (const caminho of ['/guias', '/clinicas', '/exemplos', '/comecar', '/quanto-cobrar', '/psicologos', '/site-em-ordem']) {
       p = await pagina(caminho);
